@@ -1,86 +1,97 @@
 // default package
 
-import android.R;
-import android.net.Uri;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lr8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n51 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class lr8 extends View {
+    public final Drawable a;
+    public final mn0 b;
+    public final byte c;
+    public mr8 d;
 
-    public /* synthetic */ lr8(n51 n51Var, byte b) {
-        this.a = b;
-        this.b = n51Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public lr8(Context context, int i) {
+        super(context);
+        this.b = new mn0(380L, this, a73.h);
+        this.c = i;
+        Drawable e = o40.e(context, R.drawable.outline_poll_attach_24);
+        this.a = e;
+        r1c.x(this, e, p0c.i7, null, PorterDuff.Mode.SRC_IN);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x005b, code lost:
-    
-        if (r1 != 7) goto L28;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        rp2 rp2Var;
-        byte b = this.a;
-        n51 n51Var = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = (PhotoViewer) n51Var.c;
-                ks8 ks8Var = photoViewer.I2;
-                if (ks8Var != null) {
-                    b0d b0dVar = photoViewer.J2;
-                    if (ks8Var.e != b0dVar) {
-                        ks8Var.c = false;
-                        ks8Var.d = false;
-                        if (ks8Var.b) {
-                            ks8Var.a++;
-                            ks8Var.b = false;
-                        }
-                        ks8Var.setImageResource(R.color.transparent);
-                    }
-                    if (b0dVar != null) {
-                        vc4 vc4Var = b0dVar.d;
-                        if (vc4Var != null) {
-                            try {
-                                vc4Var.B1();
-                                ew4 ew4Var = vc4Var.S;
-                                if (ew4Var != null && (rp2Var = ew4Var.L) != null) {
-                                    int i = rp2Var.c;
-                                    if (i != 6) {
-                                        break;
-                                    }
-                                }
-                            } catch (Exception unused) {
-                            }
-                        }
-                        long U = b0dVar.U() - b0dVar.S();
-                        if (!ks8Var.c && !ks8Var.d && !ks8Var.b && U < 5250.0f) {
-                            Uri uri = b0dVar.J;
-                            int i2 = ks8Var.a + 1;
-                            ks8Var.a = i2;
-                            Utilities.e.b(new rh5((Object) ks8Var, (Object) uri, i2, (byte) 27));
-                            ks8Var.b = true;
-                        }
-                    }
-                    ks8Var.e = b0dVar;
-                    break;
-                }
-                break;
-            case 1:
-                ks8 ks8Var2 = ((PhotoViewer) n51Var.c).I2;
-                int i3 = ks8.r;
-                ks8Var2.a();
-                break;
-            default:
-                ks8 ks8Var3 = ((PhotoViewer) n51Var.c).I2;
-                int i4 = ks8.r;
-                ks8Var3.a();
-                break;
+    public final void a(mr8 mr8Var, boolean z) {
+        mr8 mr8Var2;
+        mr8 mr8Var3;
+        this.b.a(mr8Var != null, z);
+        if (isAttachedToWindow() && (mr8Var3 = this.d) != null) {
+            mr8Var3.b();
         }
+        this.d = mr8Var;
+        if (!isAttachedToWindow() || (mr8Var2 = this.d) == null) {
+            return;
+        }
+        mr8Var2.a(this);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        mr8 mr8Var = this.d;
+        if (mr8Var != null) {
+            mr8Var.a(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        mr8 mr8Var = this.d;
+        if (mr8Var != null) {
+            mr8Var.b();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f = this.b.e;
+        if (f < 1.0f) {
+            canvas.save();
+            float f2 = 1.0f - f;
+            canvas.scale(f2, f2, width, height);
+            this.a.draw(canvas);
+            canvas.restore();
+        }
+        if (f > 0.0f) {
+            float f3 = this.c;
+            int M = bm.M(f3);
+            int width2 = (getWidth() - M) / 2;
+            int height2 = (getHeight() - M) / 2;
+            canvas.save();
+            canvas.translate(width2, height2);
+            canvas.scale(f, f, bm.M(f3) / 2.0f, bm.M(f3) / 2.0f);
+            mr8 mr8Var = this.d;
+            if (mr8Var != null) {
+                mr8Var.c(canvas, bm.M(f3), bm.M(f3));
+            }
+            canvas.restore();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = bm.M(24.0f);
+        int i5 = (i - M) / 2;
+        int i6 = (i2 - M) / 2;
+        this.a.setBounds(i5, i6, i5 + M, M + i6);
     }
 }

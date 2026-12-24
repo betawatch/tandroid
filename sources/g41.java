@@ -1,66 +1,184 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.app.Activity;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
-import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class g41 implements gk9 {
-    public final /* synthetic */ h41 a;
+public final class g41 extends ClickableSpan {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public g41(h41 h41Var) {
-        this.a = h41Var;
+    public /* synthetic */ g41(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // gk9
-    public final boolean A() {
-        return true;
-    }
-
-    @Override // gk9
-    public final boolean E() {
-        return false;
-    }
-
-    @Override // gk9
-    public final boolean S() {
-        return false;
-    }
-
-    @Override // gk9
-    public final void z(View view, vk9 vk9Var, boolean z, boolean z2) {
-        h41 h41Var = this.a;
-        e eVar = h41Var.f;
-        if (h41Var.e == null) {
-            return;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        fc7 fc7Var;
+        GroupCallMessage groupCallMessage;
+        int i;
+        int i2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((j41) obj).a.presentFragment(new PremiumPreviewFragment(0, "settings"));
+                break;
+            case 1:
+                dg1 dg1Var = (dg1) obj;
+                s11.u(dg1Var.getContext(), "https://fragment.com/username/" + ((eg1) dg1Var.N).e.r);
+                break;
+            case 2:
+                ((fh1) obj).finishFragment();
+                break;
+            case 3:
+                ((tw0) obj).run();
+                break;
+            case 4:
+                o52 o52Var = (o52) obj;
+                s4d.P0(o52Var.J, o52Var.c, o52Var.getContext());
+                break;
+            case 5:
+                cd4 cd4Var = (cd4) obj;
+                yc4 yc4Var = cd4Var.Q;
+                if (yc4Var != null && (fc7Var = cd4Var.R) != null) {
+                    nu7 nu7Var = (nu7) yc4Var;
+                    if (nu7Var.n3 == 0) {
+                        yv7 yv7Var = nu7Var.C3.q0;
+                        TLRPC.Message message = fc7Var.k;
+                        yv7Var.getClass();
+                        String g = yv7.g(message);
+                        HashSet hashSet = yv7Var.h;
+                        if (!hashSet.remove(g)) {
+                            hashSet.add(g);
+                        }
+                        yv7Var.b.a(message);
+                        break;
+                    }
+                }
+                break;
+            case 6:
+                vg5 vg5Var = (vg5) obj;
+                sg5 sg5Var = vg5Var.J;
+                if (sg5Var != null && (groupCallMessage = vg5Var.I) != null) {
+                    ((le5) sg5Var).a(groupCallMessage);
+                    break;
+                }
+                break;
+            case 7:
+                ((ActionBarLayout) ((LaunchActivity) obj).O()).R(new PremiumPreviewFragment(0, "gift"));
+                break;
+            case 8:
+                qb6 qb6Var = ((ib6) obj).c;
+                ko0.z0(qb6Var.n1, qb6Var.H0, qb6Var.R1, null);
+                break;
+            case 9:
+                ((nn6) obj).p(false);
+                break;
+            case 10:
+                break;
+            case 11:
+                ((onb) obj).S1.T();
+                break;
+            case 12:
+                e8d e8dVar = (e8d) obj;
+                Activity parentActivity = e8dVar.getParentActivity();
+                i = ((e) e8dVar).currentAccount;
+                s4d.P0(i, e8dVar.getResourceProvider(), parentActivity);
+                break;
+            default:
+                u8d u8dVar = (u8d) obj;
+                Activity parentActivity2 = u8dVar.getParentActivity();
+                i2 = ((e) u8dVar).currentAccount;
+                s4d.P0(i2, u8dVar.getResourceProvider(), parentActivity2);
+                break;
         }
-        boolean z3 = (eVar instanceof zw1) && ((zw1) eVar).a() == ztc.h(eVar.getCurrentAccount()).e();
-        int i = 0;
-        for (int i2 = 0; i2 < h41Var.e.size(); i2++) {
-            int keyAt = h41Var.e.keyAt(i2);
-            TLRPC.Message message = new TLRPC.Message();
-            message.dialog_id = eVar.getUserConfig().e();
-            message.id = keyAt;
-            ug7 ug7Var = new ug7(eVar.getCurrentAccount(), message, false, false);
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(vk9Var);
-            eVar.getSendMessagesHelper().r0(ug7Var, arrayList, vk9Var, false, false, h41Var.f, null);
-            i = message.id;
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 1:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 3:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 4:
+                textPaint.setColor(p0c.u0(p0c.xi, ((o52) obj).c));
+                textPaint.setUnderlineText(false);
+                break;
+            case 5:
+                textPaint.setColor(p0c.u0(p0c.D6, ((cd4) obj).b));
+                textPaint.setUnderlineText(false);
+                break;
+            case 6:
+                break;
+            case 7:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 8:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                int i = p0c.Rc;
+                qb6 qb6Var = ((ib6) obj).c;
+                int i2 = qb6.N2;
+                textPaint.setColor(p0c.u0(i, qb6Var.H0));
+                break;
+            case 9:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+            case 10:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                Integer num = ((yv8) obj).l2;
+                if (num != null) {
+                    textPaint.setColor(num.intValue());
+                    break;
+                }
+                break;
+            case 11:
+                textPaint.setUnderlineText(false);
+                break;
+            case 12:
+                textPaint.setColor(((e8d) obj).getThemedColor(p0c.xi));
+                textPaint.setUnderlineText(false);
+                break;
+            default:
+                textPaint.setColor(((u8d) obj).getThemedColor(p0c.xi));
+                textPaint.setUnderlineText(false);
+                break;
         }
-        h41Var.j();
-        w41.e();
-        cm.g3(new f41(this, vk9Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
-    @Override // gk9
-    public final void O() {
+    private final void a(View view) {
     }
 
-    @Override // gk9
-    public final void K(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    private final void b(TextPaint textPaint) {
     }
 }

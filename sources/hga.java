@@ -1,21 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class hga {
-    public final oi9 a;
-    public final long b;
-    public final long c;
+import org.telegram.tgnet.tl.TL_update;
 
-    public hga(oi9 oi9Var, long j, long j2) {
-        this.a = oi9Var;
-        this.b = j;
-        this.c = j2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hga implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pia b;
+    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
+
+    public /* synthetic */ hga(pia piaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
+        this.a = b;
+        this.b = piaVar;
+        this.c = tL_updateNewChannelMessage;
     }
 
-    public abstract hga a();
-
-    public oi9 b(vr9 vr9Var) {
-        return this.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        pia piaVar = this.b;
+        switch (b) {
+            case 0:
+                piaVar.getMessagesController().Y3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                break;
+            default:
+                piaVar.getMessagesController().Y3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
+                break;
+        }
     }
 }

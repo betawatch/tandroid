@@ -1,35 +1,62 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k6d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ TLObject b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ Runnable e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class k6d extends xkc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ k6d(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = tLObject;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = runnable;
+    static {
+        xkc.h(new k6d());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
-                break;
-            default:
-                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
-                break;
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        l6d l6dVar = (l6d) view;
+        x6d x6dVar = l6dVar.z0;
+        if (x6dVar != null) {
+            x6dVar.h.remove(l6dVar);
         }
+        ValueAnimator valueAnimator = l6dVar.C0;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        l6dVar.A0 = 1.0f;
+        l6dVar.E.setAlpha(1.0f);
+        l6dVar.y0 = (TL_wallet.nftItem) ykcVar.H;
+        l6dVar.z0 = (x6d) ykcVar.I;
+        TL_stars.SavedStarGift savedStarGift = new TL_stars.SavedStarGift();
+        savedStarGift.gift = l6dVar.y0.gift;
+        l6dVar.k(false, true, 0.0f);
+        l6dVar.i(savedStarGift, true, false);
+        x6d x6dVar2 = l6dVar.z0;
+        if (x6dVar2 != null) {
+            x6dVar2.i(l6dVar);
+        }
+    }
+
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        l6d l6dVar = new l6d(i, k0cVar, context);
+        l6dVar.A0 = 1.0f;
+        l6dVar.setStateListAnimator(null);
+        l6dVar.setWillNotDraw(false);
+        return l6dVar;
+    }
+
+    @Override // xkc
+    public final boolean e(ykc ykcVar, ykc ykcVar2) {
+        return TextUtils.equals(((TL_wallet.nftItem) ykcVar.H).address, ((TL_wallet.nftItem) ykcVar2.H).address);
+    }
+
+    @Override // xkc
+    public final boolean f() {
+        return true;
     }
 }

@@ -1,66 +1,31 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wy0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jz0 b;
+public final class wy0 extends FrameLayout implements jz0 {
+    public final jz0 a;
 
-    public /* synthetic */ wy0(jz0 jz0Var, byte b) {
-        this.a = b;
-        this.b = jz0Var;
+    public wy0(jz0 jz0Var) {
+        super(jz0Var.getContext());
+        this.a = jz0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jz0 jz0Var = this.b;
-        switch (b) {
-            case 0:
-                az0 az0Var = jz0Var.c;
-                cm.E2(az0Var);
-                jz0Var.i1.getLayoutContainer().addView(az0Var);
-                break;
-            case 1:
-                jz0Var.dismiss();
-                break;
-            case 2:
-                try {
-                    jz0Var.C();
-                    break;
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                    return;
-                }
-            case 3:
-                jz0Var.dismiss();
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    S.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
-                    break;
-                }
-                break;
-            case 4:
-                e S2 = LaunchActivity.S();
-                jz0Var.dismiss();
-                if (S2 != null && !(S2 instanceof vbd)) {
-                    S2.presentFragment(new vbd());
-                    break;
-                }
-                break;
-            case 5:
-                jz0Var.dismiss();
-                v18.f(ztc.w0).k(v18.W2, new Object[0]);
-                cm.g3(new us6((byte) 18), 220L);
-                break;
-            default:
-                jz0Var.e0 = true;
-                jz0Var.f0 = true;
-                break;
-        }
+    @Override // jz0
+    public RectF getRect() {
+        return this.a.getRect();
+    }
+
+    @Override // jz0
+    public void setDrawingFromOverlay(boolean z) {
+        this.a.setDrawingFromOverlay(z);
+    }
+
+    @Override // jz0
+    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
+        return this.a.y(canvas, rectF, f, rectF2, f2);
     }
 }

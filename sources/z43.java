@@ -1,29 +1,24 @@
 // default package
 
 import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class z43 extends c4 {
-    public static final Parcelable.Creator<z43> CREATOR = new g51((byte) 12);
+public abstract class z43 {
     public final String a;
     public final Bundle b;
+    public final Bundle c;
+    public final Set d;
 
-    public z43(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
+    public z43(String str, Bundle bundle, Bundle bundle2, boolean z, Set set) {
         this.a = str;
         this.b = bundle;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 1, this.a);
-        hkf.b(parcel, 2, this.b);
-        hkf.s(parcel, r);
+        this.c = bundle2;
+        this.d = set;
+        bundle.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", z);
+        bundle2.putBoolean("androidx.credentials.BUNDLE_KEY_IS_AUTO_SELECT_ALLOWED", z);
+        bundle.putInt("androidx.credentials.BUNDLE_KEY_TYPE_PRIORITY_VALUE", 100);
+        bundle2.putInt("androidx.credentials.BUNDLE_KEY_TYPE_PRIORITY_VALUE", 100);
     }
 }

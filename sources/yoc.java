@@ -1,28 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class yoc implements imb {
-    public final /* synthetic */ epc a;
+public final /* synthetic */ class yoc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dpc b;
 
-    public yoc(epc epcVar) {
-        this.a = epcVar;
+    public /* synthetic */ yoc(dpc dpcVar, byte b) {
+        this.a = b;
+        this.b = dpcVar;
     }
 
-    @Override // imb
-    public final boolean b() {
-        return this.a.b.a();
-    }
-
-    @Override // imb
-    public final boolean d() {
-        return this.a.b.c();
-    }
-
-    @Override // imb
-    public final void e(TLRPC.Document document, String str, Object obj, qg7 qg7Var, boolean z, boolean z2, int i, int i2) {
-        this.a.b.f(i, obj, document, z2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dpc dpcVar = this.b;
+        switch (b) {
+            case 0:
+                dpcVar.P1.O(true);
+                break;
+            default:
+                dpcVar.P1.O(false);
+                break;
+        }
     }
 }

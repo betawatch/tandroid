@@ -1,41 +1,220 @@
 // default package
 
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_editCreator_layer222;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class yca extends pg3 {
-    @Override // pg3, r3b
-    public final boolean r(co9 co9Var, mg9 mg9Var, int i, int i2, int i3, int i4) {
-        eda edaVar;
-        dda ddaVar;
-        View view = co9Var.a;
-        if ((view instanceof eda) && (ddaVar = (edaVar = (eda) view).a) != null) {
-            ddaVar.h = ddaVar.M;
-            ddaVar.f = ddaVar.N;
-            ddaVar.g = ddaVar.O;
-            edaVar.b.e(true, 0.0f);
-            edaVar.invalidate();
+public final class yca extends sz0 {
+    public TLRPC.Chat O1;
+    public final TLRPC.User P1;
+    public final be Q1;
+    public TLObject R1;
+    public final FrameLayout S1;
+    public final qca T1;
+    public final sca U1;
+    public final xca V1;
+    public final xca W1;
+    public final xca X1;
+    public final l61 Y1;
+    public jmc Z1;
+    public Context a2;
+
+    public yca(Activity activity, TLRPC.Chat chat, TLRPC.User user, be beVar, k0c k0cVar) {
+        super(2, k0cVar, (Context) activity, true);
+        this.A1 = bm.M(12.0f);
+        this.O0 = true;
+        this.O1 = chat;
+        this.P1 = user;
+        this.R1 = user;
+        this.Q1 = beVar;
+        znc.h(this.a).f();
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.S1 = frameLayout;
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        int M = bm.M(20.0f);
+        int i = p0c.I5;
+        ShapeDrawable Z = p0c.Z(M, p0c.u0(i, this.H0));
+        n1c M2 = r1c.M(i);
+        frameLayout2.setBackground(Z);
+        r1c.j(frameLayout2, Z, M2, null, k0cVar);
+        ImageView imageView = new ImageView(activity);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.smiles_inputsearch);
+        int i2 = p0c.J5;
+        r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.SRC_IN);
+        frameLayout2.addView(imageView, n6f.d(24, 24.0f, 19, 11.0f, 0.0f, 0.0f, 0.0f));
+        qca qcaVar = new qca(activity);
+        this.T1 = qcaVar;
+        r1c.X(qcaVar, p0c.L5, k0cVar);
+        r1c.D(qcaVar, i2, k0cVar);
+        qcaVar.setTextSize(1, 15.0f);
+        qcaVar.setSingleLine(true);
+        qcaVar.setBackground(null);
+        qcaVar.setCursorWidth(1.5f);
+        qcaVar.setGravity(xw7.w1);
+        qcaVar.setClipToPadding(true);
+        qcaVar.setPadding(bm.M(46.0f), 0, bm.M(16.0f), 0);
+        qcaVar.setTranslationY(-bm.M(0.66f));
+        qcaVar.setInputType(qcaVar.getInputType() | TLObject.FLAG_19);
+        qcaVar.setImeOptions(33554435);
+        qcaVar.setTextIsSelectable(false);
+        qcaVar.setOnEditorActionListener(new t6(this, (byte) 24));
+        qcaVar.addTextChangedListener(new rca(this));
+        qcaVar.setHint(wi6.M0(2131745347, null));
+        frameLayout2.addView(qcaVar, n6f.e(-1, -1, xw7.D1));
+        frameLayout.addView(frameLayout2, n6f.d(-1, 40.0f, 23, 11.0f, 0.0f, 11.0f, 0.0f));
+        ViewGroup viewGroup = this.b;
+        int max = Math.max(0, viewGroup.indexOfChild(this.k1));
+        float f = this.s0 / bm.p;
+        viewGroup.addView(frameLayout, max, n6f.d(-1, 64.0f, 55, f, 0.0f, f, 0.0f));
+        sca scaVar = new sca(activity);
+        this.U1 = scaVar;
+        mf0 mf0Var = new mf0(activity);
+        mf0Var.setImageDrawable(new cd9(R.raw.utyan_empty, bm.M(130.0f), bm.M(130.0f)));
+        scaVar.addView(mf0Var, n6f.e(xw7.N1, xw7.N1, 17));
+        xca xcaVar = new xca(this.a, chat.id, new TLRPC.TL_channelParticipantsAdmins());
+        byte b = 22;
+        xcaVar.e.add(new gx9(this, b));
+        this.V1 = xcaVar;
+        xca xcaVar2 = new xca(this.a, chat.id, new TLRPC.TL_channelParticipantsRecent());
+        xcaVar2.e.add(new gx9(this, b));
+        this.W1 = xcaVar2;
+        xca xcaVar3 = new xca(this.a, chat.id, new TLRPC.TL_channelParticipantsSearch());
+        xcaVar3.e.add(new gx9(this, b));
+        this.X1 = xcaVar3;
+        bi9 bi9Var = this.j1;
+        int i3 = this.s0;
+        bi9Var.setPadding(i3, 0, i3, bm.M(68.0f));
+        this.j1.setClipToPadding(false);
+        this.j1.setOnItemClickListener(new fe9(this, (byte) 5));
+        tca tcaVar = new tca(this);
+        tcaVar.m = false;
+        tcaVar.C = false;
+        tcaVar.o(a73.h);
+        tcaVar.n(350L);
+        this.j1.setItemAnimator(tcaVar);
+        this.j1.addOnLayoutChangeListener(new uca(this));
+        this.j1.l(new vca(this));
+        this.b.addView(new wca(this, getContext()), n6f.e(-1, 68, 87));
+        l61 l61Var = new l61(k0cVar, getContext(), true);
+        l61Var.setRoundRadius(24);
+        this.Y1 = l61Var;
+        l61Var.setColor(p0c.u0(p0c.l7, this.H0));
+        V0(false);
+        ViewGroup viewGroup2 = this.b;
+        float f2 = (this.s0 / bm.p) + 10.0f;
+        viewGroup2.addView(l61Var, n6f.d(-1, 48.0f, 87, f2, 10.0f, f2, 10.0f));
+        l61Var.setOnClickListener(new aw8(this, (byte) 25));
+        jmc jmcVar = this.Z1;
+        if (jmcVar != null) {
+            jmcVar.O(false);
         }
-        int translationX = i + ((int) view.getTranslationX());
-        int translationY = i2 + ((int) view.getTranslationY());
-        R(co9Var);
-        int i5 = i4 - translationY;
-        if (i3 - translationX != 0) {
-            view.setTranslationX(-r11);
-        } else if (i5 == 0) {
-            v(co9Var);
-            return false;
-        }
-        if (i5 != 0) {
-            view.setTranslationY(-i5);
-        }
-        this.r.add(new og3(co9Var, translationX, translationY, i3, i4));
-        return true;
+        xcaVar.b();
+        xcaVar2.b();
     }
 
-    @Override // r3b
-    public final boolean t(co9 co9Var) {
-        return true;
+    @Override // sz0
+    public final ai9 C0(bi9 bi9Var) {
+        jmc jmcVar = new jmc(bi9Var, getContext(), this.a, 0, false, new ys8(this, (byte) 18), this.H0);
+        this.Z1 = jmcVar;
+        return jmcVar;
+    }
+
+    @Override // sz0
+    public final CharSequence F0() {
+        return wi6.M0(2131754195, null);
+    }
+
+    public final void U0(TLRPC.User user, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity) {
+        if (getContext() != null) {
+            this.a2 = getContext();
+        }
+        if (this.a2 != null) {
+            if (tL_inputCheckPasswordSRP != null && !bf2.T(this.O1)) {
+                e T = LaunchActivity.T();
+                if (T == null) {
+                    return;
+                }
+                pk7.u1(this.a).R(this.a2, this.O1.id, T, new mu((Object) this, (Object) user, (Object) tL_inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (byte) 21), null);
+                return;
+            }
+            TLMethod_channels_editCreator_layer222 tLMethod_channels_editCreator_layer222 = new TLMethod_channels_editCreator_layer222();
+            if (bf2.T(this.O1)) {
+                TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
+                tLMethod_channels_editCreator_layer222.channel = tL_inputChannel;
+                TLRPC.Chat chat = this.O1;
+                tL_inputChannel.channel_id = chat.id;
+                tL_inputChannel.access_hash = chat.access_hash;
+            } else {
+                tLMethod_channels_editCreator_layer222.channel = new TLRPC.TL_inputChannelEmpty();
+            }
+            tLMethod_channels_editCreator_layer222.password = tL_inputCheckPasswordSRP != null ? tL_inputCheckPasswordSRP : new TLRPC.TL_inputCheckPasswordEmpty();
+            tLMethod_channels_editCreator_layer222.user_id = pk7.u1(this.a).s1(user);
+            ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_channels_editCreator_layer222, new po0((Object) this, (Object) tL_inputCheckPasswordSRP, (Object) user, (Object) twoStepVerificationActivity, (Object) tLMethod_channels_editCreator_layer222, (byte) 15));
+        }
+    }
+
+    public final void V0(boolean z) {
+        int i = bf2.V(this.O1) ? 2131748672 : 2131748663;
+        float M = bm.M(32.0f);
+        l61 l61Var = this.Y1;
+        float max = Math.max(M, ((l61Var.getWidth() > 0 ? l61Var.getWidth() : bm.q.x - bm.M(20.0f)) - bm.M(16.0f)) - l61Var.getTextPaint().measureText(wi6.M0(i, null)));
+        TLObject tLObject = this.R1;
+        l61Var.i(wi6.a0(null, null, i, TextUtils.ellipsize(tLObject instanceof TLRPC.User ? moc.l((TLRPC.User) tLObject) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "", l61Var.getTextPaint(), max, TextUtils.TruncateAt.MIDDLE)), z, true);
+    }
+
+    public final void W0() {
+        float f = -bm.M(64.0f);
+        int i = 0;
+        while (true) {
+            bi9 bi9Var = this.j1;
+            if (i >= bi9Var.getChildCount()) {
+                break;
+            }
+            View childAt = bi9Var.getChildAt(i);
+            if (childAt.getId() == 3) {
+                f = childAt.getY();
+                break;
+            }
+            i++;
+        }
+        this.S1.setTranslationY(f);
+    }
+
+    @Override // ry0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        this.V1.a();
+        this.W1.a();
+        this.X1.a();
+    }
+
+    @Override // ry0
+    public final void l0() {
+        try {
+            super.l0();
+            l61 l61Var = this.Y1;
+            if (l61Var != null) {
+                l61Var.setColor(p0c.u0(p0c.l7, this.H0));
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

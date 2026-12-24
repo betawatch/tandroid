@@ -1,60 +1,21 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class qv7 extends r3 {
-    public final r3 e;
-    public final br4 f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class qv7 extends vgc {
+    public final /* synthetic */ rv7 x;
 
-    public qv7(r3 r3Var, br4 br4Var) {
-        r3Var.getClass();
-        this.e = r3Var;
-        this.f = br4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qv7(rv7 rv7Var, Activity activity, k0c k0cVar) {
+        super(activity, k0cVar);
+        this.x = rv7Var;
     }
 
-    @Override // r3
-    public final void b() {
-        this.e.b();
-    }
-
-    @Override // r3
-    public final Map d() {
-        return new ix6(this.e.a(), new vw6(this, (byte) 15));
-    }
-
-    @Override // r3
-    public final Collection e() {
-        return new q3(this, (byte) 0);
-    }
-
-    @Override // r3
-    public final Set f() {
-        return this.e.j();
-    }
-
-    @Override // r3
-    public final Iterator h() {
-        return new h66(this.e.g().iterator(), new fx6(this.f));
-    }
-
-    @Override // r3
-    public final Collection i(Object obj) {
-        return pef.b((List) this.e.i(obj), new dx6(this.f, obj));
-    }
-
-    @Override // r3
-    public final boolean k(Object obj, Object obj2) {
-        return i(obj).remove(obj2);
-    }
-
-    @Override // r3
-    public final int l() {
-        return this.e.l();
+    @Override // vgc, h0c
+    public final void updateColors() {
+        super.updateColors();
+        this.c.setTextColor(p0c.u0(p0c.F6, this.x.getResourceProvider()));
     }
 }

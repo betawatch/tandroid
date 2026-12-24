@@ -1,82 +1,83 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class mf8 extends js8 {
-    public final /* synthetic */ lg8 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class mf8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ vg8 c;
 
-    public mf8(lg8 lg8Var) {
-        this.a = lg8Var;
+    public /* synthetic */ mf8(vg8 vg8Var, boolean z, byte b) {
+        this.a = b;
+        this.c = vg8Var;
+        this.b = z;
     }
 
-    @Override // js8, ps8
-    public final void A(int i) {
-        lg8 lg8Var = this.a;
-        byte b = lg8Var.W0;
-        dfa dfaVar = b == 1 ? lg8Var.n1 : b == 4 ? (dfa) lg8Var.o1.get(i) : b == 2 ? lg8Var.p1 : b == 3 ? lg8Var.q1 : (dfa) lg8Var.m1.get(i);
-        jg8 jg8Var = (jg8) lg8Var.r1.remove(dfaVar);
-        if (jg8Var == null) {
-            return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float hideInterfaceAlpha;
+        byte b = this.a;
+        boolean z = this.b;
+        vg8 vg8Var = this.c;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    vg8Var.S2.setVisibility(8);
+                    vg8Var.S2.k();
+                    break;
+                }
+                break;
+            default:
+                cmb cmbVar = vg8Var.d0;
+                b6 b6Var = vg8Var.W;
+                ImageView imageView = vg8Var.V;
+                ImageView imageView2 = vg8Var.U;
+                sg8 sg8Var = vg8Var.P0;
+                vg8Var.E3 = z ? 1.0f : 0.0f;
+                sg8Var.setTranslationY((-bm.M(8.0f)) * vg8Var.E3);
+                sg8Var.setAlpha(1.0f - vg8Var.E3);
+                imageView2.setTranslationY((-bm.M(8.0f)) * vg8Var.E3);
+                imageView2.setAlpha(1.0f - vg8Var.E3);
+                imageView.setTranslationY((-bm.M(8.0f)) * vg8Var.E3);
+                imageView.setAlpha(1.0f - vg8Var.E3);
+                b6Var.setTranslationY((-bm.M(8.0f)) * vg8Var.E3);
+                b6Var.setAlpha((1.0f - vg8Var.E3) * vg8Var.F2);
+                xf8 xf8Var = vg8Var.x1;
+                if (xf8Var != null) {
+                    xf8Var.setTranslationY(bm.M(8.0f) * vg8Var.E3);
+                    vg8Var.x1.setAlpha(1.0f - vg8Var.E3);
+                }
+                if (cmbVar != null) {
+                    cmbVar.setTranslationY((-bm.M(8.0f)) * vg8Var.E3);
+                    cmbVar.setAlpha(1.0f - vg8Var.E3);
+                }
+                vg8Var.l0.setAlpha(1.0f - vg8Var.E3);
+                rg8 rg8Var = vg8Var.r1;
+                float f = rg8Var != null ? ((hob) rg8Var).d.W : 0.0f;
+                hideInterfaceAlpha = vg8Var.getHideInterfaceAlpha();
+                xf8 xf8Var2 = vg8Var.e0;
+                if (xf8Var2 != null) {
+                    xf8Var2.setAlpha((1.0f - vg8Var.E3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                ImageView imageView3 = vg8Var.o0;
+                if (imageView3 != null) {
+                    imageView3.setAlpha((1.0f - vg8Var.E3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                xf8 xf8Var3 = vg8Var.q0;
+                if (xf8Var3 != null) {
+                    xf8Var3.setAlpha((1.0f - vg8Var.E3) * (1.0f - f) * hideInterfaceAlpha);
+                }
+                pf8 pf8Var = vg8Var.C1;
+                if (pf8Var != null) {
+                    pf8Var.setAlpha(1.0f - vg8Var.E3);
+                    vg8Var.invalidate();
+                }
+                vg8Var.D0.invalidate();
+                break;
         }
-        String o1 = lg8.o1(dfaVar);
-        byte b2 = lg8Var.W0;
-        String str = null;
-        if (b2 == 1) {
-            lg8Var.n1 = null;
-            str = y40.i("selfie", o1);
-        } else if (b2 == 4) {
-            str = y40.i("translation", o1);
-        } else if (b2 == 2) {
-            lg8Var.p1 = null;
-            str = y40.i("front", o1);
-        } else if (b2 == 3) {
-            lg8Var.q1 = null;
-            str = y40.i("reverse", o1);
-        } else if (b2 == 0) {
-            str = y40.i("files", o1);
-        }
-        if (str != null) {
-            HashMap hashMap = lg8Var.B1;
-            if (hashMap != null) {
-                hashMap.remove(str);
-            }
-            HashMap hashMap2 = lg8Var.C1;
-            if (hashMap2 != null) {
-                hashMap2.remove(str);
-            }
-        }
-        lg8Var.e2(lg8Var.W0);
-        lg8Var.m0.removeView(jg8Var);
-    }
-
-    @Override // js8, ps8
-    public final qs8 M(ug7 ug7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
-        if (i < 0) {
-            return null;
-        }
-        lg8 lg8Var = this.a;
-        if (i >= lg8Var.m0.getChildCount()) {
-            return null;
-        }
-        jg8 jg8Var = (jg8) lg8Var.m0.getChildAt(i);
-        int[] iArr = new int[2];
-        jg8Var.c.getLocationInWindow(iArr);
-        qs8 qs8Var = new qs8();
-        qs8Var.b = iArr[0];
-        qs8Var.c = iArr[1];
-        qs8Var.d = lg8Var.m0;
-        ImageReceiver imageReceiver = jg8Var.c.getImageReceiver();
-        qs8Var.a = imageReceiver;
-        qs8Var.e = imageReceiver.o();
-        return qs8Var;
-    }
-
-    @Override // js8, ps8
-    public final String c0() {
-        return this.a.W0 == 1 ? on6.a0("PassportDeleteSelfieAlert", null, 2131747187, new Object[0]) : on6.a0("PassportDeleteScanAlert", null, 2131747189, new Object[0]);
     }
 }

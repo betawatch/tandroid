@@ -1,276 +1,205 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class wo5 extends fvc {
-    public final vo5 M1;
-    public int N1;
-    public final TLRPC.Chat O1;
-    public final TLRPC.ChatFull P1;
-    public final ArrayList Q1;
-    public final ArrayList R1;
-    public boolean S1;
-    public final cu6 T1;
-    public final cu6 U1;
-    public boolean V1;
-    public boolean W1;
-    public final cu6 X1;
-    public final HashSet Y1;
-    public vh5 Z1;
-    public boolean a2;
-    public int b2;
-    public int c2;
-    public int d2;
-    public int e2;
-    public int f2;
-    public int g2;
-    public int h2;
-    public int i2;
-    public int j2;
-    public int k2;
+public final class wo5 extends HorizontalScrollView {
+    public static final RectF w = new RectF();
+    public final k0c a;
+    public final gn b;
+    public final gn c;
+    public final LinearLayout d;
+    public final Paint e;
+    public final TextPaint f;
+    public boolean h;
+    public int n;
+    private final Path r;
+    private final Path s;
 
-    public wo5(Context context, int i, TLRPC.Chat chat, TLRPC.ChatFull chatFull, cu6 cu6Var, HashSet hashSet) {
-        super(i, null, context);
-        this.Q1 = new ArrayList();
-        this.R1 = new ArrayList();
-        this.T1 = new cu6();
-        this.U1 = new cu6();
-        this.r0 = (byte) 75;
-        this.O1 = chat;
-        this.P1 = chatFull;
-        this.X1 = cu6Var;
-        this.Y1 = hashSet;
-        this.m1.setOnItemClickListener(new qo4(this, (byte) 6));
-        vo5 vo5Var = new vo5(this, context);
-        this.M1 = vo5Var;
-        this.n1 = vo5Var;
-        mca mcaVar = this.m1;
-        so5 so5Var = new so5(this, context);
-        this.o1 = so5Var;
-        mcaVar.setAdapter(so5Var);
-        if (!this.V1) {
-            this.S1 = false;
-            I0();
-        }
-        J0();
-        C0(0.0f);
-    }
+    public wo5(Context context, k0c k0cVar) {
+        super(context);
+        final byte b = 1;
+        this.e = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        this.r = new Path();
+        this.s = new Path();
+        this.a = k0cVar;
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.d = linearLayout;
+        final byte b2 = 0;
+        linearLayout.setLayerType(0, null);
+        linearLayout.setOrientation(0);
+        addView(linearLayout, n6f.x(-1, -1, 8388611));
+        textPaint.setTextSize(bm.M(13.0f));
+        textPaint.setTypeface(bm.o());
+        gn gnVar = new gn(new Runnable(this) { // from class: vo5
+            public final /* synthetic */ wo5 b;
 
-    @Override // fvc
-    public final void B0(String str) {
-        vo5 vo5Var = this.M1;
-        ica icaVar = vo5Var.d;
-        wo5 wo5Var = vo5Var.x;
-        to5 to5Var = vo5Var.e;
-        if (to5Var != null) {
-            cm.r(to5Var);
-            vo5Var.e = null;
-        }
-        icaVar.f(null, null);
-        TLRPC.Chat chat = wo5Var.O1;
-        mca mcaVar = wo5Var.m1;
-        icaVar.g(null, true, false, true, false, chat.id, false, 2, -1);
-        if (TextUtils.isEmpty(str)) {
-            vo5Var.n = -1;
-            return;
-        }
-        wo5Var.s1.e(true, true);
-        mcaVar.a2 = false;
-        mcaVar.b2 = false;
-        vo5Var.f();
-        mcaVar.a2 = true;
-        mcaVar.b2 = false;
-        vo5Var.h = true;
-        int i = vo5Var.n + 1;
-        vo5Var.n = i;
-        to5 to5Var2 = new to5(vo5Var, str, i, (byte) 0);
-        vo5Var.e = to5Var2;
-        cm.g3(to5Var2, 300L);
-        gn9 adapter = mcaVar.getAdapter();
-        an9 an9Var = wo5Var.n1;
-        if (adapter != an9Var) {
-            mcaVar.setAdapter(an9Var);
-        }
-    }
-
-    @Override // fvc
-    public final void F0() {
-        this.B1 = j6c.yh;
-        this.C1 = j6c.Ng;
-        this.D1 = j6c.Og;
-        this.E1 = j6c.ch;
-        this.F1 = j6c.Wg;
-        this.G1 = j6c.Xg;
-        this.H1 = j6c.Ug;
-        this.I1 = j6c.ah;
-        this.J1 = j6c.Vg;
-    }
-
-    public final void H0() {
-        if (this.a2) {
-            ArrayList arrayList = gz2.r(this.a).i0;
-            ArrayList arrayList2 = this.R1;
-            arrayList2.addAll(arrayList);
-            long j = ztc.h(this.a).n;
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                TLObject tLObject = (TLObject) arrayList2.get(i);
-                if (tLObject instanceof TLRPC.TL_contact) {
-                    long j2 = ((TLRPC.TL_contact) tLObject).user_id;
-                    if (j2 == j || this.X1.h(j2) >= 0 || this.Y1.contains(Long.valueOf(j2))) {
-                        arrayList2.remove(i);
-                        i--;
-                        size--;
-                    }
-                }
-                i++;
+            {
+                this.b = this;
             }
-            Collections.sort(arrayList2, new iy2(ep7.s1(this.a), ConnectionsManager.getInstance(this.a).getCurrentTime(), (byte) 2));
-        }
-    }
 
-    public final void I0() {
-        cu6 cu6Var;
-        TLRPC.Chat chat = this.O1;
-        boolean T = dg2.T(chat);
-        TLRPC.ChatFull chatFull = this.P1;
-        if (T) {
-            this.V1 = true;
-            rkb rkbVar = this.s1;
-            if (rkbVar != null) {
-                rkbVar.e(true, false);
-            }
-            an9 an9Var = this.o1;
-            if (an9Var != null) {
-                an9Var.f();
-            }
-            TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-            tL_channels_getParticipants.channel = ep7.i1(chat);
-            if (chatFull != null && chatFull.participants_count <= 200) {
-                tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsRecent();
-            } else if (this.S1) {
-                tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsRecent();
-            } else {
-                this.N1 = 2;
-                tL_channels_getParticipants.filter = new TLRPC.TL_channelParticipantsContacts();
-                this.S1 = true;
-                I0();
-            }
-            tL_channels_getParticipants.filter.q = "";
-            tL_channels_getParticipants.offset = 0;
-            tL_channels_getParticipants.limit = v18.d3;
-            ConnectionsManager.getInstance(this.a).sendRequest(tL_channels_getParticipants, new i24(this, tL_channels_getParticipants, (byte) 11));
-            return;
-        }
-        this.V1 = false;
-        ArrayList arrayList = this.Q1;
-        arrayList.clear();
-        this.R1.clear();
-        cu6 cu6Var2 = this.T1;
-        cu6Var2.b();
-        this.U1.b();
-        if (chatFull != null) {
-            long j = ztc.h(this.a).n;
-            int size = chatFull.participants.participants.size();
-            for (int i = 0; i < size; i++) {
-                TLRPC.ChatParticipant chatParticipant = chatFull.participants.participants.get(i);
-                long j2 = chatParticipant.user_id;
-                if (j2 != j && ((cu6Var = this.X1) == null || cu6Var.h(j2) < 0)) {
-                    TLRPC.User X1 = ep7.s1(this.a).X1(Long.valueOf(chatParticipant.user_id));
-                    if (!muc.z(X1) && !X1.bot) {
-                        arrayList.add(chatParticipant);
-                        cu6Var2.k(chatParticipant.user_id, chatParticipant);
-                    }
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b2;
+                int i = 0;
+                wo5 wo5Var = this.b;
+                switch (b3) {
+                    case 0:
+                        wo5Var.invalidate();
+                        LinearLayout linearLayout2 = wo5Var.d;
+                        linearLayout2.invalidate();
+                        while (i < linearLayout2.getChildCount()) {
+                            linearLayout2.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
+                    default:
+                        wo5Var.invalidate();
+                        LinearLayout linearLayout3 = wo5Var.d;
+                        linearLayout3.invalidate();
+                        while (i < linearLayout3.getChildCount()) {
+                            linearLayout3.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
                 }
             }
-            if (arrayList.isEmpty()) {
-                this.a2 = true;
-                H0();
-            }
-        }
-        J0();
-        an9 an9Var2 = this.o1;
-        if (an9Var2 != null) {
-            an9Var2.f();
-        }
-    }
+        });
+        this.b = gnVar;
+        gnVar.g = 180L;
+        gn gnVar2 = new gn(new Runnable(this) { // from class: vo5
+            public final /* synthetic */ wo5 b;
 
-    public final void J0() {
-        this.b2 = -1;
-        this.d2 = -1;
-        this.e2 = -1;
-        this.f2 = -1;
-        this.g2 = -1;
-        this.h2 = -1;
-        this.i2 = -1;
-        this.c2 = -1;
-        boolean z = true;
-        this.k2 = 1;
-        TLRPC.Chat chat = this.O1;
-        if (dg2.t0(chat) || dg2.y(3, chat)) {
-            int i = this.k2;
-            this.k2 = i + 1;
-            this.b2 = i;
-        }
-        if (!this.V1 || this.W1) {
-            ArrayList arrayList = this.R1;
-            if (arrayList.isEmpty()) {
-                z = false;
-            } else {
-                int i2 = this.k2;
-                int i3 = i2 + 1;
-                this.k2 = i3;
-                this.f2 = i2;
-                this.g2 = i3;
-                int size = arrayList.size() + i3;
-                this.k2 = size;
-                this.h2 = size;
+            {
+                this.b = this;
             }
-            ArrayList arrayList2 = this.Q1;
-            if (!arrayList2.isEmpty()) {
-                if (z) {
-                    int i4 = this.k2;
-                    this.k2 = i4 + 1;
-                    this.i2 = i4;
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b;
+                int i = 0;
+                wo5 wo5Var = this.b;
+                switch (b3) {
+                    case 0:
+                        wo5Var.invalidate();
+                        LinearLayout linearLayout2 = wo5Var.d;
+                        linearLayout2.invalidate();
+                        while (i < linearLayout2.getChildCount()) {
+                            linearLayout2.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
+                    default:
+                        wo5Var.invalidate();
+                        LinearLayout linearLayout3 = wo5Var.d;
+                        linearLayout3.invalidate();
+                        while (i < linearLayout3.getChildCount()) {
+                            linearLayout3.getChildAt(i).invalidate();
+                            i++;
+                        }
+                        break;
                 }
-                int i5 = this.k2;
-                this.d2 = i5;
-                int size2 = arrayList2.size() + i5;
-                this.k2 = size2;
-                this.e2 = size2;
             }
-        }
-        if (this.V1) {
-            int i6 = this.k2;
-            this.k2 = i6 + 1;
-            this.j2 = i6;
-        }
-        int i7 = this.k2;
-        this.k2 = i7 + 1;
-        this.c2 = i7;
+        });
+        this.c = gnVar2;
+        gnVar2.g = 180L;
+        setVerticalScrollBarEnabled(false);
+        setHorizontalScrollBarEnabled(false);
     }
 
-    @Override // fvc
-    public final void y0(MotionEvent motionEvent, n7 n7Var) {
-        rk5 rk5Var = this.Z1.a;
-        if (rk5Var.p2) {
-            return;
+    public final void a(int i, boolean z) {
+        this.n = i;
+        LinearLayout linearLayout = this.d;
+        boolean z2 = !z;
+        this.b.f(z2, linearLayout.getChildAt(i).getLeft());
+        this.c.f(z2, linearLayout.getChildAt(i).getRight());
+    }
+
+    public final void b(ArrayList arrayList, xm7 xm7Var) {
+        LinearLayout linearLayout = this.d;
+        linearLayout.removeAllViews();
+        for (int i = 0; i < arrayList.size(); i++) {
+            CharSequence charSequence = (CharSequence) arrayList.get(i);
+            wb wbVar = new wb(getContext(), (byte) 16);
+            wbVar.setDrawingCacheEnabled(false);
+            wbVar.setOnClickListener(new ue((Object) this, i, (Object) xm7Var, (byte) 8));
+            wbVar.setPadding(bm.M(12.0f), bm.M(5.0f), bm.M(12.0f), bm.M(5.0f));
+            LinearLayout.LayoutParams o = n6f.o(-2, -2);
+            if (i < arrayList.size() - 1) {
+                o.rightMargin = bm.M(4.0f);
+            }
+            wbVar.b = new dxb(charSequence, this.f);
+            linearLayout.addView(wbVar, o);
         }
-        if (motionEvent.getX() <= n7Var.getLeft() || motionEvent.getX() >= n7Var.getRight() || motionEvent.getY() <= n7Var.getTop() || motionEvent.getY() >= n7Var.getBottom()) {
-            rk5Var.f1(rk5Var.x3, null, n7Var, false);
-        } else {
-            rk5Var.f1(rk5Var.x3, null, n7Var, true);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float c = this.b.c();
+        float c2 = this.c.c();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = w;
+        rectF.set(c, 0.0f, c2, measuredHeight);
+        this.r.rewind();
+        Path path = this.r;
+        float M = bm.M(13.0f);
+        float M2 = bm.M(13.0f);
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, M, M2, direction);
+        this.r.close();
+        this.s.rewind();
+        Path path2 = this.s;
+        LinearLayout linearLayout = this.d;
+        path2.addRect(0.0f, 0.0f, linearLayout.getMeasuredWidth(), getMeasuredHeight(), direction);
+        this.s.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CCW);
+        this.s.close();
+        boolean z = this.h;
+        k0c k0cVar = this.a;
+        int p1 = z ? p0c.p1(0.1f, p0c.u0(p0c.xi, k0cVar)) : p0c.u0(p0c.s6, k0cVar) & 520093695;
+        Paint paint = this.e;
+        paint.setColor(p1);
+        canvas.drawPath(this.r, paint);
+        int u0 = p0c.u0(p0c.s6, k0cVar);
+        TextPaint textPaint = this.f;
+        textPaint.setColor(u0);
+        canvas.save();
+        canvas.clipPath(this.s);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+        textPaint.setColor(this.h ? p0c.u0(p0c.xi, k0cVar) : p0c.u0(p0c.S8, k0cVar));
+        canvas.save();
+        canvas.clipPath(this.r);
+        for (int i = 0; i < linearLayout.getChildCount(); i++) {
+            View childAt = linearLayout.getChildAt(i);
+            if (rectF.right >= childAt.getLeft() && rectF.left <= childAt.getRight()) {
+                canvas.save();
+                canvas.translate(childAt.getLeft(), childAt.getTop());
+                childAt.draw(canvas);
+                canvas.restore();
+            }
         }
+        canvas.restore();
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a(this.n, false);
+    }
+
+    public void setAccent(boolean z) {
+        this.h = z;
     }
 }

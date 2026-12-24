@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class ShareBroadcastReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -15,7 +15,7 @@ public class ShareBroadcastReceiver extends BroadcastReceiver {
             Intent intent2 = new Intent("android.intent.action.SEND");
             intent2.setType("text/plain");
             intent2.putExtra("android.intent.extra.TEXT", dataString);
-            Intent createChooser = Intent.createChooser(intent2, on6.M0(2131745056, null));
+            Intent createChooser = Intent.createChooser(intent2, wi6.M0(2131745042, null));
             createChooser.setFlags(TLObject.FLAG_28);
             context.startActivity(createChooser);
         }

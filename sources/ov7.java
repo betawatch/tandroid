@@ -1,13 +1,43 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ov7 implements cqc {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ gm3 d;
+    public final /* synthetic */ boolean e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ov7 implements sxb, Serializable {
-    @Override // sxb
-    public final Object get() {
-        return new ArrayList(2);
+    public /* synthetic */ ov7(boolean[] zArr, int[] iArr, boolean z, gm3 gm3Var, boolean z2) {
+        this.a = zArr;
+        this.b = iArr;
+        this.c = z;
+        this.d = gm3Var;
+        this.e = z2;
+    }
+
+    @Override // cqc
+    public final void a(Object obj) {
+        gm3 gm3Var;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        boolean[] zArr = this.a;
+        if (!booleanValue) {
+            zArr[0] = true;
+        }
+        int[] iArr = this.b;
+        int i = iArr[0] - 1;
+        iArr[0] = i;
+        if (i != 0 || zArr[0] || !this.c || (gm3Var = this.d) == null) {
+            return;
+        }
+        su7 su7Var = (su7) gm3Var.b;
+        if (su7Var.h) {
+            return;
+        }
+        if (this.e) {
+            su7Var.r1(1, true);
+        }
+        bm.h3(new qt7(su7Var, (byte) 4), 150L);
     }
 }

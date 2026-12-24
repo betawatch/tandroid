@@ -8,7 +8,7 @@ import android.opengl.EGLExt;
 import android.opengl.EGLSurface;
 import android.view.Surface;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class InputSurface {
     private static final int EGL_OPENGL_ES2_BIT = 4;
@@ -30,7 +30,7 @@ public class InputSurface {
             z = true;
         }
         if (z) {
-            cq4.i("EGL error encountered (see log)");
+            nm4.j("EGL error encountered (see log)");
         }
     }
 
@@ -38,24 +38,24 @@ public class InputSurface {
         EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
         this.mEGLDisplay = eglGetDisplay;
         if (eglGetDisplay == EGL14.EGL_NO_DISPLAY) {
-            cq4.i("unable to get EGL14 display");
+            nm4.j("unable to get EGL14 display");
             return;
         }
         int[] iArr = new int[2];
         if (!EGL14.eglInitialize(eglGetDisplay, iArr, 0, iArr, 1)) {
             this.mEGLDisplay = null;
-            cq4.i("unable to initialize EGL14");
+            nm4.j("unable to initialize EGL14");
             return;
         }
         EGLConfig[] eGLConfigArr = new EGLConfig[1];
         if (!EGL14.eglChooseConfig(this.mEGLDisplay, new int[]{12324, 8, 12323, 8, 12322, 8, 12352, 4, 12610, 1, 12344}, 0, eGLConfigArr, 0, 1, new int[1], 0)) {
-            cq4.i("unable to find RGB888+recordable ES2 EGL config");
+            nm4.j("unable to find RGB888+recordable ES2 EGL config");
             return;
         }
         this.mEGLContext = EGL14.eglCreateContext(this.mEGLDisplay, eGLConfigArr[0], EGL14.EGL_NO_CONTEXT, new int[]{12440, 2, 12344}, 0);
         checkEglError("eglCreateContext");
         if (this.mEGLContext == null) {
-            cq4.i("null context");
+            nm4.j("null context");
             return;
         }
         this.mEGLSurface = EGL14.eglCreateWindowSurface(this.mEGLDisplay, eGLConfigArr[0], this.mSurface, new int[]{12344}, 0);
@@ -63,7 +63,7 @@ public class InputSurface {
         if (this.mEGLSurface != null) {
             return;
         }
-        cq4.i("surface was null");
+        nm4.j("surface was null");
     }
 
     public Surface getSurface() {
@@ -76,7 +76,7 @@ public class InputSurface {
         if (EGL14.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, this.mEGLContext)) {
             return;
         }
-        cq4.i("eglMakeCurrent failed");
+        nm4.j("eglMakeCurrent failed");
     }
 
     public void release() {

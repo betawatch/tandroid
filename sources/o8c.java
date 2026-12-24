@@ -1,37 +1,18 @@
 // default package
 
-import android.graphics.Point;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class o8c extends nee {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r18 b;
-
-    public /* synthetic */ o8c(r18 r18Var, byte b) {
-        this.a = b;
-        this.b = r18Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum o8c extends t9c {
+    public o8c() {
+        super("BogusComment", 42);
     }
 
-    @Override // nee
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((i5d) this.b).w.invalidate();
-                break;
-        }
-    }
-
-    @Override // nee
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                Point point = cm.q;
-                if ((point.x <= point.y) == (i <= i2)) {
-                    ((f9c) this.b).C0.invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        rl1Var.q();
+        t6c t6cVar = new t6c();
+        t6cVar.e.append(rl1Var.f('>'));
+        d7cVar.g(t6cVar);
+        d7cVar.a(t9c.a);
     }
 }

@@ -1,45 +1,36 @@
 // default package
 
-import java.util.Iterator;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class sxe extends sue {
-    public final transient Object s;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public abstract class sxe {
+    public static float[] a;
 
-    public sxe(Object obj) {
-        super((byte) 5);
-        this.s = obj;
+    public static int a(int i, boolean z) {
+        float[] fArr = a;
+        if (fArr == null) {
+            fArr = new float[3];
+            a = fArr;
+        }
+        Color.colorToHSV(i, fArr);
+        float[] fArr2 = a;
+        fArr2[2] = Utilities.i(fArr2[2] + (z ? -0.05f : 0.07f), 0.85f, 0.15f);
+        float[] fArr3 = a;
+        float f = fArr3[1];
+        if (f > 0.1f && f <= 0.95f) {
+            if (f <= 0.5f) {
+                fArr3[1] = Utilities.i(f + 0.2f, 1.0f, 0.0f);
+            } else if (f > 0.8f) {
+                fArr3[1] = Utilities.i(f - 0.4f, 1.0f, 0.0f);
+            }
+        }
+        return Color.HSVToColor(a);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override // sue, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return new xue(this.s);
-    }
-
-    @Override // qpd
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 1;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        return ny6.m("[", this.s.toString(), "]");
+    public static int[] b(Bitmap bitmap, boolean z) {
+        return new int[]{a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.1f)), z), a(bitmap.getPixel(bitmap.getWidth() / 2, (int) (bitmap.getHeight() * 0.9f)), z)};
     }
 }

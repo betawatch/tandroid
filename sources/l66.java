@@ -1,28 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class l66 extends xsc {
-    public final Object b;
-    public boolean c;
+import org.telegram.ui.LanguageSelectActivity;
 
-    public l66(Object obj) {
-        super((byte) 0);
-        this.b = obj;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l66 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LanguageSelectActivity b;
+
+    public /* synthetic */ l66(LanguageSelectActivity languageSelectActivity, byte b) {
+        this.a = b;
+        this.b = languageSelectActivity;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.c) {
-            wd5.o();
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        LanguageSelectActivity languageSelectActivity = this.b;
+        switch (b) {
+            case 0:
+                languageSelectActivity.l0();
+                break;
+            case 1:
+                languageSelectActivity.a.f();
+                break;
+            default:
+                languageSelectActivity.h0();
+                break;
         }
-        this.c = true;
-        return this.b;
     }
 }

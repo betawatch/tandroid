@@ -1,29 +1,30 @@
 // default package
 
-import android.view.View;
+import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class so0 implements wd, i68, y85 {
-    public final /* synthetic */ jz0 a;
+public final /* synthetic */ class so0 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Comparator b;
 
-    public /* synthetic */ so0(jz0 jz0Var) {
-        this.a = jz0Var;
+    public /* synthetic */ so0(Comparator comparator, byte b) {
+        this.a = b;
+        this.b = comparator;
     }
 
-    @Override // i68
-    public final cod J0(View view, cod codVar) {
-        return this.a.U(codVar);
-    }
-
-    @Override // y85
-    public final int h() {
-        return j6c.u0(j6c.b5, this.a.K0);
-    }
-
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        this.a.dismiss();
-        y65.b1(false, null);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        Comparator comparator = this.b;
+        switch (b) {
+            case 0:
+                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
+            case 1:
+                return comparator.compare(((TLRPC.TL_help_country) obj).default_name, ((TLRPC.TL_help_country) obj2).default_name);
+            default:
+                return comparator.compare(((u03) obj).a, ((u03) obj2).a);
+        }
     }
 }

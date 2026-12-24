@@ -1,18 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class q0e {
-    public static final cv3 a = new cv3("COMPLETING_ALREADY", (byte) 3);
-    public static final cv3 b = new cv3("COMPLETING_WAITING_CHILDREN", (byte) 3);
-    public static final cv3 c = new cv3("COMPLETING_RETRY", (byte) 3);
-    public static final cv3 d = new cv3("TOO_LATE_TO_CANCEL", (byte) 3);
-    public static final cv3 e = new cv3("SEALED", (byte) 3);
-    public static final k84 f = new k84(false);
-    public static final k84 g = new k84(true);
+public final class q0e extends d1e {
+    public final transient d1e r;
 
-    public static final Object a(Object obj) {
-        p06 p06Var = obj instanceof p06 ? (p06) obj : null;
-        return p06Var != null ? p06Var.a : obj;
+    public q0e(d1e d1eVar) {
+        super((byte) 4);
+        this.r = d1eVar;
+    }
+
+    @Override // d1e, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        d1e d1eVar = this.r;
+        ujf.a(i, d1eVar.size());
+        return d1eVar.get((d1eVar.size() - 1) - i);
+    }
+
+    @Override // d1e, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
+        }
+        return -1;
+    }
+
+    @Override // d1e, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // d1e
+    public final d1e y() {
+        return this.r;
+    }
+
+    @Override // d1e, java.util.List
+    /* renamed from: z */
+    public final d1e subList(int i, int i2) {
+        d1e d1eVar = this.r;
+        ujf.b(i, i2, d1eVar.size());
+        return d1eVar.subList(d1eVar.size() - i2, d1eVar.size() - i).y();
     }
 }

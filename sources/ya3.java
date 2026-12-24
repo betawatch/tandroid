@@ -1,115 +1,168 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Build;
-import java.io.File;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ya3 extends gyb implements xz4 {
+public final class ya3 extends lsb implements ow4 {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ Object c;
+    public byte b;
+    public /* synthetic */ boolean c;
+    public final /* synthetic */ eb3 d;
+    public final /* synthetic */ int e;
+    public Object f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ya3(Object obj, v03 v03Var, byte b) {
-        super(1, v03Var);
+    public /* synthetic */ ya3(eb3 eb3Var, int i, nz2 nz2Var, byte b) {
+        super(2, nz2Var);
         this.a = b;
-        this.c = obj;
+        this.d = eb3Var;
+        this.e = i;
     }
 
-    @Override // jh0
-    public final v03 create(v03 v03Var) {
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
         byte b = this.a;
-        Object obj = this.c;
+        int i = this.e;
+        eb3 eb3Var = this.d;
         switch (b) {
             case 0:
-                return new ya3((u0b) obj, v03Var, (byte) 0);
+                ya3 ya3Var = new ya3(eb3Var, i, nz2Var, (byte) 0);
+                ya3Var.c = ((Boolean) obj).booleanValue();
+                return ya3Var;
             default:
-                return new ya3((lc3) obj, v03Var, (byte) 1);
+                ya3 ya3Var2 = new ya3(eb3Var, i, nz2Var, (byte) 1);
+                ya3Var2.c = ((Boolean) obj).booleanValue();
+                return ya3Var2;
         }
     }
 
-    @Override // xz4
-    public final Object invoke(Object obj) {
+    @Override // ow4
+    public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        fsc fscVar = fsc.a;
-        v03 v03Var = (v03) obj;
+        emc emcVar = emc.a;
+        Boolean bool = (Boolean) obj;
+        bool.booleanValue();
+        nz2 nz2Var = (nz2) obj2;
         switch (b) {
         }
-        return ((ya3) create(v03Var)).invokeSuspend(fscVar);
+        return ((ya3) create(bool, nz2Var)).invokeSuspend(emcVar);
     }
 
-    @Override // jh0
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0064  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0069  */
+    /* JADX WARN: Type inference failed for: r0v1, types: [byte] */
+    /* JADX WARN: Type inference failed for: r0v19 */
+    /* JADX WARN: Type inference failed for: r0v20 */
+    /* JADX WARN: Type inference failed for: r0v4 */
+    /* JADX WARN: Type inference failed for: r0v7 */
+    @Override // yg0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final Object invokeSuspend(Object obj) {
+        Throwable th;
+        acb acbVar;
+        boolean z;
+        boolean z2;
+        Object obj2;
         byte b = this.a;
-        Object obj2 = this.c;
-        r13 r13Var = r13.a;
+        int i = this.e;
+        j03 j03Var = j03.a;
+        eb3 eb3Var = this.d;
         switch (b) {
             case 0:
-                boolean z = this.b;
-                fsc fscVar = fsc.a;
-                if (z) {
-                    if (z) {
-                        wjf.b(obj);
-                        return fscVar;
+                boolean z3 = this.b;
+                try {
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (z3 != 0) {
+                        ky5 c = eb3Var.c();
+                        this.f = th;
+                        this.c = z3;
+                        this.b = (byte) 2;
+                        Object b2 = c.b(this);
+                        if (b2 == j03Var) {
+                            return j03Var;
+                        }
+                        obj = b2;
+                        th = th;
+                        z3 = z3;
                     }
-                    wzb.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
                 }
-                wjf.b(obj);
-                u0b u0bVar = (u0b) obj2;
-                this.b = true;
-                SharedPreferences.Editor edit = ((SharedPreferences) u0bVar.e.getValue()).edit();
-                LinkedHashSet linkedHashSet = u0bVar.f;
-                if (linkedHashSet == null) {
-                    edit.clear();
+                if (z3 == 0) {
+                    icf.b(obj);
+                    boolean z4 = this.c;
+                    this.c = z4;
+                    this.b = (byte) 1;
+                    obj = eb3Var.h(z4, this);
+                    z3 = z4;
+                    if (obj == j03Var) {
+                        return j03Var;
+                    }
                 } else {
-                    Iterator it = linkedHashSet.iterator();
-                    while (it.hasNext()) {
-                        edit.remove((String) it.next());
+                    if (z3 != 1) {
+                        if (z3 != 2) {
+                            cub.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        boolean z5 = this.c;
+                        th = (Throwable) this.f;
+                        icf.b(obj);
+                        z3 = z5;
+                        i = ((Number) obj).intValue();
+                        th = th;
+                        acbVar = new zf9(i, th);
+                        z = z3;
+                        return new z78(acbVar, Boolean.valueOf(z));
                     }
+                    boolean z6 = this.c;
+                    icf.b(obj);
+                    z3 = z6;
                 }
-                if (!edit.commit()) {
-                    nn6.o("Unable to delete migrated keys from SharedPreferences.");
-                    return null;
-                }
-                if (((SharedPreferences) u0bVar.e.getValue()).getAll().isEmpty()) {
-                    Context context = u0bVar.c;
-                    String str = u0bVar.d;
-                    if (Build.VERSION.SDK_INT >= 24) {
-                        s0b.a(context, str);
-                    } else {
-                        File file = new File(new File(context.getApplicationInfo().dataDir, "shared_prefs"), str.concat(".xml"));
-                        File file2 = new File(file.getPath() + ".bak");
-                        file.delete();
-                        file2.delete();
-                    }
-                }
-                if (linkedHashSet != null) {
-                    linkedHashSet.clear();
-                }
-                if (fscVar == r13Var) {
-                    return r13Var;
-                }
-                return fscVar;
+                acbVar = (acb) obj;
+                z = z3;
+                return new z78(acbVar, Boolean.valueOf(z));
             default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    wjf.b(obj);
-                    this.b = true;
-                    Object invoke = ((lc3) obj2).invoke(this);
-                    return invoke == r13Var ? r13Var : invoke;
+                byte b3 = this.b;
+                if (b3 == 0) {
+                    icf.b(obj);
+                    z2 = this.c;
+                    this.c = z2;
+                    this.b = (byte) 1;
+                    obj = ((ch4) eb3Var.j.getValue()).a(new na3(3, (nz2) null), this);
+                    if (obj == j03Var) {
+                        return j03Var;
+                    }
+                } else {
+                    if (b3 != 1) {
+                        if (b3 != 2) {
+                            cub.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        obj2 = this.f;
+                        icf.b(obj);
+                        i = ((Number) obj).intValue();
+                        obj = obj2;
+                        return new a93(obj == null ? obj.hashCode() : 0, i, obj);
+                    }
+                    z2 = this.c;
+                    icf.b(obj);
                 }
                 if (z2) {
-                    wjf.b(obj);
-                    return obj;
+                    ky5 c2 = eb3Var.c();
+                    this.f = obj;
+                    this.b = (byte) 2;
+                    Object b4 = c2.b(this);
+                    if (b4 == j03Var) {
+                        return j03Var;
+                    }
+                    Object obj3 = obj;
+                    obj = b4;
+                    obj2 = obj3;
+                    i = ((Number) obj).intValue();
+                    obj = obj2;
                 }
-                wzb.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
+                return new a93(obj == null ? obj.hashCode() : 0, i, obj);
         }
     }
 }

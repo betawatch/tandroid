@@ -1,40 +1,28 @@
 // default package
 
-import android.content.Context;
-import java.util.HashSet;
-import org.telegram.ui.f0;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class x6c extends b11 implements c6c {
-    public int e;
-    public final /* synthetic */ f0 f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x6c(f0 f0Var, Context context) {
-        super(context);
-        this.f = f0Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class x6c extends y6c {
+    @Override // y6c
+    /* renamed from: B */
+    public final y6c s() {
+        super.s();
+        this.m = new pz();
+        return this;
     }
 
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(j6c.Ej));
+    @Override // y6c, j16
+    public final /* bridge */ /* synthetic */ j16 s() {
+        s();
+        return this;
     }
 
-    @Override // c6c
-    public final void updateColors() {
-        a11 a11Var = this.d;
-        if (a11Var != null) {
-            try {
-                int v0 = j6c.v0(null, j6c.Ej, false);
-                if (v0 != this.e) {
-                    this.e = v0;
-                    a11Var.setOuterColor(v0);
-                    a11Var.invalidate();
-                }
-            } catch (Exception e) {
-                pj4.g(e, true);
-            }
+    @Override // j16
+    public final String toString() {
+        pz pzVar = this.m;
+        if (pzVar == null || pzVar.a <= 0) {
+            return "<" + z() + ">";
         }
+        return "<" + z() + " " + this.m.toString() + ">";
     }
 }

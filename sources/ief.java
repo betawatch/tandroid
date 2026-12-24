@@ -1,15 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ief {
-    public final k5f a;
-    public final n6f b;
-    public final idf c;
+public final class ief implements m08 {
+    public static final ief a = new ief();
 
-    public /* synthetic */ ief(r2e r2eVar) {
-        this.a = (k5f) r2eVar.b;
-        this.b = (n6f) r2eVar.c;
-        this.c = (idf) r2eVar.d;
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

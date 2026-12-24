@@ -1,36 +1,42 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gc6 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class gc6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ oc6 b;
 
-    public /* synthetic */ gc6(LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ gc6(oc6 oc6Var, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = oc6Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        byte b2 = 0;
-        LaunchActivity launchActivity = this.b;
+        oc6 oc6Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.G1;
-                launchActivity.A1 = false;
+                o8 o8Var = oc6Var.s;
+                if (o8Var != null) {
+                    o8Var.d(true);
+                }
+                oc6Var.r.a();
                 break;
             case 1:
-                String str2 = LaunchActivity.G1;
-                cm.g3(new sb6(launchActivity, (byte) 3), 30000L);
+                oc6Var.g();
+                break;
+            case 2:
+                o8 o8Var2 = oc6Var.s;
+                if (o8Var2 != null) {
+                    o8Var2.d(true);
+                }
+                oc6Var.d();
                 break;
             default:
-                String str3 = LaunchActivity.G1;
-                cm.g3(new sb6(launchActivity, b2), 30000L);
+                oc6Var.r.f();
                 break;
         }
     }

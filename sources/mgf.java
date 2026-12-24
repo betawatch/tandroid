@@ -1,41 +1,23 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
-import android.os.Build;
-import android.os.Bundle;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class mgf {
-    public static Intent a(Context context, ComponentName componentName) {
-        String b = b(context, componentName);
-        if (b == null) {
-            return null;
+public final class mgf {
+    public final Float a;
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        ComponentName componentName2 = new ComponentName(componentName.getPackageName(), b);
-        return b(context, componentName2) == null ? Intent.makeMainActivity(componentName2) : new Intent().setComponent(componentName2);
+        if (obj instanceof mgf) {
+            return o9f.a(null, null) && o9f.a(this.a, ((mgf) obj).a) && o9f.a(null, null);
+        }
+        return false;
     }
 
-    public static String b(Context context, ComponentName componentName) {
-        String string;
-        PackageManager packageManager = context.getPackageManager();
-        int i = Build.VERSION.SDK_INT;
-        ActivityInfo activityInfo = packageManager.getActivityInfo(componentName, i >= 29 ? 269222528 : i >= 24 ? 787072 : 640);
-        String str = activityInfo.parentActivityName;
-        if (str != null) {
-            return str;
-        }
-        Bundle bundle = activityInfo.metaData;
-        if (bundle == null || (string = bundle.getString("android.support.PARENT_ACTIVITY")) == null) {
-            return null;
-        }
-        if (string.charAt(0) != '.') {
-            return string;
-        }
-        return context.getPackageName() + string;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

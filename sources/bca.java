@@ -1,286 +1,214 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import java.util.ArrayList;
-import java.util.Timer;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class bca extends an9 {
-    public boolean H;
-    public int I;
-    public int J;
-    public ArrayList K;
-    public ArrayList L;
-    public String M;
-    public int N;
-    public Context c;
-    public ArrayList d;
-    public ArrayList e;
-    public ica f;
-    public cu6 h;
-    public Timer n;
-    public boolean r;
-    public boolean s;
-    public boolean w;
-    public boolean x;
-    public long y;
+public final /* synthetic */ class bca implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    @Override // an9
-    public final boolean D(co9 co9Var) {
-        int i = co9Var.f;
-        return i == 0 || i == 2 || i == 3;
+    public /* synthetic */ bca(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final Object E(int i) {
-        int size = this.d.size();
-        int size2 = this.L.size();
-        ica icaVar = this.f;
-        int size3 = icaVar.e.size();
-        ArrayList arrayList = icaVar.j;
-        int size4 = arrayList.size();
-        if (i >= 0 && i < size) {
-            return this.d.get(i);
-        }
-        int i2 = i - size;
-        if (size2 > 0) {
-            if (i2 == 0) {
-                return null;
-            }
-            if (i2 > 0 && i2 <= size2) {
-                return this.L.get(i2 - 1);
-            }
-            i2 -= size2 + 1;
-        }
-        if (i2 >= 0 && i2 < size4) {
-            return arrayList.get(i2);
-        }
-        int i3 = i2 - size4;
-        if (i3 <= 0 || i3 > size3) {
-            return null;
-        }
-        return icaVar.e.get(i3 - 1);
-    }
-
-    public abstract void F();
-
-    public final void G(String str) {
-        try {
-            Timer timer = this.n;
-            if (timer != null) {
-                timer.cancel();
-            }
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
-        this.d.clear();
-        this.L.clear();
-        this.e.clear();
-        if (this.r) {
-            this.f.g(null, true, false, this.s, this.w, this.y, this.x, 0, 0);
-        }
-        f();
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        Timer timer2 = new Timer();
-        this.n = timer2;
-        timer2.schedule(new e23(this, str, (byte) 3), 200L, 300L);
-    }
-
-    @Override // gn9
-    public final int b() {
-        ica icaVar = this.f;
-        this.N = -1;
-        int size = this.d.size();
-        if (!this.L.isEmpty()) {
-            this.N = size;
-            size += this.L.size() + 1;
-        }
-        int size2 = icaVar.e.size();
-        if (size2 != 0) {
-            size += size2 + 1;
-        }
-        int size3 = icaVar.j.size();
-        return size3 != 0 ? size + size3 : size;
-    }
-
-    @Override // gn9
-    public final int d(int i) {
-        Object E = E(i);
-        if (E == null) {
-            return 1;
-        }
-        return E instanceof String ? "section".equals((String) E) ? 1 : 2 : E instanceof dz2 ? 3 : 0;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:66:0x019f  */
-    /* JADX WARN: Removed duplicated region for block: B:69:0x01b5  */
-    @Override // gn9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(co9 co9Var, int i) {
-        long j;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        g5b g5bVar;
         boolean z;
-        String str;
-        CharSequence charSequence;
-        CharSequence charSequence2;
-        int B1;
-        int i2 = co9Var.f;
-        View view = co9Var.a;
-        if (i2 != 0) {
-            if (i2 == 1) {
-                og5 og5Var = (og5) view;
-                if (i == this.N) {
-                    og5Var.setText(on6.M0(2131748792, null));
-                    return;
-                } else if (E(i) == null) {
-                    og5Var.setText(on6.M0(2131749237, null));
-                    return;
-                } else {
-                    og5Var.setText(on6.M0(2131746889, null));
-                    return;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                fca fcaVar = (fca) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fcaVar.M = floatValue;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = fcaVar.w;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(floatValue);
+                d1c d1cVar = actionBarPopupWindow$ActionBarPopupWindowLayout.M;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(a73.g.getInterpolation(fcaVar.M));
+                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
+                for (int i = 0; i < itemsCount; i++) {
+                    float s = bm.s(fcaVar.M, i, itemsCount, 4.0f);
+                    d1cVar.getChildAt(i).setTranslationY((1.0f - s) * bm.M(-12.0f));
+                    d1cVar.getChildAt(i).setAlpha(s);
                 }
-            }
-            if (i2 != 2) {
-                if (i2 == 3) {
-                    dz2 dz2Var = (dz2) E(i);
-                    ((cb9) view).x(dz2Var, null, gz2.m(0, dz2Var.i, dz2Var.j), cyb.i(new StringBuilder("+"), (String) dz2Var.g.get(0), om8.g()), false, false);
-                    return;
+                break;
+            case 1:
+                ((xda) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 2:
+                oea oeaVar = (oea) obj;
+                oeaVar.r = ((Float) oeaVar.x.getAnimatedValue()).floatValue();
+                oeaVar.invalidate();
+                break;
+            case 3:
+                dfa dfaVar = (dfa) obj;
+                dfaVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dfaVar.e.setTranslationY(((-dfaVar.d) + dfaVar.getMeasuredHeight()) - dfaVar.w);
+                break;
+            case 4:
+                bja bjaVar = (bja) obj;
+                bjaVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bjaVar.invalidate();
+                break;
+            case 5:
+                ((bna) obj).l0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 6:
+                xoa xoaVar = (xoa) obj;
+                tpa tpaVar = xoaVar.b;
+                tpaVar.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tpaVar.i1.invalidate();
+                xoaVar.invalidate();
+                break;
+            case 7:
+                ((zw3) obj).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 8:
+                kua kuaVar = (kua) obj;
+                kuaVar.Z0(kuaVar.getTabProgress());
+                break;
+            case 9:
+                ((gta) obj).h.invalidate();
+                break;
+            case 10:
+                nua nuaVar = (nua) obj;
+                nuaVar.j0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nuaVar.invalidate();
+                break;
+            case 11:
+                oxa oxaVar = (oxa) obj;
+                oxaVar.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oxaVar.invalidate();
+                break;
+            case 12:
+                tya tyaVar = (tya) obj;
+                ColorMatrix colorMatrix = new ColorMatrix();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tyaVar.w = floatValue2;
+                colorMatrix.setSaturation(floatValue2);
+                if (p0c.I.o()) {
+                    bm.h(colorMatrix, (1.0f - tyaVar.w) * (-0.3f));
                 }
-                return;
-            }
-            String str2 = (String) E(i);
-            b3c b3cVar = (b3c) view;
-            b3cVar.g(-1, j6c.i6);
-            b3cVar.k(on6.a0(null, null, 2131754445, om8.g().f("+" + str2)), false);
-            return;
+                tyaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                break;
+            case 13:
+                o6b o6bVar = (o6b) obj;
+                o6bVar.Z2.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o6bVar.O1();
+                break;
+            case 14:
+                ((n5b) obj).h.invalidate();
+                break;
+            case 15:
+                h5b h5bVar = (h5b) obj;
+                h5bVar.getClass();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h5bVar.F = floatValue3;
+                if (floatValue3 >= 0.8f && (g5bVar = h5bVar.I) != null && (z = g5bVar.l) && z) {
+                    g5bVar.l = false;
+                    g5bVar.b();
+                }
+                h5bVar.invalidate();
+                break;
+            case 16:
+                ((v6b) obj).a.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 17:
+                d7b d7bVar = (d7b) obj;
+                d7bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d7bVar.invalidate();
+                break;
+            case 18:
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bj2 bj2Var = ((tab) obj).c;
+                bj2Var.setScaleX(floatValue4);
+                bj2Var.setScaleY(floatValue4);
+                break;
+            case 19:
+                tbb tbbVar = (tbb) obj;
+                tbbVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tbbVar.invalidate();
+                break;
+            case 20:
+                zcb zcbVar = (zcb) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zcbVar.e.setAlpha(1.0f - floatValue5);
+                xg0 xg0Var = zcbVar.b;
+                xg0Var.A0.f = floatValue5;
+                zcbVar.c.invalidate();
+                xg0Var.invalidate();
+                break;
+            case 21:
+                ((neb) obj).L1(valueAnimator);
+                break;
+            case 22:
+                teb tebVar = (teb) obj;
+                tebVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tebVar.a();
+                break;
+            case 23:
+                gfb gfbVar = (gfb) obj;
+                gfbVar.getClass();
+                gfbVar.S = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 24:
+                xgb xgbVar = (xgb) obj;
+                xgbVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xgbVar.invalidate();
+                break;
+            case 25:
+                lp9 lp9Var = (lp9) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ArrayList arrayList = (ArrayList) lp9Var.d;
+                bib bibVar = (bib) arrayList.get(lp9Var.c);
+                bibVar.n = floatValue6;
+                bibVar.invalidate();
+                int i2 = lp9Var.b;
+                if (i2 != -1) {
+                    bib bibVar2 = (bib) arrayList.get(i2);
+                    bibVar2.n = 1.0f - floatValue6;
+                    bibVar2.invalidate();
+                    break;
+                }
+                break;
+            case 26:
+                ajb ajbVar = (ajb) obj;
+                ajbVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ajbVar.invalidate();
+                ajbVar.requestLayout();
+                ajbVar.L.requestLayout();
+                break;
+            case 27:
+                pkb pkbVar = (pkb) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                pkbVar.E = floatValue7;
+                u1 u1Var = pkbVar.c;
+                u1Var.setAlpha(floatValue7);
+                u1Var.setScaleX(bm.V1(0.9f, 1.0f, pkbVar.E));
+                u1Var.setScaleY(bm.V1(0.9f, 1.0f, pkbVar.E));
+                pkbVar.b.invalidate();
+                break;
+            case 28:
+                blb blbVar = (blb) obj;
+                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                blbVar.r = floatValue8;
+                cqc cqcVar = blbVar.y;
+                if (cqcVar != null) {
+                    cqcVar.a(Float.valueOf(Utilities.i(floatValue8, 1.0f, -1.0f)));
+                }
+                blbVar.a.invalidate();
+                break;
+            default:
+                ((vlb) obj).y.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-        TLObject tLObject = (TLObject) E(i);
-        if (tLObject != null) {
-            if (tLObject instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) tLObject;
-                str = muc.p(user);
-                if (str != null && this.M != null && !str.toLowerCase().contains(this.M.toLowerCase()) && user.usernames != null) {
-                    for (int i3 = 0; i3 < user.usernames.size(); i3++) {
-                        TLRPC.TL_username tL_username = user.usernames.get(i3);
-                        if (tL_username != null && tL_username.active && tL_username.username.toLowerCase().contains(this.M.toLowerCase())) {
-                            str = tL_username.username;
-                        }
-                    }
-                }
-                j = user.id;
-                z = user.self;
-            } else if (tLObject instanceof TLRPC.Chat) {
-                TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                str = dg2.K(chat, false);
-                j = chat.id;
-                z = false;
-            } else {
-                j = 0;
-                z = false;
-                str = null;
-            }
-            if (i >= this.d.size()) {
-                if (i <= this.d.size() || str == null) {
-                    charSequence = null;
-                    charSequence2 = null;
-                } else {
-                    String str3 = this.f.c;
-                    if (str3 != null && str3.startsWith("@")) {
-                        str3 = str3.substring(1);
-                    }
-                    try {
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                        spannableStringBuilder.append("@");
-                        spannableStringBuilder.append((CharSequence) str);
-                        if (str3 != null && (B1 = cm.B1(str, str3)) != -1) {
-                            int length = str3.length();
-                            if (B1 == 0) {
-                                length++;
-                            } else {
-                                B1++;
-                            }
-                            spannableStringBuilder.setSpan(new bw4(j6c.k6, null), B1, length + B1, 33);
-                        }
-                        charSequence2 = spannableStringBuilder;
-                    } catch (Exception e) {
-                        pj4.g(e, true);
-                        charSequence = null;
-                        charSequence2 = str;
-                    }
-                }
-                cb9 cb9Var = (cb9) view;
-                if (z) {
-                }
-                cb9Var.x(tLObject, null, charSequence, charSequence2, false, z);
-                cb9Var.w(this.h.h(j) >= 0, false);
-            }
-            charSequence = (CharSequence) this.e.get(i);
-            if (charSequence == null || str == null || str.length() <= 0 || !charSequence.toString().startsWith("@".concat(str))) {
-                charSequence2 = null;
-                cb9 cb9Var2 = (cb9) view;
-                if (z) {
-                    charSequence = on6.M0(2131745505, null);
-                }
-                cb9Var2.x(tLObject, null, charSequence, charSequence2, false, z);
-                cb9Var2.w(this.h.h(j) >= 0, false);
-            }
-            charSequence2 = charSequence;
-            charSequence = null;
-            cb9 cb9Var22 = (cb9) view;
-            if (z) {
-            }
-            cb9Var22.x(tLObject, null, charSequence, charSequence2, false, z);
-            cb9Var22.w(this.h.h(j) >= 0, false);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        cb9 cb9Var;
-        View view;
-        Context context = this.c;
-        if (i == 0) {
-            cb9 cb9Var2 = new cb9(context, null);
-            cb9Var2.Q0 = true;
-            cb9Var2.I0 = true;
-            cb9Var = cb9Var2;
-        } else if (i == 1) {
-            og5 og5Var = new og5(26, null, context);
-            og5Var.setNoBackground(true);
-            cb9Var = og5Var;
-        } else {
-            if (i != 3) {
-                if (i == 4) {
-                    view = new q92(context, (byte) 23);
-                    view.setId(9);
-                    view.setTag(-33024);
-                } else if (i != 5) {
-                    view = new b3c(16, context, false);
-                } else {
-                    js4 js4Var = new js4(context, null);
-                    js4Var.setIsSingleCell(true);
-                    js4Var.setViewType(29);
-                    m7c.h(j6c.X5, null, js4Var);
-                    cb9Var = js4Var;
-                }
-                return new lm9(view);
-            }
-            cb9 cb9Var3 = new cb9(context, null);
-            cb9Var3.Q0 = true;
-            cb9Var3.I0 = true;
-            cb9Var = cb9Var3;
-        }
-        view = cb9Var;
-        return new lm9(view);
     }
 }

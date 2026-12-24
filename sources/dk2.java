@@ -1,7 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface dk2 {
-    void e();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class dk2 extends h2 {
+    public static final /* synthetic */ gm3 e;
+
+    static {
+        pb4 pb4Var = new pb4(dk2.class, "ChunkOffsetBox.java");
+        e = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
+    }
+
+    public final String toString() {
+        yja b = pb4.b(e, this, this);
+        ym9.a().getClass();
+        ym9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        fcb fcbVar = (fcb) this;
+        xr1.s(pb4.b(fcb.h, fcbVar, fcbVar));
+        return nu9.l(sb, fcbVar.f.length, "]");
+    }
 }

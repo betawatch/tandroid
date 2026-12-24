@@ -1,7 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.view.CollapsibleActionView;
+import android.view.View;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface v97 {
-    void f(u87 u87Var, int i);
+public final class v97 extends FrameLayout implements wn2 {
+    public final CollapsibleActionView a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public v97(View view) {
+        super(view.getContext());
+        this.a = (CollapsibleActionView) view;
+        addView(view);
+    }
+
+    @Override // wn2
+    public final void onActionViewCollapsed() {
+        this.a.onActionViewCollapsed();
+    }
+
+    @Override // wn2
+    public final void onActionViewExpanded() {
+        this.a.onActionViewExpanded();
+    }
 }

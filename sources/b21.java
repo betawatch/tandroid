@@ -1,43 +1,64 @@
 // default package
 
-import java.util.Iterator;
-import org.webrtc.VideoFrame;
-import org.webrtc.VideoSink;
-import org.webrtc.VideoSource;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class b21 implements VideoSink {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class b21 {
+    public static final List a = Arrays.asList(new z11(), new u11(), new w11(), new y11(), new v11(), new x11());
 
-    public /* synthetic */ b21(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public float a() {
+        return 0.85f;
     }
 
-    @Override // org.webrtc.VideoSink
-    public final void onFrame(VideoFrame videoFrame) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                c21 c21Var = (c21) obj;
-                VideoSink incomingVideoSink = c21Var.v.a.getIncomingVideoSink(c21Var.a);
-                if (incomingVideoSink != null) {
-                    incomingVideoSink.onFrame(videoFrame);
-                    break;
-                }
-                break;
-            case 1:
-                Iterator it = ((e8a) obj).a.iterator();
-                while (it.hasNext()) {
-                    ((VideoSink) it.next()).onFrame(videoFrame);
-                }
-                break;
-            default:
-                ((VideoSource) obj).lambda$setVideoProcessor$3(videoFrame);
-                break;
+    public int b() {
+        return -16777216;
+    }
+
+    public float c() {
+        return 0.25f;
+    }
+
+    public int d() {
+        return R.raw.photo_arrow;
+    }
+
+    public float e() {
+        return 1.0f;
+    }
+
+    public float f() {
+        return 0.4f;
+    }
+
+    public float g() {
+        return 1.0f;
+    }
+
+    public String h(int i) {
+        if (i == 0) {
+            return "blitWithMask";
         }
+        if (i == 1) {
+            return "compositeWithMask";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
+    }
+
+    public float i() {
+        return 1.0f;
+    }
+
+    public float j() {
+        return 0.15f;
+    }
+
+    public int k() {
+        return R.drawable.paint_radial_brush;
     }
 }

@@ -1,38 +1,128 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ne8 extends me8 {
-    public final /* synthetic */ oe8 n0;
+public final class ne8 extends FrameLayout {
+    public int E;
+    public int F;
+    public xd8 G;
+    public qm0 H;
+    public qm0 I;
+    public boolean J;
+    private Path K;
+    public int L;
+    public final cv a;
+    public final cc6 b;
+    public final js c;
+    public int d;
+    public final gn e;
+    public final ArrayList f;
+    public zd8 h;
+    public final RectF n;
+    public final RectF r;
+    public final RectF s;
+    public final Paint w;
+    public final Paint x;
+    public int y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ne8(oe8 oe8Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n0 = oe8Var;
+    public ne8(Context context, k0c k0cVar) {
+        super(context);
+        this.f = new ArrayList();
+        this.n = new RectF();
+        this.r = new RectF();
+        this.s = new RectF();
+        this.w = new Paint(1);
+        this.x = new Paint(1);
+        this.K = new Path();
+        this.L = TLObject.FLAG_31;
+        cv cvVar = new cv(this, context, k0cVar, (byte) 28);
+        this.a = cvVar;
+        cvVar.setClipToPadding(false);
+        cvVar.setClipChildren(false);
+        cvVar.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+        cvVar.setOverScrollMode(2);
+        cvVar.setHorizontalScrollBarEnabled(false);
+        cvVar.setItemAnimator(null);
+        cc6 cc6Var = new cc6(0, false);
+        this.b = cc6Var;
+        cvVar.setLayoutManager(cc6Var);
+        js jsVar = new js(this, (byte) 6);
+        this.c = jsVar;
+        cvVar.setAdapter(jsVar);
+        cvVar.setOnItemClickListener(new wk4(this, (byte) 18));
+        addView(cvVar, n6f.e(-1, -1, xw7.D1));
+        setHorizontalScrollBarEnabled(false);
+        setClipToPadding(false);
+        setClipChildren(false);
+        this.e = new gn(cvVar, 0L, 320L, a73.h);
     }
 
-    @Override // me8
-    public final void h(float f) {
-        LaunchActivity launchActivity = LaunchActivity.L1;
-        if (launchActivity == null) {
-            return;
+    public final void a(int i, boolean z) {
+        int i2 = this.d;
+        this.d = i;
+        if (!z) {
+            this.e.f(true, i);
         }
-        tw3 tw3Var = launchActivity.B0;
-        tw3Var.setScaleX(cm.U1(1.0f, 1.25f, f));
-        tw3Var.setScaleY(cm.U1(1.0f, 1.25f, f));
+        b(i2);
+        if (i != i2) {
+            b(i);
+        }
+        ArrayList arrayList = this.f;
+        boolean isEmpty = arrayList.isEmpty();
+        cv cvVar = this.a;
+        if (!isEmpty) {
+            int j = Utilities.j(i, arrayList.size() - 1, 0);
+            if (z) {
+                cvVar.E0(j);
+            } else {
+                cvVar.B0(j);
+            }
+        }
+        cvVar.invalidate();
     }
 
-    @Override // me8
-    public final void j() {
-        super/*android.app.Dialog*/.dismiss();
-        LaunchActivity launchActivity = LaunchActivity.L1;
-        if (launchActivity == null) {
-            return;
+    public final void b(int i) {
+        View m = this.b.m(i);
+        if (m instanceof TextView) {
+            ((TextView) m).setTextColor(i == this.d ? this.F : this.E);
+            m.invalidate();
         }
-        tw3 tw3Var = launchActivity.B0;
-        tw3Var.setScaleX(1.0f);
-        tw3Var.setScaleY(1.0f);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        eu3.g(this.H, 0, 0, getWidth(), getHeight());
+        eu3.g(this.I, 0, 0, getWidth(), getHeight());
+        (this.J ? this.I : this.H).draw(canvas);
+        canvas.save();
+        canvas.clipPath(this.K);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        int M = bm.M(3.0f);
+        this.K.rewind();
+        float f = M;
+        this.K.addRoundRect(f, f, i - M, i2 - M, bm.M(18.0f) - M, bm.M(18.0f) - M, Path.Direction.CW);
     }
 }

@@ -1,176 +1,90 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ag7 extends ug5 {
-    public final /* synthetic */ byte S;
-    public final /* synthetic */ KeyEvent.Callback T;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ag7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pk7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ag7(KeyEvent.Callback callback, byte b) {
-        super(true);
-        this.S = b;
-        this.T = callback;
+    public /* synthetic */ ag7(pk7 pk7Var, long j, int i, boolean z, int i2, int i3, byte b) {
+        this.a = b;
+        this.b = pk7Var;
+        this.c = j;
+        this.d = i;
+        this.e = z;
+        this.f = i2;
+        this.h = i3;
     }
 
-    @Override // ug5
-    public final boolean A1(View view) {
-        switch (this.S) {
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0068  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        boolean z;
+        int i;
+        switch (this.a) {
             case 0:
-                if (view instanceof bf2) {
-                    break;
-                }
-                break;
-            case 1:
+                bm.g3(new ag7(this.b, this.c, this.d, this.e, this.f, this.h, (byte) 1));
                 break;
             default:
-                if (view instanceof bf2) {
-                    break;
-                }
-                break;
-        }
-        return !((bf2) view).getMessageObject().T3();
-    }
-
-    @Override // tg5, ug6, nn9
-    public final void a0(bl2 bl2Var, zn9 zn9Var) {
-        switch (this.S) {
-            case 1:
-                boolean z = g31.a;
-                try {
-                    super.a0(bl2Var, zn9Var);
-                    break;
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                    cm.f3(new vf7(this, (byte) 1));
-                    return;
-                }
-            default:
-                super.a0(bl2Var, zn9Var);
-                break;
-        }
-    }
-
-    @Override // ug6, nn9
-    public final int j(zn9 zn9Var) {
-        switch (this.S) {
-            case 2:
-                return A0(zn9Var);
-            default:
-                return super.j(zn9Var);
-        }
-    }
-
-    @Override // tg5, ug6, nn9
-    public final int k(zn9 zn9Var) {
-        switch (this.S) {
-            case 2:
-                return B0(zn9Var);
-            default:
-                return super.k(zn9Var);
-        }
-    }
-
-    @Override // tg5, ug6, nn9
-    public final int l(zn9 zn9Var) {
-        switch (this.S) {
-            case 2:
-                return C0(zn9Var);
-            default:
-                return super.l(zn9Var);
-        }
-    }
-
-    @Override // tg5, ug6, nn9
-    public final boolean x0() {
-        switch (this.S) {
-            case 0:
-                return false;
-            case 1:
-            default:
-                return super.x0();
-            case 2:
-                return true;
-        }
-    }
-
-    @Override // ug5
-    public final boolean z1(int i) {
-        mg7 d;
-        byte b;
-        byte b2;
-        byte b3;
-        byte b4 = this.S;
-        KeyEvent.Callback callback = this.T;
-        switch (b4) {
-            case 0:
-                zb8 zb8Var = (zb8) callback;
-                ArrayList arrayList = zb8Var.x0;
-                int size = (arrayList.size() - 1) - i;
-                pg7 pg7Var = zb8Var.y0;
-                if (pg7Var != null && size >= 0 && size < arrayList.size() && (d = pg7Var.d((ug7) arrayList.get(size))) != null && d.a != d.b && (b = d.c) == d.d && b != 0) {
-                    int size2 = pg7Var.e.size();
-                    for (int i2 = 0; i2 < size2; i2++) {
-                        mg7 mg7Var = (mg7) pg7Var.e.get(i2);
-                        if (mg7Var != d) {
-                            byte b5 = mg7Var.c;
-                            byte b6 = d.c;
-                            if (b5 <= b6 && mg7Var.d >= b6) {
-                                break;
+                pk7 pk7Var = this.b;
+                vy7 notificationsController = pk7Var.getNotificationsController();
+                long j = this.c;
+                notificationsController.L(null, j, this.d, 0, this.e);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) pk7Var.T.f(j);
+                if (dialog != null) {
+                    int i2 = dialog.unread_count;
+                    int i3 = this.f;
+                    if (i3 != 0) {
+                        int i4 = dialog.top_message;
+                        int i5 = this.h;
+                        if (i5 > i4) {
+                            int max = Math.max(i2 - i3, 0);
+                            dialog.unread_count = max;
+                            if (i5 != Integer.MAX_VALUE && max > (i = i5 - dialog.top_message)) {
+                                dialog.unread_count = i;
                             }
-                        }
-                    }
-                }
-                break;
-            case 1:
-                ph7 ph7Var = (ph7) callback;
-                ug7 ug7Var = (ug7) ph7Var.r.f.get(i);
-                pg7 c = ph7Var.c(ug7Var);
-                if (c != null) {
-                    ArrayList arrayList2 = c.e;
-                    mg7 d2 = c.d(ug7Var);
-                    if (d2.a != d2.b && (b2 = d2.c) == d2.d && b2 != 0) {
-                        int size3 = arrayList2.size();
-                        for (int i3 = 0; i3 < size3; i3++) {
-                            mg7 mg7Var2 = (mg7) arrayList2.get(i3);
-                            if (mg7Var2 != d2) {
-                                byte b7 = mg7Var2.c;
-                                byte b8 = d2.c;
-                                if (b7 <= b8 && mg7Var2.d >= b8) {
-                                    break;
+                            z = dialog.unread_mark;
+                            if (z) {
+                                dialog.unread_mark = false;
+                                pk7Var.getMessagesStorage().K1(dialog.id, false);
+                            }
+                            if ((i2 == 0 || z) && dialog.unread_count == 0) {
+                                pk7Var.r2(j, 0L, null);
+                                if (pk7Var.l0()) {
+                                    pk7Var.k5(null);
+                                    pk7Var.getNotificationCenter().k(3, new Object[0]);
                                 }
                             }
+                            pk7Var.getNotificationCenter().k(2, 256);
                         }
                     }
-                }
-                break;
-            default:
-                ui7 ui7Var = (ui7) callback;
-                ug7 ug7Var2 = (ug7) ui7Var.Q.get((A() - 1) - i);
-                pg7 j = ui7Var.j(ug7Var2);
-                if (j != null) {
-                    ArrayList arrayList3 = j.e;
-                    mg7 d3 = j.d(ug7Var2);
-                    if (d3.a != d3.b && (b3 = d3.c) == d3.d && b3 != 0) {
-                        int size4 = arrayList3.size();
-                        for (int i4 = 0; i4 < size4; i4++) {
-                            mg7 mg7Var3 = (mg7) arrayList3.get(i4);
-                            if (mg7Var3 != d3) {
-                                byte b9 = mg7Var3.c;
-                                byte b10 = d3.c;
-                                if (b9 <= b10 && mg7Var3.d >= b10) {
-                                    break;
-                                }
-                            }
-                        }
+                    dialog.unread_count = 0;
+                    z = dialog.unread_mark;
+                    if (z) {
                     }
+                    if (i2 == 0) {
+                    }
+                    pk7Var.r2(j, 0L, null);
+                    if (pk7Var.l0()) {
+                    }
+                    pk7Var.getNotificationCenter().k(2, 256);
                 }
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j, 0);
+                pk7Var.getNotificationsController().J(longSparseIntArray);
                 break;
         }
-        return false;
     }
 }

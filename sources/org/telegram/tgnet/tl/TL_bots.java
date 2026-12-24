@@ -4,18 +4,15 @@ import android.graphics.Path;
 import java.util.ArrayList;
 import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_keyboard;
-import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public class TL_bots {
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static abstract class BotInfo extends TLObject {
         public botAppSettings app_settings;
         public ArrayList<TLRPC.BotCommand> commands = new ArrayList<>();
@@ -60,14 +57,14 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static abstract class BotMenuButton extends TLObject {
         public static BotMenuButton TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (BotMenuButton) TLObject.TLdeserialize(BotMenuButton.class, i != -944407322 ? i != 1113113093 ? i != 1966318984 ? null : new TL_botMenuButtonDefault() : new TL_botMenuButtonCommands() : new TL_botMenuButton(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class BotVerification extends TLObject {
         public static final int constructor = -147976487;
         public long bot_id;
@@ -94,7 +91,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static abstract class BotVerifierSettings extends TLObject {
         public static final int constructor = -1328716265;
         public boolean can_modify_custom_description;
@@ -118,7 +115,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botInfo extends BotInfo {
         public static final int constructor = 1300890265;
 
@@ -140,7 +137,7 @@ public class TL_bots {
                 this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new uzb((byte) 11), z);
+                this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -192,7 +189,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botInfoEmpty_layer48 extends TL_botInfo {
         public static final int constructor = -1154598962;
 
@@ -202,7 +199,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botInfo_layer131 extends TL_botInfo {
         public static final int constructor = -1729618630;
 
@@ -210,7 +207,7 @@ public class TL_bots {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt32(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new uzb((byte) 11), z);
+            this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
         }
 
         @Override // org.telegram.tgnet.tl.TL_bots.TL_botInfo, org.telegram.tgnet.TLObject
@@ -222,7 +219,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botInfo_layer139 extends BotInfo {
         public static final int constructor = 460632885;
 
@@ -230,7 +227,7 @@ public class TL_bots {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt64(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new uzb((byte) 11), z);
+            this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -242,7 +239,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botInfo_layer140 extends TL_botInfo {
         public static final int constructor = -468280483;
 
@@ -250,7 +247,7 @@ public class TL_bots {
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
             this.user_id = inputSerializedData.readInt64(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new uzb((byte) 11), z);
+            this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
             this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
         }
 
@@ -264,7 +261,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botInfo_layer185 extends TL_botInfo {
         public static final int constructor = -1892676777;
 
@@ -286,7 +283,7 @@ public class TL_bots {
                 this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new uzb((byte) 11), z);
+                this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -320,7 +317,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botInfo_layer192 extends TL_botInfo {
         public static final int constructor = -2109505932;
 
@@ -342,7 +339,7 @@ public class TL_bots {
                 this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new uzb((byte) 11), z);
+                this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -382,7 +379,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botInfo_layer195 extends TL_botInfo {
         public static final int constructor = 912290611;
 
@@ -404,7 +401,7 @@ public class TL_bots {
                 this.description_document = TLRPC.Document.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
             }
             if (TLObject.hasFlag(this.flags, 4)) {
-                this.commands = Vector.deserialize(inputSerializedData, new uzb((byte) 11), z);
+                this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
             }
             if (TLObject.hasFlag(this.flags, 8)) {
                 this.menu_button = BotMenuButton.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -450,7 +447,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botInfo_layer48 extends TL_botInfo {
         public static final int constructor = 164583517;
 
@@ -460,7 +457,7 @@ public class TL_bots {
             this.version = inputSerializedData.readInt32(z);
             inputSerializedData.readString(z);
             this.description = inputSerializedData.readString(z);
-            this.commands = Vector.deserialize(inputSerializedData, new uzb((byte) 11), z);
+            this.commands = Vector.deserialize(inputSerializedData, new aub((byte) 11), z);
         }
 
         @Override // org.telegram.tgnet.tl.TL_bots.TL_botInfo, org.telegram.tgnet.TLObject
@@ -474,7 +471,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botMenuButton extends BotMenuButton {
         public static final int constructor = -944407322;
         public String text;
@@ -494,7 +491,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botMenuButtonCommands extends BotMenuButton {
         public static final int constructor = 1113113093;
 
@@ -504,7 +501,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botMenuButtonDefault extends BotMenuButton {
         public static final int constructor = 1966318984;
 
@@ -514,8 +511,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    /* loaded from: classes3.dex */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botProfileWidget extends TLObject {
         public static final int constructor = 2082111522;
         public boolean background_query;
@@ -569,7 +565,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botVerifierSettings extends BotVerifierSettings {
         public static final int constructor = -1591021569;
 
@@ -601,7 +597,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_botVerifierSettings_layer229 extends TL_botVerifierSettings {
         public static final int constructor = -1328716265;
 
@@ -635,7 +631,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_updateBotMenuButton extends TLRPC.Update {
         public static final int constructor = 347625491;
         public long bot_id;
@@ -655,46 +651,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    /* loaded from: classes3.dex */
-    public static class addPreviewMedia extends TLObject {
-        public static final int constructor = 397326170;
-        public TLRPC.InputUser bot;
-        public String lang_code = "";
-        public TLRPC.InputMedia media;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return botPreviewMedia.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.lang_code);
-            this.media.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class allowSendMessage extends TLObject {
-        public static final int constructor = -248323089;
-        public TLRPC.InputUser bot;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Updates.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     /* loaded from: classes3.dex */
     public static class botAppSettings extends TLObject {
         public static final int constructor = -912582320;
@@ -717,7 +674,7 @@ public class TL_bots {
             if (TLObject.hasFlag(readInt32, 1)) {
                 byte[] readByteArray = inputSerializedData.readByteArray(z);
                 this.placeholder_path = readByteArray;
-                this.placeholder_svg_path = pyb.b(pyb.a(readByteArray));
+                this.placeholder_svg_path = usb.b(usb.a(readByteArray));
             }
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.background_color = inputSerializedData.readInt32(z);
@@ -755,7 +712,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class botPreviewMedia extends TLObject {
         public static final int constructor = 602479523;
         public int date;
@@ -779,7 +736,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class botVerification_layer229 extends BotVerification {
         public static final int constructor = -113453988;
 
@@ -802,92 +759,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    /* loaded from: classes3.dex */
-    public static class canSendMessage extends TLObject {
-        public static final int constructor = 324662502;
-        public TLRPC.InputUser bot;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    /* loaded from: classes3.dex */
-    public static class checkDownloadFileParams extends TLObject {
-        public static final int constructor = 1342666121;
-        public TLRPC.InputUser bot;
-        public String file_name;
-        public String url;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.file_name);
-            outputSerializedData.writeString(this.url);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class deletePreviewMedia extends TLObject {
-        public static final int constructor = 755054003;
-        public TLRPC.InputUser bot;
-        public String lang_code = "";
-        public ArrayList<TLRPC.InputMedia> media = new ArrayList<>();
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.lang_code);
-            Vector.serialize(outputSerializedData, this.media);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    /* loaded from: classes3.dex */
-    public static class editPreviewMedia extends TLObject {
-        public static final int constructor = -2061148049;
-        public TLRPC.InputUser bot;
-        public String lang_code = "";
-        public TLRPC.InputMedia media;
-        public TLRPC.InputMedia new_media;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return botPreviewMedia.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.lang_code);
-            this.media.serializeToStream(outputSerializedData);
-            this.new_media.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class exportedBotToken extends TLObject {
         public static final int constructor = 1012971041;
         public String token;
@@ -908,156 +780,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class getAdminedBots extends TLObject {
-        public static final int constructor = -1334764157;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new gzb((byte) 5));
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class getBotInfo extends TLObject {
-        public static final int constructor = -589753091;
-        public TLRPC.InputUser bot;
-        public int flags;
-        public String lang_code;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return BotInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.flags);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.bot.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.lang_code);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class getBotMenuButton extends TLObject {
-        public static final int constructor = -1671369944;
-        public TLRPC.InputUser user_id;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return BotMenuButton.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.user_id.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class getBotRecommendations extends TLObject {
-        public static final int constructor = -1581840363;
-        public TLRPC.InputUser bot;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Users.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class getPopularAppBots extends TLObject {
-        public static final int constructor = -1034878574;
-        public int limit;
-        public String offset;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return popularAppBots.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeString(this.offset);
-            outputSerializedData.writeInt32(this.limit);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class getPreviewInfo extends TLObject {
-        public static final int constructor = 1111143341;
-        public TLRPC.InputUser bot;
-        public String lang_code = "";
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return previewInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.lang_code);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class getPreviewMedias extends TLObject {
-        public static final int constructor = -1566222003;
-        public TLRPC.InputUser bot;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return Vector.TLDeserialize(inputSerializedData, i, z, new uzb((byte) 12));
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    /* loaded from: classes3.dex */
-    public static class invokeWebViewCustomMethod extends TLObject {
-        public static final int constructor = 142591463;
-        public TLRPC.InputUser bot;
-        public String custom_method;
-        public TLRPC.TL_dataJSON params;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.TL_dataJSON.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.custom_method);
-            this.params.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class popularAppBots extends TLObject {
         public static final int constructor = 428978491;
         public int flags;
@@ -1075,7 +798,7 @@ public class TL_bots {
             if (TLObject.hasFlag(readInt32, 1)) {
                 this.next_offset = inputSerializedData.readString(z);
             }
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb((byte) 16), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -1089,7 +812,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class previewInfo extends TLObject {
         public static final int constructor = 212278628;
         public ArrayList<botPreviewMedia> media = new ArrayList<>();
@@ -1101,7 +824,7 @@ public class TL_bots {
 
         @Override // org.telegram.tgnet.TLObject
         public void readParams(InputSerializedData inputSerializedData, boolean z) {
-            this.media = Vector.deserialize(inputSerializedData, new uzb((byte) 12), z);
+            this.media = Vector.deserialize(inputSerializedData, new aub((byte) 12), z);
             this.lang_codes = Vector.deserializeString(inputSerializedData, z);
         }
 
@@ -1113,47 +836,7 @@ public class TL_bots {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class reorderPreviewMedias extends TLObject {
-        public static final int constructor = -1238895702;
-        public TLRPC.InputUser bot;
-        public String lang_code = "";
-        public ArrayList<TLRPC.InputMedia> order = new ArrayList<>();
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.lang_code);
-            Vector.serialize(outputSerializedData, this.order);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class reorderUsernames extends TLObject {
-        public static final int constructor = -1760972350;
-        public TLRPC.InputUser bot;
-        public ArrayList<String> order = new ArrayList<>();
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            Vector.serializeString(outputSerializedData, this.order);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class requestedButton extends TLObject {
         public static final int constructor = -247743273;
         public String webapp_req_id;
@@ -1171,370 +854,6 @@ public class TL_bots {
         public void serializeToStream(OutputSerializedData outputSerializedData) {
             outputSerializedData.writeInt32(constructor);
             outputSerializedData.writeString(this.webapp_req_id);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class setBotInfo extends TLObject {
-        public static final int constructor = -1193502914;
-        public String about;
-        public TLRPC.InputUser bot;
-        public String description;
-        public TLRPC.InputDocument description_document;
-        public TLRPC.InputPhoto description_photo;
-        public int flags;
-        public String lang_code;
-        public String name;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.flags);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.bot.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.lang_code);
-            if (TLObject.hasFlag(this.flags, 8)) {
-                outputSerializedData.writeString(this.name);
-            }
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeString(this.about);
-            }
-            if (TLObject.hasFlag(this.flags, 2)) {
-                outputSerializedData.writeString(this.description);
-            }
-            if (TLObject.hasFlag(this.flags, 16)) {
-                this.description_photo.serializeToStream(outputSerializedData);
-            }
-            if (TLObject.hasFlag(this.flags, 32)) {
-                this.description_document.serializeToStream(outputSerializedData);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class setBotMenuButton extends TLObject {
-        public static final int constructor = 1157944655;
-        public BotMenuButton button;
-        public TLRPC.InputUser user_id;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.user_id.serializeToStream(outputSerializedData);
-            this.button.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class toggleUserEmojiStatusPermission extends TLObject {
-        public static final int constructor = 115237778;
-        public TLRPC.InputUser bot;
-        public boolean enabled;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeBool(this.enabled);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class toggleUsername extends TLObject {
-        public static final int constructor = 87861619;
-        public boolean active;
-        public TLRPC.InputUser bot;
-        public String username;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.username);
-            outputSerializedData.writeBool(this.active);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class updateStarRefProgram extends TLObject {
-        public static final int constructor = 2005621427;
-        public TLRPC.InputUser bot;
-        public int commission_permille;
-        public int duration_months;
-        public int flags;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_payments.starRefProgram.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.flags);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt32(this.commission_permille);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.duration_months);
-            }
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class TL_bots_addUsername extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = 889307274;
-        public TLRPC.InputUser bot;
-        public String username;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.username);
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class TL_bots_removeUsername extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -956033923;
-        public TLRPC.InputUser bot;
-        public String username;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.username);
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class checkUsername extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -2014174821;
-        public String username;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeString(this.username);
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class createBot extends TLMethod<TLRPC.User> {
-        public static final int constructor = -441352405;
-        public int flags;
-        public TLRPC.InputUser manager_id;
-        public String name;
-        public String username;
-        public boolean via_deeplink;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.via_deeplink);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            outputSerializedData.writeString(this.name);
-            outputSerializedData.writeString(this.username);
-            this.manager_id.serializeToStream(outputSerializedData);
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TLRPC.User deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.User.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class editProfileWidgetChatData extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -54385831;
-        public String chat_data;
-        public TLRPC.InputUser user_id;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.user_id.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.chat_data);
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class editProfileWidgetData extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = 905942386;
-        public int cache_time;
-        public int flags;
-        public String public_data;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt32(this.flags);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                outputSerializedData.writeInt32(this.cache_time);
-            }
-            outputSerializedData.writeString(this.public_data);
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class exportBotToken extends TLMethod<exportedBotToken> {
-        public static final int constructor = 6533257;
-        public long bot_id;
-        public boolean revoke;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            outputSerializedData.writeInt64(this.bot_id);
-            outputSerializedData.writeBool(this.revoke);
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public exportedBotToken deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return exportedBotToken.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    /* loaded from: classes3.dex */
-    public static class getProfileWidgetPublicData extends TLMethod<TLRPC.messages_WidgetPublicData> {
-        public static final int constructor = 1923143539;
-        public TLRPC.InputUser bot;
-        public long hash;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeInt64(this.hash);
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TLRPC.messages_WidgetPublicData deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.messages_WidgetPublicData.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    /* loaded from: classes3.dex */
-    public static class getProfileWidgetQueryAnswer extends TLMethod<TLRPC.TL_messages_botWidgetQueryAnswer> {
-        public static final int constructor = -2055962508;
-        public TLRPC.InputUser bot;
-        public byte[] data;
-        public TLRPC.WidgetQueryType query_type;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            this.query_type.serializeToStream(outputSerializedData);
-            outputSerializedData.writeByteArray(this.data);
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TLRPC.TL_messages_botWidgetQueryAnswer deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.TL_messages_botWidgetQueryAnswer.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class getRequestedWebViewButton extends TLMethod<TL_keyboard.KeyboardButton> {
-        public static final int constructor = -1088047117;
-        public TLRPC.InputUser bot;
-        public String webapp_req_id;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.bot.serializeToStream(outputSerializedData);
-            outputSerializedData.writeString(this.webapp_req_id);
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TL_keyboard.KeyboardButton deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_keyboard.KeyboardButton.TLdeserialize(inputSerializedData, i, z);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class setCustomVerification extends TLMethod<TLRPC.Bool> {
-        public static final int constructor = -191600809;
-        public TLRPC.InputUser bot;
-        public TLRPC.TL_textWithEntities custom_description;
-        public boolean enabled;
-        public int flags;
-        public TLRPC.InputPeer peer;
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.bot != null);
-            this.flags = flag;
-            int flag2 = TLObject.setFlag(flag, 2, this.enabled);
-            this.flags = flag2;
-            int flag3 = TLObject.setFlag(flag2, 4, this.custom_description != null);
-            this.flags = flag3;
-            outputSerializedData.writeInt32(flag3);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.bot.serializeToStream(outputSerializedData);
-            }
-            this.peer.serializeToStream(outputSerializedData);
-            if (TLObject.hasFlag(this.flags, 4)) {
-                this.custom_description.serializeToStream(outputSerializedData);
-            }
-        }
-
-        @Override // org.telegram.tgnet.TLMethod
-        public TLRPC.Bool deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TLRPC.Bool.TLdeserialize(inputSerializedData, i, z);
         }
     }
 }

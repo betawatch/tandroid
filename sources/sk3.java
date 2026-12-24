@@ -1,34 +1,109 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.content.Context;
+import android.os.Bundle;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class sk3 implements Interpolator {
-    public final /* synthetic */ byte a;
+public final class sk3 extends ym3 {
+    public final /* synthetic */ nm3 c0;
+    public final /* synthetic */ om3 d0;
 
-    public /* synthetic */ sk3(byte b) {
-        this.a = b;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sk3(om3 om3Var, om3 om3Var2, Context context, int i, int i2, boolean z, ArrayList arrayList, int i3, TLRPC.RequestPeerType requestPeerType, nm3 nm3Var) {
+        super(om3Var2, context, i, i2, z, arrayList, i3, requestPeerType);
+        this.d0 = om3Var;
+        this.c0 = nm3Var;
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        switch (this.a) {
-            case 0:
-                if (f < 0.33f) {
-                    return (f / 0.33f) * 0.1f;
-                }
-                float f2 = f - 0.33f;
-                return f2 < 0.33f ? cyb.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
-            case 1:
-                return f * f * f * f * f;
-            case 2:
-            case 3:
-            default:
-                float f3 = f - 1.0f;
-                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
-            case 4:
-                return (float) Math.pow(f, 2.0d);
+    @Override // ym3
+    public final void K() {
+        this.d0.presentFragment(new bt());
+    }
+
+    @Override // ym3
+    public final void L() {
+        om3 om3Var = this.d0;
+        de deVar = new de(3, null, om3Var.getParentActivity());
+        TLRPC.RequestPeerType requestPeerType = om3Var.H;
+        if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
+            Bundle j = j47.j(0, "step");
+            Boolean bool = om3Var.H.has_username;
+            if (bool != null) {
+                j.putBoolean("forcePublic", bool.booleanValue());
+            }
+            pj1 pj1Var = new pj1(j);
+            pj1Var.u0 = new p((Object) om3Var, (Object) pj1Var, (Object) deVar, (byte) 8);
+            om3Var.presentFragment(pj1Var);
+            return;
         }
+        if (requestPeerType instanceof TLRPC.TL_requestPeerTypeChat) {
+            Bundle bundle = new Bundle();
+            Boolean bool2 = om3Var.H.bot_participant;
+            bundle.putLongArray("result", (bool2 == null || !bool2.booleanValue()) ? new long[]{om3Var.getUserConfig().e()} : new long[]{om3Var.getUserConfig().e(), om3Var.I});
+            Boolean bool3 = om3Var.H.forum;
+            bundle.putInt("chatType", (bool3 == null || !bool3.booleanValue()) ? 4 : 5);
+            bundle.putBoolean("canToggleTopics", false);
+            uj5 uj5Var = new uj5(bundle);
+            uj5Var.X = new kl3(om3Var, deVar);
+            om3Var.presentFragment(uj5Var);
+        }
+    }
+
+    @Override // ym3
+    public final void M(TLRPC.User user) {
+        int i;
+        i = ((e) this.d0).currentAccount;
+        pk7.u1(i).J3(null, user, null, 0, null, false, false);
+    }
+
+    @Override // ym3
+    public final boolean O() {
+        return this.d0.T0 == 0;
+    }
+
+    @Override // ym3, gi9
+    public final void f() {
+        b();
+        int i = nm3.M;
+        try {
+            super.f();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+        om3 om3Var = this.d0;
+        if (om3Var.T0 == 15) {
+            om3Var.k0.setVisibility(this.V ? 8 : 0);
+        }
+    }
+
+    @Override // ym3, ei3
+    public final void o(ii3 ii3Var) {
+        int i;
+        if (ii3Var.getMessage() != null) {
+            om3 om3Var = this.d0;
+            sbc sbcVar = om3Var.getMessagesController().j4;
+            long j = -ii3Var.getDialogId();
+            i = ((e) om3Var).currentAccount;
+            TLRPC.TL_forumTopic g = sbcVar.g(j, fc7.f2(i, ii3Var.getMessage().k, true, false));
+            if (g != null) {
+                if (om3Var.n2) {
+                    om3Var.k3(ii3Var.getDialogId(), g.id, false, null);
+                } else {
+                    ps4.m(om3Var, -ii3Var.getDialogId(), g, 0);
+                }
+            }
+        }
+    }
+
+    @Override // ym3, ei3
+    public final void v(ii3 ii3Var) {
+        nm3 nm3Var = this.c0;
+        nm3Var.a.getClass();
+        this.d0.E4(ii3Var, RecyclerView.U(ii3Var), 0.0f, nm3Var.d);
     }
 }

@@ -1,54 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class vre extends odf {
-    private static final vre zzf;
-    private static volatile dmf zzg;
-    private int zzc;
-    private int zzd;
-    private int zze;
+public final class vre implements m08 {
+    public static final vre a = new vre();
 
     static {
-        vre vreVar = new vre();
-        zzf = vreVar;
-        odf.g(vre.class, vreVar);
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)));
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [dmf, java.lang.Object] */
-    @Override // odf
-    public final Object d(int i) {
-        dmf dmfVar;
-        switch (mse.a[i - 1]) {
-            case 1:
-                return new vre();
-            case 2:
-                return new are(zzf);
-            case 3:
-                return new smf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
-            case 4:
-                return zzf;
-            case 5:
-                dmf dmfVar2 = zzg;
-                if (dmfVar2 != null) {
-                    return dmfVar2;
-                }
-                synchronized (vre.class) {
-                    dmf dmfVar3 = zzg;
-                    dmfVar = dmfVar3;
-                    if (dmfVar3 == null) {
-                        ?? jdfVar = new jdf();
-                        zzg = jdfVar;
-                        dmfVar = jdfVar;
-                    }
-                }
-                return dmfVar;
-            case 6:
-                return (byte) 1;
-            default:
-                hpd.a();
-            case 7:
-                return null;
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

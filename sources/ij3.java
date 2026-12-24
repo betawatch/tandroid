@@ -1,37 +1,35 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ij3 implements mj3 {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ij3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lj3 b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ TimeUnit f;
+    public final /* synthetic */ jj3 b;
 
-    public /* synthetic */ ij3(lj3 lj3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+    public /* synthetic */ ij3(jj3 jj3Var, byte b) {
         this.a = b;
-        this.b = lj3Var;
-        this.c = runnable;
-        this.d = j;
-        this.e = j2;
-        this.f = timeUnit;
+        this.b = jj3Var;
     }
 
-    @Override // mj3
-    public final ScheduledFuture b(uu6 uu6Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.c;
-        lj3 lj3Var = this.b;
+        jj3 jj3Var = this.b;
         switch (b) {
             case 0:
-                return lj3Var.b.scheduleAtFixedRate(new jj3(lj3Var, runnable, uu6Var, (byte) 0), this.d, this.e, this.f);
+                cl3 cl3Var = jj3Var.c0;
+                ValueAnimator valueAnimator = cl3Var.k0;
+                if (valueAnimator != null) {
+                    valueAnimator.start();
+                }
+                cl3Var.l0 = null;
+                break;
             default:
-                return lj3Var.b.scheduleWithFixedDelay(new jj3(lj3Var, runnable, uu6Var, (byte) 2), this.d, this.e, this.f);
+                jj3Var.x = false;
+                jj3Var.invalidate();
+                break;
         }
     }
 }

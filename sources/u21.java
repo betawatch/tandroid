@@ -1,102 +1,65 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
+import android.app.Dialog;
+import android.content.Context;
+import android.os.Build;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class u21 extends v21 {
-    public static final List c = Arrays.asList(new u21(2), new u21(3), new u21(4), new u21(1), new u21(0));
-    public final /* synthetic */ byte b;
+public final class u21 extends Dialog {
+    public final t21 a;
+    public final WindowManager.LayoutParams b;
 
-    public /* synthetic */ u21(byte b) {
-        this.b = b;
-    }
-
-    public static u21 o(int i) {
-        List list = c;
-        if (i >= 0 && i <= list.size()) {
-            return (u21) list.get(i);
+    public u21(Context context, a00 a00Var) {
+        super(context);
+        bm.T(getWindow());
+        t21 t21Var = new t21(this, context);
+        this.a = t21Var;
+        setContentView(t21Var, new ViewGroup.LayoutParams(-1, -1));
+        mh0 mh0Var = new mh0(this, (byte) 18);
+        WeakHashMap weakHashMap = cvc.a;
+        uuc.i(t21Var, mh0Var);
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 30) {
+            t21Var.setSystemUiVisibility(1792);
+        } else {
+            t21Var.setSystemUiVisibility(1280);
         }
-        wd5.k("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
-        return null;
-    }
-
-    @Override // v21
-    public final float a() {
-        return 1.0f;
-    }
-
-    @Override // v21
-    public final int d() {
-        switch (this.b) {
-            case 0:
-                return R.drawable.photo_arrowshape;
-            case 1:
-                return R.drawable.msg_msgbubble;
-            case 2:
-                return R.drawable.photo_circle;
-            case 3:
-                return R.drawable.photo_rectangle;
-            default:
-                return R.drawable.photo_star;
-        }
-    }
-
-    @Override // v21
-    public final String h(int i) {
-        if (i == 0 || i == 1) {
-            return "shape";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
-    }
-
-    public final int l() {
-        switch (this.b) {
-            case 0:
-                return R.drawable.photo_arrowshape;
-            case 1:
-                return R.drawable.msg_msgbubble2;
-            case 2:
-                return R.drawable.photo_circle_fill;
-            case 3:
-                return R.drawable.photo_rectangle_fill;
-            default:
-                return R.drawable.photo_star_fill;
+        t21Var.setTag(R.id.bulletin_delegate_tag, new dz(a00Var, (byte) 4));
+        try {
+            Window window = getWindow();
+            window.setWindowAnimations(R.style.DialogNoAnimation);
+            window.setBackgroundDrawable(null);
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            this.b = attributes;
+            attributes.width = -1;
+            attributes.height = -1;
+            attributes.gravity = 51;
+            attributes.dimAmount = 0.0f;
+            attributes.format = -3;
+            attributes.flags = ((attributes.flags & (-3)) | (-1946091240)) & (-1025);
+            if (i >= 28) {
+                attributes.layoutInDisplayCutoutMode = 1;
+            }
+            window.setAttributes(attributes);
+            bm.m3(this, bm.B(p0c.v0(null, p0c.U6, false)) > 0.721f);
+        } catch (Exception unused) {
         }
     }
 
-    public final String m() {
-        switch (this.b) {
-            case 0:
-                return on6.M0(2131747282, null);
-            case 1:
-                return on6.M0(2131747280, null);
-            case 2:
-                return on6.M0(2131747279, null);
-            case 3:
-                return on6.M0(2131747268, null);
-            default:
-                return on6.M0(2131747267, null);
-        }
+    public static t21 a(Context context) {
+        return new u21(context, null).a;
     }
 
-    public final int n() {
-        switch (this.b) {
-            case 0:
-                return 4;
-            case 1:
-                return 3;
-            case 2:
-                return 0;
-            case 3:
-                return 1;
-            default:
-                return 2;
+    @Override // android.app.Dialog
+    public final void show() {
+        if (bm.O1(getContext())) {
+            super.show();
         }
     }
 }

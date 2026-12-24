@@ -1,85 +1,94 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class cu0 implements en1 {
-    @Override // en1
-    public final e B() {
-        return null;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class cu0 extends EditTextBoldCursor {
+    public final /* synthetic */ byte N1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cu0(y6a y6aVar, Context context) {
+        super(context);
+        this.N1 = (byte) 5;
     }
 
-    @Override // en1
-    public final long a() {
-        return 0L;
+    @Override // ex3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 4:
+                return false;
+            default:
+                return super.dispatchTouchEvent(motionEvent);
+        }
     }
 
-    @Override // en1
-    public final long c() {
-        return 0L;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, ex3, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.N1) {
+            case 0:
+                super.onDetachedFromWindow();
+                bm.x1(this);
+                break;
+            case 1:
+                super.onDetachedFromWindow();
+                bm.x1(this);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
     }
 
-    @Override // en1
-    public final boolean e1(hn1 hn1Var, float f, float f2) {
-        return false;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.N1) {
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(64.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
-    @Override // en1
-    public final boolean i() {
-        return true;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.N1) {
+            case 2:
+                if (isEnabled()) {
+                    break;
+                }
+                break;
+            case 5:
+                if (isEnabled()) {
+                    motionEvent.getAction();
+                    break;
+                }
+                break;
+            case 6:
+                if (motionEvent.getAction() == 0 && !bm.I3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                break;
+            case 7:
+                if (motionEvent.getAction() == 0 && !bm.I3(this)) {
+                    clearFocus();
+                    requestFocus();
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // en1
-    public final void C(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // en1
-    public final void F0(hn1 hn1Var) {
-    }
-
-    @Override // en1
-    public final void N0(hn1 hn1Var) {
-    }
-
-    @Override // en1
-    public final void l(hn1 hn1Var) {
-    }
-
-    @Override // en1
-    public final void q(hn1 hn1Var) {
-    }
-
-    @Override // en1
-    public final void r0(long j) {
-    }
-
-    @Override // en1
-    public final void w0(hn1 hn1Var) {
-    }
-
-    @Override // en1
-    public final void L(hn1 hn1Var, int i) {
-    }
-
-    @Override // en1
-    public final void n(hn1 hn1Var, String str) {
-    }
-
-    @Override // en1
-    public final void V0(yc2 yc2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
-    }
-
-    @Override // en1
-    public final void c1(hn1 hn1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
-    }
-
-    @Override // en1
-    public final void o(hn1 hn1Var, int i, int i2) {
-    }
-
-    @Override // en1
-    public final void F(hn1 hn1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cu0(Context context, byte b) {
+        super(context);
+        this.N1 = b;
     }
 }

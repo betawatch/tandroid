@@ -1,27 +1,38 @@
 // default package
 
 import android.graphics.Canvas;
+import android.text.TextPaint;
 import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class nw8 {
-    public final ImageReceiver a = new ImageReceiver(null);
+public final class nw8 extends View implements h0c {
+    public TextPaint a;
+    public int b;
 
-    public void a(View view) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.o0(view);
-        imageReceiver.H();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        TextPaint textPaint = this.a;
+        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
+        pv8.d().f(-bm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - bm.M(1.5f), pv8.d().e());
+        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + textPaint.descent()) / 2.0f)), textPaint);
     }
 
-    public void b() {
-        this.a.J();
+    @Override // h0c
+    public final void updateColors() {
+        try {
+            this.a.setColor(p0c.v0(null, p0c.U6, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 
-    public void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.h0(0.0f, 0.0f, i, i2);
-        imageReceiver.g(canvas);
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

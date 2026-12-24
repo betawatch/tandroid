@@ -1,36 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class uyd extends yxd {
-    public final transient bzd r;
-    public final transient yyd s;
+public final class uyd implements m08 {
+    public static final uyd a = new uyd();
 
-    public uyd(bzd bzdVar, yyd yydVar) {
-        super((byte) 2);
-        this.r = bzdVar;
-        this.s = yydVar;
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.r.get(obj) != null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.s.listIterator(0);
-    }
-
-    @Override // qpd
-    public final int p(Object[] objArr) {
-        return this.s.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r.h;
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

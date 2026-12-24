@@ -1,37 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xlb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lmb b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
 
-    public /* synthetic */ xlb(lmb lmbVar, byte b) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class xlb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ wda c;
+
+    public /* synthetic */ xlb(wda wdaVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = lmbVar;
+        this.c = wdaVar;
+        this.b = arrayList;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        lmb lmbVar = this.b;
+        wda wdaVar = this.c;
+        ArrayList arrayList = this.b;
         switch (b) {
             case 0:
-                lmbVar.m1.f();
-                break;
-            case 1:
-                lmbVar.m1.f();
-                break;
-            case 2:
-                lmbVar.dismiss();
-                l47.d0(lmbVar.a).i2(lmbVar.getContext(), lmbVar.L1, 1, lmbVar.E1, false, false);
-                break;
-            case 3:
-                ep7.s1(lmbVar.a).I3("stickers", lmbVar.E1, 1, null);
+                for (int i = 0; i < arrayList.size(); i++) {
+                    wdaVar.removeView((View) arrayList.get(i));
+                }
+                wdaVar.getClass();
+                ylb ylbVar = (ylb) wdaVar.n;
+                wdaVar.h.clear();
+                wdaVar.b = null;
+                wdaVar.c = false;
+                ylbVar.b.setAllowDrawCursor(true);
+                mlb mlbVar = ylbVar.h;
+                if (mlbVar != null) {
+                    mlbVar.run();
+                }
+                if (ylbVar.M) {
+                    ylbVar.fullScroll(xw7.N1);
+                    ylbVar.M = false;
+                    break;
+                }
                 break;
             default:
-                lmbVar.dismiss();
-                l47.d0(lmbVar.a).i2(lmbVar.getContext(), lmbVar.L1, 1, lmbVar.E1, false, false);
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    wdaVar.removeView((View) arrayList.get(i2));
+                }
+                ArrayList arrayList2 = wdaVar.h;
+                ylb ylbVar2 = (ylb) wdaVar.n;
+                arrayList2.clear();
+                wdaVar.b = null;
+                wdaVar.c = false;
+                ylbVar2.b.setAllowDrawCursor(true);
+                mlb mlbVar2 = ylbVar2.h;
+                if (mlbVar2 != null) {
+                    mlbVar2.run();
+                }
+                if (ylbVar2.M) {
+                    ylbVar2.fullScroll(xw7.N1);
+                    ylbVar2.M = false;
+                    break;
+                }
                 break;
         }
     }

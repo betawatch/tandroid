@@ -1,6 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface hwc extends g94 {
+import android.view.View;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hwc implements qh9, rh9 {
+    public final /* synthetic */ nwc a;
+
+    public /* synthetic */ hwc(nwc nwcVar) {
+        this.a = nwcVar;
+    }
+
+    @Override // rh9
+    public final boolean e(int i, View view) {
+        wpc wpcVar = this.a.b;
+        if (wpcVar == null) {
+            return false;
+        }
+        return ((Boolean) wpcVar.i(Integer.valueOf(((lwc) view).a.a), view)).booleanValue();
+    }
+
+    @Override // qh9
+    public final void f(float f, float f2, int i, View view) {
+        nwc nwcVar = this.a;
+        mwc mwcVar = nwcVar.E;
+        if (mwcVar == null || mwcVar.b()) {
+            lwc lwcVar = (lwc) view;
+            if (i != nwcVar.G || nwcVar.E == null) {
+                wpc wpcVar = nwcVar.m0;
+                if (wpcVar == null || !((Boolean) wpcVar.i(Integer.valueOf(lwcVar.a.a), Integer.valueOf(i))).booleanValue()) {
+                    nwcVar.f(lwcVar.a.a, i);
+                }
+            }
+        }
+    }
+
+    @Override // qh9
+    public final boolean v(View view) {
+        return false;
+    }
+
+    @Override // qh9
+    public final void s(View view, float f, float f2) {
+    }
 }

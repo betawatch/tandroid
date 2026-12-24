@@ -1,29 +1,53 @@
 // default package
 
-import org.telegram.ui.StickersActivity;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class qlb extends qe3 {
+    public final /* synthetic */ vlb F;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qlb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ StickersActivity b;
-
-    public /* synthetic */ qlb(StickersActivity stickersActivity, byte b) {
-        this.a = b;
-        this.b = stickersActivity;
+    public qlb(vlb vlbVar) {
+        this.F = vlbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        StickersActivity stickersActivity = this.b;
-        switch (b) {
-            case 0:
-                stickersActivity.w0();
-                break;
-            default:
-                stickersActivity.n--;
-                break;
-        }
+    @Override // qe3
+    public final void M() {
+        vlb vlbVar = this.F;
+        bmb bmbVar = vlbVar.a0;
+        int i = bmb.T1;
+        bmbVar.b.invalidate();
+        vlbVar.e.invalidate();
+    }
+
+    @Override // qe3
+    public final void O() {
+        vlb vlbVar = this.F;
+        bmb bmbVar = vlbVar.a0;
+        int i = bmb.T1;
+        bmbVar.b.invalidate();
+        vlbVar.e.invalidate();
+    }
+
+    @Override // qe3
+    public final void P(cj9 cj9Var) {
+        vlb vlbVar = this.F;
+        bmb bmbVar = vlbVar.a0;
+        int i = bmb.T1;
+        bmbVar.b.invalidate();
+        vlbVar.e.invalidate();
+        vlbVar.f.invalidate();
+    }
+
+    @Override // qe3
+    public final void Q() {
+        vlb vlbVar = this.F;
+        bmb bmbVar = vlbVar.a0;
+        int i = bmb.T1;
+        bmbVar.b.invalidate();
+        vlbVar.e.invalidate();
+    }
+
+    @Override // vxa
+    public final boolean t(cj9 cj9Var) {
+        return true;
     }
 }

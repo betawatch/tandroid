@@ -1,36 +1,45 @@
 // default package
 
-import java.util.UUID;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wt2 implements vz4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class wt2 {
+    public static final SparseArray e = new SparseArray();
+    public static final ArrayList f = new ArrayList();
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final boolean d;
 
-    public /* synthetic */ wt2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    public wt2(int i, int i2) {
+        if (i == -2) {
+            this.d = true;
+            i = -1;
+        }
+        this.a = i;
+        Integer valueOf = Integer.valueOf(i);
+        this.b = i2;
+        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
     }
 
-    @Override // vz4
-    public final Object invoke() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((fu2) obj).reportFullyDrawn();
-                return null;
-            case 1:
-                ((cr4) obj).a.await();
-                return fsc.a;
-            default:
-                ((ewc) obj).getClass();
-                UUID randomUUID = UUID.randomUUID();
-                randomUUID.getClass();
-                String uuid = randomUUID.toString();
-                uuid.getClass();
-                return uuid;
+    public final void a() {
+        if (e.indexOfKey(this.c) >= 0) {
+            return;
         }
+        ArrayList arrayList = f;
+        if (arrayList.contains(Integer.valueOf(this.c))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(this.c));
+        Utilities.e.b(new pe2(this, (byte) 16));
+    }
+
+    public final int hashCode() {
+        return this.c;
     }
 }

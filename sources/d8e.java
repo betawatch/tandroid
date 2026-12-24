@@ -1,51 +1,19 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class d8e extends z5e {
-    public final transient mxd c;
-    public final transient Object[] d;
-    public final transient int e;
+public final class d8e implements m08 {
+    public static final d8e a = new d8e();
 
-    public d8e(mxd mxdVar, Object[] objArr, int i) {
-        this.c = mxdVar;
-        this.d = objArr;
-        this.e = i;
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.c.get(key))) {
-                return true;
-            }
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return false;
-    }
-
-    @Override // p4e
-    public final int f(Object[] objArr) {
-        return k().f(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return k().listIterator(0);
-    }
-
-    @Override // z5e
-    public final g5e n() {
-        return new w7e(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.e;
+        throw null;
     }
 }

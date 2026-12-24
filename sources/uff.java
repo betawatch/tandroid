@@ -1,21 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class uff {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+    public final swe a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    public /* synthetic */ uff(iff iffVar) {
-        this.a = iffVar.a;
-        this.b = iffVar.b;
-        this.c = iffVar.c;
-        this.d = iffVar.d;
-        this.e = iffVar.e;
-        this.f = iffVar.f;
+    public uff(swe sweVar, String str, Object[] objArr) {
+        this.a = sweVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i2);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            }
+        }
     }
 }

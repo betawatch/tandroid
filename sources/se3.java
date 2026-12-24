@@ -1,16 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class se3 {
-    public final bv8 a;
-    public final long b;
-    public final long c;
-    public long d;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.HashMap;
+import java.util.List;
 
-    public se3(bv8 bv8Var, long j, long j2) {
-        this.a = bv8Var;
-        this.b = j;
-        this.c = j2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class se3 implements ja6 {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
+
+    public se3(Object obj) {
+        this.a = (byte) 2;
+        this.b = obj;
+        xk2 xk2Var = xk2.c;
+        Class<?> cls = obj.getClass();
+        vk2 vk2Var = (vk2) xk2Var.a.get(cls);
+        this.c = vk2Var == null ? xk2Var.a(cls, null) : vk2Var;
+    }
+
+    @Override // ja6
+    public final void b(ma6 ma6Var, ca6 ca6Var) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                j04 j04Var = (j04) obj;
+                int i = re3.a[ca6Var.ordinal()];
+                if (i == 3) {
+                    (Build.VERSION.SDK_INT >= 28 ? au2.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new pw((byte) 7), 500L);
+                    j04Var.a.b(j04Var);
+                } else if (i == 7) {
+                    vi6.i("ON_ANY must not been send by anybody");
+                    break;
+                }
+                ja6 ja6Var = (ja6) obj2;
+                if (ja6Var != null) {
+                    ja6Var.b(ma6Var, ca6Var);
+                    break;
+                }
+                break;
+            case 1:
+                if (ca6Var == ca6.ON_START) {
+                    ((ea6) obj).b(this);
+                    ((op) obj2).g();
+                    break;
+                }
+                break;
+            default:
+                HashMap hashMap = ((vk2) obj2).a;
+                vk2.a((List) hashMap.get(ca6Var), ma6Var, ca6Var, obj);
+                vk2.a((List) hashMap.get(ca6.ON_ANY), ma6Var, ca6Var, obj);
+                break;
+        }
+    }
+
+    public /* synthetic */ se3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 }

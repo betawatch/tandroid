@@ -1,36 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class x63 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e63 b;
-    public final /* synthetic */ s35 c;
+import android.security.keystore.KeyGenParameterSpec;
+import javax.crypto.KeyGenerator;
 
-    public /* synthetic */ x63(e63 e63Var, s35 s35Var, byte b) {
-        this.a = b;
-        this.b = e63Var;
-        this.c = s35Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public abstract class x63 {
+    public static KeyGenParameterSpec a(KeyGenParameterSpec.Builder builder) {
+        return builder.build();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        e63 e63Var = this.b;
-        switch (b) {
-            case 0:
-                e63Var.b(obj);
-                break;
-            case 1:
-                if (obj == null) {
-                    obj = new r35("No provider data returned", (byte) 2);
-                }
-                e63Var.b(obj);
-                break;
-            default:
-                e63Var.b(obj);
-                break;
-        }
+    public static KeyGenParameterSpec.Builder b(String str, int i) {
+        return new KeyGenParameterSpec.Builder(str, i);
+    }
+
+    public static void c(KeyGenerator keyGenerator, KeyGenParameterSpec keyGenParameterSpec) {
+        keyGenerator.init(keyGenParameterSpec);
+    }
+
+    public static void d(KeyGenParameterSpec.Builder builder) {
+        builder.setBlockModes("CBC");
+    }
+
+    public static void e(KeyGenParameterSpec.Builder builder) {
+        builder.setEncryptionPaddings("PKCS7Padding");
     }
 }

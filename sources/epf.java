@@ -1,74 +1,38 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class epf {
-    public static xof a;
+public final class epf extends xxf {
+    private static final epf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private dmf zzg;
 
-    public static boolean a(int i, byte[] bArr) {
-        return ((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0;
+    static {
+        epf epfVar = new epf();
+        zzb = epfVar;
+        xxf.e(epf.class, epfVar);
     }
 
-    public static int b(byte[] bArr, int[] iArr) {
-        int i = 0;
-        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
-            int i2 = 271;
-            int i3 = 0;
-            while (i < 4) {
-                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
-                i++;
-                i2++;
-            }
-            int i4 = i2 + (i3 << 3);
-            int i5 = i4 + 1;
-            if (a(i4, bArr)) {
-                int i6 = i4 + 2;
-                if (a(i5, bArr)) {
-                    i5 = i6;
-                } else {
-                    int i7 = i4 + 3;
-                    if (a(i6, bArr)) {
-                        i7 = i4 + 8;
-                    }
-                    int i8 = i7 + 1;
-                    if (a(i7, bArr)) {
-                        i8 = i7 + 3;
-                    }
-                    i5 = i8 + 3;
-                }
-            }
-            if (a(i5, bArr) && iArr.length > 0) {
-                return iArr[iArr.length - 1];
-            }
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return -1;
-    }
-
-    public static void c(int i, byte[] bArr) {
-        int i2 = i / 8;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
-    }
-
-    public static long d(int i, ByteBuffer byteBuffer) {
-        long j = 0;
-        for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 8) | (byteBuffer.get() & 255);
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", gxf.n, "zzf", "zzg"});
         }
-        return j;
-    }
-
-    public static synchronized tnf e(hmf hmfVar) {
-        tnf tnfVar;
-        synchronized (epf.class) {
-            xof xofVar = a;
-            if (xofVar == null) {
-                xofVar = new xof((byte) 0);
-                a = xofVar;
-            }
-            tnfVar = (tnf) xofVar.c(hmfVar);
+        if (i2 == 3) {
+            return new epf();
         }
-        return tnfVar;
+        if (i2 == 4) {
+            return new xre(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

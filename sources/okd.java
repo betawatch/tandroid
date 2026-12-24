@@ -1,34 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import java.util.concurrent.locks.ReentrantLock;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class okd extends ep {
-    public final /* synthetic */ byte e;
+public final class okd extends yj9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ okd(String str, String str2, byte b) {
-        super(str, str2, (byte) 2);
-        this.e = b;
+    public /* synthetic */ okd(Object obj, Looper looper, byte b) {
+        super(looper, (byte) 1);
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // fp
-    public final boolean b() {
-        switch (this.e) {
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        switch (this.a) {
             case 0:
-                if (!super.b() || !pkd.a("MULTI_PROCESS")) {
-                    return false;
+                qkd qkdVar = (qkd) this.b;
+                int i = message.what;
+                if (i == 1) {
+                    ReentrantLock reentrantLock = qkdVar.b;
+                    reentrantLock.lock();
+                    try {
+                        if (qkdVar.f()) {
+                            qkdVar.j();
+                        }
+                        return;
+                    } finally {
+                        reentrantLock.unlock();
+                    }
                 }
-                boolean z = mkd.a;
-                if (pkd.b.b()) {
-                    return qkd.a.getStatics().isMultiProcessEnabled();
+                if (i == 2) {
+                    qkdVar.h();
+                    return;
                 }
-                nhc.i("This method is not supported by the current version of the framework and the current WebView APK");
-                return false;
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                sb.append("Unknown message id: ");
+                sb.append(i);
+                Log.w("GoogleApiClientImpl", sb.toString());
+                return;
             default:
-                if (pkd.a("MULTI_PROFILE")) {
-                    return super.b();
+                int i2 = message.what;
+                if (i2 != 1) {
+                    if (i2 == 2) {
+                        throw ((RuntimeException) message.obj);
+                    }
+                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
+                    sb2.append("Unknown message id: ");
+                    sb2.append(i2);
+                    Log.w("GACStateManager", sb2.toString());
+                    return;
                 }
-                return false;
+                ukd ukdVar = (ukd) message.obj;
+                vkd vkdVar = (vkd) this.b;
+                ukdVar.getClass();
+                vkdVar.a.lock();
+                try {
+                    if (vkdVar.m == ukdVar.a) {
+                        ukdVar.a();
+                    }
+                    return;
+                } finally {
+                    vkdVar.a.unlock();
+                }
         }
     }
 }

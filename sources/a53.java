@@ -1,15 +1,19 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.os.CancellationSignal;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class a53 {
-    public final Bundle a;
+public interface a53 {
+    boolean isAvailableOnDevice();
 
-    public a53(String str, Bundle bundle) {
-        str.getClass();
-        bundle.getClass();
-        this.a = bundle;
-    }
+    void onCreateCredential(Context context, q33 q33Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var);
+
+    void onGetCredential(Context context, vw8 vw8Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var);
+
+    void onGetCredential(Context context, xz4 xz4Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var);
+
+    void onPrepareCredential(xz4 xz4Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var);
 }

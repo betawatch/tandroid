@@ -1,6 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class h58 extends mh0 {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class h58 extends View {
+    public final Paint a;
+    public float b;
+
+    public h58(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(bm.M(2.0f));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.V1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.V1(-5.33f, -7.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.V1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.V1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.V1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.V1(-5.33f, 0.0f, this.b)), paint);
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
+    }
 }

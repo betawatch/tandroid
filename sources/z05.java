@@ -1,9 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface z05 {
-    void g(Throwable th);
+import android.graphics.drawable.ColorDrawable;
+import android.view.View;
 
-    void onSuccess(Object obj);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class z05 extends qe3 {
+    public final ColorDrawable F;
+    public final /* synthetic */ i15 G;
+
+    public z05(i15 i15Var) {
+        this.G = i15Var;
+        this.F = new ColorDrawable(i15Var.z1);
+    }
+
+    @Override // qe3, li9
+    public final void m() {
+        this.G.m1 = false;
+        super.m();
+    }
+
+    @Override // qe3, vxa
+    public final boolean r(cj9 cj9Var, mb9 mb9Var, int i, int i2, int i3, int i4) {
+        if (this.G.m1) {
+            v(cj9Var);
+            return false;
+        }
+        View view = cj9Var.a;
+        if (view instanceof f15) {
+            view.setBackground(this.F);
+            view.setTranslationZ(Math.abs(i4 - i2) / bm.M(44.0f));
+        }
+        return super.r(cj9Var, mb9Var, i, i2, i3, i4);
+    }
+
+    @Override // vxa
+    public final void x(cj9 cj9Var) {
+        cj9Var.a.setTranslationZ(0.0f);
+        cj9Var.a.setBackground(null);
+    }
 }

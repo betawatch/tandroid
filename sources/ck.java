@@ -1,7 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface ck {
-    void B(int i, int i2, boolean z);
+public class ck extends EditTextBoldCursor implements h0c {
+    public boolean N1;
+    public int O1;
+    public k0c P1;
+    public int Q1;
+
+    public final void B(int i, k0c k0cVar) {
+        this.N1 = true;
+        this.O1 = i;
+        this.P1 = k0cVar;
+        int u0 = p0c.u0(i, k0cVar);
+        this.Q1 = u0;
+        setCursorColor(u0);
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
+        if (this.N1) {
+            hashSet.add(Integer.valueOf(this.O1));
+        }
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        int u0;
+        try {
+            if (!this.N1 || (u0 = p0c.u0(this.O1, this.P1)) == this.Q1) {
+                return;
+            }
+            this.Q1 = u0;
+            setCursorColor(u0);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
 }

@@ -1,93 +1,39 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.io.File;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Dictation.DictationAsr;
-import org.telegram.ui.Dictation.DictationLid;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class us3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class us3 extends vh0 {
+    public zs3 d;
 
-    public /* synthetic */ us3(File file, byte b) {
-        this.a = b;
-        this.b = file;
+    @Override // vh0
+    public final gi9 a() {
+        zs3 zs3Var = new zs3(znc.t0, this.a);
+        this.d = zs3Var;
+        zs3Var.r = this;
+        return zs3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int c;
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-            case 0:
-                ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = ep7.e1();
-                boolean z = true;
-                long[] jArr = {0};
-                try {
-                    CountDownLatch e = ct3.e();
-                    if (e != null) {
-                        try {
-                            e.await(20000L, TimeUnit.MILLISECONDS);
-                        } catch (InterruptedException unused) {
-                        }
-                    }
-                    TLRPC.TL_transcriptionModel f = ct3.f(ct3.a(), "tinylid");
-                    if (f == null && !file.exists()) {
-                        pj4.b("Dictation: tinylid: not on the server");
-                    }
-                    if (ct3.i(f, file)) {
-                        pj4.b("Dictation: tinylid: a newer model on the server, updating");
-                    }
-                    c = ct3.c(f, file, true, new lz2(jArr, (byte) 26));
-                    if (c >= 0) {
-                        e1.edit().putLong("tinylid_checked", System.currentTimeMillis()).apply();
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    z = false;
-                }
-                if (c > 0) {
-                    DictationLid.e = true;
-                    DictationLid.g = true;
-                    try {
-                        DictationLid.a.execute(new us3(file, (byte) 2));
-                    } catch (Throwable th2) {
-                        th = th2;
-                        try {
-                            pj4.e("Dictation: tinylid: download failed", th);
-                            break;
-                        } finally {
-                            if (!z) {
-                                DictationLid.h = false;
-                            }
-                            DictationLid.f = false;
-                            DictationLid.h();
-                            DictationAsr.W("tinylid.bin");
-                        }
-                    }
-                    return;
-                }
-                return;
-            case 1:
-                DictationLid.g(file);
-                return;
-            case 2:
-                DictationLid.g(file);
-                DictationLid.h = false;
-                DictationLid.h();
-                return;
-            default:
-                OpusDred.lambda$loadDocument$10(file);
-                return;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        zs3 zs3Var = this.d;
+        Context context = getContext();
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ArrayList arrayList = zs3Var.f;
+        bt3 bt3Var = new bt3(context, zs3Var.c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            bt3Var.a((at3) arrayList.get(i4));
+            bt3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_31));
+            ((at3) arrayList.get(i4)).e = i3;
+            i3 += bt3Var.getMeasuredHeight();
         }
+        zs3Var.n = i3;
     }
 }

@@ -1,38 +1,34 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class y24 extends a6f {
-    public final /* synthetic */ ok a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class y24 extends yp {
+    public final /* synthetic */ n54 c;
 
-    public y24(ok okVar) {
-        this.a = okVar;
+    public y24(n54 n54Var) {
+        this.c = n54Var;
     }
 
-    @Override // a6f
-    public final void a(Throwable th) {
-        ((c34) this.a.b).d(th);
-    }
-
-    @Override // a6f
-    public final void b(zpa zpaVar) {
-        ok okVar = this.a;
-        okVar.c = zpaVar;
-        okVar.a = new yk2((zpa) okVar.c, new e4g((byte) 19), ((c34) okVar.b).h);
-        c34 c34Var = (c34) okVar.b;
-        ArrayList arrayList = new ArrayList();
-        c34Var.a.writeLock().lock();
-        try {
-            c34Var.c = (byte) 1;
-            arrayList.addAll(c34Var.b);
-            c34Var.b.clear();
-            c34Var.a.writeLock().unlock();
-            c34Var.d.post(new a34(arrayList, c34Var.c, null));
-        } catch (Throwable th) {
-            c34Var.a.writeLock().unlock();
-            throw th;
+    @Override // yp
+    public final int i(int i) {
+        n54 n54Var = this.c;
+        i54 i54Var = n54Var.A0;
+        gi9 adapter = n54Var.E0.getAdapter();
+        f54 f54Var = n54Var.z0;
+        if (adapter != f54Var) {
+            if (i == i54Var.y || !(i54Var.r.get(i) == null || (i54Var.r.get(i) instanceof TLRPC.Document))) {
+                return f54Var.d;
+            }
+            return 1;
         }
+        if (i == 0) {
+            return f54Var.d;
+        }
+        if (i == f54Var.s || !(f54Var.h.get(i) == null || (f54Var.h.get(i) instanceof TLRPC.Document))) {
+            return f54Var.d;
+        }
+        return 1;
     }
 }

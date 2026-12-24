@@ -1,56 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class vvf {
-    public static String a(t8f t8fVar) {
-        StringBuilder sb = new StringBuilder(t8fVar.g());
-        for (int i = 0; i < t8fVar.g(); i++) {
-            byte f = t8fVar.f(i);
-            if (f == 34) {
-                sb.append("\\\"");
-            } else if (f == 39) {
-                sb.append("\\'");
-            } else if (f != 92) {
-                switch (f) {
-                    case 7:
-                        sb.append("\\a");
-                        break;
-                    case 8:
-                        sb.append("\\b");
-                        break;
-                    case 9:
-                        sb.append("\\t");
-                        break;
-                    case 10:
-                        sb.append("\\n");
-                        break;
-                    case 11:
-                        sb.append("\\v");
-                        break;
-                    case 12:
-                        sb.append("\\f");
-                        break;
-                    case 13:
-                        sb.append("\\r");
-                        break;
-                    default:
-                        if (f < 32 || f > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((f >>> 6) & 3) + 48));
-                            sb.append((char) (((f >>> 3) & 7) + 48));
-                            sb.append((char) ((f & 7) + 48));
-                            break;
-                        } else {
-                            sb.append((char) f);
-                            break;
-                        }
-                        break;
+public abstract class vvf extends dsd implements Set {
+    public transient hqf f;
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
                 }
-            } else {
-                sb.append("\\\\");
+            } catch (ClassCastException | NullPointerException unused) {
             }
         }
-        return sb.toString();
+        return false;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
+        }
+        return i;
     }
 }

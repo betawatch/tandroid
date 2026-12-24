@@ -1,57 +1,25 @@
 // default package
 
-import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class qda extends rkb {
-    public final /* synthetic */ byte O;
-    public final /* synthetic */ io3 P;
+public final class qda extends ReplacementSpan {
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qda(io3 io3Var, Activity activity, js4 js4Var, byte b) {
-        super(activity, js4Var, 1, null);
-        this.O = b;
-        this.P = io3Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public qda(int i) {
+        this.a = i;
     }
 
-    @Override // rkb, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.O;
-        io3 io3Var = this.P;
-        switch (b) {
-            case 0:
-                if (io3Var.S0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            case 1:
-                if (io3Var.S0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            case 2:
-                if (io3Var.S0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            default:
-                if (io3Var.S0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return bm.M(this.a);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

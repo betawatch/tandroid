@@ -1,72 +1,160 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Typeface;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ScaleGestureDetector;
+import android.view.WindowManager;
 import android.widget.ImageView;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class c63 extends FrameLayout {
-    public final t3b a;
-    public final ImageView b;
-    public boolean c;
-    public byte d;
+public final class c63 implements ScaleGestureDetector.OnScaleGestureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public c63(int i, f6c f6cVar, Context context) {
-        super(context);
-        this.d = i;
-        t3b t3bVar = new t3b(context);
-        this.a = t3bVar;
-        t3bVar.setTextSize(16);
-        t3bVar.setGravity(on6.a0 ? 5 : 3);
-        int i2 = j6c.i6;
-        m7c.W(t3bVar, i2, f6cVar);
-        t3bVar.setTag(Integer.valueOf(i2));
-        addView(t3bVar);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView);
-        setWillNotDraw(false);
+    public /* synthetic */ c63(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c) {
-            canvas.drawLine(cm.M(this.d), getMeasuredHeight() - 1, cm.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), j6c.h0);
+    public final void b() {
+        tp4 tp4Var = (tp4) this.b;
+        WindowManager.LayoutParams layoutParams = tp4Var.f;
+        int i = (int) (tp4Var.i() * tp4Var.C);
+        layoutParams.width = i;
+        tp4Var.A = i;
+        wo8 wo8Var = tp4Var.b;
+        int X = wo8Var.X();
+        int n0 = wo8Var.n0();
+        float f = (X <= 0 || n0 <= 0) ? 0.5625f : n0 / X;
+        int j = (int) (((int) (tp4.j(f) * f)) * tp4Var.C);
+        layoutParams.height = j;
+        tp4Var.B = j;
+        tp4Var.v();
+        tp4Var.a.b.d();
+    }
+
+    @Override // android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScale(ScaleGestureDetector scaleGestureDetector) {
+        byte b = this.a;
+        byte b2 = 2;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                float scaleFactor = scaleGestureDetector.getScaleFactor();
+                if (Float.isNaN(scaleFactor) || Float.isInfinite(scaleFactor)) {
+                    return false;
+                }
+                r63 r63Var = ((d63) obj).b;
+                float focusX = scaleGestureDetector.getFocusX();
+                float focusY = scaleGestureDetector.getFocusY();
+                CropAreaView cropAreaView = r63Var.a;
+                ImageView imageView = r63Var.b;
+                if (r63Var.G) {
+                    return true;
+                }
+                float f = r63Var.M.e;
+                if (f * scaleFactor > 30.0f) {
+                    scaleFactor = 30.0f / f;
+                }
+                r63Var.M.f(scaleFactor, r63Var.M.b() * ((focusX - (imageView.getWidth() / 2)) / cropAreaView.getCropWidth()), r63Var.M.a() * (ho4.y((imageView.getHeight() - r63Var.E) - (!r63Var.r ? bm.m : 0), r63Var.F, 2.0f, focusY) / cropAreaView.getCropHeight()));
+                r63Var.r(false);
+                return true;
+            default:
+                tp4 tp4Var = (tp4) obj;
+                tp4Var.C = t7f.a(scaleGestureDetector.getScaleFactor() * tp4Var.C, 0.75f, tp4Var.D);
+                tp4Var.A = (int) (tp4Var.i() * tp4Var.C);
+                wo8 wo8Var = tp4Var.b;
+                int X = wo8Var.X();
+                int n0 = wo8Var.n0();
+                float f2 = (X <= 0 || n0 <= 0) ? 0.5625f : n0 / X;
+                tp4Var.B = (int) (((int) (tp4.j(f2) * f2)) * tp4Var.C);
+                bm.g3(new mn4(this, b2));
+                float n = scaleGestureDetector.getFocusX() >= ((float) bm.q.x) / 2.0f ? (r0 - tp4Var.A) - tp4.n() : tp4.n();
+                l1b l1bVar = tp4Var.G;
+                if (l1bVar.f) {
+                    l1bVar.m.i = n;
+                } else {
+                    l1bVar.b = tp4Var.E;
+                    l1bVar.c = true;
+                    l1bVar.m.i = n;
+                }
+                l1bVar.h();
+                float focusY2 = scaleGestureDetector.getFocusY();
+                float f3 = tp4Var.B;
+                float e = tp4.e(focusY2 - (f3 / 2.0f), f3);
+                l1b l1bVar2 = tp4Var.H;
+                if (l1bVar2.f) {
+                    l1bVar2.m.i = e;
+                } else {
+                    l1bVar2.b = tp4Var.F;
+                    l1bVar2.c = true;
+                    l1bVar2.m.i = e;
+                }
+                l1bVar2.h();
+                return true;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int M;
-        int i5 = i3 - i;
-        t3b t3bVar = this.a;
-        int textHeight = ((i4 - i2) - t3bVar.getTextHeight()) / 2;
-        boolean z2 = on6.a0;
-        ImageView imageView = this.b;
-        if (z2) {
-            M = (getMeasuredWidth() - t3bVar.getMeasuredWidth()) - cm.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
-        } else {
-            M = cm.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+    @Override // android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final boolean onScaleBegin(ScaleGestureDetector scaleGestureDetector) {
+        switch (this.a) {
+            default:
+                tp4 tp4Var = (tp4) this.b;
+                WindowManager.LayoutParams layoutParams = tp4Var.f;
+                wo8 wo8Var = tp4Var.b;
+                if (tp4Var.u) {
+                    tp4Var.u = false;
+                    tp4Var.R = false;
+                    wo8Var.V();
+                    bm.r(tp4Var.T);
+                }
+                tp4Var.v = true;
+                layoutParams.width = (int) (tp4Var.i() * tp4Var.D);
+                int X = wo8Var.X();
+                int n0 = wo8Var.n0();
+                float f = (X <= 0 || n0 <= 0) ? 0.5625f : n0 / X;
+                layoutParams.height = (int) (((int) (tp4.j(f) * f)) * tp4Var.D);
+                tp4Var.v();
+            case 0:
+                return true;
         }
-        t3bVar.layout(M, textHeight, t3bVar.getMeasuredWidth() + M, t3bVar.getMeasuredHeight() + textHeight);
-        int M2 = !on6.a0 ? (cm.M(this.d) - imageView.getMeasuredWidth()) / 2 : (i5 - imageView.getMeasuredWidth()) - cm.M(25.0f);
-        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        Typeface typeface = cm.a;
-        this.a.measure(wz8.f(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cm.M(20.0f), TLObject.FLAG_30));
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(cm.M(50.0f), TLObject.FLAG_30));
-        setMeasuredDimension(size, cm.M(50.0f));
+    @Override // android.view.ScaleGestureDetector.OnScaleGestureListener
+    public final void onScaleEnd(ScaleGestureDetector scaleGestureDetector) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                tp4 tp4Var = (tp4) this.b;
+                qp4 b = qp4.b(tp4Var.d);
+                b.a.edit().putFloat("scale_factor", tp4Var.C).apply();
+                if (!tp4Var.G.f && !tp4Var.H.f) {
+                    b();
+                    break;
+                } else {
+                    ArrayList arrayList = new ArrayList();
+                    op4 op4Var = new op4(this, arrayList);
+                    l1b l1bVar = tp4Var.G;
+                    if (l1bVar.f) {
+                        l1bVar.a(op4Var);
+                    } else {
+                        arrayList.add(l1bVar);
+                    }
+                    l1b l1bVar2 = tp4Var.H;
+                    if (!l1bVar2.f) {
+                        arrayList.add(l1bVar2);
+                        break;
+                    } else {
+                        l1bVar2.a(op4Var);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    private final void a(ScaleGestureDetector scaleGestureDetector) {
     }
 }

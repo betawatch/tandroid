@@ -1,46 +1,68 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.SpannableString;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i61 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+public final class i61 extends ReplacementSpan {
+    public final k0c a;
+    public final dxb c;
+    public final Runnable d;
+    public b61 e;
+    public Integer f;
+    public int n;
+    public final Paint b = new Paint(1);
+    public float h = 0.15f;
 
-    public /* synthetic */ i61(View view, byte b) {
-        this.a = b;
-        this.b = view;
+    public i61(String str, Runnable runnable, k0c k0cVar) {
+        this.a = k0cVar;
+        this.d = runnable;
+        this.c = new dxb(str, 12.0f, null);
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        View view = this.b;
-        switch (b) {
-            case 0:
-                n61.e = null;
-                if (view != null) {
-                    view.requestFocus();
-                    break;
-                }
-                break;
-            case 1:
-                bf4.i = null;
-                view.requestFocus();
-                break;
-            case 2:
-                xg9.f = null;
-                if (view != null) {
-                    view.requestFocus();
-                    break;
-                }
-                break;
-            default:
-                fda.L = null;
-                view.requestFocus();
-                break;
+    public static SpannableString b(String str, Runnable runnable, k0c k0cVar, Integer num) {
+        SpannableString spannableString = new SpannableString("btn");
+        i61 i61Var = new i61(str, runnable, k0cVar);
+        spannableString.setSpan(i61Var, 0, spannableString.length(), 33);
+        i61Var.f = num;
+        return spannableString;
+    }
+
+    public final int a() {
+        return (int) (this.c.c + bm.M(14.0f));
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float O = bm.O(17.0f);
+        float f2 = (i3 + i5) / 2.0f;
+        float f3 = f + this.n;
+        RectF rectF = bm.P;
+        float f4 = O / 2.0f;
+        rectF.set(f3, f2 - f4, a() + f3, f2 + f4);
+        b61 b61Var = this.e;
+        float a = b61Var == null ? 1.0f : b61Var.a(0.025f);
+        canvas.save();
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        Integer num = this.f;
+        int intValue = num != null ? num.intValue() : p0c.u0(p0c.xi, this.a);
+        int p1 = p0c.p1(this.h, intValue);
+        Paint paint2 = this.b;
+        paint2.setColor(p1);
+        canvas.drawRoundRect(rectF, f4, f4, paint2);
+        this.c.c(f3 + bm.M(7.0f), f2, 1.0f, intValue, canvas);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
+        return a() + this.n;
     }
 }

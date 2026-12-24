@@ -1,31 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class p68 implements xc1 {
-    public final vx4 a;
-    public final /* synthetic */ q68 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class p68 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l78 b;
+    public final /* synthetic */ k0a c;
 
-    public p68(q68 q68Var, vx4 vx4Var) {
-        this.b = q68Var;
-        this.a = vx4Var;
+    public /* synthetic */ p68(l78 l78Var, k0a k0aVar, byte b) {
+        this.a = b;
+        this.b = l78Var;
+        this.c = k0aVar;
     }
 
-    @Override // xc1
-    public final void cancel() {
-        q68 q68Var = this.b;
-        lt ltVar = q68Var.b;
-        vx4 vx4Var = this.a;
-        ltVar.remove(vx4Var);
-        if (j36.a(q68Var.c, vx4Var)) {
-            vx4Var.a();
-            q68Var.c = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k0a k0aVar = this.c;
+        l78 l78Var = this.b;
+        switch (b) {
+            case 0:
+                l78Var.x0(k0aVar, true);
+                break;
+            default:
+                l78Var.v0(k0aVar);
+                break;
         }
-        vx4Var.b.remove(this);
-        vz4 vz4Var = vx4Var.c;
-        if (vz4Var != null) {
-            vz4Var.invoke();
-        }
-        vx4Var.c = null;
     }
 }

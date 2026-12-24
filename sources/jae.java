@@ -1,57 +1,49 @@
 // default package
 
-import android.location.Location;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class jae extends jpd {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ TaskCompletionSource c;
+public final class jae extends qae {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ qae e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jae(TaskCompletionSource taskCompletionSource, byte b) {
-        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = taskCompletionSource;
-                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
-                break;
-            default:
-                this.c = taskCompletionSource;
-                break;
-        }
+    public jae(qae qaeVar, int i, int i2) {
+        this.e = qaeVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // jpd
-    public final boolean e(Parcel parcel, int i) {
-        byte b = this.b;
-        TaskCompletionSource taskCompletionSource = this.c;
-        switch (b) {
-            case 0:
-                if (i == 1) {
-                    Status status = (Status) t6e.a(parcel, Status.CREATOR);
-                    Location location = (Location) t6e.a(parcel, Location.CREATOR);
-                    t6e.b(parcel);
-                    amf.a(status, location, taskCompletionSource);
-                    break;
-                }
-                break;
-            default:
-                if (i == 1) {
-                    qp6 qp6Var = (qp6) t6e.a(parcel, qp6.CREATOR);
-                    t6e.b(parcel);
-                    Status status2 = qp6Var.a;
-                    pp6 pp6Var = new pp6();
-                    pp6Var.a = qp6Var;
-                    amf.a(status2, pp6Var, taskCompletionSource);
-                    break;
-                }
-                break;
-        }
-        return true;
+    @Override // java.util.List
+    public final Object get(int i) {
+        rkf.a(i, this.d);
+        return this.e.get(i + this.c);
+    }
+
+    @Override // dae
+    public final int i() {
+        return this.e.j() + this.c + this.d;
+    }
+
+    @Override // dae
+    public final int j() {
+        return this.e.j() + this.c;
+    }
+
+    @Override // dae
+    public final Object[] l() {
+        return this.e.l();
+    }
+
+    @Override // qae, java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final qae subList(int i, int i2) {
+        rkf.b(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

@@ -1,30 +1,104 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+import android.app.Activity;
+import android.content.ContextWrapper;
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.lang.ref.WeakReference;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ga6 extends olb {
-    public final /* synthetic */ ra6 D0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class ga6 {
+    protected final ka6 mLifecycleFragment;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ga6(ra6 ra6Var, Context context, PointF pointF, float f, float f2, g4b g4bVar, TLRPC.Document document, Object obj) {
-        super(context, pointF, f, f2, g4bVar, document, obj);
-        this.D0 = ra6Var;
+    public ga6(ka6 ka6Var) {
+        this.mLifecycleFragment = ka6Var;
     }
 
-    @Override // olb
-    public final void q(bi9 bi9Var) {
-        PhotoViewer photoViewer = ((sr8) this.D0).X1;
-        b0d b0dVar = photoViewer.J2;
-        if (b0dVar == null) {
-            return;
+    public static ka6 getFragment(fa6 fa6Var) {
+        qnd qndVar;
+        r6e r6eVar;
+        Activity activity = fa6Var.a;
+        if (!(activity instanceof ht4)) {
+            WeakHashMap weakHashMap = qnd.b;
+            WeakReference weakReference = (WeakReference) weakHashMap.get(activity);
+            if (weakReference != null && (qndVar = (qnd) weakReference.get()) != null) {
+                return qndVar;
+            }
+            try {
+                qnd qndVar2 = (qnd) activity.getFragmentManager().findFragmentByTag("LifecycleFragmentImpl");
+                if (qndVar2 == null || qndVar2.isRemoving()) {
+                    qndVar2 = new qnd();
+                    activity.getFragmentManager().beginTransaction().add(qndVar2, "LifecycleFragmentImpl").commitAllowingStateLoss();
+                }
+                weakHashMap.put(activity, new WeakReference(qndVar2));
+                return qndVar2;
+            } catch (ClassCastException e) {
+                xu3.f("Fragment with tag LifecycleFragmentImpl is not a LifecycleFragmentImpl", e);
+                return null;
+            }
         }
-        long S = b0dVar.S();
-        long j = photoViewer.w8;
-        bi9Var.Q(S - (j > 0 ? j / 1000 : 0L));
+        ht4 ht4Var = (ht4) activity;
+        WeakHashMap weakHashMap2 = r6e.m0;
+        iu4 u = ht4Var.u();
+        WeakHashMap weakHashMap3 = r6e.m0;
+        WeakReference weakReference2 = (WeakReference) weakHashMap3.get(ht4Var);
+        if (weakReference2 != null && (r6eVar = (r6e) weakReference2.get()) != null) {
+            return r6eVar;
+        }
+        try {
+            r6e r6eVar2 = (r6e) u.D("SLifecycleFragmentImpl");
+            if (r6eVar2 == null || r6eVar2.x) {
+                r6eVar2 = new r6e();
+                te0 te0Var = new te0(u);
+                te0Var.f(0, r6eVar2, "SLifecycleFragmentImpl");
+                te0Var.e(true, true);
+            }
+            weakHashMap3.put(ht4Var, new WeakReference(r6eVar2));
+            return r6eVar2;
+        } catch (ClassCastException e2) {
+            xu3.f("Fragment with tag SLifecycleFragmentImpl is not a SupportLifecycleFragmentImpl", e2);
+            return null;
+        }
+    }
+
+    public Activity getActivity() {
+        Activity e = this.mLifecycleFragment.e();
+        raf.h(e);
+        return e;
+    }
+
+    public abstract void onStop();
+
+    public void onDestroy() {
+    }
+
+    public void onResume() {
+    }
+
+    public void onStart() {
+    }
+
+    public void onCreate(Bundle bundle) {
+    }
+
+    public void onSaveInstanceState(Bundle bundle) {
+    }
+
+    public void onActivityResult(int i, int i2, Intent intent) {
+    }
+
+    public static ka6 getFragment(Activity activity) {
+        return getFragment(new fa6(activity));
+    }
+
+    public static ka6 getFragment(ContextWrapper contextWrapper) {
+        throw new UnsupportedOperationException();
+    }
+
+    public void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
     }
 }

@@ -1,107 +1,73 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.text.InputFilter;
+import android.text.Spanned;
+import java.math.BigDecimal;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ax1 extends LinearLayout {
-    public final f6c a;
-    public final pp2 b;
-    public final pp2 c;
-    public float d;
+public final /* synthetic */ class ax1 implements InputFilter {
+    public final /* synthetic */ byte a;
 
-    public ax1(jn0 jn0Var, ms1 ms1Var, f6c f6cVar, Context context) {
-        super(context);
-        pp2 pp2Var = new pp2(this);
-        this.b = pp2Var;
-        pp2 pp2Var2 = new pp2(this);
-        this.c = pp2Var2;
-        this.a = f6cVar;
-        cx1 c = cx1.c(jn0Var, ms1Var, f6cVar, context);
-        pp2Var.b = c;
-        byte b = 1;
-        c.setOnClickListener(new p20(b));
-        nkf.b((cx1) pp2Var.b, 0.065f, 2.0f);
-        cx1 c2 = cx1.c(jn0Var, ms1Var, f6cVar, context);
-        pp2Var2.b = c2;
-        c2.setOnClickListener(new p20(b));
-        nkf.b((cx1) pp2Var2.b, 0.065f, 2.0f);
-        a(pp2Var, on6.M0(2131745867, null), R.drawable.input_reply, false);
-        a(pp2Var2, on6.M0(2131750541, null), R.drawable.input_forward, true);
-        setOrientation(0);
-        setClipChildren(false);
-        addView((cx1) pp2Var.b, zdf.m(1.0f, 0, 56, 1, -1, 0));
-        addView((cx1) pp2Var2.b, zdf.m(1.0f, 0, 56, -1, 1, 0));
+    public /* synthetic */ ax1(byte b) {
+        this.a = b;
     }
 
-    public final void a(pp2 pp2Var, String str, int i, boolean z) {
-        Drawable drawable;
-        TextView textView = new TextView(getContext());
-        textView.setText(str);
-        textView.setGravity(16);
-        textView.setTextSize(1, 15.0f);
-        textView.setPadding(cm.M(21.0f), 0, cm.M(21.0f), 0);
-        textView.setCompoundDrawablePadding(cm.M(6.0f));
-        int i2 = j6c.Gl;
-        f6c f6cVar = this.a;
-        m7c.X(textView, i2, f6cVar);
-        textView.setTypeface(cm.o());
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        m7c.x(this, mutate, j6c.Fl, f6cVar, PorterDuff.Mode.MULTIPLY);
-        if (z) {
-            drawable = mutate;
-            mutate = null;
-        } else {
-            drawable = null;
-        }
-        textView.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, mutate, (Drawable) null);
-        pp2Var.c = textView;
-        ((cx1) pp2Var.b).addView(textView, zdf.e(-2, -2, 17));
-    }
-
-    public final void b(pp2 pp2Var) {
-        float f = this.d * ((fo0) pp2Var.d).e;
-        float f2 = (1.0f - f) * (-cm.M(54.0f));
-        float interpolation = (1.0f - wo.a.getInterpolation(f)) * (getMeasuredWidth() / 2.0f);
-        if (pp2Var == this.b) {
-            interpolation *= -1.0f;
-        }
-        ((cx1) pp2Var.b).setTranslationX(interpolation);
-        ((cx1) pp2Var.b).setTranslationY(f2);
-        ((cx1) pp2Var.b).setAlpha(f);
-        ((cx1) pp2Var.b).setVisibility(f > 0.0f ? 0 : 4);
-    }
-
-    public View getForwardButton() {
-        return (cx1) this.c.b;
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        b(this.c);
-        b(this.b);
-    }
-
-    public void setForwardButtonOnClickListener(View.OnClickListener onClickListener) {
-        ((cx1) this.c.b).setOnClickListener(onClickListener);
-    }
-
-    public void setReplyButtonOnClickListener(View.OnClickListener onClickListener) {
-        ((cx1) this.b.b).setOnClickListener(onClickListener);
-    }
-
-    public void setTotalVisibilityFactor(float f) {
-        if (this.d != f) {
-            this.d = f;
-            b(this.c);
-            b(this.b);
+    @Override // android.text.InputFilter
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        StringBuilder sb = null;
+        switch (this.a) {
+            case 0:
+                int i5 = ChatActivityEnterView.V7;
+                for (int i6 = i; i6 < i2; i6++) {
+                    char charAt = charSequence.charAt(i6);
+                    if (charAt == '\n' || charAt == '\r') {
+                        sb = new StringBuilder(i2 - i);
+                        while (i < i2) {
+                            char charAt2 = charSequence.charAt(i);
+                            if (charAt2 != '\n' && charAt2 != '\r') {
+                                sb.append(charAt2);
+                            }
+                            i++;
+                        }
+                        return sb;
+                    }
+                }
+                return sb;
+            default:
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(spanned.subSequence(0, i3).toString());
+                sb2.append((Object) charSequence.subSequence(i, i2));
+                sb2.append((Object) spanned.subSequence(i4, spanned.length()));
+                String sb3 = sb2.toString();
+                int max = Math.max(sb3.indexOf(46), sb3.indexOf(44));
+                if (max >= 0 && (sb3.length() - max) - 1 > 9) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (u8d.m0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                    return spanned.subSequence(i3, i4);
+                }
+                if (i == i2) {
+                    return null;
+                }
+                boolean z = false;
+                for (int i7 = 0; i7 < sb3.length(); i7++) {
+                    char charAt3 = sb3.charAt(i7);
+                    if (charAt3 == '.' || charAt3 == ',') {
+                        if (z) {
+                            return spanned.subSequence(i3, i4);
+                        }
+                        z = true;
+                    }
+                }
+                if (i3 == 0 && (sb3.startsWith(".") || sb3.startsWith(","))) {
+                    return "0" + ((Object) charSequence.subSequence(i, i2));
+                }
+                if (sb3.startsWith("00")) {
+                    return spanned.subSequence(i3, i4);
+                }
+                return null;
         }
     }
 }

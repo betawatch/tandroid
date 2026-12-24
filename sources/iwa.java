@@ -1,14 +1,16 @@
 // default package
 
-import androidx.datastore.core.NativeSharedCounter;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class iwa {
-    public static final NativeSharedCounter b = new NativeSharedCounter();
-    public final long a;
+public final class iwa extends c4 {
+    public static final Parcelable.Creator<iwa> CREATOR = new w47((byte) 19);
 
-    public iwa(long j) {
-        this.a = j;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        ucf.s(parcel, ucf.r(parcel, 20293));
     }
 }

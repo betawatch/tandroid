@@ -1,9 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ac8 extends olb {
-    @Override // olb
-    public final void q(bi9 bi9Var) {
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class ac8 extends c4 {
+    public static final Parcelable.Creator<ac8> CREATOR = new t0f(7);
+    public final int a;
+    public final Float b;
+
+    public ac8(int i, Float f) {
+        boolean z = true;
+        if (i != 1 && (f == null || f.floatValue() < 0.0f)) {
+            z = false;
+        }
+        raf.a("Invalid PatternItem: type=" + i + " length=" + f, z);
+        this.a = i;
+        this.b = f;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ac8)) {
+            return false;
+        }
+        ac8 ac8Var = (ac8) obj;
+        return this.a == ac8Var.a && o9f.a(this.b, ac8Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), this.b});
+    }
+
+    public String toString() {
+        return "[PatternItem: type=" + this.a + " length=" + this.b + "]";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.e(parcel, 3, this.b);
+        ucf.s(parcel, r);
     }
 }

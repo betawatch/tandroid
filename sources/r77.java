@@ -1,14 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class r77 {
-    public final Object a;
-    public final byte b;
+import java.util.ArrayList;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public r77(Object obj, int i) {
-        this.a = obj;
-        this.b = i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class r77 implements k77 {
+    public final kt6 a;
+    public int d;
+    public boolean e;
+    public final ArrayList c = new ArrayList();
+    public final Object b = new Object();
+
+    public r77(bi0 bi0Var, boolean z) {
+        this.a = new kt6(bi0Var, z);
+    }
+
+    @Override // k77
+    public final Object a() {
+        return this.b;
+    }
+
+    @Override // k77
+    public final y4c b() {
+        return this.a.o;
     }
 }

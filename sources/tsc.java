@@ -1,65 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class tsc {
-    public static ssc a(Object obj) {
-        d35 d35Var = (d35) obj;
-        ssc sscVar = d35Var.unknownFields;
-        if (sscVar != ssc.f) {
-            return sscVar;
-        }
-        ssc sscVar2 = new ssc(0, new int[8], new Object[8], true);
-        d35Var.unknownFields = sscVar2;
-        return sscVar2;
+public final class tsc extends c4 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public static final ql6 d = new ql6("VideoInfo", null);
+    public static final Parcelable.Creator<tsc> CREATOR = new u8e((byte) 9);
+
+    public tsc(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    public static boolean b(int i, wg0 wg0Var, Object obj) {
-        ko2 ko2Var = (ko2) wg0Var.d;
-        int i2 = wg0Var.a;
-        int i3 = i2 >>> 3;
-        int i4 = i2 & 7;
-        if (i4 == 0) {
-            wg0Var.B(0);
-            ((ssc) obj).c(i3 << 3, Long.valueOf(ko2Var.n()));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
-        if (i4 == 1) {
-            wg0Var.B(1);
-            ((ssc) obj).c((i3 << 3) | 1, Long.valueOf(ko2Var.k()));
-            return true;
+        if (!(obj instanceof tsc)) {
+            return false;
         }
-        if (i4 == 2) {
-            ((ssc) obj).c((i3 << 3) | 2, wg0Var.h());
-            return true;
-        }
-        if (i4 != 3) {
-            if (i4 == 4) {
-                return false;
-            }
-            if (i4 != 5) {
-                throw r36.b();
-            }
-            wg0Var.B(5);
-            ((ssc) obj).c((i3 << 3) | 5, Integer.valueOf(ko2Var.j()));
-            return true;
-        }
-        ssc sscVar = new ssc(0, new int[8], new Object[8], true);
-        int i5 = i3 << 3;
-        int i6 = i5 | 4;
-        int i7 = i + 1;
-        if (i7 >= 100) {
-            throw new r36("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-        }
-        while (wg0Var.c() != Integer.MAX_VALUE && b(i7, wg0Var, sscVar)) {
-        }
-        if (i6 != wg0Var.a) {
-            throw new r36("Protocol message end-group tag did not match expected tag.");
-        }
-        if (sscVar.e) {
-            sscVar.e = false;
-        }
-        ((ssc) obj).c(i5 | 3, sscVar);
-        return true;
+        tsc tscVar = (tsc) obj;
+        return this.b == tscVar.b && this.a == tscVar.a && this.c == tscVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        ucf.s(parcel, r);
     }
 }

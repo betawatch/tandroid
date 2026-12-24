@@ -1,26 +1,25 @@
 // default package
 
-import android.net.Uri;
-import java.net.URL;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class aq9 {
-    public final ss a;
-    public final i13 b;
+public interface aq9 {
+    void L1();
 
-    public aq9(ss ssVar, i13 i13Var) {
-        ssVar.getClass();
-        i13Var.getClass();
-        this.a = ssVar;
-        this.b = i13Var;
-    }
+    qyb O0();
 
-    public final URL a() {
-        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
-        ss ssVar = this.a;
-        Uri.Builder appendPath2 = appendPath.appendPath(ssVar.a).appendPath("settings");
-        tk tkVar = ssVar.b;
-        return new URL(appendPath2.appendQueryParameter("build_version", tkVar.c).appendQueryParameter("display_version", tkVar.b).build().toString());
-    }
+    void W0(CharSequence charSequence);
+
+    void d(wq9 wq9Var);
+
+    pyb f1();
+
+    vl0 l1();
+
+    boolean n1();
+
+    void s();
+
+    void s2();
+
+    void w1(int i, int i2);
 }

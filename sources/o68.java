@@ -1,55 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class o68 implements bf6, xc1 {
-    public final we6 a;
-    public final vx4 b;
-    public p68 c;
-    public final /* synthetic */ q68 d;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
 
-    public o68(q68 q68Var, we6 we6Var, vx4 vx4Var) {
-        vx4Var.getClass();
-        this.d = q68Var;
-        this.a = we6Var;
-        this.b = vx4Var;
-        we6Var.a(this);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class o68 implements m8, ypc {
+    public final /* synthetic */ l78 a;
+
+    public /* synthetic */ o68(l78 l78Var) {
+        this.a = l78Var;
     }
 
-    @Override // bf6
-    public final void b(ef6 ef6Var, ue6 ue6Var) {
-        if (ue6Var == ue6.ON_START) {
-            q68 q68Var = this.d;
-            lt ltVar = q68Var.b;
-            vx4 vx4Var = this.b;
-            ltVar.addLast(vx4Var);
-            p68 p68Var = new p68(q68Var, vx4Var);
-            vx4Var.b.add(p68Var);
-            q68Var.c();
-            vx4Var.c = new e43(0, q68Var, q68.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
-            this.c = p68Var;
-            return;
+    @Override // ypc
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        l78 l78Var = this.a;
+        l78Var.S1 = true;
+        d78 e0 = l78Var.e0(obj, document);
+        if (bool.booleanValue()) {
+            e0.setScale(1.5f);
         }
-        if (ue6Var != ue6.ON_STOP) {
-            if (ue6Var == ue6.ON_DESTROY) {
-                cancel();
-            }
-        } else {
-            p68 p68Var2 = this.c;
-            if (p68Var2 != null) {
-                p68Var2.cancel();
-            }
-        }
+        l78Var.U(e0);
     }
 
-    @Override // xc1
-    public final void cancel() {
-        this.a.b(this);
-        this.b.b.remove(this);
-        p68 p68Var = this.c;
-        if (p68Var != null) {
-            p68Var.cancel();
+    @Override // m8
+    public final void m(KeyEvent keyEvent) {
+        l78 l78Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (l78Var = this.a).k1) != null && o8Var.isShowing()) {
+            l78Var.k1.d(true);
         }
-        this.c = null;
     }
 }

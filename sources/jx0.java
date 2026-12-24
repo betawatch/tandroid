@@ -1,51 +1,72 @@
 // default package
 
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class jx0 {
-    public final String a;
-    public final String b;
-    public final int c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jx0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue
-    java.lang.NullPointerException
-     */
-    public jx0(JSONObject jSONObject) {
-        this.c = -1;
-        this.a = jSONObject.getString("id");
-        String string = jSONObject.getString(TeXSymbolParser.TYPE_ATTR);
-        switch (string.hashCode()) {
-            case -1829997182:
-                if (string.equals("destructive")) {
-                    this.c = j6c.k7;
+    public /* synthetic */ jx0(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 0;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new kx0(i, b2));
+                break;
+            case 1:
+                String str = LaunchActivity.G1;
+                bm.g3(new z76(tLObject, i, (byte) 1));
+                break;
+            case 2:
+                String str2 = LaunchActivity.G1;
+                bm.g3(new z76(tLObject, i, b2));
+                break;
+            case 3:
+                if (tLObject instanceof TL_feed.FeedSettings) {
+                    kv7.a(i, (TL_feed.FeedSettings) tLObject);
                     break;
                 }
                 break;
-            case -1367724422:
-                if (string.equals("cancel")) {
-                    this.b = on6.M0(2131752564, null);
-                    return;
+            case 4:
+                if (tLObject instanceof TL_feed.FeedSettings) {
+                    kv7.a(i, (TL_feed.FeedSettings) tLObject);
+                    break;
                 }
                 break;
-            case 3548:
-                if (string.equals("ok")) {
-                    this.b = on6.M0(2131747437, null);
-                    return;
+            case 5:
+                OpusDred.lambda$download$8(i, tLObject, tL_error);
+                break;
+            case 6:
+                bm.g3(new z76(i, tLObject));
+                break;
+            case 7:
+                VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
+                break;
+            case 8:
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    pk7.u1(i).b4((TLRPC.TL_updates) tLObject, false);
+                    break;
                 }
                 break;
-            case 94756344:
-                if (string.equals("close")) {
-                    this.b = on6.M0(2131752000, null);
-                    return;
-                }
-                break;
-            case 1544803905:
-                string.equals("default");
+            default:
+                VoIPPreNotificationService.lambda$decline$4(i, tLObject, tL_error);
                 break;
         }
-        this.b = jSONObject.getString("text");
     }
 }

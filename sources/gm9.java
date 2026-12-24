@@ -1,49 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class gm9 extends Drawable {
-    public int a = v18.d4;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ wvc c;
-    public final /* synthetic */ RectF d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ float f;
+public final class gm9 implements im9 {
+    public final /* synthetic */ Runnable a;
+    public final /* synthetic */ j41 b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ k0c d;
+    public final /* synthetic */ Runnable e;
 
-    public gm9(View view, wvc wvcVar, RectF rectF, float f, float f2) {
-        this.b = view;
-        this.c = wvcVar;
-        this.d = rectF;
-        this.e = f;
-        this.f = f2;
+    public gm9(Runnable runnable, j41 j41Var, Context context, k0c k0cVar, Runnable runnable2) {
+        this.a = runnable;
+        this.b = j41Var;
+        this.c = context;
+        this.d = k0cVar;
+        this.e = runnable2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        this.c.k(canvas, this.d, Float.valueOf(this.e), Float.valueOf(this.f), Float.valueOf(this.a / 255.0f));
-        canvas.restore();
+    @Override // im9
+    public final void d() {
+        bm.h3(new em9(this.a, this.b, this.c, this.d, (byte) 2), 200L);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    @Override // im9
+    public final void g() {
+        bm.h3(new yc9(this.a, this.b, (byte) 7), 200L);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // im9
+    public final void l() {
+        this.e.run();
     }
 }

@@ -4,19 +4,19 @@ import android.content.Intent;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class NotificationBadge$DefaultBadger implements i18 {
-    @Override // i18
+public class NotificationBadge$DefaultBadger implements lw7 {
+    @Override // lw7
     public final void a(int i) {
         Intent intent = new Intent("android.intent.action.BADGE_COUNT_UPDATE");
         intent.putExtra("badge_count", i);
-        intent.putExtra("badge_count_package_name", l18.d.getPackageName());
-        intent.putExtra("badge_count_class_name", l18.d.getClassName());
-        cm.f3(new cl(intent, (byte) 4));
+        intent.putExtra("badge_count_package_name", nw7.d.getPackageName());
+        intent.putExtra("badge_count_class_name", nw7.d.getClassName());
+        bm.g3(new bl(intent, (byte) 4));
     }
 
-    @Override // i18
+    @Override // lw7
     public final List b() {
         return Arrays.asList("fr.neamar.kiss", "com.quaap.launchtime", "com.quaap.launchtime_official");
     }

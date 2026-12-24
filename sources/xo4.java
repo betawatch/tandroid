@@ -1,54 +1,42 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class xo4 extends na {
-    public CharSequence c;
-    public ko7 d;
-    public TLRPC.TL_dialogFilterSuggested e;
+public final class xo4 {
+    public final iq4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof xo4)) {
-            return false;
-        }
-        xo4 xo4Var = (xo4) obj;
-        int i = xo4Var.a;
-        int i2 = this.a;
-        if (i != i2) {
-            return false;
-        }
-        if ((i2 == 0 || i2 == 4 || i2 == 3 || i2 == 6) && !TextUtils.equals(this.c, xo4Var.c)) {
-            return false;
-        }
-        int i3 = this.a;
-        if (i3 == 2) {
-            ko7 ko7Var = this.d;
-            boolean z = ko7Var == null;
-            ko7 ko7Var2 = xo4Var.d;
-            if (z != (ko7Var2 == null)) {
-                return false;
+    public xo4(iq4 iq4Var) {
+        this.a = iq4Var;
+    }
+
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            iq4 iq4Var = this.a;
+            if (z || this.c || this.d || !this.e) {
+                gq4 gq4Var = iq4Var.b;
+                if (gq4Var.e()) {
+                    gq4Var.G = true;
+                    gq4Var.x.start();
+                    gq4Var.D.setEmpty();
+                    return;
+                }
+                return;
             }
-            if (ko7Var != null && ko7Var.a != ko7Var2.a) {
-                return false;
-            }
+            View view = iq4Var.a;
+            vp4 vp4Var = iq4Var.l;
+            view.removeOnLayoutChangeListener(vp4Var);
+            iq4Var.a.addOnLayoutChangeListener(vp4Var);
+            iq4Var.c();
+            this.g = System.currentTimeMillis();
         }
-        if (i3 == 5) {
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested = this.e;
-            boolean z2 = tL_dialogFilterSuggested == null;
-            TLRPC.TL_dialogFilterSuggested tL_dialogFilterSuggested2 = xo4Var.e;
-            if (z2 != (tL_dialogFilterSuggested2 == null)) {
-                return false;
-            }
-            if (tL_dialogFilterSuggested != null && tL_dialogFilterSuggested.filter.id != tL_dialogFilterSuggested2.filter.id) {
-                return false;
-            }
-        }
-        return true;
     }
 }

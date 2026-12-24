@@ -1,71 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class gra {
-    public static final jq6 c = new jq6("SessionManager", null);
-    public final t0e a;
-    public final Context b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gra implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ kua b;
+    public final /* synthetic */ k0c c;
+    public final /* synthetic */ fc7 d;
+    public final /* synthetic */ int e;
 
-    public gra(t0e t0eVar, Context context) {
-        this.a = t0eVar;
-        this.b = context;
+    public /* synthetic */ gra(kua kuaVar, k0c k0cVar, int i, fc7 fc7Var) {
+        this.b = kuaVar;
+        this.c = k0cVar;
+        this.e = i;
+        this.d = fc7Var;
     }
 
-    public final void a(hra hraVar) {
-        mif.e("Must be called from the main thread.");
-        try {
-            t0e t0eVar = this.a;
-            l3e l3eVar = new l3e(hraVar);
-            Parcel R = t0eVar.R();
-            l6e.d(R, l3eVar);
-            t0eVar.V(R, 2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", t0e.class.getSimpleName());
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                de[] deVarArr = {new de(3, this.c, this.b.getContext())};
+                int i = this.e;
+                int v0 = pia.B(i).v0(this.d, null, new gj0(deVarArr, (byte) 10));
+                if (v0 != 0) {
+                    bm.h3(new kra(deVarArr, i, v0, (byte) 0), 500L);
+                    break;
+                }
+                break;
+            default:
+                kua kuaVar = this.b;
+                Context context = kuaVar.getContext();
+                k0c k0cVar = this.c;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
+                de deVar = alertDialog$Builder.a;
+                deVar.N0 = false;
+                fc7 fc7Var = this.d;
+                if (fc7Var.l4()) {
+                    deVar.S = wi6.M0(2131744305, null);
+                    deVar.U = wi6.M0(2131744306, null);
+                } else {
+                    deVar.S = wi6.M0(2131744310, null);
+                    deVar.U = wi6.M0(2131744311, null);
+                }
+                alertDialog$Builder.j(wi6.M0(2131744322, null), new ao(kuaVar, k0cVar, fc7Var, this.e, (byte) 10));
+                vu8.z(null, 2131752564, alertDialog$Builder, null);
+                break;
         }
     }
 
-    public final void b(boolean z) {
-        jq6 jq6Var = c;
-        mif.e("Must be called from the main thread.");
-        try {
-            Log.i(jq6Var.a, jq6Var.d("End session for %s", this.b.getPackageName()));
-            t0e t0eVar = this.a;
-            Parcel R = t0eVar.R();
-            int i = l6e.a;
-            R.writeInt(1);
-            R.writeInt(z ? 1 : 0);
-            t0eVar.V(R, 6);
-        } catch (RemoteException e) {
-            jq6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", t0e.class.getSimpleName());
-        }
-    }
-
-    public final rf1 c() {
-        mif.e("Must be called from the main thread.");
-        aqa d = d();
-        if (d == null || !(d instanceof rf1)) {
-            return null;
-        }
-        return (rf1) d;
-    }
-
-    public final aqa d() {
-        mif.e("Must be called from the main thread.");
-        try {
-            t0e t0eVar = this.a;
-            Parcel T = t0eVar.T(t0eVar.R(), 1);
-            ew5 T2 = l58.T(T.readStrongBinder());
-            T.recycle();
-            return (aqa) l58.U(T2);
-        } catch (RemoteException e) {
-            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", t0e.class.getSimpleName());
-            return null;
-        }
+    public /* synthetic */ gra(kua kuaVar, k0c k0cVar, fc7 fc7Var, int i) {
+        this.b = kuaVar;
+        this.c = k0cVar;
+        this.d = fc7Var;
+        this.e = i;
     }
 }

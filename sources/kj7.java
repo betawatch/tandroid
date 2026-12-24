@@ -1,176 +1,147 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import java.util.Set;
-import org.telegram.tgnet.TLObject;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
-import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class kj7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ep7 b;
-    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ f c;
 
-    public /* synthetic */ kj7(ep7 ep7Var, TLObject tLObject, byte b) {
+    public /* synthetic */ kj7(int i, f fVar, byte b) {
         this.a = b;
-        this.b = ep7Var;
-        this.c = tLObject;
+        this.b = i;
+        this.c = fVar;
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:35:0x006d  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x00d0  */
+    /* JADX WARN: Type inference failed for: r7v1, types: [int] */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        Set set;
+        SQLiteCursor sQLiteCursor;
+        TLRPC.help_AppConfig help_appconfig;
+        NativeByteBuffer byteBufferValue;
+        SQLiteCursor sQLiteCursor2;
+        TLRPC.messages_AvailableEffects messages_availableeffects;
+        NativeByteBuffer byteBufferValue2;
         byte b = this.a;
-        ep7 ep7Var = this.b;
-        TLObject tLObject = this.c;
+        SQLiteCursor sQLiteCursor3 = null;
+        f fVar = this.c;
+        ?? r7 = this.b;
         switch (b) {
             case 0:
-                ep7Var.q2 = false;
-                SharedPreferences.Editor edit = ep7Var.c4.edit();
-                edit.putBoolean("EnableContactJoined", tLObject instanceof TLRPC.TL_boolFalse);
-                edit.commit();
-                ep7Var.getUserConfig().X = true;
-                ep7Var.getUserConfig().u(false);
-                break;
-            case 1:
-                ep7Var.P0 = false;
-                ArrayList arrayList = ep7Var.R0;
-                arrayList.clear();
-                if (tLObject instanceof Vector) {
-                    arrayList.addAll(((Vector) tLObject).objects);
-                }
-                ep7Var.getNotificationCenter().k(v18.T2, new Object[0]);
-                break;
-            case 2:
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit2 = ep7Var.c4.edit();
-                    edit2.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings.messages_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom = tL_reactionsNotifySettings.messages_notify_from;
-                    if (reactionNotificationsFrom != null) {
-                        edit2.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings.stories_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom2 = tL_reactionsNotifySettings.stories_notify_from;
-                    if (reactionNotificationsFrom2 != null) {
-                        edit2.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom2 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit2.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings.show_previews);
-                    ep7Var.getNotificationsController().k0.a(tL_reactionsNotifySettings.sound, edit2, 0L, 0L, 4);
-                    edit2.apply();
-                    ep7Var.getNotificationCenter().k(45, new Object[0]);
-                    break;
-                }
-                break;
-            case 3:
-                if (tLObject instanceof TL_account.contentSettings) {
-                    ep7Var.j5 = (TL_account.contentSettings) tLObject;
-                    ep7Var.i5 = System.currentTimeMillis();
-                }
-                ep7Var.g5 = false;
-                TL_account.contentSettings contentsettings = ep7Var.j5;
-                if (contentsettings != null && (set = ep7Var.Q3) != null) {
-                    if (contentsettings.sensitive_enabled) {
-                        set.add("sensitive");
-                    } else {
-                        set.remove("sensitive");
-                    }
-                    SharedPreferences sharedPreferences = ep7Var.d4;
-                    if (sharedPreferences != null) {
-                        sharedPreferences.edit().putStringSet("ignoreRestrictionReasons", ep7Var.Q3).apply();
-                    }
-                }
-                ArrayList arrayList2 = ep7Var.h5;
-                if (arrayList2 != null) {
-                    int size = arrayList2.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList2.get(i);
-                        i++;
-                        ((yvc) obj).a(ep7Var.j5);
-                    }
-                    ep7Var.h5.clear();
-                    ep7Var.h5 = null;
-                }
-                ep7Var.getNotificationCenter().k(v18.W3, new Object[0]);
-                break;
-            case 4:
-                TLRPC.TL_help_recentMeUrls tL_help_recentMeUrls = (TLRPC.TL_help_recentMeUrls) tLObject;
-                ep7Var.k4(tL_help_recentMeUrls.users, false);
-                ep7Var.d4(tL_help_recentMeUrls.chats, false);
-                ArrayList arrayList3 = ep7Var.s;
-                arrayList3.clear();
-                arrayList3.addAll(tL_help_recentMeUrls.urls);
-                ep7Var.getNotificationCenter().k(3, new Object[0]);
-                break;
-            case 5:
-                ep7Var.p2--;
-                if (tLObject instanceof TL_account.TL_reactionsNotifySettings) {
-                    TL_account.TL_reactionsNotifySettings tL_reactionsNotifySettings2 = (TL_account.TL_reactionsNotifySettings) tLObject;
-                    SharedPreferences.Editor edit3 = ep7Var.c4.edit();
-                    edit3.putBoolean("EnableReactionsMessages", tL_reactionsNotifySettings2.messages_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom3 = tL_reactionsNotifySettings2.messages_notify_from;
-                    if (reactionNotificationsFrom3 != null) {
-                        edit3.putBoolean("EnableReactionsMessagesContacts", reactionNotificationsFrom3 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsStories", tL_reactionsNotifySettings2.stories_notify_from != null);
-                    TL_account.ReactionNotificationsFrom reactionNotificationsFrom4 = tL_reactionsNotifySettings2.stories_notify_from;
-                    if (reactionNotificationsFrom4 != null) {
-                        edit3.putBoolean("EnableReactionsStoriesContacts", reactionNotificationsFrom4 instanceof TL_account.TL_reactionNotificationsFromContacts);
-                    }
-                    edit3.putBoolean("EnableReactionsPreview", tL_reactionsNotifySettings2.show_previews);
-                    ep7Var.getNotificationsController().k0.a(tL_reactionsNotifySettings2.sound, edit3, 0L, 0L, 4);
-                    edit3.apply();
-                }
-                if (ep7Var.p2 == 0) {
-                    ep7Var.getUserConfig().W = true;
-                    ep7Var.getUserConfig().u(false);
-                    break;
-                }
-                break;
-            case 6:
-                if (tLObject instanceof Vector) {
-                    Vector vector = (Vector) tLObject;
-                    int size2 = vector.objects.size();
-                    int i2 = 0;
-                    while (true) {
-                        ep7 ep7Var2 = this.b;
-                        if (i2 >= size2) {
-                            ep7Var2.getUserConfig().x = true;
-                            ep7Var2.getUserConfig().u(false);
-                            ep7Var2.getNotificationCenter().k(2, 256);
-                            ep7Var2.b2 = false;
-                            break;
-                        } else {
-                            TLRPC.DialogPeer dialogPeer = (TLRPC.DialogPeer) vector.objects.get(i2);
-                            if (dialogPeer instanceof TLRPC.TL_dialogPeer) {
-                                TLRPC.Peer peer = ((TLRPC.TL_dialogPeer) dialogPeer).peer;
-                                long j = peer.user_id;
-                                if (j == 0) {
-                                    long j2 = peer.chat_id;
-                                    j = j2 != 0 ? -j2 : -peer.channel_id;
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase = en7.a0(r7).b;
+                        if (sQLiteDatabase != null) {
+                            sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT data FROM app_config", new Object[0]);
+                            try {
+                                if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
+                                    help_appconfig = null;
+                                } else {
+                                    help_appconfig = TLRPC.help_AppConfig.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), true);
+                                    byteBufferValue.reuse();
                                 }
-                                long j3 = j;
-                                ep7Var2.getMessagesStorage().K1(j3, true);
-                                TLRPC.Dialog dialog = (TLRPC.Dialog) ep7Var2.W.f(j3);
-                                if (dialog != null && !dialog.unread_mark) {
-                                    dialog.unread_mark = true;
-                                    if (dialog.unread_count == 0) {
-                                        ep7Var2.p2(j3, 0L, null);
-                                    }
+                                if (help_appconfig instanceof TLRPC.TL_help_appConfig) {
+                                    fVar.a(Long.valueOf(r2.hash), (TLRPC.TL_help_appConfig) help_appconfig);
+                                } else {
+                                    fVar.a(0L, null);
                                 }
+                                sQLiteCursor3 = sQLiteCursor;
+                            } catch (Exception e) {
+                                e = e;
+                                zf4.g(e, true);
+                                fVar.a(0L, null);
+                                if (sQLiteCursor != null) {
+                                    sQLiteCursor.dispose();
+                                    return;
+                                }
+                                return;
                             }
-                            i2++;
                         }
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLiteCursor3 = r7;
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                        }
+                        throw th;
                     }
+                } catch (Exception e2) {
+                    e = e2;
+                    sQLiteCursor = null;
+                } catch (Throwable th2) {
+                    th = th2;
+                    if (sQLiteCursor3 != null) {
+                    }
+                    throw th;
                 }
                 break;
             default:
-                ep7Var.Z3((TLRPC.Updates) tLObject, false);
+                try {
+                    try {
+                        SQLiteDatabase sQLiteDatabase2 = en7.a0(r7).b;
+                        if (sQLiteDatabase2 != null) {
+                            sQLiteCursor2 = sQLiteDatabase2.queryFinalized("SELECT data FROM effects", new Object[0]);
+                            try {
+                                if (!sQLiteCursor2.next() || (byteBufferValue2 = sQLiteCursor2.byteBufferValue(0)) == null) {
+                                    messages_availableeffects = null;
+                                } else {
+                                    messages_availableeffects = TLRPC.messages_AvailableEffects.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), true);
+                                    byteBufferValue2.reuse();
+                                }
+                                if (messages_availableeffects instanceof TLRPC.TL_messages_availableEffects) {
+                                    fVar.a(Long.valueOf(r2.hash), (TLRPC.TL_messages_availableEffects) messages_availableeffects);
+                                } else {
+                                    fVar.a(0L, null);
+                                }
+                                sQLiteCursor3 = sQLiteCursor2;
+                            } catch (Exception e3) {
+                                e = e3;
+                                zf4.g(e, true);
+                                fVar.a(0L, null);
+                                if (sQLiteCursor2 != null) {
+                                    sQLiteCursor2.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th3) {
+                        th = th3;
+                        sQLiteCursor3 = r7;
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Exception e4) {
+                    e = e4;
+                    sQLiteCursor2 = null;
+                } catch (Throwable th4) {
+                    th = th4;
+                    if (sQLiteCursor3 != null) {
+                    }
+                    throw th;
+                }
                 break;
         }
     }

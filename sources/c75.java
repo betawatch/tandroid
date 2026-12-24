@@ -1,41 +1,60 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import com.google.android.gms.maps.model.LatLng;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c75 implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+public final class c75 {
+    public final at6 a;
 
-    public /* synthetic */ c75(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    public c75(at6 at6Var) {
+        this.a = at6Var;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                vh0 vh0Var = new vh0();
-                vh0Var.a = true;
-                eVar.showAsSheet((e) obj, vh0Var);
-                break;
-            default:
-                Long l = (Long) obj;
-                if (!eVar.isFinished) {
-                    if (l != null && l.longValue() != Long.MAX_VALUE) {
-                        eVar.presentFragment(ProfileActivity.i3(l.longValue()), true);
-                        break;
-                    } else {
-                        cm.f3(new us6((byte) 17));
-                        break;
-                    }
-                }
-                break;
+    public final xq5 a() {
+        at6 at6Var = this.a;
+        at6Var.getClass();
+        try {
+            t0g t0gVar = (t0g) at6Var.a;
+            Parcel Q = t0gVar.Q(t0gVar.R(), 4);
+            Parcelable.Creator<LatLng> creator = LatLng.CREATOR;
+            int i = xzd.a;
+            LatLng createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
+            Q.recycle();
+            return new xq5(createFromParcel.a, createFromParcel.b);
+        } catch (RemoteException e) {
+            hed.g(e);
+            return null;
+        }
+    }
+
+    public final void b(xq5 xq5Var) {
+        LatLng latLng = new LatLng(xq5Var.a, xq5Var.b);
+        at6 at6Var = this.a;
+        at6Var.getClass();
+        try {
+            t0g t0gVar = (t0g) at6Var.a;
+            Parcel R = t0gVar.R();
+            xzd.b(R, latLng);
+            t0gVar.V(R, 3);
+        } catch (RemoteException e) {
+            hed.g(e);
+        }
+    }
+
+    public final void c(float f) {
+        at6 at6Var = this.a;
+        at6Var.getClass();
+        try {
+            t0g t0gVar = (t0g) at6Var.a;
+            Parcel R = t0gVar.R();
+            R.writeFloat(f);
+            t0gVar.V(R, 22);
+        } catch (RemoteException e) {
+            hed.g(e);
         }
     }
 }

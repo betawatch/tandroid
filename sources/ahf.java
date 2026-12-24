@@ -1,35 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class ahf {
-    public static final khf a = new khf();
-    public static final yhf b = new yhf();
+public final class ahf implements m08 {
+    public static final ahf a = new ahf();
 
-    public abstract void a(odf odfVar, odf odfVar2, long j);
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)));
+    }
 
-    public void b(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) jqf.l(obj, j);
-        if (list instanceof fhf) {
-            unmodifiableList = ((fhf) list).zze();
-        } else {
-            if (khf.c.isAssignableFrom(list.getClass())) {
-                return;
-            }
-            if ((list instanceof ylf) && (list instanceof lff)) {
-                lff lffVar = (lff) list;
-                if (lffVar.zza()) {
-                    lffVar.zzb();
-                    return;
-                }
-                return;
-            }
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        jqf.d(j, obj, unmodifiableList);
+        throw null;
     }
 }

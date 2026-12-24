@@ -1,16 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class hgb extends k21 {
-    public final /* synthetic */ f71 d;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-    public hgb(f71 f71Var) {
-        this.d = f71Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class hgb extends FrameLayout implements h0c {
+    public k0c a;
+    public ShapeDrawable b;
+    public View c;
+
+    @Override // h0c
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                p0c.A1(p0c.p1(0.12f, p0c.u0(p0c.yf, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 
-    @Override // k21
-    public final void b() {
-        this.d.setLoading(false);
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

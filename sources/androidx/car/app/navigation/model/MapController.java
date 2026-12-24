@@ -3,11 +3,11 @@ package androidx.car.app.navigation.model;
 import androidx.car.app.model.ActionStrip;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class MapController {
     private final ActionStrip mMapActionStrip;
-    private final bd8 mPanModeDelegate;
+    private final e88 mPanModeDelegate;
 
     private MapController() {
         this.mPanModeDelegate = null;
@@ -29,7 +29,7 @@ public final class MapController {
         return this.mMapActionStrip;
     }
 
-    public bd8 getPanModeDelegate() {
+    public e88 getPanModeDelegate() {
         return this.mPanModeDelegate;
     }
 
@@ -37,7 +37,7 @@ public final class MapController {
         return Objects.hash(this.mPanModeDelegate, this.mMapActionStrip);
     }
 
-    public MapController(hw6 hw6Var) {
+    public MapController(qr6 qr6Var) {
         throw null;
     }
 }

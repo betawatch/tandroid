@@ -1,127 +1,119 @@
 // default package
 
-import j$.util.Objects;
+import java.nio.charset.Charset;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Set;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class o8e extends qpd implements Set, j$.util.Set {
-    public static final /* synthetic */ int r = 0;
-    public transient z7e n;
+public final class o8e extends LinkedHashMap {
+    public static final o8e b;
+    public boolean a = true;
 
-    public static o8e y(int i, Object... objArr) {
+    static {
+        o8e o8eVar = new o8e();
+        b = o8eVar;
+        o8eVar.a = false;
+    }
+
+    public static int c(Object obj) {
+        if (!(obj instanceof byte[])) {
+            if (!(obj instanceof jqe)) {
+                return obj.hashCode();
+            }
+            hed.b();
+            return 0;
+        }
+        byte[] bArr = (byte[]) obj;
+        int length = bArr.length;
+        Charset charset = k2e.a;
+        int i = length;
+        for (byte b2 : bArr) {
+            i = (i * 31) + b2;
+        }
         if (i == 0) {
-            return wbe.J;
+            return 1;
         }
-        if (i == 1) {
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            return new ade(obj);
-        }
-        int z = z(i);
-        Object[] objArr2 = new Object[z];
-        int i2 = z - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                ild.c(le9.l(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int rotateLeft = (int) (Integer.rotateLeft((int) (hashCode * (-862048943)), 15) * 461845907);
-            while (true) {
-                int i6 = rotateLeft & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
-                }
-                if (!obj3.equals(obj2)) {
-                    rotateLeft++;
-                }
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new ade(obj4);
-        }
-        if (z(i4) < z / 2) {
-            return y(i4, objArr);
-        }
-        if (i4 <= 0) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new wbe(i3, i2, i4, objArr, objArr2);
+        return i;
     }
 
-    public static int z(int i) {
-        int max = Math.max(i, 2);
-        if (max < 751619276) {
-            int highestOneBit = Integer.highestOneBit(max - 1);
-            do {
-                highestOneBit <<= 1;
-            } while (highestOneBit * 0.7d < max);
-            return highestOneBit;
+    public final void b() {
+        if (this.a) {
+            return;
         }
-        if (max < 1073741824) {
-            return TLObject.FLAG_30;
-        }
-        nn6.k("collection too large");
-        return 0;
+        hed.b();
     }
 
-    public z7e A() {
-        z7e z7eVar = this.n;
-        if (z7eVar != null) {
-            return z7eVar;
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof Map)) {
+            return false;
         }
-        z7e B = B();
-        this.n = B;
-        return B;
-    }
-
-    public z7e B() {
-        Object[] array = toArray(qpd.f);
-        f6e f6eVar = z7e.n;
-        return z7e.A(array.length, array);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public boolean equals(Object obj) {
-        if (obj == this) {
+        Map map = (Map) obj;
+        if (this == map) {
             return true;
         }
-        if ((obj instanceof o8e) && (this instanceof wbe) && (((o8e) obj) instanceof wbe) && ((wbe) this).w != obj.hashCode()) {
+        if (size() != map.size()) {
             return false;
         }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof Set)) {
-            return false;
-        }
-        Set set = (Set) obj;
-        try {
-            if (size() == set.size()) {
-                return containsAll(set);
+        for (Map.Entry entry : entrySet()) {
+            if (!map.containsKey(entry.getKey())) {
+                return false;
             }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+            Object value = entry.getValue();
+            Object obj2 = map.get(entry.getKey());
+            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
+                return false;
+            }
         }
+        return true;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        return wrf.a(this);
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += c(entry.getKey()) ^ c(entry.getValue());
+        }
+        return i;
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = k2e.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = k2e.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

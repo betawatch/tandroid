@@ -1,15 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class e31 {
-    public final String a;
-    public final String b;
-    public final String c;
+public interface e31 {
+    void e(f31 f31Var, p21 p21Var, ys0 ys0Var, j62 j62Var);
 
-    public e31(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-    }
+    void m(f31 f31Var, p21 p21Var, q21 q21Var, dx dxVar);
 }

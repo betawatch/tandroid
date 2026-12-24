@@ -1,62 +1,15 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class xfd extends Drawable {
-    public final Paint a = new Paint(1);
-    public final boolean b;
-    public final int c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public interface xfd {
+    void P();
 
-    public xfd(int i, boolean z) {
-        this.b = z;
-        this.c = i;
-    }
+    View R();
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float exactCenterX = bounds.exactCenterX();
-        float exactCenterY = bounds.exactCenterY();
-        float min = Math.min(bounds.width(), bounds.height()) / 2.0f;
-        Paint paint = this.a;
-        paint.setColor(-1);
-        canvas.drawCircle(exactCenterX, exactCenterY, min, paint);
-        paint.setColor(this.c);
-        float f = 0.5927778f * min;
-        float f2 = min * 0.14833334f;
-        canvas.drawRoundRect(exactCenterX - f, exactCenterY - f2, exactCenterX + f, exactCenterY + f2, f2, f2, paint);
-        if (this.b) {
-            canvas.drawRoundRect(exactCenterX - f2, exactCenterY - f, exactCenterX + f2, exactCenterY + f, f2, f2, paint);
-        }
-    }
+    void p(bhd bhdVar);
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
+    void w();
 }

@@ -1,101 +1,29 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ayd extends kpd implements lyd {
-    public final Bundle Z(String str, String str2, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(9);
-        X.writeString(str);
-        X.writeString(str2);
-        int i = hzd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 12);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) hzd.a(Y);
-        Y.recycle();
-        return bundle2;
+public final class ayd implements Serializable {
+    public final Object a;
+
+    public ayd(Object obj) {
+        this.a = obj;
     }
 
-    public final Bundle a0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        Parcel Y = Y(X, 3);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) hzd.a(Y);
-        Y.recycle();
-        return bundle;
+    public final boolean equals(Object obj) {
+        if (obj instanceof ayd) {
+            return qjf.a(this.a, ((ayd) obj).a);
+        }
+        return false;
     }
 
-    public final Bundle b0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        X.writeString(null);
-        int i2 = hzd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 8);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) hzd.a(Y);
-        Y.recycle();
-        return bundle2;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    public final Bundle c0(String str, String str2, String str3) {
-        Parcel X = X();
-        X.writeInt(3);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        Parcel Y = Y(X, 4);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) hzd.a(Y);
-        Y.recycle();
-        return bundle;
-    }
-
-    public final Bundle d0(int i, String str, String str2, String str3, Bundle bundle) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        X.writeString(str3);
-        int i2 = hzd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        Parcel Y = Y(X, 11);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle2 = (Bundle) hzd.a(Y);
-        Y.recycle();
-        return bundle2;
-    }
-
-    public final Bundle e0(int i, String str, String str2, Bundle bundle, Bundle bundle2) {
-        Parcel X = X();
-        X.writeInt(i);
-        X.writeString(str);
-        X.writeString(str2);
-        int i2 = hzd.a;
-        X.writeInt(1);
-        bundle.writeToParcel(X, 0);
-        X.writeInt(1);
-        bundle2.writeToParcel(X, 0);
-        Parcel Y = Y(X, 901);
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle3 = (Bundle) hzd.a(Y);
-        Y.recycle();
-        return bundle3;
+    public final String toString() {
+        return ho4.x("Suppliers.ofInstance(", this.a.toString(), ")");
     }
 }

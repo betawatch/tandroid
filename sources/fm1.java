@@ -1,48 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class fm1 {
-    public static final char[] a = new char[v18.B1];
-    public static final byte[] b = new byte[v18.J1];
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-    static {
-        int i = 0;
-        for (int i2 = 0; i2 < 32; i2++) {
-        }
-        a('b', 8);
-        a('t', 9);
-        a('n', 10);
-        a('f', 12);
-        a('r', 13);
-        a('/', 47);
-        a('\"', 34);
-        a('\\', 92);
-        while (true) {
-            byte[] bArr = b;
-            if (i >= 33) {
-                bArr[9] = 3;
-                bArr[10] = 3;
-                bArr[13] = 3;
-                bArr[32] = 3;
-                bArr[44] = 4;
-                bArr[58] = 5;
-                bArr[123] = 6;
-                bArr[125] = 7;
-                bArr[91] = 8;
-                bArr[93] = 9;
-                bArr[34] = 1;
-                bArr[92] = 2;
-                return;
-            }
-            bArr[i] = Byte.MAX_VALUE;
-            i++;
-        }
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public interface fm1 {
+    void A(im1 im1Var);
 
-    public static void a(char c, int i) {
-        if (c != 'u') {
-            a[c] = (char) i;
-        }
-    }
+    void I(im1 im1Var);
+
+    void J(im1 im1Var);
+
+    void M(ub2 ub2Var, TLRPC.Document document, TLRPC.VideoSize videoSize);
+
+    void Q(im1 im1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str);
+
+    boolean R(im1 im1Var, float f, float f2);
+
+    long a();
+
+    long c();
+
+    boolean i();
+
+    void j(im1 im1Var);
+
+    void l(im1 im1Var, String str);
+
+    void m(im1 im1Var, int i, int i2);
+
+    void n(im1 im1Var);
+
+    e q();
+
+    void s(TLRPC.TL_chatInviteExported tL_chatInviteExported);
+
+    void u(im1 im1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    void v(im1 im1Var, int i);
+
+    void y(long j);
 }

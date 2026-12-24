@@ -1,131 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.util.Base64;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class cc0 {
-    public static final /* synthetic */ int h = 0;
     public final String a;
-    public final int b;
-    public final String c;
-    public final String d;
-    public final long e;
-    public final long f;
-    public final String g;
+    public final byte[] b;
+    public final fx8 c;
 
-    static {
-        byte b = (byte) (((byte) (0 | 2)) | 1);
-        if (b == 3) {
-            return;
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((b & 1) == 0) {
-            sb.append(" expiresInSecs");
-        }
-        if ((b & 2) == 0) {
-            sb.append(" tokenCreationEpochInSecs");
-        }
-        wzb.b(xv2.o("Missing required properties:", sb));
-    }
-
-    public cc0(String str, int i, String str2, String str3, long j, long j2, String str4) {
+    public cc0(String str, byte[] bArr, fx8 fx8Var) {
         this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = str3;
-        this.e = j;
-        this.f = j2;
-        this.g = str4;
+        this.b = bArr;
+        this.c = fx8Var;
     }
 
-    public final bc0 a() {
-        bc0 bc0Var = new bc0();
-        bc0Var.a = this.a;
-        bc0Var.b = this.b;
-        bc0Var.c = this.c;
-        bc0Var.d = this.d;
-        bc0Var.e = this.e;
-        bc0Var.f = this.f;
-        bc0Var.g = this.g;
-        bc0Var.h = (byte) 3;
-        return bc0Var;
+    public static b57 a() {
+        b57 b57Var = new b57((byte) 8);
+        b57Var.d = fx8.a;
+        return b57Var;
+    }
+
+    public final cc0 b(fx8 fx8Var) {
+        b57 a = a();
+        a.o0(this.a);
+        if (fx8Var == null) {
+            hed.f("Null priority");
+            return null;
+        }
+        a.d = fx8Var;
+        a.c = this.b;
+        return a.l();
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof cc0)) {
-            return false;
-        }
-        cc0 cc0Var = (cc0) obj;
-        String str = cc0Var.a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
+        if (obj instanceof cc0) {
+            cc0 cc0Var = (cc0) obj;
+            if (this.a.equals(cc0Var.a) && Arrays.equals(this.b, cc0Var.b) && this.c.equals(cc0Var.c)) {
+                return true;
             }
-        } else if (!str2.equals(str)) {
-            return false;
         }
-        if (!wz8.c(this.b, cc0Var.b)) {
-            return false;
-        }
-        String str3 = cc0Var.c;
-        String str4 = this.c;
-        if (str4 == null) {
-            if (str3 != null) {
-                return false;
-            }
-        } else if (!str4.equals(str3)) {
-            return false;
-        }
-        String str5 = cc0Var.d;
-        String str6 = this.d;
-        if (str6 == null) {
-            if (str5 != null) {
-                return false;
-            }
-        } else if (!str6.equals(str5)) {
-            return false;
-        }
-        if (this.e != cc0Var.e || this.f != cc0Var.f) {
-            return false;
-        }
-        String str7 = cc0Var.g;
-        String str8 = this.g;
-        return str8 == null ? str7 == null : str8.equals(str7);
+        return false;
     }
 
     public final int hashCode() {
-        String str = this.a;
-        int hashCode = ((((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003) ^ wz8.F(this.b)) * 1000003;
-        String str2 = this.c;
-        int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
-        String str3 = this.d;
-        int hashCode3 = (hashCode2 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
-        long j = this.e;
-        int i = (hashCode3 ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        long j2 = this.f;
-        int i2 = (i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003;
-        String str4 = this.g;
-        return i2 ^ (str4 != null ? str4.hashCode() : 0);
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b)) * 1000003) ^ this.c.hashCode();
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("PersistedInstallationEntry{firebaseInstallationId=");
+        byte[] bArr = this.b;
+        String encodeToString = bArr == null ? "" : Base64.encodeToString(bArr, 2);
+        StringBuilder sb = new StringBuilder("TransportContext(");
         sb.append(this.a);
-        sb.append(", registrationStatus=");
-        int i = this.b;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? i != 5 ? "null" : "REGISTER_ERROR" : "REGISTERED" : "UNREGISTERED" : "NOT_GENERATED" : "ATTEMPT_MIGRATION");
-        sb.append(", authToken=");
+        sb.append(", ");
         sb.append(this.c);
-        sb.append(", refreshToken=");
-        sb.append(this.d);
-        sb.append(", expiresInSecs=");
-        sb.append(this.e);
-        sb.append(", tokenCreationEpochInSecs=");
-        sb.append(this.f);
-        sb.append(", fisError=");
-        return y40.k(sb, this.g, "}");
+        sb.append(", ");
+        return o40.l(sb, encodeToString, ")");
     }
 }

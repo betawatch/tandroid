@@ -1,35 +1,25 @@
 // default package
 
-import android.text.TextUtils;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.ArrayList;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class jjd extends TLObject {
-    public final ArrayList a = new ArrayList();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class jjd extends c4 {
+    public static final Parcelable.Creator<jjd> CREATOR = new w47((byte) 24);
+    public final ArrayList a;
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        for (int i = 0; i < readInt32; i++) {
-            kjd kjdVar = new kjd();
-            kjdVar.readParams(inputSerializedData, z);
-            if (TextUtils.isEmpty(kjdVar.b)) {
-                return;
-            }
-            this.a.add(kjdVar);
-        }
+    public jjd(ArrayList arrayList) {
+        arrayList.getClass();
+        this.a = arrayList;
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        ArrayList arrayList = this.a;
-        outputSerializedData.writeInt32(arrayList.size());
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((kjd) arrayList.get(i)).serializeToStream(outputSerializedData);
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = ucf.r(parcel, 20293);
+        ucf.p(parcel, 1, this.a);
+        ucf.s(parcel, r);
     }
 }

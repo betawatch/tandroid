@@ -1,19 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class i7f implements j58 {
-    public static final i7f a = new i7f();
+public abstract class i7f {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw h8f.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw h8f.a();
+            }
+        } catch (h8f e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
+    }
+
+    public static p6f b(Object obj, Object obj2) {
+        p6f p6fVar = (p6f) ((swe) obj);
+        l6f l6fVar = (l6f) p6fVar.d(5);
+        l6fVar.a(p6fVar);
+        swe sweVar = (swe) obj2;
+        if (l6fVar.a.getClass().isInstance(sweVar)) {
+            l6fVar.a((p6f) sweVar);
+            return l6fVar.e();
         }
-        throw null;
+        vi6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

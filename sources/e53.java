@@ -1,162 +1,286 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
+import java.util.LinkedHashMap;
+import java.util.concurrent.Executor;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class e53 extends k01 {
-    public final t76 R1;
-    public final ArrayList S1;
-    public final boolean T1;
-    public final boolean U1;
-    public final boolean V1;
-    public boolean W1;
-    public TLRPC.Peer X1;
-    public TLRPC.InputPeer Y1;
-    public final e Z1;
-    public final long a2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class e53 extends g53 {
+    public final Context e;
+    public w43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final f43 i;
 
-    public e53(e eVar, ArrayList arrayList, long j, t76 t76Var) {
-        super(eVar, false);
-        boolean z;
-        String a0;
-        TLRPC.Chat M0 = ep7.s1(this.a).M0(Long.valueOf(-j));
-        this.Z1 = eVar;
-        this.a2 = j;
-        this.t1 = 0.26f;
-        ArrayList arrayList2 = new ArrayList(arrayList);
-        this.S1 = arrayList2;
-        this.R1 = t76Var;
-        boolean W = dg2.W(M0);
-        this.V1 = W;
-        this.X1 = (TLRPC.Peer) arrayList2.get(0);
-        final byte b = 1;
-        this.T1 = arrayList2.size() > 1;
-        this.U1 = dg2.w(14, M0);
-        Context context = this.b.getContext();
-        this.b.addView(new wb((byte) 10, context, this), zdf.d(-1, 120.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        textView.setGravity(17);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setSingleLine(true);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(cm.o());
-        textView.setText(W ? on6.a0(null, null, 2131742973, new Object[0]) : on6.a0(null, null, 2131742842, new Object[0]));
-        m7c.X(textView, j6c.Bi, null);
-        int M = cm.M(8.0f);
-        int i = j6c.xi;
-        int v0 = j6c.v0(null, i, false);
-        int i2 = j6c.X5;
-        int o = lq2.o(j6c.v0(null, i2, false), v18.E1);
-        w2a g0 = j6c.g0(M, M, M, M, v0, o, o);
-        i7c M2 = m7c.M(i);
-        i7c g = m7c.g(i2, v18.E1);
-        textView.setBackground(g0);
-        m7c.j(textView, g0, M2, g, null);
-        this.b.addView(textView, zdf.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 60.0f));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(17);
-        textView2.setEllipsize(truncateAt);
-        textView2.setSingleLine(true);
-        textView2.setTextSize(1, 14.0f);
-        textView2.setTypeface(cm.o());
-        if (W) {
-            z = false;
-            a0 = on6.a0(null, null, 2131742980, new Object[0]);
+    public e53(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new f43(this, new Handler(Looper.getMainLooper()), (byte) 1);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:82:0x016f A[Catch: JSONException -> 0x0190, all -> 0x0199, TryCatch #2 {JSONException -> 0x0190, blocks: (B:62:0x00fe, B:64:0x0105, B:66:0x010c, B:67:0x0119, B:69:0x011d, B:70:0x0122, B:73:0x0128, B:74:0x012d, B:76:0x0131, B:79:0x013b, B:82:0x016f, B:83:0x0172, B:85:0x0176, B:88:0x0180, B:90:0x0142, B:99:0x0165, B:100:0x016c), top: B:61:0x00fe, outer: #1 }] */
+    /* JADX WARN: Removed duplicated region for block: B:85:0x0176 A[Catch: JSONException -> 0x0190, all -> 0x0199, TryCatch #2 {JSONException -> 0x0190, blocks: (B:62:0x00fe, B:64:0x0105, B:66:0x010c, B:67:0x0119, B:69:0x011d, B:70:0x0122, B:73:0x0128, B:74:0x012d, B:76:0x0131, B:79:0x013b, B:82:0x016f, B:83:0x0172, B:85:0x0176, B:88:0x0180, B:90:0x0142, B:99:0x0165, B:100:0x016c), top: B:61:0x00fe, outer: #1 }] */
+    /* JADX WARN: Removed duplicated region for block: B:87:0x017e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final yz4 d(dwa dwaVar) {
+        n73 n73Var;
+        l60 l60Var;
+        h60 h60Var;
+        String jSONObject;
+        v89 v89Var = dwaVar.r;
+        String str = dwaVar.h;
+        String str2 = dwaVar.a;
+        String str3 = dwaVar.f;
+        if (str3 != null) {
+            str2.getClass();
+            Bundle bundle = new Bundle();
+            bundle.putString("androidx.credentials.BUNDLE_KEY_ID", str2);
+            bundle.putString("androidx.credentials.BUNDLE_KEY_PASSWORD", str3);
+            n73Var = new n73(str3, bundle, (byte) 2);
         } else {
-            z = false;
-            a0 = on6.a0(null, null, 2131742859, new Object[0]);
-        }
-        textView2.setText(a0);
-        textView2.setLetterSpacing(0.025f);
-        m7c.X(textView2, i, null);
-        int M3 = cm.M(8.0f);
-        int o2 = lq2.o(j6c.v0(null, i, z), v18.E1);
-        w2a g02 = j6c.g0(M3, M3, M3, M3, 0, o2, o2);
-        i7c g2 = m7c.g(i, v18.E1);
-        textView2.setBackground(g02);
-        m7c.j(textView2, g02, null, g2, null);
-        this.b.addView(textView2, zdf.d(-1, 48.0f, 80, 16.0f, 0.0f, 16.0f, 6.0f));
-        final byte b2 = 0;
-        textView.setOnClickListener(new View.OnClickListener(this) { // from class: c53
-            public final /* synthetic */ e53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                e53 e53Var = this.b;
-                switch (b3) {
-                    case 0:
-                        e53Var.Y1 = ep7.s1(e53Var.a).j1(ug7.C1(e53Var.X1));
-                        e53Var.dismiss();
-                        break;
-                    default:
-                        e53Var.Y1 = ep7.s1(e53Var.a).j1(ug7.C1(e53Var.X1));
-                        e53Var.W1 = true;
-                        e53Var.dismiss();
-                        break;
+            boolean z = false;
+            JSONObject jSONObject2 = null;
+            if (str != null) {
+                str2.getClass();
+                String str4 = dwaVar.b;
+                if (str4 == null) {
+                    str4 = null;
                 }
-            }
-        });
-        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: c53
-            public final /* synthetic */ e53 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                e53 e53Var = this.b;
-                switch (b3) {
-                    case 0:
-                        e53Var.Y1 = ep7.s1(e53Var.a).j1(ug7.C1(e53Var.X1));
-                        e53Var.dismiss();
-                        break;
-                    default:
-                        e53Var.Y1 = ep7.s1(e53Var.a).j1(ug7.C1(e53Var.X1));
-                        e53Var.W1 = true;
-                        e53Var.dismiss();
-                        break;
+                String str5 = dwaVar.c;
+                if (str5 == null) {
+                    str5 = null;
                 }
+                String str6 = dwaVar.d;
+                if (str6 == null) {
+                    str6 = null;
+                }
+                String str7 = dwaVar.n;
+                if (str7 == null) {
+                    str7 = null;
+                }
+                Uri uri = dwaVar.e;
+                if (uri == null) {
+                    uri = null;
+                }
+                str2.getClass();
+                str.getClass();
+                Bundle bundle2 = new Bundle();
+                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_ID", str2);
+                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_ID_TOKEN", str);
+                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_DISPLAY_NAME", str4);
+                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_FAMILY_NAME", str6);
+                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_GIVEN_NAME", str5);
+                bundle2.putString("com.google.android.libraries.identity.googleid.BUNDLE_KEY_PHONE_NUMBER", str7);
+                bundle2.putParcelable("com.google.android.libraries.identity.googleid.BUNDLE_KEY_PROFILE_PICTURE_URI", uri);
+                u65 u65Var = new u65("com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL", bundle2, (byte) 0);
+                if (str2.length() <= 0) {
+                    vi6.i("id should not be empty");
+                    throw null;
+                }
+                if (str.length() <= 0) {
+                    vi6.i("idToken should not be empty");
+                    throw null;
+                }
+                n73Var = u65Var;
+            } else if (v89Var != null) {
+                l60 l60Var2 = v89Var.f;
+                j60 j60Var = v89Var.e;
+                k60 k60Var = v89Var.d;
+                LinkedHashMap linkedHashMap = w89.a;
+                JSONObject jSONObject3 = new JSONObject();
+                if (k60Var != 0) {
+                    l60Var = k60Var;
+                } else if (j60Var != 0) {
+                    l60Var = j60Var;
+                } else {
+                    if (l60Var2 == null) {
+                        cub.b("No response set.");
+                        return null;
+                    }
+                    l60Var = l60Var2;
+                }
+                if (l60Var instanceof l60) {
+                    l60 l60Var3 = l60Var;
+                    n74 n74Var = l60Var3.a;
+                    n74Var.getClass();
+                    String str8 = l60Var3.b;
+                    i1 i1Var = (i1) w89.a.get(n74Var);
+                    if (i1Var == null) {
+                        throw new b05(new i1((byte) 26), o40.j("unknown fido gms exception - ", str8));
+                    }
+                    if (n74Var != n74.x || str8 == null || jpb.f(0, 2, str8, "Unable to get sync account") < 0) {
+                        throw new b05(i1Var, str8);
+                    }
+                    throw new sz4("Passkey retrieval was cancelled by the user.");
+                }
+                if (l60Var instanceof j60) {
+                    try {
+                        ste steVar = v89Var.c;
+                        try {
+                            JSONObject jSONObject4 = new JSONObject();
+                            if (steVar != null && steVar.p().length > 0) {
+                                jSONObject4.put("rawId", e7e.b(steVar.p()));
+                            }
+                            String str9 = v89Var.n;
+                            if (str9 != null) {
+                                jSONObject4.put("authenticatorAttachment", str9);
+                            }
+                            String str10 = v89Var.b;
+                            if (str10 != null && l60Var2 == null) {
+                                jSONObject4.put(TeXSymbolParser.TYPE_ATTR, str10);
+                            }
+                            String str11 = v89Var.a;
+                            if (str11 != null) {
+                                jSONObject4.put("id", str11);
+                            }
+                            String str12 = "response";
+                            if (j60Var != 0) {
+                                jSONObject2 = j60Var.b();
+                            } else if (k60Var != 0) {
+                                jSONObject2 = k60Var.b();
+                            } else {
+                                if (l60Var2 != null) {
+                                    try {
+                                        jSONObject2 = new JSONObject();
+                                        jSONObject2.put("code", (int) l60Var2.a.a);
+                                        String str13 = l60Var2.b;
+                                        if (str13 != null) {
+                                            jSONObject2.put("message", str13);
+                                        }
+                                        str12 = "error";
+                                    } catch (JSONException e) {
+                                        throw new RuntimeException("Error encoding AuthenticatorErrorResponse to JSON object", e);
+                                    }
+                                }
+                                if (jSONObject2 != null) {
+                                    jSONObject4.put(str12, jSONObject2);
+                                }
+                                h60Var = v89Var.h;
+                                if (h60Var == null) {
+                                    jSONObject4.put("clientExtensionResults", h60Var.b());
+                                } else if (z) {
+                                    jSONObject4.put("clientExtensionResults", new JSONObject());
+                                }
+                                jSONObject = jSONObject4.toString();
+                                jSONObject.getClass();
+                            }
+                            z = true;
+                            if (jSONObject2 != null) {
+                            }
+                            h60Var = v89Var.h;
+                            if (h60Var == null) {
+                            }
+                            jSONObject = jSONObject4.toString();
+                            jSONObject.getClass();
+                        } catch (JSONException e2) {
+                            throw new RuntimeException("Error encoding PublicKeyCredential to JSON object", e2);
+                        }
+                    } catch (Throwable th) {
+                        throw new uz4("The PublicKeyCredential response json had an unexpected exception when parsing: " + th.getMessage(), (byte) 2);
+                    }
+                } else {
+                    Log.e("PublicKeyUtility", "AuthenticatorResponse expected assertion response but got: ".concat(l60Var.getClass().getName()));
+                    jSONObject = jSONObject3.toString();
+                    jSONObject.getClass();
+                }
+                Bundle bundle3 = new Bundle();
+                bundle3.putString("androidx.credentials.BUNDLE_KEY_AUTHENTICATION_RESPONSE_JSON", jSONObject);
+                n73Var = new n73(jSONObject, bundle3, (byte) 3);
+            } else {
+                Log.w("BeginSignIn", "Credential returned but no google Id or password or passkey found");
+                n73Var = null;
             }
-        });
-        bn9 bn9Var = this.m1;
-        int i3 = this.v0;
-        bn9Var.setPadding(i3, 0, i3, cm.M(120.0f));
-        this.m1.setOnItemClickListener(new t(this, (byte) 18));
-        D();
-        R0();
-    }
-
-    @Override // k01
-    public final an9 B0(bn9 bn9Var) {
-        return new d53(this);
-    }
-
-    @Override // jz0
-    public final void C() {
-        super.C();
-        TLRPC.InputPeer inputPeer = this.Y1;
-        if (inputPeer != null) {
-            this.R1.a(inputPeer, this.S1.size() > 1, this.W1, false);
         }
+        if (n73Var != null) {
+            return new yz4(n73Var);
+        }
+        throw new uz4("When attempting to convert get response, null credential found", (byte) 2);
     }
 
-    @Override // k01
-    public final CharSequence E0() {
-        return this.V1 ? on6.M0(2131744427, null) : on6.M0(2131744424, null);
+    public final w43 e() {
+        w43 w43Var = this.f;
+        if (w43Var != null) {
+            return w43Var;
+        }
+        ry5.e("callback");
+        throw null;
+    }
+
+    public final Executor f() {
+        Executor executor = this.g;
+        if (executor != null) {
+            return executor;
+        }
+        ry5.e("executor");
+        throw null;
+    }
+
+    public final void g(xz4 xz4Var, CancellationSignal cancellationSignal, Executor executor, w43 w43Var) {
+        xz4Var.getClass();
+        w43Var.getClass();
+        executor.getClass();
+        this.h = cancellationSignal;
+        this.f = w43Var;
+        this.g = executor;
+        CredentialProviderPlayServicesImpl.Companion.getClass();
+        if (t53.a(cancellationSignal)) {
+            return;
+        }
+        Context context = this.e;
+        context.getClass();
+        byte b = 0;
+        qi0 qi0Var = new qi0(false);
+        ni0 ni0Var = new ni0(false, null, null, true, null, null, false);
+        pi0 pi0Var = new pi0(false, null, null);
+        oi0 oi0Var = new oi0(null, false);
+        PackageManager packageManager = context.getPackageManager();
+        packageManager.getClass();
+        long j = packageManager.getPackageInfo("com.google.android.gms", 0).versionCode;
+        pi0 pi0Var2 = pi0Var;
+        oi0 oi0Var2 = oi0Var;
+        boolean z = false;
+        for (z43 z43Var : xz4Var.a) {
+            if ((z43Var instanceof c05) && !z) {
+                if (j >= 231815000) {
+                    LinkedHashMap linkedHashMap = w89.a;
+                    oi0Var2 = new oi0(((c05) z43Var).e, true);
+                } else {
+                    LinkedHashMap linkedHashMap2 = w89.a;
+                    JSONObject jSONObject = new JSONObject(((c05) z43Var).e);
+                    String optString = jSONObject.optString("rpId", "");
+                    optString.getClass();
+                    if (optString.length() == 0) {
+                        throw new JSONException("GetPublicKeyCredentialOption - rpId not specified in the request or is unexpectedly empty");
+                    }
+                    pi0Var2 = new pi0(true, obf.a(jSONObject), optString);
+                }
+                z = true;
+            }
+        }
+        boolean z2 = j > 241217000 ? xz4Var.b : false;
+        umd a = e4f.a(context);
+        new ni0(false, null, null, true, null, null, false);
+        ri0 ri0Var = new ri0(qi0Var, ni0Var, a.l, false, 0, pi0Var2, oi0Var2, z2);
+        kwb b2 = lwb.b();
+        b2.c = new vb4[]{new vb4("auth_api_credentials_begin_sign_in", 8L)};
+        b2.a = new k59(a, ri0Var);
+        b2.b = false;
+        b2.d = (char) 1553;
+        a.e(0, b2.a()).addOnSuccessListener(new uv2(new c53(cancellationSignal, this, b), (byte) 8)).addOnFailureListener(new g92((Object) this, (Object) cancellationSignal, (byte) 13));
     }
 }

@@ -1,44 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.tl.TL_stories;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class qqb extends FrameLayout {
-    public final TL_stories.MediaArea a;
-    public final mp6 b;
-
-    public qqb(Context context, mp6 mp6Var, TL_stories.MediaArea mediaArea) {
-        super(context);
-        this.a = mediaArea;
-        this.b = mp6Var;
-        addView(mp6Var);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        mp6 mp6Var = this.b;
-        mp6Var.measure(i, i2);
-        int measuredWidth = (mp6Var.getMeasuredWidth() - mp6Var.getPaddingLeft()) - mp6Var.getPaddingRight();
-        int measuredHeight = (mp6Var.getMeasuredHeight() - mp6Var.getPaddingTop()) - mp6Var.getPaddingBottom();
-        float f = measuredWidth;
-        float f2 = f / 2.0f;
-        mp6Var.setPivotX(mp6Var.getPaddingLeft() + f2);
-        float f3 = measuredHeight;
-        float f4 = f3 / 2.0f;
-        mp6Var.setPivotY(mp6Var.getPaddingTop() + f4);
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        float f5 = size;
-        float f6 = size2;
-        float min = Math.min(f5 / f, f6 / f3);
-        mp6Var.setTranslationX((f5 / 2.0f) - (f2 + mp6Var.getPaddingLeft()));
-        mp6Var.setTranslationY((f6 / 2.0f) - (f4 + mp6Var.getPaddingTop()));
-        mp6Var.setScaleX(min);
-        mp6Var.setScaleY(min);
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public interface qqb extends Closeable, la6, b48 {
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @c28(ca6.ON_DESTROY)
+    void close();
 }

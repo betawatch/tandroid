@@ -1,41 +1,58 @@
 // default package
 
-import android.view.View;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class cw9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jz0 b;
-    public final /* synthetic */ Runnable c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class cw9 {
+    public final aw9 a;
+    public final ArrayList b;
+    public final int c;
+    public final int d;
+    public final dw9 e;
+    public int f;
+    public int g;
+    public dw9 h;
 
-    public /* synthetic */ cw9(jz0 jz0Var, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = jz0Var;
-        this.c = runnable;
+    public cw9(aw9 aw9Var, ArrayList arrayList, int i, int i2, dw9 dw9Var, int i3, int i4, dw9 dw9Var2) {
+        this.a = aw9Var;
+        this.b = arrayList;
+        this.c = i;
+        this.d = i2;
+        this.e = dw9Var;
+        this.f = i3;
+        this.g = i4;
+        this.h = dw9Var2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        jz0 jz0Var = this.b;
-        switch (b) {
-            case 0:
-                jz0Var.dismiss();
-                runnable.run();
-                break;
-            case 1:
-                jz0Var.dismiss();
-                runnable.run();
-                break;
-            default:
-                jz0Var.dismiss();
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
+    public final TL_iv.RichText a(int i) {
+        int i2 = i == this.c ? this.d : 0;
+        int i3 = i == this.f ? this.g : Integer.MAX_VALUE;
+        return (i2 == 0 && i3 == Integer.MAX_VALUE) ? (TL_iv.RichText) this.b.get(i) : b(i).b(i2, i3);
+    }
+
+    public final dw9 b(int i) {
+        if (i == this.c) {
+            return this.e;
         }
+        int i2 = this.f;
+        ArrayList arrayList = this.b;
+        aw9 aw9Var = this.a;
+        if (i != i2) {
+            TL_iv.RichText richText = (TL_iv.RichText) arrayList.get(i);
+            IdentityHashMap identityHashMap = new IdentityHashMap();
+            return new dw9(richText, identityHashMap, aw9Var.o(richText, 0, identityHashMap).length(), 0);
+        }
+        dw9 dw9Var = this.h;
+        if (dw9Var != null) {
+            return dw9Var;
+        }
+        TL_iv.RichText richText2 = (TL_iv.RichText) arrayList.get(i);
+        IdentityHashMap identityHashMap2 = new IdentityHashMap();
+        dw9 dw9Var2 = new dw9(richText2, identityHashMap2, aw9Var.o(richText2, 0, identityHashMap2).length(), 0);
+        this.h = dw9Var2;
+        return dw9Var2;
     }
 }

@@ -1,45 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Build;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class kx5 implements z05 {
-    public final /* synthetic */ lx5 a;
+public final class kx5 implements v79 {
+    public final Object a;
 
-    public kx5(lx5 lx5Var) {
-        this.a = lx5Var;
+    public /* synthetic */ kx5(Object obj) {
+        this.a = obj;
     }
 
-    @Override // z05
-    public final void g(Throwable th) {
-        this.a.d.a(td4.a(2000, th));
+    public static kx5 a(Object obj) {
+        if (obj != null) {
+            return new kx5(obj);
+        }
+        hed.f("instance cannot be null");
+        return null;
     }
 
-    @Override // z05
-    public final void onSuccess(Object obj) {
-        ew4 ew4Var;
-        Bitmap bitmap = (Bitmap) obj;
-        this.a.i = (byte) 50;
-        dw4 dw4Var = new dw4();
-        dw4Var.A = bitmap.getHeight();
-        dw4Var.z = bitmap.getWidth();
-        dw4Var.s = ns7.n("image/raw");
-        dw4Var.K = rp2.i;
-        ew4 ew4Var2 = new ew4(dw4Var);
-        if (this.a.e && Build.VERSION.SDK_INT >= 34 && bitmap.hasGainmap()) {
-            dw4 a = ew4Var2.a();
-            a.s = ns7.n("image/jpeg_r");
-            ew4Var = new ew4(a);
-        } else {
-            ew4Var = ew4Var2;
+    public final Object b() {
+        if (nxd.b == null) {
+            nxd.b = new e50();
         }
-        try {
-            this.a.d.g(2, ew4Var2);
-            this.a.f.submit(new dn4((Object) this, (Object) bitmap, (Object) ew4Var, (byte) 23));
-        } catch (RuntimeException e) {
-            this.a.d.a(td4.a(1000, e));
+        synchronized (nxd.a) {
         }
+        throw new IllegalStateException("Must call PhenotypeContext.setContext() first");
+    }
+
+    @Override // w79
+    public final Object get() {
+        return this.a;
     }
 }

@@ -1,37 +1,19 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class gkb {
+    public int a;
+    public int b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class gkb extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hkb b;
-
-    public /* synthetic */ gkb(hkb hkbVar, byte b) {
-        this.a = b;
-        this.b = hkbVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        hkb hkbVar = this.b;
-        switch (b) {
-            case 0:
-                hkbVar.H = 1.0f;
-                hkbVar.invalidate();
-                hkbVar.K = null;
-                break;
-            case 1:
-                hkbVar.m(((Float) hkbVar.w.getAnimatedValue()).floatValue());
-                hkbVar.w = null;
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                hkbVar.J = null;
-                break;
+    public final int a() {
+        if (this.a != 6) {
+            return 0;
         }
+        int i = this.b;
+        if (i == 7) {
+            return 1;
+        }
+        return i == 6 ? 2 : 0;
     }
 }

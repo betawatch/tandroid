@@ -1,67 +1,54 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import androidx.datastore.core.NativeSharedCounter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nq7 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
+public final class nq7 extends lsb implements ow4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rq7 b;
 
-    public /* synthetic */ nq7(sr7 sr7Var, long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
-        this.e = sr7Var;
-        this.b = j;
-        this.d = z;
-        this.f = inputPeer;
-        this.c = j2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nq7(rq7 rq7Var, nz2 nz2Var, byte b) {
+        super(2, nz2Var);
+        this.a = b;
+        this.b = rq7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.PeerSettings peerSettings;
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
         byte b = this.a;
-        TLObject tLObject = this.f;
-        Object obj = this.e;
+        rq7 rq7Var = this.b;
         switch (b) {
             case 0:
-                ((sr7) obj).getMessagesController().L3(this.b, this.d, (TLRPC.InputPeer) tLObject, this.c);
-                break;
+                return new nq7(rq7Var, nz2Var, (byte) 0);
             default:
-                afb afbVar = (afb) obj;
-                int i = afbVar.a;
-                if (tLObject instanceof TLRPC.TL_boolTrue) {
-                    long j = this.b;
-                    long j2 = this.c;
-                    if (j == 0) {
-                        TLRPC.UserFull Y1 = ep7.s1(i).Y1(j2);
-                        if (Y1 != null && (peerSettings = Y1.settings) != null) {
-                            peerSettings.flags &= -16385;
-                            peerSettings.charge_paid_message_stars = 0L;
-                        }
-                        ep7.s1(i).c4.edit().putLong(ny6.l(j2, "dialog_bar_paying_"), 0L).apply();
-                        ep7.s1(i).i3(ep7.s1(i).X1(Long.valueOf(j2)), ep7.s1(i).M0(Long.valueOf(-j2)), true);
-                        gz2.r(i).D(true);
-                        v18.f(i).k(v18.R3, Long.valueOf(j2));
-                        break;
-                    } else {
-                        afbVar.a0(-j, j2, this.d);
-                        break;
-                    }
-                }
-                break;
+                return new nq7(rq7Var, nz2Var, (byte) 1);
         }
     }
 
-    public /* synthetic */ nq7(afb afbVar, TLObject tLObject, long j, long j2, boolean z) {
-        this.e = afbVar;
-        this.f = tLObject;
-        this.b = j;
-        this.c = j2;
-        this.d = z;
+    @Override // ow4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        i03 i03Var = (i03) obj;
+        nz2 nz2Var = (nz2) obj2;
+        switch (b) {
+        }
+        return ((nq7) create(i03Var, nz2Var)).invokeSuspend(emcVar);
+    }
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        NativeSharedCounter nativeSharedCounter = iqa.b;
+        rq7 rq7Var = this.b;
+        icf.b(obj);
+        switch (b) {
+            case 0:
+                return new Integer(nativeSharedCounter.nativeGetCounterValue(((iqa) rq7Var.i.getValue()).a));
+            default:
+                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((iqa) rq7Var.i.getValue()).a));
+        }
     }
 }

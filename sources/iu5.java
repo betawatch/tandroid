@@ -1,6 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class iu5 extends Exception {
+public final class iu5 {
+    public String a;
+    public final boolean b;
+    public Bitmap c;
+    public Drawable d;
+    public int e;
+
+    public iu5(Bitmap bitmap, String str, int i) {
+        this.c = bitmap;
+        this.a = str;
+        this.e = i;
+        if (str != null) {
+            fu5.z().D(this.a);
+        }
+    }
+
+    public final void a() {
+        Bitmap bitmap;
+        if (this.a == null) {
+            if (this.b && (bitmap = this.c) != null) {
+                bitmap.recycle();
+            }
+            this.c = null;
+            this.d = null;
+            return;
+        }
+        boolean l = fu5.z().l(this.a);
+        if (!fu5.z().F(this.a, false) && l) {
+            Bitmap bitmap2 = this.c;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            } else {
+                Drawable drawable = this.d;
+                if (drawable != null) {
+                    if (drawable instanceof cd9) {
+                        ((cd9) drawable).y(false);
+                    } else if (drawable instanceof fn) {
+                        ((fn) drawable).u();
+                    } else if (drawable instanceof BitmapDrawable) {
+                        ((BitmapDrawable) drawable).getBitmap().recycle();
+                    }
+                }
+            }
+        }
+        this.a = null;
+        this.c = null;
+        this.d = null;
+    }
+
+    public iu5(Bitmap bitmap) {
+        this.c = bitmap;
+        this.b = true;
+    }
 }

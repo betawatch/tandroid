@@ -1,66 +1,49 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zc6 implements mr7 {
-    public final /* synthetic */ LaunchActivity a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ bp3 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ ArrayList e;
-    public final /* synthetic */ Uri f;
-    public final /* synthetic */ ee h;
+public final class zc6 extends bx3 {
+    public boolean F;
+    public final /* synthetic */ bd6 G;
 
-    public /* synthetic */ zc6(LaunchActivity launchActivity, int i, bp3 bp3Var, boolean z, ArrayList arrayList, Uri uri, ee eeVar) {
-        this.a = launchActivity;
-        this.b = i;
-        this.c = bp3Var;
-        this.d = z;
-        this.e = arrayList;
-        this.f = uri;
-        this.h = eeVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zc6(bd6 bd6Var, Context context, String str, k0c k0cVar) {
+        super(context, str, false, false, -1, k0cVar);
+        this.G = bd6Var;
     }
 
-    @Override // mr7
-    public final void run(long j) {
-        ee eeVar = this.h;
-        String str = LaunchActivity.G1;
-        LaunchActivity launchActivity = this.a;
-        if (j != 0) {
-            Bundle m = xv2.m("scrollToTopOnResume", true);
-            if (!cm.R1()) {
-                v18.f(this.b).k(v18.s, new Object[0]);
-            }
-            if (gl3.D(j)) {
-                m.putLong("user_id", j);
-            } else {
-                m.putLong("chat_id", -j);
-            }
-            zw1 zw1Var = new zw1(m);
-            zw1Var.U9 = true;
-            aw5 N = launchActivity.N();
-            bp3 bp3Var = this.c;
-            ((ActionBarLayout) N).T(zw1Var, bp3Var != null || this.d, bp3Var == null);
-        } else {
-            ArrayList arrayList = this.e;
-            launchActivity.a0 = arrayList;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                launchActivity.a0 = arrayList;
-            }
-            arrayList.add(0, this.f);
-            launchActivity.j0(true);
+    @Override // bx3
+    public final void b(Editable editable) {
+        int i;
+        if (this.F) {
+            return;
+        }
+        if (TextUtils.isEmpty(editable)) {
+            this.G.s.setText("");
+            return;
         }
         try {
-            eeVar.dismiss();
+            long parseLong = Long.parseLong(editable.toString());
+            if (parseLong > this.G.getMessagesController().n4.O2.f()) {
+                this.F = true;
+                parseLong = this.G.getMessagesController().n4.O2.f();
+                setText(Long.toString(parseLong));
+                this.F = false;
+            }
+            bd6 bd6Var = this.G;
+            TextView textView = bd6Var.s;
+            int i2 = bd6Var.getConnectionsManager().isTestBackend() ? 2131745742 : 2131745745;
+            mj0 h = mj0.h();
+            i = ((e) this.G).currentAccount;
+            textView.setText(wi6.a0(null, null, i2, h.e((long) ((parseLong / 1000.0d) * pk7.u1(i).n4.H3.i), "USD")));
         } catch (Exception e) {
-            pj4.g(e, true);
+            zf4.g(e, true);
         }
     }
 }

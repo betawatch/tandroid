@@ -1,92 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.os.Process;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
 public final class b49 {
-    public final Context a;
-    public final bzb b;
-    public final int c;
-    public final bzb d;
-    public final bzb e;
-    public boolean f;
+    public final double[] a = new double[16];
+    public final double[] b = new double[16];
+    public final double[] c = new double[16];
+    public final double[] d = new double[16];
+    public final double[] e = new double[16];
+    public final double[] f = new double[16];
+    public final double[] g = new double[16];
+    public final double[] h = new double[16];
+    public final double[] i = new double[16];
+    public final double[] j = new double[16];
+    public final boolean[] k = new boolean[16];
+    public final boolean[] l = new boolean[16];
+    public final double[] m = new double[16];
+    public final double[] n = new double[16];
+    public boolean o;
+    public double p;
+    public double q;
+    public double r;
+    public double s;
+    public double t;
+    public double u;
+    public double v;
+    public long w;
 
-    public b49(Context context, ewc ewcVar) {
-        context.getClass();
-        ewcVar.getClass();
-        this.a = context;
-        final byte b = 0;
-        this.b = new bzb(new vz4(this) { // from class: a49
-            public final /* synthetic */ b49 b;
-
-            {
-                this.b = this;
+    public b49(long j) {
+        double a;
+        double d;
+        this.w = j;
+        for (int i = 0; i < 16; i++) {
+            double a2 = a() * 2.0d * 3.141592653589793d;
+            double sqrt = (Math.sqrt(a()) * 0.62d) + 0.15d;
+            boolean z = true;
+            boolean z2 = a() < 0.3d;
+            this.a[i] = Math.cos(a2) * sqrt;
+            this.b[i] = Math.sin(a2) * sqrt;
+            double[] dArr = this.e;
+            if (z2) {
+                a = a() * 0.03d;
+                d = 0.085d;
+            } else {
+                a = a() * 0.025d;
+                d = 0.055d;
             }
-
-            @Override // vz4
-            public final Object invoke() {
-                byte b2 = b;
-                b49 b49Var = this.b;
-                switch (b2) {
-                    case 0:
-                        return ((c49) b49Var.e.getValue()).a;
-                    default:
-                        return t4.g(b49Var.a);
-                }
+            dArr[i] = a + d;
+            this.f[i] = a() * 2.0d * 3.141592653589793d;
+            this.g[i] = (a() - 0.5d) * 0.9d;
+            this.h[i] = (a() - 0.5d) * 0.5d;
+            this.i[i] = (a() * 0.5d) + 0.5d;
+            this.k[i] = i % 3 != 0;
+            this.j[i] = z2 ? 1.3d : 0.9d;
+            boolean[] zArr = this.l;
+            if (i % 2 != 0) {
+                z = false;
             }
-        });
-        this.c = Process.myPid();
-        this.d = new bzb(new wt2(ewcVar, (byte) 2));
-        final byte b2 = 1;
-        this.e = new bzb(new vz4(this) { // from class: a49
-            public final /* synthetic */ b49 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // vz4
-            public final Object invoke() {
-                byte b22 = b2;
-                b49 b49Var = this.b;
-                switch (b22) {
-                    case 0:
-                        return ((c49) b49Var.e.getValue()).a;
-                    default:
-                        return t4.g(b49Var.a);
-                }
-            }
-        });
+            zArr[i] = z;
+        }
     }
 
-    public final String a() {
-        return (String) this.b.getValue();
-    }
-
-    public final Map b(Map map) {
-        bzb bzbVar = this.d;
-        if (map == null) {
-            Map singletonMap = Collections.singletonMap(a(), new z39(Process.myPid(), (String) bzbVar.getValue()));
-            singletonMap.getClass();
-            return singletonMap;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(map);
-        linkedHashMap.put(a(), new z39(Process.myPid(), (String) bzbVar.getValue()));
-        int size = linkedHashMap.size();
-        if (size == 0) {
-            return s84.a;
-        }
-        if (size != 1) {
-            return new LinkedHashMap(linkedHashMap);
-        }
-        Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-        Map singletonMap2 = Collections.singletonMap(entry.getKey(), entry.getValue());
-        singletonMap2.getClass();
-        return singletonMap2;
+    public final double a() {
+        this.w = (this.w * 6364136223846793005L) + 1442695040888963407L;
+        return (r0 >>> 11) / 9.007199254740992E15d;
     }
 }

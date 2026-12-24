@@ -1,41 +1,35 @@
 // default package
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ph3 implements ThreadFactory {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class ph3 {
+    public static final ph3 c = new ph3(new mo7(18));
+    public static final String d;
+    public static final String e;
+    public final int a = 0;
+    public final int b = 0;
 
-    public ph3() {
-        this.a = (byte) 0;
-        this.b = new AtomicInteger(0);
+    static {
+        String str = spc.a;
+        d = "1";
+        e = "2";
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                Thread thread = new Thread(runnable);
-                thread.setName("arch_disk_io_" + ((AtomicInteger) obj).getAndIncrement());
-                return thread;
-            case 1:
-                Thread newThread = Executors.defaultThreadFactory().newThread(new nb4(runnable, (byte) 0));
-                newThread.setName("awaitEvenIfOnMainThread task continuation executor" + ((AtomicLong) obj).getAndIncrement());
-                return newThread;
-            default:
-                return ((ThreadFactory) obj).newThread(new b9a(runnable, (byte) 4));
+    public ph3(mo7 mo7Var) {
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ph3)) {
+            return false;
+        }
+        ph3 ph3Var = (ph3) obj;
+        return this.a == ph3Var.a && this.b == ph3Var.b;
     }
 
-    public /* synthetic */ ph3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public final int hashCode() {
+        return (((16337 + this.a) * 31) + this.b) * 31;
     }
 }

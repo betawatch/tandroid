@@ -1,29 +1,39 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hj1 implements Runnable {
+public final /* synthetic */ class hj1 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ck1 b;
+    public final /* synthetic */ pj1 b;
 
-    public /* synthetic */ hj1(ck1 ck1Var, byte b) {
+    public /* synthetic */ hj1(pj1 pj1Var, byte b) {
         this.a = b;
-        this.b = ck1Var;
+        this.b = pj1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ck1 ck1Var = this.b;
+        pj1 pj1Var = this.b;
         switch (b) {
             case 0:
-                ck1Var.getClass();
-                xv2.v(null, 2131752219, d51.b0(ck1Var), R.raw.done, 36);
+                bm.g3(new f41(pj1Var, tLObject, (byte) 27));
+                break;
+            case 1:
+                bm.g3(new f41(pj1Var, tL_error, (byte) 26));
+                break;
+            case 2:
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    bm.g3(new gj1(pj1Var, (byte) 5));
+                    break;
+                }
                 break;
             default:
-                ck1Var.g1();
+                bm.g3(new tw0(pj1Var, tL_error, tLObject, (byte) 19));
                 break;
         }
     }

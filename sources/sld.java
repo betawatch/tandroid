@@ -1,96 +1,66 @@
 // default package
 
-import android.os.SystemClock;
-import java.nio.charset.StandardCharsets;
-import org.json.JSONObject;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class sld {
-    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public int d;
-    public int e;
-    public boolean i;
-    public boolean j;
-    public int l;
-    public long f = -4611686018427387904L;
-    public long g = -4611686018427387904L;
-    public long h = -4611686018427387904L;
-    public final long[] k = new long[10];
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class sld extends bmd {
+    public final th0 b;
 
-    public sld(JSONObject jSONObject) {
-        boolean z = false;
-        boolean z2 = (jSONObject == null || (jSONObject != null && jSONObject.optBoolean("preview")) || !jSONObject.optBoolean("canQuery")) ? false : true;
-        this.a = z2;
-        this.b = z2 && jSONObject.optBoolean("backgroundQuery");
-        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
-            z = true;
-        }
-        this.c = z;
+    public sld(int i, th0 th0Var) {
+        super(i);
+        this.b = th0Var;
     }
 
-    public final synchronized boolean a(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z) {
-            long[] jArr = this.k;
-            int i = this.l;
-            if (elapsedRealtime - jArr[i] >= 1000) {
-                jArr[i] = elapsedRealtime;
-                this.l = (i + 1) % jArr.length;
-                return true;
+    @Override // bmd
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
+    }
+
+    @Override // bmd
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, j47.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
+    }
+
+    @Override // bmd
+    public final void c(zob zobVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) zobVar.b;
+        th0 th0Var = this.b;
+        map.put(th0Var, valueOf);
+        th0Var.b(new qmd(zobVar, th0Var));
+    }
+
+    @Override // bmd
+    public final void d(ykd ykdVar) {
+        try {
+            th0 th0Var = this.b;
+            try {
+                try {
+                    th0Var.n(ykdVar.b);
+                } catch (DeadObjectException e) {
+                    th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
             }
+        } catch (RuntimeException e3) {
+            b(e3);
         }
-        return false;
-    }
-
-    public final boolean b(long j) {
-        return this.e < this.d && j - this.f <= 10000;
-    }
-
-    public final synchronized boolean c(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z || !b(elapsedRealtime)) {
-            return false;
-        }
-        this.e = this.d;
-        return true;
-    }
-
-    public final synchronized boolean d(String str, boolean z, boolean z2) {
-        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z2 && b(elapsedRealtime)) {
-            this.e = this.d;
-            this.h = -4611686018427387904L;
-            this.j = true;
-        } else {
-            if (!this.b || z || elapsedRealtime - this.g < 1000) {
-                return false;
-            }
-            this.g = elapsedRealtime;
-        }
-        this.i = true;
-        return true;
-    }
-
-    public final synchronized boolean e(String str, boolean z) {
-        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (b(elapsedRealtime)) {
-            this.e = this.d;
-        } else if (elapsedRealtime - this.h > 10000) {
-            return false;
-        }
-        this.h = -4611686018427387904L;
-        this.j = true;
-        this.i = true;
-        return true;
     }
 }

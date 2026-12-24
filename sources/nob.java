@@ -1,39 +1,25 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Paint;
 import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class nob extends xl8 {
-    public final /* synthetic */ oob J3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nob(oob oobVar, Context context, kub kubVar, vl8 vl8Var, y93 y93Var) {
-        super(context, kubVar, vl8Var, y93Var);
-        this.J3 = oobVar;
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (wt5.c) {
-            wt5.b.add(this);
-        } else {
-            super.invalidate();
-        }
-    }
-
-    @Override // xl8
-    public final boolean w0() {
-        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.J3.f.getCurrentItem();
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (wt5.c) {
-            wt5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
-        }
-    }
+public final class nob {
+    public View a;
+    public ImageReceiver b;
+    public ImageReceiver c;
+    public hd9 d;
+    public lob e;
+    public kob f;
+    public View g;
+    public float h;
+    public float i;
+    public Paint j;
+    public float k;
+    public ImageReceiver l;
+    public lib m;
+    public boolean n;
+    public int o;
 }

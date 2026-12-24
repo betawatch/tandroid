@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class Row implements i56 {
+public final class Row implements q06 {
     public static final int IMAGE_TYPE_ICON = 4;
     public static final int IMAGE_TYPE_LARGE = 2;
     public static final int IMAGE_TYPE_SMALL = 1;
@@ -18,7 +18,7 @@ public final class Row implements i56 {
     private final boolean mIsEnabled;
     private final Metadata mMetadata;
     private final int mNumericDecoration;
-    private final t68 mOnClickDelegate;
+    private final w18 mOnClickDelegate;
     private final int mRowImageType;
     private final List<CarText> mTexts;
     private final CarText mTitle;
@@ -71,7 +71,7 @@ public final class Row implements i56 {
         return this.mNumericDecoration;
     }
 
-    public t68 getOnClickDelegate() {
+    public w18 getOnClickDelegate() {
         return this.mOnClickDelegate;
     }
 
@@ -128,7 +128,7 @@ public final class Row implements i56 {
         return this;
     }
 
-    public Row(h6a h6aVar) {
+    public Row(o0a o0aVar) {
         throw null;
     }
 }

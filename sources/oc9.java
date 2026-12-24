@@ -1,61 +1,84 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class oc9 {
-    public static final oc9 c = new oc9();
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final sud a = new sud((byte) 1);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class oc9 extends Drawable {
+    public final View a;
+    public final Paint b;
+    private final Path c;
+    public int d;
+    public boolean e;
+    public final gn f;
 
-    public final vaa a(Class cls) {
-        fe4 fe4Var;
-        vaa w;
-        Class cls2;
-        e36.a(cls, "messageType");
-        ConcurrentHashMap concurrentHashMap = this.b;
-        vaa vaaVar = (vaa) concurrentHashMap.get(cls);
-        if (vaaVar != null) {
-            return vaaVar;
-        }
-        Class cls3 = yaa.a;
-        if (!d35.class.isAssignableFrom(cls) && (cls2 = yaa.a) != null && !cls2.isAssignableFrom(cls)) {
-            nn6.k("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        wi9 a = ((gw6) this.a.b).a(cls);
-        if ((a.d & 2) == 2) {
-            if (d35.class.isAssignableFrom(cls)) {
-                w = new vi7(yaa.c, ge4.a, a.a);
-            } else {
-                tsc tscVar = yaa.b;
-                fe4 fe4Var2 = ge4.b;
-                if (fe4Var2 == null) {
-                    wzb.b("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                w = new vi7(tscVar, fe4Var2, a.a);
-            }
-        } else if (d35.class.isAssignableFrom(cls)) {
-            w = yh7.w(a, ly7.b, fj6.b, yaa.c, wz8.F(a.a()) != 1 ? ge4.a : null, mw6.b);
-        } else {
-            ky7 ky7Var = ly7.a;
-            ej6 ej6Var = fj6.a;
-            tsc tscVar2 = yaa.b;
-            if (wz8.F(a.a()) != 1) {
-                fe4 fe4Var3 = ge4.b;
-                if (fe4Var3 == null) {
-                    wzb.b("Protobuf runtime is not correctly loaded.");
-                    return null;
-                }
-                fe4Var = fe4Var3;
-            } else {
-                fe4Var = null;
-            }
-            w = yh7.w(a, ky7Var, ej6Var, tscVar2, fe4Var, mw6.a);
-        }
-        vaa vaaVar2 = (vaa) concurrentHashMap.putIfAbsent(cls, w);
-        return vaaVar2 != null ? vaaVar2 : w;
+    public oc9(View view) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Path path = new Path();
+        this.c = path;
+        this.d = xw7.d4;
+        this.a = view;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.M(1.0f));
+        this.f = new gn(view, 0L, 350L, a73.h);
+        float O = bm.O(4.66f);
+        float O2 = bm.O(2.16f);
+        path.rewind();
+        path.moveTo(O / 2.0f, 0.0f);
+        float f = (-O) / 2.0f;
+        path.lineTo(f, 0.0f);
+        float f2 = f + O2;
+        path.lineTo(f2, -O2);
+        path.moveTo(f, 0.0f);
+        path.lineTo(f2, O2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        float e = this.f.e(this.e);
+        float O = bm.O(2.51f);
+        canvas.save();
+        canvas.translate(centerX, centerY);
+        canvas.save();
+        canvas.translate(O, O);
+        canvas.rotate(45.0f);
+        canvas.scale(bm.V1(-1.0f, 1.0f, e), 1.0f);
+        Path path = this.c;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.restore();
+        canvas.save();
+        float f = -O;
+        canvas.translate(f, f);
+        canvas.rotate(225.0f);
+        canvas.scale(bm.V1(-1.0f, 1.0f, e), 1.0f);
+        canvas.drawPath(this.c, paint);
+        canvas.restore();
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d = i;
+        this.b.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

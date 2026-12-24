@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class yde implements j58 {
-    public static final yde a = new yde();
+public interface yde {
+    Object a();
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
-    }
+    void b(Object obj);
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, ytd ytdVar);
+
+    void d(b2e b2eVar, b2e b2eVar2);
+
+    int e(b2e b2eVar);
+
+    boolean f(b2e b2eVar, b2e b2eVar2);
+
+    boolean g(Object obj);
 }

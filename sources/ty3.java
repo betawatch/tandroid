@@ -1,34 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.util.AttributeSet;
-import android.widget.EdgeEffect;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class ty3 {
-    public static EdgeEffect a(Context context, AttributeSet attributeSet) {
-        try {
-            return new EdgeEffect(context, attributeSet);
-        } catch (Throwable unused) {
-            return new EdgeEffect(context);
-        }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ty3 implements Runnable {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ wy3 c;
+
+    public ty3(wy3 wy3Var, int i, int i2) {
+        this.c = wy3Var;
+        this.a = i;
+        this.b = i2;
     }
 
-    public static float b(EdgeEffect edgeEffect) {
-        try {
-            return edgeEffect.getDistance();
-        } catch (Throwable unused) {
-            return 0.0f;
-        }
-    }
-
-    public static float c(EdgeEffect edgeEffect, float f, float f2) {
-        try {
-            return edgeEffect.onPullDistance(f, f2);
-        } catch (Throwable unused) {
-            edgeEffect.onPull(f, f2);
-            return 0.0f;
+    @Override // java.lang.Runnable
+    public final void run() {
+        yd2 yd2Var;
+        zv1 zv1Var;
+        wy3 wy3Var = this.c;
+        yr1 yr1Var = wy3Var.I;
+        if (wy3Var.n) {
+            int i = 0;
+            while (true) {
+                if (i >= yr1Var.getChildCount()) {
+                    yd2Var = null;
+                    break;
+                }
+                View childAt = yr1Var.getChildAt(i);
+                if (childAt instanceof yd2) {
+                    yd2Var = (yd2) childAt;
+                    String Z1 = yd2Var.getMessageObject().Z1();
+                    if (Z1 == null) {
+                        Z1 = yd2Var.getMessageObject().k.message;
+                    }
+                    if (yd2Var.getPhotoImage().D() && Z1 != null && yd2Var.getMessageObject().i1() == this.a) {
+                        break;
+                    }
+                }
+                i++;
+            }
+            if (yd2Var == null || (zv1Var = wy3Var.a) == null) {
+                return;
+            }
+            zv1Var.hb(yd2Var);
+            String Z12 = yd2Var.getMessageObject().Z1();
+            if (!l04.a(Z12) && !"🍑".equals(Z12) && !"⚰".equals(Z12) && !yd2Var.getMessageObject().f4() && !yd2Var.getMessageObject().L2()) {
+                try {
+                    yd2Var.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+            wy3Var.n(yd2Var, this.b, false, true);
         }
     }
 }

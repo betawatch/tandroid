@@ -1,68 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.os.Bundle;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class b11 {
+    public final String a;
+    public int b;
+    public int c;
+    public r01 d;
+    public r01 e;
+    public int f;
+    public long g;
+    public boolean h;
+    public byte[] i;
+    public int j;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class b11 extends FrameLayout {
-    public final byte a;
-    public final ImageView b;
-    public final ImageView c;
-    public final a11 d;
-
-    public b11(Context context) {
-        super(context);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, zdf.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
-        a11 a11Var = new a11(context, true, null, (byte) 0);
-        this.d = a11Var;
-        a11Var.setReportChanges(true);
-        a11Var.setDelegate(new uu6(this));
-        a11Var.setImportantForAccessibility(2);
-        addView(a11Var, zdf.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        addView(imageView2, zdf.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
-        imageView.setImageResource(R.drawable.msg_brightness_low);
-        imageView2.setImageResource(R.drawable.msg_brightness_high);
-        this.a = (byte) 48;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = j6c.g6;
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        m7c.s(this.b, i, null, mode);
-        m7c.s(this.c, i, null, mode);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.d.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(this.a), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return super.performAccessibilityAction(i, bundle) || this.d.getSeekBarAccessibilityDelegate().g(this, i, bundle);
-    }
-
-    public void setProgress(float f) {
-        this.d.setProgress(f);
+    public b11(String str, int i, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
     }
 }

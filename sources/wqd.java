@@ -1,48 +1,38 @@
 // default package
 
-import android.os.Process;
-import android.os.RemoteException;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.IllegalFormatException;
-import java.util.Locale;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class wqd {
-    public final String a;
+public abstract class wqd extends oid implements Set, j$.util.Set {
+    public transient wpd n;
 
-    public wqd(String str) {
-        this.a = ("UID: [" + Process.myUid() + "]  PID: [" + Process.myPid() + "] ").concat(str);
-    }
-
-    public static String d(String str, String str2, Object... objArr) {
-        if (objArr.length > 0) {
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
             try {
-                str2 = String.format(Locale.US, str2, objArr);
-            } catch (IllegalFormatException e) {
-                Log.e("PlayCore", "Unable to format ".concat(str2), e);
-                str2 = ny6.n(str2, " [", TextUtils.join(", ", objArr), "]");
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
             }
         }
-        return ny6.m(str, " : ", str2);
+        return false;
     }
 
-    public final void a(RemoteException remoteException, String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 6)) {
-            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        Iterator it = iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-    }
-
-    public final void b(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 4)) {
-            Log.i("PlayCore", d(this.a, str, objArr));
-        }
-    }
-
-    public final void c(String str, Object... objArr) {
-        if (Log.isLoggable("PlayCore", 5)) {
-            Log.w("PlayCore", d(this.a, str, objArr));
-        }
+        return i;
     }
 }

@@ -1,74 +1,204 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.media.MediaCodecInfo;
-import android.text.TextUtils;
-import android.util.Pair;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.util.concurrent.ExecutionException;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.MediaStream;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnectionFactory;
+import android.util.Log;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lf3 implements nf3, Continuation, NativeLifecycleLock.NativePointerCallable, ypb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class lf3 {
+    public final ViewGroup a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public boolean d;
+    public boolean e;
 
-    public /* synthetic */ lf3(pp2 pp2Var, String str) {
-        this.a = (byte) 3;
-        this.b = str;
+    public lf3(ViewGroup viewGroup) {
+        viewGroup.getClass();
+        this.a = viewGroup;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
     }
 
-    @Override // nf3
-    public final int a(MediaCodecInfo mediaCodecInfo) {
-        mt mtVar = j94.a;
-        MediaCodecInfo.EncoderCapabilities encoderCapabilities = mediaCodecInfo.getCapabilitiesForType(this.b).getEncoderCapabilities();
-        encoderCapabilities.getClass();
-        if (encoderCapabilities.isBitrateModeSupported(1)) {
-            return 0;
+    public final void a(ArrayList arrayList, boolean z) {
+        if (hu4.K(2)) {
+            Log.v("FragmentManager", "Collecting Effects");
         }
-        return ConnectionsManager.DEFAULT_DATACENTER_ID;
+        Iterator it = arrayList.iterator();
+        if (it.hasNext()) {
+            throw null;
+        }
+        ListIterator listIterator = arrayList.listIterator(arrayList.size());
+        if (listIterator.hasPrevious()) {
+            throw null;
+        }
+        if (hu4.K(2)) {
+            Log.v("FragmentManager", "Executing operations from null to null");
+        }
+        if (arrayList.isEmpty()) {
+            throw new NoSuchElementException("List is empty.");
+        }
+        throw null;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        MediaStream lambda$createLocalMediaStream$1;
-        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
-        return lambda$createLocalMediaStream$1;
-    }
-
-    @Override // ypb
-    public final Bitmap j(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b, options);
-    }
-
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        byte b = this.a;
-        String str = this.b;
-        switch (b) {
-            case 2:
-                if (!task.isSuccessful()) {
-                    throw new ExecutionException(task.getException());
+    public final void b() {
+        if (!this.a.isAttachedToWindow()) {
+            c();
+            this.e = false;
+            return;
+        }
+        synchronized (this.b) {
+            ArrayList arrayList = new ArrayList(this.c);
+            this.c.clear();
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                g0b g0bVar = (g0b) obj;
+                if (!this.b.isEmpty()) {
+                    throw null;
                 }
-                String str2 = (String) task.getResult();
-                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
-                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
+                g0bVar.getClass();
+            }
+            int size2 = arrayList.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                Object obj2 = arrayList.get(i2);
+                i2++;
+                g0b g0bVar2 = (g0b) obj2;
+                if (this.d) {
+                    if (hu4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + g0bVar2);
+                    }
+                    g0bVar2.b();
+                    throw null;
                 }
-                return str;
-            default:
-                return !task.isSuccessful() ? Tasks.forException(pp2.q(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
+                if (hu4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + g0bVar2);
+                }
+                g0bVar2.a(this.a);
+                this.d = false;
+                this.c.add(g0bVar2);
+            }
+            if (this.b.isEmpty()) {
+                return;
+            }
+            e();
+            ArrayList arrayList2 = new ArrayList(this.b);
+            if (arrayList2.isEmpty()) {
+                return;
+            }
+            this.b.clear();
+            this.c.addAll(arrayList2);
+            if (hu4.K(2)) {
+                Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
+            }
+            a(arrayList2, this.e);
+            throw null;
         }
     }
 
-    public /* synthetic */ lf3(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public final void c() {
+        String str;
+        String str2;
+        if (hu4.K(2)) {
+            Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
+        }
+        boolean isAttachedToWindow = this.a.isAttachedToWindow();
+        synchronized (this.b) {
+            e();
+            d(this.b);
+            ArrayList arrayList = new ArrayList(this.c);
+            int size = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                ((g0b) obj).getClass();
+            }
+            int size2 = arrayList.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                g0b g0bVar = (g0b) obj2;
+                if (hu4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str2 = "";
+                    } else {
+                        str2 = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + g0bVar);
+                }
+                g0bVar.a(this.a);
+            }
+            ArrayList arrayList2 = new ArrayList(this.b);
+            int size3 = arrayList2.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList2.get(i4);
+                i4++;
+                ((g0b) obj3).getClass();
+            }
+            int size4 = arrayList2.size();
+            while (i < size4) {
+                Object obj4 = arrayList2.get(i);
+                i++;
+                g0b g0bVar2 = (g0b) obj4;
+                if (hu4.K(2)) {
+                    if (isAttachedToWindow) {
+                        str = "";
+                    } else {
+                        str = "Container " + this.a + " is not attached to window. ";
+                    }
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + g0bVar2);
+                }
+                g0bVar2.a(this.a);
+            }
+        }
+    }
+
+    public final void d(ArrayList arrayList) {
+        if (arrayList.size() > 0) {
+            throw null;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((g0b) obj).getClass();
+            io2.d(null, arrayList2);
+        }
+        List k = co2.k(co2.m(arrayList2));
+        int size2 = k.size();
+        for (int i2 = 0; i2 < size2; i2++) {
+            f0b f0bVar = (f0b) k.get(i2);
+            f0bVar.getClass();
+            ViewGroup viewGroup = this.a;
+            viewGroup.getClass();
+            if (!f0bVar.a) {
+                f0bVar.c(viewGroup);
+            }
+            f0bVar.a = true;
+        }
+    }
+
+    public final void e() {
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((g0b) obj).getClass();
+        }
     }
 }

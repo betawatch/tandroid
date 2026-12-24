@@ -1,26 +1,38 @@
 // default package
 
-import android.os.Parcel;
+import android.R;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.StateListAnimator;
+import android.util.Property;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class bdf extends jpd implements hif {
-    public bdf() {
-        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class bdf {
+    public static void a(View view) {
+        b(view, 0.1f, 1.5f);
     }
 
-    @Override // jpd
-    public final boolean e(Parcel parcel, int i) {
-        if (i != 1) {
-            if (i != 2) {
-                return false;
-            }
-            zze();
-            return true;
+    public static void b(View view, float f, float f2) {
+        if (view == null) {
+            return;
         }
-        yve yveVar = (yve) t6e.a(parcel, yve.CREATOR);
-        t6e.b(parcel);
-        t(yveVar);
-        return true;
+        AnimatorSet animatorSet = new AnimatorSet();
+        Property property = View.SCALE_X;
+        float f3 = 1.0f - f;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, (Property<View, Float>) property, f3);
+        Property property2 = View.SCALE_Y;
+        animatorSet.playTogether(ofFloat, ObjectAnimator.ofFloat(view, (Property<View, Float>) property2, f3));
+        animatorSet.setDuration(80L);
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) property, 1.0f), ObjectAnimator.ofFloat(view, (Property<View, Float>) property2, 1.0f));
+        animatorSet2.setInterpolator(new OvershootInterpolator(f2));
+        animatorSet2.setDuration(350L);
+        StateListAnimator stateListAnimator = new StateListAnimator();
+        stateListAnimator.addState(new int[]{R.attr.state_pressed}, animatorSet);
+        stateListAnimator.addState(new int[0], animatorSet2);
+        view.setStateListAnimator(stateListAnimator);
     }
 }

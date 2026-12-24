@@ -1,16 +1,35 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class oc5 {
-    public final /* synthetic */ c a;
-    public final /* synthetic */ TL_wallet.walletTransaction b;
+public interface oc5 {
+    boolean B(float f);
 
-    public /* synthetic */ oc5(c cVar, TL_wallet.walletTransaction wallettransaction) {
-        this.a = cVar;
-        this.b = wallettransaction;
-    }
+    void I();
+
+    void J();
+
+    int P(Object obj);
+
+    void Q(rc5 rc5Var);
+
+    float T();
+
+    int V();
+
+    void W(int i, boolean z);
+
+    int d(View view);
+
+    boolean i();
+
+    Object n(int i);
+
+    void v();
+
+    void w();
+
+    void y(float f, float f2, int i, int i2);
 }

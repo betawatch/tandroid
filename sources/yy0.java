@@ -1,39 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yy0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i3b b;
+import android.content.DialogInterface;
 
-    public /* synthetic */ yy0(i3b i3bVar, byte b) {
-        this.a = b;
-        this.b = i3bVar;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yy0 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ cqc b;
+    public final /* synthetic */ boolean[] c;
+
+    public /* synthetic */ yy0(cqc cqcVar, boolean[] zArr) {
+        this.b = cqcVar;
+        this.c = zArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        i3b i3bVar = this.b;
+        boolean[] zArr = this.c;
+        cqc cqcVar = this.b;
         switch (b) {
             case 0:
-                i3bVar.a(true);
-                break;
-            case 1:
-                i3bVar.a(true);
-                break;
-            case 2:
-                i3bVar.a(true);
-                break;
-            case 3:
-                if (!i3bVar.L && i3bVar.c0) {
-                    i3bVar.c();
+                if (!zArr[0]) {
+                    cqcVar.a(Boolean.FALSE);
+                    zArr[0] = true;
                     break;
                 }
                 break;
             default:
-                i3bVar.a(true);
+                if (!zArr[0]) {
+                    cqcVar.a(Boolean.FALSE);
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ yy0(boolean[] zArr, cqc cqcVar) {
+        this.c = zArr;
+        this.b = cqcVar;
     }
 }

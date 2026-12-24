@@ -1,342 +1,147 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioManager;
-import android.os.Handler;
-import j$.util.Objects;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.voip.CallAudioDevice;
-import org.telegram.messenger.voip.GroupCallEngine;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoipAudioManager;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stories;
-import org.webrtc.MediaStreamTrack;
-import org.webrtc.VideoSink;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class q6a extends wl6 implements AudioManager.OnAudioFocusChangeListener {
-    public boolean R;
-    public NativeInstance S;
-    public final n6a T;
-    public boolean U;
-    public long V;
-    public boolean W;
-    public final HashSet X;
-    public d8a Y;
-    public e8a Z;
-    public boolean a0;
-    public f21 b0;
-    public volatile boolean c0;
-    public String d0;
-    public VideoSink e0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class q6a implements ph9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ FrameLayout c;
 
-    public q6a(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2, boolean z3) {
-        super(context, i, storyItem, j, i2, z, inputGroupCall, z2);
-        this.R = false;
-        this.X = new HashSet();
-        this.U = z3;
-        n6a n6aVar = new n6a(this);
-        this.T = n6aVar;
-        if (z2) {
-            this.V = NativeInstance.createVideoCapturer(n6aVar, z3 ? 1 : 0);
-        }
-        I();
+    public /* synthetic */ q6a(FrameLayout frameLayout, int i, byte b) {
+        this.a = b;
+        this.c = frameLayout;
+        this.b = i;
     }
 
-    public static NativeInstance.SsrcGroup[] J(TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo) {
-        if (tL_groupCallParticipantVideo.source_groups.isEmpty()) {
-            return null;
-        }
-        int size = tL_groupCallParticipantVideo.source_groups.size();
-        NativeInstance.SsrcGroup[] ssrcGroupArr = new NativeInstance.SsrcGroup[size];
-        for (int i = 0; i < size; i++) {
-            ssrcGroupArr[i] = new NativeInstance.SsrcGroup();
-            TLRPC.TL_groupCallParticipantVideoSourceGroup tL_groupCallParticipantVideoSourceGroup = tL_groupCallParticipantVideo.source_groups.get(i);
-            NativeInstance.SsrcGroup ssrcGroup = ssrcGroupArr[i];
-            ssrcGroup.semantics = tL_groupCallParticipantVideoSourceGroup.semantics;
-            ssrcGroup.ssrcs = new int[tL_groupCallParticipantVideoSourceGroup.sources.size()];
-            int i2 = 0;
-            while (true) {
-                int[] iArr = ssrcGroupArr[i].ssrcs;
-                if (i2 < iArr.length) {
-                    iArr[i2] = tL_groupCallParticipantVideoSourceGroup.sources.get(i2).intValue();
-                    i2++;
+    @Override // ph9
+    public final void e(int i, View view) {
+        vf9 vf9Var;
+        TLRPC.Document document;
+        byte b = this.a;
+        int i2 = this.b;
+        FrameLayout frameLayout = this.c;
+        switch (b) {
+            case 0:
+                w6a w6aVar = (w6a) frameLayout;
+                e eVar = w6aVar.H;
+                sy0 sy0Var = w6aVar.c;
+                fc7 E = sy0Var.E(i);
+                if (E != null) {
+                    if (!w6aVar.J.m()) {
+                        if (view instanceof t6a) {
+                            jqa jqaVar = ((t6a) view).a;
+                            fc7 message = jqaVar.getMessage();
+                            TLRPC.Document I0 = message.I0();
+                            if (jqaVar.H) {
+                                if (message.q4() || fc7.b5(message.k)) {
+                                    MediaController.y().Q(message);
+                                    break;
+                                } else {
+                                    boolean x = message.x();
+                                    if (!x) {
+                                        TLRPC.Message message2 = message.k;
+                                        boolean z = message2 != null && message2.noforwards;
+                                        TLRPC.Chat M0 = E.k.peer_id.channel_id != 0 ? pk7.u1(znc.t0).M0(Long.valueOf(E.k.peer_id.channel_id)) : null;
+                                        if (M0 == null) {
+                                            M0 = E.k.peer_id.chat_id != 0 ? pk7.u1(znc.t0).M0(Long.valueOf(E.k.peer_id.chat_id)) : null;
+                                        }
+                                        if (M0 != null) {
+                                            z = M0.noforwards;
+                                        }
+                                        x = x || z;
+                                    }
+                                    if (x) {
+                                        PhotoViewer.s0().U1(null, eVar, null);
+                                        ArrayList arrayList = new ArrayList();
+                                        arrayList.add(message);
+                                        PhotoViewer.s0().U1(null, eVar, null);
+                                        PhotoViewer.s0().o1(arrayList, 0, 0L, 0L, 0L, new kn8());
+                                        break;
+                                    } else {
+                                        bm.u2(message, w6aVar.G, eVar);
+                                    }
+                                }
+                            } else if (jqaVar.G) {
+                                uf4.I(k5.a(znc.t0).a).g(I0);
+                                jqaVar.f(true);
+                            } else {
+                                E.P = true;
+                                uf4.I(k5.a(znc.t0).a).a0(I0, E, 0, 0);
+                                jqaVar.f(true);
+                                ot3.q(i2).y();
+                            }
+                            w6aVar.d(true);
+                        }
+                        if (view instanceof fqa) {
+                            ((fqa) view).a();
+                            break;
+                        }
+                    } else {
+                        w6aVar.J.f(E, view, 0);
+                        nk4 nk4Var = w6aVar.K;
+                        int i1 = E.i1();
+                        nk4Var.a = fc7.E0(E.k);
+                        nk4Var.b = i1;
+                        sy0Var.g(i);
+                        if (!w6aVar.J.m()) {
+                            sy0Var.m(0, ((w6a) sy0Var.d).r);
+                            break;
+                        }
+                    }
                 }
-            }
-        }
-        return ssrcGroupArr;
-    }
-
-    @Override // wl6
-    public final void D(boolean z) {
-        if (!this.n || this.R == z) {
-            return;
-        }
-        this.R = z;
-        NativeInstance nativeInstance = this.S;
-        if (nativeInstance != null) {
-            nativeInstance.setMuteMicrophone(z);
-        }
-    }
-
-    @Override // wl6
-    public final void H() {
-        if (this.n) {
-            long j = this.V;
-            boolean z = !this.U;
-            this.U = z;
-            NativeInstance.switchCameraCapturer(j, z);
-        }
-    }
-
-    public final void I() {
-        CallAudioDevice.setPlayoutUsage(1);
-        AudioManager audioManager = (AudioManager) this.d.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
-        if (this.h) {
-            audioManager.setMode(0);
-            audioManager.setBluetoothScoOn(false);
-        } else if (this.n) {
-            audioManager.setMode(3);
-            this.W = audioManager.requestAudioFocus(this, 0, 2) == 1;
-            VoipAudioManager voipAudioManager = VoipAudioManager.get();
-            audioManager.setBluetoothScoOn(false);
-            voipAudioManager.setSpeakerphoneOn(true);
-        }
-    }
-
-    public final void K(NativeInstance.SsrcGroup[] ssrcGroupArr) {
-        int i = 0;
-        while (true) {
-            if (i >= (ssrcGroupArr == null ? 0 : ssrcGroupArr.length)) {
                 break;
-            }
-            int i2 = 0;
-            while (true) {
-                int[] iArr = ssrcGroupArr[i].ssrcs;
-                if (i2 < iArr.length) {
-                    this.X.add(Integer.valueOf(iArr[i2]));
-                    i2++;
+            default:
+                jca jcaVar = (jca) frameLayout;
+                try {
+                    if (!(view instanceof sba)) {
+                        if (!(view instanceof ImageView)) {
+                            if (!(view instanceof nba)) {
+                                if (view != null) {
+                                    view.callOnClick();
+                                    break;
+                                }
+                            } else {
+                                jcaVar.g(i, (nba) view);
+                                if (i2 != 1 && i2 != 11) {
+                                    jcaVar.performHapticFeedback(3, 1);
+                                }
+                            }
+                        } else {
+                            jcaVar.m(view, null);
+                            if (i2 != 1 && i2 != 11) {
+                                jcaVar.performHapticFeedback(3, 1);
+                            }
+                        }
+                    } else {
+                        sba sbaVar = (sba) view;
+                        if (sbaVar.r || (((vf9Var = sbaVar.x) != null && vf9Var.a) || i2 == 13 || i2 == 14)) {
+                            jcaVar.j();
+                            jcaVar.p(sbaVar, sbaVar.x);
+                        } else if (!sbaVar.P || (document = sbaVar.d) == null) {
+                            jcaVar.m(sbaVar, sbaVar.e);
+                        } else if (jcaVar.a0 == 6) {
+                            jcaVar.n(sbaVar, Long.valueOf(document.id), document, sbaVar.s, null);
+                        } else {
+                            jcaVar.n(sbaVar, null, document, sbaVar.s, null);
+                        }
+                        if (i2 != 1 && i2 != 11) {
+                            jcaVar.performHapticFeedback(3, 1);
+                        }
+                    }
+                    break;
+                } catch (Exception unused) {
+                    return;
                 }
-            }
-            i++;
+                break;
         }
-        if (this.w) {
-            return;
-        }
-        a();
-    }
-
-    public final void L(VideoSink videoSink) {
-        if (this.e0 == videoSink) {
-            return;
-        }
-        this.e0 = videoSink;
-        this.T.setTarget(videoSink);
-    }
-
-    public final void M() {
-        f21 f21Var = this.b0;
-        if (f21Var != null) {
-            f21Var.k();
-            this.b0 = null;
-        }
-        this.c0 = false;
-        if (this.S != null) {
-            iu3 iu3Var = Utilities.e;
-            NativeInstance nativeInstance = this.S;
-            Objects.requireNonNull(nativeInstance);
-            iu3Var.b(new j6a(nativeInstance, (byte) 0));
-            this.X.clear();
-            this.S = null;
-        }
-        d8a d8aVar = this.Y;
-        if (d8aVar != null) {
-            e8a e8aVar = this.Z;
-            m6d m6dVar = e8aVar != null ? new m6d(e8aVar, (byte) 0) : null;
-            if (!d8aVar.b.post(new w7a(d8aVar, m6dVar, (byte) 1)) && m6dVar != null) {
-                m6dVar.run();
-            }
-            this.Y = null;
-            this.Z = null;
-        }
-        this.a0 = false;
-    }
-
-    public final void N() {
-        if (this.b0 == null) {
-            return;
-        }
-        ArrayList arrayList = new ArrayList();
-        String str = this.d0;
-        if (str != null) {
-            arrayList.add(new t11(str, 2));
-        }
-        f21 f21Var = this.b0;
-        f21Var.getClass();
-        f21Var.b.post(new n40(f21Var, new ArrayList(arrayList), (byte) 27));
-    }
-
-    @Override // wl6
-    public final void a() {
-        d8a d8aVar = this.Y;
-        if (d8aVar != null) {
-            d8aVar.b.post(new iu(d8aVar, this.K, (byte) 6));
-        }
-        if (this.S != null) {
-            Iterator it = this.X.iterator();
-            while (it.hasNext()) {
-                this.S.setVolume(((Integer) it.next()).intValue(), this.K);
-            }
-        }
-    }
-
-    @Override // wl6
-    public final boolean b() {
-        TLRPC.GroupCall groupCall;
-        return (this.w || this.n || !this.r || wl6.Q != null || (groupCall = this.s) == null || groupCall.rtmp_stream || !groupCall.creator) ? false : true;
-    }
-
-    @Override // wl6
-    public final boolean c() {
-        return this.S != null;
-    }
-
-    @Override // wl6
-    public final void d() {
-        L(null);
-    }
-
-    @Override // wl6
-    public final void f() {
-        if (this.n) {
-            return;
-        }
-        String[] strArr = {"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
-        uhf.b(strArr, strArr, new nx9(this, (byte) 1));
-    }
-
-    @Override // wl6
-    public final void n() {
-        if (this.w) {
-            return;
-        }
-        NativeInstance makeGroup = NativeInstance.makeGroup(u5d.d("live_" + this.f.id), 0L, false, hwa.E0, new m6a(this), new xt9((byte) 8), new m6a(this), false, CallAudioDevice.getMediaMode(), GroupCallEngine.isReference(this.e), OpusDred.GroupSettings.NONE);
-        this.S = makeGroup;
-        makeGroup.setBroadcastStateCallback(new k6a(this, makeGroup));
-        this.S.setOnStateUpdatedListener(new o6a(this));
-        this.S.resetGroupInstance(false, false);
-    }
-
-    @Override // wl6
-    public final boolean r() {
-        return this.n && this.R;
-    }
-
-    @Override // wl6
-    public final void t() {
-        if (this.n) {
-            this.T.setTarget(null);
-            NativeInstance.destroyVideoCapturer(this.V);
-        }
-        M();
-        if (this.W) {
-            ((AudioManager) this.d.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND)).abandonAudioFocus(this);
-            this.W = false;
-        }
-        if (this.n) {
-            VoipAudioManager.get().setSpeakerphoneOn(false);
-        }
-    }
-
-    @Override // wl6
-    public final void u() {
-        if (this.c0) {
-            this.c0 = false;
-            f21 f21Var = this.b0;
-            if (f21Var != null) {
-                Handler handler = f21Var.b;
-                w11 w11Var = f21Var.d;
-                Objects.requireNonNull(w11Var);
-                handler.post(new f11(w11Var, (byte) 7));
-            }
-        }
-    }
-
-    @Override // wl6
-    public final void x() {
-        M();
-        n();
-    }
-
-    @Override // wl6
-    public final void y(TLRPC.TL_dataJSON tL_dataJSON, boolean z) {
-        if (tL_dataJSON == null || tL_dataJSON.data.startsWith("{\"stream\":true")) {
-            NativeInstance nativeInstance = this.S;
-            if (nativeInstance != null) {
-                nativeInstance.prepareForStream(z);
-            }
-        } else {
-            NativeInstance nativeInstance2 = this.S;
-            if (nativeInstance2 != null) {
-                nativeInstance2.setJoinResponsePayload(tL_dataJSON.data);
-            }
-        }
-        if (this.n) {
-            this.S.setMuteMicrophone(this.R);
-            this.S.activateVideoCapturer(this.V);
-            this.S.setupOutgoingVideoCreated(this.V);
-            return;
-        }
-        if (z) {
-            cm.f3(new l6a(this, (byte) 0));
-            return;
-        }
-        if (this.c0) {
-            return;
-        }
-        TLRPC.GroupCallParticipant groupCallParticipant = this.y;
-        byte b = 1;
-        if (groupCallParticipant == null) {
-            TL_phone.getGroupCall getgroupcall = new TL_phone.getGroupCall();
-            getgroupcall.call = this.f;
-            getgroupcall.limit = 10;
-            ConnectionsManager.getInstance(this.e).sendRequest(getgroupcall, new u2a(this, b));
-            return;
-        }
-        TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo = groupCallParticipant.video;
-        if (tL_groupCallParticipantVideo == null) {
-            cm.f3(new l6a(this, b));
-            return;
-        }
-        NativeInstance nativeInstance3 = this.S;
-        String str = tL_groupCallParticipantVideo.endpoint;
-        NativeInstance.SsrcGroup[] J = J(tL_groupCallParticipantVideo);
-        K(J);
-        nativeInstance3.addIncomingVideoOutput(2, str, J, this.T, gl3.n(this.y.peer));
-        cm.f3(new ay9(this, this.y.video.endpoint, (byte) 14));
-    }
-
-    @Override // wl6
-    public final void z(boolean z) {
-        d8a d8aVar = this.Y;
-        if (d8aVar != null) {
-            d8aVar.k(z);
-        }
-        f21 f21Var = this.b0;
-        if (f21Var != null) {
-            f21Var.b.post(new ytc((byte) 6, f21Var, z));
-        }
-    }
-
-    @Override // android.media.AudioManager.OnAudioFocusChangeListener
-    public final void onAudioFocusChange(int i) {
     }
 }

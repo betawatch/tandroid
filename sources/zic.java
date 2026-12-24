@@ -1,53 +1,26 @@
 // default package
 
-import android.widget.EditText;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class zic extends sn9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ fjc c;
+public final class zic implements ValueAnimator.AnimatorUpdateListener {
+    public int a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ djc c;
 
-    public zic(fjc fjcVar, int i, long j) {
-        this.c = fjcVar;
-        this.a = i;
-        this.b = j;
+    public zic(djc djcVar, int i) {
+        this.c = djcVar;
+        this.b = i;
     }
 
-    @Override // sn9
-    public final void a(RecyclerView recyclerView, int i) {
-        EditText editText = this.c.w;
-        if (i == 1 && editText.hasFocus()) {
-            cm.w1(editText);
-            editText.clearFocus();
-        }
-    }
-
-    @Override // sn9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        fjc fjcVar = this.c;
-        fjcVar.o();
-        ug6 ug6Var = (ug6) recyclerView.getLayoutManager();
-        if (ug6Var == null || ug6Var.M0() < fjcVar.s.c.size() - 3) {
-            return;
-        }
-        if (fjcVar.i()) {
-            fjcVar.j();
-            return;
-        }
-        boolean z = fjcVar.d;
-        int i3 = this.a;
-        if (z) {
-            ep7.s1(i3).F1().g(false);
-            return;
-        }
-        khc khcVar = ep7.s1(i3).m4;
-        long j = -this.b;
-        if (khcVar.e(j)) {
-            return;
-        }
-        khcVar.o(j);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
+        djc djcVar = this.c;
+        djcVar.O = true;
+        djcVar.n.scrollBy(0, floatValue - this.a);
+        djcVar.O = false;
+        this.a = floatValue;
     }
 }

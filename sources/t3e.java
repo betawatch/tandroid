@@ -1,15 +1,22 @@
 // default package
 
-import java.io.Serializable;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class t3e implements Serializable {
-    public Object a() {
-        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
+public final class t3e extends c6f {
+    public final /* synthetic */ TaskCompletionSource b;
+
+    public t3e(TaskCompletionSource taskCompletionSource) {
+        this.b = taskCompletionSource;
     }
 
-    public boolean b() {
-        return false;
+    @Override // ibf
+    public final void t(ape apeVar) {
+        nef.a(apeVar.a, Boolean.TRUE, this.b);
+    }
+
+    @Override // ibf
+    public final void zze() {
     }
 }

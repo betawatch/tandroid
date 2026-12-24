@@ -1,109 +1,44 @@
 // default package
 
-import android.app.Dialog;
-import android.graphics.Paint;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowInsets;
-import android.view.WindowManager;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class pz0 extends Dialog {
-    public final a01 a;
-    public final oz0 b;
-    public final nz0 c;
-    public final Paint d;
-    public boolean e;
+public final class pz0 extends ii9 {
+    public final /* synthetic */ ii9 a;
+    public final /* synthetic */ qz0 b;
 
-    public pz0(a01 a01Var) {
-        super(a01Var.d().getContext(), R.style.TransparentDialog);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = a01Var;
-        b01 d = a01Var.d();
-        nz0 nz0Var = new nz0(this, getContext());
-        this.c = nz0Var;
-        paint.setColor(j6c.v0(null, j6c.U6, false));
-        oz0 oz0Var = new oz0(d);
-        this.b = oz0Var;
-        setContentView(oz0Var, new ViewGroup.LayoutParams(-1, -1));
-        oz0Var.addView(nz0Var, zdf.e(-1, -2, 80));
-        oz0Var.setClipToPadding(false);
+    public pz0(qz0 qz0Var, ii9 ii9Var) {
+        this.b = qz0Var;
+        this.a = ii9Var;
     }
 
-    public static void a(a01 a01Var) {
-        e S = LaunchActivity.S();
-        if (S != null) {
-            if (cm.R1() || a01Var.i() || cm.v1(S)) {
-                pz0 pz0Var = new pz0(a01Var);
-                if (a01Var.k(pz0Var)) {
-                    oz0 oz0Var = pz0Var.b;
-                    View view = (View) oz0Var.a;
-                    cm.E2(view);
-                    oz0Var.addView(view, zdf.e(-1, -1, v18.D1));
-                }
-            }
-        }
+    @Override // ii9
+    public final void a() {
+        this.a.a();
     }
 
-    public static /* synthetic */ WindowInsets c(View view, WindowInsets windowInsets) {
-        WindowInsets windowInsets2;
-        view.setPadding(0, 0, 0, windowInsets.getSystemWindowInsetBottom());
-        if (Build.VERSION.SDK_INT < 30) {
-            return windowInsets.consumeSystemWindowInsets();
-        }
-        windowInsets2 = WindowInsets.CONSUMED;
-        return windowInsets2;
+    @Override // ii9
+    public final void b(int i, int i2) {
+        this.a.b(i + (!((sz0) this.b.f).F1 ? 1 : 0), i2);
     }
 
-    public final void b() {
-        this.a.k(null);
-        if (this.e) {
-            this.e = false;
-            try {
-                super.dismiss();
-            } catch (Exception e) {
-                pj4.g(e, true);
-            }
-        }
+    @Override // ii9
+    public final void c(int i, int i2, Object obj) {
+        this.a.c(i + (!((sz0) this.b.f).F1 ? 1 : 0), i2, obj);
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        this.a.a(false);
+    @Override // ii9
+    public final void d(int i, int i2) {
+        this.a.d(i + (!((sz0) this.b.f).F1 ? 1 : 0), i2);
     }
 
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        Window window = getWindow();
-        if (Build.VERSION.SDK_INT >= 30) {
-            window.addFlags(-2147483392);
-        } else {
-            window.addFlags(-2147417856);
-        }
-        window.setWindowAnimations(R.style.DialogNoAnimation);
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = -1;
-        attributes.gravity = 51;
-        attributes.dimAmount = 0.0f;
-        attributes.flags &= -3;
-        attributes.softInputMode = 16;
-        attributes.height = -1;
-        cm.m(attributes);
-        window.setAttributes(attributes);
-        window.setStatusBarColor(0);
-        oz0 oz0Var = this.b;
-        oz0Var.setFitsSystemWindows(true);
-        oz0Var.setSystemUiVisibility(1792);
-        oz0Var.setPadding(0, 0, 0, 0);
-        oz0Var.setOnApplyWindowInsetsListener(new vt((byte) 1));
+    @Override // ii9
+    public final void e(int i, int i2) {
+        int i3 = !((sz0) this.b.f).F1 ? 1 : 0;
+        this.a.e(i + i3, i2 + i3);
+    }
+
+    @Override // ii9
+    public final void f(int i, int i2) {
+        this.a.f(i + (!((sz0) this.b.f).F1 ? 1 : 0), i2);
     }
 }

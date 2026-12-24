@@ -1,33 +1,92 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
+import android.content.SharedPreferences;
+import java.util.function.IntSupplier;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class qu2 extends pu2 {
-    public final yta d;
+public final class qu2 extends mu2 {
+    public final IntSupplier d;
+    public final int e;
+    public final int f;
+    public final Integer g;
+    public final int h;
+    public volatile boolean i;
+    public volatile int j;
 
-    public qu2() {
-        super((byte) 0);
-        this.d = new yta(Shader.TileMode.CLAMP);
+    public qu2(String str, IntSupplier intSupplier, int i, int i2, Integer num, int i3) {
+        super(str);
+        this.d = intSupplier;
+        this.e = i;
+        this.f = i2;
+        this.g = num;
+        this.h = i3;
     }
 
-    @Override // chd
-    public final void v(Canvas canvas, qgd qgdVar) {
-        Paint paint = (Paint) this.a;
-        boolean r = r(qgdVar.c(), qgdVar);
-        Bitmap a = qgdVar.a();
-        yta ytaVar = this.d;
-        boolean c = r | ytaVar.c(a);
-        ytaVar.d.setLocalMatrix(qgdVar.c);
-        if (c || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(ytaVar.d, ((yta) this.b).d, PorterDuff.Mode.SRC_OVER));
+    @Override // mu2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        double d;
+        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
+            d = ((TLRPC.TL_jsonNumber) jSONValue).value;
+        } else {
+            if (this.g == null) {
+                return false;
+            }
+            if (!(jSONValue instanceof TLRPC.TL_jsonBool)) {
+                return c(editor);
+            }
+            d = ((TLRPC.TL_jsonBool) jSONValue).value ? r0.intValue() : 0.0d;
         }
-        c(canvas, qgdVar);
+        if (d != Math.rint(d) || d < -2.147483648E9d || d > 2.147483647E9d) {
+            return false;
+        }
+        int max = Math.max(this.e, Math.min(this.f, (int) d));
+        if (max == f()) {
+            return false;
+        }
+        this.j = max;
+        this.i = true;
+        editor.putInt(e(), max);
+        return true;
+    }
+
+    @Override // mu2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.h == 2 && this.i) {
+            int i = this.j;
+            this.i = false;
+            editor.remove(e());
+            if (i != f()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // mu2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            if (!sharedPreferences.contains(e())) {
+                this.i = false;
+                return;
+            }
+            this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
+            this.i = true;
+        } catch (ClassCastException e) {
+            zf4.g(e, true);
+            this.i = false;
+        }
+    }
+
+    public final int f() {
+        if (this.i) {
+            return this.j;
+        }
+        return Math.max(this.e, Math.min(this.f, this.d.getAsInt()));
+    }
+
+    public final String toString() {
+        return this.a + "=" + f();
     }
 }

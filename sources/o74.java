@@ -1,119 +1,47 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+/* JADX WARN: Enum visitor error
+jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 o74, still in use, count: 1, list:
+  (r4v1 o74) from 0x0033: FILLED_NEW_ARRAY (r1v1 o74), (r0v0 o74), (r5v1 o74), (r4v1 o74) A[WRAPPED] (LINE:52) elemType: o74
+	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
+	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
+	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
+	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
+	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
+	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
+ */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class o74 {
+    b(1),
+    c(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(3),
+    d(2);
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class o74 extends zd4 {
-    public final g4b X;
-    public final /* synthetic */ i84 Y;
+    public static final o74[] e;
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o74(i84 i84Var) {
-        super(100, true);
-        this.Y = i84Var;
-        this.X = new g4b();
-        this.O = new ws0(this, (byte) 6);
+    static {
+        o74 o74Var = b;
+        o74 o74Var2 = c;
+        o74 o74Var3 = d;
+        e = new o74[]{o74Var2, o74Var, o74Var3, r4};
     }
 
-    @Override // zd4
-    public final g4b B1(int i) {
-        ArrayList<TLRPC.DocumentAttribute> arrayList;
-        TLRPC.Document document;
-        i84 i84Var = this.Y;
-        n74 n74Var = i84Var.n0;
-        gn9 adapter = i84Var.l0.getAdapter();
-        n74 n74Var2 = i84Var.r0;
-        TLRPC.Document document2 = null;
-        r4 = null;
-        ArrayList<TLRPC.DocumentAttribute> arrayList2 = null;
-        if (adapter != n74Var2) {
-            if (n74Var.y.isEmpty()) {
-                arrayList = null;
-                return D1(document2, arrayList);
-            }
-            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) n74Var.y.get(i);
-            document = botInlineResult.document;
-            if (document != null) {
-                arrayList2 = document.attributes;
-            } else {
-                TLRPC.WebDocument webDocument = botInlineResult.content;
-                if (webDocument != null) {
-                    arrayList2 = webDocument.attributes;
-                } else {
-                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
-                    if (webDocument2 != null) {
-                        arrayList2 = webDocument2.attributes;
-                    }
-                }
-            }
-            arrayList = arrayList2;
-            document2 = document;
-            return D1(document2, arrayList);
-        }
-        int i2 = n74Var2.L;
-        if (i <= i2) {
-            if (i == i2) {
-                return null;
-            }
-            document2 = (TLRPC.Document) i84Var.m1.get(i);
-            arrayList = document2.attributes;
-            return D1(document2, arrayList);
-        }
-        TLRPC.BotInlineResult botInlineResult2 = (TLRPC.BotInlineResult) n74Var2.y.get((i - i2) - 1);
-        document = botInlineResult2.document;
-        if (document != null) {
-            arrayList2 = document.attributes;
-        } else {
-            TLRPC.WebDocument webDocument3 = botInlineResult2.content;
-            if (webDocument3 != null) {
-                arrayList2 = webDocument3.attributes;
-            } else {
-                TLRPC.WebDocument webDocument4 = botInlineResult2.thumb;
-                if (webDocument4 != null) {
-                    arrayList2 = webDocument4.attributes;
-                }
-            }
-        }
-        arrayList = arrayList2;
-        document2 = document;
-        return D1(document2, arrayList);
+    /* JADX WARN: Multi-variable type inference failed */
+    public o74(int i) {
+        this.a = i;
     }
 
-    public final g4b D1(TLRPC.Document document, List list) {
-        TLRPC.PhotoSize x;
-        int i;
-        int i2;
-        g4b g4bVar = this.X;
-        g4bVar.b = 100.0f;
-        g4bVar.a = 100.0f;
-        if (document != null && (x = kj4.x(document.thumbs, 90, false, null, false)) != null && (i = x.w) != 0 && (i2 = x.h) != 0) {
-            g4bVar.a = i;
-            g4bVar.b = i2;
-        }
-        if (list != null) {
-            for (int i3 = 0; i3 < list.size(); i3++) {
-                TLRPC.DocumentAttribute documentAttribute = (TLRPC.DocumentAttribute) list.get(i3);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    g4bVar.a = documentAttribute.w;
-                    g4bVar.b = documentAttribute.h;
-                    break;
-                }
-            }
-        }
-        return g4bVar;
+    public static o74 valueOf(String str) {
+        return (o74) Enum.valueOf(o74.class, str);
     }
 
-    @Override // nn9
-    public final int z() {
-        i84 i84Var = this.Y;
-        gn9 adapter = i84Var.l0.getAdapter();
-        n74 n74Var = i84Var.n0;
-        if (adapter == n74Var && n74Var.y.isEmpty()) {
-            return 0;
-        }
-        return A() - 1;
+    public static o74[] values() {
+        return (o74[]) f.clone();
     }
 }

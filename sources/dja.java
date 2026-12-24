@@ -1,26 +1,122 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class dja extends i41 {
-    public int c;
+public final class dja extends wdb {
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public float d;
+    public final Paint e;
 
-    @Override // a41, c6c
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            int themedColor = getThemedColor(j6c.qj);
-            xf0 xf0Var = this.a;
-            if (xf0Var != null && themedColor != this.c) {
-                this.c = themedColor;
-                xf0Var.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.SRC_IN));
-            }
-            invalidate();
-        } catch (Exception e) {
-            pj4.g(e, true);
+    public dja(boolean z) {
+        if (z) {
+            Paint paint = new Paint(1);
+            this.e = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(bm.M(2.0f));
         }
+    }
+
+    @Override // wdb
+    public final void b(int i) {
+        Paint paint = this.e;
+        if (paint != null) {
+            paint.setColor(i);
+        }
+    }
+
+    @Override // wdb
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // wdb
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.e;
+        if (paint == null) {
+            paint = p0c.b2;
+        }
+        Paint paint2 = paint;
+        int i = 0;
+        while (i < 3) {
+            if (i == 0) {
+                paint2.setAlpha((int) (this.d * 255.0f));
+            } else if (i == 2) {
+                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+            } else {
+                paint2.setAlpha(xw7.d4);
+            }
+            float M = (bm.M(5.0f) * i) + (bm.M(5.0f) * this.d);
+            float f = 8.0f;
+            Canvas canvas2 = canvas;
+            canvas2.drawLine(M, bm.M(this.a ? 3.0f : 4.0f), M + bm.M(4.0f), bm.M(this.a ? 7.0f : 8.0f), paint2);
+            float M2 = bm.M(this.a ? 11.0f : 12.0f);
+            float M3 = M + bm.M(4.0f);
+            if (this.a) {
+                f = 7.0f;
+            }
+            canvas2.drawLine(M, M2, M3, bm.M(f), paint2);
+            i++;
+            canvas = canvas2;
+        }
+        if (!this.c) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.b;
+        this.b = currentTimeMillis;
+        if (j > 50) {
+            j = 50;
+        }
+        this.d = (j / 500.0f) + this.d;
+        while (true) {
+            float f2 = this.d;
+            if (f2 <= 1.0f) {
+                a();
+                return;
+            }
+            this.d = f2 - 1.0f;
+        }
+    }
+
+    @Override // wdb
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(14.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

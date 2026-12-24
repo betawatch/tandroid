@@ -1,41 +1,34 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class p21 extends v21 {
-    @Override // v21
-    public final float a() {
-        return 1.0f;
+public final /* synthetic */ class p21 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f31 b;
+
+    public /* synthetic */ p21(f31 f31Var, byte b) {
+        this.a = b;
+        this.b = f31Var;
     }
 
-    @Override // v21
-    public final float c() {
-        return 1.0f;
-    }
-
-    @Override // v21
-    public final int d() {
-        return R.raw.photo_blur;
-    }
-
-    @Override // v21
-    public final float f() {
-        return 0.35f;
-    }
-
-    @Override // v21
-    public final String h(int i) {
-        if (i == 0) {
-            return "blitWithMaskBlurer";
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        f31 f31Var = this.b;
+        switch (b) {
+            case 0:
+                f31Var.onExitTransitionStart();
+                break;
+            case 1:
+                f31Var.onEnterTransitionStart();
+                break;
+            default:
+                try {
+                    f31Var.performHapticFeedback(3, 2);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
         }
-        if (i == 1) {
-            return "compositeWithMaskBlurer";
-        }
-        if (i != 2) {
-            return null;
-        }
-        return "brush";
     }
 }

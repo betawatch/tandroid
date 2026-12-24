@@ -1,42 +1,85 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class uoa extends FrameLayout {
-    public final /* synthetic */ xoa a;
+public final class uoa extends bi9 {
+    public final /* synthetic */ byte f3;
+    public final /* synthetic */ tpa g3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uoa(xoa xoaVar, Context context) {
-        super(context);
-        this.a = xoaVar;
+    public /* synthetic */ uoa(tpa tpaVar, Context context, k0c k0cVar, byte b) {
+        super(context, k0cVar);
+        this.f3 = b;
+        this.g3 = tpaVar;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        xoa xoaVar = this.a;
-        View contentView = xoaVar.getContentView();
-        int[] iArr = new int[2];
-        contentView.getLocationInWindow(iArr);
-        iArr[0] = iArr[0] + xoaVar.F;
-        iArr[1] = iArr[1] + xoaVar.G;
-        getLocationInWindow(new int[2]);
-        if (motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) {
-            if (motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1]) {
-                if (motionEvent.getY() < contentView.getHeight() + iArr[1]) {
-                    motionEvent.offsetLocation(r2[0] - iArr[0], (cm.m + r2[1]) - iArr[1]);
-                    return contentView.dispatchTouchEvent(motionEvent);
+    @Override // bi9
+    public final boolean L0(float f) {
+        byte b = this.f3;
+        float f2 = 58.0f;
+        tpa tpaVar = this.g3;
+        switch (b) {
+            case 0:
+                if (tpaVar.Y1 && tpaVar.f2[1] != null) {
+                    f2 = 111.0f;
                 }
-            }
-        }
-        if (!xoaVar.B && !xoaVar.E) {
-            xoaVar.E = true;
-            xoaVar.l(new j7b[0]);
+                if (f >= bm.M(f2) + tpaVar.x2.b) {
+                    break;
+                }
+                break;
+            default:
+                if (tpaVar.Y1 && tpaVar.f2[1] != null) {
+                    f2 = 111.0f;
+                }
+                if (f >= bm.M(f2) + tpaVar.x2.b) {
+                    break;
+                }
+                break;
         }
         return true;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        byte b = this.f3;
+        float f = 58.0f;
+        tpa tpaVar = this.g3;
+        switch (b) {
+            case 0:
+                bi9 bi9Var = tpaVar.v1;
+                if (bi9Var.getVisibility() != 8) {
+                    canvas.save();
+                    int i = tpaVar.g2;
+                    if (tpaVar.Y1 && tpaVar.f2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, bm.M(f) + i, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (bi9Var.getVisibility() != 8) {
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                bi9 bi9Var2 = tpaVar.v1;
+                if (bi9Var2.getVisibility() != 8) {
+                    canvas.save();
+                    int i2 = tpaVar.g2;
+                    if (tpaVar.Y1 && tpaVar.f2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, bm.M(f) + i2, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (bi9Var2.getVisibility() != 8) {
+                    canvas.restore();
+                    break;
+                }
+                break;
+        }
     }
 }

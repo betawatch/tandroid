@@ -1,34 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ts1 implements q7, jv1 {
-    public final /* synthetic */ zw1 a;
+public final class ts1 extends gw1 {
+    public final /* synthetic */ zv1 N;
 
-    public /* synthetic */ ts1(zw1 zw1Var) {
-        this.a = zw1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ts1(zv1 zv1Var, Context context, k0c k0cVar, mr1 mr1Var, sm0 sm0Var) {
+        super(context, k0cVar, mr1Var, sm0Var);
+        this.N = zv1Var;
     }
 
-    @Override // q7
-    public final void U() {
-        cba.d(new tn1(this.a, (byte) 0));
-    }
-
-    @Override // jv1
-    public final void u(String str) {
-        this.a.wa(str, false);
-    }
-
-    @Override // jv1
-    public final void z(int i) {
-        this.a.l(i, 0, true, 0, true, 0);
-    }
-
-    @Override // q7
-    public final void w() {
-    }
-
-    @Override // jv1
-    public final void q(boolean z, boolean z2) {
+    @Override // gw1, android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        this.N.Md.s(3, i == 0, getMeasuredWidth() > 0);
     }
 }

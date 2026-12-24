@@ -1,13 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class zj0 {
-    public final n49 a;
-    public final String b;
+    public final int a;
+    public final CharSequence b;
 
-    public /* synthetic */ zj0(o97 o97Var) {
-        this.a = (n49) o97Var.a;
-        this.b = (String) o97Var.b;
+    public zj0(int i, CharSequence charSequence) {
+        this.a = i;
+        this.b = charSequence;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof zj0)) {
+            return false;
+        }
+        zj0 zj0Var = (zj0) obj;
+        if (this.a != zj0Var.a) {
+            return false;
+        }
+        CharSequence charSequence = zj0Var.b;
+        CharSequence charSequence2 = this.b;
+        String charSequence3 = charSequence2 != null ? charSequence2.toString() : null;
+        String charSequence4 = charSequence != null ? charSequence.toString() : null;
+        return charSequence3 == null ? charSequence4 == null : charSequence3.equals(charSequence4);
+    }
+
+    public final int hashCode() {
+        Integer valueOf = Integer.valueOf(this.a);
+        CharSequence charSequence = this.b;
+        return Arrays.hashCode(new Object[]{valueOf, charSequence != null ? charSequence.toString() : null});
     }
 }

@@ -1,128 +1,86 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import org.telegram.messenger.Utilities;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
+import android.os.RemoteException;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class l41 extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ a41 a;
-    public final /* synthetic */ m31 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class l41 extends Binder {
+    public final lv5 a;
 
-    public l41(m31 m31Var, a41 a41Var) {
-        this.b = m31Var;
-        this.a = a41Var;
+    public l41(List list) {
+        this.a = lv5.q(list);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        m31 m31Var = this.b;
-        if (m31Var.s) {
-            return false;
+    public static lv5 a(IBinder iBinder) {
+        int readInt;
+        if (iBinder instanceof l41) {
+            return ((l41) iBinder).a;
         }
-        ls4 ls4Var = a41.IN_OUT_OFFSET_Y;
-        a41 a41Var = this.a;
-        m31Var.w = a41Var.c(true);
-        m31Var.x = a41Var.c(false);
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        final byte b = 0;
-        if (Math.abs(f) <= 2000.0f) {
-            return false;
-        }
-        final byte b2 = 1;
-        m31 m31Var = this.b;
-        boolean z = (f < 0.0f && m31Var.w) || (f > 0.0f && m31Var.x);
-        float signum = Math.signum(f);
-        a41 a41Var = this.a;
-        j7b j7bVar = new j7b(a41Var, j7b.o, signum * a41Var.getWidth() * 2.0f);
-        if (!z) {
-            j7bVar.a(new dy3(this) { // from class: j41
-                public final /* synthetic */ l41 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // dy3
-                public final void a(j7b j7bVar2, boolean z2, float f3, float f4) {
-                    byte b3 = b;
-                    l41 l41Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            l41Var.b.H.b();
-                            break;
-                        default:
-                            l41Var.b.H.b();
-                            break;
+        iv5 p = lv5.p();
+        int i = 0;
+        int i2 = 1;
+        while (i2 != 0) {
+            Parcel obtain = Parcel.obtain();
+            Parcel obtain2 = Parcel.obtain();
+            try {
+                obtain.writeInt(i);
+                try {
+                    iBinder.transact(1, obtain, obtain2, 0);
+                    while (true) {
+                        readInt = obtain2.readInt();
+                        if (readInt == 1) {
+                            Bundle readBundle = obtain2.readBundle();
+                            readBundle.getClass();
+                            p.c(readBundle);
+                            i++;
+                        }
                     }
+                    obtain2.recycle();
+                    obtain.recycle();
+                    i2 = readInt;
+                } catch (RemoteException e) {
+                    throw new RuntimeException(e);
                 }
-            });
-            j7bVar.b(new z20(a41Var, (byte) 2));
+            } catch (Throwable th) {
+                obtain2.recycle();
+                obtain.recycle();
+                throw th;
+            }
         }
-        j7bVar.m.a(1.0f);
-        j7bVar.m.b(100.0f);
-        j7bVar.a = f;
-        j7bVar.h();
-        if (z) {
-            j7b j7bVar2 = new j7b((Object) a41Var, (ls4) j7b.v, 0.0f);
-            j7bVar2.a(new dy3(this) { // from class: j41
-                public final /* synthetic */ l41 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // dy3
-                public final void a(j7b j7bVar22, boolean z2, float f3, float f4) {
-                    byte b3 = b2;
-                    l41 l41Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            l41Var.b.H.b();
-                            break;
-                        default:
-                            l41Var.b.H.b();
-                            break;
-                    }
-                }
-            });
-            j7bVar2.b(new k41());
-            j7bVar.m.a(1.0f);
-            j7bVar.m.b(10.0f);
-            j7bVar.a = f;
-            j7bVar2.h();
-        }
-        m31Var.s = true;
-        return true;
+        return p.f();
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        m31 m31Var = this.b;
-        float f3 = m31Var.h + f;
-        m31Var.h = f3;
-        float f4 = m31Var.n + f2;
-        m31Var.n = f4;
-        if (Utilities.t(0.0f, 0.0f, f3, f4) > cm.e) {
-            m31Var.r = true;
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
         }
-        if (!m31Var.d) {
+        int i3 = 0;
+        if (parcel2 == null) {
             return false;
         }
-        float f5 = m31Var.f - f;
-        m31Var.f = f5;
-        a41 a41Var = this.a;
-        a41Var.setTranslationX(f5);
-        float f6 = m31Var.f;
-        if (f6 != 0.0f && ((f6 >= 0.0f || !m31Var.w) && (f6 <= 0.0f || !m31Var.x))) {
-            return true;
+        lv5 lv5Var = this.a;
+        int size = lv5Var.size();
+        int readInt = parcel.readInt();
+        while (true) {
+            if (readInt < size) {
+                if (parcel2.dataSize() >= x61.a) {
+                    i3 = 2;
+                    break;
+                }
+                parcel2.writeInt(1);
+                parcel2.writeBundle((Bundle) lv5Var.get(readInt));
+                readInt++;
+            } else {
+                break;
+            }
         }
-        a41Var.setAlpha(1.0f - (Math.abs(f6) / a41Var.getWidth()));
+        parcel2.writeInt(i3);
         return true;
     }
 }

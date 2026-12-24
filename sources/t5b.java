@@ -1,241 +1,203 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import java.nio.ByteBuffer;
-import java.nio.ShortBuffer;
+import android.content.Context;
+import android.text.Layout;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.BitSet;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class t5b implements s5b {
-    public int a;
-    public int b;
-    public int c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
-    public final Object h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class t5b {
+    public final TL_stars.TL_starGiftUnique a;
+    public final Context b;
+    public final int c;
+    public final long d;
+    public final String e;
+    public final boolean f;
+    public final k0c g;
+    public final de h;
+    public final wo5 i;
+    public final TextView j;
+    public zt0 k;
+    public rf0 l;
+    public TextView m;
+    public FrameLayout n;
+    public r11 o;
+    public TLRPC.TL_textWithEntities p;
+    public boolean q = true;
+    public final HashMap r;
+    public final HashSet s;
+    public jk t;
+    public in5 u;
 
-    public t5b(Canvas canvas) {
-        this.e = new BitSet();
-        this.f = new Matrix();
-        this.g = new ArrayList();
-        this.h = new ArrayList();
-        this.d = canvas;
-    }
-
-    @Override // s5b
-    public final void a(int i, ByteBuffer byteBuffer) {
-        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
-        short[] sArr = (short[]) this.e;
-        u5b u5bVar = (u5b) this.h;
-        asShortBuffer.get(sArr, u5bVar.j * u5bVar.b, i / 2);
-        byteBuffer.position(byteBuffer.position() + i);
-    }
-
-    @Override // s5b
-    public final Object b() {
-        return (short[]) this.e;
-    }
-
-    @Override // s5b
-    public final void c(int i, ByteBuffer byteBuffer) {
-        ShortBuffer asShortBuffer = byteBuffer.asShortBuffer();
-        short[] sArr = (short[]) this.f;
-        int i2 = ((u5b) this.h).b;
-        asShortBuffer.put(sArr, 0, i * i2);
-        byteBuffer.position(((i << 1) * i2) + byteBuffer.position());
-    }
-
-    @Override // s5b
-    public final void d(int i, int i2) {
-        for (int i3 = 0; i3 < ((u5b) this.h).b * i2; i3++) {
-            ((short[]) this.e)[i + i3] = 0;
+    public t5b(Context context, k0c k0cVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, r5b r5bVar, int i, long j, String str, boolean z, vpc vpcVar) {
+        HashMap hashMap = new HashMap();
+        this.r = hashMap;
+        this.s = new HashSet();
+        this.b = context;
+        this.a = tL_starGiftUnique;
+        this.d = j;
+        this.c = i;
+        jk jkVar = r5bVar.a;
+        this.t = jkVar;
+        hashMap.put(jkVar, r5bVar);
+        this.g = k0cVar;
+        this.e = str;
+        boolean z2 = tL_starGiftUnique.resale_ton_only;
+        this.f = !z2;
+        TLObject Z1 = j >= 0 ? pk7.u1(i).Z1(Long.valueOf(j)) : pk7.u1(i).M0(Long.valueOf(-j));
+        LinearLayout i2 = nu9.i(context, 1);
+        s5b s5bVar = new s5b(this, context);
+        s5bVar.addView(i2, n6f.c(-2.0f, -1));
+        if (z2) {
+            this.i = null;
+            TextView textView = new TextView(context);
+            r1c.X(textView, p0c.s6, k0cVar);
+            xu2.p(14.0f, 1, 2131750189, textView, null);
+            textView.setGravity(17);
+            i2.addView(textView, n6f.t(-2, -2, 17, 24, 4, 24, 4));
+        } else {
+            wo5 wo5Var = new wo5(context, k0cVar);
+            this.i = wo5Var;
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(wi6.M0(2131750191, null));
+            arrayList.add(wi6.M0(2131750190, null));
+            wo5Var.b(arrayList, new jg1(this, (byte) 6));
+            i2.addView(wo5Var, n6f.t(-2, -2, 1, 18, 0, 18, 12));
         }
-    }
-
-    @Override // s5b
-    public final void e(int i, int i2) {
-        short[] sArr = (short[]) this.e;
-        u5b u5bVar = (u5b) this.h;
-        int i3 = u5bVar.h / i2;
-        int i4 = u5bVar.b;
-        int i5 = i2 * i4;
-        int i6 = i * i4;
-        for (int i7 = 0; i7 < i3; i7++) {
-            int i8 = 0;
-            for (int i9 = 0; i9 < i5; i9++) {
-                i8 += sArr[(i7 * i5) + i6 + i9];
+        i2.addView(new p5b(context, tL_starGiftUnique, Z1), n6f.t(-1, -2, 48, 0, -4, 0, 0));
+        TextView textView2 = new TextView(context);
+        this.j = textView2;
+        r1c.X(textView2, p0c.d5, k0cVar);
+        textView2.setTextSize(1, 16.0f);
+        i2.addView(textView2, n6f.t(-1, -2, 48, 24, 4, 24, 4));
+        if (z) {
+            vvb vvbVar = new vvb(context, k0cVar);
+            o6b.W0(vvbVar, a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeModel.class));
+            o6b.W0(vvbVar, a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributeBackdrop.class));
+            o6b.W0(vvbVar, a9b.i(tL_starGiftUnique.attributes, TL_stars.starGiftAttributePattern.class));
+            if (!TextUtils.isEmpty(tL_starGiftUnique.slug) && (tL_starGiftUnique.flags & 256) != 0) {
+                mj0.h();
+                vvbVar.g(wi6.M0(2131749281, null), o40.j("~", mj0.f(tL_starGiftUnique.value_currency, mj0.h().g(tL_starGiftUnique.value_currency), tL_starGiftUnique.value_amount, true)), null, null);
             }
-            ((short[]) this.d)[i7] = (short) (i8 / i5);
+            i2.addView(vvbVar, n6f.t(-1, -2, 48, 23, 16, 23, 4));
         }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
+        alertDialog$Builder.n(s5bVar);
+        alertDialog$Builder.j("_", new yg(this, context, i, k0cVar, vpcVar));
+        alertDialog$Builder.g(wi6.M0(2131752564, null), null);
+        this.h = alertDialog$Builder.a;
     }
 
-    @Override // s5b
-    public final int f(int i, int i2, int i3) {
-        return s((short[]) this.e, i, i2, i3);
-    }
-
-    @Override // s5b
-    public final void flush() {
-        this.c = 0;
-        this.a = 0;
-        this.b = 0;
-    }
-
-    @Override // s5b
-    public final void g() {
-        this.c = this.a;
-    }
-
-    @Override // s5b
-    public final Object h() {
-        return (short[]) this.f;
-    }
-
-    @Override // s5b
-    public final void i(int i) {
-        this.f = r((short[]) this.f, ((u5b) this.h).k, i);
-    }
-
-    @Override // s5b
-    public final boolean j() {
-        int i = this.a;
-        return i != 0 && ((u5b) this.h).p != 0 && this.b <= i * 3 && (i << 1) > this.c * 3;
-    }
-
-    @Override // s5b
-    public final void k(long j, int i, long j2) {
-        int i2 = 0;
-        while (true) {
-            u5b u5bVar = (u5b) this.h;
-            int i3 = u5bVar.b;
-            if (i2 >= i3) {
+    public final void a(boolean z) {
+        in5 in5Var;
+        jk jkVar = this.t;
+        zt0 zt0Var = this.k;
+        jk jkVar2 = jk.b;
+        byte b = 1;
+        boolean z2 = zt0Var != null && jkVar == jkVar2;
+        r5b r5bVar = z2 ? null : (r5b) this.r.get(jkVar);
+        TextView textView = this.j;
+        textView.animate().alpha((r5bVar != null || z2) ? 1.0f : 0.25f).start();
+        textView.setEnabled(r5bVar != null || z2);
+        this.m.setEnabled(r5bVar != null || z2);
+        rf0 rf0Var = this.l;
+        boolean z3 = this.k != null;
+        if (rf0Var.n != z3) {
+            rf0Var.n = z3;
+            rf0Var.b();
+        }
+        rf0 rf0Var2 = this.l;
+        if (rf0Var2.e != jkVar) {
+            rf0Var2.e = jkVar;
+            rf0Var2.b();
+        }
+        wo5 wo5Var = this.i;
+        if (wo5Var != null) {
+            wo5Var.a(jkVar == jkVar2 ? 1 : 0, z);
+        }
+        if (jkVar == jkVar2 && (in5Var = this.u) != null && in5Var.W) {
+            in5Var.f(true);
+        }
+        rf0 rf0Var3 = this.l;
+        jk jkVar3 = jk.a;
+        if (rf0Var3 != null) {
+            if (jkVar == jkVar3) {
+                rf0Var3.setOnClickListener(new wsa(this, (byte) 9));
+            } else {
+                rf0Var3.setOnClickListener(new f20(b));
+            }
+        }
+        r11 r11Var = this.o;
+        if (r11Var != null) {
+            r11Var.a(false);
+            this.o = null;
+        }
+        int i = this.c;
+        String str = this.e;
+        long j = this.d;
+        if (z2) {
+            String d = this.a.getResellAmount(jkVar2).d();
+            boolean z4 = j == znc.h(i).e();
+            this.m.setText(fbb.W0(wi6.a0(null, null, 2131750194, d), true));
+            textView.setText(bm.W2(z4 ? wi6.a0(null, null, 2131750186, d, str) : wi6.a0(null, null, 2131750182, d, str, qi3.s(j))));
+            return;
+        }
+        if (r5bVar == null) {
+            r11 h = this.h.h(-1, false, false);
+            this.o = h;
+            h.d();
+            if (this.s.add(jkVar)) {
+                a9b.u(i, jkVar).E(this.a, this.d, this.p, this.q, new co9(this, jkVar, (byte) 20));
                 return;
             }
-            short[] sArr = (short[]) this.f;
-            int i4 = (u5bVar.k * i3) + i2;
-            short[] sArr2 = (short[]) this.g;
-            int i5 = (i * i3) + i2;
-            short s = sArr2[i5];
-            short s2 = sArr2[i5 + i3];
-            long j3 = u5bVar.n * j;
-            long j4 = (r1 + 1) * j2;
-            long j5 = j4 - j3;
-            long j6 = j4 - (u5bVar.m * j2);
-            sArr[i4] = (short) ((((j6 - j5) * s2) + (s * j5)) / j6);
-            i2++;
+            return;
+        }
+        jk jkVar4 = r5bVar.a;
+        ik ikVar = r5bVar.c;
+        boolean z5 = j == znc.h(i).e();
+        if (jkVar4 == jkVar3) {
+            this.m.setText(fbb.U0(wi6.H(',', "Gift2BuyDoPrice2", (int) ikVar.a())));
+            textView.setText(bm.W2(z5 ? wi6.K("Gift2BuyPriceSelfText", (int) ikVar.a(), ',', str) : wi6.K("Gift2BuyPriceText", (int) ikVar.a(), ',', str, qi3.s(j))));
+        }
+        if (jkVar4 == jkVar2) {
+            this.m.setText(fbb.W0(wi6.a0(null, null, 2131750194, ikVar.d()), true));
+            textView.setText(bm.W2(z5 ? wi6.a0(null, null, 2131750186, ikVar.d(), str) : wi6.a0(null, null, 2131750182, ikVar.d(), str, qi3.s(j))));
         }
     }
 
-    @Override // s5b
-    public final Object l() {
-        return (short[]) this.g;
-    }
-
-    @Override // s5b
-    public final void m(int i, int i2, int i3, int i4, int i5) {
-        short[] sArr = (short[]) this.f;
-        short[] sArr2 = (short[]) this.e;
-        for (int i6 = 0; i6 < i2; i6++) {
-            int i7 = (i3 * i2) + i6;
-            int i8 = (i5 * i2) + i6;
-            int i9 = (i4 * i2) + i6;
-            for (int i10 = 0; i10 < i; i10++) {
-                sArr[i7] = (short) (((sArr2[i8] * i10) + ((i - i10) * sArr2[i9])) / i);
-                i7 += i2;
-                i9 += i2;
-                i8 += i2;
-            }
+    public final void b() {
+        de deVar = this.h;
+        deVar.V0 = true;
+        deVar.show();
+        this.m = (TextView) deVar.d(-1);
+        this.l = deVar.X0;
+        this.n = deVar.W0;
+        wo5 wo5Var = this.i;
+        if (wo5Var != null && this.k == null) {
+            wo5Var.setVisibility(8);
+            this.t = jk.a;
         }
-    }
-
-    @Override // s5b
-    public final void n(int i) {
-        this.g = r((short[]) this.g, ((u5b) this.h).l, i);
-    }
-
-    @Override // s5b
-    public final int o() {
-        return 2;
-    }
-
-    @Override // s5b
-    public final void p(int i) {
-        this.e = r((short[]) this.e, ((u5b) this.h).j, i);
-    }
-
-    @Override // s5b
-    public final int q(int i, int i2) {
-        return s((short[]) this.d, 0, i, i2);
-    }
-
-    public final short[] r(short[] sArr, int i, int i2) {
-        int length = sArr.length;
-        int i3 = ((u5b) this.h).b;
-        int i4 = length / i3;
-        return i + i2 <= i4 ? sArr : Arrays.copyOf(sArr, (((i4 * 3) / 2) + i2) * i3);
-    }
-
-    public final int s(short[] sArr, int i, int i2, int i3) {
-        int i4 = i * ((u5b) this.h).b;
-        int i5 = v18.d4;
-        int i6 = 1;
-        int i7 = 0;
-        int i8 = 0;
-        while (i2 <= i3) {
-            int i9 = 0;
-            for (int i10 = 0; i10 < i2; i10++) {
-                i9 += Math.abs(sArr[i4 + i10] - sArr[(i4 + i2) + i10]);
-            }
-            if (i9 * i7 < i6 * i2) {
-                i7 = i2;
-                i6 = i9;
-            }
-            if (i9 * i5 > i8 * i2) {
-                i5 = i2;
-                i8 = i9;
-            }
-            i2++;
+        if (this.n != null && this.f && this.k != null) {
+            in5 in5Var = new in5(this.b, 3);
+            in5Var.q(true);
+            in5Var.L = Layout.Alignment.ALIGN_NORMAL;
+            in5Var.d = 5000L;
+            in5Var.u(wi6.M0(2131750188, null));
+            in5Var.x();
+            this.u = in5Var;
+            in5Var.setPadding(bm.M(7.33f), 0, bm.M(7.33f), 0);
+            this.n.addView(this.u, n6f.d(-2, 100.0f, 48, 0.0f, 26.0f, 0.0f, 0.0f));
         }
-        this.a = i6 / i7;
-        this.b = i8 / i5;
-        return i7;
-    }
-
-    public final void t() {
-        ((Canvas) this.d).restore();
-        Matrix matrix = (Matrix) this.f;
-        ArrayList arrayList = (ArrayList) this.g;
-        matrix.set((Matrix) nk4.n(1, arrayList));
-        if (((BitSet) this.e).get(arrayList.size())) {
-            this.c--;
-        }
-        this.a--;
-    }
-
-    public final void u(boolean z) {
-        BitSet bitSet = (BitSet) this.e;
-        ArrayList arrayList = (ArrayList) this.g;
-        bitSet.set(arrayList.size(), z);
-        if (z) {
-            this.c++;
-        }
-        arrayList.add(new Matrix((Matrix) this.f));
-        this.a++;
-    }
-
-    public t5b(u5b u5bVar) {
-        this.h = u5bVar;
-        int i = u5bVar.h;
-        this.d = new short[i];
-        int i2 = i * u5bVar.b;
-        this.e = new short[i2];
-        this.f = new short[i2];
-        this.g = new short[i2];
+        a(false);
     }
 }

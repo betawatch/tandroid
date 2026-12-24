@@ -1,100 +1,26 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class nbb extends Drawable {
-    public Drawable g;
-    public int h;
-    public int i;
-    public final Paint b = new Paint(1);
-    public final Shader[] c = new Shader[2];
-    public final Matrix d = new Matrix();
-    public final hn e = new hn(1.0f, new ibb((Object) this, (byte) 1), 0, 420, i83.h);
-    public final RectF f = new RectF();
-    public final boolean a = true;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class nbb extends zv1 {
+    public final /* synthetic */ boolean be;
+    public final /* synthetic */ wbb ce;
 
-    public final void a(int i, int i2) {
-        if (this.h == i && this.i == i2) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nbb(wbb wbbVar, Bundle bundle, boolean z) {
+        super(bundle);
+        this.ce = wbbVar;
+        this.be = z;
+    }
+
+    @Override // zv1, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.be) {
             return;
         }
-        Shader[] shaderArr = this.c;
-        shaderArr[0] = shaderArr[1];
-        if (this.a) {
-            float M = cm.M(340.0f);
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new RadialGradient(0.0f, 0.0f, M, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        } else {
-            this.h = i;
-            this.i = i2;
-            shaderArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        }
-        this.e.e(true, 0.0f);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.f;
-        rectF.set(bounds);
-        rectF.right = rectF.width() + rectF.left;
-        int i = 0;
-        float e = this.e.e(false, 1.0f);
-        while (true) {
-            Shader[] shaderArr = this.c;
-            if (i >= shaderArr.length) {
-                break;
-            }
-            if (shaderArr[i] != null) {
-                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.25d);
-                if (pow > 0.0f) {
-                    Matrix matrix = this.d;
-                    matrix.reset();
-                    if (this.a) {
-                        matrix.postTranslate(rectF.centerX(), cm.M(145.0f));
-                    } else {
-                        matrix.postScale(getBounds().width() / 100.0f, 1.0f);
-                    }
-                    shaderArr[i].setLocalMatrix(matrix);
-                    Shader shader = shaderArr[i];
-                    Paint paint = this.b;
-                    paint.setShader(shader);
-                    paint.setAlpha((int) (pow * 255.0f));
-                    canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
-                }
-            }
-            i++;
-        }
-        if (this.g != null) {
-            canvas.save();
-            canvas.translate(rectF.centerX(), cm.M(145.0f));
-            k8b.a(canvas, 0, this.g, rectF.width(), cm.M(290.0f), 2.0f, 1.0f);
-            canvas.restore();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+        this.ce.show();
     }
 }

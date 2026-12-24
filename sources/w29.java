@@ -1,31 +1,64 @@
 // default package
 
-import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.DataSettingsActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w29 implements wd {
+public final /* synthetic */ class w29 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ PrivacyControlActivity b;
+    public final /* synthetic */ e b;
 
-    public /* synthetic */ w29(PrivacyControlActivity privacyControlActivity, byte b) {
+    public /* synthetic */ w29(e eVar, byte b) {
         this.a = b;
-        this.b = privacyControlActivity;
+        this.b = eVar;
     }
 
-    @Override // wd
-    public final void p(ee eeVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        PrivacyControlActivity privacyControlActivity = this.b;
+        e eVar = this.b;
         switch (b) {
             case 0:
-                privacyControlActivity.R0();
+                eVar.presentFragment(new DataSettingsActivity());
                 break;
             case 1:
-                privacyControlActivity.finishFragment();
+                eVar.presentFragment(new DataSettingsActivity());
+                break;
+            case 2:
+                eVar.presentFragment(new mf9());
+                break;
+            case 3:
+                eVar.presentFragment(new s4d());
+                break;
+            case 4:
+                s4d.O0(eVar.getContext(), eVar.getResourceProvider());
+                break;
+            case 5:
+                dk.q0(7, null, eVar);
+                break;
+            case 6:
+                dk.q0(8, null, eVar);
+                break;
+            case 7:
+                ThemeActivity themeActivity = new ThemeActivity(0);
+                themeActivity.Y0 = true;
+                eVar.presentFragment(themeActivity);
+                break;
+            case 8:
+                nu9.o(1, eVar);
+                break;
+            case 9:
+                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
                 break;
             default:
-                privacyControlActivity.finishFragment();
+                if (j41.a(eVar)) {
+                    j41.b0(eVar).I(R.raw.contact_check, wi6.M0(2131742621, null), wi6.M0(2131742620, null)).j();
+                    break;
+                }
                 break;
         }
     }

@@ -1,8 +1,8 @@
 package org.telegram.utils.twidget;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class i implements nld, cmd {
+public final /* synthetic */ class i implements med, bfd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ int c;
@@ -19,7 +19,7 @@ public final /* synthetic */ class i implements nld, cmd {
         this.f = obj2;
     }
 
-    @Override // cmd
+    @Override // bfd
     public final Object run() {
         byte b = this.a;
         Object obj = this.f;
@@ -43,7 +43,7 @@ public final /* synthetic */ class i implements nld, cmd {
         return null;
     }
 
-    @Override // nld
+    @Override // med
     public final void run() {
         ((WidgetEngineBackend) this.e).lambda$canvasRun$8(this.b, this.c, this.d, (int[]) this.f);
     }

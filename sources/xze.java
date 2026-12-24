@@ -1,47 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class xze extends v4g {
-    private static final xze zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private int zzj;
-    private int zzk;
-    private int zzl;
-    private int zzm;
-    private int zzn;
-    private int zzo;
-    private boolean zzp;
+public enum xze implements crd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    b(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3);
 
-    static {
-        xze xzeVar = new xze();
-        zzb = xzeVar;
-        v4g.e(xze.class, xzeVar);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    xze(int i) {
+        this.a = i;
     }
 
-    @Override // v4g
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new s6g(zzb, "\u0001\f\u0000\u0001\u0001\f\f\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007᠌\u0006\b᠌\u0007\tင\b\nင\t\u000bင\n\fဇ\u000b", new Object[]{"zzd", "zze", "zzf", "zzg", e4g.h, "zzh", c5g.h, "zzi", jsf.h, "zzj", en2.h, "zzk", uq5.f, "zzl", ipf.h, "zzm", "zzn", "zzo", "zzp"});
-        }
-        if (i2 == 3) {
-            return new xze();
-        }
-        if (i2 == 4) {
-            return new vye(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // crd
+    public final int zza() {
+        return this.a;
     }
 }

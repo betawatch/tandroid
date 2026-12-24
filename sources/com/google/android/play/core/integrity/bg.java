@@ -6,7 +6,7 @@ import android.os.RemoteException;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 final class bg extends bm {
     final /* synthetic */ StandardIntegrityManager.StandardIntegrityTokenRequest a;
@@ -25,9 +25,9 @@ final class bg extends bm {
         this.e = bnVar;
     }
 
-    @Override // yqd
+    @Override // wjd
     public final void b() {
-        wqd wqdVar;
+        ujd ujdVar;
         if (bn.l(this.e)) {
             a(new StandardIntegrityException(-2, null));
             return;
@@ -38,23 +38,23 @@ final class bg extends bm {
         }
         try {
             bn bnVar = this.e;
-            kqd kqdVar = (kqd) bnVar.a.n;
+            ijd ijdVar = (ijd) bnVar.a.n;
             Bundle a = bn.a(bnVar, this.a, this.b, this.c, 0);
             bk bkVar = new bk(this.e, this.d, this.b);
-            iqd iqdVar = (iqd) kqdVar;
-            iqdVar.getClass();
+            gjd gjdVar = (gjd) ijdVar;
+            gjdVar.getClass();
             Parcel obtain = Parcel.obtain();
-            obtain.writeInterfaceToken(iqdVar.c);
-            int i = eqd.a;
+            obtain.writeInterfaceToken(gjdVar.c);
+            int i = cjd.a;
             obtain.writeInt(1);
             a.writeToParcel(obtain, 0);
             obtain.writeStrongBinder(bkVar);
-            iqdVar.b(obtain, 3);
+            gjdVar.b(obtain, 3);
         } catch (RemoteException e) {
             bn bnVar2 = this.e;
             StandardIntegrityManager.StandardIntegrityTokenRequest standardIntegrityTokenRequest = this.a;
-            wqdVar = bnVar2.b;
-            wqdVar.a(e, "requestExpressIntegrityToken(%s, %s, %s)", standardIntegrityTokenRequest.requestHash(), this.a.verdictOptOut(), Long.valueOf(this.b));
+            ujdVar = bnVar2.b;
+            ujdVar.a(e, "requestExpressIntegrityToken(%s, %s, %s)", standardIntegrityTokenRequest.requestHash(), this.a.verdictOptOut(), Long.valueOf(this.b));
             this.d.trySetException(new StandardIntegrityException(-100, e));
         }
     }

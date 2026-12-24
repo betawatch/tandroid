@@ -1,39 +1,79 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.media.MediaMetadataRetriever;
+import java.io.File;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class k48 extends FrameLayout {
-    public TextView a;
-    public RadioButton b;
-    public ck2 c;
-    public boolean d;
-    public j48 e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class k48 extends o10 {
+    public final MediaMetadataRetriever r;
+    public final boolean s;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            canvas.drawLine(cm.M(on6.a0 ? 0.0f : 60.0f), getHeight() - 1, getMeasuredWidth() - cm.M(on6.a0 ? 60.0f : 0.0f), getHeight() - 1, j6c.h0);
+    public k48(File file) {
+        long j;
+        MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
+        this.r = mediaMetadataRetriever;
+        try {
+            mediaMetadataRetriever.setDataSource(file.getAbsolutePath());
+            this.a = "OTHER";
+            try {
+                j = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
+            } catch (Exception unused) {
+                j = 0;
+            }
+            this.b = j;
+            this.c = c(7);
+            this.d = c(2);
+            this.e = c(13);
+            this.f = c(1);
+            this.g = b(8);
+            this.h = c(6);
+            this.j = b(0);
+            b(10);
+            this.k = b(14);
+            this.m = c(4);
+            byte[] embeddedPicture = this.r.getEmbeddedPicture();
+            if (embeddedPicture != null) {
+                this.o = BitmapFactory.decodeByteArray(embeddedPicture, 0, embeddedPicture.length);
+            }
+            if (this.o != null) {
+                float max = Math.max(r5.getWidth(), this.o.getHeight()) / 120.0f;
+                Bitmap bitmap = this.o;
+                if (max > 0.0f) {
+                    this.p = Bitmap.createScaledBitmap(bitmap, (int) (bitmap.getWidth() / max), (int) (this.o.getHeight() / max), true);
+                } else {
+                    this.p = bitmap;
+                }
+            }
+        } catch (Exception e) {
+            this.s = true;
+            zf4.g(e, true);
+        }
+        try {
+            MediaMetadataRetriever mediaMetadataRetriever2 = this.r;
+            if (mediaMetadataRetriever2 != null) {
+                j47.r(mediaMetadataRetriever2);
+            }
+        } catch (Exception e2) {
+            zf4.g(e2, true);
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
+    public final short b(int i) {
+        try {
+            return Short.parseShort(this.r.extractMetadata(i));
+        } catch (Exception unused) {
+            return (short) 0;
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(50.0f), TLObject.FLAG_30));
+    public final String c(int i) {
+        try {
+            return this.r.extractMetadata(i);
+        } catch (Exception unused) {
+            return null;
+        }
     }
 }

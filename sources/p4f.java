@@ -1,113 +1,61 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Collection;
-import java.util.List;
-import java.util.RandomAccess;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class p4f extends AbstractList implements lff {
-    public boolean a = true;
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean add(Object obj) {
-        f();
-        return super.add(obj);
+public abstract class p4f {
+    public static int a(byte b) {
+        return b < 0 ? b + ConnectionsManager.USE_IPV4_ONLY : b;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public boolean addAll(Collection collection) {
-        f();
-        return super.addAll(collection);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public void clear() {
-        f();
-        super.clear();
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static String b(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        try {
+            return new String(bArr, "ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            cub.c(e);
+            return null;
         }
-        if (!(obj instanceof List)) {
-            return false;
+    }
+
+    public static double c(ByteBuffer byteBuffer) {
+        byteBuffer.get(new byte[4]);
+        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 1.073741824E9d;
+    }
+
+    public static double d(ByteBuffer byteBuffer) {
+        byteBuffer.get(new byte[4]);
+        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 65536.0d;
+    }
+
+    public static float e(ByteBuffer byteBuffer) {
+        byteBuffer.get(new byte[2]);
+        return ((short) (((short) ((r0[0] << 8) & 65280)) | (r0[1] & 255))) / 256.0f;
+    }
+
+    public static int f(ByteBuffer byteBuffer) {
+        return a(byteBuffer.get()) + (a(byteBuffer.get()) << 8);
+    }
+
+    public static long g(ByteBuffer byteBuffer) {
+        long j = byteBuffer.getInt();
+        return j < 0 ? j + 4294967296L : j;
+    }
+
+    public static long h(ByteBuffer byteBuffer) {
+        long g = g(byteBuffer) << 32;
+        if (g >= 0) {
+            return g(byteBuffer) + g;
         }
-        if (!(obj instanceof RandomAccess)) {
-            return super.equals(obj);
-        }
-        List list = (List) obj;
-        int size = size();
-        if (size != list.size()) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (!get(i).equals(list.get(i))) {
-                return false;
-            }
-        }
-        return true;
+        nm4.j("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
+        return 0L;
     }
 
-    public final void f() {
-        if (this.a) {
-            return;
-        }
-        hpd.a();
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public abstract Object remove(int i);
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        f();
-        int indexOf = indexOf(obj);
-        if (indexOf == -1) {
-            return false;
-        }
-        remove(indexOf);
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        f();
-        return super.removeAll(collection);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean retainAll(Collection collection) {
-        f();
-        return super.retainAll(collection);
-    }
-
-    @Override // lff
-    public final boolean zza() {
-        return this.a;
-    }
-
-    @Override // lff
-    public final void zzb() {
-        this.a = false;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public boolean addAll(int i, Collection collection) {
-        f();
-        return super.addAll(i, collection);
+    public static int i(ByteBuffer byteBuffer) {
+        return a(byteBuffer.get());
     }
 }

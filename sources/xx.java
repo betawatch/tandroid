@@ -1,14 +1,8 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class xx extends TL_iv.PageBlock {
-    public final ArrayList a = new ArrayList();
-    public int b;
-    public int c;
-    public int d;
-    public int e;
 }

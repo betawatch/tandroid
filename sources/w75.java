@@ -1,22 +1,35 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class w75 extends FrameLayout {
-    public View a;
-    public TextView b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class w75 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ TwoStepVerificationActivity c;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(80.0f), TLObject.FLAG_30));
+    public /* synthetic */ w75(e eVar, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = twoStepVerificationActivity;
     }
 
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(twoStepVerificationActivity);
+                break;
+            default:
+                kh0 kh0Var = new kh0();
+                kh0Var.a = true;
+                eVar.showAsSheet(twoStepVerificationActivity, kh0Var);
+                break;
+        }
     }
 }

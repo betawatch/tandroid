@@ -3,34 +3,34 @@ package org.webrtc;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 /* JADX INFO: Access modifiers changed from: package-private */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
 public class NativeLifecycleLock {
     private final String className;
     private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
     private long nativePointer;
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public interface NativeCallable<T> {
         T call();
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public interface NativeDisposer {
         void dispose(long j);
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public interface NativePointerCallable<T> {
         T call(long j);
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public interface NativePointerRunnable {
         void run(long j);
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public interface NativeRunnable {
         void run();
     }
@@ -44,7 +44,7 @@ public class NativeLifecycleLock {
         if (this.nativePointer != 0) {
             return;
         }
-        wzb.b(y40.k(new StringBuilder(), this.className, " has been disposed."));
+        cub.b(o40.l(new StringBuilder(), this.className, " has been disposed."));
     }
 
     public <T> T call(NativePointerCallable<T> nativePointerCallable) {

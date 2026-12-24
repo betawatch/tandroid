@@ -1,53 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
+import android.util.Base64;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class ycd extends m15 {
-    public final /* synthetic */ add m0;
+public final /* synthetic */ class ycd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bdd b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ycd(add addVar, Context context) {
-        super(context, 1, 4);
-        this.m0 = addVar;
+    public /* synthetic */ ycd(bdd bddVar, byte b) {
+        this.a = b;
+        this.b = bddVar;
     }
 
-    @Override // m15
-    public final void h() {
-        add addVar = this.m0;
-        if (addVar.e == this) {
-            addVar.h();
+    private final void a() {
+        bdd bddVar = this.b;
+        bddVar.g();
+        synchronized (bddVar.a) {
+            if (bddVar.u) {
+                return;
+            }
+            bm.h3(new ycd(bddVar, (byte) 2), 1000L);
         }
     }
 
-    @Override // m15, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override // m15, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.H = round;
-        this.y = round;
-    }
-
-    @Override // m15, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0087, code lost:
+    
+        return;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                bdd bddVar = this.b;
+                d26 d26Var = bddVar.p;
+                if (d26Var != null) {
+                    try {
+                        if (!ndd.c.b()) {
+                            throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                        }
+                        d26Var.a.postMessage("{\"t\":\"close\"}");
+                    } catch (Exception unused) {
+                    }
+                }
+                bddVar.g();
+                return;
+            case 1:
+                this.b.c();
+                return;
+            case 2:
+                this.b.e();
+                return;
+            case 3:
+                a();
+                return;
+            default:
+                bdd bddVar2 = this.b;
+                while (true) {
+                    synchronized (bddVar2.a) {
+                        d26 d26Var2 = bddVar2.p;
+                        if (!bddVar2.u && d26Var2 != null && bddVar2.r && !bddVar2.n.isEmpty()) {
+                            byte[] bArr = (byte[]) bddVar2.n.removeFirst();
+                            bddVar2.w -= bArr.length;
+                            try {
+                                if (!bddVar2.q) {
+                                    String str = "tproxy-base64:" + Base64.encodeToString(bArr, 2);
+                                    if (!ndd.c.b()) {
+                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                                    }
+                                    d26Var2.a.postMessage(str);
+                                } else {
+                                    if (!ndd.a.b()) {
+                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                                    }
+                                    d26Var2.a.postMessageWithPayload(new tz0(new ecd(bArr)));
+                                }
+                            } catch (Exception e) {
+                                zf4.g(e, true);
+                                bddVar2.h();
+                                return;
+                            }
+                        }
+                    }
+                }
+                break;
         }
-    }
-
-    @Override // m15, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.m0.y && super.onTouchEvent(motionEvent);
     }
 }

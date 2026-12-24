@@ -1,9 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.io.Serializable;
+
 /* loaded from: classes.dex */
-public abstract class m4e {
-    public static final Object a = new Object();
-    public static boolean b;
-    public static int c;
+public enum m4e {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(jwd.class, jwd.c),
+    s(Integer.class, null),
+    w(Object.class, null);
+
+    public final Class a;
+
+    m4e(Class cls, Serializable serializable) {
+        this.a = cls;
+    }
 }

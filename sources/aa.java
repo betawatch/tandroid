@@ -2,13 +2,13 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class aa {
-    public final we6 a;
+    public final ea6 a;
     public final ArrayList b = new ArrayList();
 
-    public aa(we6 we6Var) {
-        this.a = we6Var;
+    public aa(ea6 ea6Var) {
+        this.a = ea6Var;
     }
 }

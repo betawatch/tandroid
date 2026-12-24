@@ -1,44 +1,83 @@
 // default package
 
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vq1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ zw1 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLRPC.User e;
+public final class vq1 implements sh9 {
+    public final /* synthetic */ zv1 a;
 
-    public /* synthetic */ vq1(zw1 zw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.TL_error tL_error, TLRPC.User user) {
-        this.b = zw1Var;
-        this.c = tL_attachMenuBot;
-        this.d = tL_error;
-        this.e = user;
+    public vq1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.User user = this.e;
-        TLRPC.TL_error tL_error = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        zw1 zw1Var = this.b;
-        switch (b) {
-            case 0:
-                zw1Var.o9(tL_attachMenuBot, tL_error, user);
-                break;
-            default:
-                zw1Var.m9(tL_attachMenuBot, tL_error, user);
-                break;
+    /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
+    @Override // sh9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean f(float f, float f2, int i, View view) {
+        boolean z;
+        boolean z2;
+        a aVar;
+        View view2;
+        boolean z3;
+        zv1 zv1Var = this.a;
+        ou1 ou1Var = zv1Var.y9;
+        if ((ou1Var == null || !ou1Var.z) && !zv1Var.y7()) {
+            z = ((e) zv1Var).inPreviewMode;
+            if (!z && !zv1Var.tb) {
+                zv1Var.S4 = true;
+                if (view instanceof im1) {
+                    im1 im1Var = (im1) view;
+                    fc7 messageObject = im1Var.getMessageObject();
+                    if (messageObject != null) {
+                        if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && im1Var.getMessageObject().D != 21 && !im1Var.getMessageObject().h5() && im1Var.getMessageObject().D != 30) {
+                            z2 = false;
+                            aVar = ((e) zv1Var).actionBar;
+                            if (!aVar.C() || (zv1Var.a8() && !z2)) {
+                                view2 = view;
+                                zv1Var.Qa(view2, f, f2, view2 instanceof yd2 ? !((yd2) view2).N2(f) : false);
+                                z3 = true;
+                            } else {
+                                z3 = zv1Var.X5(view, false, true, f, f2, true, true, false);
+                                view2 = view;
+                            }
+                            if (view2 instanceof yd2) {
+                                yd2 yd2Var = (yd2) view2;
+                                if (yd2Var.getMessageObject() != null && yd2Var.getMessageObject().D != 27) {
+                                    zv1Var.Ic(i);
+                                    return true;
+                                }
+                            }
+                            return z3;
+                        }
+                    }
+                }
+                z2 = true;
+                aVar = ((e) zv1Var).actionBar;
+                if (aVar.C()) {
+                }
+                view2 = view;
+                zv1Var.Qa(view2, f, f2, view2 instanceof yd2 ? !((yd2) view2).N2(f) : false);
+                z3 = true;
+                if (view2 instanceof yd2) {
+                }
+                return z3;
+            }
         }
+        return false;
     }
 
-    public /* synthetic */ vq1(zw1 zw1Var, TLRPC.TL_error tL_error, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user) {
-        this.b = zw1Var;
-        this.d = tL_error;
-        this.c = tL_attachMenuBot;
-        this.e = user;
+    @Override // sh9
+    public final void g() {
+    }
+
+    @Override // sh9
+    public final void m(float f) {
     }
 }

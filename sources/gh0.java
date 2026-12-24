@@ -1,6 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface gh0 {
+public final /* synthetic */ class gh0 implements upc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ gh0(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // upc
+    public final Object run() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return ((e) obj).getSimpleMenuOverlay();
+            case 1:
+                return ((u22) obj).m0();
+            case 2:
+                return Boolean.valueOf(((EditTextBoldCursor) obj).x());
+            case 3:
+                return ((uu5) obj).getCloseIntoObject();
+            case 4:
+                return Boolean.valueOf(((zw3) obj).x());
+            case 5:
+                return ((ProfileActivity) obj).getSimpleMenuOverlay();
+            default:
+                return ((y1a) obj).K;
+        }
+    }
 }

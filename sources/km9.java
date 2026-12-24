@@ -1,44 +1,26 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.view.ViewParent;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class km9 implements View.OnTouchListener {
-    public float a;
-    public float b;
-    public boolean c;
+public final class km9 extends bx3 {
+    public final /* synthetic */ lm9 F;
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        ViewParent parent = view.getParent();
-        if (parent != null) {
-            if (motionEvent.getAction() == 0) {
-                this.a = motionEvent.getX();
-                this.b = motionEvent.getY();
-                this.c = true;
-                parent.requestDisallowInterceptTouchEvent(true);
-            }
-            if (motionEvent.getAction() == 2) {
-                float x = this.a - motionEvent.getX();
-                float y = this.b - motionEvent.getY();
-                float scaledTouchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-                if (this.c) {
-                    if (Math.sqrt((y * y) + (x * x)) > scaledTouchSlop) {
-                        this.c = false;
-                        parent.requestDisallowInterceptTouchEvent(false);
-                        return false;
-                    }
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                this.c = false;
-                parent.requestDisallowInterceptTouchEvent(false);
-                return false;
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public km9(lm9 lm9Var, Context context, k0c k0cVar) {
+        super(context, "", true, false, 1024, k0cVar);
+        this.F = lm9Var;
+    }
+
+    @Override // bx3
+    public final void b(Editable editable) {
+        lm9 lm9Var = this.F;
+        l61 l61Var = lm9Var.s;
+        if (l61Var != null) {
+            l61Var.setEnabled(lm9Var.d.optional || !TextUtils.isEmpty(lm9Var.n.getText()));
         }
-        return false;
     }
 }

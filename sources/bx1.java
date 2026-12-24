@@ -1,88 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RadialGradient;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.media.session.MediaSession;
-import android.os.Build;
-import android.os.Bundle;
-import android.text.style.LineHeightSpan;
-import android.view.View;
-import android.view.WindowInsets;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class bx1 {
-    public static void a(xwb xwbVar, View view) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            xwbVar.a(view.getUniqueDrawingId());
-        } else {
-            xwbVar.b = true;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bx1 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
+
+    public /* synthetic */ bx1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.V7;
+                chatActivityEnterView.M0 = null;
+                break;
+            default:
+                int i2 = ChatActivityEnterView.V7;
+                chatActivityEnterView.M0 = null;
+                break;
         }
-    }
-
-    public static /* synthetic */ RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
-        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
-    }
-
-    public static /* synthetic */ RenderNode c() {
-        return new RenderNode("WebViewSwipeContainer");
-    }
-
-    public static /* synthetic */ RenderNode d(String str) {
-        return new RenderNode(str);
-    }
-
-    public static /* synthetic */ MediaSession e(Context context, String str) {
-        return new MediaSession(context, str, null);
-    }
-
-    public static /* synthetic */ MediaSession f(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str, bundle);
-    }
-
-    public static /* synthetic */ LineHeightSpan.Standard g(int i) {
-        return new LineHeightSpan.Standard(i);
-    }
-
-    public static /* synthetic */ WindowInsets.Builder h() {
-        return new WindowInsets.Builder();
-    }
-
-    public static /* synthetic */ WindowInsets.Builder i(WindowInsets windowInsets) {
-        return new WindowInsets.Builder(windowInsets);
-    }
-
-    public static /* synthetic */ void j() {
-    }
-
-    public static /* synthetic */ RenderNode k() {
-        return new RenderNode(null);
-    }
-
-    public static /* synthetic */ void l() {
-    }
-
-    public static /* synthetic */ RenderNode m() {
-        return new RenderNode("debug");
-    }
-
-    public static /* synthetic */ void n() {
-    }
-
-    public static /* synthetic */ RenderNode o() {
-        return new RenderNode("glass-fade-overlay-only");
-    }
-
-    public static /* synthetic */ void p() {
-    }
-
-    public static /* synthetic */ RenderNode q() {
-        return new RenderNode("glass-fade-content");
-    }
-
-    public static /* synthetic */ RenderNode r() {
-        return new RenderNode("styleMorph");
     }
 }

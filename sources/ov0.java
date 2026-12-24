@@ -1,36 +1,43 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ov0 implements View.OnFocusChangeListener {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ov0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l98 b;
-    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ vw0 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ ov0(l98 l98Var, EditTextBoldCursor editTextBoldCursor, byte b) {
+    public /* synthetic */ ov0(vw0 vw0Var, String str, byte b) {
         this.a = b;
-        this.b = l98Var;
-        this.c = editTextBoldCursor;
+        this.b = vw0Var;
+        this.c = str;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        l98 l98Var = this.b;
+        String str = this.c;
+        vw0 vw0Var = this.b;
         switch (b) {
             case 0:
-                l98Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-                break;
-            case 1:
-                l98Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                qw0 qw0Var = vw0Var.a;
+                if (qw0Var != null) {
+                    qw0Var.c(str);
+                    break;
+                }
                 break;
             default:
-                l98Var.c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                vw0Var.O = false;
+                vw0Var.Q = 0L;
+                vw0Var.U = false;
+                vw0Var.b = str;
+                vw0Var.a();
+                qw0 qw0Var2 = vw0Var.a;
+                if (qw0Var2 != null) {
+                    qw0Var2.onResume();
+                    vw0Var.a.loadUrl(str);
+                    break;
+                }
                 break;
         }
     }

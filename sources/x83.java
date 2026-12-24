@@ -1,30 +1,43 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.net.Uri;
+import android.text.TextUtils;
+import j$.util.DesugarTimeZone;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x83 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c93 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class x83 implements q88 {
+    public static final Pattern a = Pattern.compile("(.+?)(Z|((\\+|-|−)(\\d\\d)(:?(\\d\\d))?))");
 
-    public /* synthetic */ x83(c93 c93Var, byte b) {
-        this.a = b;
-        this.b = c93Var;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        c93 c93Var = this.b;
-        switch (b) {
-            case 0:
-                c93Var.getClass();
-                c93Var.a.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                c93Var.a.invalidate();
-                break;
+    @Override // q88
+    public final Object s(Uri uri, ba3 ba3Var) {
+        String readLine = new BufferedReader(new InputStreamReader(ba3Var, StandardCharsets.UTF_8)).readLine();
+        try {
+            Matcher matcher = a.matcher(readLine);
+            if (!matcher.matches()) {
+                throw p88.b("Couldn't parse timestamp: " + readLine, null);
+            }
+            String group = matcher.group(1);
+            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+            simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
+            long time = simpleDateFormat.parse(group).getTime();
+            if (!"Z".equals(matcher.group(2))) {
+                long j = "+".equals(matcher.group(4)) ? 1L : -1L;
+                long parseLong = Long.parseLong(matcher.group(5));
+                String group2 = matcher.group(7);
+                time -= (((parseLong * 60) + (TextUtils.isEmpty(group2) ? 0L : Long.parseLong(group2))) * 60000) * j;
+            }
+            return Long.valueOf(time);
+        } catch (ParseException e) {
+            throw p88.b(null, e);
         }
     }
 }

@@ -1,6 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface lq4 {
+public final class lq4 extends oz2 {
+    public kq4 a;
+    public fz8 b;
+    public e21 c;
+    public boolean d;
+    public /* synthetic */ Object e;
+    public int f;
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.f |= TLObject.FLAG_31;
+        return m0f.a(null, null, false, this);
+    }
 }

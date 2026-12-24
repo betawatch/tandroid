@@ -1,85 +1,104 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.os.Build;
+import android.text.PrecomputedText;
+import android.text.TextDirectionHeuristic;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class au8 extends TextureView implements TextureView.SurfaceTextureListener {
-    public SurfaceTexture a;
-    public TextureView.SurfaceTextureListener b;
-    public Runnable c;
-    public long d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class au8 {
+    public final TextPaint a;
+    public final TextDirectionHeuristic b;
+    public final int c;
+    public final int d;
 
-    public au8(Activity activity) {
-        super(activity);
-        setOpaque(false);
-        super.setSurfaceTextureListener(this);
-    }
-
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        if (this.a != null) {
-            SurfaceTexture surfaceTexture = getSurfaceTexture();
-            SurfaceTexture surfaceTexture2 = this.a;
-            if (surfaceTexture != surfaceTexture2) {
-                setSurfaceTexture(surfaceTexture2);
-            }
+    public au8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
         }
-        super.onAttachedToWindow();
+        this.a = textPaint;
+        this.b = textDirectionHeuristic;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.a = surfaceTexture;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (surfaceTexture == this.a) {
-            post(new ik8(this, surfaceTexture, (byte) 15));
+        if (!(obj instanceof au8)) {
             return false;
         }
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+        au8 au8Var = (au8) obj;
+        int i = au8Var.c;
+        TextPaint textPaint = au8Var.a;
+        if (this.c != i || this.d != au8Var.d) {
+            return false;
         }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        TextPaint textPaint2 = this.a;
+        if (textPaint2.getTextSize() != textPaint.getTextSize() || textPaint2.getTextScaleX() != textPaint.getTextScaleX() || textPaint2.getTextSkewX() != textPaint.getTextSkewX() || textPaint2.getLetterSpacing() != textPaint.getLetterSpacing() || !TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) || textPaint2.getFlags() != textPaint.getFlags()) {
+            return false;
         }
-        if (this.c != null) {
-            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
-                Runnable runnable = this.c;
-                this.c = null;
-                runnable.run();
+        if (Build.VERSION.SDK_INT >= 24) {
+            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
+                return false;
             }
+        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
+            return false;
         }
+        if (textPaint2.getTypeface() == null) {
+            if (textPaint.getTypeface() != null) {
+                return false;
+            }
+        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
+            return false;
+        }
+        return this.b == au8Var.b;
     }
 
-    public void setFirstFrameCallback(Runnable runnable) {
-        this.c = runnable;
-        SurfaceTexture surfaceTexture = this.a;
-        this.d = surfaceTexture != null ? surfaceTexture.getTimestamp() : 0L;
+    public final int hashCode() {
+        int i = Build.VERSION.SDK_INT;
+        TextDirectionHeuristic textDirectionHeuristic = this.b;
+        int i2 = this.d;
+        int i3 = this.c;
+        TextPaint textPaint = this.a;
+        return i >= 24 ? Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2)) : Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
     }
 
-    @Override // android.view.TextureView
-    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = surfaceTextureListener;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{");
+        StringBuilder sb2 = new StringBuilder("textSize=");
+        TextPaint textPaint = this.a;
+        sb2.append(textPaint.getTextSize());
+        sb.append(sb2.toString());
+        sb.append(", textScaleX=" + textPaint.getTextScaleX());
+        sb.append(", textSkewX=" + textPaint.getTextSkewX());
+        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
+        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 24) {
+            sb.append(", textLocale=" + textPaint.getTextLocales());
+        } else {
+            sb.append(", textLocale=" + textPaint.getTextLocale());
+        }
+        sb.append(", typeface=" + textPaint.getTypeface());
+        if (i >= 26) {
+            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
+        }
+        sb.append(", textDir=" + this.b);
+        sb.append(", breakStrategy=" + this.c);
+        sb.append(", hyphenationFrequency=" + this.d);
+        sb.append("}");
+        return sb.toString();
+    }
+
+    public au8(PrecomputedText.Params params) {
+        this.a = params.getTextPaint();
+        this.b = params.getTextDirection();
+        this.c = params.getBreakStrategy();
+        this.d = params.getHyphenationFrequency();
     }
 }

@@ -1,21 +1,71 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cr2 implements wvc, qr7 {
-    public final /* synthetic */ gr2 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class cr2 extends FrameLayout {
+    public final gn a;
+    public float b;
+    private final Path c;
+    public final /* synthetic */ gr2 d;
 
-    @Override // qr7
-    public final void a(String str) {
-        gr2 gr2Var = this.a;
-        gr2Var.getMessagesController().M0(Long.valueOf(-gr2Var.b));
-        gr2Var.showDialog(new zq2(gr2Var.getParentActivity(), null, gr2Var.b, new py1(gr2Var, str, (byte) 10)));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cr2(gr2 gr2Var, Context context) {
+        super(context);
+        this.d = gr2Var;
+        this.a = new gn(250L, this, a73.h);
+        this.c = new Path();
     }
 
-    @Override // wvc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.i0((zqc) obj);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        gr2 gr2Var = this.d;
+        View[] viewPages = gr2Var.j1.getViewPages();
+        this.b = 0.0f;
+        for (View view : viewPages) {
+            if (view != null) {
+                er2 er2Var = (er2) view;
+                this.b = (er2Var.b() * Utilities.i(1.0f - Math.abs(er2Var.getTranslationX() / er2Var.getMeasuredWidth()), 1.0f, 0.0f)) + this.b;
+                if (er2Var.getVisibility() == 0) {
+                    er2Var.c();
+                }
+            }
+        }
+        float f = this.a.f(false, this.b <= ((float) bm.m) ? 1.0f : 0.0f);
+        float max = (Math.max(bm.m, this.b) - (bm.m * f)) - (bm.M(10.0f) * Math.max(gr2Var.h1.e, gr2Var.i1.e));
+        this.b = max;
+        RectF rectF = bm.P;
+        rectF.set(gr2Var.s0, max, getWidth() - gr2Var.s0, bm.M(8.0f) + getHeight());
+        float Y1 = bm.Y1(f, bm.M(14.0f), 0);
+        canvas.drawRoundRect(rectF, Y1, Y1, gr2Var.F1);
+        canvas.save();
+        this.c.rewind();
+        this.c.addRoundRect(rectF, Y1, Y1, Path.Direction.CW);
+        canvas.clipPath(this.c);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.b) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        this.d.dismiss();
+        return true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
     }
 }

@@ -3,7 +3,7 @@ package com.google.android.play.core.integrity;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 final class f extends StandardIntegrityManager.StandardIntegrityTokenRequest.Builder {
     private String a;
@@ -16,7 +16,7 @@ final class f extends StandardIntegrityManager.StandardIntegrityTokenRequest.Bui
         if (set != null) {
             return new h(this.a, set, gVar);
         }
-        wzb.b("Missing required properties: verdictOptOut");
+        cub.b("Missing required properties: verdictOptOut");
         return null;
     }
 
@@ -32,7 +32,7 @@ final class f extends StandardIntegrityManager.StandardIntegrityTokenRequest.Bui
             this.b = set;
             return this;
         }
-        ild.c("Null verdictOptOut");
+        hed.f("Null verdictOptOut");
         return null;
     }
 }

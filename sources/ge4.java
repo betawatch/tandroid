@@ -1,18 +1,164 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class ge4 {
-    public static final fe4 a = new fe4();
-    public static final fe4 b;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.a;
 
-    static {
-        oc9 oc9Var = oc9.c;
-        fe4 fe4Var = null;
-        try {
-            fe4Var = (fe4) Class.forName("androidx.datastore.preferences.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ge4 {
+    public final zd4 a;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int k;
+    public ee4 l;
+    public final ArrayList b = new ArrayList();
+    public final HashMap c = new HashMap();
+    public final nz3 d = new nz3((Object) this, (byte) 16);
+    public int j = 100;
+
+    public ge4(zd4 zd4Var) {
+        this.a = zd4Var;
+    }
+
+    public final void a(int i, int i2, ArrayList arrayList) {
+        if (i == this.k && this.f) {
+            this.f = false;
+            int size = arrayList.size();
+            HashMap hashMap = this.c;
+            ArrayList arrayList2 = this.b;
+            if (i2 == -1 || i2 == -2) {
+                arrayList2.subList(0, size).clear();
+                int size2 = arrayList.size();
+                int i3 = 0;
+                while (i3 < size2) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    hashMap.remove(Long.valueOf(((ee4) obj).c));
+                }
+                d();
+                this.j = 100;
+                this.i = 0;
+                if (arrayList2.isEmpty()) {
+                    return;
+                }
+                e(0L);
+                return;
+            }
+            if (i2 >= 0) {
+                e(Math.max(i2 * 1000, 2000L));
+                return;
+            }
+            if (i2 == -3) {
+                if (size > 1) {
+                    this.j = size / 2;
+                    e(0L);
+                    return;
+                }
+                ee4 ee4Var = (ee4) arrayList2.remove(0);
+                Integer num = (Integer) hashMap.remove(Long.valueOf(ee4Var.c));
+                int intValue = num == null ? 1 : num.intValue() + 1;
+                if (intValue < 3) {
+                    arrayList2.add(ee4Var);
+                    hashMap.put(Long.valueOf(ee4Var.c), Integer.valueOf(intValue));
+                }
+                d();
+                this.j = 100;
+                int size3 = arrayList2.size();
+                int i4 = 0;
+                while (i4 < size3) {
+                    Object obj2 = arrayList2.get(i4);
+                    i4++;
+                    if (!hashMap.containsKey(Long.valueOf(((ee4) obj2).c))) {
+                        e(0L);
+                        return;
+                    }
+                }
+            }
+            if (i2 != -5) {
+                this.i = Math.min(this.i + 1, 8);
+            }
+            this.h = i2 == -3;
+            e(i2 != -5 ? 2000 << (this.i - 1) : 2000L);
         }
-        b = fe4Var;
+    }
+
+    public final void b(ee4 ee4Var) {
+        c();
+        ee4 ee4Var2 = this.l;
+        if (ee4Var2 != null && ee4Var2.c == ee4Var.c) {
+            this.l = null;
+        }
+        this.b.add(ee4Var);
+        d();
+        if (this.h) {
+            be4.e.cancelRunnable(this.d);
+            this.g = false;
+            this.h = false;
+        }
+        e(1000L);
+    }
+
+    public final void c() {
+        zd4 zd4Var = this.a;
+        if (this.e) {
+            return;
+        }
+        this.e = true;
+        ArrayList arrayList = new ArrayList();
+        String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + zd4Var.a, "").split("\n");
+        int length = split.length;
+        boolean z = false;
+        for (int i = 0; i < length; i++) {
+            String trim = split[i].trim();
+            if (!trim.isEmpty()) {
+                try {
+                    boolean startsWith = trim.startsWith("~");
+                    if (startsWith) {
+                        trim = trim.substring(1);
+                    }
+                    arrayList.add(ee4.a(trim));
+                    z |= startsWith;
+                } catch (RuntimeException unused) {
+                    z = true;
+                }
+            }
+        }
+        this.b.addAll(0, arrayList);
+        if (z) {
+            d();
+        }
+    }
+
+    public final void d() {
+        StringBuilder sb = new StringBuilder();
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            sb.append(((ee4) obj).b());
+            sb.append('\n');
+        }
+        if (this.l != null) {
+            sb.append('~');
+            sb.append(this.l.b());
+            sb.append('\n');
+        }
+        zd4 zd4Var = this.a;
+        String sb2 = sb.toString();
+        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + zd4Var.a, sb2).apply();
+    }
+
+    public final void e(long j) {
+        if (this.g || this.f) {
+            return;
+        }
+        this.g = true;
+        be4.e.postRunnable(this.d, j);
     }
 }

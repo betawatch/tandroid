@@ -1,62 +1,43 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class mya implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ KeyEvent.Callback c;
+public final class mya extends FrameLayout {
+    public final lya a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final /* synthetic */ oya e;
 
-    public /* synthetic */ mya(KeyEvent.Callback callback, int i, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mya(oya oyaVar, Context context) {
+        super(context);
+        this.e = oyaVar;
+        setVisibility(4);
+        lya lyaVar = new lya(oyaVar, context, (byte) 1);
+        this.a = lyaVar;
+        addView(lyaVar, new FrameLayout.LayoutParams(0, 0, 51));
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        int i = this.b;
-        KeyEvent.Callback callback = this.c;
-        switch (b) {
-            case 0:
-                m0b m0bVar = (m0b) callback;
-                m0bVar.b0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                m0bVar.N(i);
-                break;
-            default:
-                fvc fvcVar = (fvc) callback;
-                mca mcaVar = fvcVar.m1;
-                mcaVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = mcaVar.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = mcaVar.getChildAt(i2);
-                    mcaVar.getClass();
-                    int U = RecyclerView.U(childAt);
-                    if (U >= i) {
-                        if (U == 1 && mcaVar.getAdapter() == fvcVar.n1 && (childAt instanceof og5)) {
-                            childAt = ((og5) childAt).getTextView();
-                        }
-                        childAt.setAlpha(0.0f);
-                        int min = (int) ((Math.min(mcaVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / mcaVar.getMeasuredHeight()) * 100.0f);
-                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                        ofFloat.setStartDelay(min);
-                        ofFloat.setDuration(200L);
-                        animatorSet.playTogether(ofFloat);
-                    }
-                }
-                animatorSet.start();
-                break;
+    public final void a() {
+        if (this.e.M == null) {
+            return;
         }
-        return true;
+        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((r0.M.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
+    }
+
+    public final void b() {
+        lya lyaVar;
+        setVisibility(((!this.d || (lyaVar = this.e.M) == null) ? 4 : lyaVar.getVisibility()) == 0 ? 0 : 4);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
     }
 }

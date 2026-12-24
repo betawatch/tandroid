@@ -1,19 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gmf implements j58 {
-    public static final gmf a = new gmf();
+public final class gmf extends xxf {
+    private static final gmf zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private fyf zzi;
+    private fyf zzj;
+    private String zzk;
 
     static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+        gmf gmfVar = new gmf();
+        zzb = gmfVar;
+        xxf.e(gmf.class, gmfVar);
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public gmf() {
+        tzf tzfVar = tzf.d;
+        this.zzi = tzfVar;
+        this.zzj = tzfVar;
+        this.zzk = "";
+    }
+
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        throw null;
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", mo7.h, "zzf", "zzg", bm2.r, "zzh", "zzi", zrf.class, "zzj", zrf.class, "zzk"});
+        }
+        if (i2 == 3) {
+            return new gmf();
+        }
+        if (i2 == 4) {
+            return new xre(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

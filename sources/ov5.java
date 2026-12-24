@@ -1,14 +1,28 @@
 // default package
 
-import android.os.IInterface;
-import android.support.v4.media.session.PlaybackStateCompat;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface ov5 extends IInterface {
-    void N(PlaybackStateCompat playbackStateCompat);
+public final class ov5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    void g(int i);
+    public ov5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
+    }
 
-    void i(int i);
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
+    }
 }

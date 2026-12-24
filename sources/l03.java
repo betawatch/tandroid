@@ -1,94 +1,28 @@
 // default package
 
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class l03 {
+    public static final l03 a;
+    public static final l03 b;
+    public static final /* synthetic */ l03[] c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface l03 {
-    void A(String str);
+    static {
+        l03 l03Var = new l03("DEFAULT", 0);
+        a = l03Var;
+        l03 l03Var2 = new l03("LAZY", 1);
+        l03 l03Var3 = new l03("ATOMIC", 2);
+        b = l03Var3;
+        c = new l03[]{l03Var, l03Var2, l03Var3, new l03("UNDISPATCHED", 3)};
+    }
 
-    ug7 B();
+    public static l03 valueOf(String str) {
+        return (l03) Enum.valueOf(l03.class, str);
+    }
 
-    boolean D();
-
-    void E(TLRPC.Document document);
-
-    boolean F();
-
-    boolean G(TLRPC.Document document);
-
-    void H(TLRPC.Document document);
-
-    String I(boolean z);
-
-    void J(TLRPC.Document document);
-
-    boolean K();
-
-    y56 N(ViewGroup viewGroup);
-
-    void O(goa goaVar);
-
-    void P(Object obj, Object obj2);
-
-    boolean Q();
-
-    void R();
-
-    void S();
-
-    void T(TLRPC.InputStickerSet inputStickerSet, boolean z);
-
-    boolean U(TLRPC.Document document);
-
-    void V(String str);
-
-    Boolean W(TLRPC.Document document);
-
-    boolean X();
-
-    long a();
-
-    boolean b();
-
-    boolean d();
-
-    TLRPC.TL_messageMediaPoll e();
-
-    boolean f(TLRPC.Document document);
-
-    boolean h();
-
-    TLRPC.PollAnswer j();
-
-    boolean l();
-
-    void m(CharSequence charSequence, String str, py1 py1Var);
-
-    boolean n();
-
-    boolean o(int i);
-
-    void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2);
-
-    void q(String str);
-
-    void r(TLRPC.Document document);
-
-    boolean s();
-
-    void t(TLRPC.Document document);
-
-    void u();
-
-    void v();
-
-    void w(TLRPC.Document document);
-
-    void x(TLRPC.StickerSet stickerSet, String str);
-
-    boolean y();
-
-    void z(Object obj, Object obj2, boolean z, int i, int i2);
+    public static l03[] values() {
+        return (l03[]) c.clone();
+    }
 }

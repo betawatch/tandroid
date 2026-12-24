@@ -1,23 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class gl9 extends AnimatorListenerAdapter {
-    public final /* synthetic */ fl9 a;
-    public final /* synthetic */ hl9 b;
+public final /* synthetic */ class gl9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ml9 b;
 
-    public gl9(hl9 hl9Var, fl9 fl9Var) {
-        this.b = hl9Var;
-        this.a = fl9Var;
+    public /* synthetic */ gl9(ml9 ml9Var, byte b) {
+        this.a = b;
+        this.b = ml9Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        fl9 fl9Var = this.a;
-        fl9Var.setLayerType(0, null);
-        this.b.d.removeView(fl9Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ml9 ml9Var = this.b;
+        switch (b) {
+            case 0:
+                ll9 ll9Var = ml9Var.a;
+                if (ll9Var != null) {
+                    ll9Var.z();
+                    break;
+                }
+                break;
+            case 1:
+                ml9Var.c.a(ml9Var.r);
+                kl9 kl9Var = ml9Var.d;
+                kl9Var.getClass();
+                kl9Var.postRunnable(new jl9(kl9Var, (byte) 1));
+                ml9Var.d = null;
+                break;
+            default:
+                ml9Var.c.q(ml9Var.y);
+                break;
+        }
     }
 }

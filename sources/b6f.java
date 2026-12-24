@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class b6f implements j58 {
-    public static final b6f a = new b6f();
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
+/* loaded from: classes.dex */
+public final class b6f extends k65 {
+    @Override // rh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        return queryLocalInterface instanceof lof ? (lof) queryLocalInterface : new lof(iBinder);
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // rh0
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

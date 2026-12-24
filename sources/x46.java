@@ -1,122 +1,63 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x46 implements Runnable {
+public final /* synthetic */ class x46 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y46 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ y56 b;
 
-    public /* synthetic */ x46(y46 y46Var, String str, byte b) {
+    public /* synthetic */ x46(y56 y56Var, byte b) {
         this.a = b;
-        this.b = y46Var;
-        this.c = str;
+        this.b = y56Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v1, types: [on6] */
-    /* JADX WARN: Type inference failed for: r3v0 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v4 */
-    /* JADX WARN: Type inference failed for: r8v11 */
-    /* JADX WARN: Type inference failed for: r8v3 */
-    /* JADX WARN: Type inference failed for: r8v4 */
-    /* JADX WARN: Type inference failed for: r8v9 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        String str;
-        String K;
-        ?? r3 = 0;
-        byte b = 1;
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        byte b2 = 0;
+        byte b3 = 1;
+        y56 y56Var = this.b;
+        switch (b) {
             case 0:
-                y46 y46Var = this.b;
-                String str2 = this.c;
-                y46Var.getClass();
-                cm.f3(new x46(y46Var, str2, b));
-                break;
-            case 1:
-                y46 y46Var2 = this.b;
-                String str3 = this.c;
-                ica icaVar = y46Var2.e;
-                b04 b04Var = y46Var2.n.f2;
-                icaVar.g(str3, true, b04Var != null, true, b04Var != null, 0L, false, 0, 0);
-                iu3 iu3Var = Utilities.g;
-                x46 x46Var = new x46(y46Var2, str3, (byte) 2);
-                y46Var2.h = x46Var;
-                iu3Var.b(x46Var);
-                break;
-            default:
-                y46 y46Var3 = this.b;
-                String str4 = this.c;
-                ArrayList arrayList = y46Var3.n.X1;
-                String lowerCase = str4.trim().toLowerCase();
-                if (lowerCase.length() != 0) {
-                    String S0 = on6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.length() == 0) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < arrayList.size()) {
-                        TLObject tLObject = (TLObject) arrayList.get(i2);
-                        boolean z = tLObject instanceof TLRPC.User;
-                        if (z) {
-                            TLRPC.User user = (TLRPC.User) tLObject;
-                            str = gz2.m(r3, user.first_name, user.last_name).toLowerCase();
-                            K = muc.p(user);
-                        } else {
-                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                            str = chat.title;
-                            K = dg2.K(chat, r3);
-                        }
-                        String S02 = on6.D0().S0(str, true, r3);
-                        if (str.equals(S02)) {
-                            S02 = null;
-                        }
-                        boolean z2 = r3;
-                        int i3 = r3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str5 = strArr[i3];
-                                ?? r8 = (str.startsWith(str5) || le9.t(" ", str5, str) || (S02 != null && (S02.startsWith(str5) || le9.t(" ", str5, S02)))) ? 1 : (K == null || !K.startsWith(str5)) ? z2 : 2;
-                                if (r8 != 0) {
-                                    if (r8 != 1) {
-                                        arrayList3.add(cm.s0(y40.i("@", K), null, "@" + str5));
-                                    } else if (z) {
-                                        TLRPC.User user2 = (TLRPC.User) tLObject;
-                                        arrayList3.add(cm.s0(user2.first_name, user2.last_name, str5));
-                                    } else {
-                                        arrayList3.add(cm.s0(((TLRPC.Chat) tLObject).title, null, str5));
-                                    }
-                                    arrayList2.add(tLObject);
-                                } else {
-                                    z2 = r8;
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r3 = 0;
-                    }
-                    cm.f3(new t46(y46Var3, arrayList2, arrayList3, b));
+                if (!y56Var.u0) {
+                    y56Var.z0(0);
                     break;
                 } else {
-                    cm.f3(new t46(y46Var3, new ArrayList(), new ArrayList(), b));
+                    y56Var.o0(null, true);
                     break;
                 }
+            case 1:
+                int i = y56Var.H0;
+                y56Var.z0(1);
+                y56Var.postDelayed(new b56(y56Var, b3), 350L);
+                m56 m56Var = new m56(y56Var, y56Var.getContext(), y56Var.s1);
+                y56Var.C1 = m56Var;
+                m56Var.u1 = new e56(y56Var);
+                m56Var.F0(new w22(y56Var, (byte) 4));
+                m56Var.setOnDismissListener(new g56(y56Var, m56Var, i, b2));
+                m56Var.show();
+                y56Var.l0(true);
+                break;
+            case 2:
+                y56Var.a0();
+                o8 o8Var = y56Var.t1;
+                if (o8Var != null && o8Var.isShowing()) {
+                    y56Var.t1.d(true);
+                    break;
+                }
+                break;
+            case 3:
+                y56Var.i0();
+                break;
+            default:
+                y56Var.z0(2);
+                if (!(y56Var.t0 instanceof hyb)) {
+                    y56Var.Z(true);
+                    break;
+                }
+                break;
         }
     }
 }

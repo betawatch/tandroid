@@ -1,145 +1,229 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashMap;
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
+import android.widget.LinearLayout;
+import java.util.List;
 import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class v58 extends e {
-    public static final double[][][] h = {new double[][]{new double[]{48.8584d, 2.2945d}, new double[]{41.8902d, 12.4922d}, new double[]{41.0082d, 28.9784d}, new double[]{30.0444d, 31.2357d}, new double[]{-23.5505d, -46.6333d}, new double[]{-33.8568d, 151.2153d}, new double[]{18.922d, 72.8347d}, new double[]{19.4326d, -99.1332d}}, new double[][]{new double[]{40.4168d, -3.7038d}, new double[]{52.2297d, 21.0122d}, new double[]{37.5665d, 126.978d}, new double[]{13.7563d, 100.5018d}, new double[]{-34.6037d, -58.3816d}, new double[]{6.5244d, 3.3792d}, new double[]{43.6532d, -79.3832d}, new double[]{35.6892d, 51.389d}}, new double[][]{new double[]{59.3293d, 18.0686d}, new double[]{50.0755d, 14.4378d}, new double[]{1.3521d, 103.8198d}, new double[]{-1.2921d, 36.8219d}, new double[]{4.711d, -74.0721d}, new double[]{34.0522d, -118.2437d}, new double[]{31.2304d, 121.4737d}, new double[]{33.8938d, 35.5018d}}};
-    public static int n;
-    public static final Object[][] r;
-    public b68 a;
-    public ImageView b;
-    public sw6 c;
-    public boolean d;
-    public String e;
-    public final t58 f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class v58 extends LinearLayout {
+    public final fd9[] a;
+    public u58 b;
+    public final Paint c;
+    public final int d;
+    public boolean e;
+    public int f;
+    public int h;
+    public float n;
+    public ValueAnimator r;
 
-    static {
-        Object[] objArr = {"World", Double.valueOf(20.0d), Double.valueOf(0.0d), Float.valueOf(1.2f)};
-        Double valueOf = Double.valueOf(55.7539d);
-        Double valueOf2 = Double.valueOf(37.6208d);
-        Float valueOf3 = Float.valueOf(12.0f);
-        Object[] objArr2 = {"Moscow", valueOf, valueOf2, valueOf3};
-        Object[] objArr3 = {"London", Double.valueOf(51.5072d), Double.valueOf(-0.1276d), valueOf3};
-        Object[] objArr4 = {"New York", Double.valueOf(40.7128d), Double.valueOf(-74.006d), valueOf3};
-        Double valueOf4 = Double.valueOf(25.1972d);
-        Double valueOf5 = Double.valueOf(55.2744d);
-        Float valueOf6 = Float.valueOf(13.0f);
-        r = new Object[][]{objArr, objArr2, objArr3, objArr4, new Object[]{"Dubai", valueOf4, valueOf5, valueOf6}, new Object[]{"Tokyo", Double.valueOf(35.6812d), Double.valueOf(139.7671d), valueOf6}, new Object[]{"Yerevan", Double.valueOf(40.1792d), Double.valueOf(44.4991d), Float.valueOf(14.0f)}, new Object[]{"Street level (Berlin)", Double.valueOf(52.5163d), Double.valueOf(13.3777d), Float.valueOf(17.0f)}};
-    }
-
-    public v58() {
-        super(null);
-        this.e = "opening release...";
-        this.f = new t58(this, (byte) 0);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.d = j6c.I.o();
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.actionBar.setTitle("Offline map");
-        this.actionBar.setActionBarMenuOnItemClick(new t36(this, (byte) 14));
-        t7 a = this.actionBar.w().a(0, R.drawable.ic_ab_other);
-        a.g(1, "Toggle day / night style");
+    /* JADX WARN: Multi-variable type inference failed */
+    public v58(Context context, boolean z) {
+        super(context);
+        List list = b21.a;
+        this.a = new fd9[list.size() + 2];
+        final byte b = 1;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.f = 1;
+        this.h = -1;
+        this.n = 0.0f;
+        final byte b2 = 0;
+        setOrientation(0);
+        setGravity(16);
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        paint.setColor(822083583);
+        this.d = list.size() - (!z ? 1 : 0);
         int i = 0;
+        int i2 = 0;
         while (true) {
-            Object[][] objArr = r;
-            if (i >= 8) {
-                a.g(3, "Location preview benchmark");
-                a.g(2, "Clear map cache");
-                FrameLayout frameLayout = new FrameLayout(context);
-                b68 b68Var = new b68(context);
-                this.a = b68Var;
-                b68Var.setListener(new vw6(this, (byte) 24));
-                this.a.e(20.0d, 0.0d, 1.2f);
-                frameLayout.addView(this.a, zdf.c(-1.0f, -1));
-                ImageView imageView = new ImageView(context);
-                this.b = imageView;
-                imageView.setVisibility(8);
-                this.b.setOnClickListener(new p20((byte) 10));
-                frameLayout.addView(this.b, zdf.d(v18.z4, 195.0f, 81, 0.0f, 0.0f, 0.0f, 24.0f));
-                this.fragmentView = frameLayout;
-                Utilities.e.b(new t58(this, (byte) 1));
-                cm.g3(this.f, 500L);
-                return frameLayout;
+            List list2 = b21.a;
+            if (i >= list2.size() + 2) {
+                return;
             }
-            a.g(i + 10, "Go to " + objArr[i][0]);
+            fd9[] fd9VarArr = this.a;
+            Object[] objArr = i == 0;
+            Object[] objArr2 = i == list2.size() + 1;
+            fd9 fd9Var = new fd9(getContext());
+            fd9Var.setPadding(bm.M(objArr != false ? 0.0f : 8.0f), bm.M(8.0f), bm.M(objArr2 != false ? 0.0f : 8.0f), bm.M(8.0f));
+            fd9Var.setLayoutParams(n6f.l(1.0f, 0, 40));
+            fd9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            fd9VarArr[i2] = fd9Var;
+            if (i == 0) {
+                this.a[i2].setOnClickListener(new View.OnClickListener(this) { // from class: s58
+                    public final /* synthetic */ v58 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b2;
+                        v58 v58Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                v58Var.b.a();
+                                break;
+                            default:
+                                v58Var.b.z();
+                                break;
+                        }
+                    }
+                });
+            } else if (i > 0 && i <= list2.size()) {
+                b21 b21Var = (b21) list2.get(i - 1);
+                if (z || !(b21Var instanceof v11)) {
+                    this.a[i2].f(b21Var.d(), 28, 28, null);
+                    this.a[i2].setOnClickListener(new ue((Object) this, i2, (Object) b21Var, (byte) 11));
+                } else {
+                    i++;
+                }
+            } else if (i == list2.size() + 1) {
+                this.a[i2].setImageResource(R.drawable.msg_add);
+                this.a[i2].setOnClickListener(new View.OnClickListener(this) { // from class: s58
+                    public final /* synthetic */ v58 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b;
+                        v58 v58Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                v58Var.b.a();
+                                break;
+                            default:
+                                v58Var.b.z();
+                                break;
+                        }
+                    }
+                });
+            }
+            addView(this.a[i2]);
+            i2++;
             i++;
         }
     }
 
-    public final void g0() {
-        sw6 sw6Var = this.c;
-        if (sw6Var == null || this.a == null) {
-            return;
-        }
-        try {
-            boolean z = this.d;
-            HashMap hashMap = (HashMap) sw6Var.e;
-            String str = (String) hashMap.get(z ? "style-dark.json" : "style.json");
-            if (str == null) {
-                str = (String) hashMap.get("style.json");
-            }
-            this.a.setRenderer(new eac(this.c, new zw6(str), cm.p));
-        } catch (Exception e) {
-            pj4.g(e, true);
-            this.e = "style failed: " + e.getMessage();
-        }
-    }
-
-    public final void h0() {
-        Utilities.e.b(new j18(this, xw6.d(this.currentAccount), (byte) 11));
-    }
-
-    public final void i0() {
-        try {
-            cm.f3(new j18(this, sw6.t(this.currentAccount), (byte) 10));
-        } catch (Throwable th) {
-            pj4.g(th, true);
-            cm.f3(new u58(this, th, (byte) 0));
-        }
-    }
-
-    public final void j0() {
-        int size;
-        cm.r(this.f);
-        if (this.a == null) {
-            return;
-        }
-        xw6 d = xw6.d(this.currentAccount);
-        b68 b68Var = this.a;
-        Locale locale = Locale.US;
-        String str = this.e;
-        Float valueOf = Float.valueOf(b68Var.getZoom());
-        Double valueOf2 = Double.valueOf(this.a.getCenterLat());
-        Double valueOf3 = Double.valueOf(this.a.getCenterLon());
-        synchronized (d) {
-            size = d.e.size();
-        }
-        b68Var.setDebugText(String.format(locale, "%s%nz %.2f  %.5f, %.5f%npacks known %d, api calls %d%nrender %s%nstyle %s", str, valueOf, valueOf2, valueOf3, Integer.valueOf(size), Integer.valueOf(d.f()), this.a.getRenderStats(), this.d ? "night" : "day"));
-        cm.g3(this.f, 1000L);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        cm.r(this.f);
-        b68 b68Var = this.a;
-        if (b68Var != null) {
-            b68Var.w.shutdownNow();
-            synchronized (b68Var.h) {
-                b68Var.h.evictAll();
+    public final void a(int i) {
+        if (i >= 0) {
+            fd9[] fd9VarArr = this.a;
+            if (i < fd9VarArr.length) {
+                if (this.r == null || this.h != i) {
+                    fd9 fd9Var = fd9VarArr[i];
+                    byte b = 0;
+                    if (fd9Var != null) {
+                        Drawable drawable = fd9Var.getDrawable();
+                        if (drawable instanceof cd9) {
+                            cd9 cd9Var = (cd9) drawable;
+                            cd9Var.I(0);
+                            cd9Var.start();
+                        }
+                    }
+                    ValueAnimator valueAnimator = this.r;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    if (this.f != i) {
+                        if (this.e) {
+                            this.e = false;
+                            bm.P3(fd9VarArr[this.d + 1], R.drawable.msg_add);
+                        }
+                        this.h = i;
+                        this.n = 0.0f;
+                        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(250L);
+                        this.r = duration;
+                        duration.setInterpolator(a73.f);
+                        this.r.addUpdateListener(new hg6(this, (byte) 9));
+                        this.r.addListener(new t58(this, b));
+                        this.r.start();
+                    }
+                }
             }
         }
-        super.onFragmentDestroy();
+    }
+
+    public final void b(int i) {
+        a(i);
+        this.b.w().i(i - 1, true);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
+            float x = motionEvent.getX();
+            motionEvent.getY();
+            for (int i = 1; i < getChildCount() - 1; i++) {
+                View childAt = getChildAt(i);
+                if (x >= childAt.getLeft() && x <= childAt.getRight()) {
+                    if (this.r != null) {
+                        if (this.h != i) {
+                            a(i);
+                            post(new gd(childAt, (byte) 3));
+                            return true;
+                        }
+                    } else if (this.f != i) {
+                        a(i);
+                        post(new gd(childAt, (byte) 3));
+                        return true;
+                    }
+                }
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = this.f;
+        fd9[] fd9VarArr = this.a;
+        fd9 fd9Var = fd9VarArr[i];
+        int i2 = this.h;
+        fd9 fd9Var2 = i2 != -1 ? fd9VarArr[i2] : null;
+        float f = 0.0f;
+        float f2 = fd9Var2 != null ? this.n : 0.0f;
+        float f3 = 1.0f;
+        if (f2 > 0.25f && f2 < 0.75f) {
+            f3 = (f2 <= 0.25f || f2 >= 0.5f) ? ho4.y(0.75f, f2, 0.25f, 1.0f) : (0.5f - f2) / 0.25f;
+        }
+        float M = (bm.M(3.0f) * f3) + (Math.min((fd9Var.getWidth() - fd9Var.getPaddingLeft()) - fd9Var.getPaddingRight(), (fd9Var.getHeight() - fd9Var.getPaddingTop()) - fd9Var.getPaddingBottom()) / 2.0f) + bm.M(3.0f);
+        float width = (fd9Var.getWidth() / 2.0f) + fd9Var.getX();
+        int i3 = this.f;
+        int i4 = this.d;
+        float M2 = (i3 == i4 + 1 ? bm.M(4.0f) : 0.0f) + width;
+        float width2 = fd9Var2 != null ? (fd9Var2.getWidth() / 2.0f) + fd9Var2.getX() : 0.0f;
+        int i5 = this.h;
+        if (i5 != -1 && i5 == i4 + 1) {
+            f = bm.M(4.0f);
+        }
+        canvas.drawCircle(bm.V1(M2, width2 + f, f2), (fd9Var.getHeight() / 2.0f) + fd9Var.getY(), M, this.c);
+    }
+
+    public void setDelegate(u58 u58Var) {
+        this.b = u58Var;
+    }
+
+    public void setSelectedIndex(int i) {
+        this.f = i;
+        if (this.e) {
+            this.e = false;
+            bm.P3(this.a[this.d + 1], R.drawable.msg_add);
+        }
+        invalidate();
     }
 }

@@ -12,12 +12,12 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class o9 extends FrameLayout implements g45, c6c {
+public final class o9 extends FrameLayout implements j05, h0c {
     public final int a;
-    public final ko b;
-    public final ko c;
+    public final jo b;
+    public final jo c;
     public final n9 d;
     public ArrayList e;
     public boolean f;
@@ -26,33 +26,33 @@ public final class o9 extends FrameLayout implements g45, c6c {
         super(activity);
         this.e = new ArrayList();
         this.a = i;
-        LinearLayout m = nk4.m(activity, 1);
-        ko koVar = new ko(activity, false, false, false);
-        this.b = koVar;
-        koVar.setTextSize(cm.M(14.0f));
-        koVar.setTypeface(cm.o());
-        koVar.setTranslationY(-cm.M(1.0f));
-        m.addView(koVar, zdf.o(-1, 18));
-        ko koVar2 = new ko(activity, false, false, false);
-        this.c = koVar2;
-        koVar2.setTextSize(cm.M(13.0f));
-        m.addView(koVar2, zdf.k(2.0f, 0.0f, 2.0f, 0.0f, -1, 17));
+        LinearLayout k = xu2.k(activity, 1);
+        jo joVar = new jo(activity, false, false, false);
+        this.b = joVar;
+        joVar.setTextSize(bm.M(14.0f));
+        joVar.setTypeface(bm.o());
+        joVar.setTranslationY(-bm.M(1.0f));
+        k.addView(joVar, n6f.o(-1, 18));
+        jo joVar2 = new jo(activity, false, false, false);
+        this.c = joVar2;
+        joVar2.setTextSize(bm.M(13.0f));
+        k.addView(joVar2, n6f.k(2.0f, 0.0f, 2.0f, 0.0f, -1, 17));
         n9 n9Var = new n9(activity, i);
         this.d = n9Var;
         n9Var.b(299L);
-        addView(m, zdf.d(-1, -2.0f, 16, 14.0f, 0.0f, 90.0f, 0.0f));
-        addView(n9Var, zdf.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
-        Drawable K0 = j6c.K0(false);
-        i7c M = m7c.M(j6c.c6);
-        setBackground(K0);
-        m7c.j(this, K0, null, M, null);
+        addView(k, n6f.d(-1, -2.0f, 16, 14.0f, 0.0f, 90.0f, 0.0f));
+        addView(n9Var, n6f.d(-2, -2.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        Drawable L0 = p0c.L0(false);
+        n1c M = r1c.M(p0c.c6);
+        setBackground(L0);
+        r1c.j(this, L0, null, M, null);
         updateColors();
-        setOnClickListener(new j1(this, (byte) 4));
+        setOnClickListener(new k1(this, (byte) 4));
     }
 
-    @Override // g45
+    @Override // j05
     public final void c(ArrayList arrayList) {
-        ko koVar;
+        jo joVar;
         String str;
         String str2;
         String a0;
@@ -62,18 +62,18 @@ public final class o9 extends FrameLayout implements g45, c6c {
         int size = arrayList2.size();
         n9 n9Var = this.d;
         if (size == 1) {
-            e45 e45Var = (e45) this.e.get(0);
-            e45Var.getClass();
-            if (e45Var.g(ConnectionsManager.getInstance(ztc.w0).getCurrentTime())) {
-                n9Var.a(e45Var.d.auction_start_date);
+            h05 h05Var = (h05) this.e.get(0);
+            h05Var.getClass();
+            if (h05Var.g(ConnectionsManager.getInstance(znc.t0).getCurrentTime())) {
+                n9Var.a(h05Var.d.auction_start_date);
             } else {
-                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = e45Var.f;
+                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = h05Var.f;
                 n9Var.a(tL_starGiftAuctionState != null ? Math.max(0, tL_starGiftAuctionState.next_round_at) : 0);
             }
         } else {
             n9Var.f = 0;
             n9Var.c.b();
-            n9Var.a.t(on6.M0(2131750263, null), true, true);
+            n9Var.a.t(wi6.M0(2131750250, null), true, true);
         }
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         int size2 = this.e.size();
@@ -85,20 +85,20 @@ public final class o9 extends FrameLayout implements g45, c6c {
         boolean z = false;
         boolean z2 = false;
         while (true) {
-            koVar = this.b;
+            joVar = this.b;
             if (i >= size2) {
                 break;
             }
-            e45 e45Var2 = (e45) this.e.get(i);
-            boolean g = e45Var2.g(currentTime);
+            h05 h05Var2 = (h05) this.e.get(i);
+            boolean g = h05Var2.g(currentTime);
             int i2 = size2;
-            long j = e45Var2.c;
+            long j = h05Var2.c;
             z |= g;
             if (j != 0) {
                 spannableStringBuilder.append((CharSequence) "*");
-                spannableStringBuilder.setSpan(new cn(j, koVar.getPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+                spannableStringBuilder.setSpan(new bn(j, joVar.getPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
             }
-            int d = e45Var2.d();
+            int d = h05Var2.d();
             z2 |= d == 2 || d == 3;
             i++;
             size2 = i2;
@@ -108,59 +108,59 @@ public final class o9 extends FrameLayout implements g45, c6c {
         if (z) {
             if (i3 == 1) {
                 str = null;
-                a02 = on6.M0(2131750328, null);
+                a02 = wi6.M0(2131750315, null);
             } else {
                 str = null;
-                a02 = on6.a0(null, null, 2131750327, Integer.valueOf(i3));
+                a02 = wi6.a0(null, null, 2131750314, Integer.valueOf(i3));
             }
             spannableStringBuilder.append((CharSequence) a02);
         } else {
             str = null;
-            spannableStringBuilder.append((CharSequence) (i3 == 1 ? on6.M0(2131750346, null) : on6.a0(null, null, 2131750345, Integer.valueOf(i3))));
+            spannableStringBuilder.append((CharSequence) (i3 == 1 ? wi6.M0(2131750333, null) : wi6.a0(null, null, 2131750332, Integer.valueOf(i3))));
         }
-        koVar.c(spannableStringBuilder, true, true);
+        joVar.c(spannableStringBuilder, true, true);
         this.f = false;
-        ko koVar2 = this.c;
+        jo joVar2 = this.c;
         if (z) {
-            koVar2.setText(on6.M0(2131750340, str));
+            joVar2.setText(wi6.M0(2131750327, str));
         } else if (z2) {
-            koVar2.setText(on6.M0(2131750339, str));
+            joVar2.setText(wi6.M0(2131750326, str));
             this.f = true;
         } else if (i3 > 1) {
-            koVar2.setText(on6.M0(2131750335, str));
+            joVar2.setText(wi6.M0(2131750322, str));
         } else {
-            int i4 = ((e45) this.e.get(0)).i;
+            int i4 = ((h05) this.e.get(0)).i;
             if (i4 == 1) {
-                a0 = on6.M0(2131750338, str);
+                a0 = wi6.M0(2131750325, str);
             } else if (i4 == 2) {
-                a0 = on6.M0(2131750337, str);
+                a0 = wi6.M0(2131750324, str);
             } else if (i4 == 3) {
-                a0 = on6.M0(2131750336, str);
+                a0 = wi6.M0(2131750323, str);
             } else {
                 int i5 = i4 % 100;
                 if (i5 < 11 || i5 > 13) {
                     int i6 = i4 % 10;
                     if (i6 == 1) {
                         str2 = null;
-                        a0 = on6.a0(null, null, 2131750330, Integer.valueOf(i4));
+                        a0 = wi6.a0(null, null, 2131750317, Integer.valueOf(i4));
                     } else if (i6 == 2) {
                         str2 = null;
-                        a0 = on6.a0(null, null, 2131750333, Integer.valueOf(i4));
+                        a0 = wi6.a0(null, null, 2131750320, Integer.valueOf(i4));
                     } else if (i6 != 3) {
                         str2 = null;
-                        a0 = on6.a0(null, null, 2131750329, Integer.valueOf(i4));
+                        a0 = wi6.a0(null, null, 2131750316, Integer.valueOf(i4));
                     } else {
                         str2 = null;
-                        a0 = on6.a0(null, null, 2131750331, Integer.valueOf(i4));
+                        a0 = wi6.a0(null, null, 2131750318, Integer.valueOf(i4));
                     }
                 } else {
                     str2 = null;
-                    a0 = on6.a0(null, null, 2131750329, Integer.valueOf(i4));
+                    a0 = wi6.a0(null, null, 2131750316, Integer.valueOf(i4));
                 }
-                koVar2.setText(on6.a0(str2, str2, 2131750334, a0));
+                joVar2.setText(wi6.a0(str2, str2, 2131750321, a0));
             }
             str2 = str;
-            koVar2.setText(on6.a0(str2, str2, 2131750334, a0));
+            joVar2.setText(wi6.a0(str2, str2, 2131750321, a0));
         }
         updateColors();
     }
@@ -169,29 +169,29 @@ public final class o9 extends FrameLayout implements g45, c6c {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         int i = this.a;
-        i45.c(i).f.add(this);
-        c(i45.c(i).c);
+        l05.c(i).f.add(this);
+        c(l05.c(i).c);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        i45.c(this.a).f.remove(this);
+        l05.c(this.a).f.remove(this);
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(48.0f), TLObject.FLAG_30));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
     }
 
-    @Override // c6c
+    @Override // h0c
     public final void updateColors() {
-        this.b.setTextColor(j6c.v0(null, j6c.A6, false));
-        this.c.setTextColor(j6c.v0(null, this.f ? j6c.k7 : j6c.s6, false));
+        this.b.setTextColor(p0c.v0(null, p0c.A6, false));
+        this.c.setTextColor(p0c.v0(null, this.f ? p0c.k7 : p0c.s6, false));
         invalidate();
     }
 
-    @Override // c6c
+    @Override // h0c
     public final void addColorKeys(HashSet hashSet) {
     }
 }

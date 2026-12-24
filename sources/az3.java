@@ -1,62 +1,44 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class az3 implements TextWatcher {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ lz3 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ cz3 d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class az3 extends gwc {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ b04 c;
 
-    public az3(cz3 cz3Var, int i, lz3 lz3Var, boolean z) {
-        this.d = cz3Var;
-        this.a = i;
-        this.b = lz3Var;
-        this.c = z;
+    public az3(b04 b04Var, boolean z, Context context) {
+        this.c = b04Var;
+        this.a = z;
+        this.b = context;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        cz3 cz3Var = this.d;
-        boolean z = cz3Var.a;
-        int i = this.a;
-        if (!z) {
-            if (i > 0 && editable != null && editable.length() > i) {
-                cz3Var.a = true;
-                CharSequence subSequence = editable.subSequence(0, i);
-                lz3 lz3Var = this.b;
-                lz3Var.setText(subSequence);
-                lz3Var.setSelection(lz3Var.length());
-                cz3Var.a = false;
-            }
-            cz3Var.b(editable);
+    @Override // gwc
+    public final void b(View view, int i, int i2) {
+        kz3 kz3Var = (kz3) view;
+        if (this.a) {
+            i = 1;
         }
-        if (this.c) {
-            while (true) {
-                int indexOf = editable.toString().indexOf("\n");
-                if (indexOf < 0) {
-                    break;
-                } else {
-                    editable.delete(indexOf, indexOf + 1);
-                }
-            }
-        }
-        jo joVar = cz3Var.y;
-        if (joVar == null || i <= 0) {
-            return;
-        }
-        joVar.a();
-        cz3Var.c();
+        kz3Var.a(i);
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // gwc
+    public final View d(int i) {
+        Context context = this.b;
+        b04 b04Var = this.c;
+        return i == 1 ? new jz3(b04Var, context) : new qz3(b04Var, context);
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // gwc
+    public final int e() {
+        return this.a ? 1 : 3;
+    }
+
+    @Override // gwc
+    public final int h(int i) {
+        return (i == 0 || i == 1) ? 0 : 1;
     }
 }

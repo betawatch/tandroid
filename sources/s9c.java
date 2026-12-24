@@ -1,77 +1,29 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.content.res.ColorStateList;
-import android.content.res.TypedArray;
-import android.graphics.Color;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.View;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class s9c {
-    public static final ThreadLocal a = new ThreadLocal();
-    public static final int[] b = {-16842910};
-    public static final int[] c = {R.attr.state_focused};
-    public static final int[] d = {R.attr.state_pressed};
-    public static final int[] e = {R.attr.state_checked};
-    public static final int[] f = new int[0];
-    public static final int[] g = new int[1];
-
-    public static void a(Context context, View view) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(wh9.j);
-        try {
-            if (!obtainStyledAttributes.hasValue(v18.B1)) {
-                Log.e("ThemeUtils", "View " + view.getClass() + " is an AppCompat widget that can only be used with a Theme.AppCompat theme (or descendant).");
-            }
-        } finally {
-            obtainStyledAttributes.recycle();
-        }
+public enum s9c extends t9c {
+    public s9c() {
+        super("EndTagOpen", 8);
     }
 
-    public static int b(Context context, int i) {
-        ColorStateList d2 = d(context, i);
-        if (d2 != null && d2.isStateful()) {
-            return d2.getColorForState(b, d2.getDefaultColor());
-        }
-        ThreadLocal threadLocal = a;
-        TypedValue typedValue = (TypedValue) threadLocal.get();
-        if (typedValue == null) {
-            typedValue = new TypedValue();
-            threadLocal.set(typedValue);
-        }
-        context.getTheme().resolveAttribute(R.attr.disabledAlpha, typedValue, true);
-        float f2 = typedValue.getFloat();
-        return lq2.o(c(context, i), Math.round(Color.alpha(r4) * f2));
-    }
-
-    public static int c(Context context, int i) {
-        int[] iArr = g;
-        iArr[0] = i;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
-        try {
-            return obtainStyledAttributes.getColor(0, 0);
-        } finally {
-            obtainStyledAttributes.recycle();
-        }
-    }
-
-    public static ColorStateList d(Context context, int i) {
-        ColorStateList colorStateList;
-        int resourceId;
-        int[] iArr = g;
-        iArr[0] = i;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes((AttributeSet) null, iArr);
-        try {
-            if (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0 || (colorStateList = ud.g(context, resourceId)) == null) {
-                colorStateList = obtainStyledAttributes.getColorStateList(0);
-            }
-            return colorStateList;
-        } finally {
-            obtainStyledAttributes.recycle();
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        boolean j = rl1Var.j();
+        o7c o7cVar = t9c.a;
+        if (j) {
+            d7cVar.l(this);
+            d7cVar.h("</");
+            d7cVar.c = o7cVar;
+        } else if (rl1Var.o()) {
+            d7cVar.d(false);
+            d7cVar.c = t9c.r;
+        } else if (rl1Var.m('>')) {
+            d7cVar.m(this);
+            d7cVar.a(o7cVar);
+        } else {
+            d7cVar.m(this);
+            d7cVar.a(t9c.g0);
         }
     }
 }

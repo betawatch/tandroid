@@ -1,35 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class zvf {
-    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
-        if (!d(b2)) {
-            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
-                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
-                cArr[i] = (char) ((i2 >>> 10) + 55232);
-                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
-                return;
-            }
-        }
-        throw gff.c();
+public final class zvf extends c4 {
+    public static final Parcelable.Creator<zvf> CREATOR = new ejf((byte) 24);
+    public final boolean a;
+    public final ArrayList b;
+
+    public zvf(ArrayList arrayList, boolean z) {
+        this.a = z;
+        this.b = arrayList;
     }
 
-    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
-        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
-            throw gff.c();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
+        if (obj == null || zvf.class != obj.getClass()) {
+            return false;
+        }
+        zvf zvfVar = (zvf) obj;
+        if (this.a != zvfVar.a) {
+            return false;
+        }
+        Object obj2 = zvfVar.b;
+        ArrayList arrayList = this.b;
+        if (arrayList != obj2) {
+            return arrayList != null && arrayList.equals(obj2);
+        }
+        return true;
     }
 
-    public static void c(byte b, byte b2, char[] cArr, int i) {
-        if (b < -62 || d(b2)) {
-            throw gff.c();
-        }
-        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
     }
 
-    public static boolean d(byte b) {
-        return b > -65;
+    public final String toString() {
+        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        ucf.n(parcel, 2, this.b);
+        ucf.s(parcel, r);
     }
 }

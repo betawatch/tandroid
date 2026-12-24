@@ -1,26 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class k8a extends w03 {
-    public zpa a;
-    public lw7 b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ zpa d;
-    public int e;
+public final /* synthetic */ class k8a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q8a b;
+    public final /* synthetic */ TLRPC.EncryptedChat c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k8a(zpa zpaVar, w03 w03Var) {
-        super(w03Var);
-        this.d = zpaVar;
+    public /* synthetic */ k8a(q8a q8aVar, TLRPC.EncryptedChat encryptedChat, byte b) {
+        this.a = b;
+        this.b = q8aVar;
+        this.c = encryptedChat;
     }
 
-    @Override // jh0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.a0(this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.EncryptedChat encryptedChat = this.c;
+        q8a q8aVar = this.b;
+        switch (b) {
+            case 0:
+                q8aVar.getNotificationCenter().k(38, encryptedChat);
+                q8aVar.w(encryptedChat, null);
+                break;
+            case 1:
+                q8aVar.getNotificationCenter().k(38, encryptedChat);
+                q8aVar.w(encryptedChat, null);
+                break;
+            default:
+                q8aVar.getNotificationCenter().k(38, encryptedChat);
+                break;
+        }
     }
 }

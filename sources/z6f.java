@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class z6f implements j58 {
-    public static final z6f a = new z6f();
+import android.content.Context;
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class z6f {
+    public static os2 a(String str, String str2) {
+        jb0 jb0Var = new jb0(str, str2);
+        ns2 b = os2.b(jb0.class);
+        b.e = true;
+        b.f = new ms2(jb0Var, (byte) 1);
+        return b.b();
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static os2 b(String str, xu3 xu3Var) {
+        ns2 b = os2.b(jb0.class);
+        b.e = true;
+        b.a(ih3.b(Context.class));
+        b.f = new t64(str, xu3Var, (byte) 17);
+        return b.b();
     }
 }

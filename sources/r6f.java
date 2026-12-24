@@ -1,34 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class r6f {
-    public static String a(Context context, int i) {
-        if (context == null) {
-            return "";
+public final class r6f implements m08 {
+    public static final r6f a = new r6f();
+
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 1) {
-            return context.getString(R.string.fingerprint_error_hw_not_available);
-        }
-        if (i != 7) {
-            switch (i) {
-                case 9:
-                    break;
-                case 10:
-                    return context.getString(R.string.fingerprint_error_user_canceled);
-                case 11:
-                    return context.getString(R.string.fingerprint_error_no_fingerprints);
-                case 12:
-                    return context.getString(R.string.fingerprint_error_hw_not_present);
-                default:
-                    Log.e("BiometricUtils", "Unknown error code: " + i);
-                    return context.getString(R.string.default_error_msg);
-            }
-        }
-        return context.getString(R.string.fingerprint_error_lockout);
+        throw null;
     }
 }

@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class n06 implements o06 {
-    public final a18 a;
+public final class n06 extends j26 {
+    public final aw4 e;
 
-    public n06(a18 a18Var) {
-        this.a = a18Var;
+    public n06(aw4 aw4Var) {
+        this.e = aw4Var;
     }
 
-    @Override // o06
-    public final a18 b() {
-        return this.a;
-    }
-
-    @Override // o06
-    public final boolean isActive() {
+    @Override // j26
+    public final boolean k() {
         return false;
+    }
+
+    @Override // j26
+    public final void l(Throwable th) {
+        this.e.invoke(th);
     }
 }

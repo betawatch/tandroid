@@ -1,99 +1,204 @@
 // default package
 
-import java.io.Serializable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fd7 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ r18 c;
-    public final /* synthetic */ Serializable d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Serializable f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class fd7 extends View implements h0c {
+    public final ArrayList a;
+    public float b;
+    public final k0c c;
+    public final Paint d;
+    public int e;
+    public int f;
+    public Drawable h;
+    public float n;
+    public float r;
+    public final RectF s;
+    public cqc w;
 
-    public /* synthetic */ fd7(pd7 pd7Var, String str, boolean z, TLRPC.User user, String str2, sr7 sr7Var, String str3) {
-        this.c = pd7Var;
-        this.d = str;
-        this.b = z;
-        this.g = user;
-        this.e = str2;
-        this.h = sr7Var;
-        this.f = str3;
+    public fd7(Context context, k0c k0cVar) {
+        super(context);
+        this.a = new ArrayList();
+        this.d = new Paint(1);
+        this.n = bm.M(14.0f);
+        this.r = bm.M(0.0f);
+        this.s = new RectF();
+        this.c = k0cVar;
+        b();
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        boolean[] zArr;
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Serializable serializable = this.f;
-        Object obj3 = this.e;
-        Serializable serializable2 = this.d;
-        r18 r18Var = this.c;
-        switch (b) {
-            case 0:
-                cm.f3(new o27((pd7) r18Var, (String) serializable2, this.b, tLObject, (TLRPC.User) obj2, (String) obj3, (sr7) obj, (String) serializable, (byte) 4));
-                break;
-            default:
-                noa noaVar = (noa) r18Var;
-                ArrayList arrayList = (ArrayList) serializable2;
-                TLObject tLObject2 = (TLObject) obj3;
-                ArrayList arrayList2 = (ArrayList) serializable;
-                ArrayList arrayList3 = (ArrayList) obj2;
-                zna znaVar = (zna) obj;
-                boolean z = this.b;
-                if (tL_error != null && mk4.r(tL_error.text)) {
-                    int c = mk4.c(tL_error.text);
-                    if (arrayList == null) {
-                        if (znaVar != null) {
-                            if (!((c < 0 || (zArr = znaVar.s) == null || c >= zArr.length) ? znaVar.r : zArr[c])) {
-                                if (c < 0) {
-                                    znaVar.r = true;
-                                } else {
-                                    boolean[] zArr2 = znaVar.s;
-                                    if (zArr2 == null) {
-                                        zArr2 = new boolean[znaVar.x.size()];
-                                        znaVar.s = zArr2;
-                                    }
-                                    zArr2[c] = true;
-                                }
-                                cm.f3(new dd5(noaVar, tLObject2, c, znaVar, arrayList2, z, (byte) 4));
-                                break;
-                            }
-                        }
-                    } else {
-                        ArrayList arrayList4 = new ArrayList(arrayList);
-                        if (c >= 0) {
-                            int i = 0;
-                            while (i < arrayList4.size()) {
-                                arrayList4.set(i, c == i ? arrayList4.get(i) : null);
-                                i++;
-                            }
-                        }
-                        noaVar.getFileRefController().u(new Object[]{tLObject2, arrayList2, arrayList3, arrayList4, znaVar, Boolean.valueOf(z)}, arrayList4);
-                        break;
-                    }
+    public final void a(int i, String str) {
+        this.a.add(new ed7(i, str));
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.ye));
+    }
+
+    public final void b() {
+        int[] iArr;
+        boolean o = p0c.I.o();
+        Paint paint = this.d;
+        if (o) {
+            this.e = -1862270977;
+            this.f = -1325400065;
+            paint.setColor(285212671);
+            return;
+        }
+        int i = p0c.ye;
+        k0c k0cVar = this.c;
+        int u0 = p0c.u0(i, k0cVar);
+        if ((k0cVar instanceof xv1) && (((xv1) k0cVar).l() instanceof cp7) && (iArr = ((cp7) ((xv1) k0cVar).l()).a) != null) {
+            u0 = bm.y0(bm.y0(iArr[0], iArr[1]), bm.y0(iArr[2], iArr[3]));
+        }
+        this.e = p0c.b(-1606201797, u0);
+        this.f = p0c.b(-448573893, u0);
+        paint.setColor(p0c.b(814980216, u0));
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ArrayList arrayList = this.a;
+        if (arrayList.size() > 1) {
+            float f = this.b;
+            double d = f;
+            int floor = (int) Math.floor(d);
+            boolean z = floor >= 0 && floor < arrayList.size();
+            int ceil = (int) Math.ceil(d);
+            boolean z2 = ceil >= 0 && ceil < arrayList.size();
+            RectF rectF = this.s;
+            if (z) {
+                if (z2) {
+                    bm.Z1(f - floor, ((ed7) arrayList.get(floor)).c, ((ed7) arrayList.get(ceil)).c, rectF);
+                } else {
+                    rectF.set(((ed7) arrayList.get(floor)).c);
                 }
-                cm.f3(new zma(noaVar, tL_error, tLObject, z, arrayList2, arrayList3, tLObject2));
-                break;
+            } else if (z2) {
+                rectF.set(((ed7) arrayList.get(ceil)).c);
+            }
+            Drawable drawable = this.h;
+            if (drawable != null) {
+                drawable.draw(canvas);
+            }
+            if (z || z2) {
+                canvas.drawRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), this.d);
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                ed7 ed7Var = (ed7) arrayList.get(i);
+                ed7Var.b.c(ed7Var.c.left + this.n, getMeasuredHeight() / 2.0f, 1.0f, fp2.f(1.0f - Math.abs(f - i), this.e, this.f), canvas);
+            }
         }
     }
 
-    public /* synthetic */ fd7(noa noaVar, ArrayList arrayList, TLObject tLObject, ArrayList arrayList2, ArrayList arrayList3, zna znaVar, boolean z) {
-        this.c = noaVar;
-        this.d = arrayList;
-        this.e = tLObject;
-        this.f = arrayList2;
-        this.g = arrayList3;
-        this.h = znaVar;
-        this.b = z;
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b;
+        cqc cqcVar;
+        ArrayList arrayList = this.a;
+        if (arrayList.size() > 1) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            int i = 0;
+            while (true) {
+                if (i >= arrayList.size()) {
+                    b = -1;
+                    break;
+                }
+                if (((ed7) arrayList.get(i)).d.contains(x, y)) {
+                    b = ((ed7) arrayList.get(i)).a;
+                    break;
+                }
+                i++;
+            }
+            if (motionEvent.getAction() == 0) {
+                if (b != -1) {
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 1 && b != -1 && (cqcVar = this.w) != null) {
+                cqcVar.a(Integer.valueOf(b));
+            }
+        }
+        return false;
+    }
+
+    public int getColor() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        ArrayList arrayList;
+        super.onMeasure(i, i2);
+        this.n = bm.M(14.0f);
+        float f = 0.0f;
+        this.r = bm.M(0.0f);
+        int i3 = 0;
+        while (true) {
+            arrayList = this.a;
+            if (i3 >= arrayList.size()) {
+                break;
+            }
+            if (i3 > 0) {
+                f += this.r;
+            }
+            f += ((ed7) arrayList.get(i3)).b.j() + this.n + this.n;
+            i3++;
+        }
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        float M = (measuredHeight - bm.M(26.0f)) / 2.0f;
+        float M2 = (bm.M(26.0f) + measuredHeight) / 2.0f;
+        float f2 = measuredWidth;
+        float f3 = (f2 - f) / 2.0f;
+        float f4 = f3;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            float j = ((ed7) arrayList.get(i4)).b.j() + this.n + this.n;
+            ((ed7) arrayList.get(i4)).c.set(f4, M, f4 + j, M2);
+            ((ed7) arrayList.get(i4)).d.set(((ed7) arrayList.get(i4)).c);
+            ((ed7) arrayList.get(i4)).d.inset((-this.r) / 2.0f, -M);
+            f4 += j + this.r;
+        }
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            Rect rect = bm.Q;
+            drawable.getPadding(rect);
+            int i5 = measuredHeight / 2;
+            this.h.setBounds((((int) f3) - bm.M(3.0f)) - rect.left, (i5 - bm.M(16.0f)) - rect.top, bm.M(3.0f) + ((int) ((f2 + f) / 2.0f)) + rect.right, bm.M(16.0f) + i5 + rect.bottom);
+        }
+    }
+
+    @Override // android.view.View
+    public void setBackground(Drawable drawable) {
+        this.h = drawable;
+    }
+
+    public void setOnTabClick(cqc cqcVar) {
+        this.w = cqcVar;
+    }
+
+    public void setSelectedTab(float f) {
+        this.b = f;
+        invalidate();
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        try {
+            b();
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

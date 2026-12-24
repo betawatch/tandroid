@@ -1,89 +1,79 @@
 // default package
 
-import android.view.View;
+import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.tlgen.TLMethod_messages_editMessage;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nn1 implements Runnable {
+public final /* synthetic */ class nn1 implements oe9, vd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zw1 b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ zv1 b;
+    public final /* synthetic */ fc7 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ nn1(zw1 zw1Var, int i) {
-        this.a = (byte) 4;
-        this.b = zw1Var;
-        this.c = i;
+    public /* synthetic */ nn1(zv1 zv1Var, fc7 fc7Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
+        this.c = fc7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        bf2 bf2Var;
-        ug7 messageObject;
+    @Override // oe9
+    public final void j(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
         byte b = this.a;
-        boolean z = this.c;
-        zw1 zw1Var = this.b;
+        fc7 fc7Var = this.c;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                zw1Var.e = zw1Var.getMessagesController().M0(Long.valueOf(zw1Var.e.id));
-                if (zw1Var.c8()) {
-                    TLRPC.Chat chat = zw1Var.e;
-                    if (chat.in_news || !dg2.r0(chat)) {
-                        zw1Var.Bb = false;
-                        if (z && !zw1Var.e.in_news) {
-                            zw1Var.V4(true, false, true);
-                            break;
-                        } else {
-                            zw1Var.fc(zw1Var.e.in_news ? 2131752490 : 2131752492);
-                            if (z && zw1Var.e.in_news) {
-                                ko1 ko1Var = zw1Var.Gb;
-                                if (zw1Var.c8() && !zw1Var.isFinishing()) {
-                                    zw1Var.Cb = true;
-                                    cm.r(ko1Var);
-                                    cm.g3(ko1Var, 3000L);
-                                }
-                            }
-                        }
-                    }
+                zv1Var.getClass();
+                Bundle bundle = new Bundle();
+                if (j > 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
                 }
-                zw1Var.Vc(zw1Var.Cb);
-                break;
-            case 1:
-                zw1Var.presentFragment(new PremiumPreviewFragment(0, z ? "upload_speed" : "download_speed"));
-                break;
-            case 2:
-                zw1Var.getNotificationsController().G(zw1Var.o6, 0L, !z);
-                zw1Var.Vc(false);
-                zw1Var.fc(z ? 2131752304 : 2131752382);
-                break;
-            case 3:
-                zw1Var.getMessagesController().b(!z ? 1 : 0, 0, zw1Var.o6);
-                zw1Var.fc(z ? 2131752234 : 2131752427);
-                break;
-            case 4:
-                xs1 xs1Var = zw1Var.D0;
-                if (xs1Var != null) {
-                    int childCount = xs1Var.getChildCount();
-                    for (int i = 0; i < childCount; i++) {
-                        View childAt = zw1Var.D0.getChildAt(i);
-                        if ((childAt instanceof bf2) && (messageObject = (bf2Var = (bf2) childAt).getMessageObject()) != null && messageObject.T(zw1Var.Y3)) {
-                            bf2Var.Q3(z ? 1 : 0, true, true);
-                        }
-                    }
+                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
+                    bundle.putInt("report_reaction_message_id", fc7Var.i1());
+                    bundle.putLong("report_reaction_from_dialog_id", zv1Var.m6);
                 }
-                zw1Var.Y3 = null;
+                zv1Var.presentFragment(new ProfileActivity(bundle, null));
+                zv1Var.L5(true);
                 break;
             default:
-                zw1Var.od(0, z);
+                Bundle bundle2 = new Bundle();
+                if (j > 0) {
+                    bundle2.putLong("user_id", j);
+                } else {
+                    bundle2.putLong("chat_id", -j);
+                }
+                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
+                    bundle2.putInt("report_reaction_message_id", fc7Var.i1());
+                    bundle2.putLong("report_reaction_from_dialog_id", zv1Var.m6);
+                }
+                zv1Var.presentFragment(new ProfileActivity(bundle2, null));
+                zv1Var.L5(true);
                 break;
         }
     }
 
-    public /* synthetic */ nn1(zw1 zw1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = zw1Var;
-        this.c = z;
+    @Override // vd
+    public final void u(de deVar, int i) {
+        zv1 zv1Var = this.b;
+        de[] deVarArr = {new de(3, zv1Var.Ia, zv1Var.getParentActivity())};
+        TLMethod_messages_editMessage tLMethod_messages_editMessage = new TLMethod_messages_editMessage();
+        fc7 fc7Var = this.c;
+        TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) fc7Var.k.media;
+        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
+        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
+        tL_inputMediaPoll.poll = tL_poll;
+        TLRPC.Poll poll = tL_messageMediaPoll.poll;
+        tL_poll.id = poll.id;
+        tL_poll.question = poll.question;
+        tL_poll.answers = poll.answers;
+        tL_poll.closed = true;
+        tLMethod_messages_editMessage.media = tL_inputMediaPoll;
+        tLMethod_messages_editMessage.peer = zv1Var.getMessagesController().l1(zv1Var.m6);
+        tLMethod_messages_editMessage.id = fc7Var.i1();
+        bm.h3(new co1(zv1Var, deVarArr, zv1Var.getConnectionsManager().sendRequest(tLMethod_messages_editMessage, new mo0((Object) zv1Var, (Object) deVarArr, (Object) tLMethod_messages_editMessage, (byte) 16)), (byte) 2), 500L);
     }
 }

@@ -1,23 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class uoe extends c4 {
-    public static final Parcelable.Creator<uoe> CREATOR = new roe((byte) 11);
-    public final int a;
+public final class uoe implements m08 {
+    public static final uoe a = new uoe();
 
-    public uoe(int i) {
-        this.a = i;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        hkf.s(parcel, r);
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

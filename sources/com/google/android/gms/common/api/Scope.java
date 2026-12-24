@@ -4,15 +4,15 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class Scope extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<Scope> CREATOR = new k6e(25);
+    public static final Parcelable.Creator<Scope> CREATOR = new nzd(25);
     public final int a;
     public final String b;
 
     public Scope(int i, String str) {
-        mif.g(str, "scopeUri must not be null or empty");
+        raf.g(str, "scopeUri must not be null or empty");
         this.a = i;
         this.b = str;
     }
@@ -37,10 +37,10 @@ public final class Scope extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
         parcel.writeInt(this.a);
-        hkf.l(parcel, 2, this.b);
-        hkf.s(parcel, r);
+        ucf.l(parcel, 2, this.b);
+        ucf.s(parcel, r);
     }
 }

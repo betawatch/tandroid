@@ -1,43 +1,61 @@
 // default package
 
-import android.os.IBinder;
-import android.os.RemoteException;
-import android.util.Log;
-import java.util.HashMap;
-import java.util.Map;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class zh4 {
-    public final HashMap a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class zh4 extends FrameLayout {
+    public float[] E;
+    public FrameLayout a;
+    public xxa b;
+    public xxa c;
+    public ImageView d;
+    public yh4 e;
+    public ac f;
+    public ac h;
+    public TextView n;
+    public e r;
+    public String s;
+    public float w;
+    public ValueAnimator x;
+    public o8 y;
 
-    public zh4(byte b) {
-        switch (b) {
-            case 1:
-                this.a = new HashMap();
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v0, types: [android.widget.FrameLayout] */
+    /* JADX WARN: Type inference failed for: r3v1, types: [android.view.View] */
+    /* JADX WARN: Type inference failed for: r3v9, types: [android.view.View] */
+    public static void a(FrameLayout frameLayout, FrameLayout frameLayout2, float[] fArr) {
+        float f = 0.0f;
+        float f2 = 0.0f;
+        while (frameLayout != frameLayout2) {
+            float y = frameLayout.getY() + f;
+            f2 += frameLayout.getX();
+            if (frameLayout instanceof ScrollView) {
+                y -= frameLayout.getScrollY();
+            }
+            f = y;
+            if (!(frameLayout.getParent() instanceof View)) {
                 break;
-            default:
-                this.a = new HashMap();
-                break;
+            }
+            frameLayout = (View) frameLayout.getParent();
+            if (!(frameLayout instanceof ViewGroup)) {
+                return;
+            }
         }
+        fArr[0] = f2 - frameLayout2.getPaddingLeft();
+        fArr[1] = f - frameLayout2.getPaddingTop();
     }
 
-    public final void a(IBinder iBinder) {
-        synchronized (this.a) {
-            if (iBinder != null) {
-                iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
-            }
-            new h8f();
-            for (Map.Entry entry : this.a.entrySet()) {
-                if (entry.getValue() != null) {
-                    throw new ClassCastException();
-                }
-                try {
-                    throw null;
-                } catch (RemoteException unused) {
-                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
-                }
-            }
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(127.0f), TLObject.FLAG_30));
     }
 }

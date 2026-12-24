@@ -1,139 +1,65 @@
 // default package
 
-import android.content.ContentResolver;
-import android.content.Context;
-import android.net.Uri;
-import android.os.Binder;
-import android.os.Build;
-import android.os.Process;
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class nwd {
-    public static final Object f = new Object();
-    public static Context g;
-    public static volatile Boolean h;
-    public final e29 a;
-    public final String b;
-    public final String c;
-    public final Object d;
-    public volatile zvd e = null;
+public final class nwd {
+    public final std a;
+    public boolean b;
+    public long c;
+    public long d;
 
-    public nwd(e29 e29Var, String str, Object obj) {
-        if (((Uri) e29Var.b) == null) {
-            nn6.k("Must pass a valid SharedPreferences file name or ContentProvider URI");
+    public nwd(std stdVar) {
+        if (stdVar != null) {
+            this.a = stdVar;
+        } else {
+            hed.f("ticker");
             throw null;
         }
-        this.a = e29Var;
-        String valueOf = String.valueOf((String) e29Var.c);
-        this.c = str.length() != 0 ? valueOf.concat(str) : new String(valueOf);
-        String valueOf2 = String.valueOf((String) e29Var.d);
-        this.b = str.length() != 0 ? valueOf2.concat(str) : new String(valueOf2);
-        this.d = obj;
     }
 
-    public static void b(Context context) {
-        Context applicationContext;
-        if (g == null) {
-            synchronized (f) {
-                if ((Build.VERSION.SDK_INT < 24 || !context.isDeviceProtectedStorage()) && (applicationContext = context.getApplicationContext()) != null) {
-                    context = applicationContext;
-                }
-                if (g != context) {
-                    h = null;
-                }
-                g = context;
-            }
+    public final void a() {
+        if (this.b) {
+            cub.b("This stopwatch is already running.");
+        } else {
+            this.b = true;
+            this.d = this.a.a();
         }
     }
 
-    public static Object c(nyd nydVar) {
-        try {
-            return nydVar.zzp();
-        } catch (SecurityException unused) {
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                return nydVar.zzp();
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
+    public final String toString() {
+        String str;
+        long a = this.b ? (this.a.a() - this.d) + this.c : this.c;
+        TimeUnit timeUnit = a / 86400000000000L > 0 ? TimeUnit.DAYS : a / 3600000000000L > 0 ? TimeUnit.HOURS : a / 60000000000L > 0 ? TimeUnit.MINUTES : a / 1000000000 > 0 ? TimeUnit.SECONDS : a / 1000000 > 0 ? TimeUnit.MILLISECONDS : a / 1000 > 0 ? TimeUnit.MICROSECONDS : TimeUnit.NANOSECONDS;
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(a / r2.convert(1L, timeUnit)));
+        switch (iwd.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                ad5.h();
+                return null;
         }
+        return ho4.x(format, " ", str);
     }
-
-    public static boolean e() {
-        if (h == null) {
-            Context context = g;
-            if (context == null) {
-                return false;
-            }
-            h = Boolean.valueOf(thf.a(context, "com.google.android.providers.gsf.permission.READ_GSERVICES", Binder.getCallingPid(), Binder.getCallingUid(), Binder.getCallingPid() == Process.myPid() ? context.getPackageName() : null) == 0);
-        }
-        return h.booleanValue();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0092 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0093  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a() {
-        Object obj;
-        String b;
-        Object obj2 = null;
-        if (g == null) {
-            wzb.b("Must call PhenotypeFlag.init() first");
-            return null;
-        }
-        if (e() ? ((Boolean) c(new ix2("gms:phenotype:phenotype_flag:debug_bypass_phenotype", (byte) 2))).booleanValue() : false) {
-            String str = this.b;
-            Log.w("PhenotypeFlag", str.length() != 0 ? "Bypass reading Phenotype values for flag: ".concat(str) : new String("Bypass reading Phenotype values for flag: "));
-        } else if (((Uri) this.a.b) != null) {
-            if (this.e == null) {
-                ContentResolver contentResolver = g.getContentResolver();
-                Uri uri = (Uri) this.a.b;
-                ConcurrentHashMap concurrentHashMap = zvd.h;
-                zvd zvdVar = (zvd) concurrentHashMap.get(uri);
-                if (zvdVar == null) {
-                    zvdVar = new zvd(contentResolver, uri);
-                    zvd zvdVar2 = (zvd) concurrentHashMap.putIfAbsent(uri, zvdVar);
-                    if (zvdVar2 == null) {
-                        zvdVar.a.registerContentObserver(zvdVar.b, false, zvdVar.c);
-                    } else {
-                        zvdVar = zvdVar2;
-                    }
-                }
-                this.e = zvdVar;
-            }
-            String str2 = (String) c(new hsa(this, this.e, (byte) 15));
-            if (str2 != null) {
-                obj = d(str2);
-                if (obj == null) {
-                    return obj;
-                }
-                String str3 = this.c;
-                if (e()) {
-                    try {
-                        b = q7g.b(g.getContentResolver(), str3);
-                    } catch (SecurityException unused) {
-                        long clearCallingIdentity = Binder.clearCallingIdentity();
-                        try {
-                            b = q7g.b(g.getContentResolver(), str3);
-                        } finally {
-                            Binder.restoreCallingIdentity(clearCallingIdentity);
-                        }
-                    }
-                    if (b != null) {
-                        obj2 = d(b);
-                    }
-                }
-                return obj2 != null ? obj2 : this.d;
-            }
-        }
-        obj = null;
-        if (obj == null) {
-        }
-    }
-
-    public abstract Object d(String str);
 }

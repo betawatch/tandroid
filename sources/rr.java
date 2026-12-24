@@ -1,9 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface rr {
-    void T(int i);
+public final class rr extends cq6 {
+    public final /* synthetic */ sr f;
 
-    void b(int i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rr(sr srVar) {
+        super(srVar, (byte) 4);
+        this.f = srVar;
+    }
+
+    @Override // cq6, qr
+    public final void C(int i) {
+        super/*android.widget.TextView*/.setFirstBaselineToTopHeight(i);
+    }
+
+    @Override // cq6, qr
+    public final void t(int i) {
+        super/*android.widget.TextView*/.setLastBaselineToBottomHeight(i);
+    }
 }

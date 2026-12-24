@@ -1,40 +1,33 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class kqb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oqb b;
+public final class kqb extends mqb {
+    public final mqb c;
+    public final mqb d;
+    public final double[] e;
+    public final mqb[] f;
 
-    public /* synthetic */ kqb(oqb oqbVar, byte b) {
-        this.a = b;
-        this.b = oqbVar;
+    public kqb(mqb mqbVar, mqb mqbVar2, double[] dArr, mqb[] mqbVarArr) {
+        this.c = mqbVar;
+        this.d = mqbVar2;
+        this.e = dArr;
+        this.f = mqbVarArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        oqb oqbVar = this.b;
-        switch (b) {
-            case 0:
-                TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
-                getwebpagepreview.message = oqbVar.S1.d.getText().toString();
-                oqbVar.c2 = ConnectionsManager.getInstance(oqbVar.a).sendRequest(getwebpagepreview, new u2a(oqbVar, (byte) 14));
+    @Override // mqb
+    public final Object c(r15 r15Var) {
+        float f = mqb.f(this.c.c(r15Var), 0.0f);
+        mqb mqbVar = this.d;
+        int i = 0;
+        while (true) {
+            double[] dArr = this.e;
+            if (i >= dArr.length || f < dArr[i]) {
                 break;
-            case 1:
-                oqbVar.X0();
-                break;
-            default:
-                nz3 nz3Var = oqbVar.S1;
-                if (oqbVar.isShowing()) {
-                    nz3Var.d.requestFocus();
-                    cm.H3(nz3Var.d);
-                    break;
-                }
-                break;
+            }
+            mqbVar = this.f[i];
+            i++;
         }
+        return mqbVar.c(r15Var);
     }
 }

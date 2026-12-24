@@ -1,31 +1,53 @@
 // default package
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.NavigableMap;
-import java.util.Set;
-import java.util.SortedMap;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class pv7 extends qe3 {
+    public final /* synthetic */ rv7 F;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class pv7 extends z2 {
-    public transient ov7 h;
-
-    @Override // z2, r3
-    public final Map d() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new g3(this, (NavigableMap) map) : map instanceof SortedMap ? new j3(this, (SortedMap) map) : new e3(this, map, (byte) 0);
+    public pv7(rv7 rv7Var) {
+        this.F = rv7Var;
     }
 
-    @Override // z2, r3
-    public final Set f() {
-        Map map = this.e;
-        return map instanceof NavigableMap ? new h3(this, (NavigableMap) map) : map instanceof SortedMap ? new k3(this, (SortedMap) map) : new f3(this, map);
+    @Override // qe3
+    public final long K(long j, long j2, long j3) {
+        return (j > 0 ? 150L : 0L) + ((j2 > 0 || j3 > 0) ? 150L : 0L);
     }
 
-    @Override // z2
-    public final Collection m() {
-        return (List) this.h.get();
+    @Override // qe3
+    public final long L() {
+        return 150L;
+    }
+
+    @Override // qe3
+    public final void M() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override // qe3
+    public final void O() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override // qe3
+    public final void P(cj9 cj9Var) {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
+    }
+
+    @Override // qe3
+    public final void Q() {
+        za zaVar = this.F.a;
+        if (zaVar != null) {
+            zaVar.invalidate();
+        }
     }
 }

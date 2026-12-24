@@ -1,29 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hr2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nr2 b;
-    public final /* synthetic */ long c;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public /* synthetic */ hr2(nr2 nr2Var, long j, byte b) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hr2 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ hr2(int i, int i2, Object obj, byte b) {
         this.a = b;
-        this.b = nr2Var;
-        this.c = j;
+        this.b = i;
+        this.c = i2;
+        this.d = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        long j = this.c;
-        nr2 nr2Var = this.b;
+        Object obj = this.d;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                nr2Var.h0(j);
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                ((de[]) obj)[0] = null;
                 break;
             default:
-                nr2Var.presentFragment(zw1.ka(j));
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                ((vpc) obj).a(null, "CANCELLED");
                 break;
         }
     }

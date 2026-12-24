@@ -1,45 +1,65 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class aj0 extends c4 {
-    public static final Parcelable.Creator<aj0> CREATOR = new ird((byte) 20);
-    public final boolean a;
-    public final String b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class aj0 extends View {
+    public Bitmap a;
+    public Bitmap b;
+    public Paint c;
+    public byte d;
+    public int e;
+    public zi0 f;
 
-    public aj0(String str, boolean z) {
-        if (z) {
-            mif.h(str);
-        }
-        this.a = z;
-        this.b = str;
+    public int getRating() {
+        return this.e;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.c;
+        int i = 0;
+        while (i < this.d) {
+            paint.setColor(p0c.v0(null, i < this.e ? p0c.g5 : p0c.n5, false));
+            canvas.drawBitmap(i < this.e ? this.a : this.b, bm.M(48.0f) * i, 0.0f, paint);
+            i++;
         }
-        if (!(obj instanceof aj0)) {
-            return false;
-        }
-        aj0 aj0Var = (aj0) obj;
-        return this.a == aj0Var.a && ghf.a(this.b, aj0Var.b);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.d;
+        setMeasuredDimension(nu9.y(16.0f, b - 1, bm.M(32.0f) * b), bm.M(32.0f));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        hkf.l(parcel, 2, this.b);
-        hkf.s(parcel, r);
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i;
+        float M = bm.M(-8.0f);
+        for (int i2 = 0; i2 < this.d; i2++) {
+            if (motionEvent.getX() > M && motionEvent.getX() < bm.M(48.0f) + M && this.e != (i = i2 + 1)) {
+                this.e = i;
+                zi0 zi0Var = this.f;
+                if (zi0Var != null) {
+                    View view = ((ln0) zi0Var).a;
+                    view.setEnabled(i > 0);
+                    ((TextView) view).setText(wi6.M0(i < 4 ? 2131747847 : 2131745224, null).toUpperCase());
+                }
+                invalidate();
+                return true;
+            }
+            M += bm.M(48.0f);
+        }
+        return true;
+    }
+
+    public void setOnRatingChangeListener(zi0 zi0Var) {
+        this.f = zi0Var;
     }
 }

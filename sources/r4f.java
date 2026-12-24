@@ -1,69 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.Configuration;
-import android.content.res.Resources;
-import android.os.Build;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class r4f {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
-    public static Boolean e;
-    public static Boolean f;
-    public static Boolean g;
-
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(Build.VERSION.SDK_INT >= 26 && packageManager.hasSystemFeature("android.hardware.type.automotive"));
-            f = bool;
-        }
-        return bool.booleanValue();
+    public static void a(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 1.073741824E9d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & xw7.d4));
     }
 
-    public static boolean b(Resources resources) {
-        boolean z = false;
-        if (resources == null) {
-            return false;
-        }
-        Boolean bool = d;
-        if (bool == null) {
-            Configuration configuration = resources.getConfiguration();
-            if ((configuration.screenLayout & 15) <= 3 && configuration.smallestScreenWidthDp >= 600) {
-                z = true;
-            }
-            bool = Boolean.valueOf(z);
-            d = bool;
-        }
-        return bool.booleanValue();
+    public static void b(ByteBuffer byteBuffer, double d) {
+        int i = (int) (d * 65536.0d);
+        byteBuffer.put((byte) (((-16777216) & i) >> 24));
+        byteBuffer.put((byte) ((16711680 & i) >> 16));
+        byteBuffer.put((byte) ((65280 & i) >> 8));
+        byteBuffer.put((byte) (i & xw7.d4));
     }
 
-    public static boolean c(Context context) {
-        Resources resources = context.getResources();
-        if (resources == null) {
-            return false;
-        }
-        Boolean bool = b;
-        if (bool == null) {
-            bool = Boolean.valueOf((resources.getConfiguration().screenLayout & 15) > 3 || b(resources));
-            b = bool;
-        }
-        return bool.booleanValue();
+    public static void c(ByteBuffer byteBuffer, double d) {
+        short s = (short) (d * 256.0d);
+        byteBuffer.put((byte) ((65280 & s) >> 8));
+        byteBuffer.put((byte) (s & 255));
     }
 
-    public static boolean d(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = g;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("com.google.android.tv") || packageManager.hasSystemFeature("android.hardware.type.television") || packageManager.hasSystemFeature("android.software.leanback"));
-            g = bool;
-        }
-        return bool.booleanValue();
+    public static void d(int i, ByteBuffer byteBuffer) {
+        f((65535 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & xw7.d4));
+    }
+
+    public static void e(int i, ByteBuffer byteBuffer) {
+        d((16777215 & i) >> 8, byteBuffer);
+        byteBuffer.put((byte) (i & xw7.d4));
+    }
+
+    public static void f(int i, ByteBuffer byteBuffer) {
+        byteBuffer.put((byte) (i & xw7.d4));
     }
 }

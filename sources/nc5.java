@@ -1,89 +1,207 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nc5 implements rvc {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class nc5 extends ii9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ nc5(c cVar, byte b) {
+    public /* synthetic */ nc5(Object obj, byte b) {
         this.a = b;
-        this.b = cVar;
+        this.b = obj;
     }
 
-    @Override // rvc
-    public final void a(Object obj, Object obj2) {
+    @Override // ii9
+    public final void a() {
         byte b = this.a;
-        c cVar = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                TL_wallet.existingBalance existingbalance = (TL_wallet.existingBalance) obj;
-                cVar.F = -1;
-                if (existingbalance != null) {
-                    cVar.i = Boolean.valueOf(existingbalance.has_balance);
-                    cVar.j = existingbalance.url;
+                ((pc5) obj).h();
+                break;
+            case 1:
+                ((x48) obj).f();
+                break;
+            case 2:
+                bi9 bi9Var = (bi9) obj;
+                bi9Var.R0(true);
+                if (bi9Var.r2) {
+                    bi9Var.r1 = -1;
+                    if (bi9Var.U1 == null) {
+                        bi9Var.F1.setEmpty();
+                    }
                 }
-                Boolean bool = cVar.i;
-                if (bool != null && bool.booleanValue() && !TextUtils.isEmpty(cVar.j)) {
-                    cVar.W();
+                bi9Var.invalidate();
+                break;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.n(null);
+                recyclerView.v0.f = true;
+                boolean z = l21.a;
+                recyclerView.d.h("notifyDataSetChanged()");
+                recyclerView.s0(true);
+                if (!recyclerView.d.g()) {
+                    recyclerView.requestLayout();
                     break;
                 }
                 break;
+        }
+    }
+
+    @Override // ii9
+    public final void b(int i, int i2) {
+        switch (this.a) {
             case 1:
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                cVar.D = -1;
-                if (walletState == null) {
-                    StringBuilder sb = new StringBuilder("requesting gasless info: ");
-                    sb.append(tL_error != null ? tL_error.text : "NULL_ERROR");
-                    c.m(sb.toString());
-                    cVar.p0();
-                    break;
-                } else {
-                    long currentTimeMillis = System.currentTimeMillis();
-                    if (walletState instanceof TL_wallet.TL_walletState) {
-                        TL_wallet.WalletState walletState2 = cVar.e;
-                        if ((walletState2 instanceof TL_wallet.TL_walletState) && cVar.l) {
-                            TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState2;
-                            TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState;
-                            if (currentTimeMillis - cVar.k < 30000) {
-                                tL_walletState2.balance = tL_walletState.balance;
-                            } else {
-                                cVar.l = false;
-                            }
-                            cVar.e = walletState;
-                            cVar.Y();
-                            cVar.W();
-                            cVar.p0();
-                            break;
-                        }
+                ((x48) this.b).m(i + 1, i2);
+                break;
+        }
+    }
+
+    @Override // ii9
+    public final void c(int i, int i2, Object obj) {
+        switch (this.a) {
+            case 3:
+                RecyclerView recyclerView = (RecyclerView) this.b;
+                recyclerView.n(null);
+                la laVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) laVar.d;
+                if (i2 >= 1) {
+                    boolean z = l21.a;
+                    StringBuilder n = xu2.n("onItemRangeChanged(", i, ", ", i2, ", ");
+                    n.append(obj);
+                    n.append(")");
+                    laVar.h(n.toString());
+                    arrayList.add(laVar.i(obj, 4, i, i2));
+                    laVar.b |= 4;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
                     }
-                    cVar.l = false;
-                    cVar.e = walletState;
-                    cVar.Y();
-                    cVar.W();
-                    cVar.p0();
                 }
                 break;
             default:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
-                cVar.E = -1;
-                if (updates != null) {
-                    Utilities.d.b(new hm4(cVar, updates, (byte) 25));
-                    break;
-                } else {
-                    StringBuilder sb2 = new StringBuilder("requesting gasless info: ");
-                    sb2.append(tL_error2 != null ? tL_error2.text : "NULL_ERROR");
-                    c.m(sb2.toString());
+                super.c(i, i2, obj);
+                break;
+        }
+    }
+
+    @Override // ii9
+    public final void d(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((pc5) obj).h();
+                break;
+            case 1:
+                ((x48) obj).p(i + 1, i2);
+                break;
+            case 2:
+                bi9 bi9Var = (bi9) obj;
+                bi9Var.R0(true);
+                View view = bi9Var.q1;
+                if (view != null && view.getAlpha() == 0.0f) {
+                    bi9Var.r1 = -1;
+                    bi9Var.n1();
                     break;
                 }
+                break;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.n(null);
+                la laVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) laVar.d;
+                if (i2 >= 1) {
+                    boolean z = l21.a;
+                    laVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
+                    arrayList.add(laVar.i(null, 1, i, i2));
+                    laVar.b = laVar.b | 1;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
+                break;
         }
+    }
+
+    @Override // ii9
+    public final void e(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((pc5) obj).h();
+                break;
+            case 1:
+                ((x48) obj).m(i + 1, i2 + 2);
+                break;
+            case 3:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.n(null);
+                la laVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) laVar.d;
+                if (i != i2) {
+                    boolean z = l21.a;
+                    laVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
+                    arrayList.add(laVar.i(null, 8, i, i2));
+                    laVar.b = laVar.b | 8;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // ii9
+    public final void f(int i, int i2) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((pc5) obj).h();
+                break;
+            case 1:
+                ((x48) obj).q(i + 1, i2);
+                break;
+            case 2:
+                ((bi9) obj).R0(true);
+                break;
+            default:
+                RecyclerView recyclerView = (RecyclerView) obj;
+                recyclerView.n(null);
+                la laVar = recyclerView.d;
+                ArrayList arrayList = (ArrayList) laVar.d;
+                if (i2 >= 1) {
+                    boolean z = l21.a;
+                    laVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
+                    arrayList.add(laVar.i(null, 2, i, i2));
+                    laVar.b = laVar.b | 2;
+                    if (arrayList.size() == 1) {
+                        g();
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    public final void g() {
+        int[] iArr = RecyclerView.R0;
+        RecyclerView recyclerView = (RecyclerView) this.b;
+        if (!recyclerView.I || !recyclerView.H) {
+            recyclerView.requestLayout();
+            return;
+        }
+        fi9 fi9Var = recyclerView.n;
+        WeakHashMap weakHashMap = cvc.a;
+        recyclerView.postOnAnimation(fi9Var);
     }
 }

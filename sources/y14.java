@@ -1,175 +1,89 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.InputFilter;
+import android.text.method.PasswordTransformationMethod;
+import android.text.method.TransformationMethod;
+import android.util.SparseArray;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class y14 extends View {
-    public pq2 a;
-    public boolean b;
-    public final int c;
-    public rm d;
-    public final z14 e;
-    public ImageReceiver f;
-    public long h;
-    public ImageReceiver n;
-    public final v61 r;
-    public boolean s;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class y14 extends qye {
+    public final TextView a;
+    public final p04 b;
+    public boolean c = true;
 
-    public y14(Context context, z14 z14Var) {
-        super(context);
-        this.c = ztc.w0;
-        this.r = new v61(this);
-        setPadding(cm.M(2.0f), cm.M(2.0f), cm.M(2.0f), cm.M(2.0f));
-        this.e = z14Var;
+    public y14(TextView textView) {
+        this.a = textView;
+        this.b = new p04(textView);
     }
 
-    public final void a(TLRPC.Document document, boolean z) {
-        if (this.h != (document == null ? 0L : document.id)) {
-            rm rmVar = this.d;
-            if (rmVar != null) {
-                rmVar.o(this);
-            }
-            if (document == null) {
-                this.b = false;
-                this.h = 0L;
-                this.d = null;
-                return;
-            }
-            this.b = true;
-            this.h = document.id;
-            int i = v24.B1;
-            rm l = rm.l(this.c, fk6.e(z ? 1 : 16388) ? 3 : 13, document);
-            this.d = l;
-            if (this.s) {
-                l.b(this);
-            }
-        }
-    }
-
-    public float getScale() {
-        return this.r.a(0.15f);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        this.e.invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.s = true;
-        rm rmVar = this.d;
-        if (rmVar != null) {
-            rmVar.b(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.H();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.s = false;
-        rm rmVar = this.d;
-        if (rmVar != null) {
-            rmVar.o(this);
-        }
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.J();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ImageReceiver imageReceiver = this.f;
-        if (imageReceiver != null) {
-            imageReceiver.h0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.f.g(canvas);
-            return;
-        }
-        rm rmVar = this.d;
-        if (rmVar != null) {
-            rmVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-            this.d.draw(canvas);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
-    }
-
-    public void setDrawable(Drawable drawable) {
-        rm rmVar = this.d;
-        if (rmVar != null) {
-            rmVar.o(this);
-        }
-        this.d = null;
-        this.h = 0L;
-        this.b = false;
-        if (this.f == null) {
-            ImageReceiver imageReceiver = new ImageReceiver(null);
-            this.f = imageReceiver;
-            imageReceiver.l0(7);
-            ImageReceiver imageReceiver2 = this.f;
-            imageReceiver2.V0 = true;
-            if (this.s) {
-                imageReceiver2.H();
-            }
-        }
-        this.f.f0(drawable);
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-        this.r.c(z);
-    }
-
-    public void setSticker(TLRPC.Document document) {
-        this.b = false;
-        if (document == null) {
-            ImageReceiver imageReceiver = this.f;
-            if (imageReceiver != null) {
-                this.h = 0L;
-                imageReceiver.f();
-                return;
-            }
-            return;
-        }
-        long j = this.h;
-        long j2 = document.id;
-        if (j != j2) {
-            this.h = j2;
-            if (this.f == null) {
-                ImageReceiver imageReceiver2 = new ImageReceiver(null);
-                this.f = imageReceiver2;
-                imageReceiver2.l0(7);
-                ImageReceiver imageReceiver3 = this.f;
-                imageReceiver3.V0 = true;
-                if (this.s) {
-                    imageReceiver3.H();
+    @Override // qye
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        if (!this.c) {
+            SparseArray sparseArray = new SparseArray(1);
+            for (int i = 0; i < inputFilterArr.length; i++) {
+                InputFilter inputFilter = inputFilterArr[i];
+                if (inputFilter instanceof p04) {
+                    sparseArray.put(i, inputFilter);
                 }
             }
-            this.f.o0(!this.b ? this : this.e);
-            TLRPC.PhotoSize x = kj4.x(document.thumbs, 90, false, null, false);
-            String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
-            if (!fk6.e(1)) {
-                str = str.concat("_firstframe");
+            if (sparseArray.size() == 0) {
+                return inputFilterArr;
             }
-            this.f.Y(qy5.b(document), str, qy5.c(x, document), "80_80", null, 0L, null, document, 0);
+            int length = inputFilterArr.length;
+            InputFilter[] inputFilterArr2 = new InputFilter[inputFilterArr.length - sparseArray.size()];
+            int i2 = 0;
+            for (int i3 = 0; i3 < length; i3++) {
+                if (sparseArray.indexOfKey(i3) < 0) {
+                    inputFilterArr2[i2] = inputFilterArr[i3];
+                    i2++;
+                }
+            }
+            return inputFilterArr2;
         }
+        int length2 = inputFilterArr.length;
+        int i4 = 0;
+        while (true) {
+            p04 p04Var = this.b;
+            if (i4 >= length2) {
+                InputFilter[] inputFilterArr3 = new InputFilter[inputFilterArr.length + 1];
+                System.arraycopy(inputFilterArr, 0, inputFilterArr3, 0, length2);
+                inputFilterArr3[length2] = p04Var;
+                return inputFilterArr3;
+            }
+            if (inputFilterArr[i4] == p04Var) {
+                return inputFilterArr;
+            }
+            i4++;
+        }
+    }
+
+    @Override // qye
+    public final void b(boolean z) {
+        if (z) {
+            d();
+        }
+    }
+
+    @Override // qye
+    public final void c(boolean z) {
+        this.c = z;
+        d();
+        TextView textView = this.a;
+        textView.setFilters(a(textView.getFilters()));
+    }
+
+    public final void d() {
+        TextView textView = this.a;
+        TransformationMethod transformationMethod = textView.getTransformationMethod();
+        if (this.c) {
+            if (!(transformationMethod instanceof f24) && !(transformationMethod instanceof PasswordTransformationMethod)) {
+                transformationMethod = new f24(transformationMethod);
+            }
+        } else if (transformationMethod instanceof f24) {
+            transformationMethod = ((f24) transformationMethod).a;
+        }
+        textView.setTransformationMethod(transformationMethod);
     }
 }

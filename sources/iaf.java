@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class iaf implements j58 {
-    public static final iaf a = new iaf();
+import j$.util.Objects;
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class iaf {
+    public static boolean a(ih8 ih8Var, ih8 ih8Var2) {
+        if (ih8Var == null) {
+            if (ih8Var2 == null) {
+                return true;
+            }
+        } else if (ih8Var2 != null) {
+            String str = ih8Var.d;
+            String str2 = ih8Var2.d;
+            return (str == null && str2 == null) ? Objects.equals(Objects.toString(ih8Var.a), Objects.toString(ih8Var2.a)) && Objects.equals(ih8Var.c, ih8Var2.c) && Boolean.valueOf(ih8Var.e).equals(Boolean.valueOf(ih8Var2.e)) && Boolean.valueOf(ih8Var.f).equals(Boolean.valueOf(ih8Var2.f)) : Objects.equals(str, str2);
+        }
+        return false;
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static int b(ih8 ih8Var) {
+        if (ih8Var == null) {
+            return 0;
         }
-        throw null;
+        String str = ih8Var.d;
+        return str != null ? str.hashCode() : Objects.hash(ih8Var.a, ih8Var.c, Boolean.valueOf(ih8Var.e), Boolean.valueOf(ih8Var.f));
     }
 }

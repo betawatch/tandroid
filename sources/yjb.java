@@ -1,32 +1,30 @@
 // default package
 
-import j$.util.Objects;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class yjb {
-    public final String a;
-    public final String b;
-    public final zjb c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class yjb implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zjb b;
 
-    public yjb(String str, String str2, zjb zjbVar) {
-        this.a = str;
-        this.b = str2;
-        this.c = zjbVar;
+    public /* synthetic */ yjb(zjb zjbVar, byte b) {
+        this.a = b;
+        this.b = zjbVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        zjb zjbVar = this.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+        switch (b) {
+            case 0:
+                zjbVar.d(tL_messages_stickerSet);
+                break;
+            default:
+                zjbVar.b(tL_messages_stickerSet);
+                break;
         }
-        if (!(obj instanceof yjb)) {
-            return false;
-        }
-        yjb yjbVar = (yjb) obj;
-        return this.a.equals(yjbVar.a) && this.b.equals(yjbVar.b) && this.c.equals(yjbVar.c);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
     }
 }

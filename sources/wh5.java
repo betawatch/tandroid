@@ -1,20 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class wh5 extends zp {
-    public final /* synthetic */ rk5 c;
+public final /* synthetic */ class wh5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xh5 b;
 
-    public wh5(rk5 rk5Var) {
-        this.c = rk5Var;
+    public /* synthetic */ wh5(xh5 xh5Var, byte b) {
+        this.a = b;
+        this.b = xh5Var;
     }
 
-    @Override // zp
-    public final int i(int i) {
-        int size = this.c.f4.e.size();
-        if (size <= 1 || size == 2) {
-            return 6;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xh5 xh5Var = this.b;
+        switch (b) {
+            case 0:
+                int width = xh5Var.getWidth();
+                int height = xh5Var.getHeight();
+                if (xh5Var.w && !xh5Var.y && width > 0 && height > 0 && !xh5Var.a.isEmpty() && xh5Var.F > 0.0f && xh5Var.b() && Math.abs(Math.log((width / height) / xh5Var.F)) > 0.06d) {
+                    xh5Var.f(true);
+                    break;
+                }
+                break;
+            default:
+                if (xh5Var.y) {
+                    xh5Var.g();
+                    xh5Var.post(new wh5(xh5Var, (byte) 0));
+                    break;
+                }
+                break;
         }
-        return (size != 3 || i == 0 || i == 1) ? 3 : 6;
     }
 }

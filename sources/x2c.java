@@ -1,92 +1,29 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayDeque;
-import java.util.LinkedHashMap;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class x2c extends pu2 {
-    public sw6 d;
-    public rv7 e;
-    public kz4 f;
-    public final e85 h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class x2c extends tpa {
+    public final /* synthetic */ z2c Q2;
 
-    public x2c(e85 e85Var, pyc pycVar) {
-        super(pycVar);
-        this.h = e85Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x2c(z2c z2cVar, Activity activity, String str, String str2) {
+        super(activity, null, str, false, str2, false, null);
+        this.Q2 = z2cVar;
     }
 
-    @Override // i85
-    public final void G() {
-        this.d.getClass();
-        pyc pycVar = (pyc) this.a;
-        sw6 sw6Var = this.d;
-        Objects.requireNonNull(sw6Var);
-        pycVar.f(new ri3(sw6Var, (byte) 2), true);
-    }
-
-    @Override // pu2
-    public final synchronized void e() {
-        sw6 sw6Var = this.d;
-        sw6Var.getClass();
-        sw6Var.O0();
-        super.e();
-    }
-
-    @Override // pu2
-    public final int g() {
-        int size;
-        sw6 sw6Var = this.d;
-        sw6Var.getClass();
-        synchronized (sw6Var) {
-            size = ((ArrayDeque) sw6Var.f).size();
-        }
-        return size;
-    }
-
-    @Override // pu2, i85
-    public final void g0(l85 l85Var) {
-        ((pyc) this.a).f(new mg1(this, l85Var, (byte) 5), true);
-    }
-
-    @Override // pu2
-    public final void j(final int i, final long j) {
-        final kz4 kz4Var = this.f;
-        kz4Var.getClass();
-        this.e.getClass();
-        ((pyc) this.a).f(new oyc() { // from class: w2c
-            @Override // oyc
-            public final void run() {
-                x2c x2cVar = x2c.this;
-                int i2 = i;
-                kz4 kz4Var2 = kz4Var;
-                long j2 = j;
-                ew4 ew4Var = kz4Var2.a;
-                l85 l85Var = new l85(i2, -1, ew4Var.A, ew4Var.B);
-                sw6 sw6Var = x2cVar.d;
-                sw6Var.getClass();
-                sw6Var.v(l85Var, j2);
-                int i3 = kz4Var2.a.A;
-                LinkedHashMap linkedHashMap = nd3.a;
-                synchronized (nd3.class) {
-                }
+    @Override // tpa
+    public final void H0(kp6 kp6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            int m = kp6Var.m();
+            k3c k3cVar = this.Q2.a;
+            if (m == 1) {
+                k3cVar.n0.m(((TLRPC.Dialog) kp6Var.n(0)).id, Integer.valueOf(i), 61);
+            } else {
+                k3cVar.n0.k(0L, 61, Integer.valueOf(i), Integer.valueOf(kp6Var.m()), null, null);
             }
-        }, true);
-    }
-
-    @Override // pu2
-    public final void n(kz4 kz4Var, boolean z) {
-        this.f = kz4Var;
-    }
-
-    @Override // pu2
-    public final void p(rv7 rv7Var) {
-        this.e = rv7Var;
-    }
-
-    @Override // pu2
-    public final void q(lh3 lh3Var) {
-        this.d = new sw6(this.h, lh3Var, (pyc) this.a);
+        }
     }
 }

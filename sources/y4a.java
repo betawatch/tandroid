@@ -1,16 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class y4a {
-    public final int a;
-    public final int b;
-    public final byte c;
+    public static final y4a a;
+    public static final y4a b;
+    public static final y4a c;
+    public static final /* synthetic */ y4a[] d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public y4a(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    static {
+        y4a y4aVar = new y4a("NETWORK_UNMETERED", 0);
+        a = y4aVar;
+        y4a y4aVar2 = new y4a("DEVICE_IDLE", 1);
+        b = y4aVar2;
+        y4a y4aVar3 = new y4a("DEVICE_CHARGING", 2);
+        c = y4aVar3;
+        d = new y4a[]{y4aVar, y4aVar2, y4aVar3};
+    }
+
+    public static y4a valueOf(String str) {
+        return (y4a) Enum.valueOf(y4a.class, str);
+    }
+
+    public static y4a[] values() {
+        return (y4a[]) d.clone();
     }
 }

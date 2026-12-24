@@ -1,79 +1,83 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.RectF;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oc8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sc8 b;
-    public final /* synthetic */ cua c;
+public final class oc8 extends LinearLayout {
+    public boolean a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int[] c;
+    public final /* synthetic */ int[] d;
 
-    public /* synthetic */ oc8(sc8 sc8Var, cua cuaVar, byte b) {
-        this.a = b;
-        this.b = sc8Var;
-        this.c = cuaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oc8(Context context, int i, int[] iArr, int[] iArr2) {
+        super(context);
+        this.b = i;
+        this.c = iArr;
+        this.d = iArr2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        cua cuaVar = this.c;
-        sc8 sc8Var = this.b;
-        switch (b) {
-            case 0:
-                sc8Var.c = cuaVar;
-                RectF rectF = sc8Var.h;
-                if (rectF == null) {
-                    rectF = new RectF();
-                    sc8Var.h = rectF;
-                }
-                sc8Var.c.a(rectF);
-                it8 it8Var = sc8Var.a;
-                if (it8Var != null) {
-                    it8Var.B1();
-                    break;
-                }
-                break;
-            default:
-                if (cuaVar != null && sc8Var.q == 0) {
-                    sc8Var.q = h5c.b(sc8Var.g);
-                }
-                byte b2 = 0;
-                if (sc8Var.H == (cuaVar != null)) {
-                    if (cuaVar != sc8Var.d) {
-                        sc8Var.d = cuaVar;
-                        it8 it8Var2 = sc8Var.a;
-                        if (it8Var2 != null) {
-                            it8Var2.B1();
-                            break;
-                        }
-                    }
-                } else {
-                    sc8Var.H = cuaVar != null;
-                    ValueAnimator valueAnimator = sc8Var.K;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                        sc8Var.K = null;
-                    }
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(sc8Var.I, sc8Var.H ? 1.0f : 0.0f);
-                    sc8Var.K = ofFloat;
-                    ofFloat.addUpdateListener(new nc8(sc8Var, b2));
-                    sc8Var.K.addListener(new rc8(sc8Var, b2));
-                    sc8Var.K.setInterpolator(i83.h);
-                    sc8Var.K.start();
-                    sc8Var.d = cuaVar;
-                    it8 it8Var3 = sc8Var.a;
-                    if (it8Var3 != null) {
-                        it8Var3.B1();
-                    }
-                    if (sc8Var.H) {
-                        uy0.y.a();
-                        break;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        this.a = true;
+        int M = bm.M(9.0f);
+        int i3 = this.b;
+        int i4 = i3 - 1;
+        int i5 = M * i4;
+        int[] iArr = this.c;
+        int i6 = (iArr[0] * i3) + i5;
+        float f = 1.0f;
+        if (i6 <= size) {
+            setWeightSum(1.0f);
+            int childCount = getChildCount();
+            for (int i7 = 0; i7 < childCount; i7++) {
+                getChildAt(i7).getLayoutParams().width = 0;
+                ((LinearLayout.LayoutParams) getChildAt(i7).getLayoutParams()).weight = 1.0f / childCount;
+            }
+        } else if (this.d[0] + i5 <= size) {
+            setWeightSum(1.0f);
+            int i8 = size - i5;
+            int childCount2 = getChildCount();
+            for (int i9 = 0; i9 < childCount2; i9++) {
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) getChildAt(i9).getLayoutParams();
+                layoutParams.width = 0;
+                float intValue = ((Integer) r9.getTag(R.id.width_tag)).intValue() / i8;
+                layoutParams.weight = intValue;
+                f -= intValue;
+            }
+            float f2 = f / i4;
+            if (f2 > 0.0f) {
+                int childCount3 = getChildCount();
+                for (int i10 = 0; i10 < childCount3; i10++) {
+                    View childAt = getChildAt(i10);
+                    LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) childAt.getLayoutParams();
+                    if (((Integer) childAt.getTag(R.id.width_tag)).intValue() != iArr[0]) {
+                        layoutParams2.weight += f2;
                     }
                 }
-                break;
+            }
+        } else {
+            setWeightSum(0.0f);
+            int childCount4 = getChildCount();
+            for (int i11 = 0; i11 < childCount4; i11++) {
+                getChildAt(i11).getLayoutParams().width = -2;
+                ((LinearLayout.LayoutParams) getChildAt(i11).getLayoutParams()).weight = 0.0f;
+            }
         }
+        this.a = false;
+        super.onMeasure(i, i2);
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.a) {
+            return;
+        }
+        super.requestLayout();
     }
 }

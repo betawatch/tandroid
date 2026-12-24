@@ -1,13 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface y73 {
-    void F0(boolean z);
+public final class y73 extends ImageView {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public final /* synthetic */ Object c;
 
-    void N0(boolean z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ y73(Object obj, Context context, Object obj2, byte b) {
+        super(context);
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
 
-    void X0();
+    @Override // android.widget.ImageView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                FrameLayout frameLayout = (FrameLayout) this.b;
+                int min = Math.min(View.MeasureSpec.getSize(i), bm.M(360.0f));
+                xs5 xs5Var = (xs5) this.c;
+                if (xs5Var.a.getHeight() > 0) {
+                    min = Math.min(min, Math.max(bm.M(120.0f), ((((xs5Var.a.getHeight() - xs5Var.a.getPaddingTop()) - xs5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - bm.M(16.0f)));
+                }
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
 
-    void r0();
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                a83 a83Var = (a83) this.c;
+                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (a83Var.n || a83Var.f)) {
+                    a83Var.n = false;
+                    a83Var.f = false;
+                    removeCallbacks(a83Var.r);
+                    removeCallbacks(a83Var.h);
+                }
+                super.onTouchEvent(motionEvent);
+                return ((GestureDetector) ((pr4) this.b).b).onTouchEvent(motionEvent);
+            default:
+                return super.onTouchEvent(motionEvent);
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y73(hf9 hf9Var, Context context) {
+        super(context);
+        this.a = (byte) 2;
+        this.c = hf9Var;
+    }
 }

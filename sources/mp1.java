@@ -1,49 +1,75 @@
 // default package
 
 import android.view.View;
+import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mp1 implements View.OnLongClickListener {
+public final /* synthetic */ class mp1 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zw1 b;
+    public final /* synthetic */ zv1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ Serializable h;
+    public final /* synthetic */ TLRPC.InputPeer n;
+    public final /* synthetic */ int[] r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ lp1 w;
+    public final /* synthetic */ Object x;
 
-    public /* synthetic */ mp1(zw1 zw1Var, byte b) {
-        this.a = b;
-        this.b = zw1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ mp1(zv1 zv1Var, int i, ArrayList arrayList, String[] strArr, String str, String str2, TLRPC.InputPeer inputPeer, int[] iArr, CharSequence charSequence, boolean z, lp1 lp1Var) {
+        this.a = (byte) 2;
+        this.b = zv1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.h = strArr;
+        this.e = str;
+        this.f = str2;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = charSequence;
+        this.s = z;
+        this.w = lp1Var;
     }
 
-    @Override // android.view.View.OnLongClickListener
-    public final boolean onLongClick(View view) {
-        ug7 ug7Var;
-        ug7 ug7Var2;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        zw1 zw1Var = this.b;
+        Object obj = this.x;
+        Object obj2 = this.h;
         switch (b) {
             case 0:
-                return zw1Var.Q9();
+                this.b.t8(this.c, this.d, this.e, this.f, (String) obj2, this.n, this.r, (TL_iv.RichMessage) obj, this.s, this.w);
+                break;
             case 1:
-                zw1 zw1Var2 = this.b;
-                byte b2 = zw1Var2.tc;
-                if (b2 == 1 && (ug7Var2 = zw1Var2.K5) != null) {
-                    zw1Var2.l(ug7Var2.f1(), 0, true, 0, true, 0);
-                    return true;
-                }
-                if (zw1Var2.A5 == null || b2 != 2 || (ug7Var = zw1Var2.I5) == null) {
-                    return false;
-                }
-                zw1Var2.l(ug7Var.f1(), 0, true, 0, true, 0);
-                return true;
+                this.b.u8(this.c, this.d, this.e, this.f, (String) obj2, this.n, this.r, (CharSequence) obj, this.s, this.w);
+                break;
             default:
-                ug7 ug7Var3 = zw1Var.y5;
-                if (ug7Var3 == null) {
-                    return false;
-                }
-                if (!cm.g(ug7Var3.T0)) {
-                    return true;
-                }
-                new d51(p31.a(zw1Var.getParentActivity()), zw1Var.Ka).k(false).j();
-                return true;
+                boolean z = this.s;
+                lp1 lp1Var = this.w;
+                this.b.v8(this.c, this.d, (String[]) obj2, this.e, this.f, this.n, this.r, (CharSequence) obj, z, lp1Var);
+                break;
         }
+    }
+
+    public /* synthetic */ mp1(zv1 zv1Var, int i, ArrayList arrayList, String str, String str2, String str3, TLRPC.InputPeer inputPeer, int[] iArr, Object obj, boolean z, lp1 lp1Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = str;
+        this.f = str2;
+        this.h = str3;
+        this.n = inputPeer;
+        this.r = iArr;
+        this.x = obj;
+        this.s = z;
+        this.w = lp1Var;
     }
 }

@@ -1,35 +1,30 @@
 // default package
 
-import android.view.View;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public interface yg5 {
-    void E();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yg5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ GroupCallMessage b;
 
-    void F();
+    public /* synthetic */ yg5(GroupCallMessage groupCallMessage, byte b) {
+        this.a = b;
+        this.b = groupCallMessage;
+    }
 
-    int K(Object obj);
-
-    void M(bh5 bh5Var);
-
-    float N();
-
-    int Q();
-
-    void R(int i, boolean z);
-
-    int c(View view);
-
-    boolean g();
-
-    Object k(int i);
-
-    void s();
-
-    void t();
-
-    void v(float f, float f2, int i, int i2);
-
-    boolean x(float f);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        GroupCallMessage groupCallMessage = this.b;
+        switch (b) {
+            case 0:
+                groupCallMessage.notifyStateUpdate();
+                break;
+            default:
+                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
+                break;
+        }
+    }
 }

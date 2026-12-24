@@ -1,54 +1,112 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class jz8 implements dz8 {
-    public static final fz8 a;
-    public static final /* synthetic */ jz8[] b;
+public final class jz8 {
+    public final String a;
+    public final JSONObject b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final ArrayList h;
+    public final ArrayList i;
 
-    static {
-        fz8 fz8Var = new fz8();
-        a = fz8Var;
-        b = new jz8[]{fz8Var, new jz8() { // from class: gz8
-            @Override // dz8
-            public final boolean apply(Object obj) {
-                return false;
+    public jz8(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject;
+        String optString = jSONObject.optString("productId");
+        this.c = optString;
+        String optString2 = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.d = optString2;
+        if (TextUtils.isEmpty(optString)) {
+            vi6.i("Product id cannot be empty.");
+            throw null;
+        }
+        if (TextUtils.isEmpty(optString2)) {
+            vi6.i("Product type cannot be empty.");
+            throw null;
+        }
+        this.e = jSONObject.optString("title");
+        jSONObject.optString("name");
+        jSONObject.optString("description");
+        jSONObject.optString("packageDisplayName");
+        jSONObject.optString("iconUrl");
+        this.f = jSONObject.optString("skuDetailsToken");
+        this.g = jSONObject.optString("serializedDocid");
+        JSONArray optJSONArray = jSONObject.optJSONArray("subscriptionOfferDetails");
+        if (optJSONArray != null) {
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < optJSONArray.length(); i++) {
+                arrayList.add(new iz8(optJSONArray.getJSONObject(i)));
             }
-
-            @Override // java.lang.Enum
-            public final String toString() {
-                return "Predicates.alwaysFalse()";
+            this.h = arrayList;
+        } else {
+            this.h = (optString2.equals("subs") || optString2.equals("play_pass_subs")) ? new ArrayList() : null;
+        }
+        JSONObject optJSONObject = this.b.optJSONObject("oneTimePurchaseOfferDetails");
+        JSONArray optJSONArray2 = this.b.optJSONArray("oneTimePurchaseOfferDetailsList");
+        ArrayList arrayList2 = new ArrayList();
+        if (optJSONArray2 != null) {
+            for (int i2 = 0; i2 < optJSONArray2.length(); i2++) {
+                arrayList2.add(new gz8(optJSONArray2.getJSONObject(i2)));
             }
-        }, new jz8() { // from class: hz8
-            @Override // dz8
-            public final boolean apply(Object obj) {
-                return obj == null;
-            }
-
-            @Override // java.lang.Enum
-            public final String toString() {
-                return "Predicates.isNull()";
-            }
-        }, new jz8() { // from class: iz8
-            @Override // dz8
-            public final boolean apply(Object obj) {
-                return obj != null;
-            }
-
-            @Override // java.lang.Enum
-            public final String toString() {
-                return "Predicates.notNull()";
-            }
-        }};
+            this.i = arrayList2;
+            return;
+        }
+        if (optJSONObject == null) {
+            this.i = null;
+        } else {
+            arrayList2.add(new gz8(optJSONObject));
+            this.i = arrayList2;
+        }
     }
 
-    public static jz8 valueOf(String str) {
-        return (jz8) Enum.valueOf(jz8.class, str);
+    public final gz8 a() {
+        ArrayList arrayList = this.i;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return null;
+        }
+        return (gz8) arrayList.get(0);
     }
 
-    public static jz8[] values() {
-        return (jz8[]) b.clone();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof jz8) {
+            return TextUtils.equals(this.a, ((jz8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        String obj = this.b.toString();
+        String valueOf = String.valueOf(this.h);
+        StringBuilder sb = new StringBuilder("ProductDetails{jsonString='");
+        j47.u(sb, this.a, "', parsedJson=", obj, ", productId='");
+        sb.append(this.c);
+        sb.append("', productType='");
+        sb.append(this.d);
+        sb.append("', title='");
+        sb.append(this.e);
+        sb.append("', productDetailsToken='");
+        sb.append(this.f);
+        sb.append("', subscriptionOfferDetails=");
+        sb.append(valueOf);
+        sb.append("}");
+        return sb.toString();
     }
 }

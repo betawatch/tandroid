@@ -1,48 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d3b implements ui6, o7 {
-    public final /* synthetic */ f3b a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_getTmpPassword;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-    public /* synthetic */ d3b(f3b f3bVar) {
-        this.a = f3bVar;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class d3b implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ o6b b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ TLRPC.TL_error f;
+
+    public /* synthetic */ d3b(o6b o6bVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
+        this.b = o6bVar;
+        this.c = tLObject;
+        this.d = twoStepVerificationActivity;
+        this.e = z;
+        this.f = tL_error;
     }
 
-    @Override // ui6
-    public final void L() {
-        f3b f3bVar = this.a;
-        f3bVar.d();
-        f3bVar.a.invalidate();
-    }
-
-    @Override // o7
-    public final void g(int i) {
-        d6 d6Var = this.a.a.n0;
-        if (d6Var != null) {
-            d6Var.b(i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.f;
+        boolean z = this.e;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        TLObject tLObject = this.c;
+        o6b o6bVar = this.b;
+        switch (b) {
+            case 0:
+                if (tL_error == null && twoStepVerificationActivity != null) {
+                    TL_account.Password password = (TL_account.Password) tLObject;
+                    twoStepVerificationActivity.E = password;
+                    TwoStepVerificationActivity.f0(password);
+                    TLRPC.TL_inputCheckPasswordSRP e0 = twoStepVerificationActivity.e0();
+                    TLMethod_account_getTmpPassword tLMethod_account_getTmpPassword = new TLMethod_account_getTmpPassword();
+                    tLMethod_account_getTmpPassword.password = e0;
+                    tLMethod_account_getTmpPassword.period = 600;
+                    ConnectionsManager.getInstance(o6bVar.a).sendRequest(tLMethod_account_getTmpPassword, new w2b(o6bVar, twoStepVerificationActivity, z, (byte) 1));
+                    break;
+                } else {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.u0();
+                    }
+                    j41.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
+                    break;
+                }
+            default:
+                if (!(tLObject instanceof TL_account.tmpPassword)) {
+                    o6bVar.P1(tL_error, twoStepVerificationActivity, z);
+                    break;
+                } else {
+                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
+                    znc.h(o6bVar.a).y = tmppassword;
+                    znc.h(o6bVar.a).u(false);
+                    o6bVar.C1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
+                    break;
+                }
         }
     }
 
-    @Override // ui6
-    public final boolean j() {
-        return false;
-    }
-
-    @Override // ui6
-    public final boolean k(float f) {
-        return false;
-    }
-
-    @Override // ui6
-    public final void c() {
-    }
-
-    @Override // ui6
-    public final void q() {
-    }
-
-    @Override // ui6
-    public final void i(boolean z) {
+    public /* synthetic */ d3b(o6b o6bVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
+        this.b = o6bVar;
+        this.f = tL_error;
+        this.d = twoStepVerificationActivity;
+        this.c = tLObject;
+        this.e = z;
     }
 }

@@ -1,31 +1,116 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class qc3 {
-    public static final z33 b = new z33();
-    public static final String c = a("hts/cahyiseot-agolai.o/1frlglgc/aclg", "tp:/rsltcrprsp.ogepscmv/ieo/eaybtho");
-    public static final String d = a("AzSBpY4F0rHiHFdinTvM", "IayrSTFL9eJ69YeSUO2");
-    public static final dr2 e = new dr2((byte) 19);
-    public final sr9 a;
+public final /* synthetic */ class qc3 implements gf6 {
+    public final /* synthetic */ byte a;
 
-    public qc3(sr9 sr9Var) {
-        this.a = sr9Var;
+    @Override // gf6
+    public final void invoke(Object obj) {
+        pk pkVar = (pk) obj;
+        switch (this.a) {
+            case 0:
+                pkVar.getClass();
+                break;
+            case 1:
+                pkVar.getClass();
+                break;
+            case 2:
+                pkVar.getClass();
+                break;
+            case 3:
+                pkVar.getClass();
+                break;
+            case 4:
+                pkVar.getClass();
+                break;
+            case 5:
+                pkVar.getClass();
+                break;
+            case 6:
+                pkVar.getClass();
+                break;
+            case 7:
+                pkVar.getClass();
+                break;
+            case 8:
+                pkVar.getClass();
+                break;
+            case 9:
+                pkVar.getClass();
+                break;
+            case 10:
+                pkVar.getClass();
+                break;
+            case 11:
+                pkVar.getClass();
+                break;
+            case 12:
+                pkVar.getClass();
+                break;
+            case 13:
+                pkVar.getClass();
+                break;
+            case 14:
+                pkVar.getClass();
+                break;
+            case 15:
+                pkVar.getClass();
+                break;
+            case 16:
+                pkVar.getClass();
+                break;
+            case 17:
+                pkVar.getClass();
+                break;
+            case 18:
+                pkVar.getClass();
+                break;
+            case 19:
+                pkVar.getClass();
+                break;
+            case 20:
+                pkVar.getClass();
+                break;
+            case 21:
+                pkVar.getClass();
+                break;
+            case 22:
+                pkVar.getClass();
+                break;
+            case 23:
+                pkVar.getClass();
+                break;
+            case 24:
+                pkVar.getClass();
+                break;
+            case 25:
+                pkVar.getClass();
+                break;
+            case 26:
+                pkVar.getClass();
+                break;
+            case 27:
+                pkVar.getClass();
+                break;
+            case 28:
+                pkVar.getClass();
+                break;
+            default:
+                pkVar.getClass();
+                break;
+        }
     }
 
-    public static String a(String str, String str2) {
-        int length = str.length() - str2.length();
-        if (length < 0 || length > 1) {
-            nn6.k("Invalid input received");
-            return null;
-        }
-        StringBuilder sb = new StringBuilder(str2.length() + str.length());
-        for (int i = 0; i < str.length(); i++) {
-            sb.append(str.charAt(i));
-            if (str2.length() > i) {
-                sb.append(str2.charAt(i));
-            }
-        }
-        return sb.toString();
+    public /* synthetic */ qc3(ok okVar, int i, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ qc3(ok okVar, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ qc3(ok okVar, String str, long j, long j2) {
+        this.a = (byte) 6;
     }
 }

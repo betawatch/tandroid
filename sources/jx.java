@@ -1,39 +1,40 @@
 // default package
 
-import android.text.style.URLSpan;
+import android.app.Activity;
 import android.view.View;
-import java.util.HashSet;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class jx extends URLSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kx b;
+public final class jx extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public boolean c;
+    public final boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jx(kx kxVar, String str, byte b) {
-        super(str);
-        this.a = b;
-        this.b = kxVar;
+    public jx(o oVar, Activity activity, boolean z) {
+        super(activity);
+        this.d = z;
+        setTag(90);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        ho4.u(12.0f, z ? 2131746510 : 2131746511, 1, textView, null);
+        textView.setGravity(17);
+        textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
+        addView(textView, n6f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        textView2.setTextSize(1, 12.0f);
+        textView2.setGravity(19);
+        textView2.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
+        addView(textView2, n6f.d(-1, 34.0f, 51, 0.0f, 10.0f, 0.0f, 0.0f));
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        byte b = this.a;
-        kx kxVar = this.b;
-        switch (b) {
-            case 0:
-                o oVar = kxVar.c;
-                String url = getURL();
-                ni6 ni6Var = oVar.b;
-                ax axVar = oVar.d;
-                HashSet hashSet = o.g1;
-                oVar.O(url, null, ni6Var == null ? null : new uu(oVar, axVar, ni6Var));
-                break;
-            default:
-                kxVar.c.O(getURL(), null, null);
-                break;
-        }
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), TLObject.FLAG_30));
     }
 }

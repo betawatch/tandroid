@@ -1,70 +1,63 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class ugc extends View {
-    public final vgc a;
-    public yvc b;
-    public final xpa c;
-    public View d;
-
-    public ugc(int i, f6c f6cVar, Context context) {
-        super(context);
-        xpa xpaVar = new xpa(f6cVar);
-        this.c = xpaVar;
-        vgc vgcVar = new vgc(i, this, f6cVar, xpaVar, false);
-        this.a = vgcVar;
-        vgcVar.t = new stb(this, (byte) 21);
+public final class ugc extends xkc {
+    static {
+        xkc.h(new ugc());
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        j6c.G1(this, this.d, this.c);
-        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
+    public static ykc i(int i, String str, String str2, String str3, sgc sgcVar) {
+        return j(i, str, str2, str3, sgcVar, false, null, null);
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
+    public static ykc j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, b0 b0Var) {
+        ykc M = ykc.M(ugc.class);
+        M.d = i;
+        M.m = str;
+        M.n = str2;
+        M.o = str3;
+        M.E = onClickListener;
+        M.e = z;
+        M.F = onClickListener2;
+        M.H = b0Var;
+        return M;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        vgc vgcVar = (vgc) view;
+        CharSequence charSequence = ykcVar.m;
+        CharSequence charSequence2 = ykcVar.n;
+        CharSequence charSequence3 = ykcVar.o;
+        View.OnClickListener onClickListener = ykcVar.E;
+        boolean z2 = ykcVar.e;
+        View.OnClickListener onClickListener2 = ykcVar.F;
+        Object obj = ykcVar.H;
+        vgcVar.a(charSequence, charSequence2, charSequence3, onClickListener, z2, onClickListener2, obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(33.0f), TLObject.FLAG_30));
+    @Override // xkc
+    public final boolean c(ykc ykcVar, ykc ykcVar2) {
+        return TextUtils.equals(ykcVar.m, ykcVar2.m) && TextUtils.equals(ykcVar.n, ykcVar2.n) && TextUtils.equals(ykcVar.o, ykcVar2.o) && ykcVar.F == ykcVar2.F;
     }
 
-    @Override // android.view.View
-    public boolean onTouchEvent(MotionEvent motionEvent) {
-        return this.a.d(motionEvent, false) || super.onTouchEvent(motionEvent);
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new vgc(context, k0cVar);
     }
 
-    public void set(ug7 ug7Var) {
-        vgc vgcVar = this.a;
-        vgcVar.e(ug7Var);
-        if (isAttachedToWindow()) {
-            vgcVar.a();
-        }
+    @Override // xkc
+    public final boolean e(ykc ykcVar, ykc ykcVar2) {
+        return ykcVar.d == ykcVar2.d;
     }
 
-    public void setOnTopicClickListener(yvc yvcVar) {
-        this.b = yvcVar;
-    }
-
-    public void setServiceBackground(View view) {
-        this.d = view;
+    @Override // xkc
+    public final boolean f() {
+        return false;
     }
 }

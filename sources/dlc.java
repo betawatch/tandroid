@@ -1,53 +1,18 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class dlc {
-    public final HashSet a = new HashSet();
-    public final HashMap b = new HashMap();
-
-    public static String c(int i, String str) {
-        if (str.length() <= (i << 1) + 1) {
-            return str;
-        }
-        return str.substring(0, i) + "…" + str.substring(str.length() - i);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class dlc extends clc {
+    public dlc(String str) {
+        super(str.replace((char) 8238, ' '), (gzb) null);
     }
 
-    public final String a(String str) {
-        if (str == null) {
-            return null;
-        }
-        String str2 = (String) this.b.get(str);
-        return str2 == null ? str : str2;
-    }
-
-    public final void b(int i, ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            String str = (String) obj;
-            String c = c(i, str);
-            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
-            if (arrayList2 == null) {
-                arrayList2 = new ArrayList();
-                hashMap.put(c, arrayList2);
-            }
-            arrayList2.add(str);
-        }
-        for (ArrayList arrayList3 : hashMap.values()) {
-            if (arrayList3.size() == 1) {
-                String str2 = (String) arrayList3.get(0);
-                this.b.put(str2, c(i, str2));
-            } else {
-                b(i + 1, arrayList3);
-            }
-        }
+    @Override // clc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setTypeface(bm.o());
+        textPaint.setUnderlineText(false);
     }
 }

@@ -1,96 +1,39 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.HashMap;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public enum rm1 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(new int[]{0, 2}, new String[0]),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(new int[]{1, 3}, "ISO-8859-1"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(4, "ISO-8859-2"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF59(5, "ISO-8859-3"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF73(6, "ISO-8859-4"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF87(7, "ISO-8859-5"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF106(8, "ISO-8859-6"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF125(9, "ISO-8859-7"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF144(10, "ISO-8859-8"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF163(11, "ISO-8859-9"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF180(12, "ISO-8859-10"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF197(13, "ISO-8859-11"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF218(15, "ISO-8859-13"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF237(16, "ISO-8859-14"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF256(17, "ISO-8859-15"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF277(18, "ISO-8859-16"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF296(20, "Shift_JIS"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF315(21, "windows-1250"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF334(22, "windows-1251"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF353(23, "windows-1252"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF372(24, "windows-1256"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF393(25, "UTF-16BE", "UnicodeBig"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF412(26, "UTF-8"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF437(new int[]{27, v18.z2}, "US-ASCII"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF457(new int[]{28}, new String[0]),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF480(29, "GB2312", "EUC_CN", "GBK"),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF499(30, "EUC-KR");
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rm1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
+    public final /* synthetic */ im1 c;
 
-    public static final HashMap c = new HashMap();
-    public static final HashMap d = new HashMap();
-    public final int[] a;
-    public final String[] b;
+    public /* synthetic */ rm1(zv1 zv1Var, im1 im1Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
+        this.c = im1Var;
+    }
 
-    static {
-        for (rm1 rm1Var : values()) {
-            if (Charset.isSupported(rm1Var.name())) {
-                for (int i : rm1Var.a) {
-                    c.put(Integer.valueOf(i), rm1Var);
-                }
-                d.put(rm1Var.name(), rm1Var);
-                for (String str : rm1Var.b) {
-                    d.put(str, rm1Var);
-                }
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        im1 im1Var = this.c;
+        zv1 zv1Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zv1Var.ea = bm.M(30.0f) * floatValue;
+                zv1Var.L7();
+                im1Var.setAlpha(floatValue);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zv1Var.ea = bm.M(30.0f) * floatValue2;
+                zv1Var.L7();
+                zv1Var.N7();
+                im1Var.setAlpha(floatValue2);
+                break;
         }
-    }
-
-    rm1(int i, String... strArr) {
-        this.a = new int[]{i};
-        this.b = strArr;
-    }
-
-    public static rm1 a(Charset charset) {
-        return (rm1) d.get(charset.name());
-    }
-
-    rm1(int[] iArr, String... strArr) {
-        this.a = iArr;
-        this.b = strArr;
     }
 }

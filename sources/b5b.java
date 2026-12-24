@@ -1,63 +1,83 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class b5b implements cs7 {
-    public final ArrayList a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class b5b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n5b b;
 
-    public b5b(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((a5b) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
+    public /* synthetic */ b5b(n5b n5bVar, byte b) {
+        this.a = b;
+        this.b = n5bVar;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        l5b l5bVar;
+        byte b = this.a;
+        n5b n5bVar = this.b;
+        switch (b) {
+            case 0:
+                if (n5bVar.Q.getAlpha() >= 1.0f) {
+                    n5bVar.h0.run();
                     break;
                 }
-                if (((a5b) arrayList.get(i)).a < j) {
-                    z = true;
+                break;
+            case 1:
+                if (n5bVar.Q.getAlpha() >= 1.0f) {
+                    n5bVar.h0.run();
                     break;
+                }
+                break;
+            case 2:
+                n5bVar.c((d5b) view);
+                break;
+            case 3:
+                n5bVar.c((d5b) view);
+                break;
+            default:
+                l5b l5bVar2 = (l5b) view;
+                if (!l5bVar2.n) {
+                    TL_stars.StarGift starGift = l5bVar2.r;
+                    if (starGift == null) {
+                        starGift = null;
+                    }
+                    boolean z = true;
+                    if (starGift != null && !l5bVar2.s) {
+                        l5bVar2.a(null, true);
+                        n5bVar.e(true);
+                        break;
+                    } else {
+                        int i = 0;
+                        while (true) {
+                            l5b[] l5bVarArr = n5bVar.n;
+                            if (i < l5bVarArr.length && (l5bVar = l5bVarArr[i]) != view) {
+                                if (l5bVar != null) {
+                                    TL_stars.StarGift starGift2 = l5bVar.r;
+                                    if (starGift2 == null) {
+                                        starGift2 = null;
+                                    }
+                                    if (starGift2 != null) {
+                                        z = false;
+                                    }
+                                }
+                                i++;
+                            }
+                        }
+                        n5bVar.g0.a(new co9(n5bVar, l5bVar2, (byte) 18), Boolean.valueOf(z));
+                        break;
+                    }
                 } else {
-                    j = ((a5b) arrayList.get(i)).b;
-                    i++;
+                    Runnable runnable = n5bVar.i0;
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
                 }
-            }
+                break;
         }
-        nif.f(!z);
-    }
-
-    @Override // cs7
-    public final ew4 a() {
-        return null;
-    }
-
-    @Override // cs7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || b5b.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((b5b) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
-    }
-
-    @Override // cs7
-    public final void b(m57 m57Var) {
     }
 }

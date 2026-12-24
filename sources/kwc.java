@@ -1,42 +1,17 @@
 // default package
 
-import android.graphics.RectF;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
 public final class kwc {
-    public final RectF e = new RectF();
-    public final jwc a = new jwc(0.0f);
-    public final jwc b = new jwc(0.0f);
-    public final jwc c = new jwc(0.0f);
-    public final jwc d = new jwc(0.0f);
+    public int a;
+    public CharSequence b;
+    public int c;
 
-    public final boolean a(float f) {
-        return this.d.a(f) || (this.c.a(f) || (this.b.a(f) || this.a.a(f)));
-    }
-
-    public final boolean b(float f, float f2, float f3, float f4) {
-        return this.a.b(f) || this.b.b(f2) || this.c.b(f3) || this.d.b(f4);
-    }
-
-    public final void c(boolean z) {
-        this.a.c(z);
-        this.b.c(z);
-        this.c.c(z);
-        this.d.c(z);
-    }
-
-    public final void d(float f, float f2, float f3, float f4) {
-        this.a.d(f);
-        this.b.d(f2);
-        this.c.d(f3);
-        this.d.d(f4);
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        this.a.c = f;
-        this.b.c = f2;
-        this.c.c = f3;
-        this.d.c = f4;
+    public final int a(TextPaint textPaint) {
+        int ceil = (int) Math.ceil(in5.h(this.b, textPaint));
+        this.c = ceil;
+        return Math.max(0, ceil);
     }
 }

@@ -1,38 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class tpf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = vpf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    nn6.k(le9.l(i2, "negative size: "));
-                    return;
-                }
-                a = vpf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class tpf extends xxf {
+    private static final tpf zzb;
+    private int zzd;
+    private boolean zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private mrf zzi;
+    private int zzj;
+    private boolean zzk;
+
+    static {
+        tpf tpfVar = new tpf();
+        zzb = tpfVar;
+        xxf.e(tpf.class, tpfVar);
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : vpf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return vpf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", bm2.r, "zzg", gpe.n, "zzh", qof.n, "zzi", "zzj", mo7.r, "zzk"});
         }
-        if (i2 >= 0) {
-            return vpf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 3) {
+            return new tpf();
         }
-        nn6.k(le9.l(i2, "negative size: "));
-        return null;
+        if (i2 == 4) {
+            return new xre(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -1,23 +1,6 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class jh3 {
-    public static final Logger f = Logger.getLogger(ioc.class.getName());
-    public final re3 a;
-    public final Executor b;
-    public final fs7 c;
-    public final p8a d;
-    public final p8a e;
-
-    public jh3(Executor executor, fs7 fs7Var, re3 re3Var, p8a p8aVar, p8a p8aVar2) {
-        this.b = executor;
-        this.c = fs7Var;
-        this.a = re3Var;
-        this.d = p8aVar;
-        this.e = p8aVar2;
-    }
+public final class jh3 extends is2 {
 }

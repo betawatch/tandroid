@@ -1,41 +1,82 @@
 // default package
 
-import java.io.BufferedOutputStream;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.util.Log;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class jkd extends BufferedOutputStream {
-    public final void a(ikd ikdVar) {
-        byte[] bArr;
-        write((ikdVar.a ? 128 : 0) | (ikdVar.b ? 64 : 0) | (ikdVar.c ? 32 : 0) | (ikdVar.d ? 16 : 0) | (ikdVar.e & 15));
-        byte[] bArr2 = ikdVar.g;
-        int length = bArr2 == null ? 0 : bArr2.length;
-        write(length <= 125 ? length | 128 : length <= 65535 ? v18.c4 : 255);
-        byte[] bArr3 = ikdVar.g;
-        int length2 = bArr3 == null ? 0 : bArr3.length;
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & v18.d4), (byte) (length2 & v18.d4)};
-            } else {
-                bArr = new byte[8];
-                for (int i = 7; i >= 0; i--) {
-                    bArr[i] = (byte) (length2 & v18.d4);
-                    length2 >>>= 8;
+public final class jkd extends ukd {
+    public final /* synthetic */ byte b = 0;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jkd(kkd kkdVar, tkd tkdVar, kv2 kv2Var) {
+        super(tkdVar);
+        this.c = kv2Var;
+        this.d = kkdVar;
+    }
+
+    @Override // ukd
+    public final void a() {
+        tp5 mxfVar;
+        byte b = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ((kkd) obj).c.h((kv2) obj2);
+                break;
+            default:
+                nkd nkdVar = (nkd) obj2;
+                gmd gmdVar = (gmd) obj;
+                if (nkdVar.k(0)) {
+                    kv2 kv2Var = gmdVar.b;
+                    if (!kv2Var.d()) {
+                        if (nkdVar.x && !kv2Var.b()) {
+                            nkdVar.g();
+                            nkdVar.c();
+                            break;
+                        } else {
+                            nkdVar.h(kv2Var);
+                            break;
+                        }
+                    } else {
+                        pmd pmdVar = gmdVar.c;
+                        raf.h(pmdVar);
+                        kv2 kv2Var2 = pmdVar.c;
+                        if (!kv2Var2.d()) {
+                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(kv2Var2)), new Exception());
+                            nkdVar.h(kv2Var2);
+                            break;
+                        } else {
+                            nkdVar.E = true;
+                            IBinder iBinder = pmdVar.b;
+                            if (iBinder == null) {
+                                mxfVar = null;
+                            } else {
+                                int i = f5.b;
+                                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                                mxfVar = queryLocalInterface instanceof tp5 ? (tp5) queryLocalInterface : new mxf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                            raf.h(mxfVar);
+                            nkdVar.F = mxfVar;
+                            nkdVar.G = pmdVar.d;
+                            nkdVar.H = pmdVar.e;
+                            nkdVar.c();
+                            break;
+                        }
+                    }
                 }
-            }
-            write(bArr);
+                break;
         }
-        byte[] bArr4 = new byte[4];
-        rs7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = ikdVar.g;
-        if (bArr5 == null) {
-            return;
-        }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i2 = 0; i2 < bArr5.length; i2++) {
-            bArr6[i2] = (byte) ((bArr5[i2] ^ bArr4[i2 % 4]) & v18.d4);
-        }
-        write(bArr6);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jkd(lkd lkdVar, nkd nkdVar, nkd nkdVar2, gmd gmdVar) {
+        super(nkdVar);
+        this.c = nkdVar2;
+        this.d = gmdVar;
     }
 }

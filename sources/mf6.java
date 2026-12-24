@@ -1,35 +1,39 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.io.Serializable;
+import java.util.AbstractSequentialList;
+import java.util.List;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class mf6 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nf6 b;
-    public final /* synthetic */ of6 c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class mf6 extends AbstractSequentialList implements Serializable {
+    public final List a;
+    public final kw4 b;
 
-    public /* synthetic */ mf6(of6 of6Var, nf6 nf6Var, byte b) {
-        this.a = b;
-        this.c = of6Var;
-        this.b = nf6Var;
+    public mf6(List list, kw4 kw4Var) {
+        list.getClass();
+        this.a = list;
+        this.b = kw4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        of6 of6Var = this.c;
-        nf6 nf6Var = this.b;
-        switch (b) {
-            case 0:
-                nf6Var.f = null;
-                of6Var.a();
-                break;
-            default:
-                nf6Var.f = null;
-                of6Var.a();
-                break;
-        }
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean isEmpty() {
+        return this.a.isEmpty();
+    }
+
+    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        return new kf6(this, this.a.listIterator(i), (byte) 1);
+    }
+
+    @Override // java.util.AbstractList
+    public final void removeRange(int i, int i2) {
+        this.a.subList(i, i2).clear();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
     }
 }

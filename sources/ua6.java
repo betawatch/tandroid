@@ -1,23 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ua6 extends c4 {
-    public static final Parcelable.Creator<ua6> CREATOR = new roe((byte) 3);
-    public String a;
-    public String b;
-    public ArrayList c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ua6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ va6 b;
+    public final /* synthetic */ wa6 c;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.p(parcel, 4, this.c);
-        hkf.s(parcel, r);
+    public /* synthetic */ ua6(wa6 wa6Var, va6 va6Var, byte b) {
+        this.a = b;
+        this.c = wa6Var;
+        this.b = va6Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        wa6 wa6Var = this.c;
+        va6 va6Var = this.b;
+        switch (b) {
+            case 0:
+                va6Var.f = null;
+                wa6Var.a();
+                break;
+            default:
+                va6Var.f = null;
+                wa6Var.a();
+                break;
+        }
     }
 }

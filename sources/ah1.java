@@ -1,139 +1,183 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.UndoView;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import android.view.ViewParent;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_getExportedChatInvite;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ah1 extends mi6 {
-    public final /* synthetic */ byte P;
-    public final /* synthetic */ Object Q;
+public final class ah1 implements fm1 {
+    public final /* synthetic */ ch1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ah1(byte b, Context context, Object obj) {
-        super(context, null);
-        this.P = b;
-        this.Q = obj;
+    public ah1(ch1 ch1Var) {
+        this.a = ch1Var;
     }
 
-    @Override // mi6
-    public final int a() {
-        switch (this.P) {
-            case 4:
-                return ((UndoView) this.Q).a;
-            default:
-                return super.a();
-        }
-    }
-
-    @Override // mi6
-    public final int c() {
-        switch (this.P) {
-            case 3:
-                Integer num = ((r3c) this.Q).d;
-                if (num == null) {
-                    break;
-                } else {
-                    break;
+    @Override // fm1
+    public final void I(im1 im1Var) {
+        fh1 fh1Var = this.a.n;
+        if (fh1Var.w != null) {
+            ViewParent parent = im1Var.getParent();
+            cv cvVar = fh1Var.w;
+            if (parent == cvVar) {
+                cvVar.getClass();
+                int U = RecyclerView.U(im1Var);
+                if (U != -1) {
+                    fh1Var.F.g(U);
                 }
-        }
-        return super.c();
-    }
-
-    @Override // mi6, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.P;
-        Object obj = this.Q;
-        switch (b) {
-            case 2:
-                super.onDraw(canvas);
-                ((gk2) obj).f();
-                break;
-            case 3:
-                r3c r3cVar = (r3c) obj;
-                r3cVar.b();
-                super.onDraw(canvas);
-                r3cVar.a();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+            }
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v0, types: [ah1, android.widget.TextView, java.lang.Object, mi6] */
-    /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
-    /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
-    @Override // mi6, android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        byte b = this.P;
-        Object obj = this.Q;
-        int i = 0;
-        switch (b) {
-            case 0:
-                if (charSequence != 0) {
-                    charSequence = cm.V2(charSequence.toString());
-                    int indexOf = charSequence.toString().indexOf(10);
-                    if (indexOf >= 0) {
-                        charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new bw4(j6c.j7, ((bh1) obj).e.getResourceProvider()), 0, indexOf, 33);
-                    }
-                    wqc[] wqcVarArr = (wqc[]) charSequence.getSpans(0, charSequence.length(), wqc.class);
-                    while (i < wqcVarArr.length) {
-                        charSequence.setSpan(new a51(this, (byte) 1), charSequence.getSpanStart(wqcVarArr[i]), charSequence.getSpanEnd(wqcVarArr[i]), 33);
-                        charSequence.removeSpan(wqcVarArr[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                break;
-            case 1:
-                mk1 mk1Var = (mk1) obj;
-                if (charSequence != 0) {
-                    charSequence = cm.V2(charSequence.toString());
-                    int indexOf2 = charSequence.toString().indexOf(10);
-                    if (indexOf2 >= 0) {
-                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new bw4(j6c.j7, mk1Var.getResourceProvider()), 0, indexOf2, 33);
-                    }
-                    wqc[] wqcVarArr2 = (wqc[]) charSequence.getSpans(0, charSequence.length(), wqc.class);
-                    EditTextBoldCursor editTextBoldCursor = mk1Var.x;
-                    String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : mk1Var.x.getText().toString();
-                    while (i < wqcVarArr2.length) {
-                        charSequence.setSpan(new q1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(wqcVarArr2[i]), charSequence.getSpanEnd(wqcVarArr2[i]), 33);
-                        charSequence.removeSpan(wqcVarArr2[i]);
-                        i++;
-                    }
-                }
-                super.setText(charSequence, bufferType);
-                break;
-            case 2:
-                super.setText(m14.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
-                break;
-            default:
-                super.setText(charSequence, bufferType);
-                break;
+    @Override // fm1
+    public final boolean R(im1 im1Var, float f, float f2) {
+        fh1 fh1Var = this.a.n;
+        int i = fh1.R0;
+        return fh1Var.N0(im1Var, 0.0f, 0.0f);
+    }
+
+    @Override // fm1
+    public final long a() {
+        return -this.a.n.f.id;
+    }
+
+    @Override // fm1
+    public final long c() {
+        return 0L;
+    }
+
+    @Override // fm1
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // fm1
+    public final void n(im1 im1Var) {
+        fh1 fh1Var = this.a.n;
+        fc7 messageObject = im1Var.getMessageObject();
+        if (messageObject.D == 22) {
+            fj1 fj1Var = new fj1(a());
+            fj1Var.m0 = fh1Var;
+            fh1Var.presentFragment(fj1Var);
+            return;
+        }
+        PhotoViewer.s0().U1(null, fh1Var, null);
+        TLRPC.PhotoSize y = uf4.y(messageObject.p0, 640, false, null, false);
+        if (y == null) {
+            PhotoViewer.s0().m1(messageObject, null, 0L, 0L, 0L, fh1Var.D0);
+        } else {
+            PhotoViewer.s0().l1(y.location, gu5.i(y, messageObject.k.action.photo), fh1Var.D0);
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ah1(r3c r3cVar, Context context, ji6 ji6Var, f6c f6cVar) {
-        super(context, ji6Var, f6cVar);
-        this.P = (byte) 3;
-        this.Q = r3cVar;
+    @Override // fm1
+    public final e q() {
+        return this.a.n;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ah1(UndoView undoView, Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        this.P = (byte) 4;
-        this.Q = undoView;
+    @Override // fm1
+    public final void s(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        int i;
+        fh1 fh1Var = this.a.n;
+        if (fh1Var.C0) {
+            return;
+        }
+        Object obj = fh1Var.A0.containsKey(tL_chatInviteExported.link) ? fh1Var.A0.get(tL_chatInviteExported.link) : null;
+        if (obj != null) {
+            if (obj instanceof TLRPC.TL_messages_exportedChatInvite) {
+                fh1Var.e1((TLRPC.TL_messages_exportedChatInvite) obj, fh1Var.B0);
+                return;
+            } else {
+                xu2.u(null, 2131748582, j41.b0(fh1Var), R.raw.linkbroken, 36);
+                return;
+            }
+        }
+        TLMethod_messages_getExportedChatInvite tLMethod_messages_getExportedChatInvite = new TLMethod_messages_getExportedChatInvite();
+        tLMethod_messages_getExportedChatInvite.peer = fh1Var.getMessagesController().l1(-fh1Var.f.id);
+        tLMethod_messages_getExportedChatInvite.link = tL_chatInviteExported.link;
+        fh1Var.C0 = true;
+        final boolean[] zArr = new boolean[1];
+        de deVar = new de(3, null, fh1Var.getParentActivity());
+        deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zg1
+            @Override // android.content.DialogInterface.OnCancelListener
+            public final void onCancel(DialogInterface dialogInterface) {
+                ah1.this.a.n.C0 = false;
+                zArr[0] = true;
+            }
+        });
+        deVar.r(300L);
+        int sendRequest = fh1Var.getConnectionsManager().sendRequest(tLMethod_messages_getExportedChatInvite, new fv0((Object) this, (Object) tL_chatInviteExported, (Object) zArr, (Object) deVar, (byte) 2));
+        ConnectionsManager connectionsManager = fh1Var.getConnectionsManager();
+        i = ((e) fh1Var).classGuid;
+        connectionsManager.bindRequestToGuid(sendRequest, i);
+    }
+
+    @Override // fm1
+    public final void y(long j) {
+        int i;
+        int i2;
+        fh1 fh1Var = this.a.n;
+        if (j < 0) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -j);
+            i2 = ((e) fh1Var).currentAccount;
+            if (pk7.u1(i2).C(bundle, fh1Var, null, null)) {
+                fh1Var.presentFragment(new zv1(bundle), true);
+                return;
+            }
+            return;
+        }
+        i = ((e) fh1Var).currentAccount;
+        if (j != znc.h(i).e()) {
+            Bundle k = j47.k(j, "user_id");
+            fh1Var.K0(k, j);
+            ProfileActivity profileActivity = new ProfileActivity(k, null);
+            profileActivity.L3(0);
+            fh1Var.presentFragment(profileActivity);
+        }
+    }
+
+    @Override // fm1
+    public final void A(im1 im1Var) {
+    }
+
+    @Override // fm1
+    public final void J(im1 im1Var) {
+    }
+
+    @Override // fm1
+    public final void j(im1 im1Var) {
+    }
+
+    @Override // fm1
+    public final void l(im1 im1Var, String str) {
+    }
+
+    @Override // fm1
+    public final void v(im1 im1Var, int i) {
+    }
+
+    @Override // fm1
+    public final void M(ub2 ub2Var, TLRPC.Document document, TLRPC.VideoSize videoSize) {
+    }
+
+    @Override // fm1
+    public final void Q(im1 im1Var, TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+    }
+
+    @Override // fm1
+    public final void m(im1 im1Var, int i, int i2) {
+    }
+
+    @Override // fm1
+    public final void u(im1 im1Var, TLRPC.ReactionCount reactionCount, boolean z, float f, float f2) {
     }
 }

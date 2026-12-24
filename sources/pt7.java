@@ -1,29 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pt7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rt7 b;
+    public final /* synthetic */ su7 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ pt7(rt7 rt7Var, byte b) {
+    public /* synthetic */ pt7(su7 su7Var, int i, byte b) {
         this.a = b;
-        this.b = rt7Var;
+        this.b = su7Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        nu7 nu7Var;
         byte b = this.a;
-        rt7 rt7Var = this.b;
+        int i = this.c;
+        su7 su7Var = this.b;
         switch (b) {
             case 0:
-                rt7Var.A();
+                su7Var.X1(i);
                 break;
             case 1:
-                rt7Var.a();
+                if (!su7Var.h && (nu7Var = su7Var.b[i].h) != null) {
+                    nu7Var.post(new pt7(su7Var, i, (byte) 2));
+                    break;
+                }
+                break;
+            case 2:
+                su7Var.A1(i);
+                break;
+            case 3:
+                su7Var.C1(i);
+                su7Var.A1(i);
+                su7Var.X1(i);
                 break;
             default:
-                rt7Var.p(true);
+                su7Var.C1(i);
+                su7Var.A1(i);
+                su7Var.f2();
+                su7Var.c2(i, false);
                 break;
         }
     }

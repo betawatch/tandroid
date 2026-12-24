@@ -1,13 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class fic {
-    public final byte a;
-    public byte b;
+import java.util.Set;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fic(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class fic implements eic {
+    public final Set a;
+    public final cc0 b;
+    public final iic c;
+
+    public fic(Set set, cc0 cc0Var, iic iicVar) {
+        this.a = set;
+        this.b = cc0Var;
+        this.c = iicVar;
+    }
+
+    public final hic a(String str, m64 m64Var, xfc xfcVar) {
+        Set set = this.a;
+        if (set.contains(m64Var)) {
+            return new hic(this.b, str, m64Var, xfcVar, this.c);
+        }
+        throw new IllegalArgumentException(String.format("%s is not supported byt this factory. Supported encodings are: %s.", m64Var, set));
     }
 }

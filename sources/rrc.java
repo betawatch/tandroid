@@ -1,85 +1,44 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLParseException;
-import org.telegram.tgnet.tl.TL_update;
+import android.graphics.Point;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class rrc extends TLObject {
-    public final boolean a;
-    public final long b;
-    public final long c;
-    public final int d;
-    public final String e;
-    public final String f;
-    public final /* synthetic */ src i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class rrc implements View.OnLayoutChangeListener {
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ on9 c;
 
-    public rrc(src srcVar, NativeByteBuffer nativeByteBuffer) {
-        this.i = srcVar;
-        int readInt32 = nativeByteBuffer.readInt32(true);
-        if (readInt32 == 2058772876) {
-            this.b = nativeByteBuffer.readInt64(true);
-            this.d = nativeByteBuffer.readInt32(true);
-            this.e = nativeByteBuffer.readString(true);
-            this.f = nativeByteBuffer.readString(true);
+    public rrc(on9 on9Var, View view) {
+        this.c = on9Var;
+        l1b l1bVar = new l1b((Object) view, (ro4) l1b.p, 0.0f);
+        on9Var.c = l1bVar;
+        l1bVar.m.a(1.0f);
+        ((l1b) on9Var.c).m.b(350.0f);
+    }
+
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        Point point = bm.q;
+        boolean z = point.x > point.y;
+        Boolean bool = this.a;
+        if (bool == null || bool.booleanValue() != z) {
+            this.a = Boolean.valueOf(z);
+            this.b = true;
+        }
+        if (i6 == 0 || i6 == i2 || this.b) {
+            this.b = false;
             return;
         }
-        if (readInt32 != 2058772877) {
-            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+        on9 on9Var = this.c;
+        ((l1b) on9Var.c).d();
+        if (view.getVisibility() != 0) {
+            view.setTranslationY(0.0f);
             return;
         }
-        this.c = nativeByteBuffer.readInt64(true);
-        this.d = nativeByteBuffer.readInt32(true);
-        this.e = nativeByteBuffer.readString(true);
-        this.f = nativeByteBuffer.readString(true);
-    }
-
-    public final long a() {
-        return (ep7.s1(this.i.a).q4.s3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
-    }
-
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.a;
-        String str = this.f;
-        String str2 = this.e;
-        int i = this.d;
-        if (z) {
-            outputSerializedData.writeInt32(2058772877);
-            outputSerializedData.writeInt64(this.c);
-            outputSerializedData.writeInt32(i);
-            outputSerializedData.writeString(str2);
-            outputSerializedData.writeString(str);
-            return;
-        }
-        outputSerializedData.writeInt32(2058772876);
-        outputSerializedData.writeInt64(this.b);
-        outputSerializedData.writeInt32(i);
-        outputSerializedData.writeString(str2);
-        outputSerializedData.writeString(str);
-    }
-
-    public rrc(src srcVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
-        this.i = srcVar;
-        this.b = tL_updateNewAuthorization.hash;
-        this.d = tL_updateNewAuthorization.date;
-        this.e = tL_updateNewAuthorization.device;
-        this.f = tL_updateNewAuthorization.location;
-    }
-
-    public rrc(src srcVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
-        this.i = srcVar;
-        this.a = true;
-        long j = tL_updateNewBotConnection.bot_id;
-        this.c = j;
-        this.b = j;
-        this.d = tL_updateNewBotConnection.date;
-        this.e = tL_updateNewBotConnection.device;
-        this.f = tL_updateNewBotConnection.location;
+        ((l1b) on9Var.c).m.i = 0.0d;
+        view.setTranslationY((i6 - i2) + 0.0f);
+        ((l1b) on9Var.c).h();
     }
 }

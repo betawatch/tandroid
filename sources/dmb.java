@@ -1,190 +1,162 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class dmb extends FrameLayout {
-    public int a;
-    public final RectF b;
-    public boolean c;
-    public Boolean d;
-    public final /* synthetic */ lmb e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public abstract class dmb extends View {
+    public static final /* synthetic */ int a = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dmb(lmb lmbVar, Context context) {
-        super(context);
-        this.e = lmbVar;
-        this.b = new RectF();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        float f;
-        lmb lmbVar = this.e;
-        int M = cm.M(6.0f) + (lmbVar.X1 - lmbVar.u0);
-        int M2 = (lmbVar.X1 - lmbVar.u0) - cm.M(13.0f);
-        int i2 = cm.m;
-        int i3 = M2 + i2;
-        int i4 = M + i2;
-        if (this.c) {
-            int i5 = lmbVar.u0;
-            int i6 = i2 << 1;
-            if (i3 + i5 < i6) {
-                i3 -= Math.min(i2, (i6 - i3) - i5);
-                f = 1.0f - Math.min(1.0f, (r3 << 1) / cm.m);
+    public static void a(int i, hkb hkbVar) {
+        zlb zlbVar;
+        if (hkbVar != null) {
+            try {
+                String string = pk7.u1(i).a4.getString("story_privacy2", null);
+                if (string == null) {
+                    zlbVar = new zlb();
+                } else {
+                    SerializedData serializedData = new SerializedData(Utilities.v(string));
+                    zlbVar = b(serializedData);
+                    serializedData.cleanup();
+                    if (zlbVar.f.isEmpty() && zlbVar.b.isEmpty()) {
+                        zlbVar = new zlb();
+                    } else {
+                        HashSet hashSet = new HashSet();
+                        hashSet.addAll(zlbVar.c);
+                        Iterator it = zlbVar.d.values().iterator();
+                        while (it.hasNext()) {
+                            hashSet.addAll((ArrayList) it.next());
+                        }
+                        if (!hashSet.isEmpty()) {
+                            en7 a0 = en7.a0(i);
+                            a0.a.b(new b29((Object) a0, (Object) hashSet, i, (byte) 23));
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                zf4.g(e, true);
+                zlbVar = new zlb();
+            }
+            hkbVar.E0 = zlbVar;
+            hkbVar.F0.clear();
+            hkbVar.F0.addAll(hkbVar.E0.b);
+            if (znc.h(i).p()) {
+                hkbVar.I0 = pk7.u1(i).a4.getInt("story_period", 86400);
             } else {
-                f = 1.0f;
+                hkbVar.I0 = 86400;
             }
-            int i7 = lmbVar.u0;
-            int i8 = i3 + i7;
-            int i9 = cm.m;
-            i = i8 < i9 ? Math.min(i9, (i9 - i3) - i7) : 0;
-        } else {
-            i = 0;
-            f = 1.0f;
-        }
-        lmbVar.t0.setBounds(0, i3, getMeasuredWidth(), getMeasuredHeight());
-        lmbVar.t0.draw(canvas);
-        RectF rectF = this.b;
-        if (f != 1.0f) {
-            j6c.q0.setColor(j6c.u0(j6c.b5, lmbVar.K0));
-            rectF.set(lmbVar.v0, lmbVar.u0 + i3, getMeasuredWidth() - lmbVar.v0, cm.M(24.0f) + lmbVar.u0 + i3);
-            canvas.drawRoundRect(rectF, cm.M(12.0f) * f, cm.M(12.0f) * f, j6c.q0);
-        }
-        int M3 = cm.M(36.0f);
-        rectF.set((getMeasuredWidth() - M3) / 2, i4, (getMeasuredWidth() + M3) / 2, cm.M(4.0f) + i4);
-        j6c.q0.setColor(j6c.u0(j6c.rj, lmbVar.K0));
-        j6c.q0.setAlpha((int) (Math.max(0.0f, Math.min(1.0f, (i4 - cm.m) / cm.M(16.0f))) * r1.getAlpha()));
-        canvas.drawRoundRect(rectF, cm.M(2.0f), cm.M(2.0f), j6c.q0);
-        boolean z = i > cm.m / 2;
-        Boolean bool = this.d;
-        if (bool == null || bool.booleanValue() != z) {
-            boolean z2 = cm.B(j6c.u0(j6c.b5, lmbVar.K0)) > 0.721f;
-            boolean z3 = cm.B(j6c.s(j6c.u0(j6c.m8, lmbVar.K0), 855638016)) > 0.721f;
-            this.d = Boolean.valueOf(z);
-            if (!z) {
-                z2 = z3;
-            }
-            cm.q3(lmbVar.getWindow(), z2);
-        }
-        if (i > 0) {
-            j6c.q0.setColor(j6c.u0(j6c.b5, lmbVar.K0));
-            canvas.drawRect(lmbVar.v0, cm.m - i, getMeasuredWidth() - lmbVar.v0, cm.m, j6c.q0);
         }
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            lmb lmbVar = this.e;
-            if (lmbVar.X1 != 0 && motionEvent.getY() < lmbVar.X1) {
-                lmbVar.dismiss();
-                return true;
-            }
+    public static zlb b(SerializedData serializedData) {
+        boolean z = true;
+        int readInt32 = serializedData.readInt32(true);
+        if (serializedData.readInt32(true) != 481674261) {
+            nm4.j("wrong Vector magic in TL_StoryPrivacy");
+            return null;
         }
-        return super.onInterceptTouchEvent(motionEvent);
+        int readInt322 = serializedData.readInt32(true);
+        ArrayList arrayList = new ArrayList(readInt322);
+        for (int i = 0; i < readInt322; i++) {
+            arrayList.add(TLRPC.InputUser.TLdeserialize(serializedData, serializedData.readInt32(true), true));
+        }
+        if (serializedData.readInt32(true) != 481674261) {
+            nm4.j("wrong Vector magic in TL_StoryPrivacy (2)");
+            return null;
+        }
+        int readInt323 = serializedData.readInt32(true);
+        ArrayList arrayList2 = new ArrayList(readInt323);
+        for (int i2 = 0; i2 < readInt323; i2++) {
+            arrayList2.add(Long.valueOf(serializedData.readInt64(true)));
+        }
+        if (serializedData.readInt32(true) != 481674261) {
+            nm4.j("wrong Vector magic in TL_StoryPrivacy (3)");
+            return null;
+        }
+        int readInt324 = serializedData.readInt32(true);
+        HashMap hashMap = new HashMap();
+        int i3 = 0;
+        while (i3 < readInt324) {
+            long readInt64 = serializedData.readInt64(z);
+            if (serializedData.readInt32(z) != 481674261) {
+                nm4.j("wrong Vector magic in TL_StoryPrivacy (4)");
+                return null;
+            }
+            int readInt325 = serializedData.readInt32(z);
+            ArrayList arrayList3 = new ArrayList(readInt325);
+            int i4 = 0;
+            while (i4 < readInt325) {
+                arrayList3.add(Long.valueOf(serializedData.readInt64(z)));
+                i4++;
+                z = true;
+            }
+            hashMap.put(Long.valueOf(readInt64), arrayList3);
+            i3++;
+            z = true;
+        }
+        HashSet hashSet = new HashSet();
+        hashSet.addAll(arrayList2);
+        Iterator it = hashMap.values().iterator();
+        while (it.hasNext()) {
+            hashSet.addAll((ArrayList) it.next());
+        }
+        zlb zlbVar = new zlb(readInt32, arrayList, 0);
+        ArrayList arrayList4 = zlbVar.c;
+        arrayList4.clear();
+        arrayList4.addAll(arrayList2);
+        HashMap hashMap2 = zlbVar.d;
+        hashMap2.clear();
+        hashMap2.putAll(hashMap);
+        return zlbVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = this.a;
-        int i6 = i3 - i;
-        lmb lmbVar = this.e;
-        if (i5 != i6) {
-            this.a = i6;
-            hmb hmbVar = lmbVar.m1;
-            if (hmbVar != null && lmbVar.P1 != null) {
-                hmbVar.f();
+    public static void c(SerializedData serializedData, zlb zlbVar) {
+        int i = zlbVar.a;
+        HashMap hashMap = zlbVar.d;
+        ArrayList arrayList = zlbVar.c;
+        serializedData.writeInt32(i);
+        serializedData.writeInt32(Vector.constructor);
+        ArrayList arrayList2 = zlbVar.e;
+        serializedData.writeInt32(arrayList2.size());
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            ((TLRPC.InputUser) obj).serializeToStream(serializedData);
+        }
+        serializedData.writeInt32(Vector.constructor);
+        serializedData.writeInt32(arrayList.size());
+        int size2 = arrayList.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList.get(i3);
+            i3++;
+            serializedData.writeInt64(((Long) obj2).longValue());
+        }
+        serializedData.writeInt32(Vector.constructor);
+        serializedData.writeInt32(hashMap.size());
+        for (Map.Entry entry : hashMap.entrySet()) {
+            serializedData.writeInt64(((Long) entry.getKey()).longValue());
+            serializedData.writeInt32(Vector.constructor);
+            serializedData.writeInt32(((ArrayList) entry.getValue()).size());
+            ArrayList arrayList3 = (ArrayList) entry.getValue();
+            int size3 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList3.get(i4);
+                i4++;
+                serializedData.writeInt64(((Long) obj3).longValue());
             }
         }
-        super.onLayout(z, i, i2, i3, i4);
-        lmbVar.P0();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int max;
-        int i3;
-        int i4;
-        int size = View.MeasureSpec.getSize(i2);
-        lmb lmbVar = this.e;
-        ArrayList arrayList = lmbVar.Q1;
-        lmbVar.Z1 = true;
-        int i5 = lmbVar.v0;
-        setPadding(i5, cm.m, i5, 0);
-        lmbVar.Z1 = false;
-        if (lmbVar.F0()) {
-            int measuredWidth = lmbVar.l1.getMeasuredWidth();
-            if (measuredWidth == 0) {
-                measuredWidth = cm.q.x;
-            }
-            lmbVar.m1.d = Math.max(1, measuredWidth / cm.M(cm.R1() ? 60.0f : 45.0f));
-            int size2 = (View.MeasureSpec.getSize(i) - cm.M(36.0f)) / lmbVar.m1.d;
-            lmbVar.H1 = size2;
-            lmbVar.I1 = size2;
-        } else {
-            lmbVar.m1.d = 5;
-            lmbVar.H1 = (View.MeasureSpec.getSize(i) - cm.M(36.0f)) / lmbVar.m1.d;
-            lmbVar.I1 = cm.M(82.0f);
-        }
-        float f = lmbVar.m1.d;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) lmbVar.l1.getLayoutParams();
-        if (arrayList != null) {
-            i4 = (Math.max(3, (int) Math.ceil(arrayList.size() / f)) * lmbVar.I1) + cm.M(48.0f) + marginLayoutParams.bottomMargin + lmbVar.u0 + cm.m;
-        } else {
-            if (lmbVar.P1 != null) {
-                i3 = (lmbVar.m1.n * lmbVar.I1) + (lmbVar.P1.size() * cm.M(60.0f)) + cm.M(8.0f) + marginLayoutParams.bottomMargin + lmbVar.u0;
-                max = cm.M(24.0f);
-            } else {
-                max = (Math.max(lmbVar.F0() ? 2 : 3, lmbVar.L1 != null ? (int) Math.ceil(r4.documents.size() / f) : 0) * lmbVar.I1) + cm.M(48.0f) + marginLayoutParams.bottomMargin + lmbVar.u0;
-                i3 = cm.m;
-            }
-            i4 = i3 + max;
-        }
-        if (lmbVar.F0()) {
-            i4 = (int) ((lmbVar.I1 * 0.15f) + i4);
-        }
-        float f2 = size / 5.0f;
-        int i6 = ((double) i4) < ((double) f2) * 3.2d ? 0 : (int) (f2 * 2.0f);
-        if (i6 != 0 && i4 < size) {
-            i6 -= size - i4;
-        }
-        if (i6 == 0) {
-            i6 = lmbVar.u0;
-        }
-        if (lmbVar.P1 != null) {
-            i6 += cm.M(8.0f);
-        }
-        if (lmbVar.l1.getPaddingTop() != i6) {
-            lmbVar.Z1 = true;
-            lmbVar.l1.setPadding(cm.M(10.0f), i6, cm.M(10.0f), cm.M(8.0f));
-            lmbVar.D1.setPadding(0, i6, 0, 0);
-            lmbVar.Z1 = false;
-        }
-        this.c = i4 >= size;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(i4, size), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.e.L && super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.e.Z1) {
-            return;
-        }
-        super.requestLayout();
     }
 }

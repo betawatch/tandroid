@@ -1,13 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class nvb {
-    public final String a;
-    public final String b;
+import android.graphics.Paint;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public nvb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public interface nvb {
+    gvb c(TL_iv.pageTableCell pagetablecell, int i);
+
+    Paint getHeaderPaint();
+
+    Paint getLinePaint();
+
+    Paint getStripPaint();
+
+    void k(gvb gvbVar, int i);
 }

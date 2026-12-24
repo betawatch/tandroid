@@ -1,32 +1,50 @@
 // default package
 
-import java.util.List;
+import java.util.ArrayList;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class w87 {
-    public final uz5 a;
-    public final int b;
-    public final long c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class w87 implements Comparator {
+    public final /* synthetic */ kp6 a;
+    public final /* synthetic */ ArrayList b;
 
-    public w87(List list, int i, long j) {
-        this.a = uz5.q(list);
-        this.b = i;
-        this.c = j;
+    public w87(kp6 kp6Var, ArrayList arrayList) {
+        this.a = kp6Var;
+        this.b = arrayList;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        TLObject tLObject = (TLObject) obj;
+        TLObject tLObject2 = (TLObject) obj2;
+        long j = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : -((TLRPC.Chat) tLObject).id;
+        long j2 = tLObject2 instanceof TLRPC.User ? ((TLRPC.User) tLObject2).id : -((TLRPC.Chat) tLObject2).id;
+        kp6 kp6Var = this.a;
+        if (kp6Var.h(j) >= 0 && kp6Var.h(j2) >= 0) {
+            return 0;
         }
-        if (!(obj instanceof w87)) {
-            return false;
+        if (kp6Var.h(j) < 0) {
+            if (kp6Var.h(j2) >= 0) {
+                return 1;
+            }
+            Long valueOf = Long.valueOf(j);
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(valueOf);
+            int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
+            if (indexOf == -1) {
+                return indexOf2 != -1 ? 1 : 0;
+            }
+            if (indexOf2 != -1) {
+                if (indexOf >= indexOf2) {
+                    return indexOf == indexOf2 ? 0 : 1;
+                }
+            } else if (indexOf2 != -1) {
+                return 0;
+            }
         }
-        w87 w87Var = (w87) obj;
-        return this.a.equals(w87Var.a) && this.b == w87Var.b && this.c == w87Var.c;
-    }
-
-    public final int hashCode() {
-        return tef.b(this.c) + (((this.a.hashCode() * 31) + this.b) * 31);
+        return -1;
     }
 }

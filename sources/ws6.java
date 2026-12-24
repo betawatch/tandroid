@@ -1,80 +1,195 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ws6 extends vq6 {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ r4b f;
+public final class ws6 extends t4e {
+    public int a;
+    public final TL_iv.PageBlock b;
+    public TL_iv.textConcat c = new TL_iv.textConcat();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ws6(ys6 ys6Var, Context context, byte b) {
-        super(ys6Var.y0, context);
-        this.e = b;
-        switch (b) {
-            case 1:
-                this.f = ys6Var;
-                super(ys6Var.y0, context);
-                break;
-            default:
-                this.f = ys6Var;
-                break;
+    public ws6(TL_iv.PageBlock pageBlock) {
+        this.b = pageBlock;
+    }
+
+    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
+        return textconcat.texts.isEmpty() ? new TL_iv.textEmpty() : textconcat.texts.size() == 1 ? textconcat.texts.get(0) : textconcat;
+    }
+
+    @Override // t4e
+    public final void a(sl0 sl0Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(sl0Var);
+        } finally {
+            this.a--;
         }
     }
 
-    @Override // vq6
-    public final boolean a() {
-        byte b = this.e;
-        r4b r4bVar = this.f;
-        switch (b) {
-            case 0:
-                return ((ys6) r4bVar).o0;
-            case 1:
-                return ((ys6) r4bVar).o0;
-            default:
-                return ((ur6) r4bVar).Q;
+    @Override // t4e
+    public final void b(m21 m21Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(m21Var);
+        } finally {
+            this.a--;
         }
     }
 
-    @Override // vq6
-    public final boolean b() {
-        byte b = this.e;
-        r4b r4bVar = this.f;
-        switch (b) {
-            case 0:
-                if (getVisibility() == 0) {
-                    ys6 ys6Var = (ys6) r4bVar;
-                    if (ys6Var.e0 <= 0 || ys6Var.a0 == null) {
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                ys6 ys6Var2 = (ys6) r4bVar;
-                if (isClickable() && getVisibility() == 0 && !ys6Var2.j0) {
-                    ws6 ws6Var = ys6Var2.w;
-                    if ((ws6Var == null || ws6Var.getVisibility() == 8) && !ys6Var2.o0) {
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (getVisibility() == 0) {
-                    ur6 ur6Var = (ur6) r4bVar;
-                    if (ur6Var.T <= 0 || ur6Var.R == null) {
-                        break;
-                    }
-                }
-                break;
-        }
-        return true;
+    @Override // t4e
+    public final void c(im2 im2Var) {
+        TL_iv.textFixed textfixed = new TL_iv.textFixed();
+        textfixed.text = zs6.l(im2Var.h);
+        w(textfixed);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ws6(ur6 ur6Var, Context context) {
-        super(ur6Var.e0, context);
-        this.e = (byte) 2;
-        this.f = ur6Var;
+    @Override // t4e
+    public final void d(w73 w73Var) {
+        if (w73Var instanceof bpb) {
+            TL_iv.textStrike textstrike = new TL_iv.textStrike();
+            textstrike.text = y(w73Var);
+            w(textstrike);
+        } else if (w73Var instanceof x16) {
+            w(zs6.h(((x16) w73Var).g));
+        } else {
+            v(w73Var);
+        }
+    }
+
+    @Override // t4e
+    public final void e(o54 o54Var) {
+        TL_iv.textItalic textitalic = new TL_iv.textItalic();
+        textitalic.text = y(o54Var);
+        w(textitalic);
+    }
+
+    @Override // t4e
+    public final void i(bt5 bt5Var) {
+        w(y(bt5Var));
+    }
+
+    @Override // t4e
+    public final void k(he6 he6Var) {
+        if (!(he6Var instanceof u16)) {
+            v(he6Var);
+            return;
+        }
+        if (!this.c.texts.isEmpty()) {
+            w(zs6.l("\n"));
+        }
+        w(zs6.h(((u16) he6Var).g));
+        w(zs6.l("\n"));
+    }
+
+    @Override // t4e
+    public final void l(oe6 oe6Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(oe6Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // t4e
+    public final void m(g48 g48Var) {
+        int i = this.a;
+        if (i >= 64) {
+            return;
+        }
+        this.a = i + 1;
+        try {
+            v(g48Var);
+        } finally {
+            this.a--;
+        }
+    }
+
+    @Override // t4e
+    public final void n(i88 i88Var) {
+        if (!this.c.texts.isEmpty()) {
+            w(zs6.l("\n\n"));
+        }
+        v(i88Var);
+    }
+
+    @Override // t4e
+    public final void o(exb exbVar) {
+        w(zs6.l(exbVar.g));
+    }
+
+    @Override // t4e
+    public final void q(im2 im2Var) {
+        w(zs6.l(im2Var.h));
+    }
+
+    @Override // t4e
+    public final void r(o54 o54Var) {
+        w(zs6.l("\n"));
+    }
+
+    @Override // t4e
+    public final void s(bt5 bt5Var) {
+        String str = bt5Var.h;
+        if (str == null) {
+            str = "";
+        }
+        String trim = str.trim();
+        if (trim.startsWith("mailto:")) {
+            TL_iv.RichText textemail = new TL_iv.textEmail();
+            textemail.text = y(bt5Var);
+            textemail.email = trim.substring(7);
+            w(textemail);
+            return;
+        }
+        if (trim.startsWith("tel:")) {
+            TL_iv.textPhone textphone = new TL_iv.textPhone();
+            textphone.text = y(bt5Var);
+            textphone.phone = trim.substring(4);
+            w(textphone);
+            return;
+        }
+        TL_iv.RichText texturl = new TL_iv.textUrl();
+        texturl.text = y(bt5Var);
+        texturl.url = trim;
+        w(texturl);
+    }
+
+    @Override // t4e
+    public final void t(o54 o54Var) {
+        w(zs6.l(this.b instanceof TL_iv.pageBlockBlockquote ? "\n" : " "));
+    }
+
+    @Override // t4e
+    public final void u(o54 o54Var) {
+        TL_iv.textBold textbold = new TL_iv.textBold();
+        textbold.text = y(o54Var);
+        w(textbold);
+    }
+
+    public final void w(TL_iv.RichText richText) {
+        this.c.texts.add(richText);
+    }
+
+    public final TL_iv.RichText y(jq6 jq6Var) {
+        TL_iv.textConcat textconcat = this.c;
+        this.c = new TL_iv.textConcat();
+        v(jq6Var);
+        TL_iv.RichText x = x(this.c);
+        this.c = textconcat;
+        return x;
     }
 }

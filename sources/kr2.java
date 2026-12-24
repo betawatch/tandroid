@@ -1,38 +1,86 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kr2 implements wvc, xvc, i68, jr7 {
-    public final /* synthetic */ nr2 a;
-
-    public /* synthetic */ kr2(nr2 nr2Var) {
-        this.a = nr2Var;
+public final class kr2 extends xkc {
+    static {
+        xkc.h(new kr2());
     }
 
-    @Override // i68
-    public final cod J0(View view, cod codVar) {
-        u16 f = codVar.a.f(519);
-        this.a.e.setPadding(0, f.b, 0, f.d);
-        return cod.b;
+    public static ykc i(uj7 uj7Var, ei3 ei3Var) {
+        TLRPC.User user = uj7Var.c;
+        if (user != null) {
+            ykc M = ykc.M(kr2.class);
+            long j = user.id;
+            M.C = j;
+            M.d = (int) (j ^ (j >>> 32));
+            M.H = user;
+            M.I = ei3Var;
+            return M;
+        }
+        TLRPC.Chat chat = uj7Var.b;
+        ykc M2 = ykc.M(kr2.class);
+        long j2 = chat != null ? -chat.id : 0L;
+        M2.C = j2;
+        M2.d = (int) (j2 ^ (j2 >>> 32));
+        M2.H = chat;
+        M2.I = ei3Var;
+        return M2;
     }
 
-    @Override // xvc
-    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
-        return Boolean.valueOf(this.a.k0(zqcVar, view));
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        ii3 ii3Var = (ii3) view;
+        ii3Var.setDialogCellDelegate((ei3) ykcVar.I);
+        Object obj = ykcVar.H;
+        if (obj instanceof TLRPC.Chat) {
+            TLRPC.Chat chat = (TLRPC.Chat) obj;
+            ii3Var.Q0 = bf2.e0(znc.t0, chat);
+            TLRPC.Dialog S0 = pk7.u1(znc.t0).S0(-chat.id);
+            ii3Var.P0 = S0 == null;
+            if (S0 != null) {
+                ii3Var.setCustomMessageWithoutRebuild(null);
+                ii3Var.d0(S0, 0, 0);
+                return;
+            } else {
+                ii3Var.setCustomMessageWithoutRebuild(wi6.G(chat.participants_count, "Members", new Object[0]));
+                ii3Var.c0(-chat.id, null, 0, false, false);
+                return;
+            }
+        }
+        if (obj instanceof TLRPC.User) {
+            TLRPC.User user = (TLRPC.User) obj;
+            ii3Var.Q0 = bf2.f0(znc.t0, user);
+            TLRPC.Dialog S02 = pk7.u1(znc.t0).S0(user.id);
+            ii3Var.P0 = S02 == null;
+            if (S02 != null) {
+                ii3Var.setCustomMessageWithoutRebuild(null);
+                ii3Var.d0(S02, 0, 0);
+            } else {
+                ii3Var.setCustomMessageWithoutRebuild(wi6.M0(2131753143, null));
+                ii3Var.c0(user.id, null, 0, false, false);
+            }
+        }
     }
 
-    @Override // wvc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.j0((zqc) obj);
+    @Override // xkc
+    public final boolean c(ykc ykcVar, ykc ykcVar2) {
+        return ykcVar.d == ykcVar2.d;
     }
 
-    @Override // jr7
-    public final void m(boolean z) {
-        nr2 nr2Var = this.a;
-        nr2Var.finishFragment();
-        nr2Var.getNotificationCenter().k(v18.L2, Long.valueOf(-nr2Var.c), null, nr2Var.M, Boolean.valueOf(z));
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        ii3 ii3Var = new ii3(null, context, false, i, k0cVar);
+        ii3Var.O0 = true;
+        return ii3Var;
+    }
+
+    @Override // xkc
+    public final boolean e(ykc ykcVar, ykc ykcVar2) {
+        return ykcVar.d == ykcVar2.d;
     }
 }

@@ -1,53 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class g4c implements nn7 {
+    public final long a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class g4c extends FrameLayout {
-    public final ImageView a;
-    public final t3b b;
-    public final f6c c;
-    public boolean d;
-
-    public g4c(Context context, f6c f6cVar) {
-        super(context);
-        this.c = f6cVar;
-        t3b t3bVar = new t3b(context);
-        this.b = t3bVar;
-        m7c.W(t3bVar, j6c.d5, f6cVar);
-        t3bVar.setTextSize(16);
-        t3bVar.setGravity(19);
-        addView(t3bVar, zdf.d(-1, 48.0f, 16, 22.0f, 0.0f, 56.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        m7c.s(imageView, j6c.w6, f6cVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, zdf.d(24, 24.0f, 8388629, 0.0f, 0.0f, 16.0f, 0.0f));
-        int i = j6c.b5;
-        int i2 = b6c.a;
-        int v0 = j6c.v0(null, i, false);
-        setBackground(b6c.d(v0, b6c.b(v0), new float[0]));
+    public g4c(long j) {
+        this.a = j;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            f6c f6cVar = this.c;
-            Paint c = f6cVar != null ? f6cVar.c("paintDivider") : null;
-            if (c == null) {
-                c = j6c.h0;
-            }
-            canvas.drawLine(cm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, c);
+    @Override // nn7
+    public final is4 a() {
+        return null;
+    }
+
+    @Override // nn7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return obj != null && g4c.class == obj.getClass() && this.a == ((g4c) obj).a;
     }
 
-    public void setDivider(boolean z) {
-        this.d = z;
+    public final int hashCode() {
+        return l7f.b(this.a) + 527;
+    }
+
+    public final String toString() {
+        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
+    }
+
+    @Override // nn7
+    public final void b(v07 v07Var) {
     }
 }

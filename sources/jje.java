@@ -1,55 +1,34 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import java.io.PrintStream;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class jje extends kpd {
-    public final n1e Z() {
-        n1e n1eVar;
-        Parcel Q = Q(R(), 4);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            n1eVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate");
-            n1eVar = queryLocalInterface instanceof n1e ? (n1e) queryLocalInterface : new n1e(readStrongBinder, "com.google.android.gms.maps.internal.ICameraUpdateFactoryDelegate", (byte) 6);
-        }
-        Q.recycle();
-        return n1eVar;
-    }
+public abstract class jje {
+    public static final clf a;
 
-    public final kmf a0(l58 l58Var) {
-        kmf kmfVar;
-        Parcel R = R();
-        u6e.c(R, l58Var);
-        R.writeInt(0);
-        Parcel Q = Q(R, 3);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        if (readStrongBinder == null) {
-            kmfVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IMapViewDelegate");
-            kmfVar = queryLocalInterface instanceof kmf ? (kmf) queryLocalInterface : new kmf(readStrongBinder, "com.google.android.gms.maps.internal.IMapViewDelegate", (byte) 6);
+    static {
+        clf djeVar;
+        Integer num = null;
+        try {
+            try {
+                num = (Integer) Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+            } catch (Exception e) {
+                System.err.println("Failed to retrieve value from android.os.Build$VERSION.SDK_INT due to the following exception.");
+                e.printStackTrace(System.err);
+            }
+            djeVar = (num == null || num.intValue() < 19) ? !Boolean.getBoolean("com.google.devtools.build.android.desugar.runtime.twr_disable_mimic") ? new zje() : new dje((byte) 0) : new dje((byte) 1);
+        } catch (Throwable th) {
+            PrintStream printStream = System.err;
+            String name = dje.class.getName();
+            StringBuilder sb = new StringBuilder(name.length() + xw7.Q1);
+            sb.append("An error has occurred when initializing the try-with-resources desuguring strategy. The default strategy ");
+            sb.append(name);
+            sb.append("will be used. The error is: ");
+            printStream.println(sb.toString());
+            th.printStackTrace(System.err);
+            djeVar = new dje((byte) 0);
         }
-        Q.recycle();
-        return kmfVar;
-    }
-
-    public final q7f b0() {
-        q7f zveVar;
-        Parcel Q = Q(R(), 5);
-        IBinder readStrongBinder = Q.readStrongBinder();
-        int i = c2f.b;
-        if (readStrongBinder == null) {
-            zveVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate");
-            zveVar = queryLocalInterface instanceof q7f ? (q7f) queryLocalInterface : new zve(readStrongBinder, "com.google.android.gms.maps.model.internal.IBitmapDescriptorFactoryDelegate", (byte) 6);
-        }
-        Q.recycle();
-        return zveVar;
+        a = djeVar;
     }
 }

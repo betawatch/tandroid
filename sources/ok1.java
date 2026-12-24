@@ -1,377 +1,492 @@
 // default package
 
-import android.util.Log;
-import java.util.List;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_payments_getStarsTransactions;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ok1 extends gyb implements l05 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ok1 extends LinearLayout {
+    public static final /* synthetic */ int E = 0;
+    public final int a;
+    public final kk1 b;
+    public final nk1 c;
+    public final kd d;
+    public final FrameLayout e;
+    public final long f;
+    public final wj1 h;
+    public String n;
+    public final ArrayList r;
+    public final ArrayList s;
+    public String w;
+    public final boolean[] x;
+    public final /* synthetic */ sk1 y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ok1(Object obj, Object obj2, v03 v03Var, byte b) {
-        super(2, v03Var);
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-    }
-
-    @Override // jh0
-    public final v03 create(Object obj, v03 v03Var) {
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                ok1 ok1Var = new ok1((pk1) obj2, v03Var, (byte) 0);
-                ok1Var.c = obj;
-                return ok1Var;
-            case 1:
-                ok1 ok1Var2 = new ok1((pk1) obj2, v03Var, (byte) 1);
-                ok1Var2.c = obj;
-                return ok1Var2;
-            case 2:
-                ok1 ok1Var3 = new ok1((kla) obj2, v03Var, (byte) 2);
-                ok1Var3.c = obj;
-                return ok1Var3;
-            case 3:
-                ok1 ok1Var4 = new ok1((List) obj2, v03Var, (byte) 3);
-                ok1Var4.c = obj;
-                return ok1Var4;
-            case 4:
-                return new ok1((l05) this.c, (la3) obj2, v03Var, (byte) 4);
-            case 5:
-                ok1 ok1Var5 = new ok1((pc3) obj2, v03Var, (byte) 5);
-                ok1Var5.c = obj;
-                return ok1Var5;
-            case 6:
-                return new ok1((v66) this.c, (xz4) obj2, v03Var, (byte) 6);
-            case 7:
-                ok1 ok1Var6 = new ok1((yp9) obj2, v03Var, (byte) 7);
-                ok1Var6.c = obj;
-                return ok1Var6;
-            default:
-                ok1 ok1Var7 = new ok1((eu4) obj2, v03Var, (byte) 8);
-                ok1Var7.c = obj;
-                return ok1Var7;
+    public ok1(sk1 sk1Var, Activity activity, int i, long j, int i2, wj1 wj1Var, k0c k0cVar) {
+        super(activity);
+        this.y = sk1Var;
+        this.n = "";
+        this.r = new ArrayList();
+        this.s = new ArrayList();
+        this.w = "";
+        this.x = new boolean[]{false, false};
+        this.a = i;
+        this.f = j;
+        this.h = wj1Var;
+        setOrientation(1);
+        setClipChildren(false);
+        setClipToPadding(false);
+        kk1 kk1Var = new kk1(this, activity, k0cVar, sk1Var);
+        this.b = kk1Var;
+        nk1 nk1Var = new nk1(this, activity, i, j, i2, k0cVar);
+        this.c = nk1Var;
+        kk1Var.setAdapter(nk1Var);
+        nwc n = kk1Var.n(-2, true);
+        x45 x45Var = sk1Var.d1;
+        if (x45Var != null) {
+            x45Var.c(kk1Var);
         }
+        kd kdVar = new kd((byte) 8, activity, this);
+        this.d = kdVar;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.e = frameLayout;
+        frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+        n.setWrapContent(true);
+        frameLayout.addView(n, n6f.e(-2, 48, 48));
+        kdVar.addView(frameLayout, n6f.e(-2, -2, 49));
+        addView(kk1Var, n6f.o(-1, -1));
+        c(1);
+        c(0);
     }
 
-    @Override // l05
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        fsc fscVar = fsc.a;
-        switch (b) {
-            case 0:
-                return ((ok1) create((i49) obj, (v03) obj2)).invokeSuspend(fscVar);
-            case 1:
-                return ((ok1) create((eu4) obj, (v03) obj2)).invokeSuspend(fscVar);
-            case 2:
-                return ((ok1) create((q13) obj, (v03) obj2)).invokeSuspend(fscVar);
-            case 3:
-                return ((ok1) create((sb3) obj, (v03) obj2)).invokeSuspend(fscVar);
-            case 4:
-                return ((ok1) create((q13) obj, (v03) obj2)).invokeSuspend(fscVar);
-            case 5:
-                return ((ok1) create((if7) obj, (v03) obj2)).invokeSuspend(fscVar);
-            case 6:
-                return ((ok1) create((q13) obj, (v03) obj2)).invokeSuspend(fscVar);
-            case 7:
-                return ((ok1) create((JSONObject) obj, (v03) obj2)).invokeSuspend(fscVar);
-            default:
-                return ((ok1) create(obj, (v03) obj2)).invokeSuspend(fscVar);
+    public final boolean a() {
+        return (this.r.isEmpty() && this.s.isEmpty()) ? false : true;
+    }
+
+    public final boolean b(int i) {
+        boolean isEmpty;
+        if (i == 1) {
+            isEmpty = this.r.isEmpty();
+        } else {
+            if (i != 0) {
+                return false;
+            }
+            isEmpty = this.s.isEmpty();
         }
+        return !isEmpty;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:174:0x0253, code lost:
-    
-        if (r0 == r6) goto L148;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:175:0x0260, code lost:
-    
-        r0 = r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:181:0x025e, code lost:
-    
-        if (r0 != r6) goto L147;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00fb  */
-    /* JADX WARN: Removed duplicated region for block: B:52:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:53:0x00d5  */
-    /* JADX WARN: Type inference failed for: r7v0, types: [v03] */
-    /* JADX WARN: Type inference failed for: r7v7 */
-    @Override // jh0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object invokeSuspend(Object obj) {
-        Object invoke;
-        Object cu9Var;
-        Object a;
-        Boolean bool;
-        Double d;
-        Integer num;
-        Integer num2;
-        Double d2;
-        Boolean bool2;
-        byte b = this.a;
-        Object obj2 = fsc.a;
-        Object obj3 = this.d;
-        byte b2 = 1;
-        r13 r13Var = r13.a;
-        Integer num3 = 0;
-        r7 = null;
-        Integer num4 = null;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (z) {
-                    if (z) {
-                        wjf.b(obj);
-                        return obj2;
+    public final void c(final int i) {
+        boolean[] zArr = this.x;
+        if (zArr[i]) {
+            return;
+        }
+        final boolean a = a();
+        final boolean b = b(i);
+        long j = this.f;
+        int i2 = this.a;
+        if (i == 1) {
+            if (this.n != null) {
+                zArr[i] = true;
+                TLMethod_payments_getStarsTransactions tLMethod_payments_getStarsTransactions = new TLMethod_payments_getStarsTransactions();
+                tLMethod_payments_getStarsTransactions.ton = true;
+                tLMethod_payments_getStarsTransactions.peer = pk7.u1(i2).l1(j);
+                tLMethod_payments_getStarsTransactions.offset = this.n;
+                tLMethod_payments_getStarsTransactions.limit = this.r.isEmpty() ? 5 : 20;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                final byte b2 = 0;
+                connectionsManager.sendRequest(tLMethod_payments_getStarsTransactions, new RequestDelegate(this) { // from class: ik1
+                    public final /* synthetic */ ok1 b;
+
+                    {
+                        this.b = this;
                     }
-                    wzb.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                wjf.b(obj);
-                i49 i49Var = (i49) this.c;
-                pk1 pk1Var = (pk1) obj3;
-                this.b = true;
-                switch (pk1Var.d) {
-                    case 0:
-                        invoke = ((bc3) pk1Var.e).invoke(i49Var, this);
-                        break;
-                    default:
-                        invoke = ((du4) pk1Var.e).d(new apa(i49Var), this);
-                        if (invoke != r13Var) {
-                            invoke = obj2;
-                            break;
-                        }
-                        break;
-                }
-                return invoke == r13Var ? r13Var : obj2;
-            case 1:
-                boolean z2 = this.b;
-                if (z2) {
-                    if (z2) {
-                        wjf.b(obj);
-                        return obj2;
-                    }
-                    wzb.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                wjf.b(obj);
-                eu4 eu4Var = (eu4) this.c;
-                this.b = true;
-                Object d3 = ((du4) ((pk1) obj3).e).d(eu4Var, this);
-                if (d3 != r13Var) {
-                    d3 = obj2;
-                }
-                return d3 == r13Var ? r13Var : obj2;
-            case 2:
-                boolean z3 = this.b;
-                try {
-                    if (!z3) {
-                        wjf.b(obj);
-                        kla klaVar = (kla) obj3;
-                        this.b = true;
-                        if (klaVar.a(this, obj2) == r13Var) {
-                            return r13Var;
-                        }
-                    } else {
-                        if (!z3) {
-                            wzb.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        wjf.b(obj);
-                    }
-                    cu9Var = obj2;
-                } catch (Throwable th) {
-                    cu9Var = new cu9(th);
-                }
-                if (cu9Var instanceof cu9) {
-                    obj2 = new vl1(du9.a(cu9Var));
-                }
-                return new xl1(obj2);
-            case 3:
-                boolean z4 = this.b;
-                if (!z4) {
-                    wjf.b(obj);
-                    sb3 sb3Var = (sb3) this.c;
-                    this.b = true;
-                    return jw6.c.l((List) obj3, sb3Var, this) == r13Var ? r13Var : obj2;
-                }
-                if (z4) {
-                    wjf.b(obj);
-                    return obj2;
-                }
-                wzb.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            case 4:
-                boolean z5 = this.b;
-                if (z5) {
-                    if (z5) {
-                        wjf.b(obj);
-                        return obj;
-                    }
-                    wzb.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                wjf.b(obj);
-                l05 l05Var = (l05) this.c;
-                Object obj4 = ((la3) obj3).b;
-                this.b = true;
-                Object invoke2 = l05Var.invoke(obj4, this);
-                return invoke2 == r13Var ? r13Var : invoke2;
-            case 5:
-                boolean z6 = this.b;
-                if (!z6) {
-                    wjf.b(obj);
-                    if7 if7Var = (if7) this.c;
-                    this.b = true;
-                    return ((pc3) obj3).d(if7Var, this) == r13Var ? r13Var : obj2;
-                }
-                if (z6) {
-                    wjf.b(obj);
-                    return obj2;
-                }
-                wzb.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
-            case 6:
-                v66 v66Var = (v66) this.c;
-                ThreadLocal threadLocal = v66Var.b;
-                boolean z7 = this.b;
-                try {
-                    if (z7) {
-                        if (!z7) {
-                            wzb.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        wjf.b(obj);
-                        a = obj;
-                        return (fw7) a;
-                    }
-                    wjf.b(obj);
-                    Object obj5 = threadLocal.get();
-                    Boolean bool3 = Boolean.TRUE;
-                    if (j36.a(obj5, bool3)) {
-                        wzb.b("Don't call JavaDataStorage.edit() from within an existing edit() callback.\nThis causes deadlocks, and is generally indicative of a code smell.\nInstead, either pass around the initial `MutablePreferences` instance, or don't do everything in a single callback. ");
-                        return null;
-                    }
-                    threadLocal.set(bool3);
-                    lz8 lz8Var = v66Var.c;
-                    xb3 xb3Var = new xb3((xz4) obj3, num3, (byte) 2);
-                    this.b = true;
-                    a = lz8Var.a(new kz8(xb3Var, num3, b2), this);
-                    if (a == r13Var) {
-                        return r13Var;
-                    }
-                    return (fw7) a;
-                } finally {
-                    threadLocal.set(Boolean.FALSE);
-                }
-                threadLocal.set(Boolean.FALSE);
-            case 7:
-                yp9 yp9Var = (yp9) obj3;
-                boolean z8 = this.b;
-                if (z8) {
-                    if (z8) {
-                        wjf.b(obj);
-                        return obj2;
-                    }
-                    wzb.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                wjf.b(obj);
-                JSONObject jSONObject = (JSONObject) this.c;
-                Log.d("FirebaseSessions", "Fetched settings: " + jSONObject);
-                if (jSONObject.has("app_quality")) {
-                    Object obj6 = jSONObject.get("app_quality");
-                    obj6.getClass();
-                    JSONObject jSONObject2 = (JSONObject) obj6;
-                    try {
-                        bool2 = jSONObject2.has("sessions_enabled") ? (Boolean) jSONObject2.get("sessions_enabled") : null;
-                        try {
-                            d2 = jSONObject2.has("sampling_rate") ? (Double) jSONObject2.get("sampling_rate") : null;
-                            try {
-                                num2 = jSONObject2.has("session_timeout_seconds") ? (Integer) jSONObject2.get("session_timeout_seconds") : null;
-                                try {
-                                    if (jSONObject2.has("cache_duration")) {
-                                        num4 = (Integer) jSONObject2.get("cache_duration");
+
+                    @Override // org.telegram.tgnet.RequestDelegate
+                    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+                        switch (b2) {
+                            case 0:
+                                final byte b3 = 1;
+                                final ok1 ok1Var = this.b;
+                                final int i3 = i;
+                                final boolean z = a;
+                                final boolean z2 = b;
+                                bm.g3(new Runnable() { // from class: jk1
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        wj1 wj1Var;
+                                        wj1 wj1Var2;
+                                        byte b4 = b3;
+                                        boolean z3 = z2;
+                                        boolean z4 = z;
+                                        TLRPC.TL_error tL_error2 = tL_error;
+                                        int i4 = i3;
+                                        TLObject tLObject2 = tLObject;
+                                        ok1 ok1Var2 = ok1Var;
+                                        switch (b4) {
+                                            case 0:
+                                                int i5 = ok1Var2.a;
+                                                if (tLObject2 instanceof TL_stars.StarsStatus) {
+                                                    TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
+                                                    pk7.u1(i5).m4(starsStatus.users, false);
+                                                    pk7.u1(i5).f4(starsStatus.chats, false);
+                                                    ok1Var2.s.addAll(starsStatus.history);
+                                                    ok1Var2.w = starsStatus.next_offset;
+                                                    ok1Var2.x[i4] = false;
+                                                    ok1Var2.d();
+                                                } else if (tL_error2 != null) {
+                                                    j41.e0(tL_error2);
+                                                }
+                                                if (ok1Var2.a() != z4 && (wj1Var = ok1Var2.h) != null) {
+                                                    wj1Var.run();
+                                                }
+                                                if (ok1Var2.b(i4) != z3) {
+                                                    ok1Var2.e();
+                                                    break;
+                                                }
+                                                break;
+                                            default:
+                                                boolean[] zArr2 = ok1Var2.x;
+                                                int i6 = ok1Var2.a;
+                                                if (tLObject2 instanceof TL_stars.StarsStatus) {
+                                                    TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
+                                                    pk7.u1(i6).m4(starsStatus2.users, false);
+                                                    pk7.u1(i6).f4(starsStatus2.chats, false);
+                                                    ok1Var2.r.addAll(starsStatus2.history);
+                                                    ok1Var2.n = starsStatus2.next_offset;
+                                                    zArr2[i4] = false;
+                                                    ok1Var2.d();
+                                                } else if (tL_error2 != null) {
+                                                    ok1Var2.n = null;
+                                                    zArr2[i4] = false;
+                                                    if (ok1Var2.y.b1) {
+                                                        j41.e0(tL_error2);
+                                                    }
+                                                }
+                                                if (ok1Var2.a() != z4 && (wj1Var2 = ok1Var2.h) != null) {
+                                                    wj1Var2.run();
+                                                }
+                                                if (ok1Var2.b(i4) != z3) {
+                                                    ok1Var2.e();
+                                                    break;
+                                                }
+                                                break;
+                                        }
                                     }
-                                } catch (JSONException e) {
-                                    e = e;
-                                    bge.a(Log.e("FirebaseSessions", "Error parsing the configs remotely fetched: ", e));
-                                    num = num2;
-                                    d = d2;
-                                    bool = bool2;
-                                    num3 = num4;
-                                    eta etaVar = yp9Var.e;
-                                    if (num3 == 0) {
+                                });
+                                break;
+                            default:
+                                final byte b4 = 0;
+                                final ok1 ok1Var2 = this.b;
+                                final int i4 = i;
+                                final boolean z3 = a;
+                                final boolean z4 = b;
+                                bm.g3(new Runnable() { // from class: jk1
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        wj1 wj1Var;
+                                        wj1 wj1Var2;
+                                        byte b42 = b4;
+                                        boolean z32 = z4;
+                                        boolean z42 = z3;
+                                        TLRPC.TL_error tL_error2 = tL_error;
+                                        int i42 = i4;
+                                        TLObject tLObject2 = tLObject;
+                                        ok1 ok1Var22 = ok1Var2;
+                                        switch (b42) {
+                                            case 0:
+                                                int i5 = ok1Var22.a;
+                                                if (tLObject2 instanceof TL_stars.StarsStatus) {
+                                                    TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
+                                                    pk7.u1(i5).m4(starsStatus.users, false);
+                                                    pk7.u1(i5).f4(starsStatus.chats, false);
+                                                    ok1Var22.s.addAll(starsStatus.history);
+                                                    ok1Var22.w = starsStatus.next_offset;
+                                                    ok1Var22.x[i42] = false;
+                                                    ok1Var22.d();
+                                                } else if (tL_error2 != null) {
+                                                    j41.e0(tL_error2);
+                                                }
+                                                if (ok1Var22.a() != z42 && (wj1Var = ok1Var22.h) != null) {
+                                                    wj1Var.run();
+                                                }
+                                                if (ok1Var22.b(i42) != z32) {
+                                                    ok1Var22.e();
+                                                    break;
+                                                }
+                                                break;
+                                            default:
+                                                boolean[] zArr2 = ok1Var22.x;
+                                                int i6 = ok1Var22.a;
+                                                if (tLObject2 instanceof TL_stars.StarsStatus) {
+                                                    TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
+                                                    pk7.u1(i6).m4(starsStatus2.users, false);
+                                                    pk7.u1(i6).f4(starsStatus2.chats, false);
+                                                    ok1Var22.r.addAll(starsStatus2.history);
+                                                    ok1Var22.n = starsStatus2.next_offset;
+                                                    zArr2[i42] = false;
+                                                    ok1Var22.d();
+                                                } else if (tL_error2 != null) {
+                                                    ok1Var22.n = null;
+                                                    zArr2[i42] = false;
+                                                    if (ok1Var22.y.b1) {
+                                                        j41.e0(tL_error2);
+                                                    }
+                                                }
+                                                if (ok1Var22.a() != z42 && (wj1Var2 = ok1Var22.h) != null) {
+                                                    wj1Var2.run();
+                                                }
+                                                if (ok1Var22.b(i42) != z32) {
+                                                    ok1Var22.e();
+                                                    break;
+                                                }
+                                                break;
+                                        }
                                     }
-                                    yp9Var.a.getClass();
-                                    qqa qqaVar = new qqa(bool, d, num, new Integer(r4), new Long(lac.a().c));
-                                    this.b = true;
-                                    if (etaVar.c(qqaVar, this) != r13Var) {
+                                });
+                                break;
+                        }
+                    }
+                });
+                return;
+            }
+            return;
+        }
+        if (i == 0 && this.w != null && this.y.c1) {
+            zArr[i] = true;
+            TLMethod_payments_getStarsTransactions tLMethod_payments_getStarsTransactions2 = new TLMethod_payments_getStarsTransactions();
+            tLMethod_payments_getStarsTransactions2.ton = false;
+            tLMethod_payments_getStarsTransactions2.peer = pk7.u1(i2).l1(j);
+            tLMethod_payments_getStarsTransactions2.offset = this.w;
+            tLMethod_payments_getStarsTransactions2.limit = this.s.isEmpty() ? 5 : 20;
+            ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(i2);
+            final byte b3 = 1;
+            connectionsManager2.sendRequest(tLMethod_payments_getStarsTransactions2, new RequestDelegate(this) { // from class: ik1
+                public final /* synthetic */ ok1 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+                    switch (b3) {
+                        case 0:
+                            final byte b32 = 1;
+                            final ok1 ok1Var = this.b;
+                            final int i3 = i;
+                            final boolean z = a;
+                            final boolean z2 = b;
+                            bm.g3(new Runnable() { // from class: jk1
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    wj1 wj1Var;
+                                    wj1 wj1Var2;
+                                    byte b42 = b32;
+                                    boolean z32 = z2;
+                                    boolean z42 = z;
+                                    TLRPC.TL_error tL_error2 = tL_error;
+                                    int i42 = i3;
+                                    TLObject tLObject2 = tLObject;
+                                    ok1 ok1Var22 = ok1Var;
+                                    switch (b42) {
+                                        case 0:
+                                            int i5 = ok1Var22.a;
+                                            if (tLObject2 instanceof TL_stars.StarsStatus) {
+                                                TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
+                                                pk7.u1(i5).m4(starsStatus.users, false);
+                                                pk7.u1(i5).f4(starsStatus.chats, false);
+                                                ok1Var22.s.addAll(starsStatus.history);
+                                                ok1Var22.w = starsStatus.next_offset;
+                                                ok1Var22.x[i42] = false;
+                                                ok1Var22.d();
+                                            } else if (tL_error2 != null) {
+                                                j41.e0(tL_error2);
+                                            }
+                                            if (ok1Var22.a() != z42 && (wj1Var = ok1Var22.h) != null) {
+                                                wj1Var.run();
+                                            }
+                                            if (ok1Var22.b(i42) != z32) {
+                                                ok1Var22.e();
+                                                break;
+                                            }
+                                            break;
+                                        default:
+                                            boolean[] zArr2 = ok1Var22.x;
+                                            int i6 = ok1Var22.a;
+                                            if (tLObject2 instanceof TL_stars.StarsStatus) {
+                                                TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
+                                                pk7.u1(i6).m4(starsStatus2.users, false);
+                                                pk7.u1(i6).f4(starsStatus2.chats, false);
+                                                ok1Var22.r.addAll(starsStatus2.history);
+                                                ok1Var22.n = starsStatus2.next_offset;
+                                                zArr2[i42] = false;
+                                                ok1Var22.d();
+                                            } else if (tL_error2 != null) {
+                                                ok1Var22.n = null;
+                                                zArr2[i42] = false;
+                                                if (ok1Var22.y.b1) {
+                                                    j41.e0(tL_error2);
+                                                }
+                                            }
+                                            if (ok1Var22.a() != z42 && (wj1Var2 = ok1Var22.h) != null) {
+                                                wj1Var2.run();
+                                            }
+                                            if (ok1Var22.b(i42) != z32) {
+                                                ok1Var22.e();
+                                                break;
+                                            }
+                                            break;
                                     }
                                 }
-                            } catch (JSONException e2) {
-                                e = e2;
-                                num2 = null;
-                            }
-                        } catch (JSONException e3) {
-                            e = e3;
-                            num2 = null;
-                            d2 = null;
-                        }
-                    } catch (JSONException e4) {
-                        e = e4;
-                        num2 = null;
-                        d2 = null;
-                        bool2 = null;
+                            });
+                            break;
+                        default:
+                            final byte b4 = 0;
+                            final ok1 ok1Var2 = this.b;
+                            final int i4 = i;
+                            final boolean z3 = a;
+                            final boolean z4 = b;
+                            bm.g3(new Runnable() { // from class: jk1
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    wj1 wj1Var;
+                                    wj1 wj1Var2;
+                                    byte b42 = b4;
+                                    boolean z32 = z4;
+                                    boolean z42 = z3;
+                                    TLRPC.TL_error tL_error2 = tL_error;
+                                    int i42 = i4;
+                                    TLObject tLObject2 = tLObject;
+                                    ok1 ok1Var22 = ok1Var2;
+                                    switch (b42) {
+                                        case 0:
+                                            int i5 = ok1Var22.a;
+                                            if (tLObject2 instanceof TL_stars.StarsStatus) {
+                                                TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
+                                                pk7.u1(i5).m4(starsStatus.users, false);
+                                                pk7.u1(i5).f4(starsStatus.chats, false);
+                                                ok1Var22.s.addAll(starsStatus.history);
+                                                ok1Var22.w = starsStatus.next_offset;
+                                                ok1Var22.x[i42] = false;
+                                                ok1Var22.d();
+                                            } else if (tL_error2 != null) {
+                                                j41.e0(tL_error2);
+                                            }
+                                            if (ok1Var22.a() != z42 && (wj1Var = ok1Var22.h) != null) {
+                                                wj1Var.run();
+                                            }
+                                            if (ok1Var22.b(i42) != z32) {
+                                                ok1Var22.e();
+                                                break;
+                                            }
+                                            break;
+                                        default:
+                                            boolean[] zArr2 = ok1Var22.x;
+                                            int i6 = ok1Var22.a;
+                                            if (tLObject2 instanceof TL_stars.StarsStatus) {
+                                                TL_stars.StarsStatus starsStatus2 = (TL_stars.StarsStatus) tLObject2;
+                                                pk7.u1(i6).m4(starsStatus2.users, false);
+                                                pk7.u1(i6).f4(starsStatus2.chats, false);
+                                                ok1Var22.r.addAll(starsStatus2.history);
+                                                ok1Var22.n = starsStatus2.next_offset;
+                                                zArr2[i42] = false;
+                                                ok1Var22.d();
+                                            } else if (tL_error2 != null) {
+                                                ok1Var22.n = null;
+                                                zArr2[i42] = false;
+                                                if (ok1Var22.y.b1) {
+                                                    j41.e0(tL_error2);
+                                                }
+                                            }
+                                            if (ok1Var22.a() != z42 && (wj1Var2 = ok1Var22.h) != null) {
+                                                wj1Var2.run();
+                                            }
+                                            if (ok1Var22.b(i42) != z32) {
+                                                ok1Var22.e();
+                                                break;
+                                            }
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
                     }
-                    num = num2;
-                    d = d2;
-                    bool = bool2;
-                    num3 = num4;
-                } else {
-                    bool = null;
-                    d = null;
-                    num = null;
                 }
-                eta etaVar2 = yp9Var.e;
-                int intValue = num3 == 0 ? num3.intValue() : yp9.g;
-                yp9Var.a.getClass();
-                qqa qqaVar2 = new qqa(bool, d, num, new Integer(intValue), new Long(lac.a().c));
-                this.b = true;
-                return etaVar2.c(qqaVar2, this) != r13Var ? r13Var : obj2;
-            default:
-                boolean z9 = this.b;
-                if (!z9) {
-                    wjf.b(obj);
-                    Object obj7 = this.c;
-                    this.b = true;
-                    return ((eu4) obj3).c(obj7, this) == r13Var ? r13Var : obj2;
-                }
-                if (z9) {
-                    wjf.b(obj);
-                    return obj2;
-                }
-                wzb.b("call to 'resume' before 'invoke' with coroutine");
-                return null;
+            });
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ok1(Object obj, v03 v03Var, byte b) {
-        super(2, v03Var);
-        this.a = b;
-        this.d = obj;
+    public final void d() {
+        int i = 0;
+        while (true) {
+            kk1 kk1Var = this.b;
+            if (i >= kk1Var.getViewPages().length) {
+                return;
+            }
+            View view = kk1Var.getViewPages()[i];
+            if (view instanceof mk1) {
+                mk1 mk1Var = (mk1) view;
+                pmc pmcVar = mk1Var.a;
+                pmcVar.g3.O(true);
+                if (pmcVar.canScrollVertically(1)) {
+                    for (int i2 = 0; i2 < pmcVar.getChildCount(); i2++) {
+                        if (!(pmcVar.getChildAt(i2) instanceof po4)) {
+                        }
+                    }
+                }
+                mk1Var.e.run();
+                break;
+            }
+            i++;
+        }
+    }
+
+    public final void e() {
+        nk1 nk1Var = this.c;
+        ArrayList arrayList = nk1Var.e;
+        ArrayList arrayList2 = nk1Var.e;
+        int size = arrayList.size();
+        kk1 kk1Var = this.b;
+        int h = size == 0 ? -1 : nk1Var.h(kk1Var.getCurrentPosition());
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            i |= 1 << nk1Var.h(i2);
+        }
+        nk1Var.i();
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+            int h2 = nk1Var.h(i5);
+            i3 |= 1 << h2;
+            if (h2 == h) {
+                i4 = i5;
+            }
+        }
+        if (i == i3) {
+            return;
+        }
+        kk1Var.onTouchEvent(null);
+        kk1Var.setPosition(i4);
+        kk1Var.J();
+        kk1Var.o(false);
+        this.y.s();
+    }
+
+    public bi9 getCurrentListView() {
+        View currentView = this.b.getCurrentView();
+        if (currentView instanceof mk1) {
+            return ((mk1) currentView).a;
+        }
+        return null;
     }
 }

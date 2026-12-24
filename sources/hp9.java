@@ -1,57 +1,28 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class hp9 extends uz5 {
-    public static final hp9 e = new hp9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class hp9 extends j26 {
+    public final k26 e;
 
-    public hp9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public hp9(k26 k26Var) {
+        this.e = k26Var;
     }
 
-    @Override // uz5, pz5
-    public final int g(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        nif.j(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // pz5
-    public final Object[] j() {
-        return this.c;
-    }
-
-    @Override // pz5
-    public final int k() {
-        return this.d;
-    }
-
-    @Override // pz5
-    public final int l() {
-        return 0;
-    }
-
-    @Override // pz5
-    public final boolean m() {
+    @Override // j26
+    public final boolean k() {
         return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // j26
+    public final void l(Throwable th) {
+        Object v = j().v();
+        boolean z = v instanceof hs2;
+        k26 k26Var = this.e;
+        if (z) {
+            k26Var.resumeWith(icf.a(((hs2) v).a));
+        } else {
+            k26Var.resumeWith(ltd.a(v));
+        }
     }
 }

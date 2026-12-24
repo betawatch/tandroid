@@ -1,161 +1,32 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.util.Log;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class vg3 implements xy6 {
-    public static vg3 h;
-    public boolean a;
-    public boolean b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public Object f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class vg3 extends b4 implements ScheduledFuture {
+    public final ScheduledFuture n;
 
-    public vg3() {
-        this.c = new ArrayList();
-        this.d = new ArrayList();
-        this.e = new hzb(this);
+    public vg3(ug3 ug3Var) {
+        this.n = ug3Var.a(new mnd((Object) this, (byte) 27));
     }
 
-    public static vg3 c() {
-        vg3 vg3Var = h;
-        if (vg3Var != null) {
-            return vg3Var;
-        }
-        vg3 vg3Var2 = new vg3();
-        h = vg3Var2;
-        return vg3Var2;
+    @Override // java.lang.Comparable
+    public final int compareTo(Delayed delayed) {
+        return this.n.compareTo(delayed);
     }
 
-    public static void e(String str) {
-        Log.d("PIP_DEBUG", "[utils.pip] ".concat(str));
-    }
-
-    public final zt8 a() {
-        ArrayList arrayList = (ArrayList) this.c;
-        for (int i = 0; i < arrayList.size(); i++) {
-            zt8 zt8Var = (zt8) arrayList.get(i);
-            if (zt8Var.g()) {
-                return zt8Var;
-            }
-        }
-        return null;
-    }
-
-    @Override // xy6
-    public final void b(bv8 bv8Var) {
-        xy6 xy6Var = (xy6) this.f;
-        if (xy6Var != null) {
-            xy6Var.b(bv8Var);
-            bv8Var = ((xy6) this.f).j();
-        }
-        ((ji2) this.c).b(bv8Var);
-    }
-
+    @Override // b4
     public final void d() {
-        ((hzb) this.e).j();
+        ScheduledFuture scheduledFuture = this.n;
+        Object obj = this.a;
+        scheduledFuture.cancel((obj instanceof u3) && ((u3) obj).a);
     }
 
-    public final void f(qi0 qi0Var) {
-        xy6 xy6Var;
-        xy6 h2 = qi0Var.h();
-        if (h2 == null || h2 == (xy6Var = (xy6) this.f)) {
-            return;
-        }
-        if (xy6Var != null) {
-            throw new dc4(2, new IllegalStateException("Multiple renderer media clocks enabled."), 1000);
-        }
-        this.f = h2;
-        this.e = qi0Var;
-        h2.b((bv8) ((ji2) this.c).e);
-    }
-
-    public final void g(zt8 zt8Var, int i) {
-        e("dismissed, prevState=" + i);
-        ((ArrayList) this.c).remove(zt8Var);
-        hzb hzbVar = (hzb) this.e;
-        if (zt8Var == hzbVar.e) {
-            hzbVar.e = null;
-        }
-        if (zt8Var == hzbVar.f) {
-            au8 au8Var = hzbVar.g;
-            View view = hzbVar.h;
-            hzbVar.f = null;
-            hzbVar.g = null;
-            hzbVar.h = null;
-            kzb kzbVar = hzbVar.c;
-            if (kzbVar != null) {
-                kzbVar.a(null, null);
-            }
-            if (au8Var != null) {
-                SurfaceTexture surfaceTexture = au8Var.a;
-                au8Var.a = null;
-                if (surfaceTexture != null) {
-                    surfaceTexture.release();
-                }
-            }
-            if (view != null) {
-                zt8Var.a.G(view);
-            }
-            LaunchActivity launchActivity = hzbVar.b;
-            if (launchActivity != null && hzbVar.i && cm.I1(launchActivity)) {
-                hzbVar.b.moveTaskToBack(false);
-            }
-            hzbVar.i = false;
-            ae6 ae6Var = hzbVar.d;
-            if (ae6Var != null) {
-                ae6Var.b(false);
-            }
-        }
-        d();
-    }
-
-    public final zt8 h(wt8 wt8Var) {
-        zt8 zt8Var = new zt8(this, wt8Var);
-        ((ArrayList) this.c).add(zt8Var);
-        e("register " + wt8Var);
-        d();
-        return zt8Var;
-    }
-
-    @Override // xy6
-    public final bv8 j() {
-        xy6 xy6Var = (xy6) this.f;
-        return xy6Var != null ? xy6Var.j() : (bv8) ((ji2) this.c).e;
-    }
-
-    @Override // xy6
-    public final long p() {
-        if (this.a) {
-            return ((ji2) this.c).p();
-        }
-        xy6 xy6Var = (xy6) this.f;
-        xy6Var.getClass();
-        return xy6Var.p();
-    }
-
-    @Override // xy6
-    public final boolean r() {
-        if (this.a) {
-            return false;
-        }
-        xy6 xy6Var = (xy6) this.f;
-        xy6Var.getClass();
-        return xy6Var.r();
-    }
-
-    public vg3(fd4 fd4Var, dzb dzbVar) {
-        this.d = fd4Var;
-        ji2 ji2Var = new ji2();
-        ji2Var.d = dzbVar;
-        ji2Var.e = bv8.d;
-        this.c = ji2Var;
-        this.a = true;
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.n.getDelay(timeUnit);
     }
 }

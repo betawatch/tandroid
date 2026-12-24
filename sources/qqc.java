@@ -1,176 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.os.ParcelFileDescriptor;
-import android.system.ErrnoException;
-import android.system.Os;
-import android.system.OsConstants;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class qqc extends eof {
-    public static Class a = null;
-    public static Constructor b = null;
-    public static Method c = null;
-    public static Method d = null;
-    public static boolean e = false;
+public final class qqc extends c4 {
+    public static final Parcelable.Creator<qqc> CREATOR = new u8e(7);
+    public final String a;
+    public final String b;
 
-    public static boolean f(Object obj, String str, int i, boolean z) {
-        g();
+    public qqc(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final JSONObject b() {
+        JSONObject jSONObject = new JSONObject();
         try {
-            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e2) {
-            nhc.n(e2);
+            String str = this.a;
+            if (str != null) {
+                jSONObject.put("adTagUrl", str);
+            }
+            String str2 = this.b;
+            if (str2 != null) {
+                jSONObject.put("adsResponse", str2);
+            }
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof qqc)) {
             return false;
         }
+        qqc qqcVar = (qqc) obj;
+        return af1.d(this.a, qqcVar.a) && af1.d(this.b, qqcVar.b);
     }
 
-    public static void g() {
-        Method method;
-        Class<?> cls;
-        Method method2;
-        if (e) {
-            return;
-        }
-        e = true;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e2) {
-            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
-            method = null;
-            cls = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override // eof
-    public Typeface a(Context context, wv4 wv4Var, Resources resources, int i) {
-        g();
-        try {
-            Object newInstance = b.newInstance(null);
-            for (xv4 xv4Var : wv4Var.a) {
-                File c2 = fof.c(context);
-                if (c2 == null) {
-                    return null;
-                }
-                try {
-                    if (fof.a(c2, resources, xv4Var.f) && f(newInstance, c2.getPath(), xv4Var.b, xv4Var.c)) {
-                        c2.delete();
-                    }
-                } catch (RuntimeException unused) {
-                } catch (Throwable th) {
-                    c2.delete();
-                    throw th;
-                }
-                c2.delete();
-                return null;
-            }
-            g();
-            try {
-                Object newInstance2 = Array.newInstance((Class<?>) a, 1);
-                Array.set(newInstance2, 0, newInstance);
-                return (Typeface) d.invoke(null, newInstance2);
-            } catch (IllegalAccessException | InvocationTargetException e2) {
-                nhc.n(e2);
-                return null;
-            }
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
-            nhc.n(e3);
-            return null;
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // eof
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public Typeface b(Context context, aw4[] aw4VarArr, int i) {
-        File file;
-        File c2;
-        Typeface createFromFile;
-        String readlink;
-        if (aw4VarArr.length >= 1) {
-            try {
-                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(eof.e(aw4VarArr, i).a, "r", null);
-                if (openFileDescriptor != null) {
-                    try {
-                        try {
-                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
-                        } finally {
-                        }
-                    } catch (ErrnoException unused) {
-                    }
-                    try {
-                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
-                            file = new File(readlink);
-                            if (file == null && file.canRead()) {
-                                Typeface createFromFile2 = Typeface.createFromFile(file);
-                                openFileDescriptor.close();
-                                return createFromFile2;
-                            }
-                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                            c2 = fof.c(context);
-                            if (c2 != null) {
-                                try {
-                                } catch (RuntimeException unused2) {
-                                } catch (Throwable th) {
-                                    c2.delete();
-                                    throw th;
-                                }
-                                if (fof.b(c2, fileInputStream)) {
-                                    createFromFile = Typeface.createFromFile(c2.getPath());
-                                    c2.delete();
-                                    fileInputStream.close();
-                                    openFileDescriptor.close();
-                                    return createFromFile;
-                                }
-                                c2.delete();
-                            }
-                            createFromFile = null;
-                            fileInputStream.close();
-                            openFileDescriptor.close();
-                            return createFromFile;
-                        }
-                        c2 = fof.c(context);
-                        if (c2 != null) {
-                        }
-                        createFromFile = null;
-                        fileInputStream.close();
-                        openFileDescriptor.close();
-                        return createFromFile;
-                    } finally {
-                    }
-                    file = null;
-                    if (file == null) {
-                    }
-                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                } else if (openFileDescriptor != null) {
-                    openFileDescriptor.close();
-                    return null;
-                }
-            } catch (IOException unused3) {
-            }
-        }
-        return null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.l(parcel, 3, this.b);
+        ucf.s(parcel, r);
     }
 }

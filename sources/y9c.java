@@ -1,16 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class y9c implements eu4 {
-    public final Throwable a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public y9c(Throwable th) {
-        this.a = th;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class y9c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cac b;
+
+    public /* synthetic */ y9c(cac cacVar, byte b) {
+        this.a = b;
+        this.b = cacVar;
     }
 
-    @Override // eu4
-    public final Object c(Object obj, v03 v03Var) {
-        throw this.a;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        cac cacVar = this.b;
+        switch (b) {
+            case 0:
+                cacVar.w = 0;
+                cacVar.n.setVisibility(8);
+                break;
+            case 1:
+                cacVar.w = 0;
+                break;
+            default:
+                cacVar.G.setVisibility(8);
+                break;
+        }
     }
 }

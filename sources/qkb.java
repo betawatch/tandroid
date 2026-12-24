@@ -1,32 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class qkb extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qkb implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rkb b;
+    public final /* synthetic */ vkb b;
 
-    public /* synthetic */ qkb(rkb rkbVar, byte b) {
+    public /* synthetic */ qkb(vkb vkbVar, byte b) {
         this.a = b;
-        this.b = rkbVar;
+        this.b = vkbVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        rkb rkbVar = this.b;
+        vkb vkbVar = this.b;
         switch (b) {
             case 0:
-                rkbVar.s.setVisibility(8);
-                break;
-            case 1:
-                rkbVar.s.setVisibility(8);
+                vkbVar.V0();
                 break;
             default:
-                rkbVar.s.setVisibility(8);
+                vkbVar.Y0();
                 break;
         }
     }

@@ -1,39 +1,81 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class icb implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class icb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lcb b;
+    public final /* synthetic */ pdb b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ icb(lcb lcbVar, byte b) {
+    public /* synthetic */ icb(pdb pdbVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = lcbVar;
+        this.b = pdbVar;
+        this.c = arrayList;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
         byte b = this.a;
-        lcb lcbVar = this.b;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        pdb pdbVar = this.b;
         switch (b) {
             case 0:
-                lcbVar.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lcbVar.d(lcbVar.f0);
-                break;
-            case 1:
-                float y = y40.y((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                lcbVar.E0 = y;
-                FrameLayout frameLayout = lcbVar.b;
-                frameLayout.setScaleX(y);
-                frameLayout.setScaleY(lcbVar.E0);
-                lcbVar.invalidate();
+                rhb rhbVar = pdbVar.D0;
+                rhbVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!rhbVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!rhbVar.q(0, arrayList, z)) {
+                    pdbVar.m0();
+                    pdbVar.s0();
+                    break;
+                }
                 break;
             default:
-                lcbVar.D0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                lcbVar.d(lcbVar.f0);
+                ArrayList arrayList2 = pdbVar.w0;
+                ArrayList arrayList3 = pdbVar.v0;
+                pdbVar.A0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        fc7 fc7Var = (fc7) arrayList.get(i3);
+                        int i4 = pdbVar.t0.get(fc7Var.i1(), -1);
+                        if (i4 >= 0 && ((mdb) arrayList3.get(i4)).b() == fc7Var.i1()) {
+                            ((mdb) arrayList3.get(i4)).b = fc7Var;
+                        }
+                    }
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            mdb mdbVar = (mdb) arrayList3.get(i);
+                            if (mdbVar.b == null) {
+                                pdbVar.s0 = mdbVar.b();
+                            } else {
+                                arrayList2.add(mdbVar);
+                                i++;
+                            }
+                        }
+                    }
+                    pdbVar.s0();
+                    pdbVar.T.setItemAnimator(null);
+                    pdbVar.C0.e();
+                    break;
+                }
                 break;
         }
     }

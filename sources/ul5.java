@@ -1,40 +1,28 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ul5 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yl5 b;
+public final class ul5 extends TextView {
+    public boolean a;
 
-    public /* synthetic */ ul5(yl5 yl5Var, byte b) {
-        this.a = b;
-        this.b = yl5Var;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, p0c.h0);
+        }
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        yl5 yl5Var = this.b;
-        switch (b) {
-            case 0:
-                yl5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yl5Var.i();
-                wl5 wl5Var = yl5Var.a;
-                if (wl5Var.getParent() != null) {
-                    yl5Var.n.updateViewLayout(wl5Var, yl5Var.s);
-                    break;
-                }
-                break;
-            default:
-                yl5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                wl5 wl5Var2 = yl5Var.a;
-                if (wl5Var2.getParent() != null) {
-                    yl5Var.n.updateViewLayout(wl5Var2, yl5Var.s);
-                    break;
-                }
-                break;
-        }
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(48.0f) + 1);
+    }
+
+    public void setNeedDivider(boolean z) {
+        this.a = z;
     }
 }

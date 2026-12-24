@@ -1,9 +1,25 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface i47 {
-    void c(String str, ArrayList arrayList);
+public final class i47 {
+    public static final Object c = new Object();
+    public static final HashMap d = new HashMap();
+    public final i57 a;
+    public e47 b;
+
+    public i47(Context context, String str, qq8 qq8Var, gk9 gk9Var, gk9 gk9Var2, gk9 gk9Var3, eyf eyfVar, Bundle bundle, Bundle bundle2, hl0 hl0Var) {
+        synchronized (c) {
+            HashMap hashMap = d;
+            if (hashMap.containsKey(str)) {
+                throw new IllegalStateException("Session ID must be unique. ID=".concat(str));
+            }
+            hashMap.put(str, this);
+        }
+        this.a = new i57(this, context, str, qq8Var, gk9Var, gk9Var2, gk9Var3, eyfVar, bundle, bundle2, hl0Var);
+    }
 }

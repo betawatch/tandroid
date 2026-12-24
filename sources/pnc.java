@@ -1,145 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.RectF;
-import android.os.SystemClock;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.ProfileActivity;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pnc implements yvc {
+public final /* synthetic */ class pnc implements ftb {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ w2a b;
 
-    public /* synthetic */ pnc(Object obj, long j, TLObject tLObject, byte b) {
+    public /* synthetic */ pnc(w2a w2aVar, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = tLObject;
+        this.b = w2aVar;
     }
 
-    /* JADX WARN: Type inference failed for: r0v10, types: [boolean] */
-    @Override // yvc
-    public final void a(Object obj) {
-        ?? r0;
+    @Override // ftb
+    public final Object n() {
+        SQLiteDatabase a;
         byte b = this.a;
-        boolean z = true;
-        long j = this.b;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
+        w2a w2aVar = this.b;
         switch (b) {
             case 0:
-                boc bocVar = (boc) obj3;
-                ug7 ug7Var = (ug7) obj2;
-                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                TLRPC.Message message = ug7Var.k;
-                message.summaryText = tL_textWithEntities;
-                if (tL_textWithEntities == null) {
-                    message.summarizedOpen = false;
-                }
-                bocVar.getMessagesStorage().c2(j, ug7Var.k);
-                v18.f(bocVar.currentAccount).k(v18.O1, ug7Var, Boolean.TRUE);
-                break;
-            case 1:
-                DataSettingsActivity dataSettingsActivity = (DataSettingsActivity) obj3;
-                Long l = (Long) obj;
-                cm.r((cb3) obj2);
-                if (!dataSettingsActivity.Z && System.currentTimeMillis() - j <= 120) {
-                    z = false;
-                }
-                dataSettingsActivity.Z = z;
-                dataSettingsActivity.b0 = l.longValue();
-                dataSettingsActivity.a0 = false;
-                if (dataSettingsActivity.a != null && (r0 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.A0(r0 == true ? 1 : 0);
-                    break;
-                }
-                break;
-            case 2:
-                Runnable runnable = (Runnable) obj;
-                ((ee) obj2).r(150L);
-                bp3 bp3Var = ((yn3) obj3).b;
-                Boolean bool = bp3Var.K.bot_participant;
-                if (bool != null && bool.booleanValue()) {
-                    bp3Var.getMessagesController().k(this.b, bp3Var.getMessagesController().X1(Long.valueOf(bp3Var.L)), null, bp3Var, false, runnable, new pe(runnable, (byte) 12));
-                    break;
-                } else {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 3:
-                i45 i45Var = (i45) obj3;
-                i45Var.d(j).c = (ArrayList) obj;
-                i45Var.f(j, (TL_payments.TL_StarGiftAuctionState) obj2);
-                break;
-            case 4:
-                ((yvc) obj2).a(j == ((ge5) obj3).l() ? (pd5) obj : null);
-                break;
-            case 5:
-                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
-                ((ln7) obj3).run();
-                if (!((Boolean) obj).booleanValue()) {
-                    r78.g(j);
-                    r78.s(2131749455, tL_messageActionStarGiftOnchainOffer.gift);
-                    break;
-                }
-                break;
-            case 6:
-                String str = (String) obj2;
-                j88.x((TL_stars.TL_starGiftUnique) obj3, ((Boolean) obj).booleanValue() ? on6.a0(null, null, 2131749447, str, j88.n(j)) : on6.a0(null, null, 2131749527, str), null);
-                break;
-            case 7:
-                RectF rectF = ProfileActivity.v7;
-                ((ProfileActivity) obj3).N2((Context) obj2, j, (TL_payments.connectedBotStarRef) obj);
-                break;
-            case 8:
-                pcb pcbVar = (pcb) obj3;
-                ep7 ep7Var = (ep7) obj2;
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus != null && tL_premium_boostsStatus.level < ep7Var.q4.h2.f()) {
-                    dj1 G0 = ep7Var.G0();
-                    long j2 = this.b;
-                    G0.b(j2, tL_premium_boostsStatus, new rnc((Object) pcbVar, (Object) tL_premium_boostsStatus, j2, (Object) ep7Var, (byte) 8));
-                    break;
-                } else {
-                    pcbVar.e2.setLoading(false);
-                    pcbVar.A2(true);
-                    break;
+                w2aVar.getClass();
+                int i = sl2.e;
+                xcd xcdVar = new xcd();
+                xcdVar.a = null;
+                xcdVar.b = new ArrayList();
+                xcdVar.c = null;
+                xcdVar.d = "";
+                HashMap hashMap = new HashMap();
+                a = w2aVar.a();
+                a.beginTransaction();
+                try {
+                    sl2 sl2Var = (sl2) w2a.i(a.rawQuery("SELECT log_source, reason, events_dropped_count FROM log_event_dropped", new String[0]), new ve8(w2aVar, hashMap, xcdVar, (byte) 10));
+                    a.setTransactionSuccessful();
+                    return sl2Var;
+                } finally {
                 }
             default:
-                ppb ppbVar = (ppb) obj3;
-                c0d c0dVar = (c0d) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                if (!ppbVar.h && ppbVar.p == c0dVar) {
-                    StringBuilder sb = new StringBuilder("Dictation: captions: ");
-                    sb.append(arrayList.size());
-                    sb.append(" chunks kept, read in ");
-                    sb.append(SystemClock.elapsedRealtime() - j);
-                    le9.s(" ms", sb);
-                    ppbVar.q = arrayList;
-                    ppbVar.r = true;
-                    ppbVar.a();
-                    ppbVar.m();
-                    break;
+                long d = w2aVar.b.d() - w2aVar.d.d;
+                a = w2aVar.a();
+                a.beginTransaction();
+                try {
+                    String[] strArr = {String.valueOf(d)};
+                    Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE timestamp_ms < ? GROUP BY transport_name", strArr);
+                    while (rawQuery.moveToNext()) {
+                        try {
+                            w2aVar.f(rawQuery.getInt(0), kl6.c, rawQuery.getString(1));
+                        } catch (Throwable th) {
+                            rawQuery.close();
+                            throw th;
+                        }
+                    }
+                    rawQuery.close();
+                    int delete = a.delete("events", "timestamp_ms < ?", strArr);
+                    a.setTransactionSuccessful();
+                    a.endTransaction();
+                    return Integer.valueOf(delete);
+                } finally {
                 }
-                break;
         }
-    }
-
-    public /* synthetic */ pnc(Object obj, Object obj2, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
     }
 }

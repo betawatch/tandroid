@@ -1,52 +1,25 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class m06 implements mw7 {
-    public final hu7 a;
-    public final LinkedHashSet b = new LinkedHashSet();
+public final class m06 extends j26 {
+    public static final /* synthetic */ long f = cy.a.objectFieldOffset(m06.class.getDeclaredField("_invoked$volatile"));
+    private volatile /* synthetic */ int _invoked$volatile = 0;
+    public final aw4 e;
 
-    public m06(hu7 hu7Var) {
-        this.a = hu7Var;
+    public m06(aw4 aw4Var) {
+        this.e = aw4Var;
     }
 
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        Iterator it = this.b.iterator();
-        while (true) {
-            boolean hasNext = it.hasNext();
-            hu7 hu7Var = this.a;
-            if (!hasNext) {
-                hu7Var.close();
-                return;
-            }
-            hu7Var.f((cs7) it.next());
+    @Override // j26
+    public final boolean k() {
+        return true;
+    }
+
+    @Override // j26
+    public final void l(Throwable th) {
+        if (cy.a.compareAndSwapInt(this, f, 0, 1)) {
+            this.e.invoke(th);
         }
-    }
-
-    @Override // mw7
-    public final void f(cs7 cs7Var) {
-        if (jgf.a(cs7Var)) {
-            this.b.add(cs7Var);
-        }
-    }
-
-    @Override // mw7
-    public final void g(int i, ByteBuffer byteBuffer, x21 x21Var) {
-        this.a.g(i, byteBuffer, x21Var);
-    }
-
-    @Override // mw7
-    public final int j(ew4 ew4Var) {
-        hu7 hu7Var = this.a;
-        int j = hu7Var.j(ew4Var);
-        if (ns7.m(ew4Var.t)) {
-            hu7Var.f(new iu7(ew4Var.G));
-        }
-        return j;
     }
 }

@@ -1,49 +1,95 @@
 // default package
 
-import org.telegram.ui.Components.UndoView;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.util.Pair;
+import java.util.Random;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tv1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jw1 b;
-    public final /* synthetic */ ug7 c;
+public final /* synthetic */ class tv1 implements ResultCallback, vd {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ tv1(jw1 jw1Var, ug7 ug7Var, byte b) {
-        this.a = b;
-        this.b = jw1Var;
-        this.c = ug7Var;
+    public /* synthetic */ tv1(xv1 xv1Var, e24 e24Var, boolean z, cp7 cp7Var, int i) {
+        this.c = xv1Var;
+        this.d = e24Var;
+        this.b = z;
+        this.e = cp7Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ug7 ug7Var = this.c;
-        jw1 jw1Var = this.b;
-        switch (b) {
-            case 0:
-                zw1 zw1Var = jw1Var.a;
-                zw1Var.o6();
-                UndoView undoView = zw1Var.Q3;
-                if (undoView != null) {
-                    undoView.k(0L, (zw1Var.d0.getVisibility() != 0 || zw1Var.W.getVisibility() == 0) ? 17 : 16, ug7Var.C0(), null, null, new tv1(jw1Var, ug7Var, (byte) 2));
-                    break;
-                }
-                break;
-            case 1:
-                zw1 zw1Var2 = jw1Var.a;
-                zw1Var2.Bc = ug7Var.f1();
-                zw1Var2.Cc = 0;
-                break;
-            default:
-                zw1 zw1Var3 = jw1Var.a;
-                if (zw1Var3.x5()) {
-                    loa b2 = loa.b(ug7Var.C0(), zw1Var3.o6, zw1Var3.I5, zw1Var3.p4, null, false, null, null, null, true, 0, 0, null, false);
-                    b2.K = zw1Var3.d7();
-                    zw1Var3.getSendMessagesHelper().q0(b2);
-                    break;
-                }
-                break;
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        xv1 xv1Var = (xv1) this.c;
+        e24 e24Var = (e24) this.d;
+        cp7 cp7Var = (cp7) this.e;
+        Pair pair = (Pair) obj;
+        if (pair != null) {
+            long longValue = ((Long) pair.first).longValue();
+            Bitmap bitmap = ((i9d) pair.second).a;
+            e24 e24Var2 = xv1Var.f;
+            if (e24Var2 == null || longValue != e24Var2.h(xv1Var.j ? 1 : 0) || bitmap == null) {
+                return;
+            }
+            ValueAnimator valueAnimator = xv1Var.i;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            int i = e24Var.j(this.b ? 1 : 0).settings.intensity;
+            cp7Var.J = ((i9d) pair.second).b;
+            cp7Var.i();
+            long j = xv1Var.z.vb;
+            if (cp7Var.J != null) {
+                cp7Var.K = new Random(j).nextInt(cp7Var.J.size());
+                cp7Var.i();
+            }
+            cp7Var.v(i, bitmap);
+            cp7Var.w(this.a);
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+            xv1Var.i = ofFloat;
+            ofFloat.addUpdateListener(new sv1(cp7Var, (byte) 2));
+            xv1Var.i.setDuration(250L);
+            xv1Var.i.start();
         }
+    }
+
+    @Override // vd
+    public final void u(de deVar, int i) {
+        lb4 lb4Var = (lb4) this.c;
+        hb4 hb4Var = (hb4) this.d;
+        fc7 fc7Var = (fc7) this.e;
+        if (hb4Var.getText().toString().length() > this.a) {
+            bm.D3(hb4Var);
+            return;
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {hb4Var.getText()};
+        tL_textWithEntities.entities = uz6.e0(lb4Var.a).Z(charSequenceArr, true, true);
+        CharSequence charSequence = charSequenceArr[0];
+        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
+        lb4Var.a(fc7Var, tL_textWithEntities, this.b);
+        deVar.dismiss();
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+    }
+
+    public /* synthetic */ tv1(lb4 lb4Var, hb4 hb4Var, int i, fc7 fc7Var, boolean z) {
+        this.c = lb4Var;
+        this.d = hb4Var;
+        this.a = i;
+        this.e = fc7Var;
+        this.b = z;
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

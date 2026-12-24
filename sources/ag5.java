@@ -1,49 +1,17 @@
 // default package
 
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ag5 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lg5 b;
-
-    public /* synthetic */ ag5(lg5 lg5Var, byte b) {
-        this.a = b;
-        this.b = lg5Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        lg5 lg5Var = this.b;
-        switch (b) {
-            case 0:
-                if (!lg5Var.a() && !lg5Var.d) {
-                    lg5Var.d = false;
-                    if (!lg5Var.f) {
-                        lg5Var.f = true;
-                        lg5Var.b.c();
-                    }
-                    if (!lg5Var.e) {
-                        lg5Var.a.dismiss();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (!lg5Var.a() && !lg5Var.d) {
-                    lg5Var.d = false;
-                    if (!lg5Var.f) {
-                        lg5Var.f = true;
-                        lg5Var.b.c();
-                    }
-                    if (!lg5Var.e) {
-                        lg5Var.a.dismiss();
-                        break;
-                    }
-                }
-                break;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ag5 extends ri5 {
+    @Override // ri5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (bm.S1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
     }
 }

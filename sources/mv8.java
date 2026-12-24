@@ -1,48 +1,138 @@
 // default package
 
-import android.util.SparseBooleanArray;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class mv8 {
-    public static final bs4 b;
-    public static final bs4 c;
-    public final n51 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public class mv8 extends FrameLayout {
+    public final xxa a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public boolean e;
+    public iw8 f;
+    public om h;
+    public Drawable n;
 
-    static {
-        SparseBooleanArray sparseBooleanArray = new SparseBooleanArray();
-        for (int i : new int[]{16, 17, 18, 21, 22, 23, 28, 30}) {
-            nif.q(!false);
-            sparseBooleanArray.append(i, true);
+    public mv8(Context context, k0c k0cVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        setClipChildren(false);
+        linearLayout.setClipChildren(false);
+        xxa xxaVar = new xxa(context);
+        this.a = xxaVar;
+        xxaVar.setTypeface(bm.o());
+        xxaVar.setTextSize(15);
+        r1c.W(xxaVar, p0c.A6, k0cVar);
+        linearLayout.addView(xxaVar, n6f.o(-1, -2));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 14.0f);
+        r1c.X(textView, p0c.s6, k0cVar);
+        textView.setLineSpacing(bm.M(2.0f), 1.0f);
+        linearLayout.addView(textView, n6f.q(-1, -2, 0.0f, 0, 0, 1, 0, 0));
+        addView(linearLayout, n6f.d(-1, -2.0f, 0, 62.0f, 8.0f, 48.0f, 9.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER_INSIDE;
+        imageView.setScaleType(scaleType);
+        addView(imageView, n6f.d(28, 28.0f, 0, 18.0f, 12.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.d = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.msg_arrowright);
+        r1c.s(imageView2, p0c.G6, k0cVar, PorterDuff.Mode.SRC_ATOP);
+        addView(imageView2, n6f.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
+    }
+
+    public final void a(iw8 iw8Var, boolean z) {
+        boolean p = znc.h(znc.t0).p();
+        ImageView imageView = this.d;
+        if (p && iw8Var.a == 12 && iw8Var.b == R.drawable.filled_premium_status2) {
+            imageView.setVisibility(8);
+            if (this.h == null) {
+                this.h = new om(bm.M(24.0f), 13, this, false);
+                if (isAttachedToWindow()) {
+                    this.h.a();
+                }
+            }
+            Long i = moc.i(znc.h(znc.t0).f());
+            b(i == null ? 0L : i.longValue(), false);
+        } else {
+            imageView.setVisibility(0);
+            om omVar = this.h;
+            if (omVar != null) {
+                omVar.b();
+                this.h = null;
+            }
         }
-        nif.q(!false);
-        b = new bs4(sparseBooleanArray);
-        SparseBooleanArray sparseBooleanArray2 = new SparseBooleanArray();
-        for (int i2 : new int[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 31, 20, 24, 25, 33, 26, 34, 35, 27, 29, 32}) {
-            nif.q(!false);
-            sparseBooleanArray2.append(i2, true);
+        this.f = iw8Var;
+        this.a.l(iw8Var.c, false);
+        this.b.setText(iw8Var.d);
+        this.c.setImageResource(iw8Var.b);
+        this.e = z;
+    }
+
+    public final void b(long j, boolean z) {
+        if (this.h == null) {
+            this.h = new om(bm.M(24.0f), 13, this, false);
+            if (isAttachedToWindow()) {
+                this.h.a();
+            }
         }
-        nif.q(!false);
-        c = new bs4(sparseBooleanArray2);
+        if (j != 0) {
+            this.h.j(j, z);
+            return;
+        }
+        if (this.n == null) {
+            Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_premium_prolfilestar).mutate();
+            this.n = mutate;
+            r1c.x(this, mutate, p0c.p6, null, PorterDuff.Mode.SRC_IN);
+        }
+        this.h.g(this.n, z);
     }
 
-    public mv8(nv8 nv8Var) {
-        n51 n51Var = new n51();
-        this.a = n51Var;
-        n51Var.c(nv8Var.a);
+    public final void c() {
+        this.h.setBounds((getWidth() - this.h.s) - bm.M(21.0f), (getHeight() - this.h.s) / 2, getWidth() - bm.M(21.0f), (getHeight() + this.h.s) / 2);
     }
 
-    public final void a(int i, boolean z) {
-        if (z) {
-            this.a.b(i);
+    @Override // android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.h != null) {
+            c();
+            this.h.k(Integer.valueOf(p0c.v0(null, p0c.p6, false)));
+            this.h.draw(canvas);
+        }
+        if (this.e) {
+            canvas.drawRect(bm.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), p0c.h0);
         }
     }
 
-    public final nv8 b() {
-        return new nv8(this.a.f());
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        om omVar = this.h;
+        if (omVar != null) {
+            omVar.a();
+        }
+        super.onAttachedToWindow();
     }
 
-    public mv8() {
-        this.a = new n51();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        om omVar = this.h;
+        if (omVar != null) {
+            omVar.b();
+        }
+        super.onDetachedFromWindow();
     }
 }

@@ -1,165 +1,69 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class lka extends i9 {
-    public final /* synthetic */ mka c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class lka {
+    public static final gk9 d;
+    public static final gk9 e;
+    public static final gk9 f;
+    public static final gk9 g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public final int a;
+    public final String b;
+    public final Bundle c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lka(mka mkaVar, Context context, y93 y93Var) {
-        super(context, y93Var, false);
-        this.c = mkaVar;
+    static {
+        jv5 jv5Var = lv5.b;
+        gk9 gk9Var = gk9.e;
+        d = gk9Var;
+        e = lv5.u(40010);
+        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
+        i9f.a(7, objArr);
+        f = lv5.o(7, objArr);
+        g = gk9Var;
+        String str = spc.a;
+        h = "0";
+        i = "1";
+        j = "2";
     }
 
-    @Override // i9
-    public final void j(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        final byte b = 1;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(lq2.f(0.18f, -16777216, -1));
-        mka mkaVar = this.c;
-        uka ukaVar = mkaVar.y;
-        tka tkaVar = ukaVar.I;
-        final byte b2 = 0;
-        boolean z = tkaVar != null && tkaVar.f;
-        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, z ? R.drawable.menu_views_reposts : ukaVar.S.a ? R.drawable.menu_views_reactions2 : R.drawable.menu_views_reactions, on6.M0(z ? 2131744887 : 2131744888, null), false, ukaVar.s);
-        if (!ukaVar.S.a) {
-            c.setAlpha(0.5f);
+    public lka(int i2) {
+        uaf.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
+        this.a = i2;
+        this.b = "";
+        this.c = Bundle.EMPTY;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(h, this.a);
+        bundle.putString(i, this.b);
+        bundle.putBundle(j, this.c);
+        return bundle;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof lka)) {
+            return false;
         }
-        c.setOnClickListener(new View.OnClickListener(this) { // from class: kka
-            public final /* synthetic */ lka b;
+        lka lkaVar = (lka) obj;
+        return this.a == lkaVar.a && TextUtils.equals(this.b, lkaVar.b);
+    }
 
-            {
-                this.b = this;
-            }
+    public final int hashCode() {
+        return Objects.hash(this.b, Integer.valueOf(this.a));
+    }
 
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                lka lkaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        uka ukaVar2 = lkaVar.c.y;
-                        ika ikaVar = ukaVar2.S;
-                        if (!ikaVar.a) {
-                            ika ikaVar2 = ukaVar2.Q;
-                            if (ikaVar2 != null) {
-                                ikaVar.a = true;
-                                ikaVar2.a = true;
-                            } else {
-                                ikaVar.a = true;
-                            }
-                            ukaVar2.g(true);
-                            ukaVar2.e();
-                            ukaVar2.R.a(ukaVar2);
-                        }
-                        lka lkaVar2 = ukaVar2.f;
-                        if (lkaVar2 != null) {
-                            lkaVar2.a();
-                            break;
-                        }
-                        break;
-                    default:
-                        uka ukaVar3 = lkaVar.c.y;
-                        ika ikaVar3 = ukaVar3.S;
-                        if (ikaVar3.a) {
-                            ika ikaVar4 = ukaVar3.Q;
-                            if (ikaVar4 != null) {
-                                ikaVar3.a = false;
-                                ikaVar4.a = false;
-                            } else {
-                                ikaVar3.a = false;
-                            }
-                            ukaVar3.g(true);
-                            ukaVar3.e();
-                            ukaVar3.R.a(ukaVar3);
-                        }
-                        lka lkaVar3 = ukaVar3.f;
-                        if (lkaVar3 != null) {
-                            lkaVar3.a();
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, !ukaVar.S.a ? R.drawable.menu_views_recent2 : R.drawable.menu_views_recent, on6.M0(2131744886, null), false, ukaVar.s);
-        if (ukaVar.S.a) {
-            c2.setAlpha(0.5f);
-        }
-        c2.setOnClickListener(new View.OnClickListener(this) { // from class: kka
-            public final /* synthetic */ lka b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                lka lkaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        uka ukaVar2 = lkaVar.c.y;
-                        ika ikaVar = ukaVar2.S;
-                        if (!ikaVar.a) {
-                            ika ikaVar2 = ukaVar2.Q;
-                            if (ikaVar2 != null) {
-                                ikaVar.a = true;
-                                ikaVar2.a = true;
-                            } else {
-                                ikaVar.a = true;
-                            }
-                            ukaVar2.g(true);
-                            ukaVar2.e();
-                            ukaVar2.R.a(ukaVar2);
-                        }
-                        lka lkaVar2 = ukaVar2.f;
-                        if (lkaVar2 != null) {
-                            lkaVar2.a();
-                            break;
-                        }
-                        break;
-                    default:
-                        uka ukaVar3 = lkaVar.c.y;
-                        ika ikaVar3 = ukaVar3.S;
-                        if (ikaVar3.a) {
-                            ika ikaVar4 = ukaVar3.Q;
-                            if (ikaVar4 != null) {
-                                ikaVar3.a = false;
-                                ikaVar4.a = false;
-                            } else {
-                                ikaVar3.a = false;
-                            }
-                            ukaVar3.g(true);
-                            ukaVar3.e();
-                            ukaVar3.R.a(ukaVar3);
-                        }
-                        lka lkaVar3 = ukaVar3.f;
-                        if (lkaVar3 != null) {
-                            lkaVar3.a();
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
-        View l8Var = new l8(j6c.B8, ukaVar.s, mkaVar.getContext());
-        l8Var.setTag(R.id.fit_width_tag, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, zdf.o(-1, 8));
-        String M0 = on6.M0(z ? 2131744023 : 2131743966, null);
-        y93 y93Var = ukaVar.s;
-        TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
-        textView.setTextSize(1, 13.0f);
-        m7c.X(textView, j6c.d5, y93Var);
-        textView.setPadding(cm.M(13.0f), cm.M(8.0f), cm.M(13.0f), cm.M(8.0f));
-        textView.setText(M0);
-        textView.setTag(R.id.fit_width_tag, 1);
-        textView.setMaxWidth(cm.M(200.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, zdf.o(-1, -2));
+    public lka(String str, Bundle bundle) {
+        this.a = 0;
+        this.b = str;
+        bundle.getClass();
+        this.c = new Bundle(bundle);
     }
 }

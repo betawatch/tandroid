@@ -1,41 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class iu7 implements cs7 {
-    public final int a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
 
-    public iu7(int i) {
-        nif.e("Unsupported orientation", i == 0 || i == 90 || i == 180 || i == 270);
-        this.a = i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class iu7 extends View implements e16 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final /* synthetic */ su7 d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iu7(su7 su7Var, Context context) {
+        super(context);
+        this.d = su7Var;
+        this.a = new Paint();
     }
 
-    @Override // cs7
-    public final ew4 a() {
-        return null;
-    }
-
-    @Override // cs7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(p0c.X5);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, o40.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{fp2.p(themedColor, (alpha * xw7.I3) / xw7.H4), fp2.p(themedColor, (alpha * xw7.F2) / xw7.H4), fp2.p(themedColor, (alpha * 96) / xw7.H4), fp2.p(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
         }
-        return (obj instanceof iu7) && this.a == ((iu7) obj).a;
-    }
-
-    public final int hashCode() {
-        return 527 + this.a;
-    }
-
-    public final String toString() {
-        return "Orientation= " + this.a;
-    }
-
-    @Override // cs7
-    public final void b(m57 m57Var) {
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

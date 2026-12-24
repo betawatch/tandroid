@@ -1,60 +1,33 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class nj1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public boolean b = false;
-    public final /* synthetic */ r18 c;
+public final class nj1 extends nx3 {
+    public final /* synthetic */ byte d0;
 
-    public /* synthetic */ nj1(r18 r18Var, byte b) {
-        this.a = b;
-        this.c = r18Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nj1(Context context, oya oyaVar, e eVar, int i, boolean z, k0c k0cVar, byte b) {
+        super(context, oyaVar, eVar, i, z, k0cVar);
+        this.d0 = b;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        r18 r18Var = this.c;
-        switch (b) {
+    @Override // nx3
+    public final void g() {
+        switch (this.d0) {
             case 0:
-                ck1 ck1Var = (ck1) r18Var;
-                ck1Var.r0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ck1Var.q0.invalidate();
-                if (!this.b && ck1Var.r0 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
-            case 1:
-                qj8 qj8Var = (qj8) r18Var;
-                qj8Var.c0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qj8Var.b0.invalidate();
-                if (!this.b && qj8Var.c0 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
-            case 2:
-                qtb qtbVar = (qtb) r18Var;
-                qtbVar.I2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                btb btbVar = qtbVar.H2;
-                if (btbVar != null) {
-                    btbVar.invalidate();
-                }
-                if (!this.b && qtbVar.I2 > 0.5f) {
-                    this.b = true;
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(bm.n);
                     break;
                 }
                 break;
             default:
-                f9c f9cVar = (f9c) r18Var;
-                f9cVar.n2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                f9cVar.m2.invalidate();
-                if (!this.b && f9cVar.n2 > 0.5f) {
-                    this.b = true;
+                super.g();
+                if (getEmojiView() != null) {
+                    getEmojiView().setBottomInset(bm.n);
                     break;
                 }
                 break;

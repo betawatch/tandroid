@@ -1,67 +1,194 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class sb7 {
-    public final Object a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
+public abstract class sb7 {
+    public static final char[] a;
 
-    public sb7(Object obj, int i, int i2, long j, int i3) {
-        this.a = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    public final sb7 a(Object obj) {
-        if (this.a.equals(obj)) {
-            return this;
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(a, 0, i2);
+            i -= i2;
         }
-        return new sb7(obj, this.b, this.c, this.d, this.e);
     }
 
-    public final boolean b(sb7 sb7Var) {
-        if (sb7Var == null) {
-            return false;
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
+            }
+            return;
         }
-        if (this == sb7Var) {
-            return true;
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
         }
-        return this.a.equals(sb7Var.a) && this.b == sb7Var.b && this.c == sb7Var.c && this.d == sb7Var.d;
-    }
-
-    public final boolean c() {
-        return this.b != -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        sb.append('\n');
+        a(i, sb);
+        if (!str.isEmpty()) {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(Character.toLowerCase(str.charAt(0)));
+            for (int i2 = 1; i2 < str.length(); i2++) {
+                char charAt = str.charAt(i2);
+                if (Character.isUpperCase(charAt)) {
+                    sb2.append("_");
+                }
+                sb2.append(Character.toLowerCase(charAt));
+            }
+            str = sb2.toString();
         }
-        if (!(obj instanceof sb7)) {
-            return false;
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            w61 w61Var = w61.c;
+            sb.append(pef.a(new w61(((String) obj).getBytes(my5.a))));
+            sb.append('\"');
+            return;
         }
-        sb7 sb7Var = (sb7) obj;
-        return b(sb7Var) && this.e == sb7Var.e;
+        if (obj instanceof w61) {
+            sb.append(": \"");
+            sb.append(pef.a((w61) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof gz4) {
+            sb.append(" {");
+            c((gz4) obj, sb, i + 2);
+            sb.append("\n");
+            a(i, sb);
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i3 = i + 2;
+        b(sb, i3, "key", entry.getKey());
+        b(sb, i3, "value", entry.getValue());
+        sb.append("\n");
+        a(i, sb);
+        sb.append("}");
     }
 
-    public final int hashCode() {
-        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
-    }
-
-    public sb7(long j, Object obj) {
-        this(obj, -1, -1, j, -1);
-    }
-
-    public sb7(Object obj, long j, int i) {
-        this(obj, -1, -1, j, i);
-    }
-
-    public sb7(Object obj) {
-        this(-1L, obj);
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x017d, code lost:
+    
+        if (((java.lang.Integer) r7).intValue() == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x01de, code lost:
+    
+        r13 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x018f, code lost:
+    
+        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a5, code lost:
+    
+        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L94;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c(gz4 gz4Var, StringBuilder sb, int i) {
+        int i2;
+        boolean booleanValue;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = gz4Var.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
+                break;
+            }
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i3++;
+        }
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                b(sb, i, xu2.l(4, 0, substring), gz4.e(method2, gz4Var, new Object[0]));
+            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                b(sb, i, xu2.l(3, 0, substring), gz4.e(method, gz4Var, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object e = gz4.e(method4, gz4Var, new Object[0]);
+                    if (method5 == null) {
+                        booleanValue = true;
+                        if (e instanceof Boolean) {
+                            equals = !((Boolean) e).booleanValue();
+                        } else if (!(e instanceof Integer)) {
+                            if (!(e instanceof Float)) {
+                                if (!(e instanceof Double)) {
+                                    equals = e instanceof String ? e.equals("") : e instanceof w61 ? e.equals(w61.c) : !(e instanceof p3) ? false : false;
+                                }
+                            }
+                        }
+                        if (equals) {
+                            booleanValue = false;
+                        }
+                    } else {
+                        booleanValue = ((Boolean) gz4.e(method5, gz4Var, new Object[0])).booleanValue();
+                    }
+                    if (booleanValue) {
+                        b(sb, i, substring, e);
+                    }
+                }
+            }
+            i2 = 3;
+        }
+        rmc rmcVar = gz4Var.unknownFields;
+        if (rmcVar != null) {
+            for (int i4 = 0; i4 < rmcVar.a; i4++) {
+                b(sb, i, String.valueOf(rmcVar.b[i4] >>> 3), rmcVar.c[i4]);
+            }
+        }
     }
 }

@@ -1,90 +1,51 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
-import android.widget.ImageView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class nk5 extends Drawable {
-    public final Paint a;
-    public final Paint b;
-    public long c;
-    public float d;
-    public boolean e;
-    public boolean f;
-    public ImageView g;
+public final class nk5 implements l6a {
+    public final /* synthetic */ ok5 a;
 
-    public nk5() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Paint(1);
-        this.d = 1.0f;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cm.M(1.5f));
+    public nk5(ok5 ok5Var) {
+        this.a = ok5Var;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        canvas.drawCircle(centerX, centerY, cm.M(10.0f), this.a);
-        int i = this.f ? -1147527 : -1;
-        Paint paint = this.b;
-        paint.setColor(i);
-        paint.setAlpha((int) (this.d * 255.0f));
-        canvas.drawCircle(centerX, centerY, cm.M(5.0f), paint);
-        if (this.f) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.c;
-            if (j > 17) {
-                j = 17;
-            }
-            this.c = elapsedRealtime;
-            boolean z = this.e;
-            if (!z) {
-                float f = (j / 2000.0f) + this.d;
-                this.d = f;
-                if (f >= 1.0f) {
-                    this.d = 1.0f;
-                    this.e = true;
-                }
-            } else if (z) {
-                float f2 = this.d - (j / 2000.0f);
-                this.d = f2;
-                if (f2 < 0.5f) {
-                    this.d = 0.5f;
-                    this.e = false;
-                }
-            }
-            this.g.invalidate();
+    @Override // l6a
+    public final boolean M1(int i) {
+        return true;
+    }
+
+    @Override // l6a
+    public final kp6 N0() {
+        return this.a.x.U1;
+    }
+
+    @Override // l6a
+    public final kp6 m1() {
+        return null;
+    }
+
+    @Override // l6a
+    public final void q(int i) {
+        ok5 ok5Var = this.a;
+        pk5 pk5Var = ok5Var.x;
+        if (i < 0 || i != ok5Var.n || ok5Var.h) {
+            return;
         }
+        int i2 = ok5Var.f - 1;
+        boolean z = pk5Var.p1.getVisibility() == 0;
+        ok5Var.f();
+        if (ok5Var.f > i2) {
+            pk5Var.F0(i2);
+        }
+        if (ok5Var.d.e() || !pk5Var.j1.Z0()) {
+            return;
+        }
+        pk5Var.p1.e(false, z);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // l6a
+    public final void k2(ArrayList arrayList) {
     }
 }

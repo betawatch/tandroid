@@ -1,295 +1,709 @@
 // default package
 
-import android.app.Activity;
 import android.graphics.Bitmap;
-import android.os.Build;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraController;
+import java.util.HashMap;
+import java.util.List;
+import org.xml.sax.Attributes;
+import org.xml.sax.helpers.DefaultHandler;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class rsb implements sl9 {
-    public final /* synthetic */ qtb a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class rsb extends DefaultHandler {
+    public final HashMap E;
+    public boolean F;
+    public boolean G;
+    public StringBuilder H;
+    public boolean I;
+    public int J;
+    public ArrayList K;
+    public Canvas a;
+    public Bitmap b;
+    public final tsb c;
+    public final int d;
+    public final int e;
+    public float f;
+    public final Paint h;
+    public final RectF n;
+    public final RectF r;
+    public final Integer s;
+    public final float w;
+    public final int x;
+    public boolean y;
 
-    public rsb(qtb qtbVar) {
-        this.a = qtbVar;
-    }
-
-    public final void a() {
-        aqb a;
-        qtb qtbVar = this.a;
-        ArrayList<aqb> content = qtbVar.E0.getContent();
-        int i = 0;
-        if (content.size() == 1) {
-            a = content.get(0);
-            qtbVar.O1 = a;
-        } else {
-            a = aqb.a(qtbVar.E0.getLayout(), qtbVar.E0.getContent());
-            qtbVar.O1 = a;
-        }
-        if (a != null && a.K) {
-            i = 1;
-        }
-        qtbVar.S1 = i;
-        osb osbVar = qtbVar.U0;
-        if (osbVar != null) {
-            osbVar.a(i);
-        }
-        wrb.a(qtbVar.c, qtbVar.O1);
-        qtbVar.J(1, true);
-    }
-
-    public final void b() {
-        ArrayList arrayList;
-        qtb qtbVar = this.a;
-        wsb wsbVar = qtbVar.F0;
-        if (wsbVar == null || qtbVar.W1 || qtbVar.T1 || !wsbVar.isInited()) {
-            return;
-        }
-        qtb qtbVar2 = this.a;
-        if (qtbVar2.j0 == 0) {
-            pr5 pr5Var = qtbVar2.q1;
-            if (pr5Var != null) {
-                pr5Var.f(true);
-            }
-            if (this.a.q0() && (arrayList = this.a.y2) != null && !arrayList.isEmpty()) {
-                qtb qtbVar3 = this.a;
-                a.b.getSharedPreferences("camera", 0).edit().putString("flashMode", (String) qtbVar3.y2.get(qtbVar3.x2)).commit();
-            }
-            this.a.F0.switchCamera();
-            ep7.e1().edit().putBoolean("stories_camera", this.a.F0.isFrontface()).apply();
-            boolean q0 = this.a.q0();
-            hs4 hs4Var = this.a.s;
-            if (q0) {
-                hs4Var.c(null);
-            } else {
-                hs4Var.d();
-            }
-        }
-    }
-
-    public final void c() {
-        boolean z;
-        boolean z2;
-        qtb qtbVar = this.a;
-        if (qtbVar.j0 != 0 || qtbVar.T1 || qtbVar.U1) {
-            return;
-        }
-        Activity activity = qtbVar.b;
-        if (activity != null) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                z2 = (activity.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") == 0 && activity.checkSelfPermission("android.permission.READ_MEDIA_VIDEO") == 0) ? false : true;
-                if (z2) {
-                    activity.requestPermissions(new String[]{"android.permission.READ_MEDIA_IMAGES", "android.permission.READ_MEDIA_VIDEO"}, v18.y1);
-                }
-            } else {
-                z2 = activity.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0;
-                if (z2) {
-                    activity.requestPermissions(new String[]{"android.permission.READ_EXTERNAL_STORAGE"}, v18.y1);
-                }
-            }
-            z = !z2;
-        } else {
-            z = true;
-        }
+    public rsb(int i, int i2, Integer num, boolean z, float f, int i3) {
+        this.f = 1.0f;
+        this.h = new Paint(1);
+        this.n = new RectF();
+        this.r = new RectF();
+        this.w = 1.0f;
+        this.y = false;
+        this.E = new HashMap();
+        this.I = false;
+        this.J = 0;
+        this.w = f;
+        this.d = i;
+        this.e = i2;
+        this.s = num;
+        this.x = i3;
         if (z) {
-            qtbVar.d(true);
+            this.c = new tsb();
         }
     }
 
-    public final void d() {
-        wsb wsbVar;
-        qtb qtbVar = this.a;
-        if (qtbVar.T1 || qtbVar.W1 || qtbVar.j0 != 0 || (wsbVar = qtbVar.F0) == null || !wsbVar.isInited()) {
-            return;
-        }
-        qtbVar.a1.f(true);
-        File file = qtbVar.K1;
-        if (file != null) {
-            try {
-                file.delete();
-            } catch (Exception unused) {
-            }
-            qtbVar.K1 = null;
-        }
-        le1 le1Var = qtbVar.G0;
-        if (le1Var != null) {
-            le1Var.h(true);
-        }
-        qtbVar.K1 = aqb.w(qtbVar.c, "jpg");
-        qtbVar.T1 = true;
-        qtbVar.n();
-        byte b = 0;
-        qtbVar.g2 = false;
-        if (qtbVar.F0.isFrontface() && qtbVar.x2 == 1) {
-            qtbVar.o();
-        }
-        if (!qtbVar.q0()) {
-            h(null);
-            return;
-        }
-        hs4 hs4Var = qtbVar.s;
-        nx9 nx9Var = new nx9(this, (byte) 19);
-        hs4Var.h(hs4Var.p);
-        hs4Var.e(1.0f, 320L, new cs4(hs4Var, nx9Var, b));
-    }
-
-    public final void e(boolean z) {
-        qtb qtbVar = this.a;
-        if (qtbVar.V1 || !qtbVar.U1) {
-            return;
-        }
-        qtbVar.V1 = true;
-        cm.g3(new psb(this, (byte) 0), z ? 0L : 400L);
-    }
-
-    public final void f(Runnable runnable, boolean z) {
-        wsb wsbVar;
-        qtb qtbVar = this.a;
-        if (qtbVar.U1 || qtbVar.V1 || qtbVar.W1 || qtbVar.j0 != 0 || (wsbVar = qtbVar.F0) == null || wsbVar.getCameraSession() == null) {
-            return;
-        }
-        pr5 pr5Var = qtbVar.p1;
-        if (pr5Var != null) {
-            pr5Var.f(true);
-        }
-        pr5 pr5Var2 = qtbVar.q1;
-        if (pr5Var2 != null) {
-            pr5Var2.f(true);
-        }
-        qtbVar.a1.f(true);
-        qtbVar.U1 = true;
-        le1 le1Var = qtbVar.G0;
-        if (le1Var != null) {
-            le1Var.h(true);
-        }
-        File file = qtbVar.K1;
-        if (file != null) {
-            try {
-                file.delete();
-            } catch (Exception unused) {
-            }
-            qtbVar.K1 = null;
-        }
-        qtbVar.K1 = aqb.w(qtbVar.c, "mp4");
-        qtbVar.n();
-        qtbVar.g2 = false;
-        if (qtbVar.F0.isFrontface() && qtbVar.x2 == 1) {
-            qtbVar.o();
-        }
-        if (qtbVar.q0()) {
-            qtbVar.s.c(new qsb(this, z, runnable));
-        } else {
-            g(runnable, z);
-        }
-    }
-
-    public final void g(Runnable runnable, boolean z) {
-        qtb qtbVar = this.a;
-        if (qtbVar.F0 != null) {
-            CameraController.getInstance().recordVideo(qtbVar.F0.getCameraSessionObject(), qtbVar.K1, false, new uva(this, (byte) 23), new qsb(this, runnable, z), qtbVar.F0, true);
-            if (qtbVar.S1 != 1) {
-                qtbVar.S1 = 1;
-                qtbVar.M0.a(false, true);
-                qtbVar.i0(qtbVar.S1 == 1, true);
-                qtbVar.U0.a(qtbVar.S1);
-                tl9 tl9Var = qtbVar.S0;
-                boolean z2 = qtbVar.S1 == 1;
-                tl9Var.r0 = -1.0f;
-                tl9Var.s0 = z2;
-                tl9Var.invalidate();
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:22:0x007a  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x009b  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x004f  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0031  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void h(yvc yvcVar) {
-        boolean z;
-        FileOutputStream fileOutputStream;
-        qtb qtbVar = this.a;
-        int i = qtbVar.c;
-        byte b = 1;
-        if (!qtbVar.q0()) {
-            qtbVar.F0.startTakePictureAnimation(true);
-        }
-        if ((qtbVar.F0.isDual() && TextUtils.equals(qtbVar.F0.getCameraSession().getCurrentFlashMode(), "off")) || qtbVar.E0.i()) {
-            if (!qtbVar.E0.i()) {
-                qtbVar.F0.pauseAsTakingPicture();
-            }
-            Bitmap bitmap = qtbVar.F0.getTextureView().getBitmap();
-            try {
-                fileOutputStream = new FileOutputStream(qtbVar.K1.getAbsoluteFile());
-                try {
-                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, fileOutputStream);
-                } finally {
-                }
-            } catch (Exception e) {
-                e = e;
-                z = false;
-            }
-            try {
-                fileOutputStream.close();
-                z = true;
-            } catch (Exception e2) {
-                e = e2;
-                z = true;
-                pj4.g(e, true);
-                bitmap.recycle();
-                if (z) {
-                }
-            }
-            bitmap.recycle();
+    public final void a(zob zobVar, Integer num, boolean z) {
+        Float valueOf;
+        Paint paint = this.h;
+        Integer num2 = this.s;
+        if (num2 != null) {
+            paint.setColor(num2.intValue());
         } else {
-            z = false;
+            paint.setColor((num.intValue() & 16777215) | (-16777216));
         }
-        if (z) {
-            le1 le1Var = qtbVar.G0;
-            if (le1Var != null) {
-                le1Var.h(true);
+        String q = zobVar.q("opacity");
+        Float f = null;
+        if (q != null) {
+            try {
+                valueOf = Float.valueOf(Float.parseFloat(q));
+            } catch (NumberFormatException unused) {
             }
-            qtbVar.T1 = CameraController.getInstance().takePicture(qtbVar.K1, true, qtbVar.F0.getCameraSessionObject(), new tv9(this, yvcVar, (byte) 19));
-            return;
-        }
-        qtbVar.T1 = false;
-        le1 le1Var2 = qtbVar.G0;
-        if (le1Var2 != null) {
-            le1Var2.h(false);
-        }
-        aqb m = aqb.m(qtbVar.K1, 0);
-        m.J0 = qtbVar.z0;
-        m.K0 = qtbVar.A0;
-        if (!qtbVar.E0.i()) {
-            qtbVar.O1 = m;
-            wrb.a(i, m);
-            qtbVar.P1 = false;
-            if (yvcVar != null) {
-                yvcVar.a(new psb(this, b));
+            if (valueOf == null) {
+                String q2 = zobVar.q(z ? "fill-opacity" : "stroke-opacity");
+                if (q2 != null) {
+                    try {
+                        f = Float.valueOf(Float.parseFloat(q2));
+                    } catch (NumberFormatException unused2) {
+                    }
+                }
+                valueOf = f;
+            }
+            if (valueOf != null) {
+                paint.setAlpha(xw7.d4);
                 return;
             } else {
-                qtbVar.J(1, true);
+                paint.setAlpha((int) (valueOf.floatValue() * 255.0f));
                 return;
             }
         }
-        qtbVar.K1 = null;
-        if (qtbVar.E0.l(m)) {
-            aqb a = aqb.a(qtbVar.E0.getLayout(), qtbVar.E0.getContent());
-            qtbVar.O1 = a;
-            wrb.a(i, a);
-            qtbVar.P1 = false;
-            if (yvcVar != null) {
-                yvcVar.a(null);
-            }
-        } else if (yvcVar != null) {
-            yvcVar.a(null);
+        valueOf = null;
+        if (valueOf == null) {
         }
-        qtbVar.m0(true);
+        if (valueOf != null) {
+        }
+    }
+
+    public final boolean b(zob zobVar) {
+        if (!"none".equals(zobVar.q("display"))) {
+            String q = zobVar.q("fill");
+            if (q != null && q.startsWith("url(#")) {
+                q.substring(5, q.length() - 1);
+                return false;
+            }
+            Integer s = zobVar.s("fill");
+            Paint paint = this.h;
+            if (s != null) {
+                a(zobVar, s, true);
+                paint.setStyle(Paint.Style.FILL);
+                return true;
+            }
+            if (zobVar.q("fill") == null && zobVar.q("stroke") == null) {
+                paint.setStyle(Paint.Style.FILL);
+                Integer num = this.s;
+                if (num != null) {
+                    paint.setColor(num.intValue());
+                    return true;
+                }
+                paint.setColor(-16777216);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0030  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0045  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0074  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x007a  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x004b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean c(zob zobVar) {
+        Integer s;
+        Float valueOf;
+        String q;
+        String q2;
+        if ("none".equals(zobVar.q("display")) || (s = zobVar.s("stroke")) == null) {
+            return false;
+        }
+        a(zobVar, s, false);
+        String q3 = zobVar.q("stroke-width");
+        if (q3 != null) {
+            try {
+                valueOf = Float.valueOf(Float.parseFloat(q3));
+            } catch (NumberFormatException unused) {
+            }
+            Paint paint = this.h;
+            if (valueOf != null) {
+                paint.setStrokeWidth(valueOf.floatValue());
+            }
+            q = zobVar.q("stroke-linecap");
+            if (!"round".equals(q)) {
+                paint.setStrokeCap(Paint.Cap.ROUND);
+            } else if ("square".equals(q)) {
+                paint.setStrokeCap(Paint.Cap.SQUARE);
+            } else if ("butt".equals(q)) {
+                paint.setStrokeCap(Paint.Cap.BUTT);
+            }
+            q2 = zobVar.q("stroke-linejoin");
+            if (!"miter".equals(q2)) {
+                paint.setStrokeJoin(Paint.Join.MITER);
+            } else if ("round".equals(q2)) {
+                paint.setStrokeJoin(Paint.Join.ROUND);
+            } else if ("bevel".equals(q2)) {
+                paint.setStrokeJoin(Paint.Join.BEVEL);
+            }
+            paint.setStyle(Paint.Style.STROKE);
+            return true;
+        }
+        valueOf = null;
+        Paint paint2 = this.h;
+        if (valueOf != null) {
+        }
+        q = zobVar.q("stroke-linecap");
+        if (!"round".equals(q)) {
+        }
+        q2 = zobVar.q("stroke-linejoin");
+        if (!"miter".equals(q2)) {
+        }
+        paint2.setStyle(Paint.Style.STROKE);
+        return true;
+    }
+
+    @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
+    public final void characters(char[] cArr, int i, int i2) {
+        StringBuilder sb = this.H;
+        if (sb != null) {
+            sb.append(cArr, i, i2);
+        }
+    }
+
+    public final Bitmap d() {
+        return this.b;
+    }
+
+    public final List e() {
+        return this.K;
+    }
+
+    @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
+    public final void endElement(String str, String str2, String str3) {
+        int indexOf;
+        if (this.I) {
+            int i = this.J - 1;
+            this.J = i;
+            if (i == 0) {
+                this.I = false;
+            }
+            return;
+        }
+        str2.getClass();
+        switch (str2) {
+            case "g":
+            case "defs":
+            case "clipPath":
+                this.G = false;
+                break;
+            case "style":
+                StringBuilder sb = this.H;
+                if (sb != null) {
+                    String[] split = sb.toString().split("\\}");
+                    for (int i2 = 0; i2 < split.length; i2++) {
+                        String replace = split[i2].trim().replace("\t", "").replace("\n", "");
+                        split[i2] = replace;
+                        if (replace.length() != 0 && split[i2].charAt(0) == '.' && (indexOf = split[i2].indexOf(123)) >= 0) {
+                            this.E.put(split[i2].substring(1, indexOf).trim(), new ssb(split[i2].substring(indexOf + 1)));
+                        }
+                    }
+                    this.H = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void f() {
+        if (this.y) {
+            tsb tsbVar = this.c;
+            if (tsbVar == null) {
+                this.a.restore();
+            } else {
+                int[] iArr = tsb.t;
+                tsbVar.a.add(null);
+            }
+        }
+    }
+
+    public final void g(Attributes attributes) {
+        String k = usb.k("transform", attributes);
+        boolean z = k != null;
+        this.y = z;
+        if (z) {
+            Matrix n = usb.n(k);
+            tsb tsbVar = this.c;
+            if (tsbVar != null) {
+                int[] iArr = tsb.t;
+                tsbVar.a.add(n);
+            } else {
+                this.a.save();
+                this.a.concat(n);
+            }
+        }
+    }
+
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x022c  */
+    @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void startElement(String str, String str2, String str3, Attributes attributes) {
+        r9d r9dVar;
+        wl9 wl9Var;
+        String k;
+        float min;
+        Paint paint;
+        char c;
+        Float valueOf = Float.valueOf(0.0f);
+        if (!"g".equals(str3) || this.I) {
+            if (this.I) {
+                this.J++;
+                if ("rect".equals(str3)) {
+                    float f = this.f;
+                    try {
+                        float parseFloat = Float.parseFloat(attributes.getValue("x"));
+                        float parseFloat2 = Float.parseFloat(attributes.getValue("y"));
+                        RectF rectF = new RectF(parseFloat, parseFloat2, Float.parseFloat(attributes.getValue("width")) + parseFloat, Float.parseFloat(attributes.getValue("height")) + parseFloat2);
+                        Matrix n = usb.n(attributes.getValue("transform"));
+                        n.postScale(f, f);
+                        r9dVar = new r9d(rectF, n);
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                        r9dVar = null;
+                    }
+                    if (r9dVar != null) {
+                        ArrayList arrayList = this.K;
+                        if (arrayList == null) {
+                            arrayList = new ArrayList();
+                            this.K = arrayList;
+                        }
+                        arrayList.add(r9dVar);
+                        return;
+                    }
+                    return;
+                }
+                return;
+            }
+        } else if ("GiftPatterns".equals(attributes.getValue("id"))) {
+            this.I = true;
+            this.J = 1;
+        }
+        if (!this.G || str2.equals("style")) {
+            str2.getClass();
+            char c2 = 65535;
+            switch (str2.hashCode()) {
+                case -1656480802:
+                    if (str2.equals("ellipse")) {
+                        c2 = 0;
+                        break;
+                    }
+                    break;
+                case -1360216880:
+                    if (str2.equals("circle")) {
+                        c2 = 1;
+                        break;
+                    }
+                    break;
+                case -397519558:
+                    if (str2.equals("polygon")) {
+                        c2 = 2;
+                        break;
+                    }
+                    break;
+                case xw7.n1 /* 103 */:
+                    if (str2.equals("g")) {
+                        c2 = 3;
+                        break;
+                    }
+                    break;
+                case 114276:
+                    if (str2.equals("svg")) {
+                        c = 4;
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 3079438:
+                    if (str2.equals("defs")) {
+                        c = 5;
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 3321844:
+                    if (str2.equals("line")) {
+                        c = 6;
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 3433509:
+                    if (str2.equals("path")) {
+                        c = 7;
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 3496420:
+                    if (str2.equals("rect")) {
+                        c = '\b';
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 109780401:
+                    if (str2.equals("style")) {
+                        c = '\t';
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 561938880:
+                    if (str2.equals("polyline")) {
+                        c = '\n';
+                        c2 = c;
+                        break;
+                    }
+                    break;
+                case 917656469:
+                    if (str2.equals("clipPath")) {
+                        c = 11;
+                        c2 = c;
+                        break;
+                    }
+                    break;
+            }
+            HashMap hashMap = this.E;
+            tsb tsbVar = this.c;
+            Paint paint2 = this.h;
+            switch (c2) {
+                case 0:
+                    Float j = usb.j("cx", attributes);
+                    Float j2 = usb.j("cy", attributes);
+                    Float j3 = usb.j("rx", attributes);
+                    Float j4 = usb.j("ry", attributes);
+                    if (j != null && j2 != null && j3 != null && j4 != null) {
+                        g(attributes);
+                        zob zobVar = new zob(attributes, hashMap);
+                        float floatValue = j.floatValue() - j3.floatValue();
+                        float floatValue2 = j2.floatValue() - j4.floatValue();
+                        float floatValue3 = j3.floatValue() + j.floatValue();
+                        float floatValue4 = j4.floatValue() + j2.floatValue();
+                        RectF rectF2 = this.n;
+                        rectF2.set(floatValue, floatValue2, floatValue3, floatValue4);
+                        if (b(zobVar)) {
+                            if (tsbVar != null) {
+                                osb osbVar = new osb(rectF2);
+                                int[] iArr = tsb.t;
+                                tsbVar.a(osbVar, paint2);
+                            } else {
+                                this.a.drawOval(rectF2, paint2);
+                            }
+                        }
+                        if (c(zobVar)) {
+                            if (tsbVar != null) {
+                                osb osbVar2 = new osb(rectF2);
+                                int[] iArr2 = tsb.t;
+                                tsbVar.a(osbVar2, paint2);
+                            } else {
+                                this.a.drawOval(rectF2, paint2);
+                            }
+                        }
+                        f();
+                        break;
+                    }
+                    break;
+                case 1:
+                    Float j5 = usb.j("cx", attributes);
+                    Float j6 = usb.j("cy", attributes);
+                    Float j7 = usb.j("r", attributes);
+                    if (j5 != null && j6 != null && j7 != null) {
+                        g(attributes);
+                        zob zobVar2 = new zob(attributes, hashMap);
+                        if (b(zobVar2)) {
+                            if (tsbVar != null) {
+                                msb msbVar = new msb(j5.floatValue(), j6.floatValue(), j7.floatValue());
+                                int[] iArr3 = tsb.t;
+                                tsbVar.a(msbVar, paint2);
+                            } else {
+                                this.a.drawCircle(j5.floatValue(), j6.floatValue(), j7.floatValue(), paint2);
+                            }
+                        }
+                        if (c(zobVar2)) {
+                            if (tsbVar != null) {
+                                msb msbVar2 = new msb(j5.floatValue(), j6.floatValue(), j7.floatValue());
+                                int[] iArr4 = tsb.t;
+                                tsbVar.a(msbVar2, paint2);
+                            } else {
+                                this.a.drawCircle(j5.floatValue(), j6.floatValue(), j7.floatValue(), paint2);
+                            }
+                        }
+                        f();
+                        break;
+                    }
+                    break;
+                case 2:
+                case '\n':
+                    int length = attributes.getLength();
+                    int i = 0;
+                    while (true) {
+                        if (i >= length) {
+                            wl9Var = null;
+                        } else if (attributes.getLocalName(i).equals("points")) {
+                            wl9Var = usb.m(attributes.getValue(i));
+                        } else {
+                            i++;
+                        }
+                    }
+                    if (wl9Var != null) {
+                        Path path = new Path();
+                        ArrayList arrayList2 = wl9Var.a;
+                        if (arrayList2.size() > 1) {
+                            g(attributes);
+                            zob zobVar3 = new zob(attributes, hashMap);
+                            path.moveTo(((Float) arrayList2.get(0)).floatValue(), ((Float) arrayList2.get(1)).floatValue());
+                            for (int i2 = 2; i2 < arrayList2.size(); i2 += 2) {
+                                path.lineTo(((Float) arrayList2.get(i2)).floatValue(), ((Float) arrayList2.get(i2 + 1)).floatValue());
+                            }
+                            if (str2.equals("polygon")) {
+                                path.close();
+                            }
+                            if (b(zobVar3)) {
+                                if (tsbVar != null) {
+                                    int[] iArr5 = tsb.t;
+                                    tsbVar.a(path, paint2);
+                                } else {
+                                    this.a.drawPath(path, paint2);
+                                }
+                            }
+                            if (c(zobVar3)) {
+                                if (tsbVar != null) {
+                                    int[] iArr6 = tsb.t;
+                                    tsbVar.a(path, paint2);
+                                } else {
+                                    this.a.drawPath(path, paint2);
+                                }
+                            }
+                            f();
+                            break;
+                        }
+                    }
+                    break;
+                case 3:
+                    if ("bounds".equalsIgnoreCase(usb.k("id", attributes))) {
+                        this.G = true;
+                        break;
+                    }
+                    break;
+                case 4:
+                    Float j8 = usb.j("width", attributes);
+                    Float j9 = usb.j("height", attributes);
+                    if ((j8 == null || j9 == null) && (k = usb.k("viewBox", attributes)) != null) {
+                        String[] split = k.split(" ");
+                        Float valueOf2 = Float.valueOf(Float.parseFloat(split[2]));
+                        j9 = Float.valueOf(Float.parseFloat(split[3]));
+                        j8 = valueOf2;
+                    }
+                    int i3 = this.e;
+                    int i4 = this.d;
+                    if (j8 == null || j9 == null) {
+                        j8 = Float.valueOf(i4);
+                        j9 = Float.valueOf(i3);
+                    }
+                    int ceil = (int) Math.ceil(j8.floatValue());
+                    int ceil2 = (int) Math.ceil(j9.floatValue());
+                    if (ceil != 0 && ceil2 != 0) {
+                        if (i4 == 0 || i3 == 0) {
+                            i4 = ceil;
+                            i3 = ceil2;
+                        } else {
+                            if (this.x == 2) {
+                                min = i4 / ceil;
+                                this.f = min;
+                            } else {
+                                min = Math.min(i4 / ceil, i3 / ceil2);
+                                this.f = min;
+                            }
+                            i4 = (int) (ceil * min);
+                            i3 = (int) (ceil2 * min);
+                        }
+                    }
+                    if (tsbVar == null) {
+                        Bitmap createBitmap = Bitmap.createBitmap(i4, i3, this.F ? Bitmap.Config.ALPHA_8 : Bitmap.Config.ARGB_8888);
+                        this.b = createBitmap;
+                        createBitmap.eraseColor(0);
+                        Canvas canvas = new Canvas(this.b);
+                        this.a = canvas;
+                        float f2 = this.f;
+                        if (f2 != 0.0f) {
+                            float f3 = this.w * f2;
+                            canvas.scale(f3, f3);
+                            break;
+                        }
+                    } else {
+                        tsbVar.d = i4;
+                        tsbVar.e = i3;
+                        break;
+                    }
+                    break;
+                case 5:
+                case 11:
+                    this.G = true;
+                    break;
+                case 6:
+                    Float j10 = usb.j("x1", attributes);
+                    Float j11 = usb.j("x2", attributes);
+                    Float j12 = usb.j("y1", attributes);
+                    Float j13 = usb.j("y2", attributes);
+                    if (c(new zob(attributes, hashMap))) {
+                        g(attributes);
+                        if (tsbVar != null) {
+                            float floatValue5 = j10.floatValue();
+                            float floatValue6 = j12.floatValue();
+                            float floatValue7 = j11.floatValue();
+                            float floatValue8 = j13.floatValue();
+                            nsb nsbVar = new nsb();
+                            nsbVar.a = floatValue5;
+                            nsbVar.b = floatValue6;
+                            nsbVar.c = floatValue7;
+                            nsbVar.d = floatValue8;
+                            int[] iArr7 = tsb.t;
+                            tsbVar.a(nsbVar, paint2);
+                        } else {
+                            this.a.drawLine(j10.floatValue(), j12.floatValue(), j11.floatValue(), j13.floatValue(), paint2);
+                        }
+                        f();
+                        break;
+                    }
+                    break;
+                case 7:
+                    Path b = usb.b(usb.k("d", attributes));
+                    g(attributes);
+                    zob zobVar4 = new zob(attributes, hashMap);
+                    if (b(zobVar4)) {
+                        if (tsbVar != null) {
+                            int[] iArr8 = tsb.t;
+                            tsbVar.a(b, paint2);
+                        } else {
+                            this.a.drawPath(b, paint2);
+                        }
+                    }
+                    if (c(zobVar4)) {
+                        if (tsbVar != null) {
+                            int[] iArr9 = tsb.t;
+                            tsbVar.a(b, paint2);
+                        } else {
+                            this.a.drawPath(b, paint2);
+                        }
+                    }
+                    f();
+                    break;
+                case '\b':
+                    Float j14 = usb.j("x", attributes);
+                    if (j14 == null) {
+                        j14 = valueOf;
+                    }
+                    Float j15 = usb.j("y", attributes);
+                    if (j15 != null) {
+                        valueOf = j15;
+                    }
+                    Float j16 = usb.j("width", attributes);
+                    Float j17 = usb.j("height", attributes);
+                    Float j18 = usb.j("rx", attributes);
+                    g(attributes);
+                    zob zobVar5 = new zob(attributes, hashMap);
+                    boolean b2 = b(zobVar5);
+                    RectF rectF3 = this.r;
+                    if (b2) {
+                        if (tsbVar == null) {
+                            if (j18 == null) {
+                                this.a.drawRect(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue(), paint2);
+                                paint = paint2;
+                                if (c(zobVar5)) {
+                                    if (tsbVar != null) {
+                                        if (j18 != null) {
+                                            qsb qsbVar = new qsb(new RectF(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue()), j18.floatValue());
+                                            int[] iArr10 = tsb.t;
+                                            tsbVar.a(qsbVar, paint);
+                                        } else {
+                                            RectF rectF4 = new RectF(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue());
+                                            int[] iArr11 = tsb.t;
+                                            tsbVar.a(rectF4, paint);
+                                        }
+                                    } else if (j18 != null) {
+                                        rectF3.set(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue());
+                                        this.a.drawRoundRect(rectF3, j18.floatValue(), j18.floatValue(), paint);
+                                    } else {
+                                        this.a.drawRect(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue(), paint);
+                                    }
+                                }
+                                f();
+                                break;
+                            } else {
+                                rectF3.set(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue());
+                                this.a.drawRoundRect(rectF3, j18.floatValue(), j18.floatValue(), paint2);
+                            }
+                        } else if (j18 != null) {
+                            qsb qsbVar2 = new qsb(new RectF(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue()), j18.floatValue());
+                            int[] iArr12 = tsb.t;
+                            tsbVar.a(qsbVar2, paint2);
+                        } else {
+                            RectF rectF5 = new RectF(j14.floatValue(), valueOf.floatValue(), j16.floatValue() + j14.floatValue(), j17.floatValue() + valueOf.floatValue());
+                            int[] iArr13 = tsb.t;
+                            tsbVar.a(rectF5, paint2);
+                        }
+                    }
+                    paint = paint2;
+                    if (c(zobVar5)) {
+                    }
+                    f();
+                case '\t':
+                    this.H = new StringBuilder();
+                    break;
+            }
+        }
+    }
+
+    @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
+    public final void endDocument() {
+    }
+
+    @Override // org.xml.sax.helpers.DefaultHandler, org.xml.sax.ContentHandler
+    public final void startDocument() {
+    }
+
+    public rsb(int i, int i2, Integer num, boolean z) {
+        this(i, i2, num, z, 1.0f, 1);
     }
 }

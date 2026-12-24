@@ -1,54 +1,111 @@
 // default package
 
-import java.io.InputStream;
-import java.util.ArrayDeque;
-import java.util.Arrays;
+import android.content.Context;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class m71 {
-    public static byte[] a(ArrayDeque arrayDeque, int i) {
-        if (arrayDeque.isEmpty()) {
-            return new byte[0];
-        }
-        byte[] bArr = (byte[]) arrayDeque.remove();
-        if (bArr.length == i) {
-            return bArr;
-        }
-        int length = i - bArr.length;
-        byte[] copyOf = Arrays.copyOf(bArr, i);
-        while (length > 0) {
-            byte[] bArr2 = (byte[]) arrayDeque.remove();
-            int min = Math.min(length, bArr2.length);
-            System.arraycopy(bArr2, 0, copyOf, i - length, min);
-            length -= min;
-        }
-        return copyOf;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public class m71 extends e {
+    public k71 a;
+    public bi9 b;
+    public final ArrayList c;
+    public ArrayList d;
+    public int e;
+
+    public m71(Bundle bundle) {
+        super(bundle);
+        this.c = new ArrayList();
+        this.d = new ArrayList();
     }
 
-    public static byte[] b(InputStream inputStream) {
-        inputStream.getClass();
-        ArrayDeque arrayDeque = new ArrayDeque(20);
-        int i = 128;
-        int i2 = 0;
-        while (i2 < 2147483639) {
-            int min = Math.min(i, 2147483639 - i2);
-            byte[] bArr = new byte[min];
-            arrayDeque.add(bArr);
-            int i3 = 0;
-            while (i3 < min) {
-                int read = inputStream.read(bArr, i3, min - i3);
-                if (read == -1) {
-                    return a(arrayDeque, i2);
-                }
-                i3 += read;
-                i2 += read;
+    public final void Z() {
+        ArrayList arrayList;
+        boolean z = this.isPaused;
+        ArrayList arrayList2 = this.c;
+        if (z || this.a == null) {
+            arrayList = null;
+        } else {
+            arrayList = new ArrayList();
+            arrayList.addAll(arrayList2);
+        }
+        arrayList2.clear();
+        arrayList2.add(new l71(1, null));
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        boolean z2 = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList3.get(i);
+            i++;
+            arrayList2.add(new l71(2, (d71) obj));
+            z2 = true;
+        }
+        if (z2) {
+            arrayList2.add(new l71(3, null));
+            arrayList2.add(new l71(4, null));
+        }
+        arrayList2.add(new l71(3, null));
+        k71 k71Var = this.a;
+        if (k71Var != null) {
+            if (arrayList != null) {
+                k71Var.E(arrayList, arrayList2);
+            } else {
+                k71Var.f();
             }
-            i = bcf.e(i * (i < 4096 ? 4 : 2));
         }
-        if (inputStream.read() == -1) {
-            return a(arrayDeque, 2147483639);
-        }
-        throw new OutOfMemoryError("input is too large to fit in a byte array");
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        this.simpleActionBar.setBackButtonDrawable(new pe0(false));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 14));
+        this.simpleActionBar.setTitle(wi6.M0(2131747505, null));
+        bi9 bi9Var = new bi9(context, null);
+        this.b = bi9Var;
+        bi9Var.z1();
+        this.b.setSectionsDrawBackground(true);
+        qe3 qe3Var = new qe3();
+        qe3Var.C = false;
+        qe3Var.m = false;
+        this.b.setItemAnimator(qe3Var);
+        this.b.setLayoutManager(new cc6());
+        bi9 bi9Var2 = this.b;
+        k71 k71Var = new k71(this);
+        this.a = k71Var;
+        bi9Var2.setAdapter(k71Var);
+        this.b.setOnItemClickListener(new mh0(this, (byte) 20));
+        frameLayout.addView(this.b);
+        Z();
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final bi9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.e = getArguments().getInt(TeXSymbolParser.TYPE_ATTR);
+        Z();
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,45 +1,94 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
+import android.animation.ObjectAnimator;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class vc1 implements wc1 {
-    public final /* synthetic */ byte a;
-    public final Object b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class vc1 implements TextWatcher {
+    public int a;
+    public boolean b;
+    public final /* synthetic */ ad1 c;
 
-    public /* synthetic */ vc1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public vc1(ad1 ad1Var) {
+        this.c = ad1Var;
     }
 
-    @Override // wc1
-    public final void a(Throwable th) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((ScheduledFuture) obj).cancel(false);
-                break;
-            case 1:
-                ((xz4) obj).invoke(th);
-                break;
-            default:
-                ((tu3) obj).dispose();
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        ad1 ad1Var = this.c;
+        sc1 sc1Var = ad1Var.d0;
+        jo joVar = ad1Var.w;
+        ad1Var.x = Character.codePointCount(editable, 0, editable.length());
+        int captionLimit = ad1Var.getCaptionLimit();
+        int i = ad1Var.x;
+        String valueOf = i + 25 > captionLimit ? String.valueOf(captionLimit - i) : null;
+        joVar.a();
+        joVar.setText(valueOf);
+        joVar.setTextColor(ad1Var.x >= captionLimit ? -1280137 : -1);
+        if (ad1Var.x > captionLimit && !znc.h(ad1Var.V).p() && ad1Var.x < ad1Var.getCaptionPremiumLimit() && ad1Var.x > this.a && (ad1Var.e() || pk7.u1(ad1Var.V).P3())) {
+            int i2 = -ad1Var.O;
+            ad1Var.O = i2;
+            bm.E3(i2, joVar, null);
+            cy0.E.a();
+        }
+        int i3 = ad1Var.x;
+        this.a = i3;
+        boolean z = i3 > captionLimit;
+        if (z != this.b) {
+            ad1Var.q(z);
+        }
+        this.b = z;
+        if (!ad1Var.W) {
+            bm.r(sc1Var);
+            bm.h3(sc1Var, 1500L);
+        }
+        ad1Var.W = false;
+        bm.g3(new ys0(this, (byte) 21));
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ad1 ad1Var = this.c;
+        ObjectAnimator objectAnimator = ad1Var.g0;
+        if (objectAnimator == null || !objectAnimator.isRunning()) {
+            ad1Var.b0 = ad1Var.f.getEditText().getScrollY();
+            ad1Var.a0 = true;
         }
     }
 
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
-            case 1:
-                return "CancelHandler.UserSupplied[" + ((xz4) obj).getClass().getSimpleName() + '@' + md3.a(this) + ']';
-            default:
-                return "DisposeOnCancel[" + ((tu3) obj) + ']';
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ad1 ad1Var = this.c;
+        uc1 uc1Var = ad1Var.f;
+        if (uc1Var.getEditText().h) {
+            return;
+        }
+        if (ad1Var.N == null) {
+            wc1 wc1Var = new wc1(ad1Var, ad1Var.getContext(), ad1Var.y, LaunchActivity.R(), new n83(), (byte) 0);
+            ad1Var.N = wc1Var;
+            ad1Var.U = new en0(ad1Var.P, wc1Var, 0, false);
+            ad1Var.N.p(new cq6(ad1Var, (byte) 11));
+            sm0 sm0Var = ad1Var.h0;
+            if (sm0Var != null) {
+                wc1 wc1Var2 = ad1Var.N;
+                qm0 c = sm0Var.c(wc1Var2, null, false);
+                c.q(v7e.i(ad1Var.a));
+                wc1Var2.setBackgroundDrawable(c);
+            }
+            ad1Var.b.addView(ad1Var.N, n6f.e(-1, -1, 83));
+            ad1Var.w();
+        }
+        if (ad1Var.N.getAdapter() != null) {
+            b97 adapter = ad1Var.N.getAdapter();
+            pk7.u1(ad1Var.V).Z1(Long.valueOf(ad1Var.y));
+            TLRPC.Chat M0 = pk7.u1(ad1Var.V).M0(Long.valueOf(-ad1Var.y));
+            adapter.getClass();
+            adapter.m0 = M0;
+            ad1Var.N.getAdapter().U(charSequence, uc1Var.getEditText().getSelectionStart(), null, false, false);
         }
     }
 }

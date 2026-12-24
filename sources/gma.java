@@ -1,32 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gma implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ noa b;
-    public final /* synthetic */ TLRPC.Updates c;
+public final class gma extends oz2 {
+    public /* synthetic */ Object a;
+    public final /* synthetic */ hma b;
+    public int c;
 
-    public /* synthetic */ gma(noa noaVar, TLRPC.Updates updates, byte b) {
-        this.a = b;
-        this.b = noaVar;
-        this.c = updates;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gma(hma hmaVar, oz2 oz2Var) {
+        super(oz2Var);
+        this.b = hmaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Updates updates = this.c;
-        noa noaVar = this.b;
-        switch (b) {
-            case 0:
-                noaVar.getMessagesController().Z3(updates, false);
-                break;
-            default:
-                noaVar.getMessagesController().Z3(updates, false);
-                break;
-        }
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.a = obj;
+        this.c |= TLObject.FLAG_31;
+        return this.b.b(this);
     }
 }

@@ -1,27 +1,19 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class kf9 extends zba {
+    public final /* synthetic */ mf9 e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kf9 implements wd {
-    public final /* synthetic */ tf9 a;
-
-    public /* synthetic */ kf9(tf9 tf9Var) {
-        this.a = tf9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kf9(mf9 mf9Var, jf9 jf9Var) {
+        super(jf9Var);
+        this.e = mf9Var;
     }
 
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        tf9 tf9Var = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            tf9Var.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
+    @Override // zba, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.n = null;
     }
 }

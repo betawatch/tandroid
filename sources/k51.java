@@ -1,57 +1,84 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import java.util.Arrays;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class k51 {
-    public static final int b = r71.a;
-    public final f51 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class k51 extends bx3 {
+    public final /* synthetic */ byte F;
+    public final /* synthetic */ e G;
 
-    public k51(byte[] bArr) {
-        sz5 p = uz5.p();
-        int length = bArr.length;
-        int i = b;
-        int g = ovc.g(length, i);
-        for (int i2 = 0; i2 < g; i2++) {
-            Bundle bundle = new Bundle();
-            int i3 = i2 * i;
-            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
-            p.c(bundle);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k51(m51 m51Var, Context context, String str, int i, k0c k0cVar, byte b) {
+        super(context, str, false, false, i, k0cVar);
+        this.F = b;
+        switch (b) {
+            case 1:
+                this.G = m51Var;
+                super(context, str, true, false, i, k0cVar);
+                break;
+            default:
+                this.G = m51Var;
+                break;
         }
-        this.a = new f51(p.g());
     }
 
-    public static byte[] a(Bundle bundle) {
-        IBinder binder = bundle.getBinder(l51.g);
-        if (binder != null) {
-            try {
-                uz5 a = f51.a(binder);
-                if (a.isEmpty()) {
-                    return ovc.b;
+    @Override // bx3
+    public final void a(boolean z) {
+        za zaVar;
+        za zaVar2;
+        byte b = this.F;
+        e eVar = this.G;
+        switch (b) {
+            case 0:
+                if (z && (zaVar = ((m51) eVar).a) != null) {
+                    zaVar.E0(2);
+                    break;
                 }
-                byte[] byteArray = ((Bundle) kcf.c(a)).getByteArray("bytes");
-                if (byteArray != null) {
-                    int size = a.size() - 1;
-                    int i = b;
-                    int i2 = size * i;
-                    byte[] bArr = new byte[byteArray.length + i2];
-                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
-                    for (int i3 = 0; i3 < size; i3++) {
-                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
-                        if (byteArray2 != null && byteArray2.length == i) {
-                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
-                        }
-                    }
-                    return bArr;
+                break;
+            case 1:
+                if (z && (zaVar2 = ((m51) eVar).a) != null) {
+                    zaVar2.E0(3);
+                    break;
                 }
-            } catch (RuntimeException e) {
-                v0e.h("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
-                return null;
-            }
+                break;
         }
-        return null;
+    }
+
+    @Override // bx3
+    public final void b(Editable editable) {
+        k51 k51Var;
+        byte b = this.F;
+        e eVar = this.G;
+        switch (b) {
+            case 0:
+                m51 m51Var = (m51) eVar;
+                m51Var.n.c(m51Var.s.getText().toString(), m51Var.w.getText().toString());
+                m51Var.g0(true);
+                break;
+            case 1:
+                m51 m51Var2 = (m51) eVar;
+                m51Var2.n.c(m51Var2.s.getText().toString(), m51Var2.w.getText().toString());
+                m51Var2.g0(true);
+                break;
+            default:
+                sf1 sf1Var = (sf1) eVar;
+                gxa gxaVar = sf1Var.c;
+                if (gxaVar != null && (k51Var = sf1Var.a) != null) {
+                    gxaVar.a(!TextUtils.isEmpty(k51Var.getText()), true);
+                    break;
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k51(sf1 sf1Var, Context context, String str, k0c k0cVar) {
+        super(context, str, false, false, -1, k0cVar);
+        this.F = (byte) 2;
+        this.G = sf1Var;
     }
 }

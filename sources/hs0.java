@@ -1,26 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class hs0 extends fs0 {
-    public final byte a;
-    public final int b;
-    public final int c;
+public final class hs0 extends po4 {
+    public final Paint V;
+    public final /* synthetic */ ls0 W;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public hs0(int i, int i2, int i3) {
-        this.a = i;
-        this.c = i2;
-        this.b = i3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hs0(ls0 ls0Var, Context context) {
+        super(context, null);
+        this.W = ls0Var;
+        this.V = new Paint();
     }
 
-    @Override // fs0
-    public final int c() {
-        return this.b;
+    @Override // po4
+    public final int getColumnsCount() {
+        return this.W.b;
     }
 
-    @Override // fs0
-    public final String d() {
-        return on6.M0(this.c, null);
+    @Override // po4
+    public final int getViewType() {
+        setIsSingleCell(false);
+        return 27;
+    }
+
+    @Override // po4, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int u0 = p0c.u0(p0c.X5, this.W.G.c);
+        Paint paint = this.V;
+        paint.setColor(u0);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

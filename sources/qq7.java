@@ -1,36 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.io.FileInputStream;
+import java.nio.channels.FileLock;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qq7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sr7 b;
-    public final /* synthetic */ TLRPC.TL_chatFull c;
+public final class qq7 extends oz2 {
+    public or7 a;
+    public FileInputStream b;
+    public FileLock c;
+    public boolean d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ rq7 f;
+    public int h;
 
-    public /* synthetic */ qq7(sr7 sr7Var, TLRPC.TL_chatFull tL_chatFull, byte b) {
-        this.a = b;
-        this.b = sr7Var;
-        this.c = tL_chatFull;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qq7(rq7 rq7Var, nz2 nz2Var) {
+        super(nz2Var);
+        this.f = rq7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_chatFull tL_chatFull = this.c;
-        sr7 sr7Var = this.b;
-        switch (b) {
-            case 0:
-                v18 notificationCenter = sr7Var.getNotificationCenter();
-                Boolean bool = Boolean.FALSE;
-                notificationCenter.k(33, tL_chatFull, 0, bool, bool);
-                break;
-            default:
-                v18 notificationCenter2 = sr7Var.getNotificationCenter();
-                Boolean bool2 = Boolean.FALSE;
-                notificationCenter2.k(33, tL_chatFull, 0, bool2, bool2);
-                break;
-        }
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= TLObject.FLAG_31;
+        return this.f.e(null, this);
     }
 }

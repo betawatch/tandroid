@@ -1,40 +1,156 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.text.style.ImageSpan;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class py3 extends e2 {
-    public static final /* synthetic */ br4 n;
-    public static final /* synthetic */ br4 r;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class py3 extends ImageSpan {
+    public Paint.FontMetricsInt a;
+    public float b;
+    public int c;
+    public String d;
+    public boolean e;
+    public int f;
+    public boolean h;
+    public float n;
+    public float r;
 
-    static {
-        ff4 ff4Var = new ff4(py3.class, "ESDescriptorBox.java");
-        ff4Var.e(ff4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
-        ff4Var.e(ff4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
-        n = ff4Var.e(ff4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
-        r = ff4Var.e(ff4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
+    public static void a(Paint.FontMetricsInt fontMetricsInt, int i) {
+        int i2 = fontMetricsInt.descent;
+        int i3 = fontMetricsInt.ascent;
+        int i4 = i2 - i3;
+        if (i <= i4) {
+            return;
+        }
+        int i5 = i - i4;
+        int i6 = (i5 + 1) / 2;
+        int i7 = i3 - i6;
+        fontMetricsInt.ascent = i7;
+        fontMetricsInt.descent = i2 + (i5 - i6);
+        fontMetricsInt.top = Math.min(fontMetricsInt.top, i7);
+        fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+    }
+
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        boolean z;
+        this.n = ho4.A(this.b, this.c, 2.0f, f);
+        this.r = ((i5 - i3) / 2.0f) + i3;
+        boolean z2 = true;
+        this.h = true;
+        if (paint.getAlpha() == 255 || !sy3.n) {
+            z = false;
+        } else {
+            getDrawable().setAlpha(paint.getAlpha());
+            z = true;
+        }
+        float f2 = sy3.m;
+        int i6 = this.c;
+        float f3 = f2 - ((i6 - (this.b * i6)) / 2.0f);
+        if (f3 != 0.0f) {
+            canvas.save();
+            canvas.translate(0.0f, f3);
+        } else {
+            z2 = false;
+        }
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        if (z2) {
+            canvas.restore();
+        }
+        if (z) {
+            getDrawable().setAlpha(xw7.d4);
+        }
     }
 
     public final boolean equals(Object obj) {
-        fr1.q(ff4.c(n, this, this, obj));
         if (this == obj) {
             return true;
         }
-        if (obj == null || py3.class != obj.getClass()) {
-            return false;
+        if (obj != null && py3.class == obj.getClass()) {
+            py3 py3Var = (py3) obj;
+            if (Float.compare(this.b, py3Var.b) == 0 && this.c == py3Var.c && Objects.equals(this.d, py3Var.d)) {
+                return true;
+            }
         }
-        ByteBuffer byteBuffer = this.e;
-        ByteBuffer byteBuffer2 = ((py3) obj).e;
-        return byteBuffer != null ? byteBuffer.equals(byteBuffer2) : byteBuffer2 == null;
+        return false;
     }
 
-    public final int hashCode() {
-        fr1.q(ff4.b(r, this, this));
-        ByteBuffer byteBuffer = this.e;
-        if (byteBuffer != null) {
-            return byteBuffer.hashCode();
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        Paint.FontMetricsInt fontMetricsInt2 = fontMetricsInt;
+        boolean z = this.e && fontMetricsInt2 != null;
+        if (z) {
+            i3 = fontMetricsInt2.top;
+            i4 = fontMetricsInt2.ascent;
+            i5 = fontMetricsInt2.descent;
+            i6 = fontMetricsInt2.bottom;
+            i7 = fontMetricsInt2.leading;
+        } else {
+            i3 = 0;
+            i4 = 0;
+            i5 = 0;
+            i6 = 0;
+            i7 = 0;
         }
-        return 0;
+        if (fontMetricsInt2 == null) {
+            fontMetricsInt2 = new Paint.FontMetricsInt();
+        }
+        Paint.FontMetricsInt fontMetricsInt3 = fontMetricsInt2;
+        int i8 = (int) (this.b * this.c);
+        Paint.FontMetricsInt fontMetricsInt4 = this.a;
+        if (fontMetricsInt4 != null) {
+            fontMetricsInt3.ascent = fontMetricsInt4.ascent;
+            fontMetricsInt3.descent = fontMetricsInt4.descent;
+            fontMetricsInt3.top = fontMetricsInt4.top;
+            fontMetricsInt3.bottom = fontMetricsInt4.bottom;
+            if (getDrawable() != null) {
+                getDrawable().setBounds(0, 0, i8, i8);
+            }
+            if (z) {
+                fontMetricsInt3.top = i3;
+                fontMetricsInt3.ascent = i4;
+                fontMetricsInt3.descent = i5;
+                fontMetricsInt3.bottom = i6;
+                fontMetricsInt3.leading = i7;
+                a(fontMetricsInt3, this.f);
+            }
+            return i8;
+        }
+        int size = super.getSize(paint, charSequence, i, i2, fontMetricsInt3);
+        int M = bm.M(8.0f);
+        int M2 = bm.M(10.0f);
+        int i9 = (-M2) - M;
+        fontMetricsInt3.top = i9;
+        int i10 = M2 - M;
+        fontMetricsInt3.bottom = i10;
+        fontMetricsInt3.ascent = i9;
+        fontMetricsInt3.leading = 0;
+        fontMetricsInt3.descent = i10;
+        if (z) {
+            fontMetricsInt3.top = i3;
+            fontMetricsInt3.ascent = i4;
+            fontMetricsInt3.descent = i5;
+            fontMetricsInt3.bottom = i6;
+            fontMetricsInt3.leading = i7;
+            a(fontMetricsInt3, this.f);
+        }
+        return size;
+    }
+
+    @Override // android.text.style.ReplacementSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        if (getDrawable() instanceof oy3) {
+            ((oy3) getDrawable()).b = textPaint.getColor() & 285212671;
+        }
+        super.updateDrawState(textPaint);
     }
 }

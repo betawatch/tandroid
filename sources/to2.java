@@ -1,64 +1,40 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class to2 extends FrameLayout {
-    public final gx a;
-    public po2 b;
-    public yvc c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
+public final class to2 extends ScrollView {
+    public final /* synthetic */ LinearLayout a;
+    public final /* synthetic */ dp2 b;
 
-    public to2(Activity activity, hs4 hs4Var) {
-        super(activity);
-        gx gxVar = new gx(this, activity);
-        this.a = gxVar;
-        gxVar.setAdapter(new ro2(this, activity, hs4Var, (byte) 0));
-        gxVar.setLayoutManager(new ug6(0, false));
-        gxVar.setClipToPadding(false);
-        gxVar.setVisibility(8);
-        gxVar.setWillNotDraw(false);
-        gxVar.setOnItemClickListener(new t(this, (byte) 14));
-        addView(gxVar, zdf.c(56.0f, -1));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public to2(dp2 dp2Var, Context context, LinearLayout linearLayout) {
+        super(context);
+        this.b = dp2Var;
+        this.a = linearLayout;
+        setWillNotDraw(false);
     }
 
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (this.e == z) {
-            return;
-        }
-        this.e = z;
-        gx gxVar = this.a;
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            gxVar.invalidate();
-            gxVar.setVisibility(z ? 0 : 8);
-            return;
-        }
-        gxVar.setVisibility(0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
-        this.f = ofFloat;
-        ofFloat.addUpdateListener(new h12(this, (byte) 16));
-        this.f.addListener(new a8((byte) 20, (Object) this, z));
-        this.f.setInterpolator(i83.h);
-        this.f.setDuration(340L);
-        this.f.start();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float y = this.a.getY() + bm.M(1.0f);
+        int M = bm.M(36.0f);
+        RectF rectF = bm.P;
+        rectF.set((getMeasuredWidth() - M) / 2.0f, y, (getMeasuredWidth() + M) / 2.0f, bm.M(4.0f) + y);
+        p0c.q0.setColor(-10790053);
+        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), p0c.q0);
     }
 
-    public void setOnLayoutClick(yvc yvcVar) {
-        this.c = yvcVar;
-    }
-
-    public void setSelected(po2 po2Var) {
-        this.b = po2Var;
-        cm.Y3(this.a);
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ((LinearLayout.LayoutParams) this.b.h1.getLayoutParams()).height = (int) (((View.MeasureSpec.getSize(i) - bm.M(24.0f)) * 0.8333333f) + bm.M(88.0f));
     }
 }

@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class que implements j58 {
+public final class que implements m08 {
     public static final que a = new que();
-    public static final fi4 b = new fi4("maxMs", y40.o(cyb.o(mae.class, new e9e(1))));
-    public static final fi4 c = new fi4("minMs", y40.o(cyb.o(mae.class, new e9e(2))));
-    public static final fi4 d = new fi4("avgMs", y40.o(cyb.o(mae.class, new e9e(3))));
-    public static final fi4 e = new fi4("firstQuartileMs", y40.o(cyb.o(mae.class, new e9e(4))));
-    public static final fi4 f = new fi4("medianMs", y40.o(cyb.o(mae.class, new e9e(5))));
-    public static final fi4 g = new fi4("thirdQuartileMs", y40.o(cyb.o(mae.class, new e9e(6))));
 
-    @Override // g94
-    public final void a(Object obj, Object obj2) {
-        uff uffVar = (uff) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, uffVar.a);
-        k58Var.a(c, uffVar.b);
-        k58Var.a(d, uffVar.c);
-        k58Var.a(e, uffVar.d);
-        k58Var.a(f, uffVar.e);
-        k58Var.a(g, uffVar.f);
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

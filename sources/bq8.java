@@ -1,53 +1,55 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.PhotoViewer;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bq8 implements Runnable {
-    public final /* synthetic */ PhotoViewer a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ er8 c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ float e;
-    public final /* synthetic */ AnimatorSet f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class bq8 {
+    public static final bq8 d = new bq8(1.0f);
+    public static final String e;
+    public static final String f;
+    public final float a;
+    public final float b;
+    public final int c;
 
-    public /* synthetic */ bq8(PhotoViewer photoViewer, View view, er8 er8Var, float f, float f2, AnimatorSet animatorSet) {
-        this.a = photoViewer;
-        this.b = view;
-        this.c = er8Var;
-        this.d = f;
-        this.e = f2;
-        this.f = animatorSet;
+    static {
+        String str = spc.a;
+        e = "0";
+        f = "1";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Drawable[] drawableArr = PhotoViewer.i9;
-        View view = this.b;
-        er8 er8Var = this.c;
-        view.setOutlineProvider(er8Var);
-        view.setClipToOutline(true);
-        PhotoViewer photoViewer = this.a;
-        photoViewer.A3.setOutlineProvider(er8Var);
-        photoViewer.A3.setClipToOutline(true);
-        ks8 ks8Var = photoViewer.I2;
-        if (ks8Var != null) {
-            ks8Var.setOutlineProvider(er8Var);
-            photoViewer.I2.setClipToOutline(true);
+    public bq8(float f2, float f3) {
+        uaf.f(f2 > 0.0f);
+        uaf.f(f3 > 0.0f);
+        this.a = f2;
+        this.b = f3;
+        this.c = Math.round(f2 * 1000.0f);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        photoViewer.A3.setTranslationY(this.d);
-        float f = this.e;
-        view.setTranslationY(f);
-        ks8 ks8Var2 = photoViewer.I2;
-        if (ks8Var2 != null) {
-            ks8Var2.setTranslationY(f);
+        if (obj != null && bq8.class == obj.getClass()) {
+            bq8 bq8Var = (bq8) obj;
+            if (this.a == bq8Var.a && this.b == bq8Var.b) {
+                return true;
+            }
         }
-        photoViewer.a6 = 0.0f;
-        photoViewer.i0.invalidate();
-        this.f.start();
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
+    }
+
+    public final String toString() {
+        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
+        String str = spc.a;
+        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
+    }
+
+    public bq8(float f2) {
+        this(f2, 1.0f);
     }
 }

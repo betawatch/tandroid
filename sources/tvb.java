@@ -1,71 +1,88 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class tvb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public long e;
-    public long f;
-    public boolean g;
-    public long h;
-    public final /* synthetic */ kb0 i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class tvb extends FrameLayout {
+    public final vvb a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
 
-    public tvb(kb0 kb0Var, int i) {
-        this.i = kb0Var;
-        this.a = i;
+    public tvb(vvb vvbVar, View view, boolean z) {
+        super(vvbVar.getContext());
+        this.a = vvbVar;
+        setWillNotDraw(false);
+        if (!z) {
+            setPadding(bm.M(12.66f), bm.M(9.33f), bm.M(12.66f), bm.M(9.33f));
+        }
+        addView(view, n6f.c(-1.0f, -1));
     }
 
-    public final void a() {
-        Object obj;
-        kb0 kb0Var = this.i;
-        fzb fzbVar = (fzb) kb0Var.f;
-        vc4 vc4Var = (vc4) kb0Var.a;
-        if (vc4Var.h() != 2 || !vc4Var.s() || vc4Var.v0() != 0) {
-            if (this.g) {
-                fzbVar.i(1);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        Path path;
+        Path path2;
+        Path path3;
+        Path path4;
+        boolean z = this.c;
+        vvb vvbVar = this.a;
+        if (z || this.d) {
+            canvas2 = canvas;
+            float M = bm.M(10.0f);
+            float[] fArr = vvbVar.c;
+            float f = vvbVar.h;
+            boolean z2 = this.c;
+            float f2 = z2 ? M : 0.0f;
+            fArr[1] = f2;
+            fArr[0] = f2;
+            float f3 = z2 ? M : 0.0f;
+            fArr[3] = f3;
+            fArr[2] = f3;
+            boolean z3 = this.d;
+            float f4 = z3 ? M : 0.0f;
+            fArr[5] = f4;
+            fArr[4] = f4;
+            if (!z3) {
+                M = 0.0f;
             }
-            this.g = false;
-            return;
-        }
-        uac y0 = vc4Var.y0();
-        Object l = y0.p() ? null : y0.l(vc4Var.A());
-        int k0 = vc4Var.k0();
-        int L = vc4Var.L();
-        long b0 = vc4Var.b0();
-        long max = Math.max(0L, vc4Var.o() - Math.max(0L, b0 - vc4Var.k()));
-        if (l != null && k0 == -1) {
-            b0 -= ovc.n0(y0.g(l, (rac) kb0Var.e).e);
-        }
-        ((dzb) kb0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.g;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-            obj = l;
-            if (b0 == this.e && max == this.f) {
-                if (elapsedRealtime - this.h >= i) {
-                    ((pc4) kb0Var.c).a.w1(new dc4(2, new xvb(1, i), 1003));
-                    return;
-                }
-                return;
+            fArr[7] = M;
+            fArr[6] = M;
+            path = vvbVar.b;
+            path.rewind();
+            RectF rectF = bm.P;
+            rectF.set(f, f, getWidth() - f, ((this.d ? -1.0f : 1.0f) * f) + getHeight());
+            path2 = vvbVar.b;
+            path2.addRoundRect(rectF, vvbVar.c, Path.Direction.CW);
+            if (this.b) {
+                path4 = vvbVar.b;
+                canvas2.drawPath(path4, vvbVar.d);
             }
+            path3 = vvbVar.b;
+            canvas2.drawPath(path3, vvbVar.e);
         } else {
-            obj = l;
+            if (this.b) {
+                float f5 = vvbVar.h;
+                float f6 = vvbVar.h;
+                canvas2 = canvas;
+                canvas2.drawRect(f5, f5, getWidth() + f6, getHeight() + f6, vvbVar.d);
+            } else {
+                canvas2 = canvas;
+            }
+            float f7 = vvbVar.h;
+            float f8 = vvbVar.h;
+            canvas2.drawRect(f7, f7, getWidth() - f8, getHeight() + f8, vvbVar.e);
         }
-        this.g = true;
-        this.h = elapsedRealtime;
-        this.b = obj;
-        this.c = k0;
-        this.d = L;
-        this.e = b0;
-        this.f = max;
-        fzbVar.i(1);
-        fzbVar.k(1, i);
+        super.onDraw(canvas2);
+    }
+
+    public void setFilled(boolean z) {
+        this.b = z;
     }
 }

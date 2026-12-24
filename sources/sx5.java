@@ -1,34 +1,61 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class sx5 {
-    public static final sx5 b;
-    public final float a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class sx5 extends wx5 {
+    public ImageReceiver a;
+    public float b;
+    public final /* synthetic */ r c;
 
-    static {
-        ns4 ns4Var = new ns4();
-        ns4Var.a = 0.5f;
-        b = new sx5(ns4Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sx5(r rVar, Context context) {
+        super(context);
+        this.c = rVar;
+        setWillNotDraw(false);
     }
 
-    public sx5(ns4 ns4Var) {
-        this.a = ns4Var.a;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        r rVar = this.c;
+        FrameLayout frameLayout = rVar.y;
+        gz9 gz9Var = rVar.x;
+        rx5 rx5Var = rVar.E;
+        super.dispatchDraw(canvas);
+        if (this.a == null) {
+            return;
         }
-        if (obj instanceof sx5) {
-            return sx5.class.equals(sx5.class) && Float.compare(this.a, ((sx5) obj).a) == 0 && ghf.a(null, null);
+        float f = this.b;
+        if (f < 1.0f) {
+            this.b = Math.min(1.0f, f + 0.064f);
+            invalidate();
         }
-        return false;
+        canvas.save();
+        canvas.translate(rx5Var.getLeft() + frameLayout.getLeft() + gz9Var.getLeft(), rx5Var.getTop() + frameLayout.getTop() + gz9Var.getTop());
+        if (this.a.N0 != rx5Var.getWidth()) {
+            float width = rx5Var.getWidth() / this.a.N0;
+            canvas.scale(width, width);
+        }
+        ImageReceiver imageReceiver = this.a;
+        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
+        float alpha = this.a.getAlpha();
+        this.a.setAlpha(this.b);
+        this.a.g(canvas);
+        this.a.setAlpha(alpha);
+        canvas.restore();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{sx5.class, Float.valueOf(this.a), null});
+    @Override // wx5
+    public final void setImageReceiver(ImageReceiver imageReceiver) {
+        if (this.a == null) {
+            this.b = 0.0f;
+        }
+        this.a = imageReceiver;
+        invalidate();
     }
 }

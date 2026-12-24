@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class c6f implements j58 {
-    public static final c6f a = new c6f();
+import android.os.Parcel;
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class c6f extends hid implements ibf {
+    public c6f() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // hid
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        throw null;
+        ape apeVar = (ape) wzd.a(parcel, ape.CREATOR);
+        wzd.b(parcel);
+        t(apeVar);
+        return true;
     }
 }

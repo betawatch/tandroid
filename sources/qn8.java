@@ -1,51 +1,121 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class qn8 extends to {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ tn8 c;
+public interface qn8 {
+    void A(int i);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qn8(tn8 tn8Var, byte b) {
-        super("thumbAnimationProgress", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = tn8Var;
-                super("thumbImageVisibleProgress", (byte) 0);
-                break;
-            default:
-                this.c = tn8Var;
-                break;
-        }
-    }
+    CharSequence B(int i);
 
-    @Override // to
-    public final void b(Object obj, float f) {
-        byte b = this.b;
-        tn8 tn8Var = this.c;
-        switch (b) {
-            case 0:
-                tn8Var.r = f;
-                ((tn8) obj).invalidate();
-                break;
-            default:
-                tn8Var.n = f;
-                ((tn8) obj).invalidate();
-                break;
-        }
-    }
+    void C();
 
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        tn8 tn8Var = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(tn8Var.r);
-            default:
-                return Float.valueOf(tn8Var.n);
-        }
-    }
+    int D(int i, fsc fscVar);
+
+    void E(boolean z);
+
+    void F();
+
+    int G();
+
+    boolean H();
+
+    void I();
+
+    boolean J();
+
+    boolean K();
+
+    void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2);
+
+    rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2);
+
+    boolean N();
+
+    boolean O();
+
+    boolean P();
+
+    boolean Q();
+
+    int R(Object obj);
+
+    int S(int i);
+
+    boolean T();
+
+    boolean U();
+
+    fc7 V();
+
+    void W();
+
+    void X(int i);
+
+    void Y(zv1 zv1Var);
+
+    void Z(int i);
+
+    long a();
+
+    boolean a0();
+
+    boolean b();
+
+    void b0(int i);
+
+    void c(fsc fscVar);
+
+    String c0();
+
+    ArrayList d();
+
+    CharSequence d0(int i);
+
+    void e();
+
+    void f(CharSequence charSequence);
+
+    void g(String str, String str2, boolean z);
+
+    boolean h();
+
+    boolean i();
+
+    void j();
+
+    iu5 k(int i);
+
+    boolean l();
+
+    void m();
+
+    void n();
+
+    boolean o();
+
+    boolean p();
+
+    boolean q();
+
+    void r();
+
+    boolean s();
+
+    boolean t();
+
+    HashMap u();
+
+    boolean v();
+
+    boolean w(int i);
+
+    int x();
+
+    boolean y();
+
+    boolean z();
 }

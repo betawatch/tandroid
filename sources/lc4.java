@@ -1,28 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lc4 implements yj6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vc4 b;
+import android.text.TextUtils;
 
-    public /* synthetic */ lc4(vc4 vc4Var, byte b) {
-        this.a = b;
-        this.b = vc4Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class lc4 {
+    public boolean a = true;
+    public byte b = 0;
+    public String c = "Ad";
+    public boolean d = true;
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof lc4)) {
+            return false;
+        }
+        lc4 lc4Var = (lc4) obj;
+        return this.a == lc4Var.a && this.b == lc4Var.b && this.d == lc4Var.d && TextUtils.equals(this.c, lc4Var.c);
     }
 
-    @Override // yj6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        vc4 vc4Var = this.b;
-        pv8 pv8Var = (pv8) obj;
-        switch (b) {
-            case 2:
-                pv8Var.L(vc4Var.P);
-                break;
-            default:
-                pv8Var.D(vc4Var.R);
-                break;
-        }
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b * 7) + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
     }
 }

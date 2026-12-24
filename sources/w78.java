@@ -1,47 +1,32 @@
 // default package
 
 import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class w78 implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ f6c d;
-    public final /* synthetic */ i78 e;
-    public final /* synthetic */ Boolean f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class w78 extends ox3 {
+    public final /* synthetic */ byte i2;
 
-    public /* synthetic */ w78(Context context, int i, f6c f6cVar, i78 i78Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = i;
-        this.d = f6cVar;
-        this.e = i78Var;
-        this.f = bool;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ w78(Context context, byte b) {
+        super(context);
+        this.i2 = b;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
-        byte b = this.a;
-        i78 i78Var = this.e;
-        switch (b) {
+    @Override // ex3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.i2;
+        return false;
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.i2) {
             case 0:
-                d51 j = i78Var.j();
-                j88.v(this.b, this.c, this.d, j, (String) obj, this.f);
-                break;
-            case 1:
-                d51 j2 = i78Var.j();
-                j88.v(this.b, this.c, this.d, j2, (String) obj, this.f);
-                break;
-            case 2:
-                d51 j3 = i78Var.j();
-                j88.v(this.b, this.c, this.d, j3, (String) obj, this.f);
-                break;
+                return false;
             default:
-                d51 j4 = i78Var.j();
-                j88.v(this.b, this.c, this.d, j4, (String) obj, this.f);
-                break;
+                return super.onTouchEvent(motionEvent);
         }
     }
 }

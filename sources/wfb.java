@@ -1,35 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wfb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
-    public final /* synthetic */ Runnable c;
+import android.view.View;
+import java.io.Serializable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.StickersActivity;
 
-    public /* synthetic */ wfb(Runnable runnable, Runnable runnable2, byte b) {
-        this.a = b;
-        this.b = runnable;
-        this.c = runnable2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wfb implements aqc, bqc {
+    public final /* synthetic */ StickersActivity a;
+
+    @Override // bqc
+    public final Boolean d(ykc ykcVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (ykcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.s0((lfb) view);
+            z = true;
+        }
+        return Boolean.valueOf(z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        Runnable runnable2 = this.b;
-        switch (b) {
-            case 0:
-                runnable2.run();
-                runnable.run();
-                break;
-            default:
-                r5c.b(runnable2);
-                if (runnable != null) {
-                    cm.f3(runnable);
-                    break;
-                }
-                break;
-        }
+    @Override // aqc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.l0((ykc) obj, (View) obj2);
     }
 }

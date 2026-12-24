@@ -1,29 +1,15 @@
 // default package
 
-import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ze5 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dy7 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ze5 extends my8 {
+    public final /* synthetic */ jg5 F;
 
-    public /* synthetic */ ze5(dy7 dy7Var, byte b) {
-        this.a = b;
-        this.b = dy7Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        dy7 dy7Var = this.b;
-        switch (b) {
-            case 0:
-                dy7Var.dismiss();
-                break;
-            default:
-                dy7Var.dismiss();
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ze5(jg5 jg5Var, LaunchActivity launchActivity, boolean z) {
+        super(launchActivity, z);
+        this.F = jg5Var;
     }
 }

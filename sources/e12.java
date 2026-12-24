@@ -1,36 +1,44 @@
 // default package
 
-import org.telegram.ui.Components.l;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class e12 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l b;
-    public final /* synthetic */ l12 c;
+    public final /* synthetic */ u22 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ e12(l lVar, l12 l12Var, byte b) {
+    public /* synthetic */ e12(u22 u22Var, boolean z, byte b) {
         this.a = b;
-        this.b = lVar;
-        this.c = l12Var;
+        this.b = u22Var;
+        this.c = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        l12 l12Var = this.c;
-        l lVar = this.b;
+        boolean z = this.c;
+        u22 u22Var = this.b;
         switch (b) {
             case 0:
-                lVar.removeView(l12Var);
-                if (lVar.a == l12Var) {
-                    lVar.a = null;
+                if (!z) {
+                    u22Var.C0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 1:
+                if (!z) {
+                    u22Var.E0.setVisibility(8);
                     break;
                 }
                 break;
             default:
-                lVar.removeView(l12Var);
-                break;
+                if (!z) {
+                    u22Var.getClass();
+                    break;
+                } else {
+                    u22Var.B2.setVisibility(4);
+                    break;
+                }
         }
     }
 }

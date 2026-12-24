@@ -1,20 +1,65 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class l8c extends AnimatorListenerAdapter {
-    public final /* synthetic */ f9c a;
-
-    public l8c(f9c f9cVar) {
-        this.a = f9cVar;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum l8c extends t9c {
+    public l8c() {
+        super("AttributeValue_unquoted", 39);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        f9c f9cVar = this.a;
-        f9cVar.O0[f9cVar.b1 != null ? (char) 0 : (char) 2].setVisibility(4);
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        String h = rl1Var.h(t9c.I0);
+        if (h.length() > 0) {
+            d7cVar.i.w(h);
+        }
+        char d = rl1Var.d();
+        if (d == 0) {
+            d7cVar.m(this);
+            d7cVar.i.v((char) 65533);
+            return;
+        }
+        if (d != ' ') {
+            if (d != '\"' && d != '`') {
+                o7c o7cVar = t9c.a;
+                if (d == 65535) {
+                    d7cVar.l(this);
+                    d7cVar.c = o7cVar;
+                    return;
+                }
+                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                    if (d == '&') {
+                        int[] c = d7cVar.c('>', true);
+                        y6c y6cVar = d7cVar.i;
+                        if (c != null) {
+                            y6cVar.x(c);
+                            return;
+                        } else {
+                            y6cVar.v('&');
+                            return;
+                        }
+                    }
+                    if (d != '\'') {
+                        switch (d) {
+                            case xw7.w0 /* 60 */:
+                            case xw7.x0 /* 61 */:
+                                break;
+                            case xw7.y0 /* 62 */:
+                                d7cVar.k();
+                                d7cVar.c = o7cVar;
+                                break;
+                            default:
+                                d7cVar.i.v(d);
+                                break;
+                        }
+                        return;
+                    }
+                }
+            }
+            d7cVar.m(this);
+            d7cVar.i.v(d);
+            return;
+        }
+        d7cVar.c = t9c.X;
     }
 }

@@ -1,114 +1,52 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class oab implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pcb b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class oab extends FrameLayout {
+    public final jo a;
+    public final ImageView b;
+    public int c;
+    public boolean d;
 
-    public /* synthetic */ oab(pcb pcbVar, byte b) {
-        this.a = b;
-        this.b = pcbVar;
+    public oab(Context context) {
+        super(context);
+        jo joVar = new jo(context, false, false, false);
+        this.a = joVar;
+        joVar.getDrawable().r(true, true);
+        joVar.setTextSize(bm.M(15.0f));
+        addView(joVar, n6f.i(-1.0f, -1.0f, 8388627, 22.0f, 0.0f, 58.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.arrow_more);
+        addView(imageView, n6f.i(24.0f, 24.0f, 8388629, 0.0f, 0.0f, 17.0f, 0.0f));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final pcb pcbVar = this.b;
-        switch (b) {
-            case 0:
-                pcbVar.getClass();
-                final byte b2 = 1;
-                cm.f3(new Runnable() { // from class: m9b
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        pcb pcbVar2 = pcbVar;
-                        switch (b3) {
-                            case 0:
-                                u8b u8bVar = pcbVar2.w3;
-                                pcbVar2.t3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    w41 Z = pcbVar2.j().Z(tL_error2);
-                                    Z.u = true;
-                                    Z.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    ep7.s1(pcbVar2.a).k4(paymentForm.users, false);
-                                    pcbVar2.u3 = paymentForm;
-                                    cm.r(u8bVar);
-                                    cm.f3(u8bVar);
-                                    break;
-                                }
-                            default:
-                                pcbVar2.t3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    w41 Z2 = pcbVar2.j().Z(tL_error2);
-                                    Z2.u = true;
-                                    Z2.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    ep7.s1(pcbVar2.a).k4(paymentForm2.users, false);
-                                    pcbVar2.u3 = paymentForm2;
-                                    pcbVar2.c2();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b3 = 0;
-                cm.f3(new Runnable() { // from class: m9b
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        pcb pcbVar2 = pcbVar;
-                        switch (b32) {
-                            case 0:
-                                u8b u8bVar = pcbVar2.w3;
-                                pcbVar2.t3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    w41 Z = pcbVar2.j().Z(tL_error2);
-                                    Z.u = true;
-                                    Z.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    ep7.s1(pcbVar2.a).k4(paymentForm.users, false);
-                                    pcbVar2.u3 = paymentForm;
-                                    cm.r(u8bVar);
-                                    cm.f3(u8bVar);
-                                    break;
-                                }
-                            default:
-                                pcbVar2.t3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    w41 Z2 = pcbVar2.j().Z(tL_error2);
-                                    Z2.u = true;
-                                    Z2.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    ep7.s1(pcbVar2.a).k4(paymentForm2.users, false);
-                                    pcbVar2.u3 = paymentForm2;
-                                    pcbVar2.c2();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.d) {
+            canvas.drawRect(wi6.a0 ? 0.0f : bm.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(22.0f) : 0), getMeasuredHeight(), p0c.h0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
     }
 }

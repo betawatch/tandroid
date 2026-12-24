@@ -1,43 +1,39 @@
 // default package
 
-import java.util.Comparator;
+import android.os.StrictMode;
+import com.google.firebase.concurrent.ExecutorsRegistrar;
+import java.util.Collections;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class et2 extends ft2 {
-    public final int d;
+public final /* synthetic */ class et2 implements x79 {
+    public final /* synthetic */ byte a;
 
-    public et2(int i) {
-        this.d = i;
+    public /* synthetic */ et2(byte b) {
+        this.a = b;
     }
 
-    @Override // ft2
-    public final int f() {
-        return this.d;
-    }
-
-    @Override // ft2
-    public final ft2 a(int i, int i2) {
-        return this;
-    }
-
-    @Override // ft2
-    public final ft2 b(long j, long j2) {
-        return this;
-    }
-
-    @Override // ft2
-    public final ft2 d(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // ft2
-    public final ft2 e(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // ft2
-    public final ft2 c(Object obj, Object obj2, Comparator comparator) {
-        return this;
+    @Override // x79
+    public final Object get() {
+        switch (this.a) {
+            case 0:
+                return Collections.EMPTY_SET;
+            case 1:
+                return ExecutorsRegistrar.a();
+            case 2:
+                m96 m96Var = ExecutorsRegistrar.a;
+                return new tg3(Executors.newFixedThreadPool(Math.max(2, Runtime.getRuntime().availableProcessors()), new g83("Firebase Lite", 0, new StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build())), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 3:
+                m96 m96Var2 = ExecutorsRegistrar.a;
+                return new tg3(Executors.newCachedThreadPool(new g83("Firebase Blocking", 11, null)), (ScheduledExecutorService) ExecutorsRegistrar.d.get());
+            case 4:
+                m96 m96Var3 = ExecutorsRegistrar.a;
+                return Executors.newSingleThreadScheduledExecutor(new g83("Firebase Scheduler", 0, null));
+            case 5:
+            default:
+                return null;
+        }
     }
 }

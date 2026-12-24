@@ -1,23 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface b1f {
-    void a(Object obj, byte[] bArr, int i, int i2, ey6 ey6Var);
-
-    boolean b(dse dseVar, dse dseVar2);
-
-    int c(dse dseVar);
-
-    boolean d(Object obj);
-
-    int e(dse dseVar);
-
-    void f(Object obj, grd grdVar);
-
-    dse zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+public abstract class b1f {
+    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final Object a(d4c d4cVar, na3 na3Var, Throwable th, nz2 nz2Var) {
+        mq4 mq4Var;
+        int i;
+        try {
+            if (nz2Var instanceof mq4) {
+                mq4Var = (mq4) nz2Var;
+                int i2 = mq4Var.c;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    mq4Var.c = i2 - TLObject.FLAG_31;
+                    Object obj = mq4Var.b;
+                    i = mq4Var.c;
+                    if (i != 0) {
+                        icf.b(obj);
+                        mq4Var.a = th;
+                        mq4Var.c = 1;
+                        Object a = na3Var.a(d4cVar, th, mq4Var);
+                        Object obj2 = j03.a;
+                        if (a == obj2) {
+                            return obj2;
+                        }
+                    } else {
+                        if (i != 1) {
+                            cub.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        th = mq4Var.a;
+                        icf.b(obj);
+                    }
+                    return emc.a;
+                }
+            }
+            if (i != 0) {
+            }
+            return emc.a;
+        } catch (Throwable th2) {
+            if (th != null && th != th2) {
+                aze.a(th2, th);
+            }
+            throw th2;
+        }
+        mq4Var = new mq4(nz2Var);
+        Object obj3 = mq4Var.b;
+        i = mq4Var.c;
+    }
 }

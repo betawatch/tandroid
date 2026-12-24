@@ -1,9 +1,21 @@
 // default package
 
-import android.location.Location;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface tu5 {
-    void onLocationChanged(Location location);
+public final class tu5 {
+    public final TLObject a;
+    public TLRPC.User b;
+    public final byte c;
+    public final boolean d;
+    public boolean e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public tu5(int i, TLObject tLObject) {
+        this.a = tLObject;
+        this.c = i;
+        this.d = (tLObject instanceof TLRPC.User) && ((TLRPC.User) tLObject).self;
+    }
 }

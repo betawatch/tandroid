@@ -1,38 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class xvf extends v4g {
-    private static final xvf zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private long zzg;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class xvf extends c4 {
+    public static final Parcelable.Creator<xvf> CREATOR = new zyf((byte) 1);
+    public int a;
+    public int b;
+    public int c;
+    public long d;
+    public int e;
+
+    public static xvf b(ue3 ue3Var) {
         xvf xvfVar = new xvf();
-        zzb = xvfVar;
-        v4g.e(xvf.class, xvfVar);
+        ae0 ae0Var = (ae0) ue3Var.b;
+        xvfVar.a = ae0Var.a;
+        xvfVar.b = ae0Var.b;
+        xvfVar.e = ae0Var.c;
+        xvfVar.c = 0;
+        xvfVar.d = 0L;
+        return xvfVar;
     }
 
-    @Override // v4g
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new s6g(zzb, "\u0001\u0004\u0001\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001စ\u0000\u0002:\u0000\u00035\u0000\u00048\u0000", new Object[]{"zzf", "zze", "zzd", "zzg"});
-        }
-        if (i2 == 3) {
-            return new xvf();
-        }
-        if (i2 == 4) {
-            return new vye(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        int i2 = this.a;
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        int i3 = this.b;
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(i3);
+        int i4 = this.c;
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(i4);
+        long j = this.d;
+        ucf.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        int i5 = this.e;
+        ucf.q(parcel, 6, 4);
+        parcel.writeInt(i5);
+        ucf.s(parcel, r);
     }
 }

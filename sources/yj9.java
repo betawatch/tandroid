@@ -1,31 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class yj9 extends na {
-    public final vk9 c;
+import android.os.Handler;
+import android.os.Looper;
 
-    public yj9(int i, vk9 vk9Var) {
-        super(i, false);
-        this.c = vk9Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class yj9 extends Handler {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yj9(Looper looper, byte b) {
+        super(looper);
+        switch (b) {
+            case 3:
+                super(looper);
+                Looper.getMainLooper();
+                break;
+            case 4:
+                super(looper);
+                Looper.getMainLooper();
+                break;
+            default:
+                Looper.getMainLooper();
+                break;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && yj9.class == obj.getClass()) {
-            yj9 yj9Var = (yj9) obj;
-            int i = this.a;
-            int i2 = yj9Var.a;
-            if (i == i2 && (i == 0 || i == 3)) {
-                vk9 vk9Var = this.c;
-                return vk9Var != null && vk9Var.equals(yj9Var.c);
-            }
-            if (i == i2) {
-                return true;
-            }
-        }
-        return false;
+    public yj9(Looper looper, Handler.Callback callback) {
+        super(looper, callback);
+        Looper.getMainLooper();
     }
 }

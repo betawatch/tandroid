@@ -1,37 +1,45 @@
 // default package
 
-import android.app.Activity;
-import android.widget.ImageView;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class tq9 extends o41 {
-    public final uq9 c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class tq9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wq9 b;
 
-    public tq9(Activity activity, String str) {
-        super(activity, null);
-        this.b.setText(str);
-        this.b.setTranslationY(-1.0f);
-        ImageView imageView = this.a;
-        uq9 uq9Var = new uq9();
-        this.c = uq9Var;
-        imageView.setImageDrawable(uq9Var);
+    public /* synthetic */ tq9(wq9 wq9Var, byte b) {
+        this.a = b;
+        this.b = wq9Var;
     }
 
-    @Override // a41
-    public final void onEnterTransitionEnd() {
-        super.onEnterTransitionEnd();
-        uq9 uq9Var = this.c;
-        uq9Var.getClass();
-        uq9Var.g = System.currentTimeMillis();
-        uq9Var.invalidateSelf();
-    }
-
-    @Override // a41
-    public final void onExitTransitionEnd() {
-        super.onExitTransitionEnd();
-        uq9 uq9Var = this.c;
-        uq9Var.g = -1L;
-        uq9Var.invalidateSelf();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wq9 wq9Var = this.b;
+        switch (b) {
+            case 0:
+                if (wq9Var.A2 >= 0) {
+                    long uptimeMillis = (wq9Var.z2 + 500) - SystemClock.uptimeMillis();
+                    if (uptimeMillis > 0 && wq9Var.isFocused()) {
+                        wq9Var.postDelayed(this, uptimeMillis);
+                        break;
+                    } else {
+                        int i = wq9Var.A2;
+                        wq9Var.A2 = -1;
+                        wq9Var.setInputType(i);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!p0c.f1()) {
+                    wq9Var.K();
+                    break;
+                } else {
+                    wq9Var.postDelayed(this, 100L);
+                    break;
+                }
+        }
     }
 }

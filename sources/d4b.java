@@ -1,26 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class d4b implements sfa {
-    @Override // sfa
-    public final boolean c() {
-        return true;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class d4b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
+    public final /* synthetic */ h61[] c;
+    public final /* synthetic */ TL_stars.UniqueStarGiftValueInfo d;
+    public final /* synthetic */ String e;
+
+    public /* synthetic */ d4b(p pVar, h61[] h61VarArr, TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo, String str, byte b) {
+        this.a = b;
+        this.b = pVar;
+        this.c = h61VarArr;
+        this.d = uniqueStarGiftValueInfo;
+        this.e = str;
     }
 
-    @Override // sfa
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // sfa
-    public final rfa f(long j) {
-        ufa ufaVar = new ufa(j, 0L);
-        return new rfa(ufaVar, ufaVar);
-    }
-
-    @Override // sfa
-    public final long h() {
-        return -9223372036854775807L;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.e;
+        TL_stars.UniqueStarGiftValueInfo uniqueStarGiftValueInfo = this.d;
+        h61[] h61VarArr = this.c;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.a(h61VarArr[0], wi6.a0(null, null, 2131749269, mj0.h().e(uniqueStarGiftValueInfo.floor_price, uniqueStarGiftValueInfo.currency), str));
+                break;
+            default:
+                pVar.a(h61VarArr[0], wi6.a0(null, null, 2131749277, mj0.h().e(uniqueStarGiftValueInfo.average_price, uniqueStarGiftValueInfo.currency), str));
+                break;
+        }
     }
 }

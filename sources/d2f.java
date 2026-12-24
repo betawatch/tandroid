@@ -1,33 +1,35 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class d2f extends c4 {
-    public static final Parcelable.Creator<d2f> CREATOR = new roe((byte) 29);
-    public final String a;
-    public final String b;
-    public final float c;
-    public final int d;
-
-    public d2f(float f, int i, String str, String str2) {
-        this.b = str2;
-        this.c = f;
-        this.a = str;
-        this.d = i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class d2f {
+    public static boolean a(LinearLayout linearLayout, MotionEvent motionEvent, int i) {
+        float f = i;
+        return motionEvent.getX() >= f && motionEvent.getY() >= f && motionEvent.getX() <= ((float) (linearLayout.getWidth() - i)) && motionEvent.getY() <= ((float) (linearLayout.getHeight() - i));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.b);
-        hkf.q(parcel, 3, 4);
-        parcel.writeFloat(this.c);
-        hkf.l(parcel, 4, this.a);
-        hkf.q(parcel, 5, 4);
-        parcel.writeInt(this.d);
-        hkf.s(parcel, r);
+    public static boolean b(String str, String str2) {
+        if (TextUtils.isEmpty(str2)) {
+            return true;
+        }
+        if (str != null) {
+            Locale locale = Locale.ROOT;
+            String lowerCase = str.toLowerCase(locale);
+            String trim = (str2 == null ? "" : str2.toLowerCase(locale)).trim();
+            if (trim.isEmpty()) {
+                return true;
+            }
+            for (int i = 0; i < lowerCase.length(); i++) {
+                if ((i == 0 || Character.isWhitespace(lowerCase.charAt(i - 1))) && lowerCase.startsWith(trim, i)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

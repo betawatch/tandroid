@@ -1,49 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class gu7 implements cs7 {
-    public final float a;
-    public final float b;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-    public gu7(float f, float f2) {
-        nif.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
-        this.a = f;
-        this.b = f2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class gu7 extends ck4 {
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        getParent().requestDisallowInterceptTouchEvent(true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // cs7
-    public final ew4 a() {
-        return null;
-    }
-
-    @Override // cs7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ck4, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int paddingRight = getPaddingRight() + getPaddingLeft() + (bm.M(11.5f) << 1);
+        int i3 = 0;
+        int i4 = 0;
+        while (i3 < getTabsCount()) {
+            i4 = nu9.w(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (yj4) this.h.get(i3)).a(false), i4);
+            i3++;
         }
-        if (obj != null && gu7.class == obj.getClass()) {
-            gu7 gu7Var = (gu7) obj;
-            if (this.a == gu7Var.a && this.b == gu7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
-    }
-
-    public final String toString() {
-        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
-    }
-
-    @Override // cs7
-    public final void b(m57 m57Var) {
+        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
+        setExtraTabWidth(round);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
     }
 }

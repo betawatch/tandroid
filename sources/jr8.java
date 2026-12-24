@@ -1,33 +1,105 @@
 // default package
 
+import android.R;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class jr8 extends w0d {
-    public final /* synthetic */ PhotoViewer l0;
+public final class jr8 extends yr8 implements nb4 {
+    public final mn0 d;
+    public final int[] e;
+    public final Drawable f;
+    public final TextPaint h;
+    public StaticLayout n;
+    public int r;
+    public int s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jr8(PhotoViewer photoViewer, Context context, op8 op8Var) {
-        super(context, op8Var);
-        this.l0 = photoViewer;
-    }
-
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        Drawable[] drawableArr = PhotoViewer.i9;
-        this.l0.R2();
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i == 0) {
-            Drawable[] drawableArr = PhotoViewer.i9;
-            this.l0.R2();
+    public jr8(Context context, k0c k0cVar) {
+        super(k0cVar);
+        this.d = new mn0(0, this, a73.h, 320L, false);
+        this.e = new int[]{R.attr.state_enabled, R.attr.state_pressed};
+        this.f = o40.e(context, org.telegram.messenger.beta.R.drawable.outline_poll_add_24);
+        this.h = new TextPaint(p0c.J2);
+        int u0 = p0c.u0(p0c.c6, k0cVar);
+        if (this.b != u0) {
+            p0c.F1(this.a, u0, false);
+            this.b = u0;
         }
+        b();
+        c();
+    }
+
+    @Override // yr8
+    public final void a(int i) {
+        this.a.setAlpha(i);
+        b();
+        c();
+    }
+
+    public final void b() {
+        this.f.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void c() {
+        this.h.setAlpha((int) ((1.0f - this.d.e) * this.c));
+    }
+
+    public final void d(boolean z, boolean z2) {
+        this.d.a(z, z2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        this.a.draw(canvas);
+        eu3.b(canvas, this.f, 1.0f - this.d.e);
+        if (this.n != null) {
+            canvas.save();
+            canvas.translate(bm.M(44.0f) + bounds.left, bm.M(13.66f) + bounds.top);
+            this.n.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public final void e(int i) {
+        if (this.s != i) {
+            this.s = i;
+            this.h.setColor(i);
+            this.f.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+            c();
+        }
+    }
+
+    @Override // yr8, android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float exactCenterY = rect.exactCenterY();
+        float M = bm.M(22.33f) + rect.left;
+        bm.M(27.0f);
+        eu3.d(this.f, M, exactCenterY, 17);
+        int width = rect.width() - bm.M(56.0f);
+        if (this.n == null || this.r != width) {
+            this.r = width;
+            this.n = new StaticLayout(wi6.M0(2131746776, null), this.h, width, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+    }
+
+    @Override // nb4
+    public final void y(int i, float f, float f2, ob4 ob4Var) {
+        b();
+        c();
+        invalidateSelf();
+    }
+
+    @Override // nb4
+    public final void o0(float f, int i) {
     }
 }

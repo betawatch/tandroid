@@ -1,133 +1,134 @@
 // default package
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
+import java.math.RoundingMode;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class rpe {
-    public static String a(int i) {
-        switch (i) {
-            case -1:
-                return "SUCCESS_CACHE";
-            case 0:
-                return "SUCCESS";
-            case 1:
-            case 9:
-            case 11:
-            case 12:
-            default:
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 21);
-                sb.append("unknown status code: ");
-                sb.append(i);
-                return sb.toString();
-            case 2:
-                return "SERVICE_VERSION_UPDATE_REQUIRED";
-            case 3:
-                return "SERVICE_DISABLED";
-            case 4:
-                return "SIGN_IN_REQUIRED";
-            case 5:
-                return "INVALID_ACCOUNT";
-            case 6:
-                return "RESOLUTION_REQUIRED";
-            case 7:
-                return "NETWORK_ERROR";
-            case 8:
-                return "INTERNAL_ERROR";
-            case 10:
-                return "DEVELOPER_ERROR";
-            case 13:
-                return "ERROR";
-            case 14:
-                return "INTERRUPTED";
-            case 15:
-                return "TIMEOUT";
-            case 16:
-                return "CANCELED";
-            case 17:
-                return "API_NOT_CONNECTED";
-            case 18:
-                return "DEAD_CLIENT";
-            case 19:
-                return "REMOTE_EXCEPTION";
-            case 20:
-                return "CONNECTION_SUSPENDED_DURING_CALL";
-            case 21:
-                return "RECONNECTION_TIMED_OUT_DURING_UPDATE";
-            case 22:
-                return "RECONNECTION_TIMED_OUT";
+public final class rpe {
+    public final String a;
+    public final char[] b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
+    public final boolean h;
+
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0060 A[LOOP:0: B:13:0x005c->B:15:0x0060, LOOP_END] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public rpe(String str, char[] cArr, byte[] bArr, boolean z) {
+        int numberOfLeadingZeros;
+        int i;
+        this.a = str;
+        cArr.getClass();
+        this.b = cArr;
+        try {
+            int length = cArr.length;
+            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
+            if (length <= 0) {
+                throw new IllegalArgumentException("x (0) must be > 0");
+            }
+            switch (vqe.a[roundingMode.ordinal()]) {
+                case 1:
+                    if (((length - 1) & length) != 0) {
+                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+                    }
+                case 2:
+                case 3:
+                    numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
+                    this.d = numberOfLeadingZeros;
+                    int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                    int i2 = 1 << (3 - numberOfTrailingZeros);
+                    this.e = i2;
+                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
+                    this.c = length - 1;
+                    this.g = bArr;
+                    boolean[] zArr = new boolean[i2];
+                    for (i = 0; i < this.f; i++) {
+                        int i3 = this.d;
+                        RoundingMode roundingMode2 = RoundingMode.CEILING;
+                        zArr[mlf.a(i << 3, i3)] = true;
+                    }
+                    this.h = z;
+                    return;
+                case 4:
+                case 5:
+                    numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
+                    this.d = numberOfLeadingZeros;
+                    int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                    int i22 = 1 << (3 - numberOfTrailingZeros2);
+                    this.e = i22;
+                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros2;
+                    this.c = length - 1;
+                    this.g = bArr;
+                    boolean[] zArr2 = new boolean[i22];
+                    while (i < this.f) {
+                    }
+                    this.h = z;
+                    return;
+                case 6:
+                case 7:
+                case 8:
+                    int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
+                    numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
+                    this.d = numberOfLeadingZeros;
+                    int numberOfTrailingZeros22 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
+                    int i222 = 1 << (3 - numberOfTrailingZeros22);
+                    this.e = i222;
+                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros22;
+                    this.c = length - 1;
+                    this.g = bArr;
+                    boolean[] zArr22 = new boolean[i222];
+                    while (i < this.f) {
+                    }
+                    this.h = z;
+                    return;
+                default:
+                    throw new AssertionError();
+            }
+        } catch (ArithmeticException e) {
+            throw new IllegalArgumentException(nu9.k(cArr.length, "Illegal alphabet length "), e);
         }
     }
 
-    public static one b() {
-        String str;
-        ClassLoader classLoader = rpe.class.getClassLoader();
-        if (one.class.equals(one.class)) {
-            str = "com.google.protobuf.BlazeGeneratedExtensionRegistryLiteLoader";
-        } else {
-            if (!one.class.getPackage().equals(rpe.class.getPackage())) {
-                nn6.k(one.class.getName());
-                return null;
-            }
-            str = one.class.getPackage().getName() + ".BlazeGenerated" + one.class.getSimpleName() + "Loader";
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof rpe)) {
+            return false;
         }
-        try {
-            try {
-                try {
-                    xv2.u(Class.forName(str, true, classLoader).getConstructor(null).newInstance(null));
-                    throw null;
-                } catch (IllegalAccessException e) {
-                    throw new IllegalStateException(e);
-                } catch (InstantiationException e2) {
-                    throw new IllegalStateException(e2);
-                }
-            } catch (NoSuchMethodException e3) {
-                throw new IllegalStateException(e3);
-            } catch (InvocationTargetException e4) {
-                throw new IllegalStateException(e4);
+        rpe rpeVar = (rpe) obj;
+        return this.h == rpeVar.h && Arrays.equals(this.b, rpeVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + (true != this.h ? 1237 : 1231);
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public rpe(String str, char[] cArr) {
+        this(str, cArr, r1, false);
+        byte[] bArr = new byte[128];
+        Arrays.fill(bArr, (byte) -1);
+        for (int i = 0; i < cArr.length; i++) {
+            char c = cArr[i];
+            if (!(c < 128)) {
+                vi6.i(vjf.a("Non-ASCII character: %s", Character.valueOf(c)));
+                throw null;
             }
-        } catch (ClassNotFoundException unused) {
-            try {
-                Iterator it = Arrays.asList(new rpe[0]).iterator();
-                ArrayList arrayList = new ArrayList();
-                while (it.hasNext()) {
-                    try {
-                        if (it.next() == null) {
-                            throw null;
-                        }
-                        throw new ClassCastException();
-                    } catch (ServiceConfigurationError e5) {
-                        Logger.getLogger(dme.class.getName()).logp(Level.SEVERE, "com.google.protobuf.GeneratedExtensionRegistryLoader", "load", "Unable to load ".concat(one.class.getSimpleName()), (Throwable) e5);
-                    }
-                }
-                if (arrayList.size() == 1) {
-                    return (one) arrayList.get(0);
-                }
-                if (arrayList.size() == 0) {
-                    return null;
-                }
-                try {
-                    return (one) one.class.getMethod("combine", Collection.class).invoke(null, arrayList);
-                } catch (IllegalAccessException e6) {
-                    ffa.o(e6);
-                    return null;
-                } catch (NoSuchMethodException e7) {
-                    ffa.o(e7);
-                    return null;
-                } catch (InvocationTargetException e8) {
-                    ffa.o(e8);
-                    return null;
-                }
-            } catch (Throwable th) {
-                throw new ServiceConfigurationError(th.getMessage(), th);
+            if (!(bArr[c] == -1)) {
+                vi6.i(vjf.a("Duplicate character: %s", Character.valueOf(c)));
+                throw null;
             }
+            bArr[c] = (byte) i;
         }
     }
 }

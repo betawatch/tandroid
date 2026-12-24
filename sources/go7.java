@@ -1,11 +1,114 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_chatlists;
+import java.util.Collection;
+import java.util.Deque;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class go7 {
-    public boolean a;
-    public long b;
-    public TL_chatlists.TL_chatlists_chatlistUpdates c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class go7 implements ExecutorService, AutoCloseable {
+    public static final ThreadLocal b = new ThreadLocal();
+    public final ThreadPoolExecutor a;
+
+    public go7() {
+        ThreadFactory defaultThreadFactory = Executors.defaultThreadFactory();
+        int availableProcessors = Runtime.getRuntime().availableProcessors();
+        ThreadPoolExecutor threadPoolExecutor = new ThreadPoolExecutor(availableProcessors, availableProcessors, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new of3(defaultThreadFactory, (byte) 2));
+        this.a = threadPoolExecutor;
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean awaitTermination(long j, TimeUnit timeUnit) {
+        return this.a.awaitTermination(j, timeUnit);
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.e(this);
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        Deque deque = (Deque) b.get();
+        if (deque == null || deque.size() > 1) {
+            this.a.execute(new i3a(runnable, (byte) 3));
+            return;
+        }
+        deque.add(runnable);
+        if (deque.size() <= 1) {
+            do {
+                runnable.run();
+                deque.removeFirst();
+                runnable = (Runnable) deque.peekFirst();
+            } while (runnable != null);
+        }
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List invokeAll(Collection collection) {
+        return this.a.invokeAll(collection);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Object invokeAny(Collection collection) {
+        return this.a.invokeAny(collection);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isShutdown() {
+        return this.a.isShutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final boolean isTerminated() {
+        return this.a.isTerminated();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final void shutdown() {
+        this.a.shutdown();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List shutdownNow() {
+        return this.a.shutdownNow();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable) {
+        return this.a.submit(runnable);
+    }
+
+    public final String toString() {
+        return this.a.toString();
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAll(collection, j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
+        return this.a.invokeAny(collection, j, timeUnit);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Runnable runnable, Object obj) {
+        return this.a.submit(runnable, obj);
+    }
+
+    @Override // java.util.concurrent.ExecutorService
+    public final Future submit(Callable callable) {
+        return this.a.submit(callable);
+    }
 }

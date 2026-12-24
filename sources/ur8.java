@@ -1,67 +1,56 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ObjectAnimator;
-import android.transition.Fade;
-import android.transition.TransitionValues;
+import android.graphics.Canvas;
+import android.text.TextUtils;
 import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ur8 extends Fade {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ PhotoViewer d;
+public final class ur8 extends mr8 {
+    public final fc7 b;
+    public final RadialProgress2 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ur8(PhotoViewer photoViewer, boolean z, boolean z2, byte b) {
-        super(1);
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                super(2);
-                break;
-            default:
-                this.d = photoViewer;
-                this.b = z;
-                this.c = z2;
-                break;
+    public ur8(fc7 fc7Var) {
+        this.b = fc7Var;
+        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
+        this.c = radialProgress2;
+        TLRPC.Document I0 = fc7Var.I0();
+        if (fc7.g3(I0)) {
+            TLRPC.PhotoSize y = uf4.y(I0.thumbs, bm.M(22.0f), true, null, false);
+            radialProgress2.i(uf4.y(I0.thumbs, bm.M(44.0f), true, y, true), y, I0, fc7Var);
+        } else {
+            String u0 = fc7.u0(I0, true);
+            if (TextUtils.isEmpty(u0)) {
+                radialProgress2.h(null, null, null);
+            } else {
+                radialProgress2.g(u0);
+            }
         }
+        radialProgress2.f(p0c.Te, p0c.Ue, p0c.fd, p0c.gd);
     }
 
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onAppear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 0:
-                Animator onAppear = super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-                if (this.b && !this.c && view == this.d.U1) {
-                    onAppear.addListener(new ra8(this, (byte) 16));
-                    ((ObjectAnimator) onAppear).addUpdateListener(new yk6(this, (byte) 15));
-                }
-                return onAppear;
-            default:
-                return super.onAppear(viewGroup, view, transitionValues, transitionValues2);
-        }
+    @Override // mr8
+    public final void a(View view) {
+        super.a(view);
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.l(view);
+        radialProgress2.d();
+        radialProgress2.setIcon(0, false, false);
     }
 
-    @Override // android.transition.Fade, android.transition.Visibility
-    public final Animator onDisappear(ViewGroup viewGroup, View view, TransitionValues transitionValues, TransitionValues transitionValues2) {
-        switch (this.a) {
-            case 1:
-                Animator onDisappear = super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-                if (!this.b && this.c && view == this.d.U1) {
-                    onDisappear.addListener(new ra8(this, (byte) 17));
-                    ((ObjectAnimator) onDisappear).addUpdateListener(new yk6(this, (byte) 16));
-                }
-                return onDisappear;
-            default:
-                return super.onDisappear(viewGroup, view, transitionValues, transitionValues2);
-        }
+    @Override // mr8
+    public final void b() {
+        super.b();
+        this.c.e();
+    }
+
+    @Override // mr8
+    public final void c(Canvas canvas, int i, int i2) {
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.setCircleRadius(i / 2);
+        radialProgress2.o(0, 0, i, i2);
+        radialProgress2.draw(canvas);
     }
 }

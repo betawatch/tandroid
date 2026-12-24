@@ -1,10 +1,13 @@
 // default package
 
-import android.R;
+import android.view.View;
 
-/* loaded from: classes.dex */
-public abstract class sh9 {
-    public static final int[] a = {R.attr.dither, R.attr.visible, R.attr.variablePadding, R.attr.constantSize, R.attr.enterFadeDuration, R.attr.exitFadeDuration};
-    public static final int[] b = {R.attr.id, R.attr.drawable};
-    public static final int[] c = {R.attr.drawable, R.attr.toId, R.attr.fromId, R.attr.reversible};
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public interface sh9 {
+    boolean f(float f, float f2, int i, View view);
+
+    void g();
+
+    void m(float f);
 }

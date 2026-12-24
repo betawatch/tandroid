@@ -1,27 +1,17 @@
 // default package
 
-import android.util.Base64InputStream;
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.FilterInputStream;
-import java.util.HashMap;
+import android.media.MediaCodecInfo;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class qu6 {
-    public final HashMap a = new HashMap();
-    public File b;
-    public long c;
-    public long d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public interface qu6 {
+    boolean D(String str, MediaCodecInfo.CodecCapabilities codecCapabilities);
 
-    public final FilterInputStream a() {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(new pu6(this.c, this.d, this.b));
-        HashMap hashMap = this.a;
-        ru6 ru6Var = (ru6) hashMap.get("content-transfer-encoding");
-        if ("base64".equals(ru6Var == null ? null : ru6Var.a)) {
-            return new Base64InputStream(bufferedInputStream, 0);
-        }
-        ru6 ru6Var2 = (ru6) hashMap.get("content-transfer-encoding");
-        return "quoted-printable".equalsIgnoreCase(ru6Var2 != null ? ru6Var2.a : null) ? new su6(bufferedInputStream, (byte) 0) : bufferedInputStream;
-    }
+    int F();
+
+    boolean T();
+
+    MediaCodecInfo d(int i);
+
+    boolean p(String str, String str2, MediaCodecInfo.CodecCapabilities codecCapabilities);
 }

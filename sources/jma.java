@@ -1,49 +1,211 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jma implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ noa b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ ug7 d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ zna f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ zna n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ HashMap s;
-    public final /* synthetic */ boolean w;
+public class jma extends AbstractCollection implements Set {
+    public final Set a;
+    public final cu8 b;
 
-    public /* synthetic */ jma(noa noaVar, TLObject tLObject, ug7 ug7Var, String str, zna znaVar, boolean z, zna znaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
-        this.a = b;
-        this.b = noaVar;
-        this.c = tLObject;
-        this.d = ug7Var;
-        this.e = str;
-        this.f = znaVar;
-        this.h = z;
-        this.n = znaVar2;
-        this.r = obj;
-        this.s = hashMap;
-        this.w = z2;
+    public jma(Set set, cu8 cu8Var) {
+        this.a = set;
+        this.b = cu8Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        uaf.f(this.b.apply(obj));
+        return this.a.add(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            uaf.f(this.b.apply(it.next()));
+        }
+        return this.a.addAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        cu8 cu8Var = this.b;
+        if (!z || !(set instanceof List)) {
+            Iterator it = set.iterator();
+            cu8Var.getClass();
+            while (it.hasNext()) {
+                if (cu8Var.apply(it.next())) {
+                    it.remove();
+                }
+            }
+            return;
+        }
+        List list = (List) set;
+        cu8Var.getClass();
+        int i = 0;
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            if (!cu8Var.apply(obj)) {
+                if (i2 > i) {
+                    try {
+                        list.set(i, obj);
+                    } catch (IllegalArgumentException unused) {
+                        s4f.c(list, cu8Var, i, i2);
+                        return;
+                    } catch (UnsupportedOperationException unused2) {
+                        s4f.c(list, cu8Var, i, i2);
+                        return;
+                    }
+                }
+                i++;
+            }
+        }
+        list.subList(i, list.size()).clear();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (z) {
+            return this.b.apply(obj);
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!contains(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return jdf.a(this, obj);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return jdf.c(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        Iterator it = this.a.iterator();
+        cu8 cu8Var = this.b;
+        uaf.l(cu8Var, "predicate");
+        int i = 0;
+        while (true) {
+            if (!it.hasNext()) {
+                i = -1;
                 break;
-            case 1:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+            }
+            if (cu8Var.apply(it.next())) {
                 break;
-            default:
-                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
-                break;
+            }
+            i++;
+        }
+        return !(i != -1);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        Iterator it = this.a.iterator();
+        it.getClass();
+        cu8 cu8Var = this.b;
+        cu8Var.getClass();
+        return new n16(it, cu8Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        return contains(obj) && this.a.remove(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        Iterator it = this.a.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (this.b.apply(it.next())) {
+                i++;
+            }
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            n16 n16Var = (n16) it;
+            if (!n16Var.hasNext()) {
+                return arrayList.toArray();
+            }
+            arrayList.add(n16Var.next());
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            n16 n16Var = (n16) it;
+            if (n16Var.hasNext()) {
+                arrayList.add(n16Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
         }
     }
 }

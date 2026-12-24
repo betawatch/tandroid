@@ -1,42 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class osc extends zp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ qsc d;
-    public final /* synthetic */ zd4 e;
+import android.hardware.display.DisplayManager;
+import android.view.Choreographer;
 
-    public /* synthetic */ osc(qsc qscVar, zd4 zd4Var, byte b) {
-        this.c = b;
-        this.d = qscVar;
-        this.e = zd4Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class osc implements DisplayManager.DisplayListener {
+    public final Choreographer a;
+    public final DisplayManager b;
+    public volatile long c = -9223372036854775807L;
+    public volatile long d = -9223372036854775807L;
+
+    public osc(Choreographer choreographer, DisplayManager displayManager) {
+        this.a = choreographer;
+        this.b = displayManager;
     }
 
-    @Override // zp
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        qsc qscVar = this.d;
-        zd4 zd4Var = this.e;
-        switch (b) {
-            case 0:
-                nsc nscVar = (nsc) zd4Var;
-                ksc kscVar = qscVar.k3;
-                if (kscVar == null) {
-                    return nscVar.J;
-                }
-                zqc G = kscVar.G(i);
-                return (G == null || (i2 = G.v) == -1) ? nscVar.J : i2;
-            default:
-                nsc nscVar2 = (nsc) zd4Var;
-                ksc kscVar2 = qscVar.k3;
-                if (kscVar2 == null) {
-                    return nscVar2.J;
-                }
-                zqc G2 = kscVar2.G(i);
-                return (G2 == null || (i3 = G2.v) == -1) ? nscVar2.J : i3;
-        }
+    public abstract void a();
+
+    public abstract void b();
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayAdded(int i) {
+    }
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayRemoved(int i) {
     }
 }

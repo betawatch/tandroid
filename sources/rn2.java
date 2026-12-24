@@ -1,18 +1,88 @@
 // default package
 
-import org.telegram.utils.code.highlight.PrismaHighlighter;
+import android.view.KeyEvent;
+import android.view.TextureView;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class rn2 implements AutoCloseable {
-    public final /* synthetic */ PrismaHighlighter a;
+public final /* synthetic */ class rn2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
 
-    public rn2(PrismaHighlighter prismaHighlighter) {
-        this.a = prismaHighlighter;
+    public /* synthetic */ rn2(Object obj, int i, int i2, int i3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // java.lang.AutoCloseable
-    public final void close() {
-        this.a.close();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        int i3 = this.b;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                tn2 tn2Var = (tn2) ((sn2) obj).b;
+                hkb hkbVar = tn2Var.n;
+                if (hkbVar != null) {
+                    if (hkbVar.k0 == i3 && hkbVar.l0 == i2 && hkbVar.Q == i) {
+                        return;
+                    }
+                    hkbVar.k0 = i3;
+                    hkbVar.l0 = i2;
+                    hkbVar.Q = i;
+                    TextureView textureView = tn2Var.e;
+                    if (textureView != null) {
+                        textureView.requestLayout();
+                        return;
+                    }
+                    return;
+                }
+                return;
+            case 1:
+                en7 en7Var = (en7) obj;
+                SQLitePreparedStatement sQLitePreparedStatement = null;
+                try {
+                    try {
+                        sQLitePreparedStatement = en7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
+                        sQLitePreparedStatement.requery();
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindInteger(2, i2);
+                        sQLitePreparedStatement.bindInteger(3, i);
+                        sQLitePreparedStatement.step();
+                    } catch (Exception e) {
+                        en7Var.p(e, true);
+                        if (sQLitePreparedStatement == null) {
+                            return;
+                        }
+                    }
+                    sQLitePreparedStatement.dispose();
+                    return;
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
+                }
+            case 2:
+                ht9 ht9Var = (ht9) obj;
+                KeyEvent.Callback K4 = ht9Var.K4(i3);
+                if (K4 instanceof pyb) {
+                    ht9Var.v3.a0(i2, i, (pyb) K4);
+                    return;
+                }
+                return;
+            default:
+                ((xs9) obj).b.G4(i3, i2, i);
+                return;
+        }
     }
 }

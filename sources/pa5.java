@@ -1,51 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class pa5 {
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
+import org.telegram.tgnet.tl.TL_wallet;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pa5 implements Predicate {
     public final /* synthetic */ byte a;
-    public String b;
-    public String c;
+    public final /* synthetic */ TL_wallet.tonConnectSession b;
 
-    public pa5(String str, String str2) {
-        this.a = (byte) 0;
-        mif.c(str.length() <= 23, "tag \"%s\" is longer than the %d character maximum", str, 23);
-        this.b = str;
-        this.c = (str2 == null || str2.length() <= 0) ? null : str2;
-    }
-
-    public final lg9 a() {
-        if ("first_party".equals(this.c)) {
-            nn6.k("Serialized doc id must be provided for first party products.");
-            return null;
-        }
-        if (this.b == null) {
-            nn6.k("Product id must be provided.");
-            return null;
-        }
-        if (this.c != null) {
-            return new lg9(this);
-        }
-        nn6.k("Product type must be provided.");
-        return null;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 3:
-                return this.b + ", " + this.c;
-            default:
-                return super.toString();
-        }
-    }
-
-    public /* synthetic */ pa5(String str, String str2, byte b) {
+    public /* synthetic */ pa5(TL_wallet.tonConnectSession tonconnectsession, byte b) {
         this.a = b;
-        this.b = str;
-        this.c = str2;
+        this.b = tonconnectsession;
     }
 
-    public /* synthetic */ pa5() {
-        this.a = (byte) 2;
+    public final /* synthetic */ Predicate and(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) obj;
+        switch (this.a) {
+            case 0:
+                if (tonconnectsession.id == this.b.id) {
+                }
+                break;
+            default:
+                if (tonconnectsession.id == this.b.id) {
+                }
+                break;
+        }
+        return false;
     }
 }

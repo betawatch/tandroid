@@ -1,85 +1,77 @@
 // default package
 
-import android.os.Parcel;
-import android.util.SparseIntArray;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class lxc extends kxc {
-    public final SparseIntArray d;
-    public final Parcel e;
-    public final int f;
-    public final int g;
-    public final String h;
-    public int i;
-    public int j;
-    public int k;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class lxc extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Object c;
 
-    public lxc(Parcel parcel) {
-        this(parcel, parcel.dataPosition(), parcel.dataSize(), "", new rt(0), new rt(0), new rt(0));
+    public lxc(View[] viewArr) {
+        this.a = (byte) 0;
+        this.b = new a73(0.33d, 0.0d, 0.67d, 1.0d);
+        this.c = viewArr;
     }
 
-    @Override // kxc
-    public final lxc a() {
-        Parcel parcel = this.e;
-        int dataPosition = parcel.dataPosition();
-        int i = this.j;
-        if (i == this.f) {
-            i = this.g;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        Object obj = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                a73 a73Var = (a73) obj;
+                canvas.save();
+                canvas.translate(f + bm.M(4.0f), i4 / 2.0f);
+                long uptimeMillis = (SystemClock.uptimeMillis() % 250) + 500;
+                for (int i6 = 0; i6 < 3; i6++) {
+                    float min = Math.min(1.0f, (((i6 * 250) + uptimeMillis) % 750) / 667.0f);
+                    canvas.drawCircle(bm.O((a73Var.getInterpolation(min) * 16.0f) + 1.667f), bm.M(3.0f), bm.O((min <= 0.425f ? a73Var.getInterpolation(min / 0.425f) : 1.0f - a73Var.getInterpolation((min - 0.425f) / 0.575f)) * 2.0f), paint);
+                }
+                canvas.restore();
+                for (View view : (View[]) obj2) {
+                    view.invalidate();
+                }
+                break;
+            default:
+                Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+                float w = ho4.w(fontMetrics.ascent, fontMetrics.descent, 2.0f, i4);
+                float M = f + bm.M(8.0f);
+                Paint paint2 = (Paint) obj2;
+                paint2.setStyle(Paint.Style.STROKE);
+                paint2.setStrokeWidth(bm.M(1.1f));
+                paint2.setColor(paint.getColor());
+                canvas.drawCircle(M, w, bm.M(7.5f), paint2);
+                TextPaint textPaint = (TextPaint) obj;
+                textPaint.setColor(paint.getColor());
+                textPaint.setTextSize(bm.M(10.5f));
+                textPaint.setTextAlign(Paint.Align.CENTER);
+                Paint.FontMetrics fontMetrics2 = textPaint.getFontMetrics();
+                canvas.drawText(charSequence, i, i2, M, xu2.A(fontMetrics2.ascent, fontMetrics2.descent, 2.0f, w), textPaint);
+                break;
         }
-        return new lxc(parcel, dataPosition, i, y40.k(new StringBuilder(), this.h, "  "), this.a, this.b, this.c);
     }
 
-    @Override // kxc
-    public final boolean e(int i) {
-        while (true) {
-            int i2 = this.j;
-            int i3 = this.k;
-            if (i2 >= this.g) {
-                return i3 == i;
-            }
-            if (i3 == i) {
-                return true;
-            }
-            if (String.valueOf(i3).compareTo(String.valueOf(i)) > 0) {
-                return false;
-            }
-            int i4 = this.j;
-            Parcel parcel = this.e;
-            parcel.setDataPosition(i4);
-            int readInt = parcel.readInt();
-            this.k = parcel.readInt();
-            this.j += readInt;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return bm.M(20.0f);
+            default:
+                return bm.M(18.0f);
         }
     }
 
-    @Override // kxc
-    public final void i(int i) {
-        int i2 = this.i;
-        SparseIntArray sparseIntArray = this.d;
-        Parcel parcel = this.e;
-        if (i2 >= 0) {
-            int i3 = sparseIntArray.get(i2);
-            int dataPosition = parcel.dataPosition();
-            parcel.setDataPosition(i3);
-            parcel.writeInt(dataPosition - i3);
-            parcel.setDataPosition(dataPosition);
-        }
-        this.i = i;
-        sparseIntArray.put(i, parcel.dataPosition());
-        parcel.writeInt(0);
-        parcel.writeInt(i);
-    }
-
-    public lxc(Parcel parcel, int i, int i2, String str, rt rtVar, rt rtVar2, rt rtVar3) {
-        super(rtVar, rtVar2, rtVar3);
-        this.d = new SparseIntArray();
-        this.i = -1;
-        this.k = -1;
-        this.e = parcel;
-        this.f = i;
-        this.g = i2;
-        this.j = i;
-        this.h = str;
+    public lxc() {
+        this.a = (byte) 1;
+        this.b = new TextPaint(1);
+        this.c = new Paint(1);
     }
 }

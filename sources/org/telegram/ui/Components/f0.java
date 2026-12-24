@@ -1,10 +1,30 @@
 package org.telegram.ui.Components;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.ThemeEditorView;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class f0 extends fn2 {
-    @Override // fn2
-    public final int a() {
-        return -6182737;
+public final class f0 extends EditTextBoldCursor {
+    public final /* synthetic */ h0 N1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f0(h0 h0Var, Context context) {
+        super(context);
+        this.N1 = h0Var;
+    }
+
+    @Override // ex3, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        MotionEvent obtain = MotionEvent.obtain(motionEvent);
+        float rawX = obtain.getRawX();
+        float rawY = obtain.getRawY();
+        ThemeEditorView.EditorAlert editorAlert = this.N1.c;
+        int i = ThemeEditorView.EditorAlert.C1;
+        obtain.setLocation(rawX, rawY - editorAlert.b.getTranslationY());
+        editorAlert.i1.dispatchTouchEvent(obtain);
+        obtain.recycle();
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

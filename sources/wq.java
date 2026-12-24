@@ -1,11 +1,23 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class wq {
-    public static void a(ViewTreeObserver viewTreeObserver, ViewTreeObserver.OnGlobalLayoutListener onGlobalLayoutListener) {
-        viewTreeObserver.removeOnGlobalLayoutListener(onGlobalLayoutListener);
+    public static int a(View view) {
+        return view.getTextAlignment();
+    }
+
+    public static int b(View view) {
+        return view.getTextDirection();
+    }
+
+    public static void c(View view, int i) {
+        view.setTextAlignment(i);
+    }
+
+    public static void d(View view, int i) {
+        view.setTextDirection(i);
     }
 }

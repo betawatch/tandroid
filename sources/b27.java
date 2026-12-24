@@ -1,111 +1,68 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.TLRPC;
+import android.view.animation.Animation;
+import androidx.mediarouter.app.OverlayListView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b27 implements Runnable {
+public final class b27 implements Animation.AnimationListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l47 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ l27 b;
 
-    public /* synthetic */ b27(l47 l47Var, String str, byte b) {
+    public /* synthetic */ b27(l27 l27Var, byte b) {
         this.a = b;
-        this.b = l47Var;
-        this.c = str;
+        this.b = l27Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00b8  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00c0  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference;
-        byte b = this.a;
-        String str = this.c;
-        l47 l47Var = this.b;
-        switch (b) {
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationEnd(Animation animation) {
+        switch (this.a) {
             case 0:
-                l47 l47Var2 = this.b;
-                String str2 = this.c;
-                String str3 = null;
-                try {
-                    SQLiteCursor queryFinalized = l47Var2.getMessagesStorage().b.queryFinalized("SELECT alias, version, date FROM emoji_keywords_info_v2 WHERE lang = ?", str2);
-                    if (queryFinalized.next()) {
-                        str3 = queryFinalized.stringValue(0);
-                        i = queryFinalized.intValue(1);
-                        try {
-                            queryFinalized.longValue(2);
-                        } catch (Exception e) {
-                            e = e;
-                            pj4.g(e, true);
-                            String str4 = str3;
-                            i2 = i;
-                            boolean z = g31.a;
-                            if (i2 != -1) {
-                            }
-                            l47Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new gi((Object) l47Var2, i2, (Object) str4, (Object) str2, (byte) 5));
-                            return;
-                        }
-                    } else {
-                        i = -1;
-                    }
-                    queryFinalized.dispose();
-                } catch (Exception e2) {
-                    e = e2;
-                    i = -1;
-                }
-                String str42 = str3;
-                i2 = i;
-                boolean z2 = g31.a;
-                if (i2 != -1) {
-                    TLRPC.TL_messages_getEmojiKeywords tL_messages_getEmojiKeywords = new TLRPC.TL_messages_getEmojiKeywords();
-                    tL_messages_getEmojiKeywords.lang_code = str2;
-                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywords;
-                } else {
-                    TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference2 = new TLRPC.TL_messages_getEmojiKeywordsDifference();
-                    tL_messages_getEmojiKeywordsDifference2.lang_code = str2;
-                    tL_messages_getEmojiKeywordsDifference2.from_version = i2;
-                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywordsDifference2;
-                }
-                l47Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new gi((Object) l47Var2, i2, (Object) str42, (Object) str2, (byte) 5));
-            case 1:
-                try {
-                    SQLitePreparedStatement executeFast = l47Var.getMessagesStorage().b.executeFast("DELETE FROM emoji_keywords_info_v2 WHERE lang = ?");
-                    executeFast.bindString(1, str);
-                    executeFast.step();
-                    executeFast.dispose();
-                    cm.f3(new b27(l47Var, str, (byte) 3));
-                    break;
-                } catch (Exception e3) {
-                    pj4.g(e3, true);
-                    return;
-                }
-            case 2:
-                l47Var.F1.remove(str);
-                l47Var.G1.add(str);
-                l47Var.getNotificationCenter().k(v18.o3, new Object[0]);
-                break;
-            case 3:
-                l47Var.F1.remove(str);
-                l47Var.G1.add(str);
-                l47Var.O(new String[]{str}, false);
-                l47Var.getNotificationCenter().k(v18.o3, new Object[0]);
-                break;
-            case 4:
-                l47Var.F1.remove(str);
-                l47Var.getNotificationCenter().k(v18.M2, str);
-                break;
-            default:
-                l47Var.W.remove(str);
+                this.b.j(true);
                 break;
         }
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationRepeat(Animation animation) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.animation.Animation.AnimationListener
+    public final void onAnimationStart(Animation animation) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                l27 l27Var = this.b;
+                OverlayListView overlayListView = l27Var.V;
+                ArrayList arrayList = overlayListView.a;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    p48 p48Var = (p48) obj;
+                    if (!p48Var.j) {
+                        p48Var.i = overlayListView.getDrawingTime();
+                        p48Var.j = true;
+                    }
+                }
+                l27Var.V.postDelayed(l27Var.F0, l27Var.y0);
+                break;
+        }
+    }
+
+    private final void a(Animation animation) {
+    }
+
+    private final void b(Animation animation) {
+    }
+
+    private final void c(Animation animation) {
+    }
+
+    private final void d(Animation animation) {
     }
 }

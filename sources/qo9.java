@@ -1,10 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
 public final class qo9 {
-    public static String a(v05 v05Var) {
-        String obj = v05Var.getClass().getGenericInterfaces()[0].toString();
-        return obj.startsWith("kotlin.jvm.functions.") ? obj.substring(21) : obj;
+    public final ColorStateList a;
+    public final Configuration b;
+    public final int c;
+
+    public qo9(ColorStateList colorStateList, Configuration configuration, Resources.Theme theme) {
+        this.a = colorStateList;
+        this.b = configuration;
+        this.c = theme == null ? 0 : theme.hashCode();
     }
 }

@@ -1,9 +1,57 @@
 // default package
 
-import java.util.Iterator;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface cpa {
-    Iterator iterator();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class cpa implements View.OnTouchListener {
+    public final /* synthetic */ byte a;
+    public final Rect b;
+    public final /* synthetic */ tpa c;
+
+    public cpa(tpa tpaVar, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.c = tpaVar;
+                this.b = new Rect();
+                break;
+            default:
+                this.c = tpaVar;
+                this.b = new Rect();
+                break;
+        }
+    }
+
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        o8 o8Var;
+        o8 o8Var2;
+        byte b = this.a;
+        tpa tpaVar = this.c;
+        Rect rect = this.b;
+        switch (b) {
+            case 0:
+                if (motionEvent.getActionMasked() == 0 && (o8Var = tpaVar.A2) != null && o8Var.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        tpaVar.A2.d(true);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (motionEvent.getActionMasked() == 0 && (o8Var2 = tpaVar.A2) != null && o8Var2.isShowing()) {
+                    view.getHitRect(rect);
+                    if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                        tpaVar.A2.d(true);
+                        break;
+                    }
+                }
+                break;
+        }
+        return false;
+    }
 }

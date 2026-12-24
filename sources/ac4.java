@@ -1,13 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ac4 {
-    public final byte[] a;
-    public final String b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public ac4(String str, byte[] bArr) {
-        this.a = bArr;
-        this.b = str;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ac4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ cc4 a;
+
+    public ac4(cc4 cc4Var) {
+        this.a = cc4Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        cc4 cc4Var = this.a;
+        if (cc4Var.r) {
+            cc4Var.d.setVisibility(4);
+        } else {
+            cc4Var.e.setVisibility(4);
+        }
     }
 }

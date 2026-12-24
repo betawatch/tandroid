@@ -1,29 +1,112 @@
 // default package
 
-import android.widget.AbsListView;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class oj6 implements AbsListView.OnScrollListener {
-    public final /* synthetic */ pj6 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oj6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bk6 b;
 
-    public oj6(pj6 pj6Var) {
-        this.a = pj6Var;
+    public /* synthetic */ oj6(bk6 bk6Var, byte b) {
+        this.a = b;
+        this.b = bk6Var;
     }
 
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScrollStateChanged(AbsListView absListView, int i) {
-        pj6 pj6Var = this.a;
-        nj6 nj6Var = pj6Var.K;
-        oq oqVar = pj6Var.S;
-        if (i != 1 || oqVar.getInputMethodMode() == 2 || oqVar.getContentView() == null) {
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final bk6 bk6Var = this.b;
+        switch (b) {
+            case 0:
+                bk6Var.getClass();
+                final byte b2 = 1;
+                bm.g3(new Runnable() { // from class: ij6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        bk6 bk6Var2 = bk6Var;
+                        switch (b3) {
+                            case 0:
+                                bk6Var2.b.b(false);
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        bk6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        m0c.x(null, 2131743356, j41.b0(bk6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    j41.e0(tL_error2);
+                                    break;
+                                }
+                            default:
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        bk6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        bk6Var2.b.b(false);
+                                        m0c.x(null, 2131743356, j41.b0(bk6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    bk6Var2.b.b(false);
+                                    j41.e0(tL_error2);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                bm.g3(new Runnable() { // from class: ij6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        bk6 bk6Var2 = bk6Var;
+                        switch (b32) {
+                            case 0:
+                                bk6Var2.b.b(false);
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        bk6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        m0c.x(null, 2131743356, j41.b0(bk6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    j41.e0(tL_error2);
+                                    break;
+                                }
+                            default:
+                                if (tL_error2 == null) {
+                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
+                                        bk6Var2.finishFragment();
+                                        break;
+                                    } else {
+                                        bk6Var2.b.b(false);
+                                        m0c.x(null, 2131743356, j41.b0(bk6Var2), null);
+                                        break;
+                                    }
+                                } else {
+                                    bk6Var2.b.b(false);
+                                    j41.e0(tL_error2);
+                                    break;
+                                }
+                        }
+                    }
+                });
+                break;
         }
-        pj6Var.O.removeCallbacks(nj6Var);
-        nj6Var.run();
-    }
-
-    @Override // android.widget.AbsListView.OnScrollListener
-    public final void onScroll(AbsListView absListView, int i, int i2, int i3) {
     }
 }

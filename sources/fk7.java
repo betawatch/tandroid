@@ -1,45 +1,190 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
+import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fk7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ Runnable[] c;
+public final class fk7 {
+    public boolean b;
+    public int c;
+    public boolean d;
+    public int e;
+    public int f;
+    public int a = 0;
+    public final int[] g = new int[6];
+    public final int[] h = new int[6];
 
-    public /* synthetic */ fk7(boolean[] zArr, Runnable[] runnableArr, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = runnableArr;
+    public static fk7 a(TLRPC.EmojiStatus emojiStatus) {
+        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
+            return null;
+        }
+        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
+        fk7 fk7Var = new fk7();
+        fk7Var.c = -1;
+        fk7Var.d = true;
+        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
+        int[] iArr = fk7Var.g;
+        iArr[0] = i;
+        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
+        iArr[1] = i2;
+        iArr[2] = i;
+        iArr[3] = i2;
+        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
+        iArr[4] = i3;
+        iArr[5] = i3;
+        System.arraycopy(iArr, 0, fk7Var.h, 0, 6);
+        fk7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
+        return fk7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable[] runnableArr = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                Runnable runnable = runnableArr[0];
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 1:
-                OpusDred.lambda$whenReadyForGroupCall$1(zArr, runnableArr);
-                break;
-            default:
-                zArr[0] = true;
-                Runnable runnable2 = runnableArr[0];
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
+    public static fk7 b(TLRPC.TL_help_peerColorOption tL_help_peerColorOption) {
+        if (tL_help_peerColorOption == null) {
+            return null;
         }
+        fk7 fk7Var = new fk7();
+        fk7Var.c = tL_help_peerColorOption.color_id;
+        fk7Var.d = tL_help_peerColorOption.hidden;
+        int i = tL_help_peerColorOption.flags;
+        if ((i & 8) != 0) {
+            fk7Var.e = tL_help_peerColorOption.channel_min_level;
+        }
+        if ((i & 16) != 0) {
+            fk7Var.f = tL_help_peerColorOption.group_min_level;
+        }
+        System.arraycopy(p(tL_help_peerColorOption.colors), 0, fk7Var.g, 0, 6);
+        System.arraycopy(p(tL_help_peerColorOption.dark_colors), 0, fk7Var.h, 0, 6);
+        return fk7Var;
+    }
+
+    public static int[] p(TLRPC.help_PeerColorSet help_peercolorset) {
+        ArrayList<Integer> arrayList;
+        int[] iArr = new int[6];
+        iArr[0] = 0;
+        iArr[1] = 0;
+        iArr[2] = 0;
+        iArr[3] = 0;
+        iArr[4] = 0;
+        iArr[5] = 0;
+        if (help_peercolorset instanceof TLRPC.TL_help_peerColorSet) {
+            arrayList = ((TLRPC.TL_help_peerColorSet) help_peercolorset).colors;
+        } else if (help_peercolorset instanceof TLRPC.TL_help_peerColorProfileSet) {
+            TLRPC.TL_help_peerColorProfileSet tL_help_peerColorProfileSet = (TLRPC.TL_help_peerColorProfileSet) help_peercolorset;
+            ArrayList<Integer> arrayList2 = tL_help_peerColorProfileSet.palette_colors;
+            ArrayList<Integer> arrayList3 = tL_help_peerColorProfileSet.bg_colors;
+            ArrayList<Integer> arrayList4 = tL_help_peerColorProfileSet.story_colors;
+            ArrayList<Integer> arrayList5 = new ArrayList<>();
+            if (arrayList2 != null) {
+                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
+                    arrayList5.add(arrayList2.get(i));
+                }
+            }
+            if (arrayList3 != null) {
+                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
+                    arrayList5.add(arrayList3.get(i2));
+                }
+            }
+            if (arrayList4 != null) {
+                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
+                    arrayList5.add(arrayList4.get(i3));
+                }
+            }
+            arrayList = arrayList5;
+        } else {
+            arrayList = null;
+        }
+        if (arrayList != null) {
+            if (arrayList.size() > 0) {
+                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
+            }
+            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
+                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
+            }
+        }
+        return iArr;
+    }
+
+    public final int c(boolean z) {
+        return o(z) ? j(z) : h(z);
+    }
+
+    public final int d(boolean z) {
+        if (o(z)) {
+            return (z ? this.h : this.g)[3];
+        }
+        return h(z);
+    }
+
+    public final int e(int i, k0c k0cVar) {
+        int i2;
+        if (i < 0 || i > 5) {
+            return 0;
+        }
+        if (!this.b || (i2 = this.c) < 0 || i2 >= 7) {
+            return (k0cVar != null ? k0cVar.a() : p0c.I.o() ? this.h : this.g)[i];
+        }
+        return p0c.u0(p0c.l8[i2], k0cVar);
+    }
+
+    public final int f() {
+        return (p0c.I.o() ? this.h : this.g)[0];
+    }
+
+    public final int g() {
+        return (p0c.I.o() ? this.h : this.g)[1];
+    }
+
+    public final int h(boolean z) {
+        return (z ? this.h : this.g)[1];
+    }
+
+    public final int i() {
+        return (p0c.I.o() ? this.h : this.g)[2];
+    }
+
+    public final int j(boolean z) {
+        return (z ? this.h : this.g)[2];
+    }
+
+    public final int k() {
+        return (p0c.I.o() ? this.h : this.g)[4];
+    }
+
+    public final int l(boolean z) {
+        return z ? this.f : this.e;
+    }
+
+    public final int m(boolean z) {
+        if (o(z)) {
+            return (z ? this.h : this.g)[4];
+        }
+        return j(z);
+    }
+
+    public final int n(boolean z) {
+        boolean o = o(z);
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        if (o) {
+            if (z) {
+                iArr = iArr2;
+            }
+            return iArr[5];
+        }
+        if (z) {
+            iArr = iArr2;
+        }
+        return iArr[3];
+    }
+
+    public final boolean o(boolean z) {
+        int[] iArr = this.g;
+        int[] iArr2 = this.h;
+        int i = (z ? iArr2 : iArr)[5];
+        if (z) {
+            iArr = iArr2;
+        }
+        return i != iArr[0];
     }
 }

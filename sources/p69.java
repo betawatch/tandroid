@@ -1,30 +1,32 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class p69 extends ah2 {
-    public final /* synthetic */ boolean[] g1;
-    public final /* synthetic */ TLRPC.User h1;
-    public final /* synthetic */ ProfileActivity i1;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class p69 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u69 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p69(ProfileActivity profileActivity, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, TLRPC.User user) {
-        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
-        this.i1 = profileActivity;
-        this.g1 = zArr;
-        this.h1 = user;
+    public /* synthetic */ p69(u69 u69Var, byte b) {
+        this.a = b;
+        this.b = u69Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            ProfileActivity profileActivity = this.i1;
-            if (d51.a(profileActivity)) {
-                d51.C(this.h1.first_name, profileActivity).j();
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        u69 u69Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u69Var.R = floatValue;
+                u69Var.r.setUseGyroscope(floatValue);
+                break;
+            default:
+                u69Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u69Var.e();
+                break;
         }
     }
 }

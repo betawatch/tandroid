@@ -1,77 +1,34 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class zi4 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ArrayList c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class zi4 extends jo {
+    public final Paint s;
+    public final /* synthetic */ aj4 w;
 
-    public /* synthetic */ zi4(int i, ArrayList arrayList) {
-        this.b = i;
-        this.c = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zi4(aj4 aj4Var, Context context) {
+        super(context, false, true, true);
+        this.w = aj4Var;
+        this.s = new Paint(1);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ArrayList arrayList = this.c;
-                int i = this.b;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    File file = (File) arrayList.get(i2);
-                    File file2 = new File(file.getAbsolutePath() + ".enc");
-                    if (file2.exists()) {
-                        try {
-                            if (!file2.delete()) {
-                                file2.deleteOnExit();
-                            }
-                        } catch (Exception e) {
-                            pj4.g(e, true);
-                        }
-                        try {
-                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
-                            if (!file3.delete()) {
-                                file3.deleteOnExit();
-                            }
-                        } catch (Exception e2) {
-                            pj4.g(e2, true);
-                        }
-                    } else if (file.exists()) {
-                        try {
-                            if (!file.delete()) {
-                                file.deleteOnExit();
-                            }
-                        } catch (Exception e3) {
-                            pj4.g(e3, true);
-                        }
-                    }
-                    try {
-                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
-                        if (file4.exists() && !file4.delete()) {
-                            file4.deleteOnExit();
-                        }
-                    } catch (Exception e4) {
-                        pj4.g(e4, true);
-                    }
-                }
-                if (i == 2) {
-                    py5.z().f();
-                    break;
-                }
-                break;
-            default:
-                ep7.s1(this.b).k4(this.c, true);
-                break;
-        }
-    }
-
-    public /* synthetic */ zi4(ArrayList arrayList, int i) {
-        this.c = arrayList;
-        this.b = i;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        aj4 aj4Var = this.w;
+        int a = aj4Var.x.a(aj4Var.w, false);
+        setTextColor(a);
+        int p1 = p0c.p1(p0c.I.o() ? 0.2f : 0.1f, a);
+        Paint paint = this.s;
+        paint.setColor(p1);
+        RectF rectF = bm.P;
+        rectF.set((getWidth() - getDrawable().c()) - bm.O(9.32f), (getHeight() - bm.O(14.66f)) / 2.0f, getWidth(), (bm.O(14.66f) + getHeight()) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
+        super.dispatchDraw(canvas);
     }
 }

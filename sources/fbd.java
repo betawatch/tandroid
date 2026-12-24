@@ -1,15 +1,30 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class fbd {
-    public final /* synthetic */ TL_wallet.nftItem a;
-    public final /* synthetic */ vbd b;
+public final class fbd extends TLObject {
+    public double a;
+    public double b;
+    public String c;
+    public float d;
 
-    public fbd(vbd vbdVar, TL_wallet.nftItem nftitem) {
-        this.b = vbdVar;
-        this.a = nftitem;
+    public final String a() {
+        boolean a = gbd.a();
+        float f = this.d;
+        if (!a) {
+            return nu9.l(new StringBuilder(), (int) Math.round(((f * 9.0d) / 5.0d) + 32.0d), "°F");
+        }
+        return Math.round(f) + "°C";
+    }
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeDouble(this.a);
+        outputSerializedData.writeDouble(this.b);
+        outputSerializedData.writeString(this.c);
+        outputSerializedData.writeFloat(this.d);
     }
 }

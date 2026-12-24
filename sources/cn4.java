@@ -1,79 +1,48 @@
 // default package
 
-import android.graphics.Point;
+import android.os.Build;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.attribute.FileAttribute;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cn4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gn4 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-
-    public /* synthetic */ cn4(gn4 gn4Var, int i, int i2, byte b) {
-        this.a = b;
-        this.b = gn4Var;
-        this.c = i;
-        this.d = i2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class cn4 {
+    public static eb3 a(rja rjaVar, wh8 wh8Var, lz2 lz2Var, yv4 yv4Var) {
+        w54 w54Var = w54.a;
+        byte b = 3;
+        nz2 nz2Var = null;
+        try {
+            System.loadLibrary("datastore_shared_counter");
+            return new eb3(new zg4(rjaVar, new bb3(lz2Var, (byte) 1), yv4Var), do2.a(new rj1(w54Var, nz2Var, b)), wh8Var, lz2Var);
+        } catch (SecurityException | UnsatisfiedLinkError unused) {
+            return new eb3(new zg4(rjaVar, xg4.c, yv4Var), do2.a(new rj1(w54Var, nz2Var, b)), wh8Var, lz2Var);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        switch (this.a) {
-            case 0:
-                gn4 gn4Var = this.b;
-                int i2 = this.c;
-                int i3 = this.d;
-                if (gn4Var.a0 != i2 || gn4Var.b0 != i3) {
-                    gn4Var.a0 = i2;
-                    gn4Var.b0 = i3;
-                    int o = hwa.o();
-                    int i4 = 1920;
-                    if (o != 1) {
-                        if (o != 2) {
-                            i4 = 720;
-                        } else {
-                            Point point = cm.q;
-                            i4 = Math.min(1920, Math.max(point.x, point.y));
-                        }
-                    }
-                    if (hwa.o() == 0 && ((i = gn4Var.a0) > 1280 || gn4Var.b0 > 1280)) {
-                        gn4Var.a0 = i / 2;
-                        gn4Var.b0 /= 2;
-                    }
-                    int i5 = gn4Var.a0;
-                    if (i5 > i4 || gn4Var.b0 > i4) {
-                        int i6 = gn4Var.b0;
-                        if (i5 > i6) {
-                            gn4Var.b0 = (int) (i6 / (i4 / i5));
-                            gn4Var.a0 = i4;
-                        } else {
-                            gn4Var.a0 = (int) (i5 / (i4 / i6));
-                            gn4Var.b0 = i4;
-                        }
-                    }
-                    gn4Var.d0 = false;
-                    gn4Var.d();
-                    gn4Var.h0.run();
-                    break;
+    public static void b(File file) {
+        File parentFile = file.getParentFile();
+        if (parentFile != null) {
+            if (parentFile.exists() && !parentFile.isDirectory() && ry5.a(parentFile.getName(), "firebaseSessions") && !parentFile.delete()) {
+                vg.f(parentFile, "Failed to delete conflicting file: ");
+                return;
+            }
+            if (parentFile.isDirectory()) {
+                return;
+            }
+            if (Build.VERSION.SDK_INT < 26) {
+                if (parentFile.mkdirs() || parentFile.isDirectory()) {
+                    return;
                 }
-                break;
-            case 1:
-                gn4 gn4Var2 = this.b;
-                int i7 = this.c;
-                int i8 = this.d;
-                gn4Var2.n = i7;
-                gn4Var2.r = i8;
-                break;
-            default:
-                gn4 gn4Var3 = this.b;
-                int i9 = this.c;
-                int i10 = this.d;
-                yn0 yn0Var = gn4Var3.M;
-                yn0Var.l = i9;
-                yn0Var.m = i10;
-                break;
+                vg.f(parentFile, "Failed to create directory: ");
+                return;
+            }
+            try {
+                Files.createDirectories(parentFile.toPath(), new FileAttribute[0]);
+            } catch (Exception e) {
+                throw new IOException("Failed to create directory: " + parentFile, e);
+            }
         }
     }
 }

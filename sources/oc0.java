@@ -1,10 +1,21 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class oc0 extends d16 {
-    public static final Pattern e = Pattern.compile("^<([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)>");
-    public static final Pattern f = Pattern.compile("^<[a-zA-Z][a-zA-Z0-9.+-]{1,31}:[^<>\u0000- ]*>");
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class oc0 extends wc0 {
+    public final /* synthetic */ nc0 Q;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oc0(xc0 xc0Var, Activity activity, nc0 nc0Var) {
+        super(xc0Var, activity);
+        this.Q = nc0Var;
+    }
+
+    @Override // wc0, android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.Q.invalidate();
+    }
 }

@@ -1,38 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gb0 extends u33 {
-    public final int a;
+public final class gb0 {
+    public final String a;
     public final String b;
     public final String c;
-    public final boolean d;
 
-    public gb0(int i, String str, String str2, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = z;
+    public gb0(String str, String str2, String str3) {
+        if (str == null) {
+            hed.f("Null crashlyticsInstallId");
+            throw null;
+        }
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof u33) {
-            gb0 gb0Var = (gb0) ((u33) obj);
-            if (this.a == gb0Var.a && this.b.equals(gb0Var.b) && this.c.equals(gb0Var.c) && this.d == gb0Var.d) {
-                return true;
+        if (obj instanceof gb0) {
+            gb0 gb0Var = (gb0) obj;
+            if (this.a.equals(gb0Var.a)) {
+                String str = gb0Var.b;
+                String str2 = this.b;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = gb0Var.c;
+                    String str4 = this.c;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        return true;
+                    }
+                }
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((((((this.a ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ (this.d ? 1231 : 1237);
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003;
+        String str2 = this.c;
+        return hashCode2 ^ (str2 != null ? str2.hashCode() : 0);
     }
 
     public final String toString() {
-        return "OperatingSystem{platform=" + this.a + ", version=" + this.b + ", buildVersion=" + this.c + ", jailbroken=" + this.d + "}";
+        StringBuilder sb = new StringBuilder("InstallIds{crashlyticsInstallId=");
+        sb.append(this.a);
+        sb.append(", firebaseInstallationId=");
+        sb.append(this.b);
+        sb.append(", firebaseAuthenticationToken=");
+        return o40.l(sb, this.c, "}");
     }
 }

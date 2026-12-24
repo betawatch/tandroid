@@ -1,58 +1,76 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.NotificationsSettingsActivity;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class f48 implements Runnable {
-    public final /* synthetic */ NotificationsSettingsActivity a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ g38 d;
-    public final /* synthetic */ int e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class f48 extends apb {
+    public static final byte[] o = {79, 112, 117, 115, 72, 101, 97, 100};
+    public static final byte[] p = {79, 112, 117, 115, 84, 97, 103, 115};
+    public boolean n;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ f48(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, g38 g38Var, int i2) {
-        this.a = notificationsSettingsActivity;
-        this.b = i;
-        this.c = z;
-        this.d = g38Var;
-        this.e = i2;
+    public static boolean e(m88 m88Var, byte[] bArr) {
+        if (m88Var.a() < bArr.length) {
+            return false;
+        }
+        int i = m88Var.b;
+        byte[] bArr2 = new byte[bArr.length];
+        m88Var.k(0, bArr.length, bArr2);
+        m88Var.N(i);
+        return Arrays.equals(bArr2, bArr);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
-        notificationsSettingsActivity.getClass();
-        byte b = this.b;
-        boolean z = this.c;
-        if (b == 3) {
-            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit.remove("EnableAllStories");
-            } else {
-                edit.putBoolean("EnableAllStories", true);
+    @Override // apb
+    public final long b(m88 m88Var) {
+        byte[] bArr = m88Var.a;
+        return (this.i * u9f.b(bArr[0], bArr.length > 1 ? bArr[1] : (byte) 0)) / 1000000;
+    }
+
+    @Override // apb
+    public final boolean c(m88 m88Var, long j, zob zobVar) {
+        if (e(m88Var, o)) {
+            byte[] copyOf = Arrays.copyOf(m88Var.a, m88Var.c);
+            int i = copyOf[9] & 255;
+            ArrayList a = u9f.a(copyOf);
+            if (((is4) zobVar.b) == null) {
+                hs4 hs4Var = new hs4();
+                hs4Var.r = yn7.n("audio/ogg");
+                hs4Var.s = yn7.n("audio/opus");
+                hs4Var.M = i;
+                hs4Var.O = 48000;
+                hs4Var.v = a;
+                zobVar.b = new is4(hs4Var);
+                return true;
             }
-            edit.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-        } else if (b == 4 || b == 5) {
-            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit2.putBoolean("EnableReactionsMessages", false);
-                edit2.putBoolean("EnableReactionsStories", false);
-            } else {
-                edit2.putBoolean("EnableReactionsMessages", true);
-                edit2.putBoolean("EnableReactionsStories", true);
-            }
-            edit2.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-            notificationsSettingsActivity.getNotificationsController().g(b);
         } else {
-            notificationsSettingsActivity.getNotificationsController().U(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
+            boolean e = e(m88Var, p);
+            is4 is4Var = (is4) zobVar.b;
+            if (!e) {
+                is4Var.getClass();
+                return false;
+            }
+            is4Var.getClass();
+            if (!this.n) {
+                this.n = true;
+                m88Var.O(8);
+                pn7 a2 = k2d.a(lv5.r((String[]) mhf.b(m88Var, false, false).b));
+                if (a2 != null) {
+                    hs4 a3 = ((is4) zobVar.b).a();
+                    a3.l = a2.b(((is4) zobVar.b).m);
+                    zobVar.b = new is4(a3);
+                    return true;
+                }
+            }
         }
-        this.d.e.b(0, !z, true);
-        notificationsSettingsActivity.c.g(this.e);
+        return true;
+    }
+
+    @Override // apb
+    public final void d(boolean z) {
+        super.d(z);
+        if (z) {
+            this.n = false;
+        }
     }
 }

@@ -1,7 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface xz4 extends m05 {
-    Object invoke(Object obj);
+public final class xz4 {
+    public final List a;
+    public final boolean b;
+
+    public xz4(List list, boolean z) {
+        this.a = list;
+        this.b = z;
+        if (list.isEmpty()) {
+            vi6.i("credentialOptions should not be empty");
+            throw null;
+        }
+        if (list.size() > 1) {
+            List list2 = list;
+            int i = 0;
+            if (!(list2 instanceof Collection) || !list2.isEmpty()) {
+                Iterator it = list2.iterator();
+                while (it.hasNext()) {
+                    if ((((z43) it.next()) instanceof zz4) && (i = i + 1) < 0) {
+                        throw new ArithmeticException("Count overflow has happened.");
+                    }
+                }
+            }
+            if (i > 0 && i != this.a.size()) {
+                vi6.i("Digital Credential Option cannot be used with other credential option.");
+                throw null;
+            }
+            for (z43 z43Var : this.a) {
+            }
+        }
+    }
 }

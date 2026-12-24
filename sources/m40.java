@@ -1,35 +1,27 @@
 // default package
 
-import java.io.File;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class m40 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a50 b;
-    public final /* synthetic */ x40 c;
-    public final /* synthetic */ File d;
+public final class m40 {
+    public static final m40 a;
+    public static final m40 b;
+    public static final /* synthetic */ m40[] c;
 
-    public /* synthetic */ m40(a50 a50Var, x40 x40Var, File file, byte b) {
-        this.a = b;
-        this.b = a50Var;
-        this.c = x40Var;
-        this.d = file;
+    static {
+        m40 m40Var = new m40("DISABLED", 0);
+        a = m40Var;
+        m40 m40Var2 = new m40("RNNOISE", 1);
+        b = m40Var2;
+        c = new m40[]{m40Var, m40Var2};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        File file = this.d;
-        x40 x40Var = this.c;
-        a50 a50Var = this.b;
-        switch (b) {
-            case 0:
-                a50Var.g.V(x40Var.a, file);
-                break;
-            default:
-                a50Var.g.V(x40Var.a, file);
-                break;
-        }
+    public static m40 valueOf(String str) {
+        return (m40) Enum.valueOf(m40.class, str);
+    }
+
+    public static m40[] values() {
+        return (m40[]) c.clone();
     }
 }

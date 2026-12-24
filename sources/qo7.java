@@ -1,9 +1,23 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.app.PendingIntent;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface qo7 {
-    boolean b(TLRPC.TL_error tL_error);
+public final class qo7 extends c4 {
+    public static final Parcelable.Creator<qo7> CREATOR = new fkd((byte) 1);
+    public final PendingIntent a;
+
+    public qo7(PendingIntent pendingIntent) {
+        this.a = pendingIntent;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 1, this.a, i);
+        ucf.s(parcel, r);
+    }
 }

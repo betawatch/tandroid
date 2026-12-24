@@ -1,23 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class rmd {
-    public final rld a;
-    public final float[] b;
-    public final float[] c;
-    public final double d;
-    public final double e;
-    public final boolean f;
-    public final float[] g;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    public rmd(rld rldVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
-        this.a = rldVar;
-        this.b = fArr;
-        this.c = fArr2;
-        this.d = d;
-        this.e = d2;
-        this.f = z;
-        this.g = fArr3;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class rmd extends k65 {
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
+        return queryLocalInterface instanceof uld ? (uld) queryLocalInterface : new uld(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
+    }
+
+    @Override // rh0
+    public final vb4[] f() {
+        return fxd.b;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
+    }
+
+    @Override // rh0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

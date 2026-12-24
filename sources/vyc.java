@@ -1,51 +1,36 @@
 // default package
 
-import android.util.Range;
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class vyc {
-    public long a;
-    public long b;
-    public double c;
-    public Range d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class vyc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yyc b;
 
-    public vyc() {
-        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
-        this.d = range;
-        this.c = ((Double) range.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
+    public /* synthetic */ vyc(yyc yycVar, byte b) {
+        this.a = b;
+        this.b = yycVar;
     }
 
-    public final void a(long j, long j2) {
-        double doubleValue;
-        nif.f(j != -9223372036854775807L);
-        nif.f(j2 != -9223372036854775807L);
-        long j3 = this.a;
-        if (j3 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j3) {
-                doubleValue = (j2 - r4) / (j - j3);
-                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-                this.a = j;
-                this.b = j2;
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yyc yycVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = yycVar.d;
+                layoutParams.x = (int) floatValue;
+                bm.R3(yycVar.c, yycVar.a, layoutParams);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = yycVar.d;
+                layoutParams2.y = (int) floatValue2;
+                bm.R3(yycVar.c, yycVar.a, layoutParams2);
+                break;
         }
-        doubleValue = ((Double) this.d.getUpper()).doubleValue();
-        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final void b() {
-        this.c = ((Double) this.d.getUpper()).doubleValue();
-        this.a = -9223372036854775807L;
-        this.b = -9223372036854775807L;
-    }
-
-    public final void c(float f) {
-        nif.f(f > 0.0f);
-        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
-        b();
     }
 }

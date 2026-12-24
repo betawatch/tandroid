@@ -1,37 +1,38 @@
 // default package
 
-import android.os.Build;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewTreeObserver;
-import java.util.Map;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class r1d implements ViewTreeObserver.OnGlobalLayoutListener, View.OnAttachStateChangeListener {
-    public final WeakHashMap a = new WeakHashMap();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class r1d extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t1d b;
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
-        if (Build.VERSION.SDK_INT < 28) {
-            for (Map.Entry entry : this.a.entrySet()) {
-                View view = (View) entry.getKey();
-                boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
-                boolean z = view.isShown() && view.getWindowVisibility() == 0;
-                if (booleanValue != z) {
-                    c2d.h(z ? 16 : 32, view);
-                    entry.setValue(Boolean.valueOf(z));
-                }
-            }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ r1d(t1d t1dVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = t1dVar;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        t1d t1dVar = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = bm.P;
+                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+                t1dVar.j(canvas, rectF, t1dVar.j0 ? -1 : t1dVar.k0, 1.0f);
+                break;
+            default:
+                RectF rectF2 = bm.P;
+                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+                t1dVar.e(canvas, rectF2, t1dVar.j0 ? -1 : t1dVar.k0, 1.0f);
+                break;
         }
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        view.getViewTreeObserver().addOnGlobalLayoutListener(this);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
     }
 }

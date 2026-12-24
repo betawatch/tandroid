@@ -1,412 +1,166 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import android.os.Bundle;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class qpd extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] b = new Object[0];
-    public static final Object[] c = new Object[0];
-    public static final Object[] d = new Object[0];
-    public static final Object[] e = new Object[0];
-    public static final Object[] f = new Object[0];
-    public static final Object[] h = new Object[0];
-    public final /* synthetic */ byte a;
+public abstract class qpd extends hid {
+    public final /* synthetic */ byte b;
 
-    public /* synthetic */ qpd(byte b2) {
-        this.a = b2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qpd(byte b) {
+        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
+        this.b = b;
+        switch (b) {
             case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public abstract int f(Object[] objArr);
-
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        byte b2 = this.a;
-        Iterable$-CC.$default$forEach(this, consumer);
-    }
-
-    public int g() {
-        return 0;
-    }
-
-    public int j() {
-        return 0;
-    }
-
-    public abstract Object[] k();
-
-    public abstract int l(Object[] objArr);
-
-    public abstract int m();
-
-    public int n() {
-        return 0;
-    }
-
-    public abstract Object[] o();
-
-    public int p(Object[] objArr) {
-        xsc u = u();
-        int i = 0;
-        while (u.hasNext()) {
-            objArr[i] = u.next();
-            i++;
-        }
-        return i;
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        byte b2 = this.a;
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    public int q() {
-        switch (this.a) {
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-            default:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public Object[] r() {
-        return null;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        byte b2 = this.a;
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        switch (this.a) {
-            case 0:
-                throw new UnsupportedOperationException();
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public int s() {
-        switch (this.a) {
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            case 4:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection, java.util.Set
-    public final Spliterator spliterator() {
-        switch (this.a) {
-        }
-        return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        byte b2 = this.a;
-        return Stream.Wrapper.convert(stream());
-    }
-
-    public int t() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        switch (this.a) {
-            case 0:
-                objArr.getClass();
-                int size = size();
-                int length = objArr.length;
-                if (length < size) {
-                    Object[] k = k();
-                    if (k != null) {
-                        break;
-                    } else {
-                        if (length != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size);
-                    }
-                } else if (length > size) {
-                    objArr[size] = null;
-                }
-                f(objArr);
-                break;
-            case 1:
-                objArr.getClass();
-                int size2 = size();
-                int length2 = objArr.length;
-                if (length2 < size2) {
-                    Object[] o = o();
-                    if (o != null) {
-                        break;
-                    } else {
-                        if (length2 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size2);
-                    }
-                } else if (length2 > size2) {
-                    objArr[size2] = null;
-                }
-                l(objArr);
-                break;
-            case 2:
-                objArr.getClass();
-                int size3 = size();
-                int length3 = objArr.length;
-                if (length3 < size3) {
-                    Object[] v = v();
-                    if (v != null) {
-                        break;
-                    } else {
-                        if (length3 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size3);
-                    }
-                } else if (length3 > size3) {
-                    objArr[size3] = null;
-                }
-                p(objArr);
-                break;
-            case 3:
-                objArr.getClass();
-                int size4 = size();
-                int length4 = objArr.length;
-                if (length4 < size4) {
-                    Object[] r = r();
-                    if (r != null) {
-                        break;
-                    } else {
-                        if (length4 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size4);
-                    }
-                } else if (length4 > size4) {
-                    objArr[size4] = null;
-                }
-                w(objArr);
-                break;
-            case 4:
-                objArr.getClass();
-                int size5 = size();
-                int length5 = objArr.length;
-                if (length5 < size5) {
-                    Object[] v2 = v();
-                    if (v2 != null) {
-                        break;
-                    } else {
-                        if (length5 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size5);
-                    }
-                } else if (length5 > size5) {
-                    objArr[size5] = null;
-                }
-                p(objArr);
+                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
                 break;
             default:
-                objArr.getClass();
-                int size6 = size();
-                int length6 = objArr.length;
-                if (length6 < size6) {
-                    Object[] x = x();
-                    if (x != null) {
-                        break;
-                    } else {
-                        if (length6 != 0) {
-                            objArr = Arrays.copyOf(objArr, 0);
-                        }
-                        objArr = Arrays.copyOf(objArr, size6);
-                    }
-                } else if (length6 > size6) {
-                    objArr[size6] = null;
-                }
-                p(objArr);
                 break;
         }
-        return objArr;
     }
 
-    public abstract xsc u();
+    public abstract void T(vs vsVar, String str, String str2, boolean z);
 
-    public Object[] v() {
-        byte b2 = this.a;
-        return null;
+    public abstract void U(Bundle bundle);
+
+    public abstract void V(int i);
+
+    public abstract void W(int i);
+
+    public abstract void X(int i);
+
+    public abstract void Y(fod fodVar);
+
+    public abstract void Z(int i);
+
+    public void a0(String str, byte[] bArr) {
+        fyd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
     }
 
-    public abstract int w(Object[] objArr);
+    public abstract void c0(rod rodVar);
 
-    public Object[] x() {
-        return null;
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        byte b2 = this.a;
-        return Collection.-CC.$default$parallelStream(this);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        byte b2 = this.a;
-        return Collection.-CC.$default$stream(this);
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ java.util.Spliterator spliterator() {
-        byte b2 = this.a;
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        switch (this.a) {
+    @Override // hid
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (this.b) {
             case 0:
-                return toArray(b);
-            case 1:
-                return toArray(c);
-            case 2:
-                return toArray(d);
-            case 3:
-                return toArray(e);
-            case 4:
-                return toArray(f);
+                if (i == 1) {
+                    Bundle bundle = (Bundle) ozd.a(parcel, Bundle.CREATOR);
+                    ozd.b(parcel);
+                    U(bundle);
+                    break;
+                }
+                break;
             default:
-                return toArray(h);
+                switch (i) {
+                    case 1:
+                        int readInt = parcel.readInt();
+                        ozd.b(parcel);
+                        d0(readInt);
+                        break;
+                    case 2:
+                        vs vsVar = (vs) ozd.a(parcel, vs.CREATOR);
+                        String readString = parcel.readString();
+                        String readString2 = parcel.readString();
+                        boolean z = parcel.readInt() != 0;
+                        ozd.b(parcel);
+                        T(vsVar, readString, readString2, z);
+                        break;
+                    case 3:
+                        int readInt2 = parcel.readInt();
+                        ozd.b(parcel);
+                        V(readInt2);
+                        break;
+                    case 4:
+                        parcel.readString();
+                        parcel.readDouble();
+                        int i2 = ozd.a;
+                        parcel.readInt();
+                        ozd.b(parcel);
+                        g0();
+                        break;
+                    case 5:
+                        String readString3 = parcel.readString();
+                        String readString4 = parcel.readString();
+                        ozd.b(parcel);
+                        i0(readString3, readString4);
+                        break;
+                    case 6:
+                        String readString5 = parcel.readString();
+                        byte[] createByteArray = parcel.createByteArray();
+                        ozd.b(parcel);
+                        a0(readString5, createByteArray);
+                        break;
+                    case 7:
+                        int readInt3 = parcel.readInt();
+                        ozd.b(parcel);
+                        X(readInt3);
+                        break;
+                    case 8:
+                        int readInt4 = parcel.readInt();
+                        ozd.b(parcel);
+                        Z(readInt4);
+                        break;
+                    case 9:
+                        int readInt5 = parcel.readInt();
+                        ozd.b(parcel);
+                        W(readInt5);
+                        break;
+                    case 10:
+                        parcel.readString();
+                        long readLong = parcel.readLong();
+                        int readInt6 = parcel.readInt();
+                        ozd.b(parcel);
+                        f0(readInt6, readLong);
+                        break;
+                    case 11:
+                        parcel.readString();
+                        long readLong2 = parcel.readLong();
+                        ozd.b(parcel);
+                        e0(readLong2);
+                        break;
+                    case 12:
+                        fod fodVar = (fod) ozd.a(parcel, fod.CREATOR);
+                        ozd.b(parcel);
+                        Y(fodVar);
+                        break;
+                    case 13:
+                        rod rodVar = (rod) ozd.a(parcel, rod.CREATOR);
+                        ozd.b(parcel);
+                        c0(rodVar);
+                        break;
+                    case 14:
+                        int readInt7 = parcel.readInt();
+                        ozd.b(parcel);
+                        b0(readInt7);
+                        break;
+                    case 15:
+                        int readInt8 = parcel.readInt();
+                        ozd.b(parcel);
+                        h0(readInt8);
+                        break;
+                }
+                break;
         }
+        return true;
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        byte b2 = this.a;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    public abstract void d0(int i);
+
+    public abstract void e0(long j);
+
+    public abstract void f0(int i, long j);
+
+    public void g0() {
+        fyd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
+    }
+
+    public abstract void i0(String str, String str2);
+
+    public void b0(int i) {
+    }
+
+    public void h0(int i) {
     }
 }

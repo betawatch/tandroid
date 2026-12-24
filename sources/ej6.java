@@ -1,16 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.net.Uri;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class ej6 {
-    public static d36 a(long j, Object obj) {
-        d36 d36Var = (d36) ftc.h(j, obj);
-        if (((t3) d36Var).a) {
-            return d36Var;
+    public final Uri a;
+    public final String b;
+
+    public ej6(Uri uri) {
+        this(uri, uri.toString());
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int size = d36Var.size();
-        pc9 j2 = ((pc9) d36Var).j(size == 0 ? 10 : size << 1);
-        ftc.o(j, obj, j2);
-        return j2;
+        if (!(obj instanceof ej6)) {
+            return false;
+        }
+        ej6 ej6Var = (ej6) obj;
+        return Objects.equals(this.a, ej6Var.a) && Objects.equals(this.b, ej6Var.b);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
+    }
+
+    public ej6(Uri uri, String str) {
+        this.a = uri;
+        this.b = str;
     }
 }

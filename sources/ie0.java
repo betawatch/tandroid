@@ -1,29 +1,20 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ie0 {
-    public int a;
+public final class ie0 extends oz2 {
+    public Object[] a;
     public int b;
     public int c;
-    public int d;
+    public /* synthetic */ Object d;
     public int e;
-    public ArrayList f;
-    public ArrayList g;
-    public boolean h;
-    public int i;
-    public int j;
-    public int k;
-    public ArrayList l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
 
-    public final String toString() {
-        return "AvcDecoderConfigurationRecord{configurationVersion=" + this.a + ", avcProfileIndication=" + this.b + ", profileCompatibility=" + this.c + ", avcLevelIndication=" + this.d + ", lengthSizeMinusOne=" + this.e + ", hasExts=" + this.h + ", chromaFormat=" + this.i + ", bitDepthLumaMinus8=" + this.j + ", bitDepthChromaMinus8=" + this.k + ", lengthSizeMinusOnePaddingBits=" + this.m + ", numberOfSequenceParameterSetsPaddingBits=" + this.n + ", chromaFormatPaddingBits=" + this.o + ", bitDepthLumaMinus8PaddingBits=" + this.p + ", bitDepthChromaMinus8PaddingBits=" + this.q + '}';
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.e |= TLObject.FLAG_31;
+        return y6e.c(null, this);
     }
 }

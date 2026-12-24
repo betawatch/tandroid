@@ -1,6 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface s68 {
+import android.content.DialogInterface;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class s68 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l78 b;
+
+    public /* synthetic */ s68(l78 l78Var, byte b) {
+        this.a = b;
+        this.b = l78Var;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        l78 l78Var = this.b;
+        switch (b) {
+            case 0:
+                l78Var.s0(false);
+                break;
+            default:
+                l78Var.s0(false);
+                break;
+        }
+    }
 }

@@ -5,20 +5,20 @@ import android.os.Build;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class ProfileInstallerInitializer implements z06 {
-    @Override // z06
+public class ProfileInstallerInitializer implements ow5 {
+    @Override // ow5
     public final List a() {
         return Collections.EMPTY_LIST;
     }
 
-    @Override // z06
+    @Override // ow5
     public final Object b(Context context) {
         if (Build.VERSION.SDK_INT < 24) {
-            return new en2((byte) 25);
+            return new nm5((byte) 24);
         }
-        na9.a(new di1(this, context.getApplicationContext()));
-        return new en2((byte) 25);
+        m59.a(new gh1(this, context.getApplicationContext()));
+        return new nm5((byte) 24);
     }
 }

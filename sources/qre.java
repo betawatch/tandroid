@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum qre implements cef {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class qre implements m08 {
+    public static final qre a = new qre();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    qre(int i) {
-        this.a = i;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(3)), 4)), 5)));
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + qre.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,75 +1,69 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class f35 {
-    public static final f35 h = new f35(4201, TLObject.FLAG_12, 1);
-    public static final f35 i = new f35(1033, 1024, 1);
-    public static final f35 j = new f35(67, 64, 1);
-    public static final f35 k = new f35(19, 16, 1);
-    public static final f35 l = new f35(v18.H4, 256, 0);
-    public static final f35 m = new f35(v18.X4, 256, 1);
-    public final int[] a;
-    public final int[] b;
-    public final g35 c;
-    public final g35 d;
-    public final short e;
-    public final short f;
-    public final boolean g;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class f35 implements nb4, u45, lj0 {
+    public final /* synthetic */ a45 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public f35(int i2, int i3, int i4) {
-        this.f = i2;
-        this.e = i3;
-        this.g = i4;
-        this.a = new int[i3];
-        this.b = new int[i3];
-        int i5 = 1;
-        for (int i6 = 0; i6 < i3; i6++) {
-            this.a[i6] = i5;
-            i5 <<= 1;
-            if (i5 >= i3) {
-                i5 = (i5 ^ i2) & (i3 - 1);
+    public /* synthetic */ f35(a45 a45Var) {
+        this.a = a45Var;
+    }
+
+    @Override // lj0
+    public final void b(pj0 pj0Var, List list) {
+        int i;
+        a45 a45Var = this.a;
+        ArrayList arrayList = a45Var.c2;
+        Iterator it = list.iterator();
+        long j = 0;
+        while (true) {
+            i = 0;
+            if (!it.hasNext()) {
+                break;
+            }
+            jz8 jz8Var = (jz8) it.next();
+            int size = arrayList.size();
+            while (true) {
+                if (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    t25 t25Var = (t25) obj;
+                    if (t25Var.h() != null && t25Var.h().equals(jz8Var.c)) {
+                        t25Var.h = jz8Var;
+                        if (t25Var.f() > j) {
+                            j = t25Var.f();
+                        }
+                    }
+                }
             }
         }
-        for (int i7 = 0; i7 < i3 - 1; i7++) {
-            this.b[this.a[i7]] = i7;
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            ((t25) obj2).g = j;
         }
-        this.c = new g35(this, new int[]{0});
-        this.d = new g35(this, new int[]{1});
+        bm.g3(new mn4(a45Var, (byte) 20));
     }
 
-    public final g35 a(int i2, int i3) {
-        if (i2 < 0) {
-            ce8.d();
-            return null;
-        }
-        if (i3 == 0) {
-            return this.c;
-        }
-        int[] iArr = new int[i2 + 1];
-        iArr[0] = i3;
-        return new g35(this, iArr);
+    @Override // u45
+    public final int i() {
+        return p0c.u0(p0c.V5, this.a.H0);
     }
 
-    public final int b(int i2) {
-        if (i2 == 0) {
-            throw new ArithmeticException();
+    @Override // nb4
+    public final void y(int i, float f, float f2, ob4 ob4Var) {
+        dxa dxaVar = this.a.r2;
+        if (dxaVar != null) {
+            dxaVar.setTitlesAlpha(f);
         }
-        return this.a[(this.e - this.b[i2]) - 1];
     }
 
-    public final int c(int i2, int i3) {
-        if (i2 == 0 || i3 == 0) {
-            return 0;
-        }
-        int[] iArr = this.b;
-        return this.a[(iArr[i2] + iArr[i3]) % (this.e - 1)];
-    }
-
-    public final String toString() {
-        return "GF(0x" + Integer.toHexString(this.f) + ',' + ((int) this.e) + ')';
+    @Override // nb4
+    public final void o0(float f, int i) {
     }
 }

@@ -1,320 +1,157 @@
 // default package
 
-import java.util.Arrays;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.tgnet.TLObject;
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class cib implements du4, y05, eu4 {
-    public static final /* synthetic */ long e = ey.a.objectFieldOffset(cib.class.getDeclaredField("_state$volatile"));
-    private volatile /* synthetic */ Object _state$volatile;
-    public dib[] a;
-    public int b;
-    public int c;
-    public int d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class cib extends View {
+    public final tg8 a;
+    public boolean b;
+    public final gn c;
+    public final ImageReceiver d;
+    public final ImageReceiver e;
+    public qm f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
 
-    public cib(Object obj) {
-        this._state$volatile = obj;
+    public cib(Context context, tg8 tg8Var) {
+        super(context);
+        this.c = new gn(this);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
+        this.e = new ImageReceiver(this);
+        this.h = true;
+        this.a = tg8Var;
+        imageReceiver.z1 = true;
+        imageReceiver.y = true;
     }
 
-    public final void a(dib dibVar) {
-        synchronized (this) {
-            int i = this.b - 1;
-            this.b = i;
-            if (i == 0) {
-                this.c = 0;
-            }
-            dibVar.getClass();
-            dibVar.a.set(null);
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.H();
+        this.e.H();
+        this.s = true;
+        qm qmVar = this.f;
+        if (qmVar != null) {
+            qmVar.b(this);
         }
     }
 
-    public final void b(Object obj) {
-        if (obj == null) {
-            obj = x1e.a;
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.J();
+        this.e.J();
+        this.s = false;
+        qm qmVar = this.f;
+        if (qmVar != null) {
+            qmVar.o(this);
         }
-        e(null, obj);
     }
 
-    @Override // eu4
-    public final Object c(Object obj, v03 v03Var) {
-        b(obj);
-        return fsc.a;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x00cd, code lost:
-    
-        if (r13.equals(r15) == false) goto L56;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x012c, code lost:
-    
-        if (r9 == r1) goto L75;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00b0, code lost:
-    
-        if (r15 != r1) goto L46;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00b2 A[Catch: all -> 0x0135, TRY_ENTER, TryCatch #0 {all -> 0x0135, blocks: (B:13:0x0034, B:15:0x00b2, B:17:0x00bc, B:19:0x00c2, B:20:0x00c6, B:23:0x00c9, B:25:0x00e9, B:27:0x00f8, B:28:0x0114, B:30:0x011a, B:33:0x0120, B:34:0x0123, B:42:0x00cf, B:45:0x00d6, B:49:0x012f, B:50:0x0134, B:54:0x0049), top: B:7:0x0022 }] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00f8 A[Catch: all -> 0x0135, TryCatch #0 {all -> 0x0135, blocks: (B:13:0x0034, B:15:0x00b2, B:17:0x00bc, B:19:0x00c2, B:20:0x00c6, B:23:0x00c9, B:25:0x00e9, B:27:0x00f8, B:28:0x0114, B:30:0x011a, B:33:0x0120, B:34:0x0123, B:42:0x00cf, B:45:0x00d6, B:49:0x012f, B:50:0x0134, B:54:0x0049), top: B:7:0x0022 }] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x012f A[Catch: all -> 0x0135, TryCatch #0 {all -> 0x0135, blocks: (B:13:0x0034, B:15:0x00b2, B:17:0x00bc, B:19:0x00c2, B:20:0x00c6, B:23:0x00c9, B:25:0x00e9, B:27:0x00f8, B:28:0x0114, B:30:0x011a, B:33:0x0120, B:34:0x0123, B:42:0x00cf, B:45:0x00d6, B:49:0x012f, B:50:0x0134, B:54:0x0049), top: B:7:0x0022 }] */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
-    /* JADX WARN: Type inference failed for: r2v0, types: [int] */
-    /* JADX WARN: Type inference failed for: r2v1, types: [dib] */
-    /* JADX WARN: Type inference failed for: r2v11 */
-    /* JADX WARN: Type inference failed for: r2v13 */
-    /* JADX WARN: Type inference failed for: r2v14 */
-    /* JADX WARN: Type inference failed for: r2v15, types: [dib] */
-    /* JADX WARN: Type inference failed for: r2v16, types: [dib] */
-    /* JADX WARN: Type inference failed for: r2v17, types: [dib] */
-    /* JADX WARN: Type inference failed for: r2v19, types: [dib] */
-    /* JADX WARN: Type inference failed for: r2v20 */
-    /* JADX WARN: Type inference failed for: r2v21 */
-    /* JADX WARN: Type inference failed for: r2v22 */
-    /* JADX WARN: Type inference failed for: r2v23 */
-    /* JADX WARN: Type inference failed for: r8v3, types: [cib] */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:26:0x00f6 -> B:14:0x00b0). Please report as a decompilation issue!!! */
-    @Override // du4
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00f7  */
+    /* JADX WARN: Removed duplicated region for block: B:34:? A[RETURN, SYNTHETIC] */
+    @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object d(eu4 eu4Var, v03 v03Var) {
-        bib bibVar;
-        ?? r2;
-        dib dibVar;
-        AtomicReference atomicReference;
-        cib cibVar;
-        eu4 eu4Var2;
-        z66 z66Var;
-        Object obj;
-        Object andSet;
-        try {
-            if (v03Var instanceof bib) {
-                bibVar = (bib) v03Var;
-                int i = bibVar.n;
-                if ((i & TLObject.FLAG_31) != 0) {
-                    bibVar.n = i - TLObject.FLAG_31;
-                    Object obj2 = bibVar.f;
-                    r13 r13Var = r13.a;
-                    r2 = bibVar.n;
-                    if (r2 != 0) {
-                        wjf.b(obj2);
-                        synchronized (this) {
-                            dib[] dibVarArr = this.a;
-                            if (dibVarArr == null) {
-                                dibVarArr = new dib[2];
-                                this.a = dibVarArr;
-                            } else if (this.b >= dibVarArr.length) {
-                                Object[] copyOf = Arrays.copyOf(dibVarArr, dibVarArr.length << 1);
-                                this.a = (dib[]) copyOf;
-                                dibVarArr = (dib[]) copyOf;
-                            }
-                            int i2 = this.c;
-                            do {
-                                dibVar = dibVarArr[i2];
-                                if (dibVar == null) {
-                                    dibVar = new dib();
-                                    dibVarArr[i2] = dibVar;
-                                }
-                                i2++;
-                                if (i2 >= dibVarArr.length) {
-                                    i2 = 0;
-                                }
-                                atomicReference = dibVar.a;
-                            } while (atomicReference.get() != null);
-                            atomicReference.set(o3e.a);
-                            this.c = i2;
-                            this.b++;
-                        }
-                        r2 = dibVar;
-                    } else if (r2 == 1) {
-                        r2 = bibVar.c;
-                        eu4Var = bibVar.b;
-                        this = bibVar.a;
-                        try {
-                            wjf.b(obj2);
-                            r2 = r2;
-                        } catch (Throwable th) {
-                            ?? r8 = this;
-                            th = th;
-                            r8.a(r2);
-                            throw th;
-                        }
-                    } else if (r2 == 2) {
-                        obj = bibVar.e;
-                        z66Var = bibVar.d;
-                        dib dibVar2 = bibVar.c;
-                        eu4Var2 = bibVar.b;
-                        cibVar = bibVar.a;
-                        wjf.b(obj2);
-                        r2 = dibVar2;
-                        AtomicReference atomicReference2 = r2.a;
-                        cv3 cv3Var = o3e.a;
-                        andSet = atomicReference2.getAndSet(cv3Var);
-                        andSet.getClass();
-                        if (andSet != o3e.b) {
-                        }
-                        if (cibVar != null) {
-                        }
-                    } else {
-                        if (r2 != 3) {
-                            wzb.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        obj = bibVar.e;
-                        z66Var = bibVar.d;
-                        r2 = bibVar.c;
-                        eu4Var2 = bibVar.b;
-                        cibVar = bibVar.a;
-                        wjf.b(obj2);
-                        if (cibVar != null) {
-                            Object objectVolatile = ey.a.getObjectVolatile(cibVar, e);
-                            if (z66Var != null && !z66Var.isActive()) {
-                                throw z66Var.getCancellationException();
-                            }
-                            if (obj != null) {
-                                r2 = r2;
-                            }
-                            Object obj3 = objectVolatile == x1e.a ? null : objectVolatile;
-                            bibVar.a = cibVar;
-                            bibVar.b = eu4Var2;
-                            bibVar.c = r2;
-                            bibVar.d = z66Var;
-                            bibVar.e = objectVolatile;
-                            bibVar.n = 2;
-                            if (eu4Var2.c(obj3, bibVar) != r13Var) {
-                                obj = objectVolatile;
-                                r2 = r2;
-                                AtomicReference atomicReference22 = r2.a;
-                                cv3 cv3Var2 = o3e.a;
-                                andSet = atomicReference22.getAndSet(cv3Var2);
-                                andSet.getClass();
-                                if (andSet != o3e.b) {
-                                    bibVar.a = cibVar;
-                                    bibVar.b = eu4Var2;
-                                    bibVar.c = r2;
-                                    bibVar.d = z66Var;
-                                    bibVar.e = obj;
-                                    bibVar.n = 3;
-                                    fsc fscVar = fsc.a;
-                                    ad1 ad1Var = new ad1(1, wbf.a(bibVar));
-                                    ad1Var.s();
-                                    AtomicReference atomicReference3 = r2.a;
-                                    while (true) {
-                                        if (atomicReference3.compareAndSet(cv3Var2, ad1Var)) {
-                                            break;
-                                        }
-                                        if (atomicReference3.get() != cv3Var2) {
-                                            ad1Var.resumeWith(fscVar);
-                                            break;
-                                        }
-                                    }
-                                    Object q = ad1Var.q();
-                                    if (q == r13.a) {
-                                    }
-                                }
-                                if (cibVar != null) {
-                                    throw new ClassCastException();
-                                }
-                            }
-                            return r13Var;
-                        }
-                    }
-                    cibVar = this;
-                    eu4Var2 = eu4Var;
-                    z66Var = (z66) bibVar.getContext().get(bt7.b);
-                    obj = null;
-                    if (cibVar != null) {
-                    }
-                }
+    public final void onDraw(Canvas canvas) {
+        if (this.n) {
+            float f = this.c.f(false, this.b ? 1.0f : 0.0f);
+            tg8 tg8Var = this.a;
+            if (f < 1.0f) {
+                Drawable drawable = tg8Var.o;
+                Drawable drawable2 = tg8Var.o;
+                drawable.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
+                drawable2.setAlpha(xw7.d4);
+                drawable2.draw(canvas);
             }
-            if (r2 != 0) {
+            if (f > 0.0f) {
+                Drawable drawable3 = tg8Var.p;
+                Drawable drawable4 = tg8Var.p;
+                drawable3.setBounds(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getMeasuredHeight() - getPaddingBottom());
+                drawable4.setAlpha((int) (f * 255.0f));
+                drawable4.draw(canvas);
+                return;
             }
-            cibVar = this;
-            eu4Var2 = eu4Var;
-            z66Var = (z66) bibVar.getContext().get(bt7.b);
-            obj = null;
-            if (cibVar != null) {
-            }
-        } catch (Throwable th2) {
-            th = th2;
+            return;
         }
-        bibVar = new bib(this, v03Var);
-        Object obj22 = bibVar.f;
-        r13 r13Var2 = r13.a;
-        r2 = bibVar.n;
-    }
-
-    public final boolean e(Object obj, Object obj2) {
-        int i;
-        dib[] dibVarArr;
-        cv3 cv3Var;
-        synchronized (this) {
-            Unsafe unsafe = ey.a;
-            long j = e;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (obj != null && !j36.a(objectVolatile, obj)) {
-                return false;
-            }
-            if (j36.a(objectVolatile, obj2)) {
-                return true;
-            }
-            unsafe.putObjectVolatile(this, j, obj2);
-            int i2 = this.d;
-            if ((i2 & 1) != 0) {
-                this.d = i2 + 2;
-                return true;
-            }
-            int i3 = i2 + 1;
-            this.d = i3;
-            dib[] dibVarArr2 = this.a;
-            while (true) {
-                if (dibVarArr2 != null) {
-                    for (dib dibVar : dibVarArr2) {
-                        if (dibVar != null) {
-                            AtomicReference atomicReference = dibVar.a;
-                            while (true) {
-                                Object obj3 = atomicReference.get();
-                                if (obj3 != null && obj3 != (cv3Var = o3e.b)) {
-                                    cv3 cv3Var2 = o3e.a;
-                                    if (obj3 != cv3Var2) {
-                                        while (!atomicReference.compareAndSet(obj3, cv3Var2)) {
-                                            if (atomicReference.get() != obj3) {
-                                                break;
-                                            }
-                                        }
-                                        ((ad1) obj3).resumeWith(fsc.a);
-                                        break;
-                                    }
-                                    while (!atomicReference.compareAndSet(obj3, cv3Var)) {
-                                        if (atomicReference.get() != obj3) {
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+        if (!this.h) {
+            return;
+        }
+        qm qmVar = this.f;
+        ImageReceiver imageReceiver = this.d;
+        ImageReceiver imageReceiver2 = qmVar != null ? qmVar.k : imageReceiver;
+        if (this.r) {
+            ImageReceiver imageReceiver3 = this.e;
+            if (imageReceiver3.m() != null) {
+                int measuredWidth = (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight();
+                float f2 = measuredWidth / 2.0f;
+                float f3 = measuredWidth << 1;
+                imageReceiver3.g0(getPaddingLeft() - f2, getPaddingTop() - f2, f3, f3);
+                if (imageReceiver3.x() != null && imageReceiver3.x().w()) {
+                    this.r = false;
+                    imageReceiver.k1 = (byte) 0;
                 }
-                synchronized (this) {
-                    i = this.d;
-                    if (i == i3) {
-                        this.d = i3 + 1;
-                        return true;
-                    }
-                    dibVarArr = this.a;
+                imageReceiver2 = imageReceiver3;
+                if (imageReceiver2 == null) {
+                    imageReceiver2.g(canvas);
+                    return;
                 }
-                dibVarArr2 = dibVarArr;
-                i3 = i;
+                return;
             }
+        }
+        if (imageReceiver2 != null) {
+            imageReceiver2.g0(getPaddingLeft(), getPaddingTop(), (getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), (getMeasuredHeight() - getPaddingTop()) - getPaddingBottom());
+        }
+        if (imageReceiver2 == null) {
         }
     }
 
-    @Override // y05
-    public final du4 o(int i, y21 y21Var) {
-        return ((((i < 0 || i >= 2) && i != -2) || y21Var != y21.b) && !((i == 0 || i == -3) && y21Var == y21.a)) ? new pk1(this, o84.a, i, y21Var, (byte) 1) : this;
+    public void setAllowDrawReaction(boolean z) {
+        if (this.h == z) {
+            return;
+        }
+        this.h = z;
+        invalidate();
+    }
+
+    public void setReaction(vf9 vf9Var) {
+        String str;
+        String str2;
+        this.n = vf9Var == null || ((str2 = vf9Var.f) != null && str2.equals("❤"));
+        if (vf9Var == null || (str = vf9Var.f) == null || !str.equals("❤")) {
+            this.b = false;
+        } else {
+            this.b = true;
+        }
+        qm qmVar = this.f;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+        this.f = null;
+        if (vf9Var != null) {
+            if (vf9Var.g != 0) {
+                qm qmVar2 = new qm(3, znc.t0, vf9Var.g);
+                this.f = qmVar2;
+                if (this.s) {
+                    qmVar2.b(this);
+                }
+            } else {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) uz6.e0(znc.t0).r.get(vf9Var.f);
+                if (tL_availableReaction != null) {
+                    this.d.b0(gu5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", os3.f(tL_availableReaction.static_icon, p0c.U6, 1.0f, null), "webp", tL_availableReaction, 1);
+                }
+            }
+        }
+        invalidate();
     }
 }

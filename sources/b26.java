@@ -1,70 +1,116 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.animation.OvershootInterpolator;
-import org.telegram.ui.Components.s;
+import android.content.Context;
+import android.os.Process;
+import android.util.Log;
+import java.util.LinkedHashSet;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class b26 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class b26 {
+    public static final /* synthetic */ g46[] d;
+    public final String a;
+    public final ThreadLocal b;
+    public final ku8 c;
 
-    public /* synthetic */ b26(s sVar, byte b) {
-        this.a = b;
-        this.b = sVar;
+    static {
+        j79 j79Var = new j79(db1.NO_RECEIVER, b26.class, "dataStore", "getDataStore(Landroid/content/Context;)Landroidx/datastore/core/DataStore;", 0);
+        pj9.a.getClass();
+        d = new g46[]{j79Var};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        q5a q5aVar;
-        byte b = this.a;
-        s sVar = this.b;
-        switch (b) {
-            case 0:
-                k26 k26Var = sVar.x;
-                if (sVar.o0 && sVar.getVisibility() == 0 && !sVar.O(true)) {
-                    k26Var.setAlpha(1.0f);
-                    k26Var.setScaleX(1.0f);
-                    k26Var.setScaleY(1.0f);
-                    sVar.K.setAlpha(1.0f);
-                    break;
+    public b26(Context context, String str) {
+        ku8 ku8Var;
+        context.getClass();
+        this.a = str;
+        this.b = new ThreadLocal();
+        final byte b = 0;
+        wh8 wh8Var = new wh8((Object) new aw4(this) { // from class: y16
+            public final /* synthetic */ b26 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // aw4
+            public final Object invoke(Object obj) {
+                byte b2 = b;
+                b26 b26Var = this.b;
+                switch (b2) {
+                    case 0:
+                        n03 n03Var = (n03) obj;
+                        n03Var.getClass();
+                        Log.w(pj9.a(b26.class).b(), "CorruptionException in " + b26Var.a + " DataStore running in process " + Process.myPid(), n03Var);
+                        return new ir7(true);
+                    default:
+                        Context context2 = (Context) obj;
+                        context2.getClass();
+                        String str2 = b26Var.a;
+                        LinkedHashSet linkedHashSet = uua.a;
+                        linkedHashSet.getClass();
+                        return do2.a(new sua(context2, str2, vua.a, new ma3(linkedHashSet, null, (byte) 3), new tua(3, null)));
                 }
-                break;
-            case 1:
-                q5a q5aVar2 = sVar.a0;
-                if (q5aVar2 != null && q5aVar2.a == 3) {
-                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
-                    long j = sVar.K0;
-                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
-                        sVar.a0();
-                        break;
-                    }
+            }
+        }, (byte) 8);
+        final byte b2 = 1;
+        aw4 aw4Var = new aw4(this) { // from class: y16
+            public final /* synthetic */ b26 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // aw4
+            public final Object invoke(Object obj) {
+                byte b22 = b2;
+                b26 b26Var = this.b;
+                switch (b22) {
+                    case 0:
+                        n03 n03Var = (n03) obj;
+                        n03Var.getClass();
+                        Log.w(pj9.a(b26.class).b(), "CorruptionException in " + b26Var.a + " DataStore running in process " + Process.myPid(), n03Var);
+                        return new ir7(true);
+                    default:
+                        Context context2 = (Context) obj;
+                        context2.getClass();
+                        String str2 = b26Var.a;
+                        LinkedHashSet linkedHashSet = uua.a;
+                        linkedHashSet.getClass();
+                        return do2.a(new sua(context2, str2, vua.a, new ma3(linkedHashSet, null, (byte) 3), new tua(3, null)));
                 }
-                break;
-            case 2:
-                OvershootInterpolator overshootInterpolator = s.M2;
-                sVar.Y();
-                break;
-            case 3:
-                OvershootInterpolator overshootInterpolator2 = s.M2;
-                sVar.r();
-                break;
-            default:
-                OvershootInterpolator overshootInterpolator3 = s.M2;
-                r5a r5aVar = sVar.V;
-                if (r5aVar != null && (q5aVar = sVar.a0) != null) {
-                    if (q5aVar.a != 3) {
-                        if (q5aVar.e) {
-                            r5aVar.v();
-                            break;
-                        }
-                    } else {
-                        sVar.C();
-                        break;
-                    }
+            }
+        };
+        if3 if3Var = es3.a;
+        he3 he3Var = he3.c;
+        yrb yrbVar = new yrb();
+        he3Var.getClass();
+        lz2 a = use.a(yre.c(he3Var, yrbVar));
+        n96 n96Var = new n96(str, wh8Var, aw4Var, a);
+        d[0].getClass();
+        ku8 ku8Var2 = (ku8) n96Var.c;
+        if (ku8Var2 == null) {
+            synchronized (n96Var.b) {
+                if (((ku8) n96Var.c) == null) {
+                    Context applicationContext = context.getApplicationContext();
+                    applicationContext.getClass();
+                    List list = (List) aw4Var.invoke(applicationContext);
+                    lu8 lu8Var = new lu8((byte) 0, applicationContext, n96Var);
+                    n96Var.c = new ku8(new ku8(new eb3(new zg4(gxf.d, xg4.c, new yg4(lu8Var, (byte) 2)), do2.a(new rj1(list, null, (byte) 3)), wh8Var, a)));
                 }
-                break;
+                ku8Var = (ku8) n96Var.c;
+                ku8Var.getClass();
+            }
+            ku8Var2 = ku8Var;
         }
+        this.c = ku8Var2;
+    }
+
+    public final void a(aw4 aw4Var) {
+    }
+
+    public final Object b(mu8 mu8Var, Long l) {
+        mu8Var.getClass();
+        return s8e.a(new z16(this, mu8Var, l, null, (byte) 0));
     }
 }

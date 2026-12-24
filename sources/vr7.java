@@ -1,24 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum vr7 implements lc9 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    c(3);
-
-    public final byte a;
+public final class vr7 {
+    public final int a;
+    public final byte b;
+    public final int c;
 
     /* JADX WARN: Multi-variable type inference failed */
-    vr7(int i) {
+    public vr7(int i, int i2, int i3) {
         this.a = i;
-    }
-
-    @Override // lc9
-    public final int a() {
-        return this.a;
+        this.b = i2;
+        this.c = i3;
     }
 }

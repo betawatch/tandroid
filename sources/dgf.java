@@ -1,17 +1,13 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class dgf {
-    public static int a(long j, long j2) {
-        if (j > 0 && j2 > 0) {
-            long g0 = ovc.g0(j, 8000000L, j2, RoundingMode.HALF_UP);
-            if (g0 > 0 && g0 <= 2147483647L) {
-                return (int) g0;
-            }
-        }
-        return -2147483647;
+public final class dgf {
+    public final mgf a;
+    public final myd b;
+
+    public /* synthetic */ dgf(zob zobVar) {
+        this.a = (mgf) zobVar.b;
+        this.b = (myd) zobVar.c;
     }
 }

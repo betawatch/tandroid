@@ -1,21 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import j$.util.function.IntUnaryOperator$-CC;
+import java.util.function.IntUnaryOperator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class zcd extends gr3 {
-    public final /* synthetic */ add P;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zcd(add addVar, Context context) {
-        super(context);
-        this.P = addVar;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class zcd implements IntUnaryOperator {
+    public final /* synthetic */ IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$-CC.$default$andThen(this, intUnaryOperator);
     }
 
-    @Override // gr3, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.P.y && super.onTouchEvent(motionEvent);
+    @Override // java.util.function.IntUnaryOperator
+    public final int applyAsInt(int i) {
+        if (i >= 16777215) {
+            return 1;
+        }
+        return i + 1;
+    }
+
+    public final /* synthetic */ IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
+        return IntUnaryOperator$-CC.$default$compose(this, intUnaryOperator);
     }
 }

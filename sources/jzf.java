@@ -1,55 +1,156 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Messenger;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import j$.util.Objects;
-import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class jzf implements Continuation {
-    public final Object a;
-    public final Object b;
+public final class jzf extends qpd {
+    public final AtomicReference c;
+    public final yj9 d;
 
-    public jzf(IBinder iBinder) {
-        String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-        if (Objects.equals(interfaceDescriptor, "android.os.IMessenger")) {
-            this.a = new Messenger(iBinder);
-            this.b = null;
-        } else {
-            if (!Objects.equals(interfaceDescriptor, "com.google.android.gms.iid.IMessengerCompat")) {
-                Log.w("MessengerIpcClient", "Invalid interface descriptor: ".concat(String.valueOf(interfaceDescriptor)));
-                throw new RemoteException();
+    public jzf(a0g a0gVar) {
+        super((byte) 1);
+        this.c = new AtomicReference(a0gVar);
+        this.d = new yj9(a0gVar.i, (byte) 3);
+    }
+
+    @Override // qpd
+    public final void T(vs vsVar, String str, String str2, boolean z) {
+        a0g a0gVar = (a0g) this.c.get();
+        if (a0gVar == null) {
+            return;
+        }
+        a0gVar.F = vsVar;
+        a0gVar.T = vsVar.a;
+        a0gVar.U = str2;
+        a0gVar.L = str;
+        synchronized (a0g.Y) {
+        }
+    }
+
+    @Override // qpd
+    public final void V(int i) {
+        if (((a0g) this.c.get()) == null) {
+            return;
+        }
+        synchronized (a0g.Y) {
+        }
+    }
+
+    @Override // qpd
+    public final void W(int i) {
+        a0g a0gVar = (a0g) this.c.get();
+        if (a0gVar != null) {
+            a0gVar.T = null;
+            a0gVar.U = null;
+            a0gVar.D(i);
+            if (a0gVar.H != null) {
+                this.d.post(new pg0(a0gVar, i, (byte) 6));
             }
-            this.b = new ide(iBinder);
-            this.a = null;
         }
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
-        i6a i6aVar = (i6a) this.a;
-        Bundle bundle = (Bundle) this.b;
-        if (!task.isSuccessful()) {
-            return task;
+    @Override // qpd
+    public final void X(int i) {
+        a0g a0gVar = (a0g) this.c.get();
+        if (a0gVar == null) {
+            return;
         }
-        Bundle bundle2 = (Bundle) task.getResult();
-        return (bundle2 == null || !bundle2.containsKey("google.messenger")) ? task : i6aVar.d(bundle).onSuccessTask(cu3.d, r9d.a);
+        a0gVar.D(i);
     }
 
-    public jzf(Context context) {
-        this.b = new AtomicLong(-1L);
-        this.a = new di4(context, di4.o, new q2c("mlkit:vision"), sa5.c);
+    @Override // qpd
+    public final void Y(fod fodVar) {
+        a0g a0gVar = (a0g) this.c.get();
+        if (a0gVar == null) {
+            return;
+        }
+        a0g.X.b("onApplicationStatusChanged", new Object[0]);
+        this.d.post(new y4e(a0gVar, fodVar, (byte) 22));
     }
 
-    public /* synthetic */ jzf(i6a i6aVar, Bundle bundle) {
-        this.a = i6aVar;
-        this.b = bundle;
+    @Override // qpd
+    public final void Z(int i) {
+        a0g a0gVar = (a0g) this.c.get();
+        if (a0gVar == null) {
+            return;
+        }
+        a0gVar.D(i);
+    }
+
+    @Override // qpd
+    public final void a0(String str, byte[] bArr) {
+        if (((a0g) this.c.get()) == null) {
+            return;
+        }
+        a0g.X.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    }
+
+    @Override // qpd
+    public final void c0(rod rodVar) {
+        a0g a0gVar = (a0g) this.c.get();
+        if (a0gVar == null) {
+            return;
+        }
+        a0g.X.b("onDeviceStatusChanged", new Object[0]);
+        this.d.post(new y4e(a0gVar, rodVar, (byte) 21));
+    }
+
+    @Override // qpd
+    public final void d0(int i) {
+        a0g a0gVar = null;
+        a0g a0gVar2 = (a0g) this.c.getAndSet(null);
+        if (a0gVar2 != null) {
+            a0gVar2.R = -1;
+            a0gVar2.S = -1;
+            a0gVar2.F = null;
+            a0gVar2.L = null;
+            a0gVar2.P = 0.0d;
+            a0gVar2.E();
+            a0gVar2.M = false;
+            a0gVar2.Q = null;
+            a0gVar = a0gVar2;
+        }
+        if (a0gVar != null) {
+            a0g.X.b("ICastDeviceControllerListener.onDisconnected: %d", Integer.valueOf(i));
+            if (i != 0) {
+                int i2 = a0gVar.C.get();
+                vud vudVar = a0gVar.k;
+                vudVar.sendMessage(vudVar.obtainMessage(6, i2, 2));
+            }
+        }
+    }
+
+    @Override // qpd
+    public final void e0(long j) {
+        a0g a0gVar = (a0g) this.c.get();
+        if (a0gVar == null) {
+            return;
+        }
+        a0gVar.C(0, j);
+    }
+
+    @Override // qpd
+    public final void f0(int i, long j) {
+        a0g a0gVar = (a0g) this.c.get();
+        if (a0gVar == null) {
+            return;
+        }
+        a0gVar.C(i, j);
+    }
+
+    @Override // qpd
+    public final void g0() {
+        a0g.X.b("Deprecated callback: \"onStatusreceived\"", new Object[0]);
+    }
+
+    @Override // qpd
+    public final void i0(String str, String str2) {
+        a0g a0gVar = (a0g) this.c.get();
+        if (a0gVar == null) {
+            return;
+        }
+        a0g.X.b("Receive (type=text, ns=%s) %s", str, str2);
+        this.d.post(new uz1(a0gVar, str, str2, false, (byte) 10));
     }
 }

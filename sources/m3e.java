@@ -1,34 +1,30 @@
 // default package
 
-import android.util.Log;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m3e implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a4e b;
+public final class m3e extends xmc {
+    public static final Object c = new Object();
+    public Object b;
 
-    public /* synthetic */ m3e(a4e a4eVar, byte b) {
-        this.a = b;
-        this.b = a4eVar;
+    public m3e(Object obj) {
+        super((byte) 10);
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a4e a4eVar = this.b;
-        switch (b) {
-            case 0:
-                jq6 jq6Var = a4e.i;
-                Log.i(jq6Var.a, jq6Var.d("transfer with type = %d has timed out", Integer.valueOf(a4eVar.e)));
-                a4eVar.b(101);
-                break;
-            default:
-                pf9 pf9Var = new pf9((Object) a4eVar, (byte) 27);
-                gra graVar = a4eVar.f;
-                mif.h(graVar);
-                graVar.a(pf9Var);
-                break;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
         }
+        ad5.n();
+        return null;
     }
 }

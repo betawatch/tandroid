@@ -1,10 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.Typeface;
+import android.widget.ImageView;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class t31 extends w41 {
-    @Override // w41
-    public final w41 j() {
-        return this;
+public class t31 extends w21 {
+    public final ImageView a;
+    public final ud6 b;
+
+    public t31(Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        int i = p0c.qj;
+        getThemedColor(i);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        r1c.s(imageView, i, k0cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, n6f.i(24.0f, 24.0f, 8388627, 16.0f, 12.0f, 16.0f, 12.0f));
+        ud6 ud6Var = new ud6(context, null);
+        this.b = ud6Var;
+        ud6Var.setDisablePaddingsOffsetY(true);
+        ud6Var.setSingleLine();
+        r1c.X(ud6Var, i, k0cVar);
+        ud6Var.setTypeface(Typeface.SANS_SERIF);
+        ud6Var.setTextSize(1, 15.0f);
+        addView(ud6Var, n6f.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+    }
+
+    @Override // f31
+    public CharSequence getAccessibilityText() {
+        return this.b.getText();
     }
 }

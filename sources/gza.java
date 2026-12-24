@@ -1,29 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class gza extends bn9 implements bob {
-    public int j3;
-    public int k3;
-    public int l3;
-    public int m3;
-    public boolean n3;
+import java.util.Map;
 
-    @Override // bob
-    public final void b(int[] iArr) {
-        if (this.n3) {
-            iArr[0] = getPaddingTop() - cm.M(2.0f);
-            iArr[1] = getMeasuredHeight() - getPaddingBottom();
-        } else {
-            iArr[0] = (getPaddingTop() - cm.M(2.0f)) - this.l3;
-            iArr[1] = (getMeasuredHeight() - getPaddingBottom()) - this.m3;
-        }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class gza implements Map.Entry, Comparable {
+    public final Comparable a;
+    public Object b;
+    public final /* synthetic */ fza c;
+
+    public gza(fza fzaVar, Comparable comparable, Object obj) {
+        this.c = fzaVar;
+        this.a = comparable;
+        this.b = obj;
     }
 
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.j3 = i2;
-        this.k3 = i4;
-        super.setPadding(i, i2, i3, i4);
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return this.a.compareTo(((gza) obj).a);
+    }
+
+    @Override // java.util.Map.Entry
+    public final boolean equals(Object obj) {
+        if (obj != this) {
+            if (obj instanceof Map.Entry) {
+                Map.Entry entry = (Map.Entry) obj;
+                Object key = entry.getKey();
+                Comparable comparable = this.a;
+                if (comparable == null ? key == null : comparable.equals(key)) {
+                    Object obj2 = this.b;
+                    Object value = entry.getValue();
+                    if (obj2 == null ? value == null : obj2.equals(value)) {
+                    }
+                }
+            }
+            return false;
+        }
+        return true;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final int hashCode() {
+        Comparable comparable = this.a;
+        int hashCode = comparable == null ? 0 : comparable.hashCode();
+        Object obj = this.b;
+        return hashCode ^ (obj != null ? obj.hashCode() : 0);
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        this.c.c();
+        Object obj2 = this.b;
+        this.b = obj;
+        return obj2;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.b;
     }
 }

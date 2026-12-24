@@ -1,32 +1,59 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cd6 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class cd6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ jd6 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ cd6(LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ cd6(jd6 jd6Var, String str, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = jd6Var;
+        this.c = str;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        LaunchActivity launchActivity = this.b;
+        String str = this.c;
+        jd6 jd6Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.G1;
-                launchActivity.y0.invalidate();
+                if ("disable".equalsIgnoreCase(str)) {
+                    jd6Var.y("disablePasscodeRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    jd6Var.y("changePasscodeRow");
+                }
+                if ("auto-lock".equalsIgnoreCase(str)) {
+                    jd6Var.y("autoLockRow");
+                }
+                if ("fingerprint".equalsIgnoreCase(str)) {
+                    jd6Var.y("fingerprintRow");
+                    break;
+                }
+                break;
+            case 1:
+                if (jd6Var.a()) {
+                    jd6Var.x(str);
+                    break;
+                }
+                break;
+            case 2:
+                if ("disable".equalsIgnoreCase(str)) {
+                    jd6Var.y("turnPasswordOffRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    jd6Var.y("changePasswordRow");
+                }
+                if ("change-email".equalsIgnoreCase(str)) {
+                    jd6Var.y("emailRow");
+                    break;
+                }
                 break;
             default:
-                String str2 = LaunchActivity.G1;
-                launchActivity.getClass();
-                launchActivity.D0(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                jd6Var.x(str);
                 break;
         }
     }

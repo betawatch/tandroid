@@ -1,118 +1,98 @@
 // default package
 
-import android.content.Context;
-import android.util.Log;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class ue4 {
-    public static ue4 e;
-    public boolean a = false;
-    public boolean b = true;
-    public boolean c = false;
-    public Object d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ue4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ef4 b;
 
-    public ue4(Context context) {
-        this.d = context;
+    public /* synthetic */ ue4(ef4 ef4Var, byte b) {
+        this.a = b;
+        this.b = ef4Var;
     }
 
-    public static ue4 c() {
-        ue4 ue4Var = e;
-        if (ue4Var != null) {
-            return ue4Var;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        ef4 ef4Var = this.b;
+        switch (b) {
+            case 0:
+                if (ef4Var.Z == 1 && !ef4Var.a0) {
+                    ef4Var.q(-1);
+                    break;
+                }
+                break;
+            case 1:
+                if (ef4Var.j) {
+                    if (l21.a) {
+                        zf4.b("debug_loading: " + ef4Var.M0.getName() + " pause operation, clear requests");
+                    }
+                    ef4Var.c(null, false, true);
+                    break;
+                } else {
+                    while (i < ef4Var.H0.size()) {
+                        ConnectionsManager.getInstance(ef4Var.S).failNotRunningRequest(((df4) ef4Var.H0.get(i)).a);
+                        i++;
+                    }
+                    break;
+                }
+            case 2:
+                if (ef4Var.Z == 5) {
+                    ef4Var.h(1, false);
+                    break;
+                }
+                break;
+            case 3:
+                ef4Var.G0.clear();
+                break;
+            case 4:
+                ef4Var.j();
+                uf4.I(ef4Var.S).e(null, null, null, null, null, ef4Var.s);
+                break;
+            case 5:
+                ef4Var.h(0, false);
+                break;
+            case 6:
+                ef4Var.q(-1);
+                break;
+            default:
+                if (ef4Var.Z != 3) {
+                    byte b2 = 2;
+                    if (ef4Var.Z != 2) {
+                        ef4Var.Z = (byte) 5;
+                        ue4 ue4Var = new ue4(ef4Var, b2);
+                        zf4.b("cancelRequests with callback");
+                        if (ef4Var.H0 != null) {
+                            int[] iArr = new int[1];
+                            int[] iArr2 = new int[8];
+                            for (int i2 = 0; i2 < ef4Var.H0.size(); i2++) {
+                                df4 df4Var = (df4) ef4Var.H0.get(i2);
+                                if (df4Var.a != 0) {
+                                    df4Var.j = true;
+                                    df4Var.l = new n13(df4Var, iArr, ue4Var, (byte) 24);
+                                    iArr[0] = iArr[0] + 1;
+                                    zf4.b("cancelRequests cancel " + df4Var.a + " with callback");
+                                    ConnectionsManager.getInstance(ef4Var.S).cancelRequest(df4Var.a, true, new ye4(df4Var, (byte) 1));
+                                    int i3 = df4Var.d >>> 16;
+                                    iArr2[i3] = iArr2[i3] + df4Var.c;
+                                }
+                            }
+                            while (i < 8) {
+                                int i4 = (i << 16) | 2;
+                                if (iArr2[i] > ((!ef4Var.j || st3.d()) ? TLObject.FLAG_20 : 262144)) {
+                                    ConnectionsManager.getInstance(ef4Var.S).discardConnection(ef4Var.v0 ? ef4Var.z0 : ef4Var.U, i4);
+                                }
+                                i++;
+                            }
+                            break;
+                        }
+                    }
+                }
+                break;
         }
-        ue4 ue4Var2 = new ue4();
-        e = ue4Var2;
-        return ue4Var2;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final ve4 a() {
-        boolean z;
-        toe toeVar = new toe();
-        boolean z2 = this.c;
-        toeVar.a = z2 ? 1 : 0;
-        boolean z3 = this.a;
-        toeVar.b = z3 ? 1 : 0;
-        boolean z4 = false;
-        toeVar.c = 0;
-        toeVar.d = false;
-        toeVar.e = this.b;
-        toeVar.f = -1.0f;
-        if (z2 == 2 || z3 != 2) {
-            z = true;
-        } else {
-            Log.e("FaceDetector", "Contour is not supported for non-SELFIE mode.");
-            z = false;
-        }
-        if (toeVar.b == 2 && toeVar.c == 1) {
-            Log.e("FaceDetector", "Classification is not supported with contour.");
-        } else {
-            z4 = z;
-        }
-        if (z4) {
-            return new ve4(new p1e((Context) this.d, toeVar));
-        }
-        nn6.k("Invalid build options");
-        return null;
-    }
-
-    public final kjd b(String str) {
-        d();
-        kjd kjdVar = (kjd) ((HashMap) this.d).get(str);
-        if (kjdVar == null) {
-            return null;
-        }
-        kjdVar.a = Math.max(kjdVar.a, System.currentTimeMillis());
-        e();
-        return kjdVar;
-    }
-
-    public final void d() {
-        if (this.a || this.b) {
-            return;
-        }
-        this.b = true;
-        if (((HashMap) this.d) == null) {
-            this.d = new HashMap();
-        }
-        Utilities.e.b(new hjd(this, (byte) 1));
-    }
-
-    public final void e() {
-        byte b = 0;
-        cm.r(new hjd(this, b));
-        if (this.c) {
-            return;
-        }
-        hjd hjdVar = new hjd(this, b);
-        boolean z = g31.a;
-        cm.g3(hjdVar, 1000L);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void f(int i) {
-        if (i == 0 || i == 1 || i == 2) {
-            this.a = i;
-            return;
-        }
-        StringBuilder sb = new StringBuilder(34);
-        sb.append("Invalid landmark type: ");
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void g(int i) {
-        if (i == 0 || i == 1 || i == 2) {
-            this.c = i;
-            return;
-        }
-        StringBuilder sb = new StringBuilder(25);
-        sb.append("Invalid mode: ");
-        sb.append(i);
-        throw new IllegalArgumentException(sb.toString());
     }
 }

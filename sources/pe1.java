@@ -1,380 +1,565 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PointF;
-import android.graphics.Typeface;
-import android.text.TextUtils;
+import android.content.res.Resources;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Handler;
+import android.util.Log;
+import android.view.Gravity;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.FrameLayout;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import android.widget.TextView;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class pe1 extends b4c {
-    public final ArrayList G0;
-    public mpb H0;
-    public boolean I0;
-    public boolean J0;
-    public boolean K0;
-    public int L0;
-    public ne1 M0;
-    public me1 N0;
-    public yvc O0;
-    public yvc P0;
-    public final o1 Q0;
-    public oe1 R0;
-    public float S0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class pe1 extends z97 implements View.OnKeyListener, PopupWindow.OnDismissListener {
+    public View E;
+    public View F;
+    public int G;
+    public boolean H;
+    public boolean I;
+    public int J;
+    public int K;
+    public boolean M;
+    public ia7 N;
+    public ViewTreeObserver O;
+    public aa7 P;
+    public boolean Q;
+    public final Context b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public final Handler f;
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final uq r = new uq(this, 2);
+    public final id s = new id(this, 5);
+    public final vx9 w = new vx9((Object) this, (byte) 17);
+    public int x = 0;
+    public int y = 0;
+    public boolean L = false;
 
-    public pe1(Context context, PointF pointF, int i, qyb qybVar) {
-        super(context, pointF, i, "", qybVar, 3);
-        this.G0 = new ArrayList();
-        this.Q0 = new o1(this, (byte) 15);
-        this.S0 = -1.0f;
-        getEditText().setMaxLines(3);
-        getEditText().setTallFrame(true);
-        getEditText().addTextChangedListener(new d7(this, (byte) 4));
+    public pe1(Context context, View view, int i, boolean z) {
+        this.b = context;
+        this.E = view;
+        this.d = i;
+        this.e = z;
+        WeakHashMap weakHashMap = cvc.a;
+        this.G = view.getLayoutDirection() != 1 ? 1 : 0;
+        Resources resources = context.getResources();
+        this.c = Math.max(resources.getDisplayMetrics().widthPixels / 2, resources.getDimensionPixelSize(R.dimen.abc_config_prefDialogWidth));
+        this.f = new Handler();
     }
 
-    public static void v(zz3 zz3Var, int i) {
-        if (i != 3) {
-            zz3Var.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
-        } else {
-            float textSize = zz3Var.getTextSize();
-            zz3Var.setShadowLayer(Math.max(1.0f, 0.09f * textSize), 0.0f, textSize * 0.025f, TLObject.FLAG_31);
-        }
+    @Override // sva
+    public final boolean a() {
+        ArrayList arrayList = this.n;
+        return arrayList.size() > 0 && ((oe1) arrayList.get(0)).a.P.isShowing();
     }
 
-    public float getLineWidth() {
-        return (this.L0 - getEditText().getPaddingLeft()) - getEditText().getPaddingRight();
-    }
-
-    public ArrayList<mpb> getSegments() {
-        return this.G0;
-    }
-
-    @Override // b4c
-    public float getSelectionWidth() {
-        float f = this.S0;
-        return f >= 0.0f ? f : super.getSelectionWidth();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        o1 o1Var = this.Q0;
-        removeCallbacks(o1Var);
-        postOnAnimation(o1Var);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        removeCallbacks(this.Q0);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // b4c
-    public final void q() {
-        if (!this.J0) {
-            this.J0 = true;
-            getEditText().setSpokenWords(null);
-            yvc yvcVar = this.O0;
-            if (yvcVar != null) {
-                yvcVar.a(Boolean.TRUE);
+    @Override // ja7
+    public final boolean b(nqb nqbVar) {
+        ArrayList arrayList = this.n;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            oe1 oe1Var = (oe1) obj;
+            if (nqbVar == oe1Var.b) {
+                oe1Var.a.c.requestFocus();
+                return true;
             }
         }
-        super.q();
-    }
-
-    @Override // b4c
-    public final void r() {
-        super.r();
-        if (this.J0) {
-            this.J0 = false;
-            yvc yvcVar = this.O0;
-            if (yvcVar != null) {
-                yvcVar.a(Boolean.FALSE);
-            }
-            z();
+        if (!nqbVar.hasVisibleItems()) {
+            return false;
         }
-    }
-
-    @Override // b4c
-    public final void s() {
-        super.s();
-        if (getEditText() != null) {
-            v(getEditText(), getType());
+        l(nqbVar);
+        ia7 ia7Var = this.N;
+        if (ia7Var != null) {
+            ia7Var.g0(nqbVar);
         }
+        return true;
     }
 
-    @Override // b4c
-    public void setBaseFontSize(int i) {
-        super.setBaseFontSize(i);
-        v(getEditText(), getType());
+    @Override // ja7
+    public final boolean c() {
+        return false;
     }
 
-    public void setLoading(boolean z) {
-        if (this.I0 == z) {
-            return;
-        }
-        this.I0 = z;
-        t();
-    }
-
-    @Override // b4c
-    public void setMaxWidth(int i) {
-        this.L0 = i;
-        super.setMaxWidth(i);
-    }
-
-    public void setOnEditing(yvc yvcVar) {
-        this.O0 = yvcVar;
-    }
-
-    public void setOnSeek(yvc yvcVar) {
-        this.P0 = yvcVar;
-    }
-
-    public void setPendingProvider(me1 me1Var) {
-        this.N0 = me1Var;
-    }
-
-    public void setPositionProvider(ne1 ne1Var) {
-        this.M0 = ne1Var;
-    }
-
-    public void setRangeProvider(oe1 oe1Var) {
-        this.R0 = oe1Var;
-    }
-
-    public void setSegments(ArrayList<mpb> arrayList) {
-        ArrayList<mpb> arrayList2 = this.G0;
-        if (arrayList != arrayList2) {
-            arrayList2.clear();
-            arrayList2.addAll(arrayList);
-        }
-        mpb mpbVar = this.H0;
-        if (mpbVar != null && !arrayList2.contains(mpbVar) && !this.J0) {
-            this.H0 = null;
-        }
-        z();
-    }
-
-    public void setSelectionWidth(float f) {
-        if (this.S0 == f) {
-            return;
-        }
-        this.S0 = f;
-        m();
-    }
-
-    @Override // b4c
-    public final void t() {
-        zz3 editText = getEditText();
-        if (editText == null) {
-            return;
-        }
-        if (!this.I0 || editText.getText().length() > 0) {
-            editText.setHint((CharSequence) null);
-        } else {
-            editText.setHint("…");
-            editText.setHintTextColor(-1711276033);
-        }
-    }
-
-    public final void u(long j, long j2, String str, int[] iArr) {
-        mpb mpbVar = new mpb();
-        mpbVar.a = j;
-        mpbVar.b = j2;
-        mpbVar.c = str;
-        mpbVar.d = iArr;
-        mpbVar.e = true;
-        this.G0.add(mpbVar);
-    }
-
-    public final mpb w(int i) {
-        int i2;
-        mpb mpbVar = this.H0;
-        ArrayList arrayList = this.G0;
-        int indexOf = mpbVar == null ? -1 : arrayList.indexOf(mpbVar);
-        if (indexOf < 0 || (i2 = indexOf + i) < 0 || i2 >= arrayList.size()) {
-            return null;
-        }
-        mpb mpbVar2 = (mpb) arrayList.get(i2);
-        oe1 oe1Var = this.R0;
-        if (oe1Var != null) {
-            long m0 = ((ke1) ((sud) oe1Var).b).a.m0();
-            long U = ((ke1) ((sud) this.R0).b).a.U();
-            if (mpbVar2.b <= m0) {
-                return null;
-            }
-            if (U > m0 && mpbVar2.a >= U) {
-                return null;
-            }
-        }
-        return mpbVar2;
-    }
-
-    public final CharSequence x(int i) {
-        mpb w = this.J0 ? w(i) : null;
-        if (w == null) {
-            return null;
-        }
-        CharSequence charSequence = w.c;
-        return charSequence == null ? "" : charSequence;
-    }
-
-    public final void y(int i, int i2, ArrayList arrayList) {
-        float f;
-        float f2;
-        float f3;
-        pe1 pe1Var = this;
-        int i3 = i;
-        ArrayList arrayList2 = pe1Var.G0;
-        if (arrayList2.isEmpty() || i3 <= 0 || i2 <= 0) {
-            return;
-        }
-        zz3 zz3Var = new zz3(pe1Var.getContext());
-        zz3Var.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
-        int i4 = 0;
-        zz3Var.setBackgroundColor(0);
-        zz3Var.setPadding(cm.M(7.0f), cm.M(7.0f), cm.M(7.0f), cm.M(7.0f));
-        Typeface b = pe1Var.getTypeface() != null ? pe1Var.getTypeface().b() : null;
-        if (b != null) {
-            zz3Var.setTypeface(b);
-        }
-        zz3Var.setTextSize(0, pe1Var.getTextSize());
-        zz3Var.setBreakStrategy(0);
-        if (pe1Var.getType() != 3) {
-            zz3Var.setFrameColor(-16777216);
-        }
-        zz3Var.setHorizontallyScrolling(false);
-        zz3Var.setMaxLines(3);
-        int i5 = pe1Var.L0;
-        if (i5 > 0) {
-            zz3Var.setMaxWidth(i5);
-        }
-        float f4 = 2.0f;
-        float width = (pe1Var.getWidth() / 2.0f) + pe1Var.getX();
-        float height = (pe1Var.getHeight() / 2.0f) + pe1Var.getY();
-        float scaleX = pe1Var.getScaleX();
-        int i6 = 0;
-        while (i6 < arrayList2.size()) {
-            mpb mpbVar = (mpb) arrayList2.get(i6);
-            CharSequence charSequence = mpbVar.c;
-            String charSequence2 = charSequence == null ? "" : charSequence.toString();
-            if (charSequence2.trim().isEmpty()) {
-                f = width;
-            } else {
-                f = width;
-                if (mpbVar.b > mpbVar.a) {
-                    zz3Var.setText(charSequence2);
-                    int i7 = pe1Var.L0;
-                    zz3Var.measure(i7 > 0 ? View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_31) : i4, i4);
-                    int measuredWidth = zz3Var.getMeasuredWidth() + 1;
-                    int measuredHeight = zz3Var.getMeasuredHeight();
-                    if (measuredWidth > 0 && measuredHeight > 0) {
-                        zxc zxcVar = new zxc();
-                        zxcVar.a = (byte) 11;
-                        f2 = f4;
-                        f3 = height;
-                        zxcVar.V = mpbVar.a;
-                        zxcVar.W = mpbVar.b;
-                        int[] iArr = mpbVar.d;
-                        zxcVar.X = iArr == null ? null : (int[]) iArr.clone();
-                        zxcVar.j = charSequence2;
-                        zxcVar.b = (byte) pe1Var.getType();
-                        zxcVar.l = pe1Var.getSwatch().a;
-                        zxcVar.m = pe1Var.getTextSize();
-                        zxcVar.n = pe1Var.getTypeface();
-                        zxcVar.p = pe1Var.getAlign();
-                        zxcVar.q = measuredWidth;
-                        zxcVar.r = measuredHeight;
-                        float f5 = measuredWidth;
-                        float f6 = f5 * scaleX;
-                        float f7 = i3;
-                        zxcVar.f = f6 / f7;
-                        float f8 = measuredHeight;
-                        float f9 = f8 * scaleX;
-                        float f10 = i2;
-                        zxcVar.g = f9 / f10;
-                        zxcVar.c = (f - (f6 / f2)) / f7;
-                        zxcVar.d = (f3 - (f9 / f2)) / f10;
-                        zxcVar.e = (float) ((-pe1Var.getRotation()) * 0.017453292519943295d);
-                        zxcVar.y = f / f7;
-                        zxcVar.z = f3 / f10;
-                        zxcVar.w = f5 / f7;
-                        zxcVar.x = f8 / f10;
-                        zxcVar.v = scaleX;
-                        arrayList.add(zxcVar);
-                        i6++;
-                        pe1Var = this;
-                        i3 = i;
-                        f4 = f2;
-                        width = f;
-                        height = f3;
-                        i4 = 0;
-                    }
+    @Override // sva
+    public final void dismiss() {
+        ArrayList arrayList = this.n;
+        int size = arrayList.size();
+        if (size > 0) {
+            oe1[] oe1VarArr = (oe1[]) arrayList.toArray(new oe1[size]);
+            for (int i = size - 1; i >= 0; i--) {
+                oe1 oe1Var = oe1VarArr[i];
+                if (oe1Var.a.P.isShowing()) {
+                    oe1Var.a.dismiss();
                 }
             }
-            f2 = f4;
-            f3 = height;
-            i6++;
-            pe1Var = this;
-            i3 = i;
-            f4 = f2;
-            width = f;
-            height = f3;
-            i4 = 0;
         }
     }
 
-    public final void z() {
-        ne1 ne1Var;
-        mpb mpbVar;
-        CharSequence charSequence;
-        boolean z;
-        if (this.J0 || (ne1Var = this.M0) == null || this.s) {
+    @Override // sva
+    public final wu3 e() {
+        ArrayList arrayList = this.n;
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        return ((oe1) o40.h(1, arrayList)).a.c;
+    }
+
+    @Override // sva
+    public final void f() {
+        if (a()) {
             return;
         }
-        long j = ne1Var.get();
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            u((p97) obj);
+        }
+        arrayList.clear();
+        View view = this.E;
+        this.F = view;
+        if (view != null) {
+            boolean z = this.O == null;
+            ViewTreeObserver viewTreeObserver = view.getViewTreeObserver();
+            this.O = viewTreeObserver;
+            if (z) {
+                viewTreeObserver.addOnGlobalLayoutListener(this.r);
+            }
+            this.F.addOnAttachStateChangeListener(this.s);
+        }
+    }
+
+    @Override // ja7
+    public final void g(p97 p97Var, boolean z) {
+        ArrayList arrayList = this.n;
+        int size = arrayList.size();
         int i = 0;
         while (true) {
-            ArrayList arrayList = this.G0;
-            if (i >= arrayList.size()) {
-                mpbVar = null;
+            if (i >= size) {
+                i = -1;
                 break;
-            }
-            mpbVar = (mpb) arrayList.get(i);
-            if (j >= mpbVar.a && j < mpbVar.b) {
+            } else if (p97Var == ((oe1) arrayList.get(i)).b) {
                 break;
             } else {
                 i++;
             }
         }
-        me1 me1Var = this.N0;
-        if (me1Var != null) {
-            if (mpbVar == null) {
-                ppb ppbVar = (ppb) ((xh0) me1Var).b;
-                if (ppbVar.y && !ppbVar.h && !ppbVar.k(ppb.b(j))) {
-                    ppbVar.m();
+        if (i >= 0) {
+            int i2 = i + 1;
+            if (i2 < arrayList.size()) {
+                ((oe1) arrayList.get(i2)).b.c(false);
+            }
+            oe1 oe1Var = (oe1) arrayList.remove(i);
+            p97 p97Var2 = oe1Var.b;
+            ha7 ha7Var = oe1Var.a;
+            nq nqVar = ha7Var.P;
+            p97Var2.r(this);
+            if (this.Q) {
+                da7.b(nqVar, null);
+                nqVar.setAnimationStyle(0);
+            }
+            ha7Var.dismiss();
+            int size2 = arrayList.size();
+            if (size2 > 0) {
+                this.G = ((oe1) arrayList.get(size2 - 1)).c;
+            } else {
+                View view = this.E;
+                WeakHashMap weakHashMap = cvc.a;
+                this.G = view.getLayoutDirection() == 1 ? 0 : 1;
+            }
+            if (size2 != 0) {
+                if (z) {
+                    ((oe1) arrayList.get(0)).b.c(false);
+                    return;
+                }
+                return;
+            }
+            dismiss();
+            ia7 ia7Var = this.N;
+            if (ia7Var != null) {
+                ia7Var.g(p97Var, true);
+            }
+            ViewTreeObserver viewTreeObserver = this.O;
+            if (viewTreeObserver != null) {
+                if (viewTreeObserver.isAlive()) {
+                    this.O.removeGlobalOnLayoutListener(this.r);
+                }
+                this.O = null;
+            }
+            this.F.removeOnAttachStateChangeListener(this.s);
+            this.P.onDismiss();
+        }
+    }
+
+    @Override // ja7
+    public final void h(ia7 ia7Var) {
+        this.N = ia7Var;
+    }
+
+    @Override // ja7
+    public final void j() {
+        ArrayList arrayList = this.n;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ListAdapter adapter = ((oe1) obj).a.c.getAdapter();
+            if (adapter instanceof HeaderViewListAdapter) {
+                adapter = ((HeaderViewListAdapter) adapter).getWrappedAdapter();
+            }
+            ((m97) adapter).notifyDataSetChanged();
+        }
+    }
+
+    @Override // z97
+    public final void l(p97 p97Var) {
+        p97Var.b(this, this.b);
+        if (a()) {
+            u(p97Var);
+        } else {
+            this.h.add(p97Var);
+        }
+    }
+
+    @Override // z97
+    public final void n(View view) {
+        if (this.E != view) {
+            this.E = view;
+            int i = this.x;
+            WeakHashMap weakHashMap = cvc.a;
+            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
+        }
+    }
+
+    @Override // z97
+    public final void o(boolean z) {
+        this.L = z;
+    }
+
+    @Override // android.widget.PopupWindow.OnDismissListener
+    public final void onDismiss() {
+        oe1 oe1Var;
+        ArrayList arrayList = this.n;
+        int size = arrayList.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                oe1Var = null;
+                break;
+            }
+            oe1Var = (oe1) arrayList.get(i);
+            if (!oe1Var.a.P.isShowing()) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        if (oe1Var != null) {
+            oe1Var.b.c(false);
+        }
+    }
+
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        if (keyEvent.getAction() != 1 || i != 82) {
+            return false;
+        }
+        dismiss();
+        return true;
+    }
+
+    @Override // z97
+    public final void p(int i) {
+        if (this.x != i) {
+            this.x = i;
+            View view = this.E;
+            WeakHashMap weakHashMap = cvc.a;
+            this.y = Gravity.getAbsoluteGravity(i, view.getLayoutDirection());
+        }
+    }
+
+    @Override // z97
+    public final void q(int i) {
+        this.H = true;
+        this.J = i;
+    }
+
+    @Override // z97
+    public final void r(PopupWindow.OnDismissListener onDismissListener) {
+        this.P = (aa7) onDismissListener;
+    }
+
+    @Override // z97
+    public final void s(boolean z) {
+        this.M = z;
+    }
+
+    @Override // z97
+    public final void t(int i) {
+        this.I = true;
+        this.K = i;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0168  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0174  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x01b5  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x01bf  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0179  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x016a  */
+    /* JADX WARN: Type inference failed for: r17v0 */
+    /* JADX WARN: Type inference failed for: r17v1 */
+    /* JADX WARN: Type inference failed for: r17v4 */
+    /* JADX WARN: Type inference failed for: r17v5 */
+    /* JADX WARN: Type inference failed for: r17v6 */
+    /* JADX WARN: Type inference failed for: r3v0, types: [android.view.LayoutInflater] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void u(p97 p97Var) {
+        boolean z;
+        boolean z2;
+        View view;
+        oe1 oe1Var;
+        int i;
+        int i2;
+        int i3;
+        int width;
+        MenuItem menuItem;
+        m97 m97Var;
+        int i4;
+        int firstVisiblePosition;
+        Context context = this.b;
+        ?? from = LayoutInflater.from(context);
+        m97 m97Var2 = new m97(p97Var, from, this.e, R.layout.abc_cascading_menu_item_layout);
+        if (!a() && this.L) {
+            m97Var2.c = true;
+        } else if (a()) {
+            int size = p97Var.f.size();
+            int i5 = 0;
+            while (true) {
+                if (i5 >= size) {
+                    z = false;
+                    break;
+                }
+                MenuItem item = p97Var.getItem(i5);
+                if (item.isVisible() && item.getIcon() != null) {
                     z = true;
-                    setLoading(z);
+                    break;
+                }
+                i5++;
+            }
+            m97Var2.c = z;
+        }
+        int m = z97.m(m97Var2, context, this.c);
+        ha7 ha7Var = new ha7(context, null, this.d);
+        ha7Var.T = this.w;
+        ha7Var.G = this;
+        nq nqVar = ha7Var.P;
+        nqVar.setOnDismissListener(this);
+        ha7Var.F = this.E;
+        ha7Var.x = this.y;
+        ha7Var.O = true;
+        nqVar.setFocusable(true);
+        nqVar.setInputMethodMode(2);
+        ha7Var.n(m97Var2);
+        ha7Var.p(m);
+        ha7Var.x = this.y;
+        ArrayList arrayList = this.n;
+        if (arrayList.size() > 0) {
+            oe1Var = (oe1) o40.h(1, arrayList);
+            p97 p97Var2 = oe1Var.b;
+            int size2 = p97Var2.f.size();
+            int i6 = 0;
+            while (true) {
+                if (i6 >= size2) {
+                    menuItem = null;
+                    break;
+                }
+                menuItem = p97Var2.getItem(i6);
+                if (menuItem.hasSubMenu() && p97Var == menuItem.getSubMenu()) {
+                    break;
+                } else {
+                    i6++;
                 }
             }
-            z = false;
-            setLoading(z);
+            if (menuItem == null) {
+                view = null;
+                z2 = 0;
+            } else {
+                wu3 wu3Var = oe1Var.a.c;
+                ListAdapter adapter = wu3Var.getAdapter();
+                if (adapter instanceof HeaderViewListAdapter) {
+                    HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
+                    i4 = headerViewListAdapter.getHeadersCount();
+                    m97Var = (m97) headerViewListAdapter.getWrappedAdapter();
+                } else {
+                    m97Var = (m97) adapter;
+                    i4 = 0;
+                }
+                int count = m97Var.getCount();
+                int i7 = 0;
+                z2 = 0;
+                z2 = 0;
+                while (true) {
+                    if (i7 >= count) {
+                        i7 = -1;
+                        break;
+                    } else if (menuItem == m97Var.getItem(i7)) {
+                        break;
+                    } else {
+                        i7++;
+                    }
+                }
+                view = (i7 == -1 || (firstVisiblePosition = (i7 + i4) - wu3Var.getFirstVisiblePosition()) < 0 || firstVisiblePosition >= wu3Var.getChildCount()) ? null : wu3Var.getChildAt(firstVisiblePosition);
+            }
+        } else {
+            z2 = 0;
+            view = null;
+            oe1Var = null;
         }
-        if (mpbVar == null || (charSequence = mpbVar.c) == null) {
-            charSequence = "";
+        if (view != null) {
+            if (Build.VERSION.SDK_INT <= 28) {
+                Method method = ha7.U;
+                if (method != null) {
+                    try {
+                        Object[] objArr = new Object[1];
+                        objArr[z2] = Boolean.FALSE;
+                        method.invoke(nqVar, objArr);
+                    } catch (Exception unused) {
+                        Log.i("MenuPopupWindow", "Could not invoke setTouchModal() on PopupWindow. Oh well.");
+                    }
+                }
+            } else {
+                ea7.a(nqVar, z2);
+            }
+            da7.a(nqVar, null);
+            wu3 wu3Var2 = ((oe1) arrayList.get(arrayList.size() - 1)).a.c;
+            int[] iArr = new int[2];
+            wu3Var2.getLocationOnScreen(iArr);
+            Rect rect = new Rect();
+            this.F.getWindowVisibleDisplayFrame(rect);
+            if (this.G == 1) {
+                if (wu3Var2.getWidth() + iArr[0] + m > rect.right) {
+                    i = 0;
+                    boolean z3 = i != 1;
+                    this.G = i;
+                    if (Build.VERSION.SDK_INT < 26) {
+                        ha7Var.F = view;
+                        i2 = 0;
+                        i3 = 0;
+                    } else {
+                        int[] iArr2 = new int[2];
+                        this.E.getLocationOnScreen(iArr2);
+                        int[] iArr3 = new int[2];
+                        view.getLocationOnScreen(iArr3);
+                        if ((this.y & 7) == 5) {
+                            iArr2[0] = this.E.getWidth() + iArr2[0];
+                            iArr3[0] = view.getWidth() + iArr3[0];
+                        }
+                        int i8 = iArr3[0] - iArr2[0];
+                        i2 = iArr3[1] - iArr2[1];
+                        i3 = i8;
+                    }
+                    if ((this.y & 5) == 5) {
+                        if (z3) {
+                            width = i3 + view.getWidth();
+                            ha7Var.f = width;
+                            ha7Var.w = true;
+                            ha7Var.s = true;
+                            ha7Var.j(i2);
+                        }
+                        width = i3 - m;
+                        ha7Var.f = width;
+                        ha7Var.w = true;
+                        ha7Var.s = true;
+                        ha7Var.j(i2);
+                    } else if (z3) {
+                        width = i3 + m;
+                        ha7Var.f = width;
+                        ha7Var.w = true;
+                        ha7Var.s = true;
+                        ha7Var.j(i2);
+                    } else {
+                        m = view.getWidth();
+                        width = i3 - m;
+                        ha7Var.f = width;
+                        ha7Var.w = true;
+                        ha7Var.s = true;
+                        ha7Var.j(i2);
+                    }
+                }
+                i = 1;
+                if (i != 1) {
+                }
+                this.G = i;
+                if (Build.VERSION.SDK_INT < 26) {
+                }
+                if ((this.y & 5) == 5) {
+                }
+            } else {
+                if (iArr[0] - m >= 0) {
+                    i = 0;
+                    if (i != 1) {
+                    }
+                    this.G = i;
+                    if (Build.VERSION.SDK_INT < 26) {
+                    }
+                    if ((this.y & 5) == 5) {
+                    }
+                }
+                i = 1;
+                if (i != 1) {
+                }
+                this.G = i;
+                if (Build.VERSION.SDK_INT < 26) {
+                }
+                if ((this.y & 5) == 5) {
+                }
+            }
+        } else {
+            if (this.H) {
+                ha7Var.f = this.J;
+            }
+            if (this.I) {
+                ha7Var.j(this.K);
+            }
+            Rect rect2 = this.a;
+            ha7Var.N = rect2 != null ? new Rect(rect2) : null;
         }
-        if (mpbVar != this.H0 || !TextUtils.equals(charSequence, getText())) {
-            this.H0 = mpbVar;
-            this.K0 = true;
-            setText(charSequence);
-            this.K0 = false;
+        arrayList.add(new oe1(ha7Var, p97Var, this.G));
+        ha7Var.f();
+        wu3 wu3Var3 = ha7Var.c;
+        wu3Var3.setOnKeyListener(this);
+        if (oe1Var == null && this.M && p97Var.m != null) {
+            FrameLayout frameLayout = (FrameLayout) from.inflate(R.layout.abc_popup_menu_header_item_layout, wu3Var3, false);
+            TextView textView = (TextView) frameLayout.findViewById(android.R.id.title);
+            frameLayout.setEnabled(false);
+            textView.setText(p97Var.m);
+            wu3Var3.addHeaderView(frameLayout, null, false);
+            ha7Var.f();
         }
-        getEditText().setSpokenWords(mpbVar != null ? mpbVar.d : null);
-        getEditText().B(j);
     }
 }

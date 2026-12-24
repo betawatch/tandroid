@@ -1,95 +1,39 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Bundle;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gif extends c4 {
-    public static final Parcelable.Creator<gif> CREATOR = new s7f(26);
-    public final String a;
-    public final r2g b;
-    public final int c;
-    public final byte[] d;
+public abstract class gif {
+    public static zhf a;
 
-    static {
-        ArrayList arrayList = new ArrayList();
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            djd djdVar = (djd) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", djdVar.a);
+            bundle.putLong("event_timestamp", djdVar.b);
+            arrayList2.add(bundle);
+        }
+        return arrayList2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0018  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public gif(String str, r2g r2gVar, int i, byte[] bArr) {
-        String str2;
-        String str3;
-        String str4;
-        boolean z = true;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr = ozf.a;
-                if (i < 10) {
-                    str4 = strArr[i];
-                    if (str4 == null) {
-                        z = false;
-                    }
-                }
-            } else {
-                String[] strArr2 = ozf.a;
+    public static synchronized vgf b(jff jffVar) {
+        vgf vgfVar;
+        synchronized (gif.class) {
+            zhf zhfVar = a;
+            if (zhfVar == null) {
+                zhfVar = new zhf((byte) 0);
+                a = zhfVar;
             }
-            str4 = null;
-            if (str4 == null) {
-            }
+            vgfVar = (vgf) zhfVar.c(jffVar);
         }
-        StringBuilder sb = new StringBuilder(32);
-        sb.append("Invalid section type ");
-        sb.append(i);
-        mif.a(sb.toString(), z);
-        this.a = str;
-        this.b = r2gVar;
-        this.c = i;
-        this.d = bArr;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr3 = ozf.a;
-                if (i < 10) {
-                    str3 = strArr3[i];
-                    if (str3 == null) {
-                        StringBuilder sb2 = new StringBuilder(32);
-                        sb2.append("Invalid section type ");
-                        sb2.append(i);
-                        str2 = sb2.toString();
-                        if (str2 != null) {
-                            return;
-                        }
-                        nn6.k(str2);
-                        throw null;
-                    }
-                }
-            } else {
-                String[] strArr4 = ozf.a;
-            }
-            str3 = null;
-            if (str3 == null) {
-            }
-        }
-        str2 = (str == null || bArr == null) ? null : "Both content and blobContent set";
-        if (str2 != null) {
-        }
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 1, this.a);
-        hkf.k(parcel, 3, this.b, i);
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        hkf.c(parcel, 5, this.d);
-        hkf.s(parcel, r);
+        return vgfVar;
     }
 }

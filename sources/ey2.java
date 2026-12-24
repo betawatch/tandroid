@@ -1,111 +1,88 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ContactsActivity;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ey2 extends zh0 {
+    public final int F;
+    public final long G;
+    public final u41 H;
+    public long I;
+    public volatile boolean J;
+    public boolean K;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ey2 extends jy2 {
-    public final /* synthetic */ ContactsActivity S;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ey2(ContactsActivity contactsActivity, Context context, int i, boolean z, cu6 cu6Var, int i2) {
-        super(context, i, z, cu6Var, i2);
-        this.S = contactsActivity;
+    public ey2(x93 x93Var, da3 da3Var, is4 is4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5, int i2, long j6, u41 u41Var) {
+        super(x93Var, da3Var, is4Var, i, obj, j, j2, j3, j4, j5);
+        this.F = i2;
+        this.G = j6;
+        this.H = u41Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005a  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0068  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:6:0x0031  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0037  */
-    @Override // wm9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int R() {
-        int size;
-        boolean z;
-        boolean z2;
-        g3b g3bVar;
-        boolean z3 = false;
-        this.M = false;
-        byte b = this.J;
-        int i = this.r;
-        int i2 = this.w;
-        int i3 = 2;
-        if (b != 2) {
-            size = (i2 == 2 ? gz2.r(i).n0 : gz2.r(i).l0).size();
-            if (size == 0) {
-                this.M = true;
-            }
-            if (i2 == 0) {
-                size++;
-            }
-            z = this.I;
-            if (z) {
-                size++;
-            }
-            boolean isEmpty = gz2.r(i).e0.isEmpty();
-            this.N = !isEmpty;
-            z2 = !this.M && this.x && !z && i2 == 0;
-            this.O = z2;
-            if (z2) {
-                i3 = size;
-            } else if (isEmpty) {
-                i3 = 1;
-            }
-            ContactsActivity contactsActivity = this.S;
-            contactsActivity.l0();
-            g3bVar = contactsActivity.n;
-            if (g3bVar != null) {
-                ey2 ey2Var = contactsActivity.b;
-                if (ey2Var != null && !ey2Var.M) {
-                    z3 = true;
+    @Override // vh6
+    public final void a() {
+        vj2 vj2Var = this.y;
+        vj2Var.getClass();
+        if (this.I == 0) {
+            long j = this.G;
+            for (r3a r3aVar : (r3a[]) vj2Var.c) {
+                if (r3aVar.I != j) {
+                    r3aVar.I = j;
+                    r3aVar.C = true;
                 }
-                g3bVar.Y(z3, true);
             }
-            contactsActivity.m0();
-            return i3;
+            u41 u41Var = this.H;
+            long j2 = this.w;
+            long j3 = j2 == -9223372036854775807L ? -9223372036854775807L : j2 - this.G;
+            long j4 = this.x;
+            u41Var.b(vj2Var, j3, j4 != -9223372036854775807L ? j4 - this.G : -9223372036854775807L);
         }
-        this.M = this.H.isEmpty();
-        size = 1;
-        if (i2 == 0) {
+        try {
+            da3 b = this.b.b(this.I);
+            udb udbVar = this.r;
+            sd3 sd3Var = new sd3(udbVar, b.e, udbVar.open(b));
+            while (!this.J) {
+                try {
+                    int b2 = this.H.a.b(sd3Var, u41.s);
+                    uaf.p(b2 != 1);
+                    if (!(b2 == 0)) {
+                        break;
+                    }
+                } finally {
+                    this.I = sd3Var.d - this.b.e;
+                }
+            }
+            is4 is4Var = this.d;
+            String str = is4Var.s;
+            int i = is4Var.V;
+            int i2 = is4Var.W;
+            if (yn7.k(str) && ((i > 1 || i2 > 1) && i != -1 && i2 != -1)) {
+                wec c0 = vj2Var.c0(4);
+                int i3 = i * i2;
+                long j5 = (this.n - this.h) / i3;
+                for (int i4 = 1; i4 < i3; i4++) {
+                    c0.e(0, new m88());
+                    c0.a(i4 * j5, 0, 0, 0, null);
+                }
+            }
+            pve.a(this.r);
+            this.K = !this.J;
+        } catch (Throwable th) {
+            pve.a(this.r);
+            throw th;
         }
-        z = this.I;
-        if (z) {
-        }
-        boolean isEmpty2 = gz2.r(i).e0.isEmpty();
-        this.N = !isEmpty2;
-        if (this.M) {
-        }
-        this.O = z2;
-        if (z2) {
-        }
-        ContactsActivity contactsActivity2 = this.S;
-        contactsActivity2.l0();
-        g3bVar = contactsActivity2.n;
-        if (g3bVar != null) {
-        }
-        contactsActivity2.m0();
-        return i3;
     }
 
-    @Override // wm9, gn9
-    public final void f() {
-        X(false);
-        ContactsActivity contactsActivity = this.S;
-        bn9 bn9Var = contactsActivity.d;
-        if (bn9Var == null || bn9Var.getAdapter() != this) {
-            return;
-        }
-        int b = b();
-        boolean z = contactsActivity.J;
-        bn9 bn9Var2 = contactsActivity.d;
-        if (z) {
-            bn9Var2.setFastScrollVisible(b != 2);
-        } else {
-            bn9Var2.setFastScrollVisible(b != 0);
-        }
+    @Override // cu6
+    public final long b() {
+        return this.s + this.F;
+    }
+
+    @Override // vh6
+    public final void c() {
+        this.J = true;
+    }
+
+    @Override // cu6
+    public final boolean d() {
+        return this.K;
     }
 }

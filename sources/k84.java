@@ -1,28 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.io.Closeable;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class k84 implements o06 {
-    public final boolean a;
-
-    public k84(boolean z) {
-        this.a = z;
-    }
-
-    @Override // o06
-    public final a18 b() {
-        return null;
-    }
-
-    @Override // o06
-    public final boolean isActive() {
-        return this.a;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Empty{");
-        sb.append(this.a ? "Active" : "New");
-        sb.append('}');
-        return sb.toString();
+public abstract class k84 extends d03 implements Closeable, AutoCloseable {
+    static {
+        d03.b.getClass();
     }
 }

@@ -1,12 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class b61 extends cd2 {
-    @Override // cd2, android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        setPivotX(getMeasuredWidth() / 2.0f);
-        setPivotY(getMeasuredHeight());
+public class b61 {
+    public View a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public byte e;
+    public Runnable f;
+    public ValueAnimator g;
+    public final float h;
+    public boolean i;
+    public float j;
+
+    public b61(k78 k78Var) {
+        this.e = (byte) 0;
+        this.h = 1.0f;
+        this.a = k78Var;
+        this.b = 1.5f;
+        this.c = 1.0f;
+        this.d = 2.0f;
+    }
+
+    public final float a(float f) {
+        return ho4.z(1.0f, this.j, f, 1.0f - f) * this.h;
+    }
+
+    public void b() {
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
+        }
+        Runnable runnable = this.f;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public final void c(boolean z) {
+        if (this.i != z) {
+            this.i = z;
+            ValueAnimator valueAnimator = this.g;
+            this.g = null;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.j, z ? 1.0f : 0.0f);
+            this.g = ofFloat;
+            ofFloat.addUpdateListener(new g0(this, (byte) 23));
+            this.g.addListener(new a8((byte) 8, (Object) this, z));
+            boolean z2 = this.i;
+            ValueAnimator valueAnimator2 = this.g;
+            if (z2) {
+                valueAnimator2.setInterpolator(a73.f);
+                this.g.setDuration((long) (this.b * 60.0f));
+                this.g.setStartDelay(0L);
+            } else {
+                valueAnimator2.setInterpolator(new OvershootInterpolator(this.d));
+                this.g.setDuration((long) (this.c * 350.0f));
+                this.g.setStartDelay(this.e);
+            }
+            this.g.start();
+        }
+    }
+
+    public b61(View view, float f, float f2) {
+        this.e = (byte) 0;
+        this.h = 1.0f;
+        this.a = view;
+        this.c = f;
+        this.b = f;
+        this.d = f2;
+    }
+
+    public b61(View view) {
+        this(view, 1.0f, 5.0f);
     }
 }

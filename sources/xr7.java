@@ -1,32 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class xr7 {
-    public final long a;
-    public final String b;
-    public final String c;
-    public final vr7 d;
-    public final String e;
-    public final String f;
-    public final byte g;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final float g;
     public final int h;
-    public final String i;
-    public final String j;
-    public final String k;
+    public final int i;
+    public final boolean j;
+    public final boolean k;
+    public final int l;
+    public final int m;
+    public final int n;
+    public final boolean o;
+    public final int p;
+    public final int q;
+    public final int r;
+    public final int s;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xr7(long j, String str, String str2, vr7 vr7Var, String str3, String str4, int i, int i2, String str5, String str6, String str7) {
-        this.a = j;
-        this.b = str;
-        this.c = str2;
-        this.d = vr7Var;
-        this.e = str3;
-        this.f = str4;
-        this.g = i;
-        this.h = i2;
-        this.i = str5;
-        this.j = str6;
-        this.k = str7;
+    public xr7(int i, int i2, int i3, int i4, int i5, int i6, float f, int i7, int i8, boolean z, boolean z2, int i9, int i10, int i11, boolean z3, int i12, int i13, int i14, int i15) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = f;
+        this.h = i7;
+        this.i = i8;
+        this.j = z;
+        this.k = z2;
+        this.l = i9;
+        this.m = i10;
+        this.n = i11;
+        this.o = z3;
+        this.p = i12;
+        this.q = i13;
+        this.r = i14;
+        this.s = i15;
     }
 }

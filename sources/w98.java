@@ -1,54 +1,27 @@
 // default package
 
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class w98 implements nz2 {
+    public final /* synthetic */ vo1 a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class w98 extends an9 {
-    public pd7 c;
-    public Integer d;
-    public wb e;
-    public boolean f;
-    public int h;
-
-    @Override // an9
-    public final boolean D(co9 co9Var) {
-        if (co9Var.b() == 0) {
-            return false;
-        }
-        return this.c.D(co9Var);
+    public w98(vo1 vo1Var) {
+        this.a = vo1Var;
     }
 
-    @Override // gn9
-    public final int b() {
-        pd7 pd7Var = this.c;
-        int K = pd7Var.K();
-        pd7Var.Q0 = K;
-        return K + 1;
+    @Override // nz2
+    public final a03 getContext() {
+        return t54.a;
     }
 
-    @Override // gn9
-    public final int d(int i) {
-        if (i == 0) {
-            return -983904;
+    @Override // nz2
+    public final void resumeWith(Object obj) {
+        boolean z = obj instanceof ap9;
+        vo1 vo1Var = this.a;
+        if (z) {
+            vo1Var.a(null, ((ap9) obj).a);
+        } else {
+            vo1Var.a(obj, null);
         }
-        return this.c.d(i - 1);
-    }
-
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        if (i > 0) {
-            this.c.t(co9Var, i - 1);
-        }
-    }
-
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        if (i != -983904) {
-            return this.c.x(viewGroup, i);
-        }
-        wb wbVar = new wb((byte) 23, viewGroup.getContext(), this);
-        this.e = wbVar;
-        return new lm9(wbVar);
     }
 }

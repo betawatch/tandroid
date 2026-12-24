@@ -1,82 +1,82 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ur1 implements View.OnTouchListener {
-    public final /* synthetic */ byte a;
-    public final int[] b;
-    public final /* synthetic */ Rect c;
-    public final /* synthetic */ Object d;
+public final class ur1 implements re2 {
+    public final /* synthetic */ zv1 a;
 
-    public ur1(rk5 rk5Var, Rect rect) {
-        this.a = (byte) 1;
-        this.d = rk5Var;
-        this.c = rect;
-        this.b = new int[2];
+    public ur1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        uj5 uj5Var;
-        byte b = this.a;
-        Object obj = this.d;
-        int[] iArr = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                zw1 zw1Var = (zw1) obj;
-                if (motionEvent.getActionMasked() != 0) {
-                    if (motionEvent.getActionMasked() == 4) {
-                        zw1Var.S5(true);
-                        break;
-                    }
-                } else {
-                    o8 o8Var = zw1Var.m9;
-                    if (o8Var != null && o8Var.isShowing()) {
-                        View contentView = zw1Var.m9.getContentView();
-                        contentView.getLocationInWindow(iArr);
-                        int i = iArr[0];
-                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            zw1Var.S5(true);
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                rk5 rk5Var = (rk5) obj;
-                if (motionEvent.getActionMasked() != 0) {
-                    if (motionEvent.getActionMasked() == 4 && (uj5Var = rk5Var.T4) != null && uj5Var.isShowing()) {
-                        rk5Var.T4.dismiss();
-                        break;
-                    }
-                } else {
-                    uj5 uj5Var2 = rk5Var.T4;
-                    if (uj5Var2 != null && uj5Var2.isShowing()) {
-                        View contentView2 = rk5Var.T4.getContentView();
-                        contentView2.getLocationInWindow(iArr);
-                        int i2 = iArr[0];
-                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
-                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            rk5Var.T4.dismiss();
-                            break;
-                        }
-                    }
-                }
-                break;
+    @Override // re2
+    public final void dismiss() {
+        this.a.k0.U(null, null);
+    }
+
+    @Override // re2
+    public final void l() {
+        zv1 zv1Var = this.a;
+        zv1Var.Kc(true);
+        j41.A(zv1Var, zv1Var.getMessagesController().r2(zv1Var.m6, zv1Var.c(), null), zv1Var.Ia).j();
+    }
+
+    @Override // re2
+    public final void n() {
+        zv1 zv1Var = this.a;
+        if (zv1Var.m6 == 0 || zv1Var.h4 == 3) {
+            return;
         }
-        return false;
+        if (zv1Var.f != null) {
+            zv1Var.getMessagesController().l4(zv1Var.f, true, false);
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", zv1Var.m6);
+        if (zv1Var.c() != 0) {
+            bundle.putLong("topic_id", zv1Var.c());
+        }
+        zv1Var.presentFragment(new b69(bundle, zv1Var.Ia));
     }
 
-    public ur1(zw1 zw1Var, Rect rect) {
-        this.a = (byte) 0;
-        this.d = zw1Var;
-        this.c = rect;
-        this.b = new int[2];
+    @Override // re2
+    public final void o() {
+        int i;
+        zv1 zv1Var = this.a;
+        i = ((e) zv1Var).currentAccount;
+        SharedPreferences sharedPreferences = pk7.u1(i).Z3;
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + vy7.p(zv1Var.m6, zv1Var.c(), false), true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + vy7.p(zv1Var.m6, zv1Var.c(), false), z2).apply();
+        if (j41.a(zv1Var)) {
+            j41.S(z ? 1 : 0, zv1Var.getResourceProvider(), zv1Var).j();
+        }
+        zv1Var.Dd(false);
+    }
+
+    @Override // re2
+    public final void t(int i) {
+        zv1 zv1Var = this.a;
+        if (i != 0) {
+            zv1Var.getNotificationsController().H(zv1Var.m6, i, zv1Var.c());
+            if (j41.a(zv1Var)) {
+                j41.z(zv1Var, 5, i, zv1Var.getResourceProvider()).j();
+                return;
+            }
+            return;
+        }
+        if (zv1Var.getMessagesController().r2(zv1Var.m6, zv1Var.c(), null)) {
+            zv1Var.Kc(true);
+        }
+        if (j41.a(zv1Var)) {
+            j41.z(zv1Var, 4, i, zv1Var.getResourceProvider()).j();
+        }
+    }
+
+    @Override // re2
+    public final void g() {
     }
 }

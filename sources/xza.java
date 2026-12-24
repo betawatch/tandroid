@@ -1,180 +1,195 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.math.RoundingMode;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class xza extends an9 {
-    public final Context c;
-    public final caa d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class xza implements w30 {
+    public float b;
+    public float c;
+    public s30 d;
+    public s30 e;
+    public s30 f;
+    public s30 g;
     public boolean h;
-    public txa s;
-    public final /* synthetic */ m0b y;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final cla n = new cla(this, 16);
-    public final un9 r = new un9();
-    public final e66 w = new e66(new j30(this, 7));
-    public final HashSet x = new HashSet();
+    public wza i;
+    public ByteBuffer j;
+    public ByteBuffer k;
+    public long l;
+    public long m;
+    public boolean n;
 
-    public xza(m0b m0bVar, Context context) {
-        this.y = m0bVar;
-        this.c = context;
-        caa F1 = m0bVar.i1.getMessagesController().F1();
-        this.d = F1;
-        if (m0bVar.j0()) {
-            F1.g(false);
+    @Override // w30
+    public final boolean a() {
+        if (this.n) {
+            wza wzaVar = this.i;
+            if (wzaVar != null) {
+                uaf.p(wzaVar.k >= 0);
+                if (wzaVar.i.o() * wzaVar.k * wzaVar.b == 0) {
+                }
+            }
+            return true;
         }
-        C(true);
-        F(false);
+        return false;
     }
 
-    @Override // an9
-    public final boolean D(co9 co9Var) {
-        return true;
-    }
-
-    public final void E(View view) {
-        ArrayList arrayList;
-        baa baaVar;
-        if (view instanceof yk3) {
-            yk3 yk3Var = (yk3) view;
-            long dialogId = yk3Var.getDialogId();
-            int i = 0;
-            while (true) {
-                arrayList = this.f;
-                if (i >= arrayList.size()) {
-                    baaVar = null;
-                    break;
+    @Override // w30
+    public final ByteBuffer b() {
+        wza wzaVar = this.i;
+        if (wzaVar != null) {
+            uza uzaVar = wzaVar.i;
+            int i = wzaVar.b;
+            uaf.p(wzaVar.k >= 0);
+            int o = uzaVar.o() * wzaVar.k * i;
+            if (o > 0) {
+                if (this.j.capacity() < o) {
+                    this.j = ByteBuffer.allocateDirect(o).order(ByteOrder.nativeOrder());
                 } else {
-                    if (((baa) arrayList.get(i)).a == dialogId) {
-                        baaVar = (baa) arrayList.get(i);
-                        break;
-                    }
-                    i++;
+                    this.j.clear();
                 }
+                ByteBuffer byteBuffer = this.j;
+                uaf.p(wzaVar.k >= 0);
+                int min = Math.min(byteBuffer.remaining() / (uzaVar.o() * i), wzaVar.k);
+                uzaVar.b(min, byteBuffer);
+                wzaVar.k -= min;
+                System.arraycopy(uzaVar.h(), min * i, uzaVar.h(), 0, wzaVar.k * i);
+                this.j.flip();
+                this.m += o;
+                this.k = this.j;
             }
-            if (baaVar == null) {
-                return;
-            }
-            Long valueOf = Long.valueOf(baaVar.a);
-            HashSet hashSet = this.x;
-            boolean contains = hashSet.contains(valueOf);
-            long j = baaVar.a;
-            m0b m0bVar = this.y;
-            if (contains) {
-                hashSet.remove(Long.valueOf(j));
-                if (hashSet.size() <= 0 && m0bVar.p1) {
-                    m0bVar.q1(false);
-                }
+        }
+        ByteBuffer byteBuffer2 = this.k;
+        this.k = w30.a;
+        return byteBuffer2;
+    }
+
+    @Override // w30
+    public final void c(u30 u30Var) {
+        if (isActive()) {
+            s30 s30Var = this.d;
+            this.f = s30Var;
+            s30 s30Var2 = this.e;
+            this.g = s30Var2;
+            if (this.h) {
+                this.i = new wza(s30Var.a, s30Var.b, this.b, this.c, s30Var2.a, s30Var.c == 4);
             } else {
-                hashSet.add(Long.valueOf(j));
-                if (hashSet.size() > 0 && !m0bVar.p1) {
-                    m0bVar.q1(true);
-                    t7 t7Var = m0bVar.l0;
-                    if (t7Var != null) {
-                        t7Var.setVisibility(8);
-                    }
-                    t7 t7Var2 = m0bVar.k0;
-                    if (t7Var2 != null) {
-                        t7Var2.setVisibility(8);
-                    }
+                wza wzaVar = this.i;
+                if (wzaVar != null) {
+                    wzaVar.j = 0;
+                    wzaVar.k = 0;
+                    wzaVar.l = 0;
+                    wzaVar.m = 0;
+                    wzaVar.n = 0;
+                    wzaVar.o = 0;
+                    wzaVar.p = 0;
+                    wzaVar.q = 0.0d;
+                    wzaVar.i.flush();
                 }
             }
-            m0bVar.o1(hashSet.size(), true);
-            boolean z = hashSet.size() > 0;
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                long longValue = ((Long) it.next()).longValue();
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= arrayList.size()) {
-                        break;
-                    }
-                    baa baaVar2 = (baa) arrayList.get(i2);
-                    if (baaVar2.a != longValue) {
-                        i2++;
-                    } else if (!baaVar2.b) {
-                        z = false;
-                    }
-                }
-                if (!z) {
-                    break;
-                }
-            }
-            t7 t7Var3 = m0bVar.m0;
-            if (t7Var3 != null) {
-                t7Var3.setVisibility(z ? 8 : 0);
-            }
-            t7 t7Var4 = m0bVar.n0;
-            if (t7Var4 != null) {
-                t7Var4.setVisibility(z ? 0 : 8);
-            }
-            yk3Var.b0(hashSet.contains(Long.valueOf(baaVar.a)), true);
+        }
+        this.k = w30.a;
+        this.l = 0L;
+        this.m = 0L;
+        this.n = false;
+    }
+
+    @Override // w30
+    public final void d(ByteBuffer byteBuffer) {
+        if (byteBuffer.hasRemaining()) {
+            wza wzaVar = this.i;
+            wzaVar.getClass();
+            this.l += byteBuffer.remaining();
+            int remaining = byteBuffer.remaining();
+            int i = wzaVar.b;
+            uza uzaVar = wzaVar.i;
+            int o = remaining / (uzaVar.o() * i);
+            uzaVar.p(o);
+            uzaVar.a(remaining, byteBuffer);
+            wzaVar.j += o;
+            wzaVar.b();
         }
     }
 
-    public final void F(boolean z) {
-        ArrayList arrayList = this.e;
-        arrayList.clear();
-        ArrayList arrayList2 = this.f;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        arrayList2.addAll(this.d.j);
-        if (z) {
-            f();
+    @Override // w30
+    public final s30 e(s30 s30Var) {
+        int i = s30Var.c;
+        if (i != 2 && i != 4) {
+            throw new v30(s30Var);
         }
+        int i2 = s30Var.a;
+        this.d = s30Var;
+        s30 s30Var2 = new s30(i2, s30Var.b, i);
+        this.e = s30Var2;
+        this.h = true;
+        return s30Var2;
     }
 
-    @Override // gn9
-    public final int b() {
-        return this.f.size();
-    }
-
-    @Override // gn9
-    public final long c(int i) {
-        if (i >= 0) {
-            ArrayList arrayList = this.f;
-            if (i < arrayList.size()) {
-                return ((baa) arrayList.get(i)).a;
+    @Override // w30
+    public final void f() {
+        wza wzaVar = this.i;
+        if (wzaVar != null) {
+            int i = wzaVar.j;
+            float f = wzaVar.c;
+            float f2 = wzaVar.d;
+            double d = f / f2;
+            int i2 = wzaVar.k + ((int) (((((((i - r7) / d) + wzaVar.o) + wzaVar.q) + wzaVar.l) / (wzaVar.e * f2)) + 0.5d));
+            wzaVar.q = 0.0d;
+            uza uzaVar = wzaVar.i;
+            int i3 = wzaVar.h << 1;
+            uzaVar.p(i + i3);
+            uzaVar.c(i * wzaVar.b, i3);
+            wzaVar.j += i3;
+            wzaVar.b();
+            if (wzaVar.k > i2) {
+                wzaVar.k = Math.max(i2, 0);
             }
+            wzaVar.j = 0;
+            wzaVar.o = 0;
+            wzaVar.l = 0;
         }
-        return i;
+        this.n = true;
     }
 
-    @Override // gn9
-    public final int d(int i) {
-        return 13;
-    }
-
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        View view = co9Var.a;
-        if (view instanceof yk3) {
-            yk3 yk3Var = (yk3) view;
-            ArrayList arrayList = this.f;
-            baa baaVar = (baa) arrayList.get(i);
-            yk3Var.c0(baaVar.a, baaVar.d, baaVar.c(), false, false);
-            yk3Var.v0 = true;
-            yk3Var.b0(this.x.contains(Long.valueOf(baaVar.a)), false);
-            yk3Var.v2 = i + 1 < arrayList.size();
+    @Override // w30
+    public final long g(long j) {
+        if (this.m < 1024) {
+            return (long) (j / this.b);
         }
+        long j2 = this.l;
+        this.i.getClass();
+        long o = j2 - (r2.i.o() * (r2.j * r2.b));
+        int i = this.g.a;
+        int i2 = this.f.a;
+        long j3 = this.m;
+        return i == i2 ? spc.b0(j, j3, o, RoundingMode.DOWN) : spc.b0(j, j3 * i2, o * i, RoundingMode.DOWN);
     }
 
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        m0b m0bVar = this.y;
-        int currentAccount = m0bVar.i1.getCurrentAccount();
-        f6c f6cVar = m0bVar.s1;
-        wza wzaVar = new wza(this, this.c, currentAccount, f6cVar);
-        wzaVar.setDialogCellDelegate(m0bVar);
-        wzaVar.u0 = true;
-        m7c.h(j6c.X5, f6cVar, wzaVar);
-        return new lm9(wzaVar);
+    @Override // w30
+    public final boolean isActive() {
+        if (this.e.a != -1) {
+            return Math.abs(this.b - 1.0f) >= 1.0E-4f || Math.abs(this.c - 1.0f) >= 1.0E-4f || this.e.a != this.d.a;
+        }
+        return false;
+    }
+
+    @Override // w30
+    public final void reset() {
+        this.b = 1.0f;
+        this.c = 1.0f;
+        s30 s30Var = s30.e;
+        this.d = s30Var;
+        this.e = s30Var;
+        this.f = s30Var;
+        this.g = s30Var;
+        ByteBuffer byteBuffer = w30.a;
+        this.j = byteBuffer;
+        this.k = byteBuffer;
+        this.h = false;
+        this.i = null;
+        this.l = 0L;
+        this.m = 0L;
+        this.n = false;
     }
 }

@@ -1,63 +1,347 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.media.MediaRouter;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.Display;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xp8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class xp8 extends l37 implements y37 {
+    public static final ArrayList J;
+    public static final ArrayList K;
+    public int E;
+    public boolean F;
+    public boolean G;
+    public final ArrayList H;
+    public final ArrayList I;
+    public final h65 r;
+    public final MediaRouter s;
+    public final x37 w;
+    public final MediaRouter.VolumeCallback x;
+    public final MediaRouter.RouteCategory y;
 
-    public /* synthetic */ xp8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    static {
+        IntentFilter intentFilter = new IntentFilter();
+        intentFilter.addCategory("android.media.intent.category.LIVE_AUDIO");
+        ArrayList arrayList = new ArrayList();
+        J = arrayList;
+        arrayList.add(intentFilter);
+        IntentFilter intentFilter2 = new IntentFilter();
+        intentFilter2.addCategory("android.media.intent.category.LIVE_VIDEO");
+        ArrayList arrayList2 = new ArrayList();
+        K = arrayList2;
+        arrayList2.add(intentFilter2);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                Drawable[] drawableArr = PhotoViewer.i9;
-                this.b.F1(false, 0, 0, true, false, false);
-                break;
-            case 1:
-                Drawable[] drawableArr2 = PhotoViewer.i9;
-                photoViewer.i2();
-                break;
-            case 2:
-                Drawable[] drawableArr3 = PhotoViewer.i9;
-                this.b.F1(false, 0, 0, false, false, false);
-                break;
-            case 3:
-                Drawable[] drawableArr4 = PhotoViewer.i9;
-                photoViewer.A(false, false);
-                d42 d42Var = photoViewer.e2;
-                if (d42Var != null) {
-                    d42Var.V(true);
-                }
-                e eVar = photoViewer.o4;
-                if (eVar != null) {
-                    eVar.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+    public xp8(Context context, h65 h65Var) {
+        super(context, new gm3((Object) new ComponentName("android", xp8.class.getName()), (byte) 21));
+        this.H = new ArrayList();
+        this.I = new ArrayList();
+        this.r = h65Var;
+        MediaRouter mediaRouter = (MediaRouter) context.getSystemService("media_router");
+        this.s = mediaRouter;
+        this.w = new x37(this);
+        this.x = a47.a(this);
+        this.y = mediaRouter.createRouteCategory((CharSequence) context.getResources().getString(R.string.mr_user_route_category_name), false);
+        B();
+    }
+
+    public static wp8 s(MediaRouter.RouteInfo routeInfo) {
+        Object tag = routeInfo.getTag();
+        if (tag instanceof wp8) {
+            return (wp8) tag;
+        }
+        return null;
+    }
+
+    public void A() {
+        boolean z = this.G;
+        x37 x37Var = this.w;
+        MediaRouter mediaRouter = this.s;
+        if (z) {
+            mediaRouter.removeCallback(x37Var);
+        }
+        this.G = true;
+        mediaRouter.addCallback(this.E, x37Var, (this.F ? 1 : 0) | 2);
+    }
+
+    public final void B() {
+        A();
+        MediaRouter mediaRouter = this.s;
+        int routeCount = mediaRouter.getRouteCount();
+        ArrayList arrayList = new ArrayList(routeCount);
+        boolean z = false;
+        for (int i = 0; i < routeCount; i++) {
+            arrayList.add(mediaRouter.getRouteAt(i));
+        }
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            z |= n((MediaRouter.RouteInfo) obj);
+        }
+        if (z) {
+            y();
+        }
+    }
+
+    public void C(wp8 wp8Var) {
+        MediaRouter.UserRouteInfo userRouteInfo = wp8Var.b;
+        s37 s37Var = wp8Var.a;
+        userRouteInfo.setName(s37Var.d);
+        userRouteInfo.setPlaybackType(s37Var.l);
+        userRouteInfo.setPlaybackStream(s37Var.m);
+        userRouteInfo.setVolume(s37Var.p);
+        userRouteInfo.setVolumeMax(s37Var.q);
+        userRouteInfo.setVolumeHandling((!s37Var.e() || u37.g()) ? s37Var.o : 0);
+        userRouteInfo.setDescription(s37Var.e);
+    }
+
+    @Override // y37
+    public final void a(MediaRouter.RouteInfo routeInfo, int i) {
+        wp8 s = s(routeInfo);
+        if (s != null) {
+            s.a.j(i);
+        }
+    }
+
+    @Override // y37
+    public final void b(MediaRouter.RouteInfo routeInfo, int i) {
+        wp8 s = s(routeInfo);
+        if (s != null) {
+            s.a.k(i);
+        }
+    }
+
+    @Override // l37
+    public final k37 d(String str) {
+        int p = p(str);
+        if (p >= 0) {
+            return new up8(((vp8) this.H.get(p)).a);
+        }
+        return null;
+    }
+
+    @Override // l37
+    public final void f(q27 q27Var) {
+        boolean z;
+        int i = 0;
+        if (q27Var != null) {
+            q27Var.a();
+            ArrayList c = q27Var.b.c();
+            int size = c.size();
+            int i2 = 0;
+            while (i < size) {
+                String str = (String) c.get(i);
+                i2 = str.equals("android.media.intent.category.LIVE_AUDIO") ? i2 | 1 : str.equals("android.media.intent.category.LIVE_VIDEO") ? i2 | 2 : i2 | TLObject.FLAG_23;
+                i++;
+            }
+            z = q27Var.b();
+            i = i2;
+        } else {
+            z = false;
+        }
+        if (this.E == i && this.F == z) {
+            return;
+        }
+        this.E = i;
+        this.F = z;
+        B();
+    }
+
+    public final boolean n(MediaRouter.RouteInfo routeInfo) {
+        String format;
+        String str;
+        if (s(routeInfo) != null || o(routeInfo) >= 0) {
+            return false;
+        }
+        MediaRouter.RouteInfo r = r();
+        Context context = this.a;
+        if (r == routeInfo) {
+            format = "DEFAULT_ROUTE";
+        } else {
+            Locale locale = Locale.US;
+            CharSequence name = routeInfo.getName(context);
+            format = String.format(locale, "ROUTE_%08x", Integer.valueOf((name != null ? name.toString() : "").hashCode()));
+        }
+        if (p(format) >= 0) {
+            int i = 2;
+            while (true) {
+                Locale locale2 = Locale.US;
+                str = format + "_" + i;
+                if (p(str) < 0) {
                     break;
                 }
-                break;
-            case 4:
-                Drawable[] drawableArr5 = PhotoViewer.i9;
-                photoViewer.w7 = null;
-                break;
-            case 5:
-                Drawable[] drawableArr6 = PhotoViewer.i9;
-                photoViewer.A(true, false);
-                break;
-            default:
-                Drawable[] drawableArr7 = PhotoViewer.i9;
-                photoViewer.F2();
-                break;
+                i++;
+            }
+            format = str;
         }
+        vp8 vp8Var = new vp8(routeInfo, format);
+        CharSequence name2 = routeInfo.getName(context);
+        n27 n27Var = new n27(format, name2 != null ? name2.toString() : "");
+        u(vp8Var, n27Var);
+        vp8Var.c = n27Var.b();
+        this.H.add(vp8Var);
+        return true;
+    }
+
+    public final int o(MediaRouter.RouteInfo routeInfo) {
+        ArrayList arrayList = this.H;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            if (((vp8) arrayList.get(i)).a == routeInfo) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int p(String str) {
+        ArrayList arrayList = this.H;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            if (((vp8) arrayList.get(i)).b.equals(str)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int q(s37 s37Var) {
+        ArrayList arrayList = this.I;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            if (((wp8) arrayList.get(i)).a == s37Var) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public MediaRouter.RouteInfo r() {
+        return this.s.getDefaultRoute();
+    }
+
+    public boolean t(vp8 vp8Var) {
+        return vp8Var.a.isConnecting();
+    }
+
+    public void u(vp8 vp8Var, n27 n27Var) {
+        MediaRouter.RouteInfo routeInfo = vp8Var.a;
+        int supportedTypes = routeInfo.getSupportedTypes();
+        if ((supportedTypes & 1) != 0) {
+            n27Var.a(J);
+        }
+        if ((supportedTypes & 2) != 0) {
+            n27Var.a(K);
+        }
+        int playbackType = routeInfo.getPlaybackType();
+        Bundle bundle = n27Var.a;
+        Bundle bundle2 = n27Var.a;
+        bundle.putInt("playbackType", playbackType);
+        bundle2.putInt("playbackStream", routeInfo.getPlaybackStream());
+        bundle2.putInt("volume", routeInfo.getVolume());
+        bundle2.putInt("volumeMax", routeInfo.getVolumeMax());
+        bundle2.putInt("volumeHandling", routeInfo.getVolumeHandling());
+        bundle2.putBoolean("isSystemRoute", (supportedTypes & TLObject.FLAG_23) == 0);
+        if (!routeInfo.isEnabled()) {
+            bundle2.putBoolean("enabled", false);
+        }
+        if (t(vp8Var)) {
+            bundle2.putInt("connectionState", 1);
+        }
+        Display presentationDisplay = routeInfo.getPresentationDisplay();
+        if (presentationDisplay != null) {
+            bundle2.putInt("presentationDisplayId", presentationDisplay.getDisplayId());
+        }
+        CharSequence description = routeInfo.getDescription();
+        if (description != null) {
+            bundle2.putString("status", description.toString());
+        }
+    }
+
+    public final void v(s37 s37Var) {
+        l37 c = s37Var.c();
+        MediaRouter mediaRouter = this.s;
+        if (c == this) {
+            int o = o(mediaRouter.getSelectedRoute(8388611));
+            if (o < 0 || !((vp8) this.H.get(o)).b.equals(s37Var.b)) {
+                return;
+            }
+            s37Var.l();
+            return;
+        }
+        MediaRouter.UserRouteInfo createUserRoute = mediaRouter.createUserRoute(this.y);
+        wp8 wp8Var = new wp8(s37Var, createUserRoute);
+        createUserRoute.setTag(wp8Var);
+        createUserRoute.setVolumeCallback(this.x);
+        C(wp8Var);
+        this.I.add(wp8Var);
+        mediaRouter.addUserRoute(createUserRoute);
+    }
+
+    public final void w(s37 s37Var) {
+        int q;
+        if (s37Var.c() == this || (q = q(s37Var)) < 0) {
+            return;
+        }
+        MediaRouter.UserRouteInfo userRouteInfo = ((wp8) this.I.remove(q)).b;
+        userRouteInfo.setTag(null);
+        userRouteInfo.setVolumeCallback(null);
+        try {
+            this.s.removeUserRoute(userRouteInfo);
+        } catch (IllegalArgumentException e) {
+            Log.w("AxSysMediaRouteProvider", "Failed to remove user route", e);
+        }
+    }
+
+    public final void x(s37 s37Var) {
+        if (s37Var.g()) {
+            if (s37Var.c() != this) {
+                int q = q(s37Var);
+                if (q >= 0) {
+                    z(((wp8) this.I.get(q)).b);
+                    return;
+                }
+                return;
+            }
+            int p = p(s37Var.b);
+            if (p >= 0) {
+                z(((vp8) this.H.get(p)).a);
+            }
+        }
+    }
+
+    public final void y() {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = this.H;
+        int size = arrayList2.size();
+        for (int i = 0; i < size; i++) {
+            o27 o27Var = ((vp8) arrayList2.get(i)).c;
+            if (o27Var == null) {
+                vi6.i("route must not be null");
+                return;
+            } else {
+                if (arrayList.contains(o27Var)) {
+                    vi6.i("route descriptor already added");
+                    return;
+                }
+                arrayList.add(o27Var);
+            }
+        }
+        g(new ds4(arrayList, false));
+    }
+
+    public void z(MediaRouter.RouteInfo routeInfo) {
+        this.s.selectRoute(8388611, routeInfo);
     }
 }

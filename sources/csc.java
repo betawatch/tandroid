@@ -1,41 +1,37 @@
 // default package
 
-import android.text.Selection;
-import android.text.Spannable;
-import android.text.method.LinkMovementMethod;
-import android.text.style.CharacterStyle;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.UndoView;
+import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class csc extends LinkMovementMethod {
-    public final /* synthetic */ UndoView a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class csc extends TLRPC.TL_messageEntityCustomEmoji {
+    public String a;
+    public dsc b;
+    public byte c;
 
-    public csc(UndoView undoView) {
-        this.a = undoView;
+    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        super.readParams(inputSerializedData, z);
+        this.c = inputSerializedData.readByte(z);
+        if (inputSerializedData.readBool(z)) {
+            this.a = inputSerializedData.readString(z);
+        }
+        if (TextUtils.isEmpty(this.a)) {
+            this.a = null;
+        }
     }
 
-    @Override // android.text.method.LinkMovementMethod, android.text.method.ScrollingMovementMethod, android.text.method.BaseMovementMethod, android.text.method.MovementMethod
-    public final boolean onTouchEvent(TextView textView, Spannable spannable, MotionEvent motionEvent) {
-        CharacterStyle[] characterStyleArr;
-        try {
-            if (motionEvent.getAction() == 0 && ((characterStyleArr = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class)) == null || characterStyleArr.length == 0)) {
-                return false;
-            }
-            if (motionEvent.getAction() != 1) {
-                return super.onTouchEvent(textView, spannable, motionEvent);
-            }
-            CharacterStyle[] characterStyleArr2 = (CharacterStyle[]) spannable.getSpans(textView.getSelectionStart(), textView.getSelectionEnd(), CharacterStyle.class);
-            if (characterStyleArr2 != null && characterStyleArr2.length > 0) {
-                this.a.b(characterStyleArr2[0]);
-            }
-            Selection.removeSelection(spannable);
-            return true;
-        } catch (Exception e) {
-            pj4.g(e, true);
-            return false;
+    @Override // org.telegram.tgnet.TLRPC.TL_messageEntityCustomEmoji, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        super.serializeToStream(outputSerializedData);
+        outputSerializedData.writeByte(this.c);
+        outputSerializedData.writeBool(!TextUtils.isEmpty(this.a));
+        if (TextUtils.isEmpty(this.a)) {
+            return;
         }
+        outputSerializedData.writeString(this.a);
     }
 }

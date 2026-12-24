@@ -3,76 +3,52 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.RectF;
 import android.view.View;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class vy0 extends View {
-    public final Paint a;
-    public float b;
-    public int c;
-    public int d;
-    public final RectF e;
-    public final z2d f;
-    public final int h;
-    public int n;
-    public int r;
+public final class vy0 extends View implements h0c {
+    public final /* synthetic */ xy0 a;
 
-    public vy0(Context context, z2d z2dVar, int i) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vy0(xy0 xy0Var, Context context) {
         super(context);
-        this.a = new Paint(1);
-        this.e = new RectF();
-        this.n = -1;
-        this.r = -1;
-        this.f = z2dVar;
-        this.h = i;
+        this.a = xy0Var;
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        cm.M(5.0f);
-        int i = this.n;
-        Paint paint = this.a;
-        if (i >= 0) {
-            paint.setColor((j6c.v0(null, i, false) & 16777215) | (-1275068416));
-        } else {
-            paint.setColor(j6c.A0().o() ? -11184811 : -4473925);
-        }
-        this.d = this.f.getCurrentItem();
-        int i2 = 0;
-        while (true) {
-            int i3 = this.h;
-            rectF = this.e;
-            if (i2 >= i3) {
-                break;
-            }
-            if (i2 != this.d) {
-                rectF.set(cm.M(11.0f) * i2, 0.0f, cm.M(5.0f) + r5, cm.M(5.0f));
-                canvas.drawRoundRect(rectF, cm.M(2.5f), cm.M(2.5f), paint);
-            }
-            i2++;
-        }
-        int i4 = this.r;
-        if (i4 >= 0) {
-            paint.setColor(j6c.v0(null, i4, false));
-        } else {
-            paint.setColor(-14509328);
-        }
-        int M = cm.M(11.0f) * this.d;
-        if (this.b == 0.0f) {
-            rectF.set(M, 0.0f, cm.M(5.0f) + M, cm.M(5.0f));
-        } else if (this.c >= this.d) {
-            rectF.set(M, 0.0f, (cm.M(11.0f) * this.b) + cm.M(5.0f) + M, cm.M(5.0f));
-        } else {
-            rectF.set(le9.e(1.0f, this.b, cm.M(11.0f), M), 0.0f, cm.M(5.0f) + M, cm.M(5.0f));
-        }
-        canvas.drawRoundRect(rectF, cm.M(2.5f), cm.M(2.5f), paint);
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.a.d);
     }
 
-    public void setCurrentPage(int i) {
-        this.d = i;
-        invalidate();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.n);
+        setTranslationY(bm.n);
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        xy0 xy0Var = this.a;
+        Paint paint = xy0Var.d;
+        try {
+            iz0 iz0Var = xy0Var.a;
+            if (iz0Var != null) {
+                int e = iz0Var.e(p0c.v0(null, p0c.U6, false));
+                if (paint.getColor() != e) {
+                    paint.setColor(e);
+                    invalidate();
+                    bm.s3(xy0Var, e, true, null);
+                    bm.m3(xy0Var, bm.B(e) >= 0.721f);
+                }
+            }
+        } catch (Exception e2) {
+            zf4.g(e2, true);
+        }
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

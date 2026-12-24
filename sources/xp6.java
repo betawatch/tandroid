@@ -1,87 +1,42 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.io.File;
+import java.io.FileInputStream;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class xp6 {
-    public static final /* synthetic */ long a = ey.a.objectFieldOffset(xp6.class.getDeclaredField("_cur$volatile"));
-    private volatile /* synthetic */ Object _cur$volatile = new zp6(8, false);
+public final class xp6 extends FileInputStream {
+    public final long a;
 
-    public final boolean a(Runnable runnable) {
-        xp6 xp6Var;
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = a;
-            zp6 zp6Var = (zp6) unsafe.getObjectVolatile(this, j);
-            int a2 = zp6Var.a(runnable);
-            if (a2 == 0) {
-                return true;
-            }
-            if (a2 == 1) {
-                zp6 c = zp6Var.c();
-                while (true) {
-                    Unsafe unsafe2 = ey.a;
-                    xp6Var = this;
-                    if (!unsafe2.compareAndSwapObject(xp6Var, a, zp6Var, c) && unsafe2.getObjectVolatile(xp6Var, j) == zp6Var) {
-                        this = xp6Var;
-                    }
-                }
-            } else {
-                if (a2 == 2) {
-                    return false;
-                }
-                xp6Var = this;
-            }
-            this = xp6Var;
+    public xp6(long j, long j2, File file) {
+        super(file);
+        this.a = j2;
+        if (j <= 0 || skip(j) == j) {
+            return;
         }
+        nm4.j("BoundedInputStream failed to skip");
+        throw null;
     }
 
-    public final void b() {
-        xp6 xp6Var;
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = a;
-            zp6 zp6Var = (zp6) unsafe.getObjectVolatile(this, j);
-            if (zp6Var.b()) {
-                return;
-            }
-            zp6 c = zp6Var.c();
-            while (true) {
-                xp6Var = this;
-                if (!ey.a.compareAndSwapObject(xp6Var, a, zp6Var, c) && ey.a.getObjectVolatile(xp6Var, j) == zp6Var) {
-                    this = xp6Var;
-                }
-            }
-            this = xp6Var;
+    @Override // java.io.FileInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long position = getChannel().position();
+        long j = this.a;
+        if (position >= j) {
+            return -1;
         }
+        long position2 = j - getChannel().position();
+        if (i2 > position2) {
+            i2 = (int) position2;
+        }
+        return super.read(bArr, i, i2);
     }
 
-    public final int c() {
-        zp6 zp6Var = (zp6) ey.a.getObjectVolatile(this, a);
-        zp6Var.getClass();
-        long longVolatile = ey.a.getLongVolatile(zp6Var, zp6.g);
-        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
-    }
-
-    public final Object d() {
-        xp6 xp6Var;
-        while (true) {
-            Unsafe unsafe = ey.a;
-            long j = a;
-            zp6 zp6Var = (zp6) unsafe.getObjectVolatile(this, j);
-            Object d = zp6Var.d();
-            if (d != zp6.e) {
-                return d;
-            }
-            zp6 c = zp6Var.c();
-            while (true) {
-                xp6Var = this;
-                if (!ey.a.compareAndSwapObject(xp6Var, a, zp6Var, c) && ey.a.getObjectVolatile(xp6Var, j) == zp6Var) {
-                    this = xp6Var;
-                }
-            }
-            this = xp6Var;
+    @Override // java.io.FileInputStream, java.io.InputStream
+    public final int read() {
+        if (getChannel().position() >= this.a) {
+            return -1;
         }
+        return super.read();
     }
 }

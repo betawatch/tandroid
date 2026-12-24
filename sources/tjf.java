@@ -1,80 +1,88 @@
 // default package
 
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.util.Log;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class tjf {
-    public static void a(int i, int i2, Intent intent, Executor executor, e63 e63Var, CancellationSignal cancellationSignal) {
-        v35 v35Var;
-        String string;
-        Bundle bundle;
-        boolean z = o63.c;
-        if (i != z) {
-            Log.w("GetCredentialController", "Returned request code " + (z ? 1 : 0) + " which  does not match what was given " + i);
-            return;
+    public static final dkf a;
+
+    static {
+        a = (ljf.e && ljf.d && !lxe.a()) ? new dkf((byte) 1) : new dkf((byte) 0);
+    }
+
+    public static int a(String str) {
+        int length = str.length();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < length && str.charAt(i2) < 128) {
+            i2++;
         }
-        j63 j63Var = o63.a;
-        if (i2 != -1) {
-            s35 r35Var = new r35(v2f.a(i2), (byte) 2);
-            if (i2 == 0) {
-                r35Var = new p35("activity is cancelled by the user.");
+        int i3 = length;
+        while (true) {
+            if (i2 >= length) {
+                break;
             }
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (b73.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new x63(e63Var, r35Var, (byte) 2));
-            return;
-        }
-        if (intent == null) {
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (b73.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new h53(e63Var, (byte) 10));
-            return;
-        }
-        int i3 = Build.VERSION.SDK_INT;
-        s35 s35Var = null;
-        if (i3 >= 34) {
-            v35Var = u4.e(intent);
-        } else {
-            Bundle bundleExtra = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE");
-            v35Var = (bundleExtra == null || (string = bundleExtra.getString("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_TYPE")) == null || (bundle = bundleExtra.getBundle("androidx.credentials.provider.extra.EXTRA_CREDENTIAL_DATA")) == null) ? null : new v35(o2f.a(string, bundle));
-        }
-        if (v35Var != null) {
-            CredentialProviderPlayServicesImpl.Companion.getClass();
-            if (b73.a(cancellationSignal)) {
-                return;
-            }
-            executor.execute(new of9(e63Var, v35Var, (byte) 25));
-            return;
-        }
-        if (i3 >= 34) {
-            s35Var = u4.d(intent);
-        } else {
-            int i4 = s35.a;
-            Bundle bundleExtra2 = intent.getBundleExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION");
-            if (bundleExtra2 != null) {
-                String string2 = bundleExtra2.getString("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_TYPE");
-                if (string2 == null) {
-                    nn6.k("Bundle was missing exception type.");
-                    return;
+            char charAt = str.charAt(i2);
+            if (charAt < 2048) {
+                i3 += (127 - charAt) >>> 31;
+                i2++;
+            } else {
+                int length2 = str.length();
+                while (i2 < length2) {
+                    char charAt2 = str.charAt(i2);
+                    if (charAt2 < 2048) {
+                        i += (127 - charAt2) >>> 31;
+                    } else {
+                        i += 2;
+                        if (55296 <= charAt2 && charAt2 <= 57343) {
+                            if (Character.codePointAt(str, i2) < 65536) {
+                                throw new bkf(i2, length2);
+                            }
+                            i2++;
+                        }
+                    }
+                    i2++;
                 }
-                s35Var = a0f.b(bundleExtra2.getCharSequence("androidx.credentials.provider.extra.CREATE_CREDENTIAL_EXCEPTION_MESSAGE"), string2);
+                i3 += i;
             }
         }
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (b73.a(cancellationSignal)) {
-            return;
+        if (i3 >= length) {
+            return i3;
         }
-        executor.execute(new x63(e63Var, s35Var, (byte) 1));
+        StringBuilder sb = new StringBuilder(54);
+        sb.append("UTF-8 length does not fit in int: ");
+        sb.append(i3 + 4294967296L);
+        throw new IllegalArgumentException(sb.toString());
+    }
+
+    public static int b(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 == 0) {
+            if (i4 > -12) {
+                return -1;
+            }
+            return i4;
+        }
+        if (i5 == 1) {
+            int i6 = bArr[i];
+            if (i4 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i5 != 2) {
+                ad5.h();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i4 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i4 ^= i7 << 8;
+            i3 = i8 << 16;
+        }
+        return i4 ^ i3;
     }
 }

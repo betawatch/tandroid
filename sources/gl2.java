@@ -1,23 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class gl2 extends g2 {
-    public static final /* synthetic */ br4 e;
+import android.app.Activity;
+import android.widget.LinearLayout;
 
-    static {
-        ff4 ff4Var = new ff4(gl2.class, "ChunkOffsetBox.java");
-        e = ff4Var.e(ff4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class gl2 extends LinearLayout {
+    public final /* synthetic */ jl2 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gl2(jl2 jl2Var, Activity activity) {
+        super(activity);
+        this.a = jl2Var;
     }
 
-    public final String toString() {
-        zpa b = ff4.b(e, this, this);
-        as9.a().getClass();
-        as9.b(b);
-        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
-        sb.append("[entryCount=");
-        fib fibVar = (fib) this;
-        fr1.q(ff4.b(fib.h, fibVar, fibVar));
-        return cyb.h(sb, fibVar.f.length, "]");
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.z0();
     }
 }

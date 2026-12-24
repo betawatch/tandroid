@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-final class zzed extends gyb implements l05 {
+final class zzed extends lsb implements ow4 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ String zzc;
@@ -12,8 +12,8 @@ final class zzed extends gyb implements l05 {
     private /* synthetic */ Object zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzed(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, v03 v03Var) {
-        super(2, v03Var);
+    public zzed(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, nz2 nz2Var) {
+        super(2, nz2Var);
         this.zzb = zzehVar;
         this.zzc = str;
         this.zzd = zzdwVar;
@@ -21,22 +21,22 @@ final class zzed extends gyb implements l05 {
         this.zzf = j;
     }
 
-    @Override // jh0
-    public final v03 create(Object obj, v03 v03Var) {
-        zzed zzedVar = new zzed(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, v03Var);
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        zzed zzedVar = new zzed(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, nz2Var);
         zzedVar.zzg = obj;
         return zzedVar;
     }
 
-    @Override // l05
+    @Override // ow4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzed) create((zzhh) obj, (v03) obj2)).invokeSuspend(fsc.a);
+        return ((zzed) create((zzhh) obj, (nz2) obj2)).invokeSuspend(emc.a);
     }
 
-    @Override // jh0
+    @Override // yg0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        wjf.b(obj);
+        icf.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -44,7 +44,7 @@ final class zzed extends gyb implements l05 {
         zzec zzecVar = new zzec(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, zzhhVar, null);
         this.zza = 1;
         Object zza = zzhj.zza(zzhhVar, zzecVar, this);
-        r13 r13Var = r13.a;
-        return zza == r13Var ? r13Var : zza;
+        j03 j03Var = j03.a;
+        return zza == j03Var ? j03Var : zza;
     }
 }

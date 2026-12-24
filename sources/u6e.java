@@ -1,40 +1,16 @@
 // default package
 
-import android.os.BadParcelableException;
+import android.os.IBinder;
 import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class u6e {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        u6e.class.getClassLoader();
-    }
-
-    public static void a(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(le9.l(dataAvail, "Parcel data not fully consumed, unread size: "));
+public abstract class u6e extends jud implements ece {
+    public static ece asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-    }
-
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
-    }
-
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        return queryLocalInterface instanceof ece ? (ece) queryLocalInterface : new o0e(iBinder);
     }
 }

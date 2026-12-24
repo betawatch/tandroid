@@ -1,41 +1,17 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class lkf {
-    public static daa a(Bundle bundle, Bundle bundle2) {
-        if (bundle == null) {
-            if (bundle2 == null) {
-                return new daa();
-            }
-            HashMap hashMap = new HashMap();
-            for (String str : bundle2.keySet()) {
-                str.getClass();
-                hashMap.put(str, bundle2.get(str));
-            }
-            return new daa(hashMap);
+    public static int a(s1e s1eVar) {
+        Iterator it = s1eVar.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-        ClassLoader classLoader = daa.class.getClassLoader();
-        classLoader.getClass();
-        bundle.setClassLoader(classLoader);
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
-        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
-        if (parcelableArrayList == null || parcelableArrayList2 == null || parcelableArrayList.size() != parcelableArrayList2.size()) {
-            wzb.b("Invalid bundle passed as restored state");
-            return null;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = parcelableArrayList.size();
-        for (int i = 0; i < size; i++) {
-            Object obj = parcelableArrayList.get(i);
-            obj.getClass();
-            linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
-        }
-        return new daa(linkedHashMap);
+        return i;
     }
 }

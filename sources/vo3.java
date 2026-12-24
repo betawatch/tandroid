@@ -1,13 +1,25 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface vo3 {
-    boolean I();
+public final class vo3 {
+    public final String a;
+    public final long b;
+    public final TL_aicompose.AiComposeTone c;
+    public final boolean d;
+    public String e;
+    public int f;
 
-    boolean t(bp3 bp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, lic licVar);
+    public vo3(String str, long j, TL_aicompose.AiComposeTone aiComposeTone, boolean z) {
+        this.a = str;
+        this.b = j;
+        this.c = aiComposeTone;
+        this.d = z;
+    }
 
-    boolean v(bp3 bp3Var);
+    public final String a() {
+        return this.d ? wi6.M0(2131744806, null) : this.a;
+    }
 }

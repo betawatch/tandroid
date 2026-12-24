@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class y2f implements j58 {
-    public static final y2f a = new y2f();
-
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class y2f {
+    public static int a(ByteBuffer byteBuffer, int i, int i2) {
+        int i3 = 0;
+        while (i < i2) {
+            int i4 = byteBuffer.get(i) & 255;
+            if (i3 >= 2 && i4 == 1) {
+                return i - 2;
+            }
+            i3 = i4 == 0 ? i3 + 1 : 0;
+            i++;
         }
-        throw null;
+        return i2;
     }
 }

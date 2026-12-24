@@ -1,182 +1,23 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class w45 extends Drawable {
-    public final Paint a;
-    private final Path b;
-    public boolean c;
-    public float d;
-    public float e;
-    public ValueAnimator f;
-    public ValueAnimator g;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class w45 {
+    public final View a;
+    public final n45 b;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF e = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public boolean h;
+    public boolean i;
 
-    public w45(int i) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new Path();
-        this.c = false;
-        this.d = 0.0f;
-        paint.setColor(i);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cm.M(1.33f));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-    }
-
-    public final void a(Canvas canvas, float f, float f2, float f3) {
-        this.b.rewind();
-        float f4 = f3 * 4.0f;
-        float f5 = (f2 - f4) * f;
-        this.b.moveTo(18.25f * f, f5);
-        this.b.lineTo(27.0f * f, (f2 + f4) * f);
-        this.b.lineTo(f * 35.75f, f5);
-        canvas.drawPath(this.b, this.a);
-    }
-
-    public final void b(int i, boolean z) {
-        ValueAnimator valueAnimator;
-        float f = i == 0 ? 1.0f : 0.0f;
-        final byte b = 0;
-        final byte b2 = 1;
-        if (i != 0) {
-            boolean z2 = i == 2;
-            boolean z3 = z && this.e < 0.5f;
-            if (this.c != z2 || ((valueAnimator = this.g) != null && valueAnimator.isRunning())) {
-                this.c = z2;
-                ValueAnimator valueAnimator2 = this.g;
-                if (valueAnimator2 != null) {
-                    valueAnimator2.cancel();
-                }
-                if (z3) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z2 ? 1.0f : 0.0f);
-                    this.g = ofFloat;
-                    ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: v45
-                        public final /* synthetic */ w45 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                        public final void onAnimationUpdate(ValueAnimator valueAnimator3) {
-                            byte b3 = b2;
-                            w45 w45Var = this.b;
-                            switch (b3) {
-                                case 0:
-                                    w45Var.e = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
-                                    w45Var.invalidateSelf();
-                                    break;
-                                default:
-                                    w45Var.d = ((Float) valueAnimator3.getAnimatedValue()).floatValue();
-                                    w45Var.invalidateSelf();
-                                    break;
-                            }
-                        }
-                    });
-                    this.g.setDuration(260L);
-                    this.g.setInterpolator(i83.h);
-                    this.g.start();
-                } else {
-                    this.d = z2 ? 1.0f : 0.0f;
-                    invalidateSelf();
-                }
-            }
-        }
-        ValueAnimator valueAnimator3 = this.f;
-        if (valueAnimator3 != null) {
-            valueAnimator3.cancel();
-        }
-        if (!z) {
-            this.e = f;
-            invalidateSelf();
-            return;
-        }
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.e, f);
-        this.f = ofFloat2;
-        ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: v45
-            public final /* synthetic */ w45 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator32) {
-                byte b3 = b;
-                w45 w45Var = this.b;
-                switch (b3) {
-                    case 0:
-                        w45Var.e = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
-                        w45Var.invalidateSelf();
-                        break;
-                    default:
-                        w45Var.d = ((Float) valueAnimator32.getAnimatedValue()).floatValue();
-                        w45Var.invalidateSelf();
-                        break;
-                }
-            }
-        });
-        this.f.setDuration(220L);
-        this.f.setInterpolator(i83.h);
-        this.f.start();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        float width = bounds.width() / 54.0f;
-        float f = this.e;
-        float f2 = this.d;
-        float f3 = ((1.0f - f) * f2) + f;
-        float z = nk4.z(1.0f, f2, 1.0f - f, f);
-        float f4 = 1.0f - f;
-        Paint paint = this.a;
-        int alpha = paint.getAlpha();
-        canvas.save();
-        canvas.translate(bounds.left, bounds.top);
-        if (f3 > 0.0f) {
-            paint.setAlpha(Math.round(alpha * f3));
-            a(canvas, width, cm.U1(15.5f, 27.0f, f4), -1.0f);
-        }
-        if (z > 0.0f) {
-            paint.setAlpha(Math.round(alpha * z));
-            a(canvas, width, cm.U1(38.5f, 27.0f, f4), 1.0f);
-        }
-        paint.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cm.M(14.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cm.M(14.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public w45(View view, n45 n45Var) {
+        this.a = view;
+        this.b = n45Var;
     }
 }

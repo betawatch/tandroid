@@ -1,15 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class v0d {
-    public final double a;
-    public final int b;
-    public final int c;
+public final /* synthetic */ class v0d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a1d b;
+    public final /* synthetic */ int c;
 
-    public v0d(int i, int i2, double d) {
-        this.a = d;
-        this.b = i;
-        this.c = i2;
+    public /* synthetic */ v0d(a1d a1dVar, int i, byte b) {
+        this.a = b;
+        this.b = a1dVar;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        a1d a1dVar = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new v0d(a1dVar, i, (byte) 2));
+                break;
+            case 1:
+                bm.g3(new v0d(a1dVar, i, (byte) 3));
+                break;
+            case 2:
+                a1dVar.c(i);
+                break;
+            default:
+                a1dVar.a(i);
+                break;
+        }
     }
 }

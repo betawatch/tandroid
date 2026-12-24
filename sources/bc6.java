@@ -1,36 +1,25 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bc6 implements ki8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nla b;
+public final class bc6 implements Parcelable {
+    public static final Parcelable.Creator<bc6> CREATOR = new m41((byte) 24);
+    public int a;
+    public int b;
+    public boolean c;
 
-    public /* synthetic */ bc6(nla nlaVar, byte b) {
-        this.a = b;
-        this.b = nlaVar;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // ki8
-    public final void c(int i) {
-        byte b = this.a;
-        nla nlaVar = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.G1;
-                if (i == 1) {
-                    nlaVar.run();
-                    break;
-                }
-                break;
-            default:
-                if (i == 1) {
-                    nlaVar.run();
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
     }
 }

@@ -1,32 +1,26 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class my4 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class my4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ny4 b;
+    public final /* synthetic */ py4 b;
 
-    public /* synthetic */ my4(ny4 ny4Var, byte b) {
+    public /* synthetic */ my4(py4 py4Var, byte b) {
         this.a = b;
-        this.b = ny4Var;
+        this.b = py4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ny4 ny4Var = this.b;
+        py4 py4Var = this.b;
         switch (b) {
             case 0:
-                v18.f(ny4Var.r.a).j(ny4Var.f);
-                ny4Var.requestLayout();
+                py4Var.dismiss();
                 break;
             default:
-                ny4Var.d = null;
-                ny4Var.a = null;
-                ny4Var.b = false;
+                py4Var.A0();
                 break;
         }
     }

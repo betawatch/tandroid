@@ -4,7 +4,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class s8 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
@@ -13,7 +13,7 @@ public final /* synthetic */ class s8 implements View.OnTouchListener {
     public final boolean onTouch(View view, MotionEvent motionEvent) {
         switch (this.a) {
             case 26:
-                float f = ChatActivityEnterView.j9;
+                int i = ChatActivityEnterView.V7;
             case 0:
             case 1:
             case 2:

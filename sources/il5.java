@@ -1,33 +1,102 @@
 // default package
 
-import android.graphics.RenderNode;
-import android.view.View;
-import android.view.ViewGroup;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class il5 extends el5 {
-    public final /* synthetic */ ll5 h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class il5 extends d03 implements og3 {
+    public final Handler c;
+    public final boolean d;
+    public final il5 e;
 
-    public il5(ll5 ll5Var) {
-        this.h = ll5Var;
-        this.e = -1;
+    public il5(Handler handler, boolean z) {
+        this.c = handler;
+        this.d = z;
+        this.e = z ? this : new il5(handler, true);
     }
 
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        dl5 dl5Var = new dl5(viewGroup.getContext());
-        dl5Var.setPadding(cm.M(22.0f), 0, cm.M(22.0f), 0);
-        cl5 cl5Var = new cl5(dl5Var);
-        ll5 ll5Var = this.h;
-        View view = ll5Var.a1;
-        RenderNode renderNode = ll5Var.Y0;
-        float f = ll5Var.Z0;
-        dl5 dl5Var2 = cl5Var.v;
-        dl5Var2.K = view;
-        dl5Var2.I = renderNode;
-        dl5Var2.J = f;
-        dl5Var2.setDelegate(ll5Var.c1);
-        return cl5Var;
+    @Override // og3
+    public final hs3 a(long j, p5c p5cVar, a03 a03Var) {
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
+        }
+        if (this.c.postDelayed(p5cVar, j)) {
+            return new hl5(this, p5cVar, (byte) 0);
+        }
+        g(a03Var, p5cVar);
+        return ew7.a;
+    }
+
+    @Override // og3
+    public final void b(long j, gc1 gc1Var) {
+        y4e y4eVar = new y4e(gc1Var, this, (byte) 5);
+        if (j > 4611686018427387903L) {
+            j = 4611686018427387903L;
+        }
+        if (this.c.postDelayed(y4eVar, j)) {
+            gc1Var.u(new c53(this, y4eVar, (byte) 3));
+        } else {
+            g(gc1Var.e, y4eVar);
+        }
+    }
+
+    @Override // d03
+    public final void d(a03 a03Var, Runnable runnable) {
+        if (this.c.post(runnable)) {
+            return;
+        }
+        g(a03Var, runnable);
+    }
+
+    @Override // d03
+    public final boolean e(a03 a03Var) {
+        return (this.d && ry5.a(Looper.myLooper(), this.c.getLooper())) ? false : true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof il5)) {
+            return false;
+        }
+        il5 il5Var = (il5) obj;
+        return il5Var.c == this.c && il5Var.d == this.d;
+    }
+
+    public final void g(a03 a03Var, Runnable runnable) {
+        CancellationException cancellationException = new CancellationException("The task was rejected, the handler underlying the dispatcher '" + this + "' was closed");
+        f26 f26Var = (f26) a03Var.get(nm5.c);
+        if (f26Var != null) {
+            f26Var.cancel(cancellationException);
+        }
+        if3 if3Var = es3.a;
+        he3.c.d(a03Var, runnable);
+    }
+
+    public final int hashCode() {
+        return System.identityHashCode(this.c) ^ (this.d ? 1231 : 1237);
+    }
+
+    @Override // d03
+    public final String toString() {
+        il5 il5Var;
+        String str;
+        if3 if3Var = es3.a;
+        il5 il5Var2 = kq6.a;
+        if (this == il5Var2) {
+            str = "Dispatchers.Main";
+        } else {
+            try {
+                il5Var = il5Var2.e;
+            } catch (UnsupportedOperationException unused) {
+                il5Var = null;
+            }
+            str = this == il5Var ? "Dispatchers.Main.immediate" : null;
+        }
+        if (str != null) {
+            return str;
+        }
+        String handler = this.c.toString();
+        return this.d ? ho4.o(handler, ".immediate") : handler;
     }
 }

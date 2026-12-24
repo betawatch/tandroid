@@ -1,108 +1,64 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class hq2 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public Object c;
-    public final /* synthetic */ ViewGroup d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class hq2 extends sz0 {
+    public final cj2 O1;
+    public jmc P1;
 
-    public hq2(iq2 iq2Var) {
-        this.a = (byte) 0;
-        this.d = iq2Var;
-        this.b = Pattern.compile("^[0-9a-fA-F]*$");
+    public hq2(Context context, TLRPC.Chat chat, Runnable runnable) {
+        super(2, 0, (k0c) null, context, false);
+        this.A1 = bm.M(30.0f);
+        bi9 bi9Var = this.j1;
+        int i = this.s0;
+        bi9Var.setPadding(i, 0, i, bm.M(130.0f) + bm.n);
+        this.j1.setClipToPadding(false);
+        l61 l61Var = new l61(this.H0, context, true);
+        l61Var.setText(wi6.M0(2131752564, null));
+        l61Var.e();
+        l61Var.f();
+        l61Var.setOnClickListener(new u81(this, (byte) 19));
+        boolean V = bf2.V(chat);
+        l61 l61Var2 = new l61(this.H0, context, true);
+        l61Var2.setText(wi6.M0(V ? 2131751880 : 2131751878, null));
+        l61Var2.f();
+        l61Var2.setOnClickListener(new cd1((Object) this, (Object) runnable, (byte) 23));
+        cj2 cj2Var = new cj2(context, (byte) 3);
+        TextView textView = (TextView) cj2Var.d;
+        TextView textView2 = (TextView) cj2Var.c;
+        this.O1 = cj2Var;
+        cj2Var.setPadding(bm.M(20.0f), 0, bm.M(20.0f), bm.M(17.0f));
+        ((mf0) cj2Var.b).g(chat, new ad0(chat));
+        textView2.setText(qi3.l(chat));
+        int i2 = p0c.A6;
+        r1c.X(textView2, i2, this.H0);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "* ");
+        spannableStringBuilder.setSpan(new gp2(R.drawable.mini_ephemeral_hidden_14, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) wi6.M0(V ? 2131751881 : 2131751879, null));
+        r1c.X(textView, i2, this.H0);
+        textView.setText(spannableStringBuilder);
+        this.b.addView(l61Var2, n6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(70.0f) + bm.n));
+        this.b.addView(l61Var, n6f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f) + bm.n));
+        this.P1.O(false);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00d4  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        long parseLong;
-        int i;
-        byte b = this.a;
-        ViewGroup viewGroup = this.d;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                iq2 iq2Var = (iq2) viewGroup;
-                jq2 jq2Var = iq2Var.f;
-                EditTextBoldCursor editTextBoldCursor = iq2Var.d;
-                if (!iq2Var.e && ((String) this.c) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.c).toString(), editable.toString())) {
-                    String obj2 = editable.toString();
-                    if (obj2.length() > 8) {
-                        editTextBoldCursor.setText(obj2.substring(2, 8).toUpperCase());
-                        editTextBoldCursor.setSelection(8);
-                        break;
-                    } else if (((Pattern) obj).matcher(editable).find()) {
-                        int length = obj2.length();
-                        if (length != 3) {
-                            if (length == 6) {
-                                i = ((int) Long.parseLong(obj2, 16)) - 16777216;
-                            } else if (length != 8) {
-                                i = jq2Var.o1;
-                            } else {
-                                parseLong = Long.parseLong(obj2, 16);
-                            }
-                            if (i == jq2Var.o1) {
-                                jq2Var.y0(i, 5);
-                                break;
-                            }
-                        } else {
-                            parseLong = Long.parseLong("FF" + obj2.charAt(0) + obj2.charAt(0) + obj2.charAt(1) + obj2.charAt(1) + obj2.charAt(2) + obj2.charAt(2), 16);
-                        }
-                        i = (int) parseLong;
-                        if (i == jq2Var.o1) {
-                        }
-                    }
-                }
-                break;
-            default:
-                ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
-                ((o27) this.c).run();
-                ((bo3) viewGroup).scrollTo(0, 0);
-                break;
-        }
+    @Override // sz0
+    public final ai9 C0(bi9 bi9Var) {
+        jmc jmcVar = new jmc(this.j1, getContext(), this.a, 0, true, new ka2(this, (byte) 8), this.H0);
+        this.P1 = jmcVar;
+        jmcVar.r = false;
+        return jmcVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                this.c = charSequence.toString();
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    public hq2(ImageView imageView, o27 o27Var, bo3 bo3Var) {
-        this.a = (byte) 1;
-        this.b = imageView;
-        this.c = o27Var;
-        this.d = bo3Var;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // sz0
+    public final CharSequence F0() {
+        return null;
     }
 }

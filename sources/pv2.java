@@ -1,13 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class pv2 extends rv2 {
-    public boolean d;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public final qv2 u(fw2 fw2Var) {
-        qv2 qv2Var = new qv2(this.a, s(), this.d);
-        q(fw2Var, qv2Var);
-        return qv2Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pv2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+
+    public /* synthetic */ pv2(boolean z, int i, int i2) {
+        this.a = (byte) 1;
+        this.b = z;
+        this.c = i;
+        this.d = i2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.lambda$onPremiumFloodWait$24(this.c, this.b, this.d);
+                break;
+            case 1:
+                ConnectionsManager.lambda$onPremiumFloodWait$23(this.b, this.c, this.d);
+                break;
+            default:
+                ConnectionsManager.lambda$onRequestNewServerIpAndPort$17(this.c, this.b, this.d);
+                break;
+        }
+    }
+
+    public /* synthetic */ pv2(int i, boolean z, int i2, byte b) {
+        this.a = b;
+        this.c = i;
+        this.b = z;
+        this.d = i2;
     }
 }

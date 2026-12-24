@@ -1,85 +1,58 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class j8a {
-    public static final Pattern c = Pattern.compile("[0-9]+");
-    public int a;
-    public ArrayList b;
+public final /* synthetic */ class j8a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q8a b;
+    public final /* synthetic */ long c;
 
-    public final String a(String str, String str2, String str3, boolean z) {
-        int length = str.length();
-        int i = this.a;
-        if (length < i) {
-            return null;
-        }
-        int i2 = 0;
-        Matcher matcher = c.matcher(str.substring(0, i));
-        int parseInt = matcher.find() ? Integer.parseInt(matcher.group(0)) : 0;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            pm8 pm8Var = (pm8) obj;
-            if (parseInt >= pm8Var.a && parseInt <= pm8Var.b && str.length() <= pm8Var.c) {
-                if (z) {
-                    int i4 = pm8Var.d;
-                    if (((i4 & 3) == 0 && str3 == null && str2 == null) || ((str3 != null && (i4 & 1) != 0) || (str2 != null && (i4 & 2) != 0))) {
-                        return pm8Var.a(str, str2, str3);
-                    }
-                } else if (str3 == null) {
-                    if (str2 == null) {
-                        return pm8Var.a(str, str2, str3);
-                    }
-                    if (str2 != null && (pm8Var.d & 2) != 0) {
-                        return pm8Var.a(str, str2, str3);
-                    }
-                } else {
-                    if ((pm8Var.d & 1) != 0) {
-                        return pm8Var.a(str, str2, str3);
-                    }
-                    if (str2 != null) {
-                        return pm8Var.a(str, str2, str3);
-                    }
-                    continue;
+    public /* synthetic */ j8a(q8a q8aVar, long j, byte b) {
+        this.a = b;
+        this.b = q8aVar;
+        this.c = j;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 2;
+        long j = this.c;
+        byte b3 = 1;
+        q8a q8aVar = this.b;
+        switch (b) {
+            case 0:
+                kp6 kp6Var = q8aVar.getMessagesController().T;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) kp6Var.f(j2);
+                if (dialog != null) {
+                    dialog.unread_count = 0;
+                    q8aVar.getMessagesController().U.l(dialog.id);
                 }
-            }
+                q8aVar.getMessagesStorage().a.b(new j8a(q8aVar, j2, b3));
+                en7 messagesStorage = q8aVar.getMessagesStorage();
+                messagesStorage.a.b(new gl7(messagesStorage, 1, j2, (byte) 0));
+                q8aVar.getNotificationCenter().k(3, new Object[0]);
+                q8aVar.getNotificationCenter().k(44, Long.valueOf(j2), Boolean.FALSE, null);
+                break;
+            case 1:
+                bm.g3(new j8a(q8aVar, j, b2));
+                break;
+            case 2:
+                vy7 notificationsController = q8aVar.getNotificationsController();
+                long j3 = this.c;
+                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j3, 0);
+                q8aVar.getNotificationsController().J(longSparseIntArray);
+                break;
+            default:
+                q8aVar.getMessagesController().V(0, j, false);
+                break;
         }
-        if (z) {
-            return null;
-        }
-        if (str2 != null) {
-            ArrayList arrayList2 = this.b;
-            int size2 = arrayList2.size();
-            while (i2 < size2) {
-                Object obj2 = arrayList2.get(i2);
-                i2++;
-                pm8 pm8Var2 = (pm8) obj2;
-                if (parseInt >= pm8Var2.a && parseInt <= pm8Var2.b && str.length() <= pm8Var2.c && (str3 == null || (pm8Var2.d & 1) != 0)) {
-                    return pm8Var2.a(str, str2, str3);
-                }
-            }
-            return null;
-        }
-        if (str3 == null) {
-            return null;
-        }
-        ArrayList arrayList3 = this.b;
-        int size3 = arrayList3.size();
-        while (i2 < size3) {
-            Object obj3 = arrayList3.get(i2);
-            i2++;
-            pm8 pm8Var3 = (pm8) obj3;
-            if (parseInt >= pm8Var3.a && parseInt <= pm8Var3.b && str.length() <= pm8Var3.c && (str2 == null || (pm8Var3.d & 2) != 0)) {
-                return pm8Var3.a(str, str2, str3);
-            }
-        }
-        return null;
     }
 }

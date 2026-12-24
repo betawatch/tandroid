@@ -1,11 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class s35 extends Exception {
-    public static final /* synthetic */ int a = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class s35 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u35 b;
+    public final /* synthetic */ boolean c;
 
-    public s35(CharSequence charSequence, String str) {
-        super(charSequence != null ? charSequence.toString() : null);
+    public /* synthetic */ s35(u35 u35Var, boolean z, byte b) {
+        this.a = b;
+        this.b = u35Var;
+        this.c = z;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        u35 u35Var = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    u35Var.H.setVisibility(8);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    u35Var.w.setVisibility(8);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,39 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
+import java.util.AbstractList;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class mv6 extends xf0 {
-    public final /* synthetic */ f6c K;
-    public final /* synthetic */ ov6 L;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class mv6 {
+    public final int a;
+    public final boolean b;
+    public final String c;
+    public final xv6 d;
+    public final AbstractList e;
+    public final px4 f;
+    public final en4 g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mv6(ov6 ov6Var, Context context, f6c f6cVar) {
-        super(context);
-        this.L = ov6Var;
-        this.K = f6cVar;
+    public mv6(px4 px4Var, en4 en4Var) {
+        this.a = px4Var.b;
+        this.c = px4Var.c;
+        this.b = px4Var.a == 2;
+        sx4 sx4Var = px4Var.d;
+        this.d = sx4Var != null ? en4Var.I(sx4Var) : null;
+        this.e = new jy4(px4Var.e, en4Var);
+        this.f = px4Var;
+        this.g = en4Var;
     }
 
-    @Override // xf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        ov6 ov6Var = this.L;
-        job jobVar = ov6Var.R;
-        if (ov6Var.r == null) {
-            super.onDraw(canvas);
-            return;
-        }
-        float M = cm.M(1.0f);
-        jobVar.F.set(M, M, getMeasuredWidth() - r2, getMeasuredHeight() - r2);
-        jobVar.a = false;
-        jobVar.b = false;
-        jobVar.v = true;
-        jobVar.o = false;
-        jobVar.J = this.K;
-        TL_stories.StoryItem storyItem = ov6Var.r;
-        jobVar.d = storyItem;
-        mob.h(storyItem.dialogId, canvas, this.a, jobVar);
+    public mv6() {
+        this.a = -1;
+        this.c = null;
+        this.d = null;
+        this.e = new ArrayList();
+        this.f = null;
+        this.g = null;
     }
 }

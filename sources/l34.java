@@ -1,81 +1,39 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class l34 {
-    public static final ThreadLocal d = new ThreadLocal();
-    public final int a;
-    public final zpa b;
-    public volatile byte c = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class l34 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ n54 c;
 
-    public l34(zpa zpaVar, int i) {
-        this.b = zpaVar;
-        this.a = i;
+    public /* synthetic */ l34(n54 n54Var, boolean z, byte b) {
+        this.a = b;
+        this.c = n54Var;
+        this.b = z;
     }
 
-    public final int a(int i) {
-        hs7 b = b();
-        int a = b.a(16);
-        if (a == 0) {
-            return 0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        n54 n54Var = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                if (!z) {
+                    n54Var.y.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                if (!z) {
+                    n54Var.E.setVisibility(4);
+                    break;
+                }
+                break;
         }
-        ByteBuffer byteBuffer = b.b;
-        int i2 = a + b.a;
-        return byteBuffer.getInt(byteBuffer.getInt(i2) + i2 + 4 + (i << 2));
-    }
-
-    public final hs7 b() {
-        ThreadLocal threadLocal = d;
-        hs7 hs7Var = (hs7) threadLocal.get();
-        if (hs7Var == null) {
-            hs7Var = new hs7();
-            threadLocal.set(hs7Var);
-        }
-        is7 is7Var = (is7) this.b.b;
-        int a = is7Var.a(6);
-        if (a != 0) {
-            int i = a + is7Var.a;
-            int i2 = is7Var.b.getInt(i) + i + 4 + (this.a << 2);
-            int i3 = is7Var.b.getInt(i2) + i2;
-            ByteBuffer byteBuffer = is7Var.b;
-            hs7Var.b = byteBuffer;
-            if (byteBuffer != null) {
-                hs7Var.a = i3;
-                int i4 = i3 - byteBuffer.getInt(i3);
-                hs7Var.c = i4;
-                hs7Var.d = hs7Var.b.getShort(i4);
-                return hs7Var;
-            }
-            hs7Var.a = 0;
-            hs7Var.c = 0;
-            hs7Var.d = 0;
-        }
-        return hs7Var;
-    }
-
-    public final String toString() {
-        int i;
-        StringBuilder sb = new StringBuilder();
-        sb.append(super.toString());
-        sb.append(", id:");
-        hs7 b = b();
-        int a = b.a(4);
-        sb.append(Integer.toHexString(a != 0 ? b.b.getInt(a + b.a) : 0));
-        sb.append(", codepoints:");
-        hs7 b2 = b();
-        int a2 = b2.a(16);
-        if (a2 != 0) {
-            int i2 = a2 + b2.a;
-            i = b2.b.getInt(b2.b.getInt(i2) + i2);
-        } else {
-            i = 0;
-        }
-        for (int i3 = 0; i3 < i; i3++) {
-            sb.append(Integer.toHexString(a(i3)));
-            sb.append(" ");
-        }
-        return sb.toString();
     }
 }

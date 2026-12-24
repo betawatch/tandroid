@@ -1,24 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class dta extends w03 {
-    public /* synthetic */ Object a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dta implements Runnable {
+    public final /* synthetic */ byte a;
     public final /* synthetic */ eta b;
-    public int c;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dta(eta etaVar, w03 w03Var) {
-        super(w03Var);
+    public /* synthetic */ dta(eta etaVar, String str, byte b) {
+        this.a = b;
         this.b = etaVar;
+        this.c = str;
     }
 
-    @Override // jh0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.c(null, this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                eta etaVar = this.b;
+                String str = this.c;
+                etaVar.getClass();
+                bm.g3(new dta(etaVar, str, b));
+                break;
+            default:
+                eta etaVar2 = this.b;
+                String str2 = this.c;
+                ArrayList arrayList = null;
+                etaVar2.f = null;
+                if (!bf2.T(etaVar2.n) && etaVar2.s.T0 != null) {
+                    arrayList = new ArrayList(etaVar2.s.T0.participants.participants);
+                }
+                etaVar2.r = 2;
+                if (arrayList != null) {
+                    Utilities.g.b(new dra(etaVar2, str2, arrayList, (byte) 2));
+                } else {
+                    etaVar2.r = 1;
+                }
+                etaVar2.e.g(str2, false, false, true, false, bf2.T(etaVar2.n) ? etaVar2.n.id : 0L, false, 2, 1);
+                break;
+        }
     }
 }

@@ -1,32 +1,66 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g7d implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h7d b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class g7d extends LinearLayout implements h0c {
+    public final k0c a;
+    public final TextView b;
+    public final TextView c;
+    public final ImageView d;
 
-    public /* synthetic */ g7d(h7d h7dVar, byte b) {
-        this.a = b;
-        this.b = h7dVar;
+    public g7d(Context context, k0c k0cVar) {
+        super(context);
+        setOrientation(0);
+        this.a = k0cVar;
+        setPadding(bm.M(20.0f), 0, bm.M(13.0f), 0);
+        LinearLayout i = nu9.i(context, 1);
+        i.setPadding(0, bm.M(10.0f), 0, bm.M(10.0f));
+        addView(i, n6f.q(0, -2, 1.0f, 19, 0, 0, 0, 0));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(bm.r1("fonts/rmono.ttf"));
+        TextView j = nu9.j(i, textView, n6f.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.c = j;
+        j.setTextSize(1, 14.0f);
+        i.addView(j, n6f.t(-1, -2, 55, 0, 0, 0, 0));
+        ImageView imageView = new ImageView(context);
+        this.d = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.attach_arrow_right);
+        addView(imageView, n6f.t(21, 21, 21, 9, 0, 0, 0));
+        updateColors();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        h7d h7dVar = this.b;
-        switch (b) {
-            case 0:
-                h7dVar.getClass();
-                h7dVar.U = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h7dVar.a(h7dVar.V, h7dVar.W);
-                break;
-            default:
-                h7dVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                h7dVar.invalidate();
-                break;
-        }
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.A6));
+        hashSet.add(Integer.valueOf(p0c.t6));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        int i = p0c.A6;
+        k0c k0cVar = this.a;
+        this.b.setTextColor(p0c.u0(i, k0cVar));
+        int i2 = p0c.t6;
+        this.c.setTextColor(p0c.u0(i2, k0cVar));
+        this.d.setColorFilter(new PorterDuffColorFilter(p0c.u0(i2, k0cVar), PorterDuff.Mode.SRC_IN));
     }
 }

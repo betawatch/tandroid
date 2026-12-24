@@ -1,45 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.e;
+import android.view.DisplayCutout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fs3 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ns3 b;
+public final class fs3 {
+    public final DisplayCutout a;
 
-    public /* synthetic */ fs3(ns3 ns3Var, byte b) {
-        this.a = b;
-        this.b = ns3Var;
+    public fs3(DisplayCutout displayCutout) {
+        this.a = displayCutout;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ns3 ns3Var = this.b;
-        switch (b) {
-            case 0:
-                e eVar = ns3Var.f;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ChatActivityEnterView chatActivityEnterView = eVar.a;
-                chatActivityEnterView.D1 = floatValue;
-                chatActivityEnterView.y2();
-                break;
-            case 1:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ns3Var.f0 = floatValue2;
-                ns3Var.f.e(floatValue2);
-                break;
-            default:
-                ns3Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rv1 rv1Var = ns3Var.I0;
-                if (rv1Var != null && !rv1Var.g0()) {
-                    ns3Var.I0.e0();
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || fs3.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((fs3) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "DisplayCutoutCompat{" + this.a + "}";
     }
 }

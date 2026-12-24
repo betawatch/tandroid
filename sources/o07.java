@@ -1,40 +1,67 @@
 // default package
 
-import java.util.ArrayList;
+import android.net.Uri;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class o07 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p07 b;
+public class o07 {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final Uri a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
 
-    public /* synthetic */ o07(p07 p07Var, byte b) {
-        this.a = b;
-        this.b = p07Var;
+    static {
+        String str = spc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        p07 p07Var = this.b;
-        switch (b) {
-            case 0:
-                p07Var.d();
-                cm.f3(new o07(p07Var, (byte) 1));
-                break;
-            default:
-                p07Var.X = false;
-                p07Var.Y = false;
-                p07Var.Z = null;
-                ArrayList arrayList = p07Var.a0;
-                p07Var.a0 = null;
-                if (arrayList != null) {
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((Runnable) arrayList.get(i)).run();
-                    }
-                    break;
-                }
-                break;
+    public o07(n07 n07Var) {
+        this.a = n07Var.a;
+        this.b = n07Var.b;
+        this.c = n07Var.c;
+        this.d = n07Var.d;
+        this.e = n07Var.e;
+        this.f = n07Var.f;
+        this.g = n07Var.g;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof o07)) {
+            return false;
+        }
+        o07 o07Var = (o07) obj;
+        return this.a.equals(o07Var.a) && Objects.equals(this.b, o07Var.b) && Objects.equals(this.c, o07Var.c) && this.d == o07Var.d && this.e == o07Var.e && Objects.equals(this.f, o07Var.f) && Objects.equals(this.g, o07Var.g);
+    }
+
+    public final int hashCode() {
+        int hashCode = this.a.hashCode() * 31;
+        String str = this.b;
+        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
+        String str2 = this.c;
+        int hashCode3 = (((((hashCode2 + (str2 == null ? 0 : str2.hashCode())) * 31) + this.d) * 31) + this.e) * 31;
+        String str3 = this.f;
+        int hashCode4 = (hashCode3 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.g;
+        return hashCode4 + (str4 != null ? str4.hashCode() : 0);
     }
 }

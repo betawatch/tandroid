@@ -1,128 +1,79 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class dpa implements ny {
-    public final long a;
-    public final boolean b;
-    public final boolean c;
-    public final ew4 d;
-    public final ew4 e;
-    public boolean f;
-    public boolean g;
-    public final /* synthetic */ fpa h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class dpa extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ tpa c;
 
-    public dpa(fpa fpaVar, long j) {
-        this.h = fpaVar;
-        this.a = j;
-        boolean z = fpaVar.y || fpaVar.b.contains(1);
+    public /* synthetic */ dpa(tpa tpaVar, boolean z, byte b) {
+        this.a = b;
+        this.c = tpaVar;
         this.b = z;
-        boolean z2 = fpaVar.z || fpaVar.b.contains(2);
-        this.c = z2;
-        nif.q(z || z2);
-        dw4 dw4Var = new dw4();
-        dw4Var.s = ns7.n("audio/raw");
-        this.d = new ew4(dw4Var);
-        dw4 dw4Var2 = new dw4();
-        dw4Var2.s = ns7.n("audio/raw");
-        dw4Var2.O = 44100;
-        dw4Var2.M = 2;
-        dw4Var2.P = 2;
-        this.e = new ew4(dw4Var2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x006c A[Catch: RuntimeException -> 0x007a, td4 -> 0x0085, TRY_LEAVE, TryCatch #2 {RuntimeException -> 0x007a, td4 -> 0x0085, blocks: (B:34:0x0026, B:37:0x0030, B:39:0x003a, B:41:0x0040, B:42:0x004b, B:17:0x004f, B:19:0x0057, B:21:0x006c), top: B:33:0x0026 }] */
-    /* JADX WARN: Removed duplicated region for block: B:31:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a() {
-        boolean z = false;
-        boolean z2 = true;
-        boolean z3 = this.b && !this.f;
-        boolean z4 = this.c && !this.g;
-        nif.q(z3 || z4);
-        fpa fpaVar = this.h;
-        if (z3) {
-            try {
-                epa d = fpaVar.d(this.e);
-                if (d == null) {
-                    z = true;
-                } else {
-                    fpa fpaVar2 = d.d;
-                    if (fpaVar2.k.decrementAndGet() == 0 && !fpaVar2.j()) {
-                        fpaVar2.f.f(new cla(d, (byte) 7));
-                    }
-                    this.f = true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        tpa tpaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = tpaVar.K1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    animatorSetArr[0] = null;
+                    break;
                 }
-            } catch (RuntimeException e) {
-                fpaVar.a(td4.a(1000, e));
-                return;
-            } catch (td4 e2) {
-                fpaVar.a(e2);
-                return;
-            }
-        }
-        if (z4) {
-            if (fpaVar.d(fpa.B) != null) {
-                Bitmap createBitmap = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888);
-                createBitmap.eraseColor(-16777216);
-                fpaVar.i(createBitmap);
-                this.g = true;
-            }
-            if (z2) {
-                return;
-            }
-            fpaVar.f.g(new cla(this, (byte) 6), 10L);
-            return;
-        }
-        z2 = z;
-        if (z2) {
+                break;
+            default:
+                if (animator.equals(tpaVar.u1)) {
+                    tpaVar.u1 = null;
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // ny
-    public final int b(z40 z40Var) {
-        boolean z = this.b && !this.f;
-        boolean z2 = this.c && !this.g;
-        if (z) {
-            if (z2) {
-                z40Var.a = 0;
-                return 2;
-            }
-        } else if (!z2) {
-            z40Var.a = 99;
-            return 2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        tpa tpaVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet[] animatorSetArr = tpaVar.K1;
+                AnimatorSet animatorSet = animatorSetArr[0];
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        tpaVar.J1[0].setVisibility(4);
+                    }
+                    animatorSetArr[0] = null;
+                    break;
+                }
+                break;
+            default:
+                FrameLayout frameLayout = tpaVar.m1;
+                if (animator.equals(tpaVar.u1)) {
+                    if (!z) {
+                        tpaVar.i1.setVisibility(4);
+                        FrameLayout frameLayout2 = tpaVar.T1;
+                        if (frameLayout2 != null && frameLayout == null) {
+                            frameLayout2.setVisibility(4);
+                        }
+                        tpaVar.l1.setVisibility(4);
+                    } else if (frameLayout != null) {
+                        frameLayout.setVisibility(4);
+                    }
+                    tpaVar.u1 = null;
+                    break;
+                }
+                break;
         }
-        z40Var.a = 50;
-        return 2;
-    }
-
-    @Override // ny
-    public final yz5 e() {
-        return mp9.h;
-    }
-
-    @Override // ny
-    public final void start() {
-        long j = this.a;
-        fpa fpaVar = this.h;
-        fpaVar.f(j);
-        boolean z = this.c;
-        boolean z2 = this.b;
-        fpaVar.c((z2 && z) ? 2 : 1);
-        if (z2) {
-            fpaVar.g(2, this.d);
-        }
-        if (z) {
-            fpaVar.g(2, fpa.B);
-        }
-        a();
-    }
-
-    @Override // ny
-    public final void release() {
     }
 }

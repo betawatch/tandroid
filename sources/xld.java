@@ -1,116 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import android.content.ActivityNotFoundException;
+import android.content.DialogInterface;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import com.google.android.gms.common.api.GoogleApiActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class xld {
-    public long A;
-    public boolean B;
-    public boolean C;
-    public int D;
-    public int E;
-    public int F;
-    public int G;
-    public double H;
-    public double I;
-    public double J;
-    public long K;
-    public boolean L;
-    public int M;
-    public boolean N;
-    public final Runnable O;
-    public final String a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
-    public final boolean i;
-    public final boolean j;
-    public final boolean k;
-    public final long l;
-    public final String m;
-    public final long n;
-    public final boolean o;
-    public ot0 p;
-    public String q;
-    public String r;
-    public long s;
-    public TLRPC.TL_messageMediaWidget t;
-    public String u;
-    public hmd v;
-    public j2a w;
-    public final ArrayList x;
-    public j2a y;
-    public int z;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class xld implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Intent b;
+    public final /* synthetic */ Object c;
 
-    public xld(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
-        this.x = new ArrayList();
-        this.O = new m6d(this, (byte) 25);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-        this.n = j2;
-        this.e = Math.max(0, tL_messageMediaWidget.width);
-        this.f = Math.max(0, tL_messageMediaWidget.height);
-        this.g = tL_messageMediaWidget.payload;
-        this.k = z;
-        boolean z2 = !z && tL_messageMediaWidget.is_copy;
-        this.h = z2;
-        this.i = !z && tL_messageMediaWidget.can_query && i2 > 0;
-        this.j = !z && tL_messageMediaWidget.background_query && i2 > 0;
-        this.l = tL_messageMediaWidget.widget_id;
-        String str2 = null;
-        if (!z && !z2) {
-            if (gl3.D(j)) {
-                str2 = "private";
-            } else {
-                TLRPC.Chat M0 = ep7.s1(i).M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    str2 = !dg2.T(M0) ? "group" : M0.megagroup ? "supergroup" : "channel";
+    public /* synthetic */ xld(Intent intent, Object obj, byte b) {
+        this.a = b;
+        this.b = intent;
+        this.c = obj;
+    }
+
+    public final void a() {
+        byte b = this.a;
+        Object obj = this.c;
+        Intent intent = this.b;
+        switch (b) {
+            case 0:
+                if (intent != null) {
+                    ((GoogleApiActivity) obj).startActivityForResult(intent, 2);
+                    break;
                 }
-            }
+                break;
+            default:
+                if (intent != null) {
+                    ((ka6) obj).startActivityForResult(intent, 2);
+                    break;
+                }
+                break;
         }
-        this.m = str2;
-        this.t = tL_messageMediaWidget;
-        this.q = amd.D(tL_messageMediaWidget.chat_data);
-        this.r = amd.D(tL_messageMediaWidget.public_data);
-        this.s = tL_messageMediaWidget.public_data_hash;
-        this.o = false;
     }
 
-    public final String a() {
-        long j = this.c;
-        return amd.C(this.b, this.d, j);
-    }
-
-    public xld(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        this.x = new ArrayList();
-        this.O = new m6d(this, (byte) 25);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = 0;
-        this.n = j;
-        this.e = 0;
-        this.f = 0;
-        this.g = tL_botProfileWidget.payload;
-        this.k = false;
-        this.h = false;
-        this.i = tL_botProfileWidget.can_query;
-        this.j = tL_botProfileWidget.background_query;
-        this.l = 0L;
-        this.m = null;
-        this.t = null;
-        this.q = amd.D(tL_botProfileWidget.chat_data);
-        this.r = amd.D(tL_botProfileWidget.public_data);
-        this.s = tL_botProfileWidget.public_data_hash;
-        this.o = true;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        try {
+            try {
+                a();
+            } catch (ActivityNotFoundException e) {
+                Log.e("DialogRedirect", true == Build.FINGERPRINT.contains("generic") ? "Failed to start resolution intent. This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store." : "Failed to start resolution intent.", e);
+            }
+        } finally {
+            dialogInterface.dismiss();
+        }
     }
 }

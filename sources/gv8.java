@@ -1,25 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class gv8 implements y0d {
-    public final /* synthetic */ lv8 a;
+import android.content.Context;
+import android.widget.Scroller;
 
-    public gv8(lv8 lv8Var) {
-        this.a = lv8Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class gv8 extends Scroller {
+    public final /* synthetic */ hv8 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gv8(hv8 hv8Var, Context context) {
+        super(context);
+        this.a = hv8Var;
     }
 
-    @Override // y0d
-    public final void a(long j) {
-        dzc dzcVar = this.a.p;
-        dzcVar.getClass();
-        dzcVar.k(j);
-    }
-
-    @Override // y0d
-    public final void b() {
-        dzc dzcVar = this.a.p;
-        dzcVar.getClass();
-        dzcVar.k(-2L);
+    @Override // android.widget.Scroller
+    public final void startScroll(int i, int i2, int i3, int i4, int i5) {
+        super.startScroll(i, i2, i3, i4, i5 * (this.a.y0 ? 3 : 1));
     }
 }

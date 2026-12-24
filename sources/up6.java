@@ -1,156 +1,110 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class up6 extends ca4 {
-    public TL_stories.MediaArea A0;
-    public final mp6 v0;
-    public boolean w0;
-    public int x0;
-    public int y0;
-    public TLRPC.MessageMedia z0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class up6 {
+    public final byte a;
+    public final gm3 b;
+    public final mo7 c;
+    public int d;
+    public int e;
+    public int f;
 
-    public up6(Context context, PointF pointF, int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea, float f, int i2) {
-        super(context, pointF);
-        mp6 mp6Var = new mp6(context, f);
-        this.v0 = mp6Var;
-        mp6Var.setMaxWidth(i2);
-        r(i, messageMedia, mediaArea);
-        mp6Var.e(0, this.x0);
-        addView(mp6Var, zdf.e(-2, -2, 51));
-        setClipChildren(false);
-        setClipToPadding(false);
-        k();
-    }
-
-    public static String q(double d) {
-        double abs = Math.abs(d);
-        double floor = Math.floor(abs);
-        String h = cyb.h(new StringBuilder(""), (int) floor, "°");
-        double floor2 = Math.floor((abs - floor) * 60.0d);
-        StringBuilder sb = new StringBuilder(h);
-        sb.append(floor2 <= 0.0d ? "0" : "");
-        sb.append(floor2 < 10.0d ? "0" : "");
-        String h2 = cyb.h(sb, (int) floor2, "'");
-        double floor3 = Math.floor(Math.floor(floor2) * 60.0d);
-        StringBuilder sb2 = new StringBuilder(h2);
-        sb2.append(floor3 <= 0.0d ? "0" : "");
-        sb2.append(floor3 < 10.0d ? "0" : "");
-        return cyb.h(sb2, (int) floor3, "\"");
-    }
-
-    @Override // ca4
-    public final ba4 a() {
-        return new tp6(this, getContext());
-    }
-
-    public int getColor() {
-        return this.x0;
-    }
-
-    @Override // ca4
-    public float getMaxScale() {
-        return 1.5f;
-    }
-
-    @Override // ca4
-    public yl9 getSelectionBounds() {
-        ViewGroup viewGroup = (ViewGroup) getParent();
-        if (viewGroup == null) {
-            return new yl9();
+    /* JADX WARN: Multi-variable type inference failed */
+    public up6(int i) {
+        this.a = i;
+        if (i <= 0) {
+            vi6.i("maxSize <= 0");
+            throw null;
         }
-        float scaleX = viewGroup.getScaleX();
-        float M = (cm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
-        float M2 = (cm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
-        float v = le9.v(M, 2.0f, getPositionX(), scaleX);
-        return new yl9(v, le9.v(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + v) - v, M2 * scaleX);
+        this.b = new gm3((byte) 17);
+        this.c = new mo7((byte) 21);
     }
 
-    @Override // ca4
-    public float getStickyPaddingBottom() {
-        return this.v0.N;
+    public final Object a(Object obj) {
+        synchronized (this.c) {
+            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
+            if (obj2 != null) {
+                this.e++;
+                return obj2;
+            }
+            this.f++;
+            return null;
+        }
     }
 
-    @Override // ca4
-    public float getStickyPaddingLeft() {
-        return this.v0.M;
+    public final Object b(Object obj, Object obj2) {
+        Object put;
+        synchronized (this.c) {
+            this.d++;
+            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
+            if (put != null) {
+                this.d--;
+            }
+        }
+        c(this.a);
+        return put;
     }
 
-    @Override // ca4
-    public float getStickyPaddingRight() {
-        return this.v0.M;
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0083, code lost:
+    
+        throw new java.lang.IllegalStateException("LruCache.sizeOf() is reporting inconsistent results!");
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i) {
+        while (true) {
+            synchronized (this.c) {
+                if (this.d < 0 || (((LinkedHashMap) this.b.b).isEmpty() && this.d != 0)) {
+                    break;
+                }
+                if (this.d <= i || ((LinkedHashMap) this.b.b).isEmpty()) {
+                    break;
+                }
+                Set entrySet = ((LinkedHashMap) this.b.b).entrySet();
+                entrySet.getClass();
+                Object obj = null;
+                if (entrySet instanceof List) {
+                    List list = (List) entrySet;
+                    if (!list.isEmpty()) {
+                        obj = list.get(0);
+                    }
+                } else {
+                    Iterator it = entrySet.iterator();
+                    if (it.hasNext()) {
+                        obj = it.next();
+                    }
+                }
+                Map.Entry entry = (Map.Entry) obj;
+                if (entry == null) {
+                    return;
+                }
+                Object key = entry.getKey();
+                Object value = entry.getValue();
+                gm3 gm3Var = this.b;
+                key.getClass();
+                ((LinkedHashMap) gm3Var.b).remove(key);
+                int i2 = this.d;
+                value.getClass();
+                this.d = i2 - 1;
+            }
+        }
     }
 
-    @Override // ca4
-    public float getStickyPaddingTop() {
-        return this.v0.N;
-    }
-
-    public int getType() {
-        return this.y0;
-    }
-
-    public int getTypesCount() {
-        return this.v0.getTypesCount() - (!this.w0 ? 1 : 0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        k();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        k();
-    }
-
-    public final void r(int i, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+    public final String toString() {
         String str;
-        this.z0 = messageMedia;
-        this.A0 = mediaArea;
-        String str2 = null;
-        if (messageMedia instanceof TLRPC.TL_messageMediaGeo) {
-            TLRPC.GeoPoint geoPoint = messageMedia.geo;
-            double d = geoPoint.lat;
-            double d2 = geoPoint._long;
-            StringBuilder sb = new StringBuilder(q(d));
-            sb.append(d > 0.0d ? "N" : "S");
-            sb.append(" ");
-            sb.append(q(d2));
-            sb.append(d2 > 0.0d ? "E" : "W");
-            str = sb.toString();
-        } else if (messageMedia instanceof TLRPC.TL_messageMediaVenue) {
-            String upperCase = messageMedia.title.toUpperCase();
-            str2 = ((TLRPC.TL_messageMediaVenue) messageMedia).emoji;
-            str = upperCase;
-        } else {
-            str = "";
+        synchronized (this.c) {
+            int i = this.e;
+            int i2 = this.f + i;
+            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + (i2 != 0 ? (i * 100) / i2 : 0) + "%]";
         }
-        mp6 mp6Var = this.v0;
-        mp6Var.d(i, str2);
-        mp6Var.setText(str);
-        m();
-    }
-
-    public void setColor(int i) {
-        this.w0 = true;
-        this.x0 = i;
-    }
-
-    public void setMaxWidth(int i) {
-        this.v0.setMaxWidth(i);
-    }
-
-    public void setType(int i) {
-        this.y0 = i;
-        this.v0.e(i, this.x0);
+        return str;
     }
 }

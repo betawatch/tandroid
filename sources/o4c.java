@@ -1,31 +1,42 @@
 // default package
 
-import android.graphics.Path;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class o4c implements t3a {
+    public final t3a a;
+    public final long b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public class o4c extends Path {
-    public float a;
-
-    private o4c() {
-        this.a = 0.0f;
+    public o4c(t3a t3aVar, long j) {
+        this.a = t3aVar;
+        this.b = j;
     }
 
-    @Override // android.graphics.Path
-    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
-        super.addRect(f, f2, f3, f4, direction);
-        if (f4 > this.a) {
-            this.a = f4;
+    @Override // t3a
+    public final int a() {
+        return this.a.a();
+    }
+
+    @Override // t3a
+    public final void f() {
+        this.a.f();
+    }
+
+    @Override // t3a
+    public final boolean j() {
+        return this.a.j();
+    }
+
+    @Override // t3a
+    public final int o(long j) {
+        return this.a.o(j - this.b);
+    }
+
+    @Override // t3a
+    public final int r(fn4 fn4Var, ic3 ic3Var, int i) {
+        int r = this.a.r(fn4Var, ic3Var, i);
+        if (r == -4) {
+            ic3Var.e += this.b;
         }
-    }
-
-    @Override // android.graphics.Path
-    public final void reset() {
-        super.reset();
-        this.a = 0.0f;
-    }
-
-    public /* synthetic */ o4c(int i) {
-        this();
+        return r;
     }
 }

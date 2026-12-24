@@ -1,115 +1,87 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class sw8 extends nw8 implements Drawable.Callback, df4 {
-    public final String b;
-    public final Drawable d;
-    public final ql2 f;
-    public mw8 h;
-    public TLRPC.WebPage n;
-    public final fo0 r;
-    public final fo0 s;
-    public final lq c = new lq((byte) 12, false);
-    public final Paint e = new Paint(1);
+public final class sw8 extends FrameLayout {
+    public float a;
+    public final rw8 b;
+    public final ImageReceiver c;
+    public final ImageReceiver d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public TLRPC.Document r;
+    public boolean s;
+    public final /* synthetic */ fv8 w;
 
-    public sw8(String str) {
-        ql2 ql2Var = new ql2(-1);
-        this.f = ql2Var;
-        i83 i83Var = i83.h;
-        this.r = new fo0(0, this, i83Var, 320L, false);
-        this.s = new fo0(0, this, i83Var, 320L, false);
-        this.b = str;
-        this.a.p0(cm.M(7.0f));
-        this.d = y40.e(a.b, R.drawable.media_link_24);
-        ql2Var.setCallback(this);
-        ql2Var.b(j6c.v0(null, j6c.i7, false));
-        ql2Var.a = cm.M(15.0f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sw8(fv8 fv8Var, Context context) {
+        super(context);
+        this.w = fv8Var;
+        this.f = true;
+        rw8 rw8Var = new rw8(this, context);
+        this.b = rw8Var;
+        ImageReceiver imageReceiver = new ImageReceiver(rw8Var);
+        this.c = imageReceiver;
+        ImageReceiver imageReceiver2 = new ImageReceiver(rw8Var);
+        this.d = imageReceiver2;
+        imageReceiver.u0 = false;
+        imageReceiver2.u0 = false;
+        setClipChildren(false);
+        addView(rw8Var, n6f.e(-1, -2, 21));
     }
 
-    @Override // df4
-    public final void L(int i, float f, float f2, ef4 ef4Var) {
-        mw8 mw8Var = this.h;
-        if (mw8Var != null) {
-            mw8Var.invalidate();
+    public final void a(boolean z, boolean z2, boolean z3) {
+        boolean z4 = this.e;
+        rw8 rw8Var = this.b;
+        if (z4 != z2) {
+            this.e = z2;
+            if (!z3) {
+                this.h = z2 ? 1.0f : 0.0f;
+            }
+            rw8Var.invalidate();
+        }
+        if (this.f != z) {
+            this.f = z;
+            if (!z3) {
+                this.n = z ? 1.0f : 0.0f;
+            }
+            rw8Var.invalidate();
         }
     }
 
-    @Override // nw8
-    public final void a(View view) {
-        super.a(view);
-        this.h = (mw8) view;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.H();
+        this.d.H();
     }
 
-    @Override // nw8
-    public final void b() {
-        super.b();
-        this.h = null;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.J();
+        this.d.J();
     }
 
-    @Override // nw8
-    public final void c(Canvas canvas, int i, int i2) {
-        float f = i;
-        float f2 = i2;
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.h0(0.0f, 0.0f, f, f2);
-        imageReceiver.g(canvas);
-        ql2 ql2Var = this.f;
-        ql2Var.setBounds(0, 0, i, i2);
-        int v0 = j6c.v0(null, j6c.U6, false);
-        fo0 fo0Var = this.s;
-        int f3 = lq2.f(fo0Var.e, v0, TLObject.FLAG_30);
-        Paint paint = this.e;
-        paint.setColor(f3);
-        canvas.drawRoundRect(0.0f, 0.0f, f, f2, cm.M(7.0f), cm.M(7.0f), paint);
-        int f4 = lq2.f(fo0Var.e, j6c.v0(null, j6c.i7, false), -1);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        lq lqVar = this.c;
-        lqVar.getClass();
-        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) lqVar.c;
-        if (porterDuffColorFilter == null || lqVar.b != f4 || ((PorterDuff.Mode) lqVar.d) != mode) {
-            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
-            lqVar.c = porterDuffColorFilter;
-            lqVar.b = f4;
-            lqVar.d = mode;
-        }
-        Drawable drawable = this.d;
-        drawable.setColorFilter(porterDuffColorFilter);
-        rw3.e(this.d, f / 2.0f, f2 / 2.0f, cm.M(24.0f), cm.M(24.0f), 17);
-        fo0 fo0Var2 = this.r;
-        rw3.b(canvas, drawable, 1.0f - fo0Var2.e);
-        rw3.b(canvas, ql2Var, fo0Var2.e);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        mw8 mw8Var = this.h;
-        if (mw8Var != null) {
-            mw8Var.invalidate();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-    }
-
-    @Override // df4
-    public final void z0(float f, int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = (int) (this.w.s3 * 0.6f);
+        rw8 rw8Var = this.b;
+        ViewGroup.LayoutParams layoutParams = rw8Var.getLayoutParams();
+        ViewGroup.LayoutParams layoutParams2 = rw8Var.getLayoutParams();
+        int M = i3 - bm.M(16.0f);
+        layoutParams2.height = M;
+        layoutParams.width = M;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), TLObject.FLAG_30));
     }
 }

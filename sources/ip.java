@@ -1,37 +1,58 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ip {
-    public final int a;
-    public final bp b;
-    public final yo c;
-    public final String d;
+public final class ip extends c4 {
+    public static final Parcelable.Creator<ip> CREATOR = m41.b;
+    public static final ip d;
+    public final ls2 a;
+    public final boolean b;
+    public boolean c;
 
-    public ip(bp bpVar, yo yoVar, String str) {
-        this.b = bpVar;
-        this.c = yoVar;
-        this.d = str;
-        this.a = Arrays.hashCode(new Object[]{bpVar, yoVar, str});
+    static {
+        ip ipVar = new ip(null, false);
+        ipVar.c = false;
+        d = ipVar;
+    }
+
+    public ip(ls2 ls2Var, boolean z) {
+        this.a = ls2Var;
+        this.b = z;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
         if (!(obj instanceof ip)) {
             return false;
         }
         ip ipVar = (ip) obj;
-        return ghf.a(this.b, ipVar.b) && ghf.a(this.c, ipVar.c) && ghf.a(this.d, ipVar.d);
+        return o9f.a(this.a, ipVar.a) && this.c == ipVar.c && this.b == ipVar.b;
     }
 
     public final int hashCode() {
-        return this.a;
+        return Arrays.hashCode(new Object[]{this.a, Boolean.valueOf(this.c), Boolean.valueOf(this.b)});
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        return j47.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        if (this.c) {
+            parcel.setDataPosition(parcel.dataPosition() - 4);
+            parcel.setDataSize(parcel.dataSize() - 4);
+            return;
+        }
+        parcel.writeInt(-204102970);
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 1, this.a, i);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

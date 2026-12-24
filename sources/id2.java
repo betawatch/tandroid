@@ -1,71 +1,40 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class id2 implements n7c {
+public final /* synthetic */ class id2 implements ym {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ id2(e eVar, byte b) {
+    public /* synthetic */ id2(Object obj, byte b) {
         this.a = b;
+        this.b = obj;
     }
 
-    @Override // n7c
-    public final void a(float f) {
+    @Override // ym
+    public final void invalidate() {
         byte b = this.a;
-    }
-
-    @Override // n7c
-    public final void b() {
-        byte b = this.a;
-    }
-
-    private final void c() {
-    }
-
-    private final void d() {
-    }
-
-    private final void e() {
-    }
-
-    private final void f() {
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
-    }
-
-    private final void i() {
-    }
-
-    private final void j() {
-    }
-
-    private final void k(float f) {
-    }
-
-    private final void l(float f) {
-    }
-
-    private final void m(float f) {
-    }
-
-    private final void n(float f) {
-    }
-
-    private final void o(float f) {
-    }
-
-    private final void p(float f) {
-    }
-
-    private final void q(float f) {
-    }
-
-    private final void r(float f) {
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((yd2) obj).y2();
+                break;
+            case 1:
+                Iterator it = ((yf5) obj).i.iterator();
+                while (it.hasNext()) {
+                    ((View) it.next()).invalidate();
+                }
+                break;
+            default:
+                sba sbaVar = (sba) obj;
+                if (!op5.b && sbaVar.getParent() != null) {
+                    ((View) sbaVar.getParent()).invalidate();
+                    break;
+                }
+                break;
+        }
     }
 }

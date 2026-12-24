@@ -1,21 +1,54 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class hya extends xv5 {
+    public final transient Object d;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class hya extends ScrollSlidingTextTabStrip {
-    public final /* synthetic */ m0b u0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hya(m0b m0bVar, Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        this.u0 = m0bVar;
+    public hya(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    @Override // org.telegram.ui.Components.ScrollSlidingTextTabStrip
-    public final int f(int i) {
-        return this.u0.h1(i);
+    @Override // xv5, fv5
+    public final lv5 c() {
+        return lv5.u(this.d);
+    }
+
+    @Override // fv5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
+    }
+
+    @Override // xv5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override // fv5
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override // fv5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final xmc iterator() {
+        return new r16(this.d);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return "[" + this.d.toString() + ']';
     }
 }

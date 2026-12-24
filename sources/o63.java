@@ -1,74 +1,32 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.CancellationSignal;
-import android.os.Parcel;
-import android.os.ResultReceiver;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class o63 {
-    public static final j63 a = new j63();
-    public static final Set b;
-    public static final boolean c;
-    public static final /* synthetic */ int d = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class o63 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ r63 e;
 
-    static {
-        Set set;
-        Integer[] numArr = {7, 20};
-        int length = numArr.length;
-        if (length == 0) {
-            set = u84.a;
-        } else if (length != 1) {
-            set = new LinkedHashSet(kx6.b(numArr.length));
-            for (Integer num : numArr) {
-                set.add(num);
-            }
-        } else {
-            set = Collections.singleton(numArr[0]);
-            set.getClass();
-        }
-        b = set;
-        c = true;
+    public o63(r63 r63Var, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.e = r63Var;
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
     }
 
-    public static void a(ResultReceiver resultReceiver, Intent intent, String str) {
-        resultReceiver.getClass();
-        intent.putExtra("TYPE", str);
-        intent.putExtra("ACTIVITY_REQUEST_CODE", c ? 1 : 0);
-        intent.putExtra("RESULT_RECEIVER", c(resultReceiver));
-        intent.setFlags(65536);
-    }
-
-    public static boolean b(Bundle bundle, l05 l05Var, Executor executor, e63 e63Var, CancellationSignal cancellationSignal) {
-        executor.getClass();
-        e63Var.getClass();
-        if (!bundle.getBoolean("FAILURE_RESPONSE")) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        r63 r63Var = this.e;
+        r63Var.G = false;
+        if (this.a) {
+            return;
         }
-        Object invoke = l05Var.invoke(bundle.getString("EXCEPTION_TYPE"), bundle.getString("EXCEPTION_MESSAGE"));
-        CredentialProviderPlayServicesImpl.Companion.getClass();
-        if (b73.a(cancellationSignal)) {
-            return true;
-        }
-        executor.execute(new xy2((Object) e63Var, invoke, (byte) 17));
-        return true;
-    }
-
-    public static ResultReceiver c(ResultReceiver resultReceiver) {
-        Parcel obtain = Parcel.obtain();
-        obtain.getClass();
-        resultReceiver.getClass();
-        resultReceiver.writeToParcel(obtain, 0);
-        obtain.setDataPosition(0);
-        ResultReceiver resultReceiver2 = (ResultReceiver) ResultReceiver.CREATOR.createFromParcel(obtain);
-        obtain.recycle();
-        return resultReceiver2;
+        r63Var.d(this.b, this.c, this.d, true);
     }
 }

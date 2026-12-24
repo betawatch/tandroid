@@ -1,8 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class dh1 {
-    public static final /* synthetic */ dh1 a = new dh1();
-    public static final int b = (int) vlf.a("kotlinx.coroutines.channels.defaultBuffer", 64, 1, 2147483646);
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class dh1 extends oya {
+    public final /* synthetic */ fh1 U;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dh1(fh1 fh1Var, Context context) {
+        super(context, null);
+        this.U = fh1Var;
+    }
+
+    public final void R(Canvas canvas, RectF rectF) {
+        boolean z;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        fh1 fh1Var = this.U;
+        if (fh1Var.w.f1()) {
+            canvas.save();
+            canvas.clipRect(rectF);
+            drawChild(canvas, fh1Var.w, uptimeMillis);
+            canvas.restore();
+            return;
+        }
+        canvas.save();
+        canvas.clipRect(rectF);
+        canvas.translate(0.0f, fh1Var.w.getY());
+        fh1Var.w.getClass();
+        int i = 0;
+        while (true) {
+            int childCount = fh1Var.w.getChildCount();
+            cv cvVar = fh1Var.w;
+            if (i >= childCount) {
+                cvVar.getClass();
+                canvas.restore();
+                return;
+            }
+            View childAt = cvVar.getChildAt(i);
+            RectF rectF2 = fh1Var.Q0;
+            if (rectF == null || fh1Var.w == null || childAt == null) {
+                z = false;
+            } else {
+                rectF2.set(childAt.getX(), fh1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), fh1Var.w.getY() + childAt.getY() + childAt.getHeight());
+                z = !rectF2.intersect(rectF);
+            }
+            if (!z) {
+                if (childAt instanceof yd2) {
+                    canvas.save();
+                    canvas.translate(childAt.getX(), childAt.getY());
+                    yd2 yd2Var = (yd2) childAt;
+                    if (yd2Var.L0()) {
+                        canvas.save();
+                        canvas.translate(0.0f, yd2Var.W);
+                        yd2Var.M0(canvas, true, false);
+                        canvas.restore();
+                    }
+                    canvas.restore();
+                    fh1Var.w.drawChild(canvas, childAt, uptimeMillis);
+                    if (yd2Var.s2()) {
+                        canvas.save();
+                        canvas.translate(yd2Var.getX(), yd2Var.getY());
+                        yd2Var.i1(canvas);
+                        canvas.restore();
+                    }
+                } else {
+                    boolean z2 = childAt instanceof im1;
+                    cv cvVar2 = fh1Var.w;
+                    if (z2) {
+                        cvVar2.drawChild(canvas, childAt, uptimeMillis);
+                        canvas.save();
+                        canvas.translate(childAt.getX(), childAt.getY());
+                        ((im1) childAt).K(canvas);
+                        canvas.restore();
+                    } else {
+                        cvVar2.drawChild(canvas, childAt, uptimeMillis);
+                    }
+                }
+            }
+            i++;
+        }
+    }
 }

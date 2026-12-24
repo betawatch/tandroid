@@ -1,50 +1,129 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Date;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class fd3 extends FrameLayout {
-    public final t3b a;
-    public long b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class fd3 {
+    public final yh6 a;
+    public final yja b;
+    public final int[] c;
+    public final int d;
+    public final x93 e;
+    public final long f;
+    public final sq8 g;
+    public final dd3[] h;
+    public aa4 i;
+    public p83 j;
+    public int k;
+    public ti0 l;
+    public boolean m;
 
-    public fd3(Context context, f6c f6cVar) {
-        super(context);
-        t3b t3bVar = new t3b(context);
-        t3bVar.setTextSize(16);
-        m7c.W(t3bVar, j6c.d5, f6cVar);
-        t3bVar.setGravity(on6.a0 ? 5 : 3);
-        addView(t3bVar);
-        t3b t3bVar2 = new t3b(context);
-        this.a = t3bVar2;
-        t3bVar2.setTextSize(16);
-        m7c.W(t3bVar2, j6c.F6, f6cVar);
-        t3bVar2.setGravity(on6.a0 ? 3 : 5);
-        addView(t3bVar2);
-        t3bVar.l(on6.a0("BoostingDateAndTime", null, 2131753526, new Object[0]), false);
-        boolean z = on6.a0;
-        t3bVar.setLayoutParams(zdf.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 0.0f : 21.0f, 0.0f, z ? 21.0f : 0.0f, 0.0f));
-        boolean z2 = on6.a0;
-        t3bVar2.setLayoutParams(zdf.d(-1, -2.0f, (z2 ? 3 : 5) | 16, z2 ? 21.0f : 0.0f, 0.0f, z2 ? 0.0f : 21.0f, 0.0f));
-        m7c.h(j6c.b5, f6cVar, this);
+    public fd3(t41 t41Var, yh6 yh6Var, p83 p83Var, yja yjaVar, int i, int[] iArr, aa4 aa4Var, int i2, x93 x93Var, long j, boolean z, gk9 gk9Var, sq8 sq8Var) {
+        tm9 tm9Var;
+        dd3[] dd3VarArr;
+        za4 nv4Var;
+        is4 is4Var;
+        u41 u41Var;
+        this.a = yh6Var;
+        this.j = p83Var;
+        this.b = yjaVar;
+        this.c = iArr;
+        this.i = aa4Var;
+        this.d = i2;
+        this.e = x93Var;
+        this.k = i;
+        this.f = j;
+        sq8 sq8Var2 = sq8Var;
+        this.g = sq8Var2;
+        long d = p83Var.d(i);
+        ArrayList a = a();
+        this.h = new dd3[aa4Var.length()];
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < this.h.length) {
+            tm9 tm9Var2 = (tm9) a.get(aa4Var.j(i4));
+            gi0 b0 = yjaVar.b0(tm9Var2.b);
+            dd3[] dd3VarArr2 = this.h;
+            gi0 gi0Var = b0 == null ? (gi0) tm9Var2.b.get(i3) : b0;
+            is4 is4Var2 = tm9Var2.a;
+            String str = is4Var2.s;
+            if (!yn7.l(str)) {
+                if (str != null && (str.startsWith("video/webm") || str.startsWith("audio/webm") || str.startsWith("application/webm") || str.startsWith("video/x-matroska") || str.startsWith("audio/x-matroska") || str.startsWith("application/x-matroska"))) {
+                    tm9Var = tm9Var2;
+                    is4Var = is4Var2;
+                    dd3VarArr = dd3VarArr2;
+                    nv4Var = new tt6((gxf) t41Var.c, !t41Var.b ? 3 : 1);
+                } else if (Objects.equals(str, "image/jpeg")) {
+                    nv4Var = new um5(1, (byte) 1);
+                } else if (Objects.equals(str, "image/png")) {
+                    nv4Var = new gn0((byte) 1);
+                } else {
+                    int i5 = z ? 4 : 0;
+                    tm9Var = tm9Var2;
+                    dd3VarArr = dd3VarArr2;
+                    nv4Var = new nv4((gxf) t41Var.c, (t41Var.b ? i5 : i5 | 32) | nv4.g(3), null, gk9Var, sq8Var2);
+                    is4Var = is4Var2;
+                }
+                u41Var = new u41(nv4Var, i2, is4Var);
+                u41 u41Var2 = u41Var;
+                long j2 = d;
+                int i6 = i4;
+                dd3VarArr[i6] = new dd3(j2, tm9Var, gi0Var, u41Var2, 0L, tm9Var.c());
+                i4 = i6 + 1;
+                sq8Var2 = sq8Var;
+                d = j2;
+                i3 = 0;
+            } else if (t41Var.b) {
+                nv4Var = new arb(((gxf) t41Var.c).n(is4Var2), is4Var2);
+            } else {
+                u41Var = null;
+                tm9Var = tm9Var2;
+                dd3VarArr = dd3VarArr2;
+                u41 u41Var22 = u41Var;
+                long j22 = d;
+                int i62 = i4;
+                dd3VarArr[i62] = new dd3(j22, tm9Var, gi0Var, u41Var22, 0L, tm9Var.c());
+                i4 = i62 + 1;
+                sq8Var2 = sq8Var;
+                d = j22;
+                i3 = 0;
+            }
+            tm9Var = tm9Var2;
+            is4Var = is4Var2;
+            dd3VarArr = dd3VarArr2;
+            u41Var = new u41(nv4Var, i2, is4Var);
+            u41 u41Var222 = u41Var;
+            long j222 = d;
+            int i622 = i4;
+            dd3VarArr[i622] = new dd3(j222, tm9Var, gi0Var, u41Var222, 0L, tm9Var.c());
+            i4 = i622 + 1;
+            sq8Var2 = sq8Var;
+            d = j222;
+            i3 = 0;
+        }
     }
 
-    public long getSelectedTime() {
-        return this.b;
+    public final ArrayList a() {
+        List list = this.j.b(this.k).c;
+        ArrayList arrayList = new ArrayList();
+        for (int i : this.c) {
+            arrayList.addAll(((ia) list.get(i)).c);
+        }
+        return arrayList;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(50.0f), TLObject.FLAG_30));
-    }
-
-    public void setDate(long j) {
-        this.b = j;
-        Date date = new Date(j);
-        this.a.l(on6.a0("formatDateAtTime", null, 2131742202, on6.D0().p0().format(date), on6.D0().o0().format(date)), false);
+    public final dd3 b(int i) {
+        dd3[] dd3VarArr = this.h;
+        dd3 dd3Var = dd3VarArr[i];
+        gi0 b0 = this.b.b0(dd3Var.b.b);
+        if (b0 == null || b0.equals(dd3Var.c)) {
+            return dd3Var;
+        }
+        dd3 dd3Var2 = new dd3(dd3Var.e, dd3Var.b, b0, dd3Var.a, dd3Var.f, dd3Var.d);
+        dd3VarArr[i] = dd3Var2;
+        return dd3Var2;
     }
 }

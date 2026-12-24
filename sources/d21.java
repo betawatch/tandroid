@@ -1,176 +1,30 @@
 // default package
 
-import android.media.MediaCodecInfo;
-import android.media.MediaCodecList;
-import android.os.Build;
-import j$.util.Map;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.voip.NativeInstance;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class d21 {
-    public final NativeInstance a;
-    public volatile boolean f;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
-    public final Set c = Collections.newSetFromMap(new ConcurrentHashMap());
-    public volatile Set d = Collections.EMPTY_SET;
-    public final CopyOnWriteArrayList e = new CopyOnWriteArrayList();
-    public final HashMap g = new HashMap();
-    public final HashMap h = new HashMap();
-    public final HashMap i = new HashMap();
-    public final HashSet j = new HashSet();
+    public static final d21 a;
+    public static final d21 b;
+    public static final d21 c;
+    public static final /* synthetic */ d21[] d;
 
-    public d21(NativeInstance nativeInstance) {
-        this.a = nativeInstance;
+    static {
+        d21 d21Var = new d21("SUSPEND", 0);
+        a = d21Var;
+        d21 d21Var2 = new d21("DROP_OLDEST", 1);
+        b = d21Var2;
+        d21 d21Var3 = new d21("DROP_LATEST", 2);
+        c = d21Var3;
+        d = new d21[]{d21Var, d21Var2, d21Var3};
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x005e, code lost:
-    
-        continue;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String c(String str) {
-        boolean z;
-        for (MediaCodecInfo mediaCodecInfo : new MediaCodecList(0).getCodecInfos()) {
-            if (!mediaCodecInfo.isEncoder()) {
-                String[] supportedTypes = mediaCodecInfo.getSupportedTypes();
-                int length = supportedTypes.length;
-                int i = 0;
-                while (true) {
-                    if (i >= length) {
-                        break;
-                    }
-                    if (supportedTypes[i].equalsIgnoreCase(str)) {
-                        if (Build.VERSION.SDK_INT >= 29) {
-                            z = mediaCodecInfo.isHardwareAccelerated();
-                        } else {
-                            String lowerCase = mediaCodecInfo.getName().toLowerCase();
-                            z = (lowerCase.startsWith("omx.google.") || lowerCase.startsWith("c2.android.") || lowerCase.contains(".sw.")) ? false : true;
-                        }
-                        if (z) {
-                            return mediaCodecInfo.getName();
-                        }
-                    } else {
-                        i++;
-                    }
-                }
-            }
-        }
-        return null;
+    public static d21 valueOf(String str) {
+        return (d21) Enum.valueOf(d21.class, str);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0027, code lost:
-    
-        if (r11 < r0.longValue()) goto L31;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x004a, code lost:
-    
-        if (r11 <= r2.longValue()) goto L20;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean a(long j, v11 v11Var) {
-        if (!this.f) {
-            String str = v11Var.a;
-            if (this.d.contains(str) && !this.c.contains(str)) {
-                Long l = (Long) this.i.get(str);
-                if (l != null) {
-                }
-                le0 a = le0.a(v11Var.e, v11Var.d);
-                if (a == null || a.c <= 0) {
-                    Map.-EL.merge(this.g, v11Var.a, Long.valueOf(j), new x11((byte) 0));
-                    return false;
-                }
-                Map.-EL.merge(this.h, v11Var.a, Long.valueOf(j), new x11((byte) 0));
-                c21 c21Var = (c21) this.b.get(v11Var.a);
-                if (c21Var == null) {
-                    c21Var = new c21(this, v11Var.a);
-                    this.b.put(v11Var.a, c21Var);
-                }
-                c21 c21Var2 = c21Var;
-                byte[] bArr = v11Var.d;
-                int i = a.b;
-                c21Var2.c.post(new zj7((Object) c21Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
-                return true;
-            }
-            Long l2 = (Long) this.h.get(str);
-            if (this.j.contains(str)) {
-                if (this.b.containsKey(str)) {
-                    if (l2 != null) {
-                    }
-                }
-            }
-        }
-        Map.-EL.merge(this.g, v11Var.a, Long.valueOf(j), new x11((byte) 0));
-        return false;
-    }
-
-    public final void b(String str, Throwable th) {
-        if (g31.a) {
-            pj4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
-        }
-        this.c.add(str);
-        HashSet hashSet = new HashSet(this.d);
-        hashSet.remove(str);
-        this.d = hashSet;
-        e(str);
-    }
-
-    public final void d(long j, int i, long j2) {
-        long[] jArr = {j, j2, i};
-        CopyOnWriteArrayList copyOnWriteArrayList = this.e;
-        copyOnWriteArrayList.add(jArr);
-        long nanoTime = System.nanoTime() / 1000000;
-        while (copyOnWriteArrayList.size() > 2 && ((long[]) copyOnWriteArrayList.get(1))[1] <= nanoTime) {
-            copyOnWriteArrayList.remove(0);
-        }
-        Iterator it = copyOnWriteArrayList.iterator();
-        long[] jArr2 = null;
-        while (it.hasNext()) {
-            long[] jArr3 = (long[]) it.next();
-            if (jArr3[1] > nanoTime) {
-                break;
-            } else {
-                jArr2 = jArr3;
-            }
-        }
-        if (jArr2 != null) {
-            HashSet hashSet = this.j;
-            ArrayList arrayList = new ArrayList(hashSet);
-            int size = arrayList.size();
-            int i2 = 0;
-            while (i2 < size) {
-                Object obj = arrayList.get(i2);
-                i2++;
-                String str = (String) obj;
-                HashMap hashMap = this.h;
-                Long l = (Long) hashMap.get(str);
-                if (l == null || jArr2[0] > l.longValue()) {
-                    hashSet.remove(str);
-                    hashMap.remove(str);
-                    this.i.remove(str);
-                    e(str);
-                }
-            }
-        }
-    }
-
-    public final void e(String str) {
-        c21 c21Var = (c21) this.b.remove(str);
-        if (c21Var != null) {
-            c21Var.c.post(new a21(c21Var, (byte) 0));
-        }
+    public static d21[] values() {
+        return (d21[]) d.clone();
     }
 }

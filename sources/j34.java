@@ -1,50 +1,69 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import android.widget.TextView;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class j34 implements InputFilter {
-    public final TextView a;
-    public i34 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class j34 extends ajc {
+    public final /* synthetic */ n54 b;
 
-    public j34(TextView textView) {
-        this.a = textView;
+    public j34(n54 n54Var) {
+        this.b = n54Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
-    
-        if (r1 != 3) goto L24;
-     */
-    @Override // android.text.InputFilter
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        TextView textView = this.a;
-        if (!textView.isInEditMode()) {
-            int b = c34.a().b();
-            if (b != 0) {
-                if (b == 1) {
-                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
-                        if (i != 0 || i2 != charSequence.length()) {
-                            charSequence = charSequence.subSequence(i, i2);
-                        }
-                        return c34.a().e(0, charSequence.length(), charSequence);
-                    }
-                }
-            }
-            c34 a = c34.a();
-            i34 i34Var = this.b;
-            if (i34Var == null) {
-                i34Var = new i34(textView, this);
-                this.b = i34Var;
-            }
-            a.f(i34Var);
-            return charSequence;
+    @Override // ajc
+    public final boolean a() {
+        return this.b.u1.b();
+    }
+
+    @Override // ajc
+    public final String[] b() {
+        return this.b.X0;
+    }
+
+    @Override // ajc
+    public final boolean c() {
+        return this.b.u1.c();
+    }
+
+    @Override // ajc
+    public final boolean d(tic ticVar, MotionEvent motionEvent) {
+        fz2 e = fz2.e();
+        n54 n54Var = this.b;
+        n54Var.getMeasuredHeight();
+        return e.h(motionEvent, ticVar, n54Var.g2, n54Var.a2);
+    }
+
+    @Override // ajc
+    public final boolean e(tic ticVar, fe9 fe9Var, MotionEvent motionEvent) {
+        fz2 e = fz2.e();
+        n54 n54Var = this.b;
+        n54Var.getMeasuredHeight();
+        return e.i(motionEvent, ticVar, fe9Var, n54Var.g2, n54Var.a2);
+    }
+
+    @Override // ajc
+    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
+        this.b.u1.x(null, document, null, obj, null, z, i);
+    }
+
+    @Override // ajc
+    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
+        n54 n54Var = this.b;
+        n54Var.u1.q(stickerSetCovered);
+        if (z) {
+            n54Var.X(true);
         }
-        return charSequence;
+    }
+
+    @Override // ajc
+    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
+        this.b.u1.i(stickerSetCovered);
+    }
+
+    @Override // ajc
+    public final void i(String[] strArr) {
+        this.b.X0 = strArr;
     }
 }

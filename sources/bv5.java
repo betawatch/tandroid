@@ -1,6 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Set;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface bv5 {
+public abstract class bv5 extends pv5 {
+    public static bv5 g(HashMap hashMap) {
+        Set entrySet = hashMap.entrySet();
+        av5 av5Var = new av5(entrySet != null ? entrySet.size() : 4);
+        av5Var.F(entrySet);
+        return av5Var.D();
+    }
+
+    @Override // pv5
+    /* renamed from: f */
+    public final fv5 values() {
+        fk9 fk9Var = ((fk9) this).n;
+        xv5 xv5Var = fk9Var.b;
+        if (xv5Var != null) {
+            return xv5Var;
+        }
+        jk9 d = fk9Var.d();
+        fk9Var.b = d;
+        return d;
+    }
+
+    @Override // pv5, java.util.Map
+    public final Collection values() {
+        fk9 fk9Var = ((fk9) this).n;
+        xv5 xv5Var = fk9Var.b;
+        if (xv5Var != null) {
+            return xv5Var;
+        }
+        jk9 d = fk9Var.d();
+        fk9Var.b = d;
+        return d;
+    }
 }

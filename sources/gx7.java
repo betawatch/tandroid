@@ -1,19 +1,25 @@
 // default package
 
-import java.io.IOException;
+import android.app.Notification;
+import android.app.PendingIntent;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gx7 extends Exception {
-    public final int a;
-
-    public gx7(String str) {
-        super(str);
-        this.a = 13;
-    }
-
-    public gx7(String str, IOException iOException) {
-        super(str, iOException);
-        this.a = 29;
+public abstract class gx7 {
+    public static Notification.BubbleMetadata a(ix7 ix7Var) {
+        PendingIntent pendingIntent;
+        if (ix7Var == null || (pendingIntent = ix7Var.a) == null) {
+            return null;
+        }
+        Notification.BubbleMetadata.Builder builder = new Notification.BubbleMetadata.Builder();
+        IconCompat iconCompat = ix7Var.b;
+        iconCompat.getClass();
+        Notification.BubbleMetadata.Builder suppressNotification = builder.setIcon(d4f.a(iconCompat, null)).setIntent(pendingIntent).setDeleteIntent(null).setAutoExpandBubble((ix7Var.d & 1) != 0).setSuppressNotification((ix7Var.d & 2) != 0);
+        int i = ix7Var.c;
+        if (i != 0) {
+            suppressNotification.setDesiredHeight(i);
+        }
+        return suppressNotification.build();
     }
 }

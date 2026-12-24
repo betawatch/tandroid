@@ -1,28 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class q5a {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+    public static final q5a a;
+    public static final q5a b;
+    public static final /* synthetic */ q5a[] c;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
-    public q5a(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
+    static {
+        q5a q5aVar = new q5a("LINE", 0);
+        a = q5aVar;
+        q5a q5aVar2 = new q5a("TAB", 1);
+        b = q5aVar2;
+        c = new q5a[]{q5aVar, q5aVar2};
     }
 
-    public final boolean a() {
-        return this.a == 3 && !this.f;
+    public static q5a valueOf(String str) {
+        return (q5a) Enum.valueOf(q5a.class, str);
+    }
+
+    public static q5a[] values() {
+        return (q5a[]) c.clone();
     }
 }

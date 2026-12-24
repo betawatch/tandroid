@@ -1,17 +1,32 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class yd4 extends BitmapDrawable {
-    public final int a;
-    public final int b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yd4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wf b;
 
-    public yd4(Bitmap bitmap, int i, int i2) {
-        super(bitmap);
-        this.a = i2;
-        this.b = i;
+    public /* synthetic */ yd4(wf wfVar, byte b) {
+        this.a = b;
+        this.b = wfVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wf wfVar = this.b;
+        switch (b) {
+            case 0:
+                ((ge4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
+                break;
+            case 1:
+                ((ge4) wfVar.c).a(wfVar.b, -3, (ArrayList) wfVar.d);
+                break;
+            default:
+                ((ge4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
+                break;
+        }
     }
 }

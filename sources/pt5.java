@@ -1,45 +1,31 @@
 // default package
 
-import java.io.IOException;
-import java.io.InterruptedIOException;
-import java.net.SocketTimeoutException;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class pt5 extends lb3 {
-    public final byte b;
+public final class pt5 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ fu5 b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public pt5(IOException iOException, int i, int i2) {
-        super(iOException, i);
-        if (i == 2000 && i2 == 1) {
-            i = 2001;
+    public pt5(fu5 fu5Var, int i) {
+        this.b = fu5Var;
+        this.a = i;
+    }
+
+    public final void a(lh4 lh4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = lh4Var.S;
+        if (j3 == 0 || j3 < elapsedRealtime - 100 || j == j2) {
+            lh4Var.S = elapsedRealtime;
+            final int i = this.a;
+            bm.g3(new Runnable() { // from class: nt5
+                @Override // java.lang.Runnable
+                public final void run() {
+                    xw7.f(i).k(xw7.Y1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
+                }
+            });
         }
-        this.b = i2;
-    }
-
-    public static pt5 a(IOException iOException, int i) {
-        String message = iOException.getMessage();
-        int i2 = iOException instanceof SocketTimeoutException ? 2002 : iOException instanceof InterruptedIOException ? 1004 : (message == null || !vde.c(message).matches("cleartext.*not permitted.*")) ? 2001 : 2007;
-        return i2 == 2007 ? new ot5("Cleartext HTTP traffic not permitted. See https://developer.android.com/guide/topics/media/issues/cleartext-not-permitted", iOException, 2007) : new pt5(iOException, i2, i);
-    }
-
-    public pt5(String str, int i) {
-        super(str, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
-    }
-
-    public pt5() {
-        super(2008);
-        this.b = (byte) 1;
-    }
-
-    public pt5(String str, IOException iOException, int i) {
-        super(str, iOException, i == 2000 ? 2001 : i);
-        this.b = (byte) 1;
     }
 }

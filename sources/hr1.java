@@ -2,28 +2,45 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class hr1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
+    public int a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ zw1 d;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ zv1 d;
 
-    public hr1(zw1 zw1Var, boolean z, boolean z2, boolean z3) {
-        this.d = zw1Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
+    public hr1(zv1 zv1Var, boolean z, Runnable runnable) {
+        this.d = zv1Var;
+        this.b = z;
+        this.c = runnable;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        zw1 zw1Var = this.d;
-        zw1Var.e3 = null;
-        zw1Var.b3.setVisibility(this.a ? 0 : 4);
-        zw1Var.d3.setVisibility(this.b ? 0 : 4);
-        zw1Var.c3.setVisibility(this.c ? 0 : 4);
+        a aVar;
+        zv1 zv1Var = this.d;
+        zv1Var.h6 = true;
+        ((e) zv1Var).fragmentBeginToShow = true;
+        zv1Var.za = null;
+        if (this.b) {
+            zv1Var.Oa = false;
+        }
+        aVar = ((e) zv1Var).actionBar;
+        aVar.invalidate();
+        zv1Var.n1.invalidate();
+        bm.h3(new ep1(this, (byte) 5), 32L);
+        this.c.run();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        int i;
+        super.onAnimationStart(animator);
+        i = ((e) this.d).currentAccount;
+        this.a = xw7.f(i).p(null, this.a, true);
     }
 }

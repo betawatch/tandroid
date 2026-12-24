@@ -1,46 +1,120 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class hs1 extends AnimatorListenerAdapter {
-    public int a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Runnable c;
-    public final /* synthetic */ zw1 d;
+public final class hs1 extends l97 {
+    public boolean W;
+    public final /* synthetic */ zv1 a0;
 
-    public hs1(zw1 zw1Var, boolean z, Runnable runnable) {
-        this.d = zw1Var;
-        this.b = z;
-        this.c = runnable;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hs1(zv1 zv1Var, Context context, long j, long j2, zv1 zv1Var2, k0c k0cVar) {
+        super(context, j, j2, zv1Var2, k0cVar);
+        this.a0 = zv1Var;
+        this.W = true;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        a aVar;
-        zw1 zw1Var = this.d;
-        zw1Var.j6 = true;
-        ((e) zw1Var).fragmentBeginToShow = true;
-        zw1Var.Ba = null;
-        if (this.b) {
-            zw1Var.Qa = false;
+    @Override // l97
+    public final boolean a() {
+        zv1 zv1Var = this.a0;
+        return zv1Var.U.getVisibility() != 0 || zv1Var.D3;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (getAlpha() <= 0.0f) {
+            return false;
         }
-        aVar = ((e) zw1Var).actionBar;
-        aVar.invalidate();
-        zw1Var.p1.invalidate();
-        cm.g3(new fq1(this, (byte) 4), 32L);
-        this.c.run();
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        int i;
-        super.onAnimationStart(animator);
-        i = ((e) this.d).currentAccount;
-        this.a = v18.f(i).p(null, this.a, true);
+    @Override // l97
+    public final void j() {
+        this.a0.fd();
+    }
+
+    @Override // l97
+    public final void k(TLRPC.BotInlineResult botInlineResult) {
+        zv1 zv1Var = this.a0;
+        if (zv1Var.getParentActivity() == null || botInlineResult.content == null) {
+            return;
+        }
+        if (!botInlineResult.type.equals(MediaStreamTrack.VIDEO_TRACK_KIND) && !botInlineResult.type.equals("web_player_video")) {
+            zv1Var.Na(0, botInlineResult.content.url, null, null, false);
+            return;
+        }
+        int[] k1 = fc7.k1(botInlineResult);
+        oq1 oq1Var = zv1Var.nb;
+        String str = botInlineResult.title;
+        if (str == null) {
+            str = "";
+        }
+        String str2 = str;
+        String str3 = botInlineResult.description;
+        String str4 = botInlineResult.content.url;
+        ly3.E0(zv1Var, null, oq1Var, str2, str3, str4, str4, k1[0], k1[1], -1, zv1Var.V7());
+    }
+
+    @Override // l97
+    public final void l(boolean z) {
+        String M0;
+        zv1 zv1Var = this.a0;
+        ps1 ps1Var = zv1Var.b0;
+        if (ps1Var != null) {
+            b97 adapter = getAdapter();
+            TLRPC.User user = adapter.x0;
+            if (user != null) {
+                M0 = user.bot_inline_placeholder;
+            } else {
+                String str = adapter.r0;
+                M0 = (str == null || !str.equals("gif")) ? null : wi6.M0(2131745354, null);
+            }
+            ps1Var.setCaption(M0);
+            by1 by1Var = zv1Var.b0.E2;
+            if (by1Var != null) {
+                if (!z) {
+                    by1Var.e = false;
+                    return;
+                }
+                by1Var.e = true;
+                by1Var.b = System.currentTimeMillis();
+                by1Var.invalidateSelf();
+            }
+        }
+    }
+
+    @Override // l97
+    public final void m() {
+        zv1 zv1Var = this.a0;
+        if (zv1Var.s5 && ((getAdapter().S == null || zv1Var.t5 || zv1Var.u5) && zv1Var.h != null && getAdapter().S != null)) {
+            SharedPreferences e1 = pk7.e1();
+            if (!e1.getBoolean("secretbot", false)) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zv1Var.Ia, zv1Var.getParentActivity());
+                String M0 = wi6.M0(R.string.AppName, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                deVar.U = wi6.M0(2131745284, null);
+                alertDialog$Builder.j(wi6.M0(2131747424, null), null);
+                zv1Var.showDialog(deVar);
+                e1.edit().putBoolean("secretbot", true).commit();
+            }
+        }
+        zv1Var.fd();
+    }
+
+    @Override // l97
+    public final void n(boolean z) {
+        if (this.W != z) {
+            zv1 zv1Var = this.a0;
+            bm.T3(zv1Var.t1, !zv1Var.isInPreviewMode() && z, false);
+            this.W = z;
+        }
     }
 }

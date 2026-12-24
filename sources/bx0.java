@@ -1,47 +1,30 @@
 // default package
 
-import android.webkit.JsResult;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class bx0 implements wd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ JsResult c;
+public final /* synthetic */ class bx0 implements n32, kz4, vd {
+    public final /* synthetic */ by0 a;
 
-    public /* synthetic */ bx0(boolean[] zArr, JsResult jsResult, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = jsResult;
+    public /* synthetic */ bx0(by0 by0Var) {
+        this.a = by0Var;
     }
 
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        JsResult jsResult = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.cancel();
-                    break;
-                }
-                break;
-            case 1:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    break;
-                }
-                break;
-            default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    jsResult.confirm();
-                    break;
-                }
-                break;
+    @Override // kz4
+    public final Object k(Object obj) {
+        return Boolean.valueOf(this.a.f.getKeyboardHeight() >= bm.M(20.0f));
+    }
+
+    @Override // n32
+    public final void l(boolean z) {
+        by0 by0Var = this.a;
+        if (by0Var.f0 && z) {
+            return;
         }
+        by0Var.m(true);
+    }
+
+    @Override // vd
+    public final void u(de deVar, int i) {
+        this.a.m(false);
     }
 }

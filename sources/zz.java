@@ -1,122 +1,101 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.app.Activity;
+import android.content.Context;
+import android.text.InputFilter;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zz implements rvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+public final class zz extends tbb {
+    public final /* synthetic */ f00 n0;
 
-    public /* synthetic */ zz(ep7 ep7Var, long j, or0 or0Var) {
-        this.a = (byte) 4;
-        this.c = ep7Var;
-        this.b = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zz(f00 f00Var, Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        this.n0 = f00Var;
     }
 
-    @Override // rvc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                k00 k00Var = (k00) obj3;
-                Boolean bool = (Boolean) obj;
-                String str = (String) obj2;
-                FrameLayout frameLayout = k00Var.e2;
-                k00Var.U1.setLoading(false);
-                k00Var.t2 = false;
-                if (bool != null) {
-                    boolean z = j > 0;
-                    s41 s41Var = new s41(k00Var.getContext(), k00Var.K0);
-                    s41Var.a.setImageResource(R.drawable.filled_gift_sell_24);
-                    String M0 = on6.M0(z ? 2131750234 : 2131750233, null);
-                    TextView textView = s41Var.b;
-                    textView.setText(M0);
-                    textView.setSingleLine(true);
-                    textView.setTextSize(1, 15.0f);
-                    textView.setMaxLines(1);
-                    textView.setTypeface(cm.o());
-                    String a0 = on6.a0(null, null, 2131750269, Integer.valueOf(k00Var.f2.d.gifts_per_round));
-                    TextView textView2 = s41Var.c;
-                    textView2.setText(a0);
-                    textView2.setSingleLine(false);
-                    textView2.setMaxLines(5);
-                    k00Var.X0();
-                    w41.f(frameLayout, s41Var, 2750).j();
-                    afb.v(k00Var.a, false).n(null, false, true);
-                }
-                if (str != null) {
-                    k00Var.X0();
-                    new d51(frameLayout, k00Var.K0).Q(R.raw.error, 36, on6.a0(null, null, 2131743400, str)).j();
-                    break;
-                }
-                break;
-            case 1:
-                e eVar = (e) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                if (tL_error == null) {
-                    ws2.d(1, -j, eVar);
-                    break;
-                } else if (!TextUtils.equals("COMMUNITY_REQUEST_CREATED", tL_error.text)) {
-                    d51.b0(eVar).g0(tL_error, false);
-                    break;
-                } else {
-                    ws2.d(2, -j, eVar);
-                    break;
-                }
-            case 2:
-                i45 i45Var = (i45) obj3;
-                TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                LongSparseArray longSparseArray = i45Var.e;
-                if (tL_StarGiftAuctionState != null) {
-                    i45Var.getMessagesController().k4(tL_StarGiftAuctionState.users, false);
-                    i45Var.getMessagesController().d4(tL_StarGiftAuctionState.chats, false);
-                    Boolean bool2 = Boolean.FALSE;
-                    long j2 = this.b;
-                    if (!((Boolean) longSparseArray.get(j2, bool2)).booleanValue()) {
-                        longSparseArray.put(j2, Boolean.TRUE);
-                        i45Var.j(j2, new pnc((Object) i45Var, j2, (TLObject) tL_StarGiftAuctionState, (byte) 3));
-                        break;
-                    } else {
-                        i45Var.f(j2, tL_StarGiftAuctionState);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                LaunchActivity launchActivity = (LaunchActivity) obj3;
-                Long l = (Long) obj2;
-                String str2 = LaunchActivity.G1;
-                if ("paid".equals((String) obj) && l.longValue() != 0) {
-                    cm.f3(new ei2((Object) launchActivity, (Object) l, this.b, (byte) 28));
-                    break;
-                }
-                break;
-            default:
-                ep7 ep7Var = (ep7) obj3;
-                if (((TLRPC.Bool) obj) != null) {
-                    ep7Var.e3(0, j, true);
-                    break;
-                }
-                break;
+    @Override // tbb
+    public final boolean d(float f) {
+        byte b = 0;
+        if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
+            return false;
         }
+        f00 f00Var = this.n0;
+        Context context = f00Var.getContext();
+        Activity X = bm.X(context);
+        e R = LaunchActivity.R();
+        if (X != null) {
+            X.getCurrentFocus();
+        }
+        View[] viewArr = new View[1];
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, f00Var.H0, context);
+        String M0 = wi6.M0(2131750257, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = wi6.a0(null, null, 2131750256, Integer.valueOf(f00Var.c2.d.gifts_per_round));
+        b00 b00Var = new b00(context, f00Var.H0, o40.e(context, R.drawable.star_small_inner));
+        b00Var.setTextSize(1, 18.0f);
+        r1c.X(b00Var, p0c.d5, f00Var.H0);
+        r1c.l(b00Var, 34, p0c.Gi, f00Var.H0);
+        b00Var.setHintText(wi6.M0(2131750255, null));
+        b00Var.setFocusable(true);
+        byte b2 = 2;
+        b00Var.setInputType(2);
+        b00Var.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
+        r1c.F(b00Var, p0c.e6, p0c.f6, p0c.j7, f00Var.H0);
+        b00Var.setImeOptions(268435462);
+        b00Var.setBackgroundDrawable(null);
+        b00Var.l1 = bm.M(24.0f);
+        b00Var.setPadding(bm.M(24.0f), bm.M(6.0f), 0, bm.M(6.0f));
+        b00Var.addTextChangedListener(new c00(f00Var, viewArr, b));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.addView(b00Var, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        alertDialog$Builder.b();
+        alertDialog$Builder.n(linearLayout);
+        deVar.a = bm.M(300.0f);
+        alertDialog$Builder.j(wi6.M0(2131750259, null), new o(f00Var, b00Var, (byte) 15));
+        alertDialog$Builder.g(wi6.M0(2131752564, null), new sz((byte) 0));
+        de[] deVarArr = {deVar};
+        if (R != null) {
+            bm.Y2(X, R.getClassGuid());
+        }
+        deVarArr[0].setOnDismissListener(new xf(b00Var, R, X, b2));
+        deVarArr[0].setOnShowListener(new ch(b00Var, (byte) 1));
+        deVarArr[0].show();
+        View d = deVarArr[0].d(-1);
+        viewArr[0] = d;
+        d.setAlpha(0.6f);
+        deVarArr[0].k0 = false;
+        b00Var.setSelection(b00Var.getText().length());
+        return true;
     }
 
-    public /* synthetic */ zz(Object obj, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
+    @Override // tbb, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - bm.M(48.0f)) {
+            return false;
+        }
+        super.dispatchTouchEvent(motionEvent);
+        return true;
+    }
+
+    @Override // tbb
+    public final void e(int i) {
+        this.n0.W0(i);
+    }
+
+    @Override // tbb
+    public final void setValue(int i) {
+        super.setValue(i);
+        this.n0.W0(i);
     }
 }

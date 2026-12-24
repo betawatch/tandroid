@@ -1,33 +1,34 @@
 // default package
 
-import android.content.DialogInterface;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class ksb implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class ksb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ qtb b;
+    public final /* synthetic */ SurfaceTextureHelper b;
 
-    public /* synthetic */ ksb(qtb qtbVar, byte b) {
+    public /* synthetic */ ksb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
         this.a = b;
-        this.b = qtbVar;
+        this.b = surfaceTextureHelper;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        qtb qtbVar = this.b;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
         switch (b) {
             case 0:
-                qtbVar.b1.x(3, false);
-                qtbVar.u0 = null;
+                surfaceTextureHelper.lambda$stopListening$1();
+                break;
+            case 1:
+                surfaceTextureHelper.lambda$dispose$6();
+                break;
+            case 2:
+                surfaceTextureHelper.lambda$returnTextureFrame$5();
                 break;
             default:
-                gtb gtbVar = qtbVar.b1;
-                if (gtbVar != null) {
-                    gtbVar.x(4, false);
-                    break;
-                }
+                surfaceTextureHelper.lambda$forceFrame$3();
                 break;
         }
     }

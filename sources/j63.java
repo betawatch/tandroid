@@ -1,40 +1,341 @@
 // default package
 
-import android.os.Bundle;
-import android.os.ResultReceiver;
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.os.Build;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class j63 {
-    public static t43 a(String str, String str2) {
-        return j36.a(str, "CREATE_CANCELED") ? new r43(str2) : j36.a(str, "CREATE_INTERRUPTED") ? new v43(str2) : new s43(str2, (byte) 2);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class j63 extends FrameLayout {
+    public final Paint a;
+    public final Paint b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
+    public String f;
+    public final TextPaint h;
+    public float n;
+    public final RectF r;
+    public float s;
+    public i63 w;
+
+    public j63(Context context) {
+        super(context);
+        this.r = new RectF(0.0f, 0.0f, 0.0f, 0.0f);
+        Paint paint = new Paint();
+        this.a = paint;
+        Paint.Style style = Paint.Style.FILL;
+        paint.setStyle(style);
+        paint.setColor(-1);
+        paint.setAlpha(xw7.d4);
+        final byte b = 1;
+        paint.setAntiAlias(true);
+        Paint paint2 = new Paint();
+        this.b = paint2;
+        paint2.setStyle(style);
+        paint2.setColor(-11420173);
+        paint2.setAlpha(xw7.d4);
+        paint2.setAntiAlias(true);
+        ImageView imageView = new ImageView(context);
+        this.e = imageView;
+        imageView.setImageResource(R.drawable.msg_photo_flip);
+        imageView.setBackgroundDrawable(p0c.d0(1090519039, 1, -1));
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        final byte b2 = 0;
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: h63
+            public final /* synthetic */ j63 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                j63 j63Var = this.b;
+                switch (b3) {
+                    case 0:
+                        i63 i63Var = j63Var.w;
+                        if (i63Var != null) {
+                            j63Var.setMirrored(i63Var.a());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        i63 i63Var2 = j63Var.w;
+                        if (i63Var2 != null) {
+                            i63Var2.b();
+                            break;
+                        }
+                        break;
+                    default:
+                        i63 i63Var3 = j63Var.w;
+                        if (i63Var3 != null) {
+                            j63Var.setRotated(i63Var3.d());
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        imageView.setOnLongClickListener(new yt(this, (byte) 3));
+        imageView.setContentDescription(wi6.M0(2131754835, null));
+        addView(imageView, n6f.e(70, 64, 19));
+        ImageView imageView2 = new ImageView(context);
+        this.c = imageView2;
+        imageView2.setImageResource(R.drawable.msg_photo_cropfix);
+        imageView2.setBackgroundDrawable(p0c.d0(1090519039, 1, -1));
+        imageView2.setScaleType(scaleType);
+        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: h63
+            public final /* synthetic */ j63 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                j63 j63Var = this.b;
+                switch (b3) {
+                    case 0:
+                        i63 i63Var = j63Var.w;
+                        if (i63Var != null) {
+                            j63Var.setMirrored(i63Var.a());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        i63 i63Var2 = j63Var.w;
+                        if (i63Var2 != null) {
+                            i63Var2.b();
+                            break;
+                        }
+                        break;
+                    default:
+                        i63 i63Var3 = j63Var.w;
+                        if (i63Var3 != null) {
+                            j63Var.setRotated(i63Var3.d());
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        imageView2.setVisibility(8);
+        imageView2.setContentDescription(wi6.M0(2131754918, null));
+        addView(imageView2, n6f.e(70, 64, 19));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setImageResource(R.drawable.msg_photo_rotate);
+        imageView3.setBackgroundDrawable(p0c.d0(1090519039, 1, -1));
+        imageView3.setScaleType(scaleType);
+        final byte b3 = 2;
+        imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: h63
+            public final /* synthetic */ j63 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                j63 j63Var = this.b;
+                switch (b32) {
+                    case 0:
+                        i63 i63Var = j63Var.w;
+                        if (i63Var != null) {
+                            j63Var.setMirrored(i63Var.a());
+                            break;
+                        }
+                        break;
+                    case 1:
+                        i63 i63Var2 = j63Var.w;
+                        if (i63Var2 != null) {
+                            i63Var2.b();
+                            break;
+                        }
+                        break;
+                    default:
+                        i63 i63Var3 = j63Var.w;
+                        if (i63Var3 != null) {
+                            j63Var.setRotated(i63Var3.d());
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        imageView3.setContentDescription(wi6.M0(2131754778, null));
+        addView(imageView3, n6f.e(70, 64, 21));
+        TextPaint textPaint = new TextPaint(1);
+        this.h = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(bm.M(14.0f));
+        setWillNotDraw(false);
+        b(0.0f);
     }
 
-    public static s35 b(String str, String str2) {
-        if (str != null) {
-            int hashCode = str.hashCode();
-            if (hashCode != -1567968963) {
-                if (hashCode != -154594663) {
-                    if (hashCode == 1996705159 && str.equals("GET_NO_CREDENTIALS")) {
-                        return new y08(str2);
-                    }
-                } else if (str.equals("GET_INTERRUPTED")) {
-                    return new t35(str2);
+    public final void a(Canvas canvas, int i, float f, int i2, int i3, boolean z, Paint paint) {
+        int M;
+        int i4;
+        int M2 = (int) ((i2 / 2.0f) - bm.M(70.0f));
+        int cos = (i2 / 2) + ((int) (Math.cos(Math.toRadians(90.0f - ((i * 5) + f))) * M2));
+        float abs = Math.abs(r8) / M2;
+        int min = Math.min(xw7.d4, Math.max(0, (int) ((1.0f - (abs * abs)) * 255.0f)));
+        if (z) {
+            paint = this.b;
+        }
+        Paint paint2 = paint;
+        paint2.setAlpha(min);
+        if (z) {
+            M = bm.M(16.0f);
+            i4 = 4;
+        } else {
+            M = bm.M(12.0f);
+            i4 = 2;
+        }
+        int i5 = i4 / 2;
+        canvas.drawRect(cos - i5, (i3 - M) / 2, cos + i5, (i3 + M) / 2, paint2);
+    }
+
+    public final void b(float f) {
+        this.n = f;
+        if (Math.abs(f) < 0.099d) {
+            f = Math.abs(f);
+        }
+        this.f = String.format("%.1fº", Float.valueOf(f));
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public float getRotation() {
+        return this.n;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int width = getWidth();
+        int height = getHeight();
+        float f = ((-this.n) * 2.0f) % 5.0f;
+        int floor = (int) Math.floor(r0 / 5.0f);
+        int i = 0;
+        while (true) {
+            Paint paint = this.b;
+            if (i >= 16) {
+                j63 j63Var = this;
+                Canvas canvas2 = canvas;
+                paint.setAlpha(xw7.d4);
+                float M = (width - bm.M(2.5f)) / 2;
+                RectF rectF = j63Var.r;
+                rectF.left = M;
+                rectF.top = vu8.E(22.0f, height, 2);
+                rectF.right = (bm.M(2.5f) + width) / 2;
+                rectF.bottom = (bm.M(22.0f) + height) / 2;
+                canvas2.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), paint);
+                String str = j63Var.f;
+                TextPaint textPaint = j63Var.h;
+                canvas2.drawText(j63Var.f, (width - textPaint.measureText(str)) / 2.0f, bm.M(14.0f), textPaint);
+                return;
+            }
+            Paint paint2 = this.a;
+            j63 j63Var2 = this;
+            Canvas canvas3 = canvas;
+            j63Var2.a(canvas3, i, f, width, height, i == floor || (i == 0 && floor == -1), (i < floor || (i == 0 && f < 0.0f)) ? paint : paint2);
+            int i2 = i;
+            if (i2 != 0) {
+                int i3 = -i2;
+                j63Var2.a(canvas3, i3, f, width, height, i3 == floor + 1, i3 > floor ? paint : paint2);
+            }
+            i = i2 + 1;
+            this = j63Var2;
+            canvas = canvas3;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), bm.M(400.0f)), TLObject.FLAG_30), i2);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        float x = motionEvent.getX();
+        if (actionMasked == 0) {
+            this.s = x;
+            i63 i63Var = this.w;
+            if (i63Var != null) {
+                i63Var.e();
+                return true;
+            }
+        } else {
+            if (actionMasked == 1 || actionMasked == 3) {
+                i63 i63Var2 = this.w;
+                if (i63Var2 != null) {
+                    i63Var2.c();
                 }
-            } else if (str.equals("GET_CANCELED_TAG")) {
-                return new p35(str2);
+                bm.k2(String.format("%.1f°", Float.valueOf(this.n)));
+                return true;
+            }
+            if (actionMasked == 2) {
+                float f = m0c.f(this.n, (float) ((((this.s - x) / bm.p) / 3.141592653589793d) / 1.649999976158142d), 45.0f, -45.0f);
+                if (Build.VERSION.SDK_INT >= 27) {
+                    try {
+                        if ((Math.abs(f - 45.0f) < 0.001f && Math.abs(this.n - 45.0f) >= 0.001f) || (Math.abs(f - (-45.0f)) < 0.001f && Math.abs(this.n - (-45.0f)) >= 0.001f)) {
+                            performHapticFeedback(3, 1);
+                        } else if (Math.floor(this.n / 2.5f) != Math.floor(f / 2.5f)) {
+                            bm.b4(this);
+                        }
+                    } catch (Exception unused) {
+                    }
+                }
+                if (Math.abs(f - this.n) > 0.001d) {
+                    if (Math.abs(f) < 0.05d) {
+                        f = 0.0f;
+                    }
+                    b(f);
+                    i63 i63Var3 = this.w;
+                    if (i63Var3 != null) {
+                        i63Var3.f(this.n);
+                    }
+                    this.s = x;
+                }
             }
         }
-        return new r35(str2, (byte) 2);
+        return true;
     }
 
-    public static void c(ResultReceiver resultReceiver, String str, String str2) {
-        resultReceiver.getClass();
-        Bundle bundle = new Bundle();
-        bundle.putBoolean("FAILURE_RESPONSE", true);
-        bundle.putString("EXCEPTION_TYPE", str);
-        bundle.putString("EXCEPTION_MESSAGE", str2);
-        resultReceiver.send(ConnectionsManager.DEFAULT_DATACENTER_ID, bundle);
+    public void setAspectLock(boolean z) {
+        this.c.setColorFilter(z ? new PorterDuffColorFilter(-11420173, PorterDuff.Mode.MULTIPLY) : null);
+    }
+
+    public void setListener(i63 i63Var) {
+        this.w = i63Var;
+    }
+
+    public void setMirrored(boolean z) {
+        this.e.setColorFilter(z ? new PorterDuffColorFilter(p0c.v0(null, p0c.ig, false), PorterDuff.Mode.MULTIPLY) : null);
+    }
+
+    public void setRotated(boolean z) {
+        this.d.setColorFilter(z ? new PorterDuffColorFilter(p0c.v0(null, p0c.ig, false), PorterDuff.Mode.MULTIPLY) : null);
+    }
+
+    public void setFreeform(boolean z) {
     }
 }

@@ -1,34 +1,21 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.TwoStepVerificationActivity;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class fab implements tw7 {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ ry0[] b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fab implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pcb b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
-    public final /* synthetic */ boolean d;
-
-    public /* synthetic */ fab(pcb pcbVar, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = pcbVar;
-        this.c = twoStepVerificationActivity;
-        this.d = z;
+    public fab(boolean[] zArr, ry0[] ry0VarArr) {
+        this.a = zArr;
+        this.b = ry0VarArr;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
-            case 0:
-                cm.f3(new iab(this.b, tLObject, this.c, this.d, tL_error));
-                break;
-            default:
-                cm.f3(new iab(this.b, tL_error, this.c, tLObject, this.d));
-                break;
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ry0 ry0Var;
+        if (i == xw7.G3 && this.a[0] && (ry0Var = this.b[0]) != null) {
+            ry0Var.dismiss();
         }
     }
 }

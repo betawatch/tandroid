@@ -4,7 +4,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j6 implements Runnable {
     public final /* synthetic */ byte a;
@@ -30,25 +30,25 @@ public final /* synthetic */ class j6 implements Runnable {
                 actionBarLayout.x.requestLayout();
                 break;
             case 2:
-                Drawable drawable = ActionBarLayout.z1;
+                Drawable drawable = ActionBarLayout.w1;
                 if (actionBarLayout.a && actionBarLayout.getLastFragment() != null && actionBarLayout.s.getChildCount() == 0) {
-                    boolean z = g31.a;
-                    pj4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.s1)), true);
+                    boolean z = l21.a;
+                    zf4.g(new RuntimeException(TextUtils.join(", ", actionBarLayout.p1)), true);
                     actionBarLayout.V(true, true);
                     break;
                 }
                 break;
             case 3:
-                Drawable drawable2 = ActionBarLayout.z1;
+                Drawable drawable2 = ActionBarLayout.w1;
                 actionBarLayout.D(false);
                 break;
             case 4:
-                Drawable drawable3 = ActionBarLayout.z1;
+                Drawable drawable3 = ActionBarLayout.w1;
                 actionBarLayout.D(false);
                 break;
             default:
-                Drawable drawable4 = ActionBarLayout.z1;
-                actionBarLayout.L0.setVisibility(8);
+                Drawable drawable4 = ActionBarLayout.w1;
+                actionBarLayout.I0.setVisibility(8);
                 break;
         }
     }

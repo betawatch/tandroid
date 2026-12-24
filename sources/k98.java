@@ -1,47 +1,98 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Typeface;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class k98 extends l98 {
-    public final n7 P;
+public final class k98 extends FrameLayout {
+    public final ImageView a;
+    public final TextView b;
+    public final TextView c;
 
     public k98(Context context) {
-        super(context, null);
-        n7 n7Var = new n7((byte) 5, context, this);
-        this.P = n7Var;
-        n7Var.setTextSize(1, 18.0f);
-        m7c.X(n7Var, j6c.A6, null);
-        m7c.D(n7Var, j6c.B6, null);
-        n7Var.setBackground(null);
-        n7Var.setSingleLine(true);
-        n7Var.setInputType(1);
-        n7Var.setTypeface(Typeface.DEFAULT);
-        m7c.l(n7Var, 30, j6c.f6, null);
-        n7Var.setCursorWidth(1.5f);
-        n7Var.setPadding(cm.M(15.0f), 0, cm.M(15.0f), 0);
-        e(n7Var);
-        addView(n7Var, zdf.e(-1, -2, 16));
+        super(context);
+        ImageView imageView = new ImageView(context);
+        this.a = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.fingerprint);
+        addView(imageView, n6f.e(-1, -1, xw7.D1));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTypeface(bm.o());
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 26.0f);
+        textView.setGravity(17);
+        addView(textView, n6f.d(-1, -2.0f, 17, 0.0f, -5.33f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setTypeface(bm.o());
+        textView2.setTextSize(1, 10.0f);
+        textView2.setTextColor(ConnectionsManager.DEFAULT_DATACENTER_ID);
+        textView2.setGravity(17);
+        addView(textView2, n6f.d(-1, -2.0f, 17, 0.0f, 14.0f, 0.0f, 0.0f));
     }
 
-    public EditTextBoldCursor getEditText() {
-        return this.P;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.Button");
     }
 
-    public void setHint(String str) {
-        setText(str);
+    public void setImage(int i) {
+        ImageView imageView = this.a;
+        imageView.setVisibility(0);
+        this.b.setVisibility(8);
+        this.c.setVisibility(8);
+        imageView.setImageResource(i);
     }
 
-    @Override // l98, c6c
-    public final void updateColors() {
-        super.updateColors();
-        try {
-            invalidate();
-        } catch (Exception e) {
-            pj4.g(e, true);
+    public void setNum(int i) {
+        String str;
+        this.a.setVisibility(8);
+        TextView textView = this.b;
+        textView.setVisibility(0);
+        TextView textView2 = this.c;
+        textView2.setVisibility(0);
+        textView.setText(String.valueOf(i));
+        if (i != 0) {
+            switch (i) {
+                case 2:
+                    str = "ABC";
+                    break;
+                case 3:
+                    str = "DEF";
+                    break;
+                case 4:
+                    str = "GHI";
+                    break;
+                case 5:
+                    str = "JKL";
+                    break;
+                case 6:
+                    str = "MNO";
+                    break;
+                case 7:
+                    str = "PQRS";
+                    break;
+                case 8:
+                    str = "TUV";
+                    break;
+                case 9:
+                    str = "WXYZ";
+                    break;
+                default:
+                    str = "";
+                    break;
+            }
+        } else {
+            str = "+";
         }
+        textView2.setText(str);
     }
 }

@@ -1,36 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class x5d implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a6d b;
+public final class x5d extends so3 {
+    public final /* synthetic */ y5d M;
 
-    public /* synthetic */ x5d(a6d a6dVar, byte b) {
-        this.a = b;
-        this.b = a6dVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x5d(y5d y5dVar, Context context) {
+        super(context);
+        this.M = y5dVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        a6d a6dVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = a6dVar.d;
-                layoutParams.x = (int) floatValue;
-                cm.Q3(a6dVar.c, a6dVar.a, layoutParams);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = a6dVar.d;
-                layoutParams2.y = (int) floatValue2;
-                cm.Q3(a6dVar.c, a6dVar.a, layoutParams2);
-                break;
-        }
+    @Override // so3, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.M.y && super.onTouchEvent(motionEvent);
     }
 }

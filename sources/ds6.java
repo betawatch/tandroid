@@ -1,47 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ds6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ es6 b;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
-    public /* synthetic */ ds6(es6 es6Var, byte b) {
-        this.a = b;
-        this.b = es6Var;
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public abstract class ds6 {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        es6 es6Var = this.b;
-        switch (b) {
-            case 0:
-                fs6 fs6Var = es6Var.d;
-                if (es6Var.b) {
-                    boolean z = fs6Var.P;
-                    bi9 bi9Var = fs6Var.O;
-                    ik1 ik1Var = fs6Var.n;
-                    if (z && System.currentTimeMillis() - es6Var.a >= 10000) {
-                        ik1Var.setAnimation(bi9Var);
-                        bi9Var.J(0, false, false);
-                        bi9Var.v0 = new ds6(es6Var, (byte) 1);
-                        ik1Var.d();
-                        es6Var.a = System.currentTimeMillis();
-                    }
-                    ik1Var.postDelayed(es6Var.c, 1000L);
-                    break;
+    public static Bitmap a(j4c j4cVar, double d, double d2, int i, int i2) {
+        final j4c j4cVar2 = j4cVar;
+        Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.drawColor(j4cVar2.d());
+        float pow = (float) Math.pow(2.0d, 0.0d);
+        int i3 = j4cVar2.d;
+        double sin = Math.sin(Math.toRadians(Math.max(-85.0511d, Math.min(85.0511d, d))));
+        double d3 = i3 * pow;
+        double d4 = 32768.0d * d3;
+        double d5 = i;
+        double d6 = (d5 / 2.0d) - (((d2 + 180.0d) / 360.0d) * d4);
+        double d7 = i2;
+        double log = (d7 / 2.0d) - ((0.5d - (Math.log((sin + 1.0d) / (1.0d - sin)) / 12.566370614359172d)) * d4);
+        int floor = (int) Math.floor((-d6) / d3);
+        int floor2 = (int) Math.floor((d5 - d6) / d3);
+        int max = Math.max(0, (int) Math.floor((-log) / d3));
+        int min = Math.min(32767, (int) Math.floor((d7 - log) / d3));
+        ArrayList arrayList = new ArrayList();
+        HashSet hashSet = new HashSet();
+        for (final int i4 = max; i4 <= min; i4++) {
+            int i5 = floor;
+            while (i5 <= floor2) {
+                int i6 = max;
+                final int i7 = ((i5 % 32768) + 32768) % 32768;
+                int i8 = i5;
+                double d8 = d6;
+                if (hashSet.add(Long.valueOf(((i7 >> 1) << 32) | (i4 >> 1)))) {
+                    final int i9 = 15;
+                    arrayList.add(a.submit(new Callable() { // from class: cs6
+                        @Override // java.util.concurrent.Callable
+                        public final Object call() {
+                            j4c j4cVar3 = j4c.this;
+                            h4c h4cVar = new h4c(j4cVar3, i9, i7, i4);
+                            j4cVar3.h(h4cVar.e, h4cVar.f, h4cVar.g);
+                            return null;
+                        }
+                    }));
                 }
-                break;
-            case 1:
-                cm.f3(new ds6(es6Var, (byte) 2));
-                break;
-            default:
-                fs6 fs6Var2 = es6Var.d;
-                bi9 bi9Var2 = fs6Var2.N;
-                bi9Var2.J(0, false, false);
-                fs6Var2.n.setAnimation(bi9Var2);
-                break;
+                i5 = i8 + 1;
+                max = i6;
+                d6 = d8;
+            }
         }
+        int i10 = max;
+        double d9 = d6;
+        int size = arrayList.size();
+        int i11 = 0;
+        while (i11 < size) {
+            Object obj = arrayList.get(i11);
+            i11++;
+            try {
+                ((Future) obj).get();
+            } catch (Exception e) {
+                throw new IOException(e);
+            }
+        }
+        int[] iArr = {floor >> 1, i10 >> 1, floor2 >> 1, min >> 1};
+        int i12 = i10;
+        while (i12 <= min) {
+            int i13 = floor;
+            while (i13 <= floor2) {
+                canvas.save();
+                canvas.translate((float) ((i13 * d3) + d9), (float) ((i12 * d3) + log));
+                canvas.scale(pow, pow);
+                long nanoTime = System.nanoTime();
+                h4c h4cVar = new h4c(j4cVar2, 15, ((i13 % 32768) + 32768) % 32768, i12);
+                int i14 = min;
+                h4cVar.j = j4cVar2.h(h4cVar.e, h4cVar.f, h4cVar.g);
+                long nanoTime2 = System.nanoTime();
+                canvas.save();
+                canvas.clipRect(0, 0, i3, i3);
+                Canvas canvas2 = canvas;
+                j4cVar2.b(canvas2, h4cVar, nanoTime, nanoTime2, iArr);
+                canvas2.restore();
+                canvas2.restore();
+                i13++;
+                j4cVar2 = j4cVar;
+                canvas = canvas2;
+                floor2 = floor2;
+                min = i14;
+                pow = pow;
+            }
+            i12++;
+            j4cVar2 = j4cVar;
+            min = min;
+            pow = pow;
+        }
+        return createBitmap;
     }
 }

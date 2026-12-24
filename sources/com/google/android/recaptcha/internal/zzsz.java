@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 final class zzsz implements Map.Entry {
     private final Map.Entry zza;
@@ -25,7 +25,7 @@ final class zzsz implements Map.Entry {
         if (obj instanceof zzts) {
             return ((zztc) this.zza.getValue()).zzc((zzts) obj);
         }
-        nn6.k("LazyField now only used for MessageSet, and the value of MessageSet must be an instance of MessageLite");
+        vi6.i("LazyField now only used for MessageSet, and the value of MessageSet must be an instance of MessageLite");
         return null;
     }
 

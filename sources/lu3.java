@@ -1,35 +1,30 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.PriorityBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class lu3 extends ThreadPoolExecutor implements AutoCloseable {
-    public final /* synthetic */ o03 a;
+public final /* synthetic */ class lu3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nu3 b;
+    public final /* synthetic */ ou3 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lu3(o03 o03Var, PriorityBlockingQueue priorityBlockingQueue) {
-        super(1, 1, 60L, TimeUnit.SECONDS, priorityBlockingQueue);
-        this.a = o03Var;
+    public /* synthetic */ lu3(nu3 nu3Var, ou3 ou3Var, byte b) {
+        this.a = b;
+        this.b = nu3Var;
+        this.c = ou3Var;
     }
 
-    @Override // java.util.concurrent.ThreadPoolExecutor
-    public final void beforeExecute(Thread thread, Runnable runnable) {
-        CountDownLatch countDownLatch = (CountDownLatch) this.a.c;
-        if (countDownLatch != null) {
-            try {
-                countDownLatch.await();
-            } catch (InterruptedException e) {
-                pj4.g(e, true);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ou3 ou3Var = this.c;
+        nu3 nu3Var = this.b;
+        switch (b) {
+            case 0:
+                ou3Var.I(nu3Var.a, nu3Var.b);
+                break;
+            default:
+                ou3Var.y(nu3Var.a, nu3Var.b);
+                break;
         }
-    }
-
-    @Override // java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.d(this);
     }
 }

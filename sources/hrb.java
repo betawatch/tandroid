@@ -1,68 +1,22 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hrb implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ prb b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class hrb extends jm5 {
+    public final jo r;
 
-    public /* synthetic */ hrb(prb prbVar, byte b) {
-        this.a = b;
-        this.b = prbVar;
-    }
-
-    @Override // yvc
-    public final void a(Object obj) {
-        byte b = this.a;
-        byte b2 = 1;
-        prb prbVar = this.b;
-        switch (b) {
-            case 0:
-                urb urbVar = prbVar.d0;
-                urbVar.l1 = (TLRPC.InputPeer) obj;
-                HashSet hashSet = urbVar.t1;
-                hashSet.clear();
-                if (urbVar.D1 && urbVar.z1) {
-                    urbVar.z1 = false;
-                }
-                yvc yvcVar = urbVar.P1;
-                if (yvcVar != null) {
-                    yvcVar.a(urbVar.l1);
-                }
-                asb asbVar = urbVar.Q1;
-                if (asbVar != null) {
-                    asbVar.a(new HashSet(hashSet));
-                }
-                prbVar.h(true);
-                break;
-            case 1:
-                urb urbVar2 = prbVar.d0;
-                int i = urb.W1;
-                urbVar2.B0(new srb(5, urbVar2.a, (ArrayList) obj), new ll8(urbVar2, b2), false);
-                break;
-            case 2:
-                urb urbVar3 = prbVar.d0;
-                HashSet hashSet2 = urbVar3.t1;
-                hashSet2.add(Integer.valueOf(((pnb) obj).a));
-                prbVar.h(true);
-                asb asbVar2 = urbVar3.Q1;
-                if (asbVar2 != null) {
-                    asbVar2.a(new HashSet(hashSet2));
-                    break;
-                }
-                break;
-            default:
-                String str = (String) obj;
-                if (str != null && str.isEmpty()) {
-                    str = null;
-                }
-                prbVar.M = str;
-                prbVar.h(false);
-                break;
-        }
+    public hrb(Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        jo joVar = new jo(context, true, true, true);
+        this.r = joVar;
+        joVar.b(0.45f, 240L, a73.h);
+        joVar.setGravity(wi6.a0 ? 3 : 5);
+        joVar.setTextSize(bm.M(15.0f));
+        joVar.setTypeface(bm.o());
+        r1c.U(joVar, p0c.F6, k0cVar);
+        addView(joVar, n6f.d(-2, 24.0f, (wi6.a0 ? 3 : 5) | 80, 24.0f, 0.0f, 24.0f, 0.0f));
+        r1c.h(p0c.b5, k0cVar, this);
     }
 }

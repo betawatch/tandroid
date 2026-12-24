@@ -1,271 +1,179 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.SharedPreferences;
 import java.util.ArrayList;
-import org.telegram.ui.SessionsActivity;
+import java.util.Arrays;
+import org.telegram.messenger.video.VideoAds;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class mca extends bn9 {
-    public final /* synthetic */ byte j3;
-    public final /* synthetic */ Object k3;
+public final /* synthetic */ class mca implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mca(byte b, Context context, Object obj) {
-        super(context, null);
-        this.j3 = b;
-        this.k3 = obj;
+    public /* synthetic */ mca(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // bn9
-    public final boolean N0(View view, float f, float f2) {
-        switch (this.j3) {
-            case 5:
-                return true;
-            case 8:
-                if (!((o3d) this.k3).n) {
-                    return true;
-                }
-                int M = cm.M(6.0f);
-                RectF rectF = ((m3d) view).c;
-                float f3 = M;
-                return rectF.left - f3 >= f || rectF.right + f3 <= f;
-            default:
-                return super.N0(view, f, f2);
-        }
-    }
-
-    @Override // bn9
-    public final boolean Y0() {
-        switch (this.j3) {
-            case 7:
-                return getAdapter() != null && ((fvc) this.k3).A1 && getAdapter().b() <= 2;
-            default:
-                return super.Y0();
-        }
-    }
-
-    @Override // android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        switch (this.j3) {
-            case 8:
-                super.addView(view, i, layoutParams);
-                if (!((o3d) this.k3).c0) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                    view.setAlpha(1.0f);
-                    break;
-                } else {
-                    view.setScaleX(0.3f);
-                    view.setScaleY(0.3f);
-                    view.setAlpha(0.0f);
-                    break;
-                }
-            default:
-                super.addView(view, i, layoutParams);
-                break;
-        }
-    }
-
-    @Override // bn9
-    public final Integer c1(int i) {
-        int i2;
-        switch (this.j3) {
-            case 1:
-                return 0;
-            case 2:
-            default:
-                return super.c1(i);
-            case 3:
-                i2 = ((SessionsActivity) this.k3).terminateAllSessionsRow;
-                f6c f6cVar = this.r2;
-                return i == i2 ? Integer.valueOf(j6c.p1(0.1f, j6c.u0(j6c.j7, f6cVar))) : Integer.valueOf(j6c.u0(j6c.c6, f6cVar));
-        }
-    }
-
-    @Override // bn9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.j3) {
-            case 2:
-                io3 io3Var = (io3) this.k3;
-                ug6 ug6Var = io3Var.i0;
-                pg3 pg3Var = io3Var.g0;
-                wda wdaVar = io3Var.h0;
-                if (wdaVar != null && pg3Var != null && ug6Var != null && wdaVar.q0) {
-                    canvas.save();
-                    invalidate();
-                    int b = wdaVar.b() - 1;
-                    int i = 0;
-                    while (true) {
-                        if (i < getChildCount()) {
-                            View childAt = getChildAt(i);
-                            if (RecyclerView.U(childAt) == b) {
-                                canvas.clipRect(0.0f, 0.0f, getWidth(), childAt.getTranslationY() + childAt.getBottom());
-                            } else {
-                                i++;
-                            }
-                        }
-                    }
-                }
-                super.dispatchDraw(canvas);
-                if (wdaVar != null && pg3Var != null && ug6Var != null && wdaVar.q0) {
-                    canvas.restore();
-                }
-                if (wdaVar != null && wdaVar.s0 != null) {
-                    canvas.save();
-                    canvas.translate(wdaVar.s0.getLeft(), wdaVar.s0.getTranslationY() + wdaVar.s0.getTop());
-                    wdaVar.s0.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // bn9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.j3) {
-            case 1:
-                LinearLayout linearLayout = ((fda) this.k3).f;
-                if (linearLayout == null || linearLayout.getAlpha() <= 0.5f) {
-                    break;
-                }
-                break;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.j3) {
-            case 6:
-                lmb lmbVar = (lmb) this.k3;
-                fq fqVar = lmbVar.e2;
-                if (!(view instanceof pkb) || !lmbVar.K1) {
-                    break;
-                } else {
-                    int b = lmbVar.l1.W(view).b();
-                    canvas.save();
-                    ArrayList arrayList = (ArrayList) fqVar.d;
-                    canvas.rotate(arrayList.isEmpty() ? 0.0f : ((Float) arrayList.get(b - ((b / 6) * 6))).floatValue(), (view.getMeasuredWidth() / 2.0f) + view.getLeft(), (view.getMeasuredHeight() / 2.0f) + view.getTop());
-                    ArrayList arrayList2 = (ArrayList) fqVar.e;
-                    float floatValue = arrayList2.isEmpty() ? 0.0f : ((Float) arrayList2.get(b - ((b / 6) * 6))).floatValue();
-                    ArrayList arrayList3 = (ArrayList) fqVar.f;
-                    canvas.translate(floatValue, arrayList3.isEmpty() ? 0.0f : ((Float) arrayList3.get(b - ((b / 6) * 6))).floatValue());
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    invalidate();
-                    break;
-                }
-                break;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        byte b = this.j3;
-        f6c f6cVar = this.r2;
-        Object obj = this.k3;
-        switch (b) {
-            case 4:
-                return super.onInterceptTouchEvent(motionEvent) || n03.e().h(motionEvent, ((j1b) obj).k1, null, f6cVar);
-            case 5:
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-            case 6:
-                lmb lmbVar = (lmb) obj;
-                if (lmbVar.K1) {
-                    return super.onInterceptTouchEvent(motionEvent);
-                }
-                return super.onInterceptTouchEvent(motionEvent) || n03.e().h(motionEvent, lmbVar.l1, lmbVar.f2, f6cVar);
-        }
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.j3;
-        Object obj = this.k3;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 11;
+        byte b3 = 14;
+        byte b4 = 20;
+        byte b5 = 7;
+        byte b6 = 2;
+        byte b7 = 12;
+        byte b8 = 1;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                ((rca) obj).a();
+                bm.g3(new ay9((oca) obj, tLObject, b4));
                 break;
-            case 5:
-                ((t8b) obj).x0();
-                super.onLayout(z, i, i2, i3, i4);
+            case 1:
+                bm.g3(new dra((zsa) obj, tL_error, tLObject, b8));
                 break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
+            case 2:
+                bm.g3(new c7b(tLObject, (gr9) obj, b8));
                 break;
-        }
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        byte b = this.j3;
-        Object obj = this.k3;
-        switch (b) {
+            case 3:
+                bm.g3(new c7b(obj, (Object) tLObject, (byte) 3));
+                break;
             case 4:
-                if (!((j1b) obj).p1) {
-                    super.requestLayout();
+                wbb wbbVar = (wbb) obj;
+                if (tLObject instanceof TLRPC.TL_boolTrue) {
+                    en7.a0(wbbVar.i1).n1(new ArrayList(Arrays.asList(wbbVar.B1.k)), true, true, true, 0, false, 0, 0L);
                     break;
                 }
                 break;
             case 5:
-            default:
-                super.requestLayout();
+                bm.g3(new tfb((StickersActivity) obj, (byte) 1));
                 break;
             case 6:
-                if (!((lmb) obj).Z1) {
-                    super.requestLayout();
+                bm.g3(new dra(obj, (Object) tL_error, (Object) tLObject, (byte) 24));
+                break;
+            case 7:
+                bm.g3(new c7b((xw1) obj, tL_error, b2));
+                break;
+            case 8:
+                bm.g3(new mcb((mlb) obj, b5));
+                break;
+            case 9:
+                bm.g3(new c7b((mhb) obj, tLObject, b7));
+                break;
+            case 10:
+                bm.g3(new c7b((nhb) obj, tLObject, b3));
+                break;
+            case 11:
+                bm.g3(new ijb((hkb) obj, tLObject, b8));
+                break;
+            case 12:
+                bm.g3(new ijb((vkb) obj, tLObject, b6));
+                break;
+            case 13:
+                cac cacVar = (cac) obj;
+                if (tL_error == null) {
+                    TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats = (TLRPC.TL_messages_inactiveChats) tLObject;
+                    ArrayList arrayList = new ArrayList();
+                    for (int i = 0; i < tL_messages_inactiveChats.chats.size(); i++) {
+                        TLRPC.Chat chat = tL_messages_inactiveChats.chats.get(i);
+                        int currentTime = (cacVar.getConnectionsManager().getCurrentTime() - tL_messages_inactiveChats.dates.get(i).intValue()) / 86400;
+                        String G = currentTime < 30 ? wi6.G(currentTime, "Days", new Object[0]) : currentTime < 365 ? wi6.G(currentTime / 30, "Months", new Object[0]) : wi6.G(currentTime / 365, "Years", new Object[0]);
+                        if (bf2.n0(chat)) {
+                            arrayList.add(wi6.a0("InactiveChatSignature", null, 2131748883, wi6.G(chat.participants_count, "Members", new Object[0]), G));
+                        } else if (bf2.T(chat)) {
+                            arrayList.add(wi6.a0("InactiveChannelSignature", null, 2131748884, G));
+                        } else {
+                            arrayList.add(wi6.a0("InactiveChatSignature", null, 2131748883, wi6.G(chat.participants_count, "Members", new Object[0]), G));
+                        }
+                    }
+                    bm.g3(new djb(cacVar, arrayList, tL_messages_inactiveChats, (byte) 15));
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.j3) {
-            case 8:
-                super.setAlpha(f);
-                ((o3d) this.k3).invalidate();
+            case 14:
+                sbc sbcVar = (sbc) obj;
+                if (tLObject != null) {
+                    sbcVar.getMessagesController().b4((TLRPC.Updates) tLObject, false);
+                    break;
+                } else {
+                    sbcVar.getClass();
+                    break;
+                }
+            case 15:
+                kec kecVar = (kec) obj;
+                if (tLObject != null) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    pk7.u1(kecVar.e).b4(updates, false);
+                    if (!updates.chats.isEmpty()) {
+                        bm.h3(new ijb((Object) kecVar, (Object) updates, (byte) 28), 1000L);
+                        break;
+                    }
+                }
+                break;
+            case 16:
+                bm.g3(new pfc((qgc) obj, tLObject, b8));
+                break;
+            case 17:
+                cjc cjcVar = (cjc) obj;
+                cjcVar.getClass();
+                bm.g3(new djb(cjcVar, tL_error, tLObject, (byte) 19));
+                break;
+            case 18:
+                int i2 = UndoView.j0;
+                bm.g3(new pfc((UndoView) obj, tLObject, (byte) 9));
+                break;
+            case 19:
+                bm.g3(new pfc((vmc) obj, tLObject, b2));
+                break;
+            case 20:
+                znc zncVar = (znc) obj;
+                zncVar.getClass();
+                bm.g3(new pfc(zncVar, tLObject, b7));
+                break;
+            case 21:
+                doc docVar = (doc) obj;
+                docVar.getClass();
+                bm.g3(new pfc(docVar, tLObject, (byte) 13));
+                break;
+            case 22:
+                bm.g3(new pfc((toc) obj, tLObject, b3));
+                break;
+            case 23:
+                bm.g3(new djb((cpc) obj, tLObject, tL_error, b4));
+                break;
+            case 24:
+                ((VideoAds) obj).lambda$load$1(tLObject, tL_error);
+                break;
+            case 25:
+                VoIPService.lambda$updateServerConfig$104((SharedPreferences) obj, tLObject, tL_error);
+                break;
+            case 26:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                wallpapersListActivity.getClass();
+                bm.g3(new j6d(wallpapersListActivity, b5));
+                break;
+            case 27:
+                nad nadVar = (nad) obj;
+                if (tLObject != null) {
+                    bm.g3(new c5d(nadVar, tLObject, b7));
+                    break;
+                }
+                break;
+            case 28:
+                bm.g3(new c5d((bcd) obj, tLObject, (byte) 17));
                 break;
             default:
-                super.setAlpha(f);
+                bm.g3(new c5d(tLObject, (yed) obj, (byte) 27));
                 break;
         }
-    }
-
-    @Override // bn9, android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.j3) {
-            case 7:
-                super.setTranslationY(f);
-                getLocationInWindow(new int[2]);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mca(KeyEvent.Callback callback, Context context, f6c f6cVar, byte b) {
-        super(context, f6cVar);
-        this.j3 = b;
-        this.k3 = callback;
     }
 }

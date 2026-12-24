@@ -8,7 +8,7 @@ import android.os.SystemClock;
 import android.text.TextUtils;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class NotificationsDisabledReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -26,12 +26,12 @@ public class NotificationsDisabledReceiver extends BroadcastReceiver {
                 if (intValue < 0 || intValue >= 4) {
                     return;
                 }
-                if (g31.a) {
-                    pj4.b("received disabled notification channel event for " + stringExtra + " state = " + booleanExtra);
+                if (l21.a) {
+                    zf4.b("received disabled notification channel event for " + stringExtra + " state = " + booleanExtra);
                 }
-                if (SystemClock.elapsedRealtime() - t38.n(k5.a(intValue).a).S <= 1000) {
-                    if (g31.a) {
-                        pj4.b("received disable notification event right after creating notification channel, ignoring");
+                if (SystemClock.elapsedRealtime() - vy7.n(k5.a(intValue).a).P <= 1000) {
+                    if (l21.a) {
+                        zf4.b("received disable notification event right after creating notification channel, ignoring");
                         return;
                     }
                     return;
@@ -43,62 +43,62 @@ public class NotificationsDisabledReceiver extends BroadcastReceiver {
                     if (!stringExtra.equals(d.getString("channels", null))) {
                         return;
                     }
-                    if (g31.a) {
-                        pj4.b("apply channel{channel} " + stringExtra + " state");
+                    if (l21.a) {
+                        zf4.b("apply channel{channel} " + stringExtra + " state");
                     }
-                    d.edit().putInt(t38.k(2), booleanExtra ? Integer.MAX_VALUE : 0).commit();
-                    t38.n(k5.a(intValue).a).b0(2);
+                    d.edit().putInt(vy7.k(2), booleanExtra ? Integer.MAX_VALUE : 0).commit();
+                    vy7.n(k5.a(intValue).a).b0(2);
                 } else if (split[1].startsWith("groups")) {
                     if (!stringExtra.equals(d.getString("groups", null))) {
                         return;
                     }
-                    if (g31.a) {
-                        pj4.b("apply channel{groups} " + stringExtra + " state");
+                    if (l21.a) {
+                        zf4.b("apply channel{groups} " + stringExtra + " state");
                     }
                     SharedPreferences.Editor edit = d.edit();
-                    String k = t38.k(0);
+                    String k = vy7.k(0);
                     if (!booleanExtra) {
                         i = 0;
                     }
                     edit.putInt(k, i).commit();
-                    t38.n(k5.a(intValue).a).b0(0);
+                    vy7.n(k5.a(intValue).a).b0(0);
                 } else if (split[1].startsWith("private")) {
                     if (!stringExtra.equals(d.getString("private", null))) {
                         return;
                     }
-                    if (g31.a) {
-                        pj4.b("apply channel{private} " + stringExtra + " state");
+                    if (l21.a) {
+                        zf4.b("apply channel{private} " + stringExtra + " state");
                     }
-                    d.edit().putInt(t38.k(1), booleanExtra ? Integer.MAX_VALUE : 0).commit();
-                    t38.n(k5.a(intValue).a).b0(1);
+                    d.edit().putInt(vy7.k(1), booleanExtra ? Integer.MAX_VALUE : 0).commit();
+                    vy7.n(k5.a(intValue).a).b0(1);
                 } else if (!split[1].startsWith("stories")) {
                     long longValue = Utilities.A(split[1]).longValue();
                     if (longValue == 0) {
                         return;
                     }
-                    String p = t38.p(longValue, 0L, false);
+                    String p = vy7.p(longValue, 0L, false);
                     if (!stringExtra.equals(d.getString("org.telegram.key" + longValue, null))) {
                         return;
                     }
-                    if (g31.a) {
-                        pj4.b("apply channel{else} " + stringExtra + " state");
+                    if (l21.a) {
+                        zf4.b("apply channel{else} " + stringExtra + " state");
                     }
                     SharedPreferences.Editor edit2 = d.edit();
-                    edit2.putInt(y40.i("notify2_", p), booleanExtra ? 2 : 0);
+                    edit2.putInt(o40.j("notify2_", p), booleanExtra ? 2 : 0);
                     if (!booleanExtra) {
                         edit2.remove("notifyuntil_" + p);
                     }
                     edit2.commit();
-                    t38.n(k5.a(intValue).a).c0(longValue, 0L, true);
+                    vy7.n(k5.a(intValue).a).c0(longValue, 0L, true);
                 } else {
                     if (!stringExtra.equals(d.getString("stories", null))) {
                         return;
                     }
-                    if (g31.a) {
-                        pj4.b("apply channel{stories} " + stringExtra + " state");
+                    if (l21.a) {
+                        zf4.b("apply channel{stories} " + stringExtra + " state");
                     }
-                    d.edit().putBoolean(t38.k(3), !booleanExtra).commit();
-                    t38.n(k5.a(intValue).a).b0(1);
+                    d.edit().putBoolean(vy7.k(3), !booleanExtra).commit();
+                    vy7.n(k5.a(intValue).a).b0(1);
                 }
                 ConnectionsManager.getInstance(k5.a(intValue).a).resumeNetworkMaybe();
             }

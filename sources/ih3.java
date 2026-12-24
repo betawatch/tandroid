@@ -1,33 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ih3 extends kb4 {
-    public static final ih3 d;
-    public p13 c;
+public final class ih3 {
+    public final kb9 a;
+    public final byte b;
+    public final byte c;
 
-    static {
-        int i = h2c.c;
-        int i2 = h2c.d;
-        long j = h2c.e;
-        String str = h2c.a;
-        ih3 ih3Var = new ih3();
-        ih3Var.c = new p13(i, j, str, i2);
-        d = ih3Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ih3(kb9 kb9Var, int i, int i2) {
+        vaf.a(kb9Var, "Null dependency anInterface.");
+        this.a = kb9Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // l13
-    public final void c(i13 i13Var, Runnable runnable) {
-        this.c.b(runnable, false);
+    public static ih3 a(kb9 kb9Var) {
+        return new ih3(kb9Var, 1, 0);
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
+    public static ih3 b(Class cls) {
+        return new ih3(1, 0, cls);
     }
 
-    @Override // l13
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ih3)) {
+            return false;
+        }
+        ih3 ih3Var = (ih3) obj;
+        return this.a.equals(ih3Var.a) && this.b == ih3Var.b && this.c == ih3Var.c;
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c;
+    }
+
     public final String toString() {
-        return "Dispatchers.Default";
+        String str;
+        StringBuilder sb = new StringBuilder("Dependency{anInterface=");
+        sb.append(this.a);
+        sb.append(", type=");
+        byte b = this.b;
+        sb.append(b == 1 ? "required" : b == 0 ? "optional" : "set");
+        sb.append(", injection=");
+        byte b2 = this.c;
+        if (b2 == 0) {
+            str = "direct";
+        } else if (b2 == 1) {
+            str = "provider";
+        } else {
+            if (b2 != 2) {
+                o67.b(nu9.k(b2, "Unsupported injection: "));
+                return null;
+            }
+            str = "deferred";
+        }
+        return o40.l(sb, str, "}");
+    }
+
+    public ih3(int i, int i2, Class cls) {
+        this(kb9.a(cls), i, i2);
     }
 }

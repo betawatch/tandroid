@@ -1,384 +1,153 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.os.SystemClock;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
 public final class xm5 {
-    public final bi9 a = new bi9(R.raw.voice_mini, cm.M(24.0f), cm.M(24.0f), true, null);
-    public final bi9 b = new bi9(R.raw.hand_2, cm.M(15.0f), cm.M(15.0f), true, null);
-    public ei9 c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public wm5 g;
-    public TLRPC.GroupCallParticipant h;
-    public final vm5 i;
-    public final vm5 j;
-    public boolean k;
-    public final vm5 l;
-    public final vm5 m;
+    public final List a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final float l;
+    public final int m;
+    public final String n;
+    public final yja o;
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [vm5] */
-    /* JADX WARN: Type inference failed for: r0v1, types: [vm5] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [vm5] */
-    /* JADX WARN: Type inference failed for: r0v3, types: [vm5] */
-    public xm5() {
-        final byte b = 0;
-        this.i = new Runnable(this) { // from class: vm5
-            public final /* synthetic */ xm5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                int i = 0;
-                xm5 xm5Var = this.b;
-                switch (b2) {
-                    case 0:
-                        xm5Var.b.O(0, null);
-                        bi9 bi9Var = xm5Var.a;
-                        bi9Var.O(0, null);
-                        ei9 ei9Var = xm5Var.c;
-                        if (ei9Var != null) {
-                            ei9Var.setAnimation(bi9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        bi9 bi9Var2 = xm5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = v18.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        bi9Var2.L(i2);
-                        bi9Var2.O(i2 - 1, xm5Var.i);
-                        bi9Var2.I(i);
-                        ei9 ei9Var2 = xm5Var.c;
-                        if (ei9Var2 != null) {
-                            ei9Var2.setAnimation(bi9Var2);
-                            xm5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        xm5Var.e = false;
-                        wm5 wm5Var = xm5Var.g;
-                        if (wm5Var != null) {
-                            wm5Var.a();
-                        }
-                        xm5Var.d = false;
-                        break;
-                    default:
-                        xm5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        this.j = new Runnable(this) { // from class: vm5
-            public final /* synthetic */ xm5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                int i = 0;
-                xm5 xm5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        xm5Var.b.O(0, null);
-                        bi9 bi9Var = xm5Var.a;
-                        bi9Var.O(0, null);
-                        ei9 ei9Var = xm5Var.c;
-                        if (ei9Var != null) {
-                            ei9Var.setAnimation(bi9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        bi9 bi9Var2 = xm5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = v18.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        bi9Var2.L(i2);
-                        bi9Var2.O(i2 - 1, xm5Var.i);
-                        bi9Var2.I(i);
-                        ei9 ei9Var2 = xm5Var.c;
-                        if (ei9Var2 != null) {
-                            ei9Var2.setAnimation(bi9Var2);
-                            xm5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        xm5Var.e = false;
-                        wm5 wm5Var = xm5Var.g;
-                        if (wm5Var != null) {
-                            wm5Var.a();
-                        }
-                        xm5Var.d = false;
-                        break;
-                    default:
-                        xm5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b3 = 2;
-        this.l = new Runnable(this) { // from class: vm5
-            public final /* synthetic */ xm5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                int i = 0;
-                xm5 xm5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        xm5Var.b.O(0, null);
-                        bi9 bi9Var = xm5Var.a;
-                        bi9Var.O(0, null);
-                        ei9 ei9Var = xm5Var.c;
-                        if (ei9Var != null) {
-                            ei9Var.setAnimation(bi9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        bi9 bi9Var2 = xm5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = v18.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        bi9Var2.L(i2);
-                        bi9Var2.O(i2 - 1, xm5Var.i);
-                        bi9Var2.I(i);
-                        ei9 ei9Var2 = xm5Var.c;
-                        if (ei9Var2 != null) {
-                            ei9Var2.setAnimation(bi9Var2);
-                            xm5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        xm5Var.e = false;
-                        wm5 wm5Var = xm5Var.g;
-                        if (wm5Var != null) {
-                            wm5Var.a();
-                        }
-                        xm5Var.d = false;
-                        break;
-                    default:
-                        xm5Var.c(true);
-                        break;
-                }
-            }
-        };
-        final byte b4 = 3;
-        this.m = new Runnable(this) { // from class: vm5
-            public final /* synthetic */ xm5 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b4;
-                int i = 0;
-                xm5 xm5Var = this.b;
-                switch (b22) {
-                    case 0:
-                        xm5Var.b.O(0, null);
-                        bi9 bi9Var = xm5Var.a;
-                        bi9Var.O(0, null);
-                        ei9 ei9Var = xm5Var.c;
-                        if (ei9Var != null) {
-                            ei9Var.setAnimation(bi9Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        bi9 bi9Var2 = xm5Var.b;
-                        int nextInt = Utilities.b.nextInt(100);
-                        int i2 = v18.E1;
-                        if (nextInt >= 32) {
-                            int i3 = 240;
-                            if (nextInt >= 64) {
-                                if (nextInt >= 97) {
-                                    i3 = 540;
-                                    i2 = nextInt != 98 ? 720 : 420;
-                                }
-                                i = i3;
-                            }
-                            i = i2;
-                            i2 = i3;
-                        }
-                        bi9Var2.L(i2);
-                        bi9Var2.O(i2 - 1, xm5Var.i);
-                        bi9Var2.I(i);
-                        ei9 ei9Var2 = xm5Var.c;
-                        if (ei9Var2 != null) {
-                            ei9Var2.setAnimation(bi9Var2);
-                            xm5Var.c.d();
-                            break;
-                        }
-                        break;
-                    case 2:
-                        xm5Var.e = false;
-                        wm5 wm5Var = xm5Var.g;
-                        if (wm5Var != null) {
-                            wm5Var.a();
-                        }
-                        xm5Var.d = false;
-                        break;
-                    default:
-                        xm5Var.c(true);
-                        break;
-                }
-            }
-        };
+    public xm5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, yja yjaVar) {
+        this.a = list;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = i10;
+        this.l = f;
+        this.m = i11;
+        this.n = str;
+        this.o = yjaVar;
     }
 
-    public final void a(double d) {
-        if (d > 1.5d) {
-            boolean z = this.d;
-            vm5 vm5Var = this.l;
-            if (z) {
-                cm.r(vm5Var);
-            }
-            if (!this.e) {
-                this.e = true;
-                wm5 wm5Var = this.g;
-                if (wm5Var != null) {
-                    wm5Var.a();
-                }
-            }
-            cm.g3(vm5Var, 500L);
-            this.d = true;
-        }
-    }
-
-    public final void b() {
-        this.g = null;
-        this.e = false;
-        cm.r(this.l);
-        cm.r(this.j);
-        cm.r(this.m);
-        this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void c(boolean z) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        bi9 bi9Var;
+    public static xm5 a(m88 m88Var, boolean z, yja yjaVar) {
+        boolean z2;
+        p40 h;
         int i;
-        boolean L;
-        if (this.c == null || (groupCallParticipant = this.h) == null || (bi9Var = this.a) == null) {
-            return;
-        }
-        boolean z2 = groupCallParticipant.muted_by_you && !groupCallParticipant.self;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        TLRPC.GroupCallParticipant groupCallParticipant2 = this.h;
-        boolean z3 = elapsedRealtime - groupCallParticipant2.lastVoiceUpdateTime < 500 ? groupCallParticipant2.hasVoiceDelayed : groupCallParticipant2.hasVoice;
-        boolean z4 = !groupCallParticipant2.self ? (!groupCallParticipant2.muted || (this.e && z3)) && !z2 : VoIPService.getSharedInstance() == null || !VoIPService.getSharedInstance().isMicMute() || (this.e && z3);
-        TLRPC.GroupCallParticipant groupCallParticipant3 = this.h;
-        boolean z5 = (((!groupCallParticipant3.muted || this.e) && !z2) || groupCallParticipant3.can_self_unmute || groupCallParticipant3.raise_hand_rating == 0) ? false : true;
-        if (z5) {
-            long elapsedRealtime2 = SystemClock.elapsedRealtime();
-            long j = this.h.lastRaiseHandDate;
-            long j2 = elapsedRealtime2 - j;
-            if (j != 0 && j2 <= 5000) {
-                cm.g3(this.m, 5000 - j2);
-            }
-            L = bi9Var.L(136);
-        } else {
-            this.c.setAnimation(bi9Var);
-            bi9Var.O(0, null);
-            if (!z4) {
-                i = 69;
-            } else if (this.f) {
-                L = bi9Var.L(36);
+        int i2 = 4;
+        try {
+            if (z) {
+                m88Var.O(4);
             } else {
-                i = 99;
+                m88Var.O(21);
             }
-            L = bi9Var.L(i);
-        }
-        if (!z) {
-            bi9Var.J(bi9Var.f - 1, false, true);
-            this.c.invalidate();
-        } else if (L) {
-            if (z5) {
-                bi9Var.I(99);
-                bi9Var.L(136);
-            } else if (z4 && this.f && !z5) {
-                bi9Var.I(0);
-                bi9Var.L(36);
-            } else if (z4) {
-                bi9Var.I(69);
-                bi9Var.L(99);
-            } else {
-                bi9Var.I(36);
-                bi9Var.L(69);
+            int A = m88Var.A() & 3;
+            int A2 = m88Var.A();
+            int i3 = m88Var.b;
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            while (true) {
+                z2 = true;
+                if (i5 >= A2) {
+                    break;
+                }
+                m88Var.O(1);
+                int H = m88Var.H();
+                for (int i7 = 0; i7 < H; i7++) {
+                    int H2 = m88Var.H();
+                    i6 += H2 + 4;
+                    m88Var.O(H2);
+                }
+                i5++;
             }
-            this.c.d();
-            this.c.invalidate();
-        }
-        this.c.setAnimation(bi9Var);
-        this.f = z5;
-        if (this.k != z2) {
-            this.k = z2;
-            wm5 wm5Var = this.g;
-            if (wm5Var != null) {
-                wm5Var.a();
+            m88Var.N(i3);
+            byte[] bArr = new byte[i6];
+            yja yjaVar2 = yjaVar;
+            int i8 = -1;
+            int i9 = -1;
+            int i10 = -1;
+            int i11 = -1;
+            int i12 = -1;
+            int i13 = -1;
+            int i14 = -1;
+            int i15 = -1;
+            int i16 = -1;
+            int i17 = -1;
+            float f = 1.0f;
+            String str = null;
+            int i18 = 0;
+            int i19 = 0;
+            while (i18 < A2) {
+                int A3 = m88Var.A() & 63;
+                int H3 = m88Var.H();
+                int i20 = i4;
+                yja yjaVar3 = yjaVar2;
+                while (i20 < H3) {
+                    boolean z3 = z2;
+                    int H4 = m88Var.H();
+                    int i21 = A;
+                    System.arraycopy(eud.a, i4, bArr, i19, i2);
+                    int i22 = i19 + 4;
+                    System.arraycopy(m88Var.a, m88Var.b, bArr, i22, H4);
+                    if (A3 == 32 && i20 == 0) {
+                        yjaVar3 = eud.j(i22, i22 + H4, bArr);
+                    } else {
+                        if (A3 == 33 && i20 == 0) {
+                            ur7 i23 = eud.i(bArr, i22, i22 + H4, yjaVar3);
+                            i8 = i23.a + 1;
+                            i9 = i23.g;
+                            int i24 = i23.h;
+                            i11 = i23.c + 8;
+                            i12 = i23.d + 8;
+                            int i25 = i23.k;
+                            i10 = i24;
+                            int i26 = i23.l;
+                            int i27 = i23.m;
+                            float f2 = i23.i;
+                            int i28 = i23.j;
+                            rr7 rr7Var = i23.b;
+                            if (rr7Var != null) {
+                                i = i28;
+                                str = bn2.a(rr7Var.a, rr7Var.c, rr7Var.d, rr7Var.f, rr7Var.b, rr7Var.e);
+                            } else {
+                                i = i28;
+                            }
+                            i17 = i;
+                            f = f2;
+                            i15 = i27;
+                            i14 = i26;
+                            i13 = i25;
+                        } else if (A3 == 39 && i20 == 0 && (h = eud.h(i22, i22 + H4, bArr)) != null && yjaVar3 != null) {
+                            i4 = 0;
+                            i16 = h.a == ((qr7) ((lv5) yjaVar3.b).get(0)).b ? 4 : 5;
+                        }
+                        i4 = 0;
+                    }
+                    i19 = i22 + H4;
+                    m88Var.O(H4);
+                    i20++;
+                    z2 = z3;
+                    A = i21;
+                    i2 = 4;
+                }
+                i18++;
+                yjaVar2 = yjaVar3;
+                i2 = 4;
             }
+            return new xm5(i6 == 0 ? Collections.EMPTY_LIST : Collections.singletonList(bArr), A + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str, yjaVar2);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw p88.a("Error parsing".concat(z ? "L-HEVC config" : "HEVC config"), e);
         }
     }
 }

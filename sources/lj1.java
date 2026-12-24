@@ -1,19 +1,89 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class lj1 extends zha {
-    public final /* synthetic */ ck1 e;
+public final class lj1 extends fd9 {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ Object s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lj1(ck1 ck1Var, kj1 kj1Var) {
-        super(kj1Var);
-        this.e = ck1Var;
+    public /* synthetic */ lj1(byte b, Context context, Object obj) {
+        super(context);
+        this.r = b;
+        this.s = obj;
     }
 
-    @Override // zha, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.U = null;
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
+                super.invalidate();
+                ((pj1) obj).f.invalidate();
+                break;
+            case 1:
+            default:
+                super.invalidate();
+                break;
+            case 2:
+                super.invalidate();
+                ((og5) obj).invalidate();
+                break;
+            case 3:
+                super.invalidate();
+                ((uj5) obj).e.invalidate();
+                break;
+            case 4:
+                super.invalidate();
+                ((nn6) obj).h.invalidate();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.r) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (!((vg2) this.s).C1) {
+                    accessibilityNodeInfo.setText(wi6.M0(2131754745, null));
+                    break;
+                } else {
+                    accessibilityNodeInfo.setText(wi6.M0(2131754746, null));
+                    break;
+                }
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
+                super.invalidate(i, i2, i3, i4);
+                ((pj1) obj).f.invalidate();
+                break;
+            case 1:
+            case 2:
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
+            case 3:
+                super.invalidate(i, i2, i3, i4);
+                ((uj5) obj).e.invalidate();
+                break;
+            case 4:
+                super.invalidate(i, i2, i3, i4);
+                ((nn6) obj).h.invalidate();
+                break;
+        }
     }
 }

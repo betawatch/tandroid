@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class due implements j58 {
-    public static final due a = new due();
+public interface due {
+    void a(Object obj, byte[] bArr, int i, int i2, nt6 nt6Var);
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)));
-    }
+    void b(Object obj, yfe yfeVar);
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    boolean c(gle gleVar, gle gleVar2);
+
+    int d(gle gleVar);
+
+    boolean e(Object obj);
+
+    int f(gle gleVar);
+
+    gle zze();
+
+    void zzf(Object obj);
+
+    void zzg(Object obj, Object obj2);
 }

@@ -1,19 +1,13 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.concurrent.TimeoutException;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class k7e implements cje, IInterface {
-    public final IBinder a;
-
-    public k7e(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+public final class k7e extends TimeoutException {
+    @Override // java.lang.Throwable
+    public final synchronized Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
     }
 }

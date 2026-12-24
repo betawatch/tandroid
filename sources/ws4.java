@@ -1,40 +1,46 @@
 // default package
 
-import android.app.Activity;
-import android.widget.Toast;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class ws4 implements wec {
+    public final wec a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ws4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bt4 b;
-
-    public /* synthetic */ ws4(bt4 bt4Var, byte b) {
-        this.a = b;
-        this.b = bt4Var;
+    public ws4(wec wecVar) {
+        this.a = wecVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bt4 bt4Var = this.b;
-        switch (b) {
-            case 0:
-                hwa.J();
-                Toast.makeText(bt4Var.getContext(), on6.M0(hwa.F0 ? 2131751577 : 2131751578, null), 0).show();
-                break;
-            case 1:
-                ProfileActivity.E3((Activity) bt4Var.getContext(), false);
-                break;
-            default:
-                bt4Var.n = true;
-                try {
-                    bt4Var.performHapticFeedback(0);
-                    break;
-                } catch (Exception unused) {
-                    return;
-                }
-        }
+    @Override // wec
+    public void a(long j, int i, int i2, int i3, vec vecVar) {
+        this.a.a(j, i, i2, i3, vecVar);
+    }
+
+    @Override // wec
+    public void b(m88 m88Var, int i, int i2) {
+        this.a.b(m88Var, i, i2);
+    }
+
+    @Override // wec
+    public int c(p93 p93Var, int i, boolean z) {
+        return this.a.c(p93Var, i, z);
+    }
+
+    @Override // wec
+    public final void d(long j) {
+        this.a.d(j);
+    }
+
+    @Override // wec
+    public void e(int i, m88 m88Var) {
+        this.a.e(i, m88Var);
+    }
+
+    @Override // wec
+    public int f(p93 p93Var, int i, boolean z) {
+        return this.a.f(p93Var, i, z);
+    }
+
+    @Override // wec
+    public void g(is4 is4Var) {
+        this.a.g(is4Var);
     }
 }

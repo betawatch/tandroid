@@ -1,29 +1,19 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.accounts.Account;
+import java.util.HashMap;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class j75 extends it9 {
-    public final /* synthetic */ ViewTreeObserver V;
-    public final /* synthetic */ b75 W;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j75(long j, String str, long j2, f6c f6cVar, ViewTreeObserver viewTreeObserver, b75 b75Var) {
-        super(j, str, j2, f6cVar);
-        this.V = viewTreeObserver;
-        this.W = b75Var;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onPause() {
-        super.onPause();
-        this.V.removeOnPreDrawListener(this.W);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        this.V.addOnPreDrawListener(this.W);
-    }
+public final class j75 {
+    public HashSet a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public String e;
+    public Account f;
+    public String g;
+    public HashMap h;
+    public String i;
 }

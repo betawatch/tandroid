@@ -1,30 +1,20 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.voip.GroupCallMessage;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class px4 {
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final sx4 d;
+    public final sx4[] e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class px4 implements fk3 {
-    public final b6 a;
-    public final dl5 b;
-
-    public px4(b6 b6Var, GroupCallMessage groupCallMessage) {
-        dl5 dl5Var = new dl5(b6Var.getContext());
-        this.b = dl5Var;
-        dl5Var.setBackgroundColor(lq2.o(-16777216, 34));
-        h7b h7bVar = dl5Var.w;
-        h7bVar.setMaxLines(1);
-        h7bVar.setSingleLine(true);
-        h7bVar.setEllipsize(TextUtils.TruncateAt.END);
-        dl5Var.set(groupCallMessage);
-        dl5Var.setAlpha(0.0f);
-        this.a = b6Var;
-        b6Var.addView(dl5Var);
-    }
-
-    @Override // fk3
-    public final void a() {
-        this.a.removeView(this.b);
+    /* JADX WARN: Multi-variable type inference failed */
+    public px4(int i, int i2, String str, sx4 sx4Var, sx4[] sx4VarArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = sx4Var;
+        this.e = sx4VarArr;
     }
 }

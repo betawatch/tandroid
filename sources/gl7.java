@@ -1,94 +1,144 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gl7 implements yvc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ep7 b;
+public final /* synthetic */ class gl7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ en7 b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Runnable g;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ gl7(ep7 ep7Var, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, TLRPC.Chat chat, yf8 yf8Var) {
-        this.b = ep7Var;
-        this.d = tL_messages_invitedUsers;
-        this.e = iArr;
+    public /* synthetic */ gl7(en7 en7Var, int i, long j, byte b) {
+        this.a = b;
+        this.b = en7Var;
         this.c = i;
-        this.f = chat;
-        this.g = yf8Var;
+        this.d = j;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Runnable runnable = this.g;
-        TLObject tLObject = this.f;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        long j = this.d;
         int i = this.c;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        ep7 ep7Var = this.b;
-        switch (b) {
-            case 0:
-                boolean[] zArr = (boolean[]) obj3;
-                TL_bots.BotInfo[] botInfoArr = (TL_bots.BotInfo[]) obj2;
-                TLRPC.User user = (TLRPC.User) tLObject;
-                fl7 fl7Var = (fl7) runnable;
-                TL_bots.BotInfo botInfo = (TL_bots.BotInfo) obj;
-                if (!zArr[0]) {
-                    botInfoArr[0] = botInfo;
-                    if (botInfo != null) {
-                        fl7Var.run();
-                        break;
-                    } else {
-                        TLRPC.UserFull Y1 = ep7Var.Y1(user.id);
-                        if (Y1 != null) {
-                            botInfoArr[0] = Y1.bot_info;
-                            fl7Var.run();
-                            break;
-                        } else if (!zArr[0]) {
-                            ep7Var.f3(user, i, true, new sd(zArr, botInfoArr, fl7Var, (byte) 29));
-                            break;
-                        }
+        en7 en7Var = this.b;
+        try {
+            try {
+                try {
+                    switch (b) {
+                        case 0:
+                            en7Var.C0(i, j);
+                            return;
+                        case 1:
+                            try {
+                                SQLiteDatabase sQLiteDatabase = en7Var.b;
+                                Locale locale = Locale.US;
+                                sQLiteDatabase.executeFast("UPDATE dialogs SET ttl_period = " + i + " WHERE did = " + j).stepThis().dispose();
+                                return;
+                            } catch (SQLiteException e) {
+                                en7Var.p(e, true);
+                                return;
+                            }
+                        case 2:
+                            try {
+                                sQLitePreparedStatement = en7Var.b.executeFast("UPDATE chat_settings_v2 SET links = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e2) {
+                                en7Var.p(e2, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
+                        case 3:
+                            try {
+                                sQLitePreparedStatement = en7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e3) {
+                                en7Var.p(e3, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
+                        case 4:
+                            en7Var.getClass();
+                            try {
+                                SQLiteDatabase sQLiteDatabase2 = en7Var.b;
+                                Locale locale2 = Locale.US;
+                                sQLiteDatabase2.executeFast("UPDATE messages_v2 SET mention = 1, read_state = read_state & ~2 WHERE mid = " + i + " AND uid = " + j).stepThis().dispose();
+                                return;
+                            } catch (Exception e4) {
+                                en7Var.p(e4, true);
+                                return;
+                            }
+                        case 5:
+                            try {
+                                SQLitePreparedStatement executeFast = en7Var.b.executeFast("UPDATE dialogs SET pts = ? WHERE did = ?");
+                                executeFast.bindInteger(1, i);
+                                executeFast.bindLong(2, -j);
+                                executeFast.step();
+                                executeFast.dispose();
+                                return;
+                            } catch (Exception e5) {
+                                en7Var.p(e5, true);
+                                return;
+                            }
+                        case 6:
+                            try {
+                                SQLiteDatabase sQLiteDatabase3 = en7Var.b;
+                                Locale locale3 = Locale.US;
+                                sQLiteDatabase3.executeFast("DELETE FROM download_queue WHERE uid = " + j + " AND type = " + i).stepThis().dispose();
+                                return;
+                            } catch (Exception e6) {
+                                en7Var.p(e6, true);
+                                return;
+                            }
+                        default:
+                            try {
+                                sQLitePreparedStatement = en7Var.b.executeFast("UPDATE chat_settings_v2 SET online = ? WHERE uid = ?");
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindInteger(1, i);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e7) {
+                                en7Var.p(e7, true);
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                            }
+                            return;
                     }
-                }
-                break;
-            default:
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) obj3;
-                int[] iArr = (int[]) obj2;
-                TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                yf8 yf8Var = (yf8) runnable;
-                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
-                ep7Var.getClass();
-                if (tL_messages_invitedUsers2 != null) {
-                    tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
-                }
-                int i2 = iArr[0] + 1;
-                iArr[0] = i2;
-                if (i2 >= i) {
-                    if (!tL_messages_invitedUsers.missing_invitees.isEmpty()) {
-                        cm.f3(new e47((Object) ep7Var, (Object) chat, (Object) tL_messages_invitedUsers, (byte) 2));
+                } catch (Throwable th) {
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
                     }
-                    if (yf8Var != null) {
-                        yf8Var.run();
-                        break;
-                    }
+                    throw th;
                 }
-                break;
+            } catch (Throwable th2) {
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+                throw th2;
+            }
+        } catch (Throwable th3) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th3;
         }
-    }
-
-    public /* synthetic */ gl7(ep7 ep7Var, boolean[] zArr, TL_bots.BotInfo[] botInfoArr, TLRPC.User user, int i, fl7 fl7Var) {
-        this.b = ep7Var;
-        this.d = zArr;
-        this.e = botInfoArr;
-        this.f = user;
-        this.c = i;
-        this.g = fl7Var;
     }
 }

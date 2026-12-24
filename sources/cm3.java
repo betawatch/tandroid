@@ -1,30 +1,40 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cm3 implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bp3 b;
+public final /* synthetic */ class cm3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ em3 b;
+    public final /* synthetic */ vj7 c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ cm3(bp3 bp3Var, byte b) {
-        this.a = b;
-        this.b = bp3Var;
+    public /* synthetic */ cm3(em3 em3Var, vj7 vj7Var, boolean z) {
+        this.b = em3Var;
+        this.c = vj7Var;
+        this.d = z;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        bp3 bp3Var = this.b;
+        boolean z = this.d;
+        vj7 vj7Var = this.c;
+        em3 em3Var = this.b;
         switch (b) {
             case 0:
-                bp3Var.T1 = (Long) obj;
-                bp3Var.z5();
+                em3Var.b.presentFragment(z ? new FiltersSetupActivity() : new kj4(vj7Var, null));
                 break;
             default:
-                bp3Var.y4((TL_account.TL_birthday) obj);
+                em3Var.b.getMessagesController().Z4(vj7Var, !z);
                 break;
         }
+    }
+
+    public /* synthetic */ cm3(em3 em3Var, boolean z, vj7 vj7Var) {
+        this.b = em3Var;
+        this.d = z;
+        this.c = vj7Var;
     }
 }

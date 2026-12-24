@@ -1,57 +1,69 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class v6e extends c4 {
-    public static final Parcelable.Creator<v6e> CREATOR = new k6e((byte) 18);
-    public final boolean a;
-    public final long b;
-    public final long c;
+public final class v6e extends k65 {
+    public final nxa F;
+    public final nxa G;
+    public final nxa H;
 
-    public v6e(long j, long j2, boolean z) {
-        this.a = z;
-        this.b = j;
-        this.c = j2;
+    public v6e(eh4 eh4Var, q65 q65Var, r65 r65Var, Context context, Looper looper) {
+        super(23, eh4Var, q65Var, r65Var, context, looper);
+        this.F = new nxa(0);
+        this.G = new nxa(0);
+        this.H = new nxa(0);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        if (obj instanceof v6e) {
-            v6e v6eVar = (v6e) obj;
-            if (this.a == v6eVar.a && this.b == v6eVar.b && this.c == v6eVar.c) {
-                return true;
-            }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
+        return queryLocalInterface instanceof bmf ? (bmf) queryLocalInterface : new bmf(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
+    }
+
+    @Override // rh0
+    public final vb4[] f() {
+        return w3e.a;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 11717000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.location.internal.GoogleLocationManagerService.START";
+    }
+
+    @Override // rh0
+    public final void t(int i) {
+        super.t(i);
+        synchronized (this.F) {
+            this.F.clear();
         }
-        return false;
+        synchronized (this.G) {
+            this.G.clear();
+        }
+        synchronized (this.H) {
+            this.H.clear();
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
-        sb.append(this.a);
-        sb.append(",collectForDebugStartTimeMillis: ");
-        sb.append(this.b);
-        sb.append(",collectForDebugExpiryTimeMillis: ");
-        return ny6.p(sb, this.c, "]");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        hkf.q(parcel, 2, 8);
-        parcel.writeLong(this.c);
-        hkf.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        hkf.s(parcel, r);
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,28 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.identity.intents.model.UserAddress;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class cc8 extends nq9 {
-    public final /* synthetic */ vsb I;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class cc8 extends c4 {
+    public static final Parcelable.Creator<cc8> CREATOR = new ynd(4);
+    public String a;
+    public le1 b;
+    public UserAddress c;
+    public kd8 d;
+    public String e;
+    public Bundle f;
+    public String h;
+    public Bundle n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cc8(vsb vsbVar, Context context, sc8 sc8Var, Bitmap bitmap, Bitmap bitmap2, tn0 tn0Var) {
-        super(context, sc8Var, bitmap, bitmap2, tn0Var);
-        this.I = vsbVar;
-    }
-
-    @Override // nq9
-    public final void g(v21 v21Var) {
-        int indexOf = v21.a.indexOf(v21Var);
-        int i = indexOf + 1;
-        if (i <= 1) {
-            indexOf = i;
-        }
-        vsb vsbVar = this.I;
-        vsbVar.O0.b(indexOf);
-        vsbVar.s(v21Var);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 1, this.a);
+        ucf.k(parcel, 2, this.b, i);
+        ucf.k(parcel, 3, this.c, i);
+        ucf.k(parcel, 4, this.d, i);
+        ucf.l(parcel, 5, this.e);
+        ucf.b(parcel, 6, this.f);
+        ucf.l(parcel, 7, this.h);
+        ucf.b(parcel, 8, this.n);
+        ucf.s(parcel, r);
     }
 }

@@ -1,9 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class lt2 extends n76 implements kt2 {
-    public final boolean P(Throwable th) {
-        return B(new ot2(th, false));
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class lt2 extends it2 {
+    public final yna d;
+    public final yna e;
+
+    public lt2() {
+        super((byte) 0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.d = new yna(tileMode);
+        this.e = new yna(tileMode);
+    }
+
+    @Override // bad
+    public final void D0(Canvas canvas, p9d p9dVar) {
+        Paint paint = (Paint) this.a;
+        boolean f = f(p9dVar.k, p9dVar);
+        Bitmap bitmap = p9dVar.h;
+        yna ynaVar = this.d;
+        boolean c = f | ynaVar.c(bitmap);
+        Bitmap d = p9dVar.d();
+        yna ynaVar2 = this.e;
+        boolean c2 = c | ynaVar2.c(d);
+        BitmapShader bitmapShader = ynaVar.d;
+        Matrix matrix = p9dVar.c;
+        bitmapShader.setLocalMatrix(matrix);
+        ynaVar2.d.setLocalMatrix(matrix);
+        if (c2 || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ynaVar.d, new ComposeShader(ynaVar2.d, ((yna) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
+        }
+        c(canvas, p9dVar);
     }
 }

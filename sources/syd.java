@@ -1,57 +1,49 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class syd extends yxd {
-    public final transient mxd r;
-    public final transient Object[] s;
-    public final transient int w;
+public final /* synthetic */ class syd {
+    public byte a;
+    public Object b;
 
-    public syd(mxd mxdVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = mxdVar;
-        this.s = objArr;
-        this.w = i;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ syd(int i, Object obj) {
+        this.a = i;
+        this.b = obj;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
+    public final String a(jqf jqfVar) {
+        r1e r1eVar = (r1e) this.b;
+        byte b = this.a;
+        try {
+            if (r1eVar.E == null) {
+                throw null;
             }
+            ftd ftdVar = r1eVar.E;
+            String packageName = r1eVar.C.getPackageName();
+            String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
+            b1e b1eVar = new b1e(jqfVar);
+            jsd jsdVar = (jsd) ftdVar;
+            Parcel X = jsdVar.X();
+            X.writeString(packageName);
+            X.writeString(str);
+            int i = hsd.a;
+            X.writeStrongBinder(b1eVar);
+            try {
+                jsdVar.b.transact(1, X, null, 1);
+                X.recycle();
+                return "billingOverrideService.getBillingOverride";
+            } catch (Throwable th) {
+                X.recycle();
+                throw th;
+            }
+        } catch (Exception e) {
+            r1eVar.E(95, 28, w2e.p);
+            d0e.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            jqfVar.a(0);
+            return "billingOverrideService.getBillingOverride";
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        ywd ywdVar = this.n;
-        if (ywdVar == null) {
-            ywdVar = new oyd(this);
-            this.n = ywdVar;
-        }
-        return ywdVar.listIterator(0);
-    }
-
-    @Override // qpd
-    public final int p(Object[] objArr) {
-        ywd ywdVar = this.n;
-        if (ywdVar == null) {
-            ywdVar = new oyd(this);
-            this.n = ywdVar;
-        }
-        return ywdVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.w;
     }
 }

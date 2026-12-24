@@ -1,66 +1,107 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-import android.os.SystemClock;
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.a;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class w5c implements SensorEventListener {
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float ceil;
-        float f = sensorEvent.values[0];
-        if (f <= 0.0f) {
-            f = 0.1f;
-        }
-        if (a.x || !a.w) {
-            return;
-        }
-        if (f > 500.0f) {
-            ceil = 1.0f;
-            j6c.h = 1.0f;
-        } else {
-            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
-            j6c.h = ceil;
-        }
-        if (ceil > j6c.q) {
-            if (j6c.k) {
-                j6c.k = false;
-                cm.r(j6c.m);
-            }
-            if (j6c.j) {
-                return;
-            }
-            j6c.j = true;
-            cm.g3(j6c.l, Math.abs(j6c.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
-            return;
-        }
-        MediaController x = MediaController.x();
-        if (x.M) {
-            if (x.I()) {
-                return;
-            }
-            ug7 ug7Var = x.y0;
-            if (ug7Var != null && (ug7.W4(ug7Var.k) || x.y0.l4())) {
-                return;
-            }
-        }
-        if (j6c.j) {
-            j6c.j = false;
-            cm.r(j6c.l);
-        }
-        if (j6c.k) {
-            return;
-        }
-        j6c.k = true;
-        cm.g3(j6c.m, Math.abs(j6c.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class w5c {
+    public long a;
+    public long b;
+    public long c;
+    public final ThreadLocal d = new ThreadLocal();
+
+    public w5c(long j) {
+        g(j);
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    public final synchronized long a(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        if (!f()) {
+            long j2 = this.a;
+            if (j2 == 9223372036854775806L) {
+                Long l = (Long) this.d.get();
+                l.getClass();
+                j2 = l.longValue();
+            }
+            this.b = j2 - j;
+            notifyAll();
+        }
+        this.c = j;
+        return j + this.b;
+    }
+
+    public final synchronized long b(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = spc.a;
+            long b0 = spc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = (4294967296L + b0) / 8589934592L;
+            long j4 = ((j3 - 1) * 8589934592L) + j;
+            long j5 = (j3 * 8589934592L) + j;
+            j = Math.abs(j4 - b0) < Math.abs(j5 - b0) ? j4 : j5;
+        }
+        long j6 = j;
+        String str2 = spc.a;
+        return a(spc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long c(long j) {
+        if (j == -9223372036854775807L) {
+            return -9223372036854775807L;
+        }
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            String str = spc.a;
+            long b0 = spc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
+            long j3 = b0 / 8589934592L;
+            Long.signum(j3);
+            long j4 = (j3 * 8589934592L) + j;
+            j = j4 >= b0 ? j4 : ((j3 + 1) * 8589934592L) + j;
+        }
+        long j5 = j;
+        String str2 = spc.a;
+        return a(spc.b0(j5, 1000000L, 90000L, RoundingMode.DOWN));
+    }
+
+    public final synchronized long d() {
+        long j;
+        j = this.a;
+        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
+            j = -9223372036854775807L;
+        }
+        return j;
+    }
+
+    public final synchronized long e() {
+        return this.b;
+    }
+
+    public final synchronized boolean f() {
+        return this.b != -9223372036854775807L;
+    }
+
+    public final synchronized void g(long j) {
+        this.a = j;
+        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
+        this.c = -9223372036854775807L;
+    }
+
+    public final synchronized void h(long j, boolean z) {
+        uaf.p(this.a == 9223372036854775806L);
+        if (f()) {
+            return;
+        }
+        if (z) {
+            this.d.set(Long.valueOf(j));
+        } else {
+            while (!f()) {
+                wait();
+            }
+        }
     }
 }

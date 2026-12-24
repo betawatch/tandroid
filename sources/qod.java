@@ -1,49 +1,53 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class qod {
-    public static final qod a;
-    public static final qod b;
-    public static final qod c;
-    public static final qod d;
-    public static final qod e;
-    public static final qod f;
-    public static final qod h;
-    public static final qod n;
-    public static final qod r;
-    public static final /* synthetic */ qod[] s;
+public final class qod extends hid {
+    public final /* synthetic */ byte b;
+    public final TaskCompletionSource c;
 
-    static {
-        qod qodVar = new qod("INT", 0);
-        a = qodVar;
-        qod qodVar2 = new qod("LONG", 1);
-        b = qodVar2;
-        qod qodVar3 = new qod("FLOAT", 2);
-        c = qodVar3;
-        qod qodVar4 = new qod("DOUBLE", 3);
-        d = qodVar4;
-        qod qodVar5 = new qod("BOOLEAN", 4);
-        e = qodVar5;
-        qod qodVar6 = new qod("STRING", 5);
-        f = qodVar6;
-        q71 q71Var = q71.c;
-        qod qodVar7 = new qod("BYTE_STRING", 6);
-        h = qodVar7;
-        qod qodVar8 = new qod("ENUM", 7);
-        n = qodVar8;
-        qod qodVar9 = new qod("MESSAGE", 8);
-        r = qodVar9;
-        s = new qod[]{qodVar, qodVar2, qodVar3, qodVar4, qodVar5, qodVar6, qodVar7, qodVar8, qodVar9};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qod(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 14);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    public static qod valueOf(String str) {
-        return (qod) Enum.valueOf(qod.class, str);
+    @Override // hid
+    public final void Q(Status status, boolean z) {
+        switch (this.b) {
+            case 1:
+                nef.a(status, Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 
-    public static qod[] values() {
-        return (qod[]) s.clone();
+    @Override // hid
+    public final void R(Status status, cc8 cc8Var) {
+        switch (this.b) {
+            case 0:
+                int i = w80.b;
+                boolean b = status.b();
+                TaskCompletionSource taskCompletionSource = this.c;
+                if (!b) {
+                    taskCompletionSource.setException(l5e.a(status));
+                    break;
+                } else {
+                    taskCompletionSource.setResult(cc8Var);
+                    break;
+                }
+        }
+    }
+
+    @Override // hid
+    public final void S(int i, boolean z) {
+        switch (this.b) {
+            case 1:
+                nef.a(new Status(i, null, null, null), Boolean.valueOf(z), this.c);
+                break;
+        }
     }
 }

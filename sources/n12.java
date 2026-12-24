@@ -1,65 +1,41 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class n12 implements zm0 {
-    public final zm0 a;
-    public final boolean b;
+public final class n12 extends FrameLayout {
+    private final Path a;
+    public final ue3 b;
 
-    public n12(zm0 zm0Var, boolean z) {
-        this.a = zm0Var;
-        this.b = z;
+    public n12(Context context) {
+        super(context);
+        this.a = new Path();
+        this.b = new ue3((byte) 9);
     }
 
-    @Override // zm0
-    public final int C1() {
-        return this.a.C1();
-    }
-
-    @Override // zm0
-    public final int G0() {
-        return this.a.G0();
-    }
-
-    @Override // zm0
-    public final float J0() {
-        return -1.0f;
-    }
-
-    @Override // zm0
-    public final float K0() {
-        return -1.0f;
-    }
-
-    @Override // zm0
-    public final int O() {
-        return this.a.O();
-    }
-
-    @Override // zm0
-    public final int j() {
-        int j = this.a.j();
-        float f = ChatActivityEnterView.j9;
-        if (f <= 0.0f) {
-            return j;
-        }
-        return lq2.f(Math.min(1.0f, f), j, this.b ? -394624370 : -253104912);
-    }
-
-    @Override // zm0
-    public final float n1() {
-        return this.a.n1();
-    }
-
-    @Override // zm0
-    public final int o1() {
-        return this.a.o1();
-    }
-
-    @Override // zm0
-    public final int z0() {
-        return this.a.z0();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float M = bm.M(20.0f);
+        RectF rectF = bm.P;
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(0.0f, 0.0f, getWidth(), getAlpha() * getHeight());
+        canvas.clipPath(this.a);
+        canvas.saveLayerAlpha(rectF, xw7.d4, 31);
+        super.dispatchDraw(canvas);
+        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), bm.M(6.0f) + getPaddingTop());
+        ue3 ue3Var = this.b;
+        ue3Var.q(canvas, rectF, 1, 1.0f);
+        rectF.set(getPaddingLeft(), (getHeight() - getPaddingBottom()) - bm.M(6.0f), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+        ue3Var.q(canvas, rectF, 3, 1.0f);
+        canvas.restore();
+        canvas.restore();
     }
 }

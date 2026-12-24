@@ -1,21 +1,57 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface gk9 {
-    boolean A();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class gk9 extends lv5 {
+    public static final gk9 e = new gk9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    boolean E();
+    public gk9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+    }
 
-    void K(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z);
+    @Override // java.util.List
+    public final Object get(int i) {
+        uaf.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
 
-    void O();
+    @Override // lv5, fv5
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
+    }
 
-    boolean S();
+    @Override // fv5
+    public final Object[] j() {
+        return this.c;
+    }
 
-    void z(View view, vk9 vk9Var, boolean z, boolean z2);
+    @Override // fv5
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // fv5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // fv5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
+    }
 }

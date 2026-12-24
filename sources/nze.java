@@ -1,12 +1,8 @@
 // default package
 
-import android.content.res.Configuration;
-import android.os.Build;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class nze {
-    public static qn6 a(Configuration configuration) {
-        return Build.VERSION.SDK_INT >= 24 ? new qn6(new tn6(gj0.j(configuration))) : qn6.a(configuration.locale);
-    }
+public final class nze {
+    public static final nze b = new nze();
+    public final ayd a = new ayd(new c0f());
 }

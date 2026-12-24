@@ -1,31 +1,52 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.media.LoudnessCodecController;
+import android.media.MediaCodec;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class qp6 extends c4 implements eu9 {
-    public static final Parcelable.Creator<qp6> CREATOR = new evd((byte) 3);
-    public final Status a;
-    public final rp6 b;
+public final class qp6 {
+    public final HashSet a = new HashSet();
+    public LoudnessCodecController b;
 
-    public qp6(Status status, rp6 rp6Var) {
-        this.a = status;
-        this.b = rp6Var;
+    public final void a(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController == null || loudnessCodecController.addMediaCodec(mediaCodec)) {
+            uaf.p(this.a.add(mediaCodec));
+        }
     }
 
-    @Override // eu9
-    public final Status a() {
-        return this.a;
+    public final void b() {
+        this.a.clear();
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.k(parcel, 1, this.a, i);
-        hkf.k(parcel, 2, this.b, i);
-        hkf.s(parcel, r);
+    public final void c(MediaCodec mediaCodec) {
+        LoudnessCodecController loudnessCodecController;
+        if (!this.a.remove(mediaCodec) || (loudnessCodecController = this.b) == null) {
+            return;
+        }
+        loudnessCodecController.removeMediaCodec(mediaCodec);
+    }
+
+    public final void d(int i) {
+        LoudnessCodecController loudnessCodecController = this.b;
+        if (loudnessCodecController != null) {
+            loudnessCodecController.close();
+            this.b = null;
+        }
+        LoudnessCodecController create = LoudnessCodecController.create(i, pr3.a, new pp6());
+        this.b = create;
+        Iterator it = this.a.iterator();
+        while (it.hasNext()) {
+            if (!create.addMediaCodec((MediaCodec) it.next())) {
+                it.remove();
+            }
+        }
     }
 }

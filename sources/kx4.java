@@ -1,39 +1,38 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class kx4 implements Runnable {
-    public final /* synthetic */ FragmentContextView a;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ox4 b;
 
-    public kx4(FragmentContextView fragmentContextView) {
-        this.a = fragmentContextView;
+    public /* synthetic */ kx4(ox4 ox4Var, byte b) {
+        this.a = b;
+        this.b = ox4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        FragmentContextView fragmentContextView = this.a;
-        e eVar = fragmentContextView.h;
-        if (fragmentContextView.j0 == null || !(eVar instanceof zw1)) {
-            fragmentContextView.o0 = false;
-            return;
+        ValueAnimator valueAnimator;
+        byte b = this.a;
+        ox4 ox4Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = ox4Var.e0;
+                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = ox4Var.d0) != null && valueAnimator.isRunning())) {
+                    ox4Var.j(ox4Var.M);
+                    break;
+                } else {
+                    ox4Var.n();
+                    break;
+                }
+                break;
+            default:
+                ox4Var.l();
+                break;
         }
-        bg2 groupCall = fragmentContextView.n.getGroupCall();
-        if (groupCall == null || !groupCall.k()) {
-            fragmentContextView.k0 = false;
-            fragmentContextView.o0 = false;
-            return;
-        }
-        int currentTime = groupCall.b.schedule_date - eVar.getConnectionsManager().getCurrentTime();
-        String G = currentTime >= 86400 ? on6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]) : cm.k0(currentTime);
-        jo joVar = fragmentContextView.m0;
-        if (!fragmentContextView.l0) {
-            G = on6.M0(2131742958, null);
-        }
-        joVar.t(G, true, true);
-        cm.g3(fragmentContextView.p0, 1000L);
-        fragmentContextView.r.invalidate();
     }
 }

@@ -1,44 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import android.view.MotionEvent;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class h01 extends in9 {
-    public final /* synthetic */ in9 a;
-    public final /* synthetic */ i01 b;
+public final class h01 extends q9a {
+    public final /* synthetic */ byte n0;
 
-    public h01(i01 i01Var, in9 in9Var) {
-        this.b = i01Var;
-        this.a = in9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public h01(Context context, l2c l2cVar) {
+        super(l2cVar, context, false);
+        this.n0 = (byte) 3;
     }
 
-    @Override // in9
-    public final void a() {
-        this.a.a();
+    @Override // q9a, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.n0) {
+            case 0:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+            case 2:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+            default:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+        }
+        return d(motionEvent);
     }
 
-    @Override // in9
-    public final void b(int i, int i2) {
-        this.a.b(i + (!((k01) this.b.f).I1 ? 1 : 0), i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ h01(Context context, boolean z, k0c k0cVar, byte b) {
+        super(k0cVar, context, z);
+        this.n0 = b;
     }
 
-    @Override // in9
-    public final void c(int i, int i2, Object obj) {
-        this.a.c(i + (!((k01) this.b.f).I1 ? 1 : 0), i2, obj);
-    }
-
-    @Override // in9
-    public final void d(int i, int i2) {
-        this.a.d(i + (!((k01) this.b.f).I1 ? 1 : 0), i2);
-    }
-
-    @Override // in9
-    public final void e(int i, int i2) {
-        int i3 = !((k01) this.b.f).I1 ? 1 : 0;
-        this.a.e(i + i3, i2 + i3);
-    }
-
-    @Override // in9
-    public final void f(int i, int i2) {
-        this.a.f(i + (!((k01) this.b.f).I1 ? 1 : 0), i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ h01(Context context) {
+        super(context);
+        this.n0 = (byte) 1;
     }
 }

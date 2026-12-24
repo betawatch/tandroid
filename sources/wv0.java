@@ -1,40 +1,32 @@
 // default package
 
-import org.json.JSONObject;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wv0 implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nx0 b;
-    public final /* synthetic */ kx0 c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class wv0 extends zv1 {
+    public boolean be;
+    public final /* synthetic */ TLRPC.User ce;
+    public final /* synthetic */ long de;
+    public final /* synthetic */ vw0 ee;
 
-    public /* synthetic */ wv0(nx0 nx0Var, kx0 kx0Var, byte b) {
-        this.a = b;
-        this.b = nx0Var;
-        this.c = kx0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wv0(vw0 vw0Var, Bundle bundle, TLRPC.User user, long j) {
+        super(bundle);
+        this.ee = vw0Var;
+        this.ce = user;
+        this.de = j;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
-        byte b = this.a;
-        kx0 kx0Var = this.c;
-        nx0 nx0Var = this.b;
-        switch (b) {
-            case 0:
-                nx0Var.u(kx0Var, "location_requested", (JSONObject) obj);
-                break;
-            case 1:
-                nx0Var.u(kx0Var, "location_requested", (JSONObject) obj);
-                break;
-            default:
-                if (!((Boolean) obj).booleanValue()) {
-                    nx0Var.u(kx0Var, "home_screen_failed", nx0.x("UNSUPPORTED", "error"));
-                    break;
-                } else {
-                    nx0Var.u(kx0Var, "home_screen_added", null);
-                    break;
-                }
+    @Override // zv1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.be) {
+            return;
         }
+        this.be = true;
+        j41.b0(this).I(R.raw.contact_check, wi6.a0(null, null, 2131751695, moc.r(this.ce)), bm.R2(wi6.a0(null, null, 2131751696, moc.r(this.ee.V)), -1, 0, new hu(this, this.de, (byte) 3), null)).j();
     }
 }

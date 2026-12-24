@@ -1,152 +1,132 @@
 // default package
 
-import java.io.File;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProxyListActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sb6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+public final class sb6 extends View {
+    public static DecelerateInterpolator w;
+    public static Paint x;
+    public long a;
+    public float b;
+    public float c;
+    public long d;
+    public float e;
+    public float f;
+    public int h;
+    public int n;
+    public final RectF r;
+    public qf1 s;
 
-    public /* synthetic */ sb6(LaunchActivity launchActivity, byte b) {
-        this.a = b;
-        this.b = launchActivity;
+    public sb6(Context context) {
+        super(context);
+        this.f = 1.0f;
+        this.r = new RectF();
+        if (w == null) {
+            w = new DecelerateInterpolator();
+            Paint paint = new Paint(1);
+            x = paint;
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            x.setStrokeWidth(bm.M(2.0f));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        WeakReference weakReference;
-        byte b = this.a;
-        e eVar = null;
-        byte b2 = 0;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.G1;
-                launchActivity.z1 = null;
-                break;
-            case 1:
-                String str2 = LaunchActivity.G1;
-                if (launchActivity.W0 != null) {
-                    File file = new File(a.h(), ny6.p(new StringBuilder("remote"), launchActivity.W0.id, ".attheme"));
-                    TLRPC.TL_theme tL_theme = launchActivity.W0;
-                    i6c r = j6c.r(file, tL_theme.title, tL_theme, true);
-                    if (r != null) {
-                        launchActivity.t0(new f9c(r, true, 0, false, false));
-                    }
-                    launchActivity.i0();
-                    break;
-                }
-                break;
-            case 2:
-                String str3 = LaunchActivity.G1;
-                if (!launchActivity.A1) {
-                    try {
-                        ee z = ek.z(launchActivity);
-                        z.setOnDismissListener(new gc6(launchActivity, b2));
-                        launchActivity.A1 = true;
-                        z.show();
-                        break;
-                    } catch (Throwable unused) {
-                        return;
-                    }
-                }
-                break;
-            case 3:
-                String str4 = LaunchActivity.G1;
-                launchActivity.y1 = null;
-                break;
-            case 4:
-                String str5 = LaunchActivity.G1;
-                launchActivity.getClass();
-                d41 d41Var = new d41(launchActivity, null);
-                d41Var.h(R.raw.email_check_inbox, new String[0]);
-                d41Var.b.setText(on6.M0(2131742230, null));
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    w41.g(Q, d41Var, 1500).j();
-                    try {
-                        Q.fragmentView.performHapticFeedback(3, 2);
-                        break;
-                    } catch (Exception unused2) {
-                        return;
-                    }
-                }
-                break;
-            case 5:
-                String str6 = LaunchActivity.G1;
-                if (!launchActivity.s0.getFragmentStack().isEmpty()) {
-                    launchActivity.s0.getFragmentStack().get(0).showDialog(new lmb(launchActivity, launchActivity.n0, launchActivity.l0, launchActivity.m0));
-                    break;
-                }
-                break;
-            case 6:
-                String str7 = LaunchActivity.G1;
-                yl5.j0 = false;
-                yl5.k(launchActivity);
-                break;
-            case 7:
-                String str8 = LaunchActivity.G1;
-                if (cm.g != -10 && cm.f == -10 && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (weakReference = cm.i) != null && weakReference.get() == launchActivity) {
-                    int i = cm.h;
-                    int i2 = cm.g;
-                    cm.g = -10;
-                    cm.h = -10;
-                    cm.i = null;
-                    try {
-                        launchActivity.setRequestedOrientation(i);
-                        launchActivity.setRequestedOrientation(i2);
-                        break;
-                    } catch (Exception e) {
-                        pj4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            case 8:
-                String str9 = LaunchActivity.G1;
-                if (launchActivity.Z0) {
-                    launchActivity.Z0 = false;
-                    launchActivity.G(false, false, true);
-                    break;
-                }
-                break;
-            case 9:
-                String str10 = LaunchActivity.G1;
-                launchActivity.G(false, true, false);
-                if (LaunchActivity.Q() != null && LaunchActivity.Q().getLastStoryViewer() != null) {
-                    LaunchActivity.Q().getLastStoryViewer().U();
-                    break;
-                }
-                break;
-            case 10:
-                String str11 = LaunchActivity.G1;
-                ArrayList arrayList = launchActivity.h0;
-                ArrayList arrayList2 = launchActivity.i0;
-                if (cm.R1()) {
-                    if (!arrayList2.isEmpty()) {
-                        eVar = (e) y40.g(1, arrayList2);
-                    }
-                } else if (!arrayList.isEmpty()) {
-                    eVar = (e) y40.g(1, arrayList);
-                }
-                if (!(eVar instanceof ProxyListActivity) && !(eVar instanceof od9)) {
-                    launchActivity.t0(new ProxyListActivity());
-                    break;
-                }
-                break;
-            default:
-                String str12 = LaunchActivity.G1;
-                launchActivity.t0(new nk6());
-                break;
+    public final void a(boolean z, float f) {
+        if (z) {
+            this.c = this.e;
+        } else {
+            this.e = f;
+            this.c = f;
         }
+        if (f != 1.0f) {
+            this.f = 1.0f;
+        }
+        this.b = f;
+        this.d = 0L;
+        this.a = System.currentTimeMillis();
+        invalidate();
+    }
+
+    public float getCurrentProgress() {
+        return this.b;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = this.h;
+        RectF rectF = this.r;
+        if (i != 0 && this.e != 1.0f) {
+            x.setColor(i);
+            x.setAlpha((int) (this.f * 255.0f));
+            getWidth();
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        }
+        x.setColor(this.n);
+        x.setAlpha((int) (this.f * 255.0f));
+        rectF.set(0.0f, 0.0f, getWidth() * this.e, getHeight());
+        canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, x);
+        if (this.f > 0.0f) {
+            qf1 qf1Var = this.s;
+            if (qf1Var == null) {
+                qf1Var = new qf1(xw7.p2, 0);
+                this.s = qf1Var;
+                qf1Var.k = false;
+                qf1Var.n = 0.8f;
+                qf1Var.m = 1.2f;
+            }
+            qf1Var.f = getMeasuredWidth();
+            this.s.a(getHeight() / 2.0f, canvas, rectF, null);
+            invalidate();
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        float f = this.e;
+        if (f != 1.0f) {
+            float f2 = this.b;
+            if (f != f2) {
+                float f3 = this.c;
+                float f4 = f2 - f3;
+                if (f4 > 0.0f) {
+                    long j2 = this.d + j;
+                    this.d = j2;
+                    if (j2 >= 300) {
+                        this.e = f2;
+                        this.c = f2;
+                        this.d = 0L;
+                    } else {
+                        this.e = (w.getInterpolation(j2 / 300.0f) * f4) + f3;
+                    }
+                }
+                invalidate();
+            }
+        }
+        float f5 = this.e;
+        if (f5 < 1.0f || f5 != 1.0f) {
+            return;
+        }
+        float f6 = this.f;
+        if (f6 != 0.0f) {
+            float f7 = f6 - (j / 200.0f);
+            this.f = f7;
+            if (f7 <= 0.0f) {
+                this.f = 0.0f;
+            }
+            invalidate();
+        }
+    }
+
+    public void setBackColor(int i) {
+        this.h = i;
+    }
+
+    public void setProgressColor(int i) {
+        this.n = i;
     }
 }

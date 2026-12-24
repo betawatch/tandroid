@@ -1,94 +1,51 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class gpa implements Iterator, v03 {
-    public byte a;
-    public Object b;
-    public v03 c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class gpa extends Drawable {
+    public final Paint a = new Paint(1);
+    private final Path b = new Path();
+    public final /* synthetic */ tpa c;
 
-    public final RuntimeException a() {
-        byte b = this.a;
-        if (b == 4) {
-            return new NoSuchElementException();
-        }
-        if (b == 5) {
-            return new IllegalStateException("Iterator has failed.");
-        }
-        return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
+    public gpa(tpa tpaVar) {
+        this.c = tpaVar;
     }
 
-    public final void c(Object obj, bu9 bu9Var) {
-        this.b = obj;
-        this.a = (byte) 3;
-        this.c = bu9Var;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float M = bm.M(25.0f);
+        float f = bounds.top;
+        tpa tpaVar = this.c;
+        float min = Math.min(f, tpaVar.n1 - tpaVar.h1.getY());
+        int u0 = p0c.u0(p0c.b5, tpaVar.H0);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        this.b.rewind();
+        this.b.addRoundRect(bounds.left, min, bounds.right, bounds.bottom + M, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipRect(bounds);
+        canvas.drawPath(this.b, paint);
+        canvas.restore();
     }
 
-    @Override // v03
-    public final i13 getContext() {
-        return o84.a;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        byte b;
-        while (true) {
-            b = this.a;
-            if (b != 0) {
-                break;
-            }
-            this.a = (byte) 5;
-            v03 v03Var = this.c;
-            v03Var.getClass();
-            this.c = null;
-            v03Var.resumeWith(fsc.a);
-        }
-        if (b == 1) {
-            throw null;
-        }
-        if (b == 2 || b == 3) {
-            return true;
-        }
-        if (b == 4) {
-            return false;
-        }
-        throw a();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        if (b == 0 || b == 1) {
-            if (hasNext()) {
-                return next();
-            }
-            wd5.o();
-            return null;
-        }
-        if (b == 2) {
-            this.a = (byte) 1;
-            throw null;
-        }
-        if (b != 3) {
-            throw a();
-        }
-        this.a = (byte) 0;
-        Object obj = this.b;
-        this.b = null;
-        return obj;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
-    }
-
-    @Override // v03
-    public final void resumeWith(Object obj) {
-        wjf.b(obj);
-        this.a = (byte) 4;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

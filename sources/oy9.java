@@ -1,62 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
+import android.os.SystemClock;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class oy9 extends HorizontalScrollView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+public final class oy9 {
+    public static final AtomicLong c = new AtomicLong(1);
+    public final long a = c.getAndIncrement();
+    public final long b = SystemClock.elapsedRealtime();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oy9(FrameLayout frameLayout, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = frameLayout;
+    public final void a(String str, Throwable th) {
+        zf4.d(c() + str + ": " + th);
+        zf4.g(th, true);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int mode = View.MeasureSpec.getMode(i);
-                if (mode != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
-                    int measuredWidth = getMeasuredWidth();
-                    int i3 = ((py9) this.b).O;
-                    if (mode == Integer.MIN_VALUE) {
-                        i3 = Math.min(i3, View.MeasureSpec.getSize(i));
-                    }
-                    setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
+    public final void b(String str) {
+        zf4.b(c().concat(str));
     }
 
-    @Override // android.view.View
-    public final void onScrollChanged(int i, int i2, int i3, int i4) {
-        k4c textSelectionHelper;
-        switch (this.a) {
-            case 1:
-                super.onScrollChanged(i, i2, i3, i4);
-                rx9 rx9Var = ((t1a) this.b).I;
-                if (rx9Var != null && (textSelectionHelper = rx9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
-                    textSelectionHelper.v();
-                }
-                invalidate();
-                break;
-            default:
-                super.onScrollChanged(i, i2, i3, i4);
-                break;
-        }
+    public final String c() {
+        return "RoundVideo[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] ";
     }
 }

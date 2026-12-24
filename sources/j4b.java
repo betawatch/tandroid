@@ -1,43 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class j4b extends FrameLayout {
-    public final i4b a;
-    public float b;
-    public float c;
-    public boolean d;
-    public final /* synthetic */ l4b e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class j4b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o6b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j4b(l4b l4bVar, Context context) {
-        super(context);
-        this.e = l4bVar;
-        setVisibility(4);
-        i4b i4bVar = new i4b(l4bVar, context, (byte) 1);
-        this.a = i4bVar;
-        addView(i4bVar, new FrameLayout.LayoutParams(0, 0, 51));
+    public /* synthetic */ j4b(o6b o6bVar, byte b) {
+        this.a = b;
+        this.b = o6bVar;
     }
 
-    public final void a() {
-        if (this.e.P == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        o6b o6bVar = this.b;
+        switch (b) {
+            case 0:
+                o6bVar.a2();
+                break;
+            case 1:
+                o6bVar.onBackPressed();
+                break;
+            case 2:
+                b41 Q = o6bVar.U0().Q(R.raw.timer_toast, 24, wi6.M0(2131749671, null));
+                n5b.a(Q);
+                Q.j();
+                break;
+            case 3:
+                Bundle bundle = new Bundle();
+                long j = o6bVar.O1;
+                if (j >= 0) {
+                    bundle.putLong("user_id", j);
+                } else {
+                    bundle.putLong("chat_id", -j);
+                }
+                if (j == znc.h(o6bVar.a).e()) {
+                    bundle.putBoolean("my_profile", true);
+                }
+                bundle.putBoolean("open_gifts", true);
+                bundle.putBoolean("open_gifts_upgradable", true);
+                o6b.h2(new ProfileActivity(bundle, null));
+                break;
+            default:
+                new uk5(o6bVar.getContext()).show();
+                break;
         }
-        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
-        setTranslationY((r0.P.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
-    }
-
-    public final void b() {
-        i4b i4bVar;
-        setVisibility(((!this.d || (i4bVar = this.e.P) == null) ? 4 : i4bVar.getVisibility()) == 0 ? 0 : 4);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
     }
 }

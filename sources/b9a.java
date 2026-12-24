@@ -1,65 +1,48 @@
 // default package
 
-import android.os.Process;
-import java.util.ArrayDeque;
-import java.util.Deque;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class b9a implements Runnable {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b9a implements l18, vd {
     public final /* synthetic */ byte a;
-    public final Runnable b;
+    public final /* synthetic */ e9a b;
 
-    public /* synthetic */ b9a(Runnable runnable, byte b) {
+    public /* synthetic */ b9a(e9a e9aVar, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = e9aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // l18
+    public final bhd N1(View view, bhd bhdVar) {
+        hx5 J0 = bm.J0(bhdVar, false);
+        e9a e9aVar = this.b;
+        e9aVar.e = J0;
+        e9aVar.c.setPadding(J0.a, J0.b, J0.c, J0.d);
+        e9aVar.b.requestLayout();
+        return bhd.b;
+    }
+
+    @Override // vd
+    public final void u(de deVar, int i) {
         byte b = this.a;
-        Runnable runnable = this.b;
+        e9a e9aVar = this.b;
         switch (b) {
-            case 0:
-                try {
-                    runnable.run();
+            case 1:
+                de deVar2 = e9aVar.d0;
+                if (deVar2 != null) {
+                    deVar2.dismiss();
                     break;
-                } catch (Exception e) {
-                    qef.b("Executor", "Background execution failure.", e);
-                    return;
-                }
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                Process.setThreadPriority(0);
-                runnable.run();
-                break;
-            case 3:
-                Deque deque = (Deque) vs7.b.get();
-                mif.h(deque);
-                deque.add(runnable);
-                if (deque.size() <= 1) {
-                    do {
-                        runnable.run();
-                        deque.removeFirst();
-                        runnable = (Runnable) deque.peekFirst();
-                    } while (runnable != null);
                 }
                 break;
             default:
-                vs7.b.set(new ArrayDeque());
-                runnable.run();
+                de deVar3 = e9aVar.d0;
+                if (deVar3 != null) {
+                    deVar3.dismiss();
+                    e9aVar.d0 = null;
+                }
+                e9aVar.dismiss();
                 break;
-        }
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return this.b.toString();
-            default:
-                return super.toString();
         }
     }
 }

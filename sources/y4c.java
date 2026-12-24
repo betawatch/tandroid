@@ -1,334 +1,233 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class y4c extends View {
-    public int H;
-    public boolean I;
-    public float J;
-    public Animator K;
-    public final stb L;
-    public boolean M;
-    Path N;
-    public StaticLayout a;
-    public final TextPaint b;
-    public final Paint c;
-    public final int d;
-    public final OvershootInterpolator e;
-    public float f;
-    public int h;
-    public int n;
-    public int r;
-    public float s;
-    public float w;
-    public int x;
-    public int y;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class y4c {
+    public static final u4c a = new u4c();
+    public static final String b;
+    public static final String c;
+    public static final String d;
 
-    public y4c(Activity activity, f6c f6cVar) {
-        super(activity);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = cm.M(24.0f);
-        this.e = new OvershootInterpolator();
-        this.L = new stb(this, (byte) 11);
-        this.N = new Path();
-        int u0 = j6c.u0(j6c.qj, f6cVar);
-        int alpha = Color.alpha(u0);
-        textPaint.setTextSize(cm.M(15.0f));
-        textPaint.setColor(u0);
-        paint.setColor(u0);
-        paint.setAlpha((int) (alpha * 0.14d));
-        int M = cm.M(6.0f);
-        int i = j6c.oj;
-        ShapeDrawable Y = j6c.Y(M, j6c.u0(i, f6cVar));
-        i7c M2 = m7c.M(i);
-        setBackground(Y);
-        m7c.j(this, Y, M2, null, f6cVar);
+    static {
+        String str = spc.a;
+        b = "0";
+        c = "1";
+        d = "2";
     }
 
-    public static void b(Path path, float f, float f2, float f3, float f4, float f5, float f6, boolean z, boolean z2) {
-        path.reset();
-        if (f5 < 0.0f) {
-            f5 = 0.0f;
+    public int a(boolean z) {
+        return p() ? -1 : 0;
+    }
+
+    public int b(Object obj) {
+        return obj == it6.h ? 0 : -1;
+    }
+
+    public int c(boolean z) {
+        if (p()) {
+            return -1;
         }
-        if (f6 < 0.0f) {
-            f6 = 0.0f;
+        return o() - 1;
+    }
+
+    public final int d(int i, v4c v4cVar, x4c x4cVar, int i2, boolean z) {
+        int i3 = f(i, v4cVar, false).c;
+        if (m(i3, x4cVar, 0L).n != i) {
+            return i + 1;
         }
-        float f7 = f3 - f;
-        float f8 = f4 - f2;
-        float f9 = f7 / 2.0f;
-        if (f5 > f9) {
-            f5 = f9;
+        int e = e(i3, i2, z);
+        if (e == -1) {
+            return -1;
         }
-        float f10 = f8 / 2.0f;
-        if (f6 > f10) {
-            f6 = f10;
+        return m(e, x4cVar, 0L).m;
+    }
+
+    public int e(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
+            }
+            if (i2 != 2) {
+                cub.a();
+                return 0;
+            }
+            if (i == c(z)) {
+                return a(z);
+            }
+        } else if (i == c(z)) {
+            return -1;
         }
-        float f11 = f7 - (f5 * 2.0f);
-        float f12 = f8 - (2.0f * f6);
-        path.moveTo(f3, f2 + f6);
-        float f13 = -f6;
-        if (z2) {
-            path.rQuadTo(0.0f, f13, -f5, f13);
-        } else {
-            path.rLineTo(0.0f, f13);
-            path.rLineTo(-f5, 0.0f);
+        return i + 1;
+    }
+
+    public final boolean equals(Object obj) {
+        int c2;
+        if (this != obj) {
+            if (obj instanceof y4c) {
+                y4c y4cVar = (y4c) obj;
+                if (y4cVar.o() == o() && y4cVar.h() == h()) {
+                    x4c x4cVar = new x4c();
+                    v4c v4cVar = new v4c();
+                    x4c x4cVar2 = new x4c();
+                    v4c v4cVar2 = new v4c();
+                    int i = 0;
+                    while (true) {
+                        if (i >= o()) {
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 >= h()) {
+                                    int a2 = a(true);
+                                    if (a2 == y4cVar.a(true) && (c2 = c(true)) == y4cVar.c(true)) {
+                                        while (a2 != c2) {
+                                            int e = e(a2, 0, true);
+                                            if (e == y4cVar.e(a2, 0, true)) {
+                                                a2 = e;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    if (!f(i2, v4cVar, true).equals(y4cVar.f(i2, v4cVar2, true))) {
+                                        break;
+                                    }
+                                    i2++;
+                                }
+                            }
+                        } else {
+                            if (!m(i, x4cVar, 0L).equals(y4cVar.m(i, x4cVar2, 0L))) {
+                                break;
+                            }
+                            i++;
+                        }
+                    }
+                }
+            }
+            return false;
         }
-        path.rLineTo(-f11, 0.0f);
-        float f14 = -f5;
+        return true;
+    }
+
+    public v4c f(int i, v4c v4cVar, boolean z) {
+        Integer num;
+        Object obj;
         if (z) {
-            path.rQuadTo(f14, 0.0f, f14, f6);
+            num = 0;
+            obj = it6.h;
         } else {
-            path.rLineTo(f14, 0.0f);
-            path.rLineTo(0.0f, f6);
+            num = null;
+            obj = null;
         }
-        path.rLineTo(0.0f, f12);
-        path.rLineTo(0.0f, f6);
-        path.rLineTo(f5, 0.0f);
-        path.rLineTo(f11, 0.0f);
-        path.rLineTo(f5, 0.0f);
-        path.rLineTo(0.0f, -f6);
-        path.rLineTo(0.0f, -f12);
-        path.close();
+        ha haVar = ha.c;
+        v4cVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
+        return v4cVar;
     }
 
-    public final void a() {
-        Animator animator = this.K;
-        if (animator != null) {
-            animator.removeAllListeners();
-            this.K.cancel();
-        }
-        this.I = false;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, 0.0f);
-        ofFloat.addUpdateListener(new x4c(this, (byte) 0));
-        ofFloat.addListener(new ckb(this, (byte) 9));
-        this.K = ofFloat;
-        ofFloat.start();
+    public v4c g(Object obj, v4c v4cVar) {
+        return f(b(obj), v4cVar, true);
     }
 
-    public final void c() {
-        stb stbVar = this.L;
-        cm.r(stbVar);
-        Animator animator = this.K;
-        if (animator != null) {
-            animator.removeAllListeners();
-            this.K.cancel();
-        }
-        if (getMeasuredHeight() == 0 || getMeasuredWidth() == 0) {
-            this.M = true;
-            return;
-        }
-        this.I = true;
-        setVisibility(0);
-        this.J = 0.0f;
-        this.f = 0.0f;
-        this.x = this.h;
-        this.y = this.n;
-        this.s = 1.0f;
-        this.w = 1.0f;
-        invalidate();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new x4c(this, (byte) 1));
-        ofFloat.setDuration(210L);
-        ofFloat.setInterpolator(new DecelerateInterpolator());
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat2.addUpdateListener(new x4c(this, (byte) 2));
-        ofFloat2.setStartDelay(600L);
-        ofFloat2.setDuration(250L);
-        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ofFloat3.setStartDelay(500L);
-        ofFloat3.addUpdateListener(new x4c(this, (byte) 3));
-        i83 i83Var = i83.g;
-        ofFloat3.setInterpolator(i83Var);
-        ofFloat3.setDuration(500L);
-        ValueAnimator ofFloat4 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ofFloat4.setStartDelay(400L);
-        ofFloat4.addUpdateListener(new x4c(this, (byte) 4));
-        ofFloat4.setInterpolator(i83Var);
-        ofFloat4.setDuration(900L);
-        AnimatorSet animatorSet = new AnimatorSet();
-        animatorSet.playSequentially(ofFloat, ofFloat2, ofFloat3, ofFloat4);
-        this.K = animatorSet;
-        animatorSet.start();
-        cm.g3(stbVar, 5000L);
+    public int h() {
+        return 1;
     }
 
-    public float getPrepareProgress() {
-        return this.J;
+    public final int hashCode() {
+        int i;
+        x4c x4cVar = new x4c();
+        v4c v4cVar = new v4c();
+        int o = o() + xw7.t3;
+        int i2 = 0;
+        while (true) {
+            i = o * 31;
+            if (i2 >= o()) {
+                break;
+            }
+            o = i + m(i2, x4cVar, 0L).hashCode();
+            i2++;
+        }
+        int h = h() + i;
+        for (int i3 = 0; i3 < h(); i3++) {
+            h = (h * 31) + f(i3, v4cVar, true).hashCode();
+        }
+        int a2 = a(true);
+        while (a2 != -1) {
+            h = (h * 31) + a2;
+            a2 = e(a2, 0, true);
+        }
+        return h;
     }
 
-    @Override // android.view.View
-    public void onDraw(Canvas canvas) {
-        float f;
-        Canvas canvas2 = canvas;
-        if (this.a == null) {
-            return;
-        }
-        super.onDraw(canvas);
-        canvas2.save();
-        canvas2.translate(this.d, (getMeasuredHeight() - this.a.getHeight()) >> 1);
-        float f2 = this.f;
-        Paint paint = this.c;
-        if (f2 != 0.0f) {
-            StaticLayout staticLayout = this.a;
-            int i = this.x;
-            int i2 = this.y;
-            int lineForOffset = staticLayout.getLineForOffset(i);
-            int lineForOffset2 = staticLayout.getLineForOffset(i2);
-            int primaryHorizontal = (int) staticLayout.getPrimaryHorizontal(i);
-            int primaryHorizontal2 = (int) staticLayout.getPrimaryHorizontal(i2);
-            float f3 = primaryHorizontal;
-            if (lineForOffset != lineForOffset2) {
-                canvas.drawRect(f3, staticLayout.getLineTop(lineForOffset), staticLayout.getLineWidth(lineForOffset), staticLayout.getLineBottom(lineForOffset), paint);
-                canvas.drawRect(0.0f, staticLayout.getLineTop(lineForOffset2), primaryHorizontal2, staticLayout.getLineBottom(lineForOffset2), paint);
-                while (true) {
-                    lineForOffset++;
-                    if (lineForOffset >= lineForOffset2) {
-                        break;
-                    } else {
-                        canvas.drawRect(0.0f, staticLayout.getLineTop(lineForOffset), staticLayout.getLineWidth(lineForOffset), staticLayout.getLineBottom(lineForOffset), paint);
-                    }
-                }
-            } else {
-                canvas2.drawRect(f3, staticLayout.getLineTop(lineForOffset), primaryHorizontal2, staticLayout.getLineBottom(lineForOffset), paint);
-            }
-            canvas2 = canvas;
-        }
-        this.a.draw(canvas2);
-        int M = cm.M(14.0f);
-        int lineForOffset3 = this.a.getLineForOffset(this.y);
-        this.a.getPrimaryHorizontal(this.y);
-        int lineBottom = this.a.getLineBottom(lineForOffset3);
-        int i3 = this.y;
-        int i4 = this.r;
-        if (i3 == i4) {
-            b(this.N, this.a.getPrimaryHorizontal(i4), this.a.getLineTop(lineForOffset3), cm.O(4.0f) + this.a.getPrimaryHorizontal(this.r), this.a.getLineBottom(lineForOffset3), cm.O(4.0f), cm.O(4.0f), false, true);
-            canvas2.drawPath(this.N, paint);
-        }
-        float interpolation = this.e.getInterpolation(this.f);
-        int primaryHorizontal3 = (int) (((this.a.getPrimaryHorizontal(this.n) - this.a.getPrimaryHorizontal(this.r)) * this.w) + nk4.z(1.0f, this.w, cm.O(4.0f), this.a.getPrimaryHorizontal(this.r)));
-        canvas2.save();
-        canvas2.translate(primaryHorizontal3, lineBottom);
-        float f4 = M;
-        float f5 = f4 / 2.0f;
-        canvas2.scale(interpolation, interpolation, f5, f5);
-        this.N.reset();
-        Path path = this.N;
-        Path.Direction direction = Path.Direction.CCW;
-        path.addCircle(f5, f5, f5, direction);
-        this.N.addRect(0.0f, 0.0f, f5, f5, direction);
-        Path path2 = this.N;
-        TextPaint textPaint = this.b;
-        canvas2.drawPath(path2, textPaint);
-        canvas2.restore();
-        int lineForOffset4 = this.a.getLineForOffset(this.x);
-        this.a.getPrimaryHorizontal(this.x);
-        int lineBottom2 = this.a.getLineBottom(lineForOffset4);
-        if (this.x == 0) {
-            f = 4.0f;
-            b(this.N, -cm.M(4.0f), this.a.getLineTop(lineForOffset4), 0.0f, this.a.getLineBottom(lineForOffset4), cm.M(4.0f), cm.M(4.0f), true, false);
-            canvas2.drawPath(this.N, paint);
-        } else {
-            f = 4.0f;
-        }
-        canvas2.save();
-        float primaryHorizontal4 = this.a.getPrimaryHorizontal(0);
-        canvas2.translate(((int) (((this.a.getPrimaryHorizontal(this.h) - this.a.getPrimaryHorizontal(0)) * this.s) + le9.e(1.0f, this.s, cm.M(f), primaryHorizontal4))) - M, lineBottom2);
-        canvas2.scale(interpolation, interpolation, f5, f5);
-        this.N.reset();
-        this.N.addCircle(f5, f5, f5, direction);
-        this.N.addRect(f5, 0.0f, f4, f5, direction);
-        canvas2.drawPath(this.N, textPaint);
-        canvas2.restore();
-        canvas2.restore();
+    public final Pair i(x4c x4cVar, v4c v4cVar, int i, long j) {
+        Pair j2 = j(x4cVar, v4cVar, i, j, 0L);
+        j2.getClass();
+        return j2;
     }
 
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        int i3;
-        super.onMeasure(i, i2);
-        if (getMeasuredWidth() != this.H || this.a == null) {
-            Animator animator = this.K;
-            if (animator != null) {
-                animator.removeAllListeners();
-                this.K.cancel();
+    public final Pair j(x4c x4cVar, v4c v4cVar, int i, long j, long j2) {
+        uaf.j(i, o());
+        m(i, x4cVar, j2);
+        if (j == -9223372036854775807L) {
+            j = x4cVar.k;
+            if (j == -9223372036854775807L) {
+                return null;
             }
-            String M0 = on6.M0(2131743712, null);
-            Matcher matcher = Pattern.compile("\\*\\*.*\\*\\*").matcher(M0);
-            String group = matcher.matches() ? matcher.group() : null;
-            String replace = M0.replace("**", "");
-            this.a = new StaticLayout(replace, this.b, getMeasuredWidth() - (this.d << 1), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.h = 0;
-            this.n = 0;
-            if (group != null) {
-                i3 = replace.indexOf(group);
-                this.h = i3;
-            } else {
-                i3 = 0;
-            }
-            if (i3 > 0) {
-                this.n = group.length() + i3;
-            } else {
-                int i4 = 0;
-                for (int i5 = 0; i5 < replace.length(); i5++) {
-                    if (replace.charAt(i5) == ' ') {
-                        i4++;
-                        if (i4 == 2) {
-                            this.h = i5 + 1;
-                        }
-                        if (i4 == 3) {
-                            this.n = i5 - 1;
-                        }
-                    }
-                }
-            }
-            int i6 = this.n;
-            if (i6 == 0) {
-                i6 = replace.length();
-                this.n = i6;
-            }
-            StaticLayout staticLayout = this.a;
-            int offsetForHorizontal = staticLayout.getOffsetForHorizontal(staticLayout.getLineForOffset(i6), this.a.getWidth() - 1);
-            this.r = offsetForHorizontal;
-            this.x = this.h;
-            this.y = this.n;
-            if (this.I) {
-                this.J = 1.0f;
-                this.f = 1.0f;
-                this.x = 0;
-                this.y = offsetForHorizontal;
-                this.s = 0.0f;
-                this.w = 0.0f;
-            } else if (this.M) {
-                c();
-            }
-            this.M = false;
-            this.H = getMeasuredWidth();
         }
-        int height = this.a.getHeight() + (cm.M(8.0f) << 1);
-        if (height < cm.M(56.0f)) {
-            height = cm.M(56.0f);
+        int i2 = x4cVar.m;
+        f(i2, v4cVar, false);
+        while (i2 < x4cVar.n && v4cVar.e != j) {
+            int i3 = i2 + 1;
+            if (f(i3, v4cVar, false).e > j) {
+                break;
+            }
+            i2 = i3;
         }
-        setMeasuredDimension(getMeasuredWidth(), height);
+        f(i2, v4cVar, true);
+        long j3 = j - v4cVar.e;
+        long j4 = v4cVar.d;
+        if (j4 != -9223372036854775807L) {
+            j3 = Math.min(j3, j4 - 1);
+        }
+        long max = Math.max(0L, j3);
+        Object obj = v4cVar.b;
+        obj.getClass();
+        return Pair.create(obj, Long.valueOf(max));
+    }
+
+    public int k(int i, int i2, boolean z) {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                return i;
+            }
+            if (i2 != 2) {
+                cub.a();
+                return 0;
+            }
+            if (i == a(z)) {
+                return c(z);
+            }
+        } else if (i == a(z)) {
+            return -1;
+        }
+        return i - 1;
+    }
+
+    public Object l(int i) {
+        return it6.h;
+    }
+
+    public x4c m(int i, x4c x4cVar, long j) {
+        throw new IndexOutOfBoundsException();
+    }
+
+    public final void n(int i, x4c x4cVar) {
+        m(i, x4cVar, 0L);
+    }
+
+    public int o() {
+        return 1;
+    }
+
+    public final boolean p() {
+        return o() == 0;
     }
 }

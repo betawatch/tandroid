@@ -1,110 +1,50 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class k55 {
+    public final float a;
+    public final int b;
+    public final float c;
+    public final int d;
+    public final float e;
+    public final int f;
+    public final float g;
+    public final float h;
+    public final float i;
+    public final float j;
+    public final float k;
+    public final int l;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class k55 extends FrameLayout {
-    public final /* synthetic */ byte a = 0;
-    public float b;
-    public final KeyEvent.Callback c;
-
-    public k55(Context context, LinearLayout linearLayout) {
-        super(context);
-        this.b = 1.0f;
-        this.c = linearLayout;
-        addView(linearLayout);
+    public k55(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7, float f8, int i4) {
+        this.a = f;
+        this.b = i;
+        this.c = f2;
+        this.d = i2;
+        this.e = f3;
+        this.f = i3;
+        this.g = f4;
+        this.h = f5;
+        this.i = f6;
+        this.j = f7;
+        this.k = f8;
+        this.l = i4;
     }
 
-    public final void a(float f) {
-        this.b = f;
-        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
-        requestLayout();
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                if (f >= 1.0f) {
-                    return super.drawChild(canvas, view, j);
-                }
-                float max = Math.max(0.01f, f);
-                canvas.save();
-                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
+    public final boolean a() {
+        if (this.e <= 0.05f || (this.f >>> 24) == 0) {
+            return false;
         }
+        return this.g > 0.0f || this.h > 0.0f || this.i > 0.0f;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                super.onAttachedToWindow();
-                w41.a(((xjb) this.c).c, new iz(this, (byte) 21));
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
+    public final boolean b() {
+        float f = this.g;
+        float f2 = this.i;
+        return f == f2 && this.h == f2;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                super.onDetachedFromWindow();
-                w41.h(((xjb) this.c).c);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int round = Math.round(cm.M(4.0f) * this.b);
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((LinearLayout) this.c).measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-                setMeasuredDimension(Math.round((cm.M(4.0f) + r3.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k55(xjb xjbVar, Context context, float f) {
-        super(context);
-        this.c = xjbVar;
-        this.b = f;
+    public k55(float f, int i, float f2, int i2, float f3, int i3, float f4, float f5, float f6, float f7) {
+        this(f, i, f2, i2, f3, i3, f4, f5, f6, f7, 0.0f, 0);
     }
 }

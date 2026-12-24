@@ -1,16 +1,15 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.security.identity.IdentityCredential;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class h83 {
-    public static BiometricPrompt.CryptoObject a(IdentityCredential identityCredential) {
-        return new BiometricPrompt.CryptoObject(identityCredential);
-    }
+public final class h83 {
+    public final os2 a;
+    public final HashSet b = new HashSet();
+    public final HashSet c = new HashSet();
 
-    public static IdentityCredential b(BiometricPrompt.CryptoObject cryptoObject) {
-        return cryptoObject.getIdentityCredential();
+    public h83(os2 os2Var) {
+        this.a = os2Var;
     }
 }

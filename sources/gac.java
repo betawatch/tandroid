@@ -1,9 +1,127 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import androidx.appcompat.widget.Toolbar;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gac {
-    public final a96 serializer() {
-        return fac.a;
+public final class gac implements ja7 {
+    public p97 a;
+    public t97 b;
+    public final /* synthetic */ Toolbar c;
+
+    public gac(Toolbar toolbar) {
+        this.c = toolbar;
+    }
+
+    @Override // ja7
+    public final boolean b(nqb nqbVar) {
+        return false;
+    }
+
+    @Override // ja7
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // ja7
+    public final boolean d(t97 t97Var) {
+        Toolbar toolbar = this.c;
+        KeyEvent.Callback callback = toolbar.r;
+        if (callback instanceof wn2) {
+            ((wn2) callback).onActionViewCollapsed();
+        }
+        toolbar.removeView(toolbar.r);
+        toolbar.removeView(toolbar.n);
+        toolbar.r = null;
+        ArrayList arrayList = toolbar.V;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            toolbar.addView((View) arrayList.get(size));
+        }
+        arrayList.clear();
+        this.b = null;
+        toolbar.requestLayout();
+        t97Var.C = false;
+        t97Var.n.p(false);
+        toolbar.t();
+        return true;
+    }
+
+    @Override // ja7
+    public final boolean i(t97 t97Var) {
+        Toolbar toolbar = this.c;
+        toolbar.c();
+        ViewParent parent = toolbar.n.getParent();
+        if (parent != toolbar) {
+            if (parent instanceof ViewGroup) {
+                ((ViewGroup) parent).removeView(toolbar.n);
+            }
+            toolbar.addView(toolbar.n);
+        }
+        View actionView = t97Var.getActionView();
+        toolbar.r = actionView;
+        this.b = t97Var;
+        ViewParent parent2 = actionView.getParent();
+        if (parent2 != toolbar) {
+            if (parent2 instanceof ViewGroup) {
+                ((ViewGroup) parent2).removeView(toolbar.r);
+            }
+            hac h = Toolbar.h();
+            h.a = (toolbar.E & xw7.w1) | 8388611;
+            h.b = (byte) 2;
+            toolbar.r.setLayoutParams(h);
+            toolbar.addView(toolbar.r);
+        }
+        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
+            View childAt = toolbar.getChildAt(childCount);
+            if (((hac) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
+                toolbar.removeViewAt(childCount);
+                toolbar.V.add(childAt);
+            }
+        }
+        toolbar.requestLayout();
+        t97Var.C = true;
+        t97Var.n.p(false);
+        KeyEvent.Callback callback = toolbar.r;
+        if (callback instanceof wn2) {
+            ((wn2) callback).onActionViewExpanded();
+        }
+        toolbar.t();
+        return true;
+    }
+
+    @Override // ja7
+    public final void j() {
+        if (this.b != null) {
+            p97 p97Var = this.a;
+            if (p97Var != null) {
+                int size = p97Var.f.size();
+                for (int i = 0; i < size; i++) {
+                    if (this.a.getItem(i) == this.b) {
+                        return;
+                    }
+                }
+            }
+            d(this.b);
+        }
+    }
+
+    @Override // ja7
+    public final void k(Context context, p97 p97Var) {
+        t97 t97Var;
+        p97 p97Var2 = this.a;
+        if (p97Var2 != null && (t97Var = this.b) != null) {
+            p97Var2.d(t97Var);
+        }
+        this.a = p97Var;
+    }
+
+    @Override // ja7
+    public final void g(p97 p97Var, boolean z) {
     }
 }

@@ -1,31 +1,55 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.SystemClock;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ox5 extends c4 {
-    public static final Parcelable.Creator<ox5> CREATOR = new roe((byte) 21);
-    public final int a;
-    public final int b;
-    public final int c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ox5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r b;
 
-    public ox5(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public /* synthetic */ ox5(r rVar, byte b) {
+        this.a = b;
+        this.b = rVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        hkf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        hkf.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        b0a b0aVar;
+        byte b = this.a;
+        r rVar = this.b;
+        switch (b) {
+            case 0:
+                b0a b0aVar2 = rVar.S;
+                if (b0aVar2 != null && b0aVar2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = rVar.I0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        rVar.B();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                int i = r.N0;
+                rVar.k();
+                break;
+            default:
+                int i2 = r.N0;
+                c0a c0aVar = rVar.Q;
+                if (c0aVar != null && (b0aVar = rVar.S) != null) {
+                    if (b0aVar.a != 3) {
+                        if (b0aVar.e) {
+                            c0aVar.p();
+                            break;
+                        }
+                    } else {
+                        rVar.r();
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

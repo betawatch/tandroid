@@ -1,11 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class l7e {
-    public static final /* synthetic */ int a = 0;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
 
-    static {
-        l7e.class.getClassLoader();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class l7e extends ConnectivityManager.NetworkCallback {
+    public final /* synthetic */ s7e a;
+
+    public l7e(s7e s7eVar) {
+        this.a = s7eVar;
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLost(Network network) {
+        s7e s7eVar = this.a;
+        synchronized (s7eVar.h) {
+            if (s7eVar.d == null || s7eVar.e == null) {
+                return;
+            }
+            s7e.j.b("the network is lost", new Object[0]);
+            if (s7eVar.e.remove(network)) {
+                s7eVar.d.remove(network);
+            }
+            s7eVar.b();
+        }
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onUnavailable() {
+        s7e s7eVar = this.a;
+        synchronized (s7eVar.h) {
+            if (s7eVar.d == null || s7eVar.e == null) {
+                return;
+            }
+            s7e.j.b("all networks are unavailable.", new Object[0]);
+            s7eVar.d.clear();
+            s7eVar.e.clear();
+            s7eVar.b();
+        }
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onAvailable(Network network) {
     }
 }

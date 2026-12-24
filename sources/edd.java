@@ -1,35 +1,34 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class edd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ rvc c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class edd {
+    public final String a;
+    public final LinkedHashMap b;
 
-    public /* synthetic */ edd(WalletEngine2 walletEngine2, rvc rvcVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = rvcVar;
+    public edd(String str) {
+        if (!bff.a(str)) {
+            vi6.i("'name' is not a valid token.");
+            throw null;
+        }
+        this.a = str;
+        this.b = new LinkedHashMap();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rvc rvcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$33(rvcVar);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(rvcVar);
-                break;
-            default:
-                walletEngine2.lambda$balance$17(rvcVar);
-                break;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(this.a);
+        for (Map.Entry entry : this.b.entrySet()) {
+            sb.append("; ");
+            sb.append((String) entry.getKey());
+            String str = (String) entry.getValue();
+            if (str != null && str.length() != 0) {
+                sb.append("=");
+                sb.append(str);
+            }
         }
+        return sb.toString();
     }
 }

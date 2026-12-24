@@ -1,10 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class mza {
-    public String a;
-    public int b;
-    public int c;
-    public int d;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public int j;
+    public final /* synthetic */ nza k;
+
+    public mza(nza nzaVar) {
+        this.k = nzaVar;
+    }
 }

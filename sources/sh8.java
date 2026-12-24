@@ -1,35 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.p;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class sh8 implements ji8 {
-    public final /* synthetic */ p a;
+public final class sh8 extends a {
+    public final /* synthetic */ zh8 I1;
 
-    public sh8(p pVar) {
-        this.a = pVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sh8(zh8 zh8Var, Activity activity) {
+        super(activity, null);
+        this.I1 = zh8Var;
     }
 
-    @Override // ji8
-    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
-        return false;
-    }
-
-    @Override // ji8
-    public final void d(TLRPC.TL_payments_validateRequestedInfo tL_payments_validateRequestedInfo) {
-        p pVar = this.a;
-        pVar.M0 = tL_payments_validateRequestedInfo;
-        pVar.P0(tL_payments_validateRequestedInfo.info);
-    }
-
-    @Override // ji8
-    public final void b() {
-    }
-
-    @Override // ji8
-    public final void a(TL_account.Password password) {
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        super.setAlpha(f);
+        this.I1.b.invalidate();
     }
 }

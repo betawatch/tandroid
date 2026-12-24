@@ -1,9 +1,30 @@
 // default package
 
-import android.graphics.Paint;
+import android.hardware.biometrics.BiometricPrompt;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface ba5 extends t95 {
-    void s(Paint paint, float f, float f2, float f3, float f4, float f5);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ba5 extends BiometricPrompt$AuthenticationCallback {
+    public final /* synthetic */ da5 a;
+
+    public ba5(da5 da5Var) {
+        this.a = da5Var;
+    }
+
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        da5 da5Var = this.a;
+        if (!da5Var.f() || da5Var.f) {
+            return;
+        }
+        if (i == 10 || i == 5) {
+            da5Var.c("AUTH_CANCELED");
+        } else {
+            da5Var.a();
+        }
+    }
+
+    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
+        this.a.c(null);
+    }
 }

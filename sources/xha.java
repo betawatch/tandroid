@@ -1,26 +1,40 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class xha extends lkb {
-    public final /* synthetic */ zga L3;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xha implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pia b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ TLRPC.Message d;
+    public final /* synthetic */ boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xha(zga zgaVar, Context context, int i, f6c f6cVar) {
-        super(i, f6cVar, context);
-        this.L3 = zgaVar;
+    public /* synthetic */ xha(pia piaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
+        this.a = b;
+        this.b = piaVar;
+        this.c = updates;
+        this.d = message;
+        this.e = z;
     }
 
-    @Override // lkb
-    public final boolean I1() {
-        return fk6.e(16388) || this.L3.J.d0 == 4;
-    }
-
-    @Override // lkb
-    public final void O1(int i) {
-        super.O1(i);
-        this.L3.d(false);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.e;
+        TLRPC.Message message = this.d;
+        TLRPC.Updates updates = this.c;
+        pia piaVar = this.b;
+        switch (b) {
+            case 0:
+                piaVar.getMessagesController().b4(updates, false);
+                bm.g3(new sga(piaVar, message, z, (byte) 1));
+                break;
+            default:
+                piaVar.getMessagesController().b4(updates, false);
+                bm.g3(new sga(piaVar, message, z, (byte) 0));
+                break;
+        }
     }
 }

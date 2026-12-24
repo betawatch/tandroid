@@ -1,14 +1,18 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class cya extends lsb implements ow4 {
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        return new cya(2, nz2Var);
+    }
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class cya extends ViewOutlineProvider {
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), cm.M(16.0f));
+    @Override // ow4
+    public final Object invoke(Object obj, Object obj2) {
+        cya cyaVar = (cya) create((kq4) obj, (nz2) obj2);
+        emc emcVar = emc.a;
+        cyaVar.invokeSuspend(emcVar);
+        return emcVar;
     }
 }

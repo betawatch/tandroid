@@ -1,159 +1,65 @@
 // default package
 
-import android.app.Dialog;
-import android.content.Context;
-import android.content.DialogInterface;
-import android.content.res.TypedArray;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.LayoutInflater;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public class sp4 extends dl3 {
-    public final Handler E0 = new Handler(Looper.getMainLooper());
-    public final rz3 F0 = new rz3(this, 6);
-    public hl0 G0;
-    public int H0;
-    public int I0;
-    public ImageView J0;
-    public TextView K0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class sp4 extends ViewGroup {
+    public final /* synthetic */ tp4 a;
 
-    @Override // ax4
-    public final void E() {
-        this.Y = true;
-        this.E0.removeCallbacksAndMessages(null);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sp4(tp4 tp4Var, Activity activity) {
+        super(activity);
+        this.a = tp4Var;
     }
 
-    @Override // ax4
-    public final void F() {
-        this.Y = true;
-        hl0 hl0Var = this.G0;
-        hl0Var.w = 0;
-        hl0Var.d(1);
-        hl0 hl0Var2 = this.G0;
-        String q = q(R.string.fingerprint_dialog_touch_sensor);
-        ew7 ew7Var = hl0Var2.y;
-        if (ew7Var == null) {
-            ew7Var = new ew7();
-            hl0Var2.y = ew7Var;
-        }
-        hl0.f(ew7Var, q);
-    }
-
-    @Override // dl3
-    public final Dialog P() {
-        rd rdVar = new rd(K());
-        dl0 dl0Var = this.G0.d;
-        String str = null;
-        String str2 = dl0Var != null ? dl0Var.a : null;
-        bd bdVar = (bd) rdVar.c;
-        bdVar.d = str2;
-        View inflate = LayoutInflater.from(bdVar.a).inflate(R.layout.fingerprint_dialog_layout, (ViewGroup) null);
-        TextView textView = (TextView) inflate.findViewById(R.id.fingerprint_subtitle);
-        if (textView != null) {
-            this.G0.getClass();
-            textView.setVisibility(8);
-        }
-        TextView textView2 = (TextView) inflate.findViewById(R.id.fingerprint_description);
-        if (textView2 != null) {
-            dl0 dl0Var2 = this.G0.d;
-            String str3 = dl0Var2 != null ? dl0Var2.b : null;
-            if (TextUtils.isEmpty(str3)) {
-                textView2.setVisibility(8);
-            } else {
-                textView2.setVisibility(0);
-                textView2.setText(str3);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        tp4 tp4Var = this.a;
+        boolean z = tp4Var.d;
+        if (z && p0c.e3 != null) {
+            int M = z ? bm.M(3.0f) : 0;
+            p0c.e3.setAlpha(xw7.d4);
+            p0c.e3.setBounds(M - bm.M(2.0f), M - bm.M(1.0f), bm.M(2.0f) + (tp4Var.A - M), bm.M(2.0f) + (tp4Var.B - M));
+            p0c.e3.draw(canvas);
+            Paint paint = p0c.Q1;
+            if (paint != null) {
+                paint.setColor(p0c.v0(null, p0c.la, false));
+                canvas.drawCircle(tp4Var.A / 2.0f, tp4Var.B / 2.0f, ((r2 - (M << 1)) / 2.0f) - bm.M(0.5f), p0c.Q1);
             }
         }
-        this.J0 = (ImageView) inflate.findViewById(R.id.fingerprint_icon);
-        this.K0 = (TextView) inflate.findViewById(R.id.fingerprint_error);
-        if (bee.b(this.G0.c())) {
-            str = q(R.string.confirm_device_credential_password);
-        } else {
-            hl0 hl0Var = this.G0;
-            String str4 = hl0Var.i;
-            if (str4 != null) {
-                str = str4;
-            } else {
-                dl0 dl0Var3 = hl0Var.d;
-                if (dl0Var3 != null && (str = dl0Var3.c) == null) {
-                    str = "";
-                }
-            }
-        }
-        gl0 gl0Var = new gl0(this);
-        bdVar.f = str;
-        bdVar.g = gl0Var;
-        bdVar.k = inflate;
-        fe f0 = rdVar.f0();
-        f0.setCanceledOnTouchOutside(false);
-        return f0;
+        super.dispatchDraw(canvas);
     }
 
-    public final int Q(int i) {
-        Context n = n();
-        dx4 k = k();
-        if (n == null || k == null) {
-            Log.w("FingerprintFragment", "Unable to get themed color. Context or activity is null.");
-            return 0;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        if (this.a.d) {
+            super.draw(canvas);
+            return;
         }
-        TypedValue typedValue = new TypedValue();
-        n.getTheme().resolveAttribute(i, typedValue, true);
-        TypedArray obtainStyledAttributes = k.obtainStyledAttributes(typedValue.data, new int[]{i});
-        int color = obtainStyledAttributes.getColor(0, 0);
-        obtainStyledAttributes.recycle();
-        return color;
+        canvas.save();
+        canvas.scale(r0.A / r0.k.getWidth(), r0.B / r0.k.getHeight());
+        super.draw(canvas);
+        canvas.restore();
     }
 
-    @Override // dl3, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        hl0 hl0Var = this.G0;
-        ew7 ew7Var = hl0Var.v;
-        if (ew7Var == null) {
-            ew7Var = new ew7();
-            hl0Var.v = ew7Var;
-        }
-        hl0.f(ew7Var, Boolean.TRUE);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        tp4 tp4Var = this.a;
+        int M = tp4Var.d ? bm.M(3.0f) : 0;
+        tp4Var.k.layout(M, M, tp4Var.A - M, tp4Var.B - M);
     }
 
-    @Override // dl3, ax4
-    public final void z(Bundle bundle) {
-        super.z(bundle);
-        dx4 k = k();
-        if (k != null) {
-            hl0 hl0Var = (hl0) new d99(k).t(hl0.class);
-            this.G0 = hl0Var;
-            ew7 ew7Var = hl0Var.x;
-            if (ew7Var == null) {
-                ew7Var = new ew7();
-                hl0Var.x = ew7Var;
-            }
-            ew7Var.d(this, new hn4((Object) this, (byte) 1));
-            hl0 hl0Var2 = this.G0;
-            ew7 ew7Var2 = hl0Var2.y;
-            if (ew7Var2 == null) {
-                ew7Var2 = new ew7();
-                hl0Var2.y = ew7Var2;
-            }
-            ew7Var2.d(this, new kn4(this));
-        }
-        if (Build.VERSION.SDK_INT >= 26) {
-            this.H0 = Q(rp4.a());
-        } else {
-            Context n = n();
-            this.H0 = n != null ? n.getColor(R.color.biometric_error_color) : 0;
-        }
-        this.I0 = Q(android.R.attr.textColorSecondary);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        tp4 tp4Var = this.a;
+        int M = (tp4Var.d ? bm.M(3.0f) : 0) << 1;
+        tp4Var.k.measure(View.MeasureSpec.makeMeasureSpec(tp4Var.A - M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(tp4Var.B - M, TLObject.FLAG_30));
     }
 }

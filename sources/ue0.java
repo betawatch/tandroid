@@ -1,19 +1,108 @@
 // default package
 
-import java.util.Iterator;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ue0 extends w03 {
-    public Iterator a;
-    public /* synthetic */ Object b;
-    public int c;
+public final class ue0 implements Parcelable {
+    public static final Parcelable.Creator<ue0> CREATOR = new m41((byte) 4);
+    public final boolean E;
+    public final int[] a;
+    public final ArrayList b;
+    public final int[] c;
+    public final int[] d;
+    public final int e;
+    public final String f;
+    public final int h;
+    public final int n;
+    public final CharSequence r;
+    public final int s;
+    public final CharSequence w;
+    public final ArrayList x;
+    public final ArrayList y;
 
-    @Override // jh0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return gee.b(null, this);
+    public ue0(te0 te0Var) {
+        int size = te0Var.a.size();
+        this.a = new int[size * 6];
+        if (!te0Var.g) {
+            cub.b("Not on back stack");
+            throw null;
+        }
+        this.b = new ArrayList(size);
+        this.c = new int[size];
+        this.d = new int[size];
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            xu4 xu4Var = (xu4) te0Var.a.get(i2);
+            int i3 = i + 1;
+            this.a[i] = xu4Var.a;
+            ArrayList arrayList = this.b;
+            et4 et4Var = xu4Var.b;
+            arrayList.add(et4Var != null ? et4Var.e : null);
+            int[] iArr = this.a;
+            iArr[i3] = xu4Var.c ? 1 : 0;
+            iArr[i + 2] = xu4Var.d;
+            iArr[i + 3] = xu4Var.e;
+            int i4 = i + 5;
+            iArr[i + 4] = xu4Var.f;
+            i += 6;
+            iArr[i4] = xu4Var.g;
+            this.c[i2] = xu4Var.h.ordinal();
+            this.d[i2] = xu4Var.i.ordinal();
+        }
+        this.e = te0Var.f;
+        this.f = te0Var.h;
+        this.h = te0Var.s;
+        this.n = te0Var.i;
+        this.r = te0Var.j;
+        this.s = te0Var.k;
+        this.w = te0Var.l;
+        this.x = te0Var.m;
+        this.y = te0Var.n;
+        this.E = te0Var.o;
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeIntArray(this.a);
+        parcel.writeStringList(this.b);
+        parcel.writeIntArray(this.c);
+        parcel.writeIntArray(this.d);
+        parcel.writeInt(this.e);
+        parcel.writeString(this.f);
+        parcel.writeInt(this.h);
+        parcel.writeInt(this.n);
+        TextUtils.writeToParcel(this.r, parcel, 0);
+        parcel.writeInt(this.s);
+        TextUtils.writeToParcel(this.w, parcel, 0);
+        parcel.writeStringList(this.x);
+        parcel.writeStringList(this.y);
+        parcel.writeInt(this.E ? 1 : 0);
+    }
+
+    public ue0(Parcel parcel) {
+        this.a = parcel.createIntArray();
+        this.b = parcel.createStringArrayList();
+        this.c = parcel.createIntArray();
+        this.d = parcel.createIntArray();
+        this.e = parcel.readInt();
+        this.f = parcel.readString();
+        this.h = parcel.readInt();
+        this.n = parcel.readInt();
+        Parcelable.Creator creator = TextUtils.CHAR_SEQUENCE_CREATOR;
+        this.r = (CharSequence) creator.createFromParcel(parcel);
+        this.s = parcel.readInt();
+        this.w = (CharSequence) creator.createFromParcel(parcel);
+        this.x = parcel.createStringArrayList();
+        this.y = parcel.createStringArrayList();
+        this.E = parcel.readInt() != 0;
     }
 }

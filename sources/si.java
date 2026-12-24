@@ -1,38 +1,22 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.NumberTextView;
+import android.view.View;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class si implements TextWatcher {
-    public final /* synthetic */ short a;
-    public final /* synthetic */ NumberTextView b;
+public final class si extends clc {
+    public final /* synthetic */ AlertDialog$Builder e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public si(int i, NumberTextView numberTextView) {
-        this.a = i;
-        this.b = numberTextView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public si(String str, AlertDialog$Builder alertDialog$Builder) {
+        super(str, (gzb) null);
+        this.e = alertDialog$Builder;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int codePointCount = this.a - Character.codePointCount(editable, 0, editable.length());
-        NumberTextView numberTextView = this.b;
-        if (codePointCount >= 30) {
-            cm.U3(numberTextView, false);
-        } else {
-            numberTextView.a(codePointCount, numberTextView.getVisibility() == 0);
-            cm.U3(numberTextView, true);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // clc, android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.e.a.J0.run();
+        super.onClick(view);
     }
 }

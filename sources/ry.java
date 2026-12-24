@@ -2,43 +2,178 @@
 
 import android.media.MediaCodec;
 import android.os.Build;
-import android.os.Handler;
-import android.os.Message;
+import android.os.Bundle;
+import android.os.HandlerThread;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ry implements MediaCodec.OnFrameRenderedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qz6 b;
+public final class ry implements iu6 {
+    public static final ArrayDeque h = new ArrayDeque();
+    public static final Object n = new Object();
+    public final MediaCodec a;
+    public final HandlerThread b;
+    public d1 c;
+    public final AtomicReference d;
+    public final cu2 e;
+    public boolean f;
 
-    public /* synthetic */ ry(zy6 zy6Var, qz6 qz6Var, byte b) {
-        this.a = b;
-        this.b = qz6Var;
+    public ry(MediaCodec mediaCodec, HandlerThread handlerThread) {
+        cu2 cu2Var = new cu2();
+        this.a = mediaCodec;
+        this.b = handlerThread;
+        this.e = cu2Var;
+        this.d = new AtomicReference();
     }
 
-    @Override // android.media.MediaCodec.OnFrameRenderedListener
-    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
-        byte b = this.a;
-        qz6 qz6Var = this.b;
-        switch (b) {
-            case 0:
-                Handler handler = qz6Var.a;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    qz6Var.a(j);
-                    break;
-                } else {
-                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
-                    break;
+    public static qy a() {
+        ArrayDeque arrayDeque = h;
+        synchronized (arrayDeque) {
+            if (arrayDeque.isEmpty()) {
+                return new qy();
+            }
+            return (qy) arrayDeque.removeFirst();
+        }
+    }
+
+    public static void b(qy qyVar) {
+        ArrayDeque arrayDeque = h;
+        synchronized (arrayDeque) {
+            arrayDeque.add(qyVar);
+        }
+    }
+
+    @Override // iu6
+    public final void e(int i, w63 w63Var, long j, int i2) {
+        u1();
+        qy a = a();
+        a.a = i;
+        a.b = 0;
+        a.d = j;
+        a.e = i2;
+        MediaCodec.CryptoInfo cryptoInfo = a.c;
+        cryptoInfo.numSubSamples = w63Var.f;
+        int[] iArr = w63Var.d;
+        int[] iArr2 = cryptoInfo.numBytesOfClearData;
+        if (iArr != null) {
+            if (iArr2 == null || iArr2.length < iArr.length) {
+                iArr2 = Arrays.copyOf(iArr, iArr.length);
+            } else {
+                System.arraycopy(iArr, 0, iArr2, 0, iArr.length);
+            }
+        }
+        cryptoInfo.numBytesOfClearData = iArr2;
+        int[] iArr3 = w63Var.e;
+        int[] iArr4 = cryptoInfo.numBytesOfEncryptedData;
+        if (iArr3 != null) {
+            if (iArr4 == null || iArr4.length < iArr3.length) {
+                iArr4 = Arrays.copyOf(iArr3, iArr3.length);
+            } else {
+                System.arraycopy(iArr3, 0, iArr4, 0, iArr3.length);
+            }
+        }
+        cryptoInfo.numBytesOfEncryptedData = iArr4;
+        byte[] bArr = w63Var.b;
+        byte[] bArr2 = cryptoInfo.key;
+        if (bArr != null) {
+            if (bArr2 == null || bArr2.length < bArr.length) {
+                bArr2 = Arrays.copyOf(bArr, bArr.length);
+            } else {
+                System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
+            }
+        }
+        bArr2.getClass();
+        cryptoInfo.key = bArr2;
+        byte[] bArr3 = w63Var.a;
+        byte[] bArr4 = cryptoInfo.iv;
+        if (bArr3 != null) {
+            if (bArr4 == null || bArr4.length < bArr3.length) {
+                bArr4 = Arrays.copyOf(bArr3, bArr3.length);
+            } else {
+                System.arraycopy(bArr3, 0, bArr4, 0, bArr3.length);
+            }
+        }
+        bArr4.getClass();
+        cryptoInfo.iv = bArr4;
+        cryptoInfo.mode = w63Var.c;
+        if (Build.VERSION.SDK_INT >= 24) {
+            cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(w63Var.g, w63Var.h));
+        }
+        d1 d1Var = this.c;
+        String str = spc.a;
+        d1Var.obtainMessage(2, a).sendToTarget();
+    }
+
+    @Override // iu6
+    public final void f(int i, int i2, int i3, long j) {
+        u1();
+        qy a = a();
+        a.a = i;
+        a.b = i2;
+        a.d = j;
+        a.e = i3;
+        d1 d1Var = this.c;
+        String str = spc.a;
+        d1Var.obtainMessage(1, a).sendToTarget();
+    }
+
+    @Override // iu6
+    public final void flush() {
+        if (this.f) {
+            try {
+                d1 d1Var = this.c;
+                d1Var.getClass();
+                d1Var.removeCallbacksAndMessages(null);
+                cu2 cu2Var = this.e;
+                synchronized (cu2Var) {
+                    cu2Var.b = false;
                 }
-            default:
-                Handler handler2 = qz6Var.a;
-                if (Build.VERSION.SDK_INT >= 30) {
-                    qz6Var.a(j);
-                    break;
-                } else {
-                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
-                    break;
-                }
+                d1 d1Var2 = this.c;
+                d1Var2.getClass();
+                d1Var2.obtainMessage(3).sendToTarget();
+                cu2Var.a();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                ila.m(e);
+            }
+        }
+    }
+
+    @Override // iu6
+    public final void setParameters(Bundle bundle) {
+        u1();
+        d1 d1Var = this.c;
+        String str = spc.a;
+        d1Var.obtainMessage(4, bundle).sendToTarget();
+    }
+
+    @Override // iu6
+    public final void shutdown() {
+        if (this.f) {
+            flush();
+            this.b.quit();
+        }
+        this.f = false;
+    }
+
+    @Override // iu6
+    public final void start() {
+        if (this.f) {
+            return;
+        }
+        HandlerThread handlerThread = this.b;
+        handlerThread.start();
+        this.c = new d1(this, handlerThread.getLooper(), (byte) 1);
+        this.f = true;
+    }
+
+    @Override // iu6
+    public final void u1() {
+        RuntimeException runtimeException = (RuntimeException) this.d.getAndSet(null);
+        if (runtimeException != null) {
+            throw runtimeException;
         }
     }
 }

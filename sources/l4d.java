@@ -1,63 +1,60 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.GLES20;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class l4d implements Runnable {
-    public SurfaceTexture a;
-    public final boolean b;
-    public final /* synthetic */ m4d c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class l4d extends FrameLayout implements h0c {
+    public final k0c a;
+    public final ImageView b;
+    public final TextView c;
+    public final TextView d;
 
-    public l4d(m4d m4dVar, boolean z) {
-        this.c = m4dVar;
-        this.b = z;
+    public l4d(Context context, k0c k0cVar) {
+        super(context);
+        this.a = k0cVar;
+        setPadding(bm.M(36.0f), bm.M(8.0f), bm.M(36.0f), bm.M(8.0f));
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        addView(imageView, n6f.d(28, 28.0f, 51, 0.0f, 2.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, n6f.d(-1, -2.0f, 55, 42.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        xu2.r(textView, 1, 14.0f);
+        TextView j = nu9.j(linearLayout, textView, n6f.t(-1, -2, 55, 0, 0, 0, 2), context);
+        this.d = j;
+        j.setTextSize(1, 14.0f);
+        linearLayout.addView(j, n6f.t(-1, -2, 55, 0, 0, 0, 2));
+        updateColors();
     }
 
-    public final synchronized void a(SurfaceTexture surfaceTexture) {
-        this.a = surfaceTexture;
+    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
+        this.b.setImageResource(i);
+        this.c.setText(charSequence);
+        this.d.setText(charSequence2);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
-    
-        if (r1.hasSurface() == false) goto L18;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized void run() {
-        h4d h4dVar;
-        if (this.a != null && (h4dVar = this.c.r) != null) {
-            if (this.b) {
-                if (!(h4dVar.e != EGL14.EGL_NO_SURFACE)) {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (!wz8.B(surfaceTexture)) {
-                        throw new IllegalStateException("Invalid surface: " + this.a);
-                    }
-                    boolean z = this.b;
-                    h4d h4dVar2 = this.c.r;
-                    if (z) {
-                        h4dVar2.b(surfaceTexture, true);
-                    } else {
-                        h4dVar2.b(surfaceTexture, false);
-                    }
-                    boolean z2 = this.b;
-                    h4d h4dVar3 = this.c.r;
-                    if (z2) {
-                        h4dVar3.c(h4dVar3.e);
-                        GLES20.glPixelStorei(3317, 1);
-                        if (this.c.r.hasSurface()) {
-                            this.c.r.makeCurrent();
-                        }
-                    } else {
-                        h4dVar3.makeCurrent();
-                        GLES20.glPixelStorei(3317, 1);
-                    }
-                }
-            }
-        }
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.A6));
+        hashSet.add(Integer.valueOf(p0c.t6));
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        int i = p0c.A6;
+        k0c k0cVar = this.a;
+        this.b.setColorFilter(new PorterDuffColorFilter(p0c.u0(i, k0cVar), PorterDuff.Mode.SRC_IN));
+        this.c.setTextColor(p0c.u0(i, k0cVar));
+        this.d.setTextColor(p0c.u0(p0c.t6, k0cVar));
     }
 }

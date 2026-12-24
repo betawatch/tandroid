@@ -1,90 +1,48 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class jf8 implements TextWatcher {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class jf8 implements cqc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ lg8 d;
+    public final /* synthetic */ vg8 b;
 
-    public /* synthetic */ jf8(lg8 lg8Var, EditTextBoldCursor editTextBoldCursor, String str, byte b) {
+    public /* synthetic */ jf8(vg8 vg8Var, byte b) {
         this.a = b;
-        this.d = lg8Var;
-        this.b = editTextBoldCursor;
-        this.c = str;
+        this.b = vg8Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
+    @Override // cqc
+    public final void a(Object obj) {
         byte b = this.a;
-        String str = this.c;
-        EditTextBoldCursor editTextBoldCursor = this.b;
-        lg8 lg8Var = this.d;
+        vg8 vg8Var = this.b;
         switch (b) {
             case 0:
-                lg8Var.X0(editTextBoldCursor, str, editable, false);
-                break;
-            case 1:
-                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
-                int i = 0;
-                while (true) {
-                    if (i < editable.length()) {
-                        char charAt = editable.charAt(i);
-                        if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && !((charAt >= 'A' && charAt <= 'Z') || charAt == ' ' || charAt == '\'' || charAt == ',' || charAt == '.' || charAt == '&' || charAt == '-' || charAt == '/'))) {
-                            z = true;
-                        } else {
-                            i++;
-                        }
-                    } else {
-                        z = false;
-                    }
+                vg8Var.getClass();
+                vg8Var.l3 = ((Long) obj).longValue();
+                pf8 pf8Var = vg8Var.C1;
+                if (pf8Var != null) {
+                    pf8Var.Q(true);
+                    vg8Var.C1.I2();
                 }
-                if (z && !lg8Var.y0) {
-                    editTextBoldCursor.setErrorText(on6.M0(2131747055, null));
-                    break;
-                } else {
-                    lg8Var.x0[intValue] = z;
-                    lg8Var.X0(editTextBoldCursor, str, editable, false);
-                    break;
-                }
+                vg8Var.b0(true);
                 break;
             default:
-                lg8Var.X0(editTextBoldCursor, str, editable, false);
+                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
+                if (tL_premium_boostsStatus != null) {
+                    vg8Var.j3 = tL_premium_boostsStatus;
+                    pk7.u1(vg8Var.d2).G0().b(vg8Var.c1, tL_premium_boostsStatus, new w85(vg8Var, tL_premium_boostsStatus, (byte) 23));
+                    break;
+                } else {
+                    qob qobVar = vg8Var.k0;
+                    if (qobVar != null) {
+                        qobVar.k1 = false;
+                        qobVar.U();
+                        break;
+                    }
+                }
                 break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,46 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class v0g extends v4g {
-    private static final v0g zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private d5g zzg;
-    private d5g zzh;
-    private int zzi;
+public final class v0g extends hqf {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-    static {
-        v0g v0gVar = new v0g();
-        zzb = v0gVar;
-        v4g.e(v0g.class, v0gVar);
+    /* JADX WARN: Multi-variable type inference failed */
+    public v0g(int i, Object[] objArr) {
+        super((byte) 2);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    public v0g() {
-        r6g r6gVar = r6g.d;
-        this.zzg = r6gVar;
-        this.zzh = r6gVar;
+    @Override // java.util.List
+    public final Object get(int i) {
+        zkf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
-    @Override // v4g
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new s6g(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0002\u0000\u0001᠌\u0000\u0002᠌\u0001\u0003\u001b\u0004\u001b\u0005᠌\u0002", new Object[]{"zzd", "zze", bt7.x, "zzf", ewe.x, "zzg", hwf.class, "zzh", hwf.class, "zzi", bt7.n});
-        }
-        if (i2 == 3) {
-            return new v0g();
-        }
-        if (i2 == 4) {
-            return new vyf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

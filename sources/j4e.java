@@ -1,8 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class j4e {
-    public static final lf4 a = new lf4("is_user_verifying_platform_authenticator_available_for_credential", 1);
-    public static final lf4 b = new lf4("is_user_verifying_platform_authenticator_available", 1);
+public final class j4e implements m08 {
+    public static final j4e a = new j4e();
+
+    static {
+        m0c.y(m0c.o(nrd.class, new gqd(1)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

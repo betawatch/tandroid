@@ -1,101 +1,40 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class e8b implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ l98 d;
-    public final /* synthetic */ int[] e;
-    public final /* synthetic */ TextView f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class e8b implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a9b b;
 
-    public e8b(int i, EditTextBoldCursor editTextBoldCursor, l98 l98Var, int[] iArr, TextView textView) {
-        this.b = i;
-        this.c = editTextBoldCursor;
-        this.d = l98Var;
-        this.e = iArr;
-        this.f = textView;
+    public /* synthetic */ e8b(a9b a9bVar, byte b) {
+        this.a = b;
+        this.b = a9bVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00f5  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0107  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        double d;
-        if (this.a) {
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        a9b a9bVar = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new g7b(a9bVar, tLObject, (byte) 1));
+                break;
+            case 1:
+                bm.g3(new g7b(a9bVar, tLObject, (byte) 2));
+                break;
+            case 2:
+                bm.g3(new g7b(a9bVar, tLObject, (byte) 3));
+                break;
+            case 3:
+                bm.g3(new g7b(a9bVar, tLObject, (byte) 4));
+                break;
+            default:
+                bm.g3(new g7b(a9bVar, tLObject, (byte) 0));
+                break;
         }
-        try {
-            d = TextUtils.isEmpty(editable) ? 0.0d : Double.parseDouble(editable.toString());
-            try {
-                if (d > ep7.s1(this.b).q4.X2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = ep7.s1(this.b).q4.X2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
-                    l98 l98Var = this.d;
-                    int[] iArr = this.e;
-                    int i = -iArr[0];
-                    iArr[0] = i;
-                    cm.D3(i, l98Var, null);
-                } else if (d > 0.0d && d < ep7.s1(this.b).q4.W2.f() / 1.0E9d) {
-                    this.a = true;
-                    d = ep7.s1(this.b).q4.W2.f() / 1.0E9d;
-                    this.c.setText(Double.toString(d));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    l98 l98Var2 = this.d;
-                    int[] iArr2 = this.e;
-                    int i2 = -iArr2[0];
-                    iArr2[0] = i2;
-                    cm.D3(i2, l98Var2, null);
-                }
-            } catch (Exception unused) {
-                this.a = true;
-                this.c.setText(d <= 0.0d ? "" : Double.toString(d));
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                editTextBoldCursor3.setSelection(editTextBoldCursor3.getText().length());
-                this.a = false;
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.f;
-                if (d != 0.0d) {
-                }
-            }
-        } catch (Exception unused2) {
-            d = 0.0d;
-        }
-        this.a = false;
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.f;
-        if (d != 0.0d) {
-            textView2.animate().alpha(0.0f).start();
-            this.f.setText("");
-            return;
-        }
-        textView2.animate().alpha(1.0f).start();
-        TextView textView3 = this.f;
-        StringBuilder sb = new StringBuilder("≈");
-        yj0.h();
-        sb.append(yj0.f("USD", 2, (long) (d * ep7.s1(this.b).q4.k.i * 100.0d), false));
-        textView3.setText(sb.toString());
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,31 +1,103 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kh1 implements Runnable {
-    public final /* synthetic */ ci1 a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ View e;
-    public final /* synthetic */ float f;
-    public final /* synthetic */ float h;
+public final /* synthetic */ class kh1 implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ k0c f;
 
-    public /* synthetic */ kh1(ci1 ci1Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
-        this.a = ci1Var;
-        this.b = arrayList;
-        this.c = arrayList2;
-        this.d = arrayList3;
-        this.e = view;
-        this.f = f;
-        this.h = f2;
+    public /* synthetic */ kh1(Object obj, Context context, int i, long j, k0c k0cVar, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = context;
+        this.d = i;
+        this.e = j;
+        this.f = k0cVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.a.b1(this.b, this.c, this.d, this.e, this.f, this.h);
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                final ry0 ry0Var = (ry0) obj2;
+                final TLRPC.UserFull userFull = (TLRPC.UserFull) obj;
+                final byte b2 = 0;
+                final Context context = this.c;
+                final int i = this.d;
+                final long j = this.e;
+                final k0c k0cVar = this.f;
+                bm.g3(new Runnable() { // from class: lh1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        ry0 ry0Var2 = ry0Var;
+                        TLRPC.UserFull userFull2 = userFull;
+                        switch (b3) {
+                            case 0:
+                                if (userFull2 != null && userFull2.starref_program != null) {
+                                    ry0Var2.dismiss();
+                                    wh1.K0(context, i, userFull2.starref_program, j, k0cVar, true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (userFull2 != null && userFull2.starref_program != null) {
+                                    ry0Var2.dismiss();
+                                    wh1.K0(context, i, userFull2.starref_program, j, k0cVar, true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                final ry0 ry0Var2 = (ry0) obj2;
+                final TLRPC.UserFull userFull2 = (TLRPC.UserFull) obj;
+                final byte b3 = 1;
+                final Context context2 = this.c;
+                final int i2 = this.d;
+                final long j2 = this.e;
+                final k0c k0cVar2 = this.f;
+                bm.g3(new Runnable() { // from class: lh1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        ry0 ry0Var22 = ry0Var2;
+                        TLRPC.UserFull userFull22 = userFull2;
+                        switch (b32) {
+                            case 0:
+                                if (userFull22 != null && userFull22.starref_program != null) {
+                                    ry0Var22.dismiss();
+                                    wh1.K0(context2, i2, userFull22.starref_program, j2, k0cVar2, true);
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (userFull22 != null && userFull22.starref_program != null) {
+                                    ry0Var22.dismiss();
+                                    wh1.K0(context2, i2, userFull22.starref_program, j2, k0cVar2, true);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                ((ry0[]) obj2)[0].dismiss();
+                wh1.L0(this.c, this.d, (TL_payments.connectedBotStarRef) obj, this.e, this.f);
+                break;
+        }
     }
 }

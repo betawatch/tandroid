@@ -1,127 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class zf0 extends Drawable implements Drawable.Callback {
-    public static int[] s;
-    public final Context a;
-    public final jo b;
-    public Drawable c;
-    public Drawable d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class zf0 extends c4 {
+    public static final Parcelable.Creator<zf0> CREATOR = new u8e((byte) 16);
+    public dg0 a;
+    public String b;
+    public String c;
+    public eg0[] d;
+    public bg0[] e;
+    public String[] f;
+    public wf0[] h;
 
-    public zf0(Context context) {
-        this.a = context;
-        jo joVar = new jo(false, false, false);
-        this.b = joVar;
-        joVar.x(cm.q1("fonts/rcondensedbold.ttf"));
-        joVar.n(0.2f, 160L, i83.h);
-        joVar.w(cm.M(10.0f));
-        joVar.b = 17;
-        joVar.setCallback(this);
-        joVar.U = true;
-        if (s != null) {
-            return;
-        }
-        s = new int[]{R.drawable.profile_level1_inner, R.drawable.profile_level1_outer, R.drawable.profile_level2_inner, R.drawable.profile_level2_outer, R.drawable.profile_level3_inner, R.drawable.profile_level3_outer, R.drawable.profile_level4_inner, R.drawable.profile_level4_outer, R.drawable.profile_level5_inner, R.drawable.profile_level5_outer, R.drawable.profile_level6_inner, R.drawable.profile_level6_outer, R.drawable.profile_level7_inner, R.drawable.profile_level7_outer, R.drawable.profile_level8_inner, R.drawable.profile_level8_outer, R.drawable.profile_level9_inner, R.drawable.profile_level9_outer, R.drawable.profile_level10_inner, R.drawable.profile_level10_outer, R.drawable.profile_level20_inner, R.drawable.profile_level20_outer, R.drawable.profile_level30_inner, R.drawable.profile_level30_outer, R.drawable.profile_level40_inner, R.drawable.profile_level40_outer, R.drawable.profile_level50_inner, R.drawable.profile_level50_outer, R.drawable.profile_level60_inner, R.drawable.profile_level60_outer, R.drawable.profile_level70_inner, R.drawable.profile_level70_outer, R.drawable.profile_level80_inner, R.drawable.profile_level80_outer, R.drawable.profile_level90_inner, R.drawable.profile_level90_outer, R.drawable.profile_level_minus_inner, R.drawable.profile_level_minus_outer};
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Drawable drawable = this.d;
-        if (drawable == null || this.c == null) {
-            return;
-        }
-        drawable.draw(canvas);
-        this.c.draw(canvas);
-        canvas.save();
-        canvas.translate(getBounds().exactCenterX(), getBounds().exactCenterY());
-        this.b.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cm.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        Drawable drawable = this.c;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-        }
-        Drawable drawable2 = this.d;
-        if (drawable2 != null) {
-            drawable2.setBounds(getBounds());
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        int o = lq2.o(this.e, i);
-        if (this.e != o) {
-            this.e = o;
-            Drawable drawable = this.c;
-            if (drawable != null) {
-                drawable.setColorFilter(o, PorterDuff.Mode.MULTIPLY);
-                invalidateSelf();
-            }
-        }
-        int o2 = lq2.o(this.f, i);
-        if (this.f != o2) {
-            this.f = o2;
-            if (this.c != null) {
-                this.d.setColorFilter(o2, PorterDuff.Mode.MULTIPLY);
-                invalidateSelf();
-            }
-        }
-        int o3 = lq2.o(this.h, i);
-        if (this.h != o3) {
-            this.h = o3;
-            this.b.v(o3, false);
-            invalidateSelf();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 2, this.a, i);
+        ucf.l(parcel, 3, this.b);
+        ucf.l(parcel, 4, this.c);
+        ucf.o(parcel, 5, this.d, i);
+        ucf.o(parcel, 6, this.e, i);
+        ucf.m(parcel, 7, this.f);
+        ucf.o(parcel, 8, this.h, i);
+        ucf.s(parcel, r);
     }
 }

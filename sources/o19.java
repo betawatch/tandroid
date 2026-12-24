@@ -1,38 +1,78 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
+import android.graphics.RectF;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class o19 extends View implements c6c {
-    public TextPaint a;
-    public int b;
+public final class o19 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ProfileActivity c;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        q09.d().f(-cm.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - cm.M(1.5f), q09.d().e());
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + textPaint.descent()) / 2.0f)), textPaint);
+    public /* synthetic */ o19(ProfileActivity profileActivity, boolean z, byte b) {
+        this.a = b;
+        this.c = profileActivity;
+        this.b = z;
     }
 
-    @Override // c6c
-    public final void updateColors() {
-        try {
-            this.a.setColor(j6c.v0(null, j6c.U6, false));
-            invalidate();
-        } catch (Exception e) {
-            pj4.g(e, true);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.g0 = null;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
     }
 
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        ti5 ti5Var;
+        byte b = this.a;
+        boolean z = this.b;
+        ProfileActivity profileActivity = this.c;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.g7;
+                profileActivity.t4(z);
+                profileActivity.Y.setClickable(true);
+                if (z) {
+                    kxa kxaVar = profileActivity.U0;
+                    if (kxaVar.G.getWidth() != 0 && !kxaVar.e.isFocused()) {
+                        kxaVar.e.requestFocus();
+                        bm.I3(kxaVar.e);
+                    }
+                }
+                profileActivity.b3(true);
+                profileActivity.W1 = null;
+                profileActivity.fragmentView.invalidate();
+                if (z) {
+                    profileActivity.Y4 = true;
+                    profileActivity.w3();
+                    Activity parentActivity = profileActivity.getParentActivity();
+                    i = ((e) profileActivity).classGuid;
+                    bm.Z2(parentActivity, i);
+                    profileActivity.P.setPreventMoving(false);
+                    break;
+                }
+                break;
+            default:
+                if (profileActivity.g0 != null && (ti5Var = profileActivity.h0) != null) {
+                    if (!z) {
+                        ti5Var.setVisibility(4);
+                    }
+                    profileActivity.g0 = null;
+                    break;
+                }
+                break;
+        }
     }
 }

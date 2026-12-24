@@ -1,23 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class di3 {
-    public final int a;
-    public final nkc b;
-    public final int c;
-    public final ew4 d;
-
-    public di3(int i, nkc nkcVar, int i2) {
-        this.a = i;
-        this.b = nkcVar;
-        this.c = i2;
-        this.d = nkcVar.d[i2];
-    }
-
-    public abstract int a();
-
-    public boolean b(di3 di3Var) {
-        return false;
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class di3 {
+    public String a;
+    public String b;
+    public byte c;
+    public byte d;
+    public boolean e;
+    public boolean f;
+    public byte g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public int k = -1;
 }

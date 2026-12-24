@@ -1,37 +1,42 @@
 // default package
 
-import android.view.Surface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class dyb {
-    public final Surface a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final boolean e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public class dyb extends MetricAffectingSpan {
+    public final TextPaint a;
+    public final String b;
 
-    public dyb(Surface surface, int i, int i2, int i3, boolean z) {
-        nif.e("orientationDegrees must be 0, 90, 180, or 270", i3 == 0 || i3 == 90 || i3 == 180 || i3 == 270);
-        this.a = surface;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = z;
+    public dyb(TextPaint textPaint, String str) {
+        this.a = textPaint;
+        this.b = str;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
         }
-        if (!(obj instanceof dyb)) {
-            return false;
-        }
-        dyb dybVar = (dyb) obj;
-        return this.b == dybVar.b && this.c == dybVar.c && this.d == dybVar.d && this.e == dybVar.e && this.a.equals(dybVar.a);
     }
 
-    public final int hashCode() {
-        return (((((((this.a.hashCode() * 31) + this.b) * 31) + this.c) * 31) + this.d) * 31) + (this.e ? 1 : 0);
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        TextPaint textPaint2 = this.a;
+        if (textPaint2 != null) {
+            textPaint.setColor(textPaint2.getColor());
+            textPaint.setTypeface(textPaint2.getTypeface());
+            textPaint.setFlags(textPaint2.getFlags());
+            textPaint.setTextSize(textPaint2.getTextSize());
+            textPaint.baselineShift = textPaint2.baselineShift;
+            textPaint.bgColor = textPaint2.bgColor;
+        }
     }
 }

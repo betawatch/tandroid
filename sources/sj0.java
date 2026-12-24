@@ -1,82 +1,29 @@
 // default package
 
-import org.telegram.messenger.a;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sj0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ee[] b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class sj0 extends us5 {
+    public final byte[] b;
 
-    public /* synthetic */ sj0(ee[] eeVarArr, byte b) {
-        this.a = b;
-        this.b = eeVarArr;
+    public sj0(String str, byte[] bArr) {
+        super(str);
+        this.b = bArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ee[] eeVarArr = this.b;
-        switch (b) {
-            case 0:
-                ee eeVar = new ee(3, null, a.b);
-                eeVarArr[0] = eeVar;
-                eeVar.r(500L);
-                break;
-            case 1:
-                ee eeVar2 = eeVarArr[0];
-                if (eeVar2 != null) {
-                    eeVar2.dismiss();
-                    break;
-                }
-                break;
-            case 2:
-                try {
-                    eeVarArr[0].dismiss();
-                } catch (Throwable unused) {
-                }
-                eeVarArr[0] = null;
-                break;
-            case 3:
-                try {
-                    eeVarArr[0].dismiss();
-                } catch (Throwable unused2) {
-                }
-                eeVarArr[0] = null;
-                break;
-            case 4:
-                cm.f3(new sj0(eeVarArr, (byte) 6));
-                break;
-            case 5:
-                cm.f3(new sj0(eeVarArr, (byte) 7));
-                break;
-            case 6:
-                eeVarArr[0].dismiss();
-                break;
-            case 7:
-                eeVarArr[0].dismiss();
-                break;
-            case 8:
-                ee eeVar3 = eeVarArr[0];
-                if (eeVar3 != null) {
-                    eeVar3.dismiss();
-                    break;
-                }
-                break;
-            case 9:
-                try {
-                    eeVarArr[0].dismiss();
-                } catch (Throwable unused3) {
-                }
-                eeVarArr[0] = null;
-                break;
-            default:
-                try {
-                    eeVarArr[0].dismiss();
-                } catch (Throwable unused4) {
-                }
-                eeVarArr[0] = null;
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || sj0.class != obj.getClass()) {
+            return false;
+        }
+        sj0 sj0Var = (sj0) obj;
+        return this.a.equals(sj0Var.a) && Arrays.equals(this.b, sj0Var.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.b) + xu2.h(527, 31, this.a);
     }
 }

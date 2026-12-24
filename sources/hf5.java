@@ -1,61 +1,31 @@
 // default package
 
-import android.graphics.Point;
-import android.os.SystemClock;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import android.widget.PopupWindow;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hf5 implements ViewTreeObserver.OnGlobalLayoutListener {
+public final class hf5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ jg5 b;
 
-    public /* synthetic */ hf5(Object obj, byte b) {
+    public /* synthetic */ hf5(jg5 jg5Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = jg5Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
-    public final void onGlobalLayout() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Object obj = this.b;
+        jg5 jg5Var = this.b;
         switch (b) {
             case 0:
-                ((dn4) obj).run();
-                break;
-            case 1:
-                ((k96) obj).d();
-                break;
-            case 2:
-                String str = LaunchActivity.G1;
-                int measuredHeight = ((View) obj).getMeasuredHeight();
-                StringBuilder m = le9.m(measuredHeight, "height = ", " displayHeight = ");
-                Point point = cm.q;
-                y40.q(point.y, m);
-                int i = (measuredHeight - cm.n) - cm.m;
-                if (i > cm.M(100.0f) && i < point.y && cm.M(100.0f) + i > point.y) {
-                    point.y = i;
-                    if (g31.a) {
-                        y40.q(point.y, new StringBuilder("fix display size y to "));
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                f9c f9cVar = (f9c) obj;
-                f9cVar.U = SystemClock.elapsedRealtime() + 1500;
-                f9cVar.p0.invalidate();
+                jg5Var.K1.setVisibility(4);
+                jg5Var.L1.setVisibility(4);
+                jg5Var.J1.setVisibility(4);
                 break;
             default:
-                igd igdVar = (igd) obj;
-                PopupWindow popupWindow = igdVar.s;
-                if (popupWindow != null && popupWindow.isShowing()) {
-                    igdVar.c();
-                    break;
-                }
+                jg5Var.W1 = null;
                 break;
         }
     }

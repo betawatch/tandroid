@@ -1,34 +1,22 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Bitmap;
-import android.view.View;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class n26 extends j26 {
+    public final /* synthetic */ t26 e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface n26 {
-    boolean B();
+    public n26(t26 t26Var) {
+        this.e = t26Var;
+    }
 
-    boolean C(int[] iArr);
+    @Override // j26
+    public final boolean k() {
+        return false;
+    }
 
-    void K(p07 p07Var, byc bycVar, boolean z, int i, boolean z2, long j);
-
-    boolean O();
-
-    boolean T(int[] iArr);
-
-    void Z(ArrayList arrayList);
-
-    float g();
-
-    int getClassGuid();
-
-    View getFragmentView();
-
-    Activity getParentActivity();
-
-    void u(Bitmap bitmap);
-
-    boolean z();
+    @Override // j26
+    public final void l(Throwable th) {
+        this.e.v();
+        throw null;
+    }
 }

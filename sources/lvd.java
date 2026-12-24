@@ -1,141 +1,72 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.Log;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.os.Parcel;
+import android.os.RemoteException;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class lvd {
-    public static final jq6 a = new jq6("MetadataUtils", null);
-    public static final String[] b;
-    public static final String c;
+public final /* synthetic */ class lvd implements pk9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fyd b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ String d;
 
-    static {
-        String[] strArr = {"Z", "+hh", "+hhmm", "+hh:mm"};
-        b = strArr;
-        c = "yyyyMMdd'T'HHmmss".concat(String.valueOf(strArr[0]));
+    public /* synthetic */ lvd(fyd fydVar, String str, String str2, byte b) {
+        this.a = b;
+        this.b = fydVar;
+        this.c = str;
+        this.d = str2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x003b  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0043  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00e1  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x00f3  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static Calendar a(String str) {
-        String substring;
-        String substring2;
-        String str2;
-        boolean isEmpty = TextUtils.isEmpty(str);
-        jq6 jq6Var = a;
-        if (isEmpty) {
-            jq6Var.b("Input string is empty or null", new Object[0]);
-            return null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            jq6Var.b("Input string is empty or null", new Object[0]);
-        } else {
-            try {
-                substring = str.substring(0, 8);
-            } catch (IndexOutOfBoundsException e) {
-                Log.e(jq6Var.a, jq6Var.d("Error extracting the date", new Object[0]), e);
-            }
-            if (!TextUtils.isEmpty(substring)) {
-                jq6Var.b("Invalid date format", new Object[0]);
-                return null;
-            }
-            try {
-                if (TextUtils.isEmpty(str)) {
-                    jq6Var.b("string is empty or null", new Object[0]);
-                } else {
-                    int indexOf = str.indexOf(84);
-                    int i = indexOf + 1;
-                    if (indexOf == 8) {
-                        try {
-                            substring2 = str.substring(i);
-                            if (substring2.length() != 6) {
-                                char charAt = substring2.charAt(6);
-                                String[] strArr = b;
-                                if (charAt == '+' || charAt == '-') {
-                                    int length = substring2.length();
-                                    if (length == strArr[1].length() + 6 || length == strArr[2].length() + 6 || length == strArr[3].length() + 6) {
-                                        substring2 = substring2.replaceAll("([\\+\\-]\\d\\d):(\\d\\d)", "$1$2");
-                                    }
-                                } else if (charAt == 'Z' && substring2.length() == strArr[0].length() + 6) {
-                                    substring2 = substring2.substring(0, substring2.length() - 1).concat("+0000");
-                                }
-                            }
-                        } catch (IndexOutOfBoundsException e2) {
-                            Log.e(jq6Var.a, jq6Var.d("Error extracting the time substring: %s", new Object[0]), e2);
-                        }
-                        if (TextUtils.isEmpty(substring2)) {
-                            substring = nk4.r(substring, "T", substring2);
-                            str2 = substring2.length() == 6 ? "yyyyMMdd'T'HHmmss" : c;
-                        } else {
-                            str2 = "yyyyMMdd";
-                        }
-                        Calendar calendar = Calendar.getInstance();
-                        calendar.setTime(new SimpleDateFormat(str2).parse(substring));
-                        return calendar;
+    @Override // pk9
+    public final void accept(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                fyd fydVar = this.b;
+                String str = this.c;
+                String str2 = this.d;
+                n0g n0gVar = (n0g) obj;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+                raf.j("Not connected to device", fydVar.G == 2);
+                cqd cqdVar = (cqd) n0gVar.k();
+                Parcel R = cqdVar.R();
+                R.writeString(str);
+                R.writeString(str2);
+                int i = ozd.a;
+                R.writeInt(0);
+                cqdVar.W(R, 14);
+                synchronized (fydVar.s) {
+                    if (fydVar.p != null) {
+                        fydVar.i(2477);
                     }
-                    jq6Var.b("T delimeter is not found", new Object[0]);
+                    fydVar.p = taskCompletionSource;
                 }
-                calendar.setTime(new SimpleDateFormat(str2).parse(substring));
-                return calendar;
-            } catch (ParseException e3) {
-                Log.e(jq6Var.a, jq6Var.d("Error parsing string", new Object[0]), e3);
-                return null;
-            }
-            substring2 = null;
-            if (TextUtils.isEmpty(substring2)) {
-            }
-            Calendar calendar2 = Calendar.getInstance();
-        }
-        substring = null;
-        if (!TextUtils.isEmpty(substring)) {
-        }
-    }
-
-    public static JSONArray b(ArrayList arrayList) {
-        arrayList.getClass();
-        JSONArray jSONArray = new JSONArray();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            wid widVar = (wid) obj;
-            widVar.getClass();
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("url", widVar.b.toString());
-                jSONObject.put("width", widVar.c);
-                jSONObject.put("height", widVar.d);
-            } catch (JSONException unused) {
-            }
-            jSONArray.put(jSONObject);
-        }
-        return jSONArray;
-    }
-
-    public static void c(ArrayList arrayList, JSONArray jSONArray) {
-        try {
-            arrayList.clear();
-            for (int i = 0; i < jSONArray.length(); i++) {
+                return;
+            default:
+                fyd fydVar2 = this.b;
+                String str3 = this.c;
+                String str4 = this.d;
+                n0g n0gVar2 = (n0g) obj;
+                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
+                HashMap hashMap = fydVar2.C;
+                long incrementAndGet = fydVar2.r.incrementAndGet();
+                raf.j("Not connected to device", fydVar2.G == 2);
                 try {
-                    arrayList.add(new wid(jSONArray.getJSONObject(i)));
-                } catch (IllegalArgumentException unused) {
+                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
+                    cqd cqdVar2 = (cqd) n0gVar2.k();
+                    Parcel R2 = cqdVar2.R();
+                    R2.writeString(str3);
+                    R2.writeString(str4);
+                    R2.writeLong(incrementAndGet);
+                    cqdVar2.W(R2, 9);
+                    return;
+                } catch (RemoteException e) {
+                    hashMap.remove(Long.valueOf(incrementAndGet));
+                    taskCompletionSource2.setException(e);
+                    return;
                 }
-            }
-        } catch (JSONException unused2) {
         }
     }
 }

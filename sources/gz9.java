@@ -1,77 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class gz9 extends yqc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class gz9 extends FrameLayout {
+    public final Paint a;
+    public final y09 b;
+    public final RectF c;
+    public final float d;
+    public float e;
 
-    static {
-        yqc.h(new gz9());
+    public gz9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        y09 y09Var = new y09(this, (byte) 1);
+        this.b = y09Var;
+        this.c = new RectF();
+        this.d = (bm.M(3.0f) * 0.5f) + bm.M(5.0f);
+        a(paint, 0.2f);
+        a(y09Var, 1.0f);
+        setWillNotDraw(false);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0021, code lost:
-    
-        if ((r2 instanceof org.telegram.tgnet.tl.TL_iv.pageBlockSlideshow) == false) goto L10;
-     */
-    @Override // yqc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        hz9 hz9Var = (hz9) view;
-        mm0 mm0Var = (mm0) zqcVar.H;
-        dy9 dy9Var = (dy9) zqcVar.I;
-        ArrayList arrayList = hz9Var.H;
-        hz9Var.a = mm0Var;
-        hz9Var.R = dy9Var;
-        hz9Var.c(mm0Var);
-        if (mm0Var != null) {
-            mm0 mm0Var2 = hz9Var.a;
-            if (mm0Var2 != null) {
-                TL_iv.PageBlock pageBlock = mm0Var2.b;
-                if (!(pageBlock instanceof TL_iv.pageBlockCollage)) {
-                }
-            }
-            if (mm0Var.g == null) {
-                mm0Var.g = new nc7();
-            }
+    public static void a(Paint paint, float f) {
+        paint.setColor(-1);
+        paint.setAlpha(Math.round(f * 255.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(3.0f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float width = getWidth();
+        float f = this.d;
+        RectF rectF = this.c;
+        rectF.set(f, f, width - f, getHeight() - f);
+        canvas.drawOval(rectF, this.a);
+        canvas.drawArc(rectF, -90.0f, this.e * 360.0f, false, this.b);
+    }
+
+    public Paint getPaint() {
+        return this.b;
+    }
+
+    public void setProgress(float f) {
+        float max = Math.max(0.0f, Math.min(1.0f, f));
+        if (this.e == max) {
+            return;
         }
-        hz9Var.p();
-        hz9Var.w.b();
-        if (hz9Var.d0 >= arrayList.size()) {
-            hz9Var.d0 = Math.max(0, arrayList.size() - 1);
-        }
-        hz9Var.e0 = 0.0f;
-        hz9Var.b0.e(true, hz9Var.m() ? 1.0f : 0.0f);
-        hz9Var.q(false);
-        hz9Var.requestLayout();
-        hz9Var.invalidate();
-    }
-
-    @Override // yqc
-    public final boolean c(zqc zqcVar, zqc zqcVar2) {
-        return zqcVar.d == zqcVar2.d;
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        hz9 hz9Var = new hz9(context, f6cVar);
-        hz9Var.setBackground(new qw9(j6c.u0(j6c.X5, f6cVar)));
-        return hz9Var;
-    }
-
-    @Override // yqc
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        return zqcVar.d == zqcVar2.d;
-    }
-
-    @Override // yqc
-    public final boolean f() {
-        return false;
+        this.e = max;
+        invalidate();
     }
 }

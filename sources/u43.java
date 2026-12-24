@@ -1,31 +1,72 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class u43 extends c4 {
-    public static final Parcelable.Creator<u43> CREATOR = new g51((byte) 10);
-    public final PendingIntent a;
-    public final z43 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class u43 extends FrameLayout {
+    public final xxa a;
+    public final ImageView b;
+    public boolean c;
+    public byte d;
 
-    public u43(PendingIntent pendingIntent, z43 z43Var) {
-        this.a = pendingIntent;
-        this.b = z43Var;
-        if (pendingIntent == null && z43Var == null) {
-            nn6.k("pendingIntent or createCredentialResponse must be specified.");
-            throw null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public u43(int i, k0c k0cVar, Context context) {
+        super(context);
+        this.d = i;
+        xxa xxaVar = new xxa(context);
+        this.a = xxaVar;
+        xxaVar.setTextSize(16);
+        xxaVar.setGravity(wi6.a0 ? 5 : 3);
+        int i2 = p0c.i6;
+        r1c.W(xxaVar, i2, k0cVar);
+        xxaVar.setTag(Integer.valueOf(i2));
+        addView(xxaVar);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        setWillNotDraw(false);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawLine(bm.M(this.d), getMeasuredHeight() - 1, bm.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), p0c.h0);
         }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = hkf.r(parcel, 20293);
-        hkf.k(parcel, 1, this.a, i);
-        hkf.k(parcel, 2, this.b, i);
-        hkf.s(parcel, r);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        int i5 = i3 - i;
+        xxa xxaVar = this.a;
+        int textHeight = ((i4 - i2) - xxaVar.getTextHeight()) / 2;
+        boolean z2 = wi6.a0;
+        ImageView imageView = this.b;
+        if (z2) {
+            M = (getMeasuredWidth() - xxaVar.getMeasuredWidth()) - bm.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+        } else {
+            M = bm.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+        }
+        xxaVar.layout(M, textHeight, xxaVar.getMeasuredWidth() + M, xxaVar.getMeasuredHeight() + textHeight);
+        int M2 = !wi6.a0 ? (bm.M(this.d) - imageView.getMeasuredWidth()) / 2 : (i5 - imageView.getMeasuredWidth()) - bm.M(25.0f);
+        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = bm.a;
+        this.a.measure(vu8.g(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, bm.M(50.0f));
     }
 }

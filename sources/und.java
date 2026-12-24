@@ -1,46 +1,29 @@
 // default package
 
-import android.view.WindowInsets;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class und extends tnd {
-    public u16 n;
-
-    public und(cod codVar, WindowInsets windowInsets) {
-        super(codVar, windowInsets);
-        this.n = null;
+public final class und implements wvd, vv3, ct2, byf {
+    @Override // ct2
+    public final Object K(ko2 ko2Var) {
+        return new uk9(ko2Var.d(gpe.class));
     }
 
-    @Override // znd
-    public cod b() {
-        return cod.h(null, this.c.consumeStableInsets());
+    @Override // vv3
+    public final int a(Context context, String str, boolean z) {
+        return xv3.d(context, str, z);
     }
 
-    @Override // znd
-    public cod c() {
-        return cod.h(null, this.c.consumeSystemWindowInsets());
+    @Override // vv3
+    public final int b(Context context, String str) {
+        return xv3.a(context, str);
     }
 
-    @Override // znd
-    public final u16 i() {
-        u16 u16Var = this.n;
-        if (u16Var != null) {
-            return u16Var;
-        }
-        WindowInsets windowInsets = this.c;
-        u16 b = u16.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
-    }
-
-    @Override // znd
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override // znd
-    public void s(u16 u16Var) {
-        this.n = u16Var;
+    @Override // wvd
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
     }
 }

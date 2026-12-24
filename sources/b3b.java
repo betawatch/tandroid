@@ -1,27 +1,76 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class b3b {
-    public static final b3b a;
-    public static final b3b b;
-    public static final /* synthetic */ b3b[] c;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-    static {
-        b3b b3bVar = new b3b("GLASS", 0);
-        a = b3bVar;
-        b3b b3bVar2 = new b3b("ACCENT", 1);
-        b = b3bVar2;
-        c = new b3b[]{b3bVar, b3bVar2};
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class b3b implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o6b b;
+
+    public /* synthetic */ b3b(o6b o6bVar, byte b) {
+        this.a = b;
+        this.b = o6bVar;
     }
 
-    public static b3b valueOf(String str) {
-        return (b3b) Enum.valueOf(b3b.class, str);
-    }
-
-    public static b3b[] values() {
-        return (b3b[]) c.clone();
+    @Override // cqc
+    public final void a(Object obj) {
+        TLRPC.Message message;
+        byte b = this.a;
+        o6b o6bVar = this.b;
+        switch (b) {
+            case 0:
+                ((Boolean) obj).booleanValue();
+                o6bVar.dismiss();
+                break;
+            case 1:
+                if (((Boolean) obj).booleanValue()) {
+                    o6bVar.M0 = true;
+                }
+                o6bVar.dismiss();
+                break;
+            case 2:
+                TL_stars.starGiftUpgradePreview stargiftupgradepreview = (TL_stars.starGiftUpgradePreview) obj;
+                if (stargiftupgradepreview != null) {
+                    o6bVar.p3 = stargiftupgradepreview.sample_attributes;
+                    o6bVar.q3 = stargiftupgradepreview.prices;
+                    o6bVar.r3 = stargiftupgradepreview.next_prices;
+                    o6bVar.e2();
+                    break;
+                } else {
+                    o6bVar.getClass();
+                    break;
+                }
+            default:
+                TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+                o6bVar.H2 = false;
+                o6bVar.I2 = true;
+                if (savedStarGift != null) {
+                    o6bVar.n3 = Boolean.valueOf(savedStarGift.unsaved);
+                    fc7 fc7Var = o6bVar.B2;
+                    if (fc7Var != null && (message = fc7Var.k) != null) {
+                        TLRPC.MessageAction messageAction = message.action;
+                        if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                            TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                            boolean z = tL_messageActionStarGiftUnique.saved;
+                            boolean z2 = !savedStarGift.unsaved;
+                            if (z != z2) {
+                                tL_messageActionStarGiftUnique.saved = z2;
+                            }
+                        } else if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+                            TLRPC.TL_messageActionStarGift tL_messageActionStarGift = (TLRPC.TL_messageActionStarGift) messageAction;
+                            boolean z3 = tL_messageActionStarGift.saved;
+                            boolean z4 = !savedStarGift.unsaved;
+                            if (z3 != z4) {
+                                tL_messageActionStarGift.saved = z4;
+                            }
+                        }
+                        o6bVar.l2(fc7Var, null);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

@@ -1,54 +1,116 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseLongArray;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class juc {
-    public static final juc[] f = new juc[4];
-    public final int a;
-    public final LongSparseLongArray b = new LongSparseLongArray();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public final iuc e = new iuc(this);
+public final class juc extends View {
+    public ShapeDrawable a;
+    public Drawable b;
+    public StaticLayout c;
+    public TextPaint d;
+    public long e;
+    public float f;
+    public float h;
+    public boolean n;
+    public int r;
 
-    public juc(int i) {
-        this.a = i;
+    public final void a(boolean z) {
+        this.n = z;
+        invalidate();
     }
 
-    public final void a(bn9 bn9Var) {
-        TLRPC.UserStatus userStatus;
-        long currentTimeMillis = System.currentTimeMillis();
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        for (int i = 0; i < bn9Var.getChildCount(); i++) {
-            View childAt = bn9Var.getChildAt(i);
-            long dialogId = childAt instanceof yk3 ? ((yk3) childAt).getDialogId() : childAt instanceof wtc ? ((wtc) childAt).getDialogId() : 0L;
-            LongSparseLongArray longSparseLongArray = this.b;
-            int i2 = this.a;
-            if (dialogId > 0) {
-                TLRPC.User X1 = ep7.s1(i2).X1(Long.valueOf(dialogId));
-                if (X1 != null && !X1.bot && !X1.self && !X1.contact && (userStatus = X1.status) != null && !(userStatus instanceof TLRPC.TL_userStatusEmpty) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
+    public final void b() {
+        int i;
+        Drawable drawable = this.b;
+        this.d.setColor(p0c.v0(null, p0c.ag, false));
+        ShapeDrawable shapeDrawable = this.a;
+        if (shapeDrawable != null) {
+            i = p0c.bg;
+            p0c.A1(p0c.v0(null, i, false), shapeDrawable);
+        } else {
+            int M = bm.M(5.0f);
+            i = p0c.bg;
+            this.a = p0c.Z(M, p0c.v0(null, i, false));
+        }
+        int v0 = p0c.v0(null, i, false);
+        if (v0 != this.r || drawable.getColorFilter() == null) {
+            this.r = v0;
+            drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Drawable drawable = this.b;
+        if (this.c != null) {
+            boolean z = this.n;
+            float f = this.h;
+            if (!z) {
+                if (f != 0.0f) {
+                    float f2 = f - 0.12f;
+                    this.h = f2;
+                    if (f2 < 0.0f) {
+                        this.h = 0.0f;
+                    }
+                    invalidate();
                 }
-            } else {
-                TLRPC.Chat M0 = ep7.s1(i2).M0(Long.valueOf(-dialogId));
-                if (dg2.T(M0) && !dg2.p0(M0) && currentTimeMillis - longSparseLongArray.get(dialogId, 0L) > 3600000) {
-                    longSparseLongArray.put(dialogId, currentTimeMillis);
-                    arrayList.add(Long.valueOf(dialogId));
+                if (this.h == 0.0f) {
+                    return;
                 }
+            } else if (f != 1.0f) {
+                float f3 = f + 0.12f;
+                this.h = f3;
+                if (f3 > 1.0f) {
+                    this.h = 1.0f;
+                }
+                invalidate();
             }
+            float f4 = this.h;
+            int i = (int) ((f4 > 0.5f ? 1.0f : f4 / 0.5f) * 255.0f);
+            canvas.save();
+            float f5 = this.h;
+            canvas.scale(f5, f5, this.f, getMeasuredHeight());
+            canvas.translate(this.f - (this.c.getWidth() / 2.0f), 0.0f);
+            this.a.setBounds(-bm.M(8.0f), 0, bm.M(8.0f) + this.c.getWidth(), (int) (bm.O(4.0f) + this.c.getHeight()));
+            drawable.setBounds(xr1.A(2, this.c.getWidth() / 2, drawable), (int) (bm.O(4.0f) + this.c.getHeight()), xr1.x(2, this.c.getWidth() / 2, drawable), drawable.getIntrinsicHeight() + ((int) (bm.O(4.0f) + this.c.getHeight())));
+            drawable.setAlpha(i);
+            this.a.setAlpha(i);
+            this.d.setAlpha(i);
+            drawable.draw(canvas);
+            this.a.draw(canvas);
+            canvas.translate(0.0f, bm.O(1.0f));
+            this.c.draw(canvas);
+            canvas.restore();
         }
-        if (arrayList.isEmpty()) {
-            return;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.getIntrinsicHeight() + bm.M(4.0f) + this.c.getHeight(), TLObject.FLAG_30));
+    }
+
+    public void setCx(float f) {
+        this.f = f;
+        invalidate();
+    }
+
+    public void setTime(int i) {
+        long j = i;
+        if (j != this.e) {
+            this.e = j;
+            String h0 = bm.h0(i, false, false);
+            TextPaint textPaint = this.d;
+            this.c = new StaticLayout(h0, textPaint, (int) textPaint.measureText(h0), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, true);
         }
-        this.d.addAll(arrayList);
-        iuc iucVar = this.e;
-        cm.r(iucVar);
-        cm.g3(iucVar, 300L);
     }
 }

@@ -1,11 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class yr7 {
-    public final xr7 a;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.Socket;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.util.List;
+import java.util.logging.Level;
 
-    public yr7(xr7 xr7Var) {
-        this.a = xr7Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class yr7 implements Runnable {
+    public final InputStream a;
+    public final Socket b;
+    public final /* synthetic */ gs7 c;
+
+    public yr7(gs7 gs7Var, InputStream inputStream, Socket socket) {
+        this.c = gs7Var;
+        this.a = inputStream;
+        this.b = socket;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        OutputStream outputStream;
+        InputStream inputStream = this.a;
+        gs7 gs7Var = this.c;
+        Socket socket = this.b;
+        OutputStream outputStream2 = null;
+        try {
+            try {
+                outputStream = socket.getOutputStream();
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (Exception e) {
+            e = e;
+        }
+        try {
+            cs7 cs7Var = new cs7(gs7Var, new bs7(), this.a, outputStream, socket.getInetAddress());
+            while (!socket.isClosed()) {
+                cs7Var.c();
+            }
+            gs7.c(outputStream);
+        } catch (Exception e2) {
+            e = e2;
+            outputStream2 = outputStream;
+            if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
+                gs7.d.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
+            }
+            gs7.c(outputStream2);
+            gs7.c(inputStream);
+            gs7.c(socket);
+            ((List) gs7Var.c.c).remove(this);
+        } catch (Throwable th2) {
+            th = th2;
+            outputStream2 = outputStream;
+            gs7.c(outputStream2);
+            gs7.c(inputStream);
+            gs7.c(socket);
+            ((List) gs7Var.c.c).remove(this);
+            throw th;
+        }
+        gs7.c(inputStream);
+        gs7.c(socket);
+        ((List) gs7Var.c.c).remove(this);
     }
 }

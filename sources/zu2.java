@@ -1,129 +1,71 @@
 // default package
 
-import java.util.List;
+import android.content.SharedPreferences;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class zu2 implements ipa {
-    public final hp9 a;
-    public long b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class zu2 extends mu2 {
+    public final Set d;
+    public final int e;
+    public volatile Set f;
 
-    public zu2(List list, List list2) {
-        sz5 p = uz5.p();
-        nif.f(list.size() == list2.size());
-        for (int i = 0; i < list.size(); i++) {
-            p.c(new yu2((ipa) list.get(i), (List) list2.get(i)));
-        }
-        this.a = p.g();
-        this.b = -9223372036854775807L;
+    public zu2(String str, Set set, int i) {
+        super(str);
+        Set unmodifiableSet = DesugarCollections.unmodifiableSet(new HashSet(set));
+        this.d = unmodifiableSet;
+        this.e = i;
+        this.f = unmodifiableSet;
     }
 
-    @Override // ipa
-    public final boolean f() {
-        int i = 0;
-        while (true) {
-            hp9 hp9Var = this.a;
-            if (i >= hp9Var.d) {
-                return false;
+    @Override // mu2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        String str;
+        if (!(jSONValue instanceof TLRPC.TL_jsonArray)) {
+            return false;
+        }
+        TLRPC.TL_jsonArray tL_jsonArray = (TLRPC.TL_jsonArray) jSONValue;
+        HashSet hashSet = new HashSet();
+        int size = tL_jsonArray.value.size();
+        for (int i = 0; i < size; i++) {
+            TLRPC.JSONValue jSONValue2 = tL_jsonArray.value.get(i);
+            if ((jSONValue2 instanceof TLRPC.TL_jsonString) && (str = ((TLRPC.TL_jsonString) jSONValue2).value) != null) {
+                hashSet.add(str);
             }
-            if (((yu2) hp9Var.get(i)).a.f()) {
-                return true;
-            }
-            i++;
+        }
+        if (hashSet.equals(this.f)) {
+            return false;
+        }
+        this.f = DesugarCollections.unmodifiableSet(hashSet);
+        editor.putStringSet(e(), new HashSet(hashSet));
+        return true;
+    }
+
+    @Override // mu2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2 || this.f.equals(this.d)) {
+            return false;
+        }
+        this.f = this.d;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // mu2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            Set<String> stringSet = sharedPreferences.getStringSet(e(), null);
+            this.f = stringSet == null ? this.d : DesugarCollections.unmodifiableSet(new HashSet(stringSet));
+        } catch (ClassCastException e) {
+            zf4.g(e, true);
+            this.f = this.d;
         }
     }
 
-    @Override // ipa
-    public final long i() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        while (true) {
-            hp9 hp9Var = this.a;
-            if (i >= hp9Var.d) {
-                break;
-            }
-            long i2 = ((yu2) hp9Var.get(i)).a.i();
-            if (i2 != Long.MIN_VALUE) {
-                j = Math.min(j, i2);
-            }
-            i++;
-        }
-        if (j == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return j;
-    }
-
-    @Override // ipa
-    public final boolean u(wm6 wm6Var) {
-        boolean z;
-        boolean z2 = false;
-        do {
-            long i = i();
-            if (i == Long.MIN_VALUE) {
-                return z2;
-            }
-            int i2 = 0;
-            z = false;
-            while (true) {
-                hp9 hp9Var = this.a;
-                if (i2 >= hp9Var.d) {
-                    break;
-                }
-                long i3 = ((yu2) hp9Var.get(i2)).a.i();
-                boolean z3 = i3 != Long.MIN_VALUE && i3 <= wm6Var.a;
-                if (i3 == i || z3) {
-                    z |= ((yu2) hp9Var.get(i2)).a.u(wm6Var);
-                }
-                i2++;
-            }
-            z2 |= z;
-        } while (z);
-        return z2;
-    }
-
-    @Override // ipa
-    public final long v() {
-        int i = 0;
-        long j = Long.MAX_VALUE;
-        long j2 = Long.MAX_VALUE;
-        while (true) {
-            hp9 hp9Var = this.a;
-            if (i >= hp9Var.d) {
-                break;
-            }
-            yu2 yu2Var = (yu2) hp9Var.get(i);
-            long v = yu2Var.a.v();
-            uz5 uz5Var = yu2Var.b;
-            if ((uz5Var.contains(1) || uz5Var.contains(2) || uz5Var.contains(4)) && v != Long.MIN_VALUE) {
-                j = Math.min(j, v);
-            }
-            if (v != Long.MIN_VALUE) {
-                j2 = Math.min(j2, v);
-            }
-            i++;
-        }
-        if (j != Long.MAX_VALUE) {
-            this.b = j;
-            return j;
-        }
-        if (j2 == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        long j3 = this.b;
-        return j3 != -9223372036854775807L ? j3 : j2;
-    }
-
-    @Override // ipa
-    public final void w(long j) {
-        int i = 0;
-        while (true) {
-            hp9 hp9Var = this.a;
-            if (i >= hp9Var.d) {
-                return;
-            }
-            ((yu2) hp9Var.get(i)).w(j);
-            i++;
-        }
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

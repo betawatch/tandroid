@@ -1,82 +1,72 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.view.ViewGroup;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class f19 extends bn9 {
-    public final Paint j3;
-    private Path k3;
-    public final /* synthetic */ i19 l3;
+public final class f19 extends qo8 {
+    public final /* synthetic */ ProfileActivity T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f19(i19 i19Var, Context context) {
-        super(context, null);
-        this.l3 = i19Var;
-        Paint paint = new Paint(1);
-        this.j3 = paint;
-        paint.setColor(j6c.v0(null, j6c.b5, false));
-        this.k3 = new Path();
+    public f19(ProfileActivity profileActivity, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = profileActivity;
     }
 
-    @Override // bn9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        this.k3.rewind();
-        RectF rectF = cm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.k3.addRoundRect(rectF, cm.M(16.0f), cm.M(16.0f), Path.Direction.CW);
-        int v0 = j6c.v0(null, j6c.b5, false);
-        Paint paint = this.j3;
-        paint.setColor(v0);
-        canvas.drawPath(this.k3, paint);
-        canvas.save();
-        canvas.clipPath(this.k3);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // bn9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.l3.n.u0 >= 1.0f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.l3.n.u0 >= 1.0f) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        PremiumPreviewFragment premiumPreviewFragment = this.l3.n;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            ArrayList arrayList = premiumPreviewFragment.d;
-            if (i5 >= arrayList.size()) {
-                premiumPreviewFragment.S = i6;
-                return;
+    @Override // qo8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        if (f > 0.0f) {
+            RectF rectF = bm.P;
+            ProfileActivity profileActivity = this.T;
+            rectF.set(0.0f, 0.0f, profileActivity.o0.getMeasuredWidth(), bm.M(30.0f) + profileActivity.o0.getMeasuredHeight());
+            canvas.saveLayerAlpha(rectF, (int) (255.0f * f), 31);
+            profileActivity.Z.draw(canvas);
+            canvas.save();
+            aVar = ((e) profileActivity).actionBar;
+            float x = aVar.getX();
+            aVar2 = ((e) profileActivity).actionBar;
+            canvas.translate(x, aVar2.getY());
+            aVar3 = ((e) profileActivity).actionBar;
+            aVar3.draw(canvas);
+            canvas.restore();
+            fd9 fd9Var = profileActivity.s;
+            if (fd9Var != null && fd9Var.getVisibility() == 0 && profileActivity.s.getAlpha() > 0.0f) {
+                canvas.save();
+                float f6 = (f * 0.5f) + 0.5f;
+                canvas.scale(f6, f6, (profileActivity.s.getMeasuredWidth() / 2.0f) + profileActivity.s.getX(), (profileActivity.s.getMeasuredHeight() / 2.0f) + profileActivity.s.getY());
+                canvas.translate(profileActivity.s.getX(), profileActivity.s.getY());
+                profileActivity.s.draw(canvas);
+                canvas.restore();
             }
-            premiumPreviewFragment.Q.a((k19) arrayList.get(i5), false);
-            premiumPreviewFragment.Q.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-            ((k19) arrayList.get(i5)).h = i6;
-            i6 += premiumPreviewFragment.Q.getMeasuredHeight();
-            i5++;
+            canvas.restore();
         }
+    }
+
+    @Override // qo8
+    public final void f() {
+        super.f();
+        ProfileActivity profileActivity = this.T;
+        profileActivity.fragmentView.invalidate();
+        for (int i = 0; i < profileActivity.o0.getChildCount(); i++) {
+            profileActivity.o0.getChildAt(i).invalidate();
+        }
+        fd9 fd9Var = profileActivity.s;
+        if (fd9Var != null) {
+            fd9Var.invalidate();
+        }
+    }
+
+    @Override // qo8
+    public final boolean j(ViewGroup viewGroup, ImageReceiver imageReceiver) {
+        return super.j(viewGroup, imageReceiver) && this.T.a.getScrollState() != 1;
     }
 }

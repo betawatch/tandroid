@@ -1,43 +1,46 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class yg6 extends zg6 implements ja6 {
+    public final ma6 e;
+    public final /* synthetic */ hr7 f;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yg6 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gh6 b;
-
-    public /* synthetic */ yg6(gh6 gh6Var, byte b) {
-        this.a = b;
-        this.b = gh6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yg6(hr7 hr7Var, ma6 ma6Var, p08 p08Var) {
+        super(hr7Var, p08Var);
+        this.f = hr7Var;
+        this.e = ma6Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        gh6 gh6Var = this.b;
-        switch (b) {
-            case 0:
-                o8 o8Var = gh6Var.s;
-                if (o8Var != null) {
-                    o8Var.d(true);
-                }
-                gh6Var.r.a();
-                break;
-            case 1:
-                gh6Var.g();
-                break;
-            case 2:
-                o8 o8Var2 = gh6Var.s;
-                if (o8Var2 != null) {
-                    o8Var2.d(true);
-                }
-                gh6Var.d();
-                break;
-            default:
-                gh6Var.r.f();
-                break;
+    @Override // ja6
+    public final void b(ma6 ma6Var, ca6 ca6Var) {
+        ma6 ma6Var2 = this.e;
+        da6 da6Var = ma6Var2.m().b;
+        if (da6Var == da6.a) {
+            this.f.h(this.a);
+            return;
         }
+        da6 da6Var2 = null;
+        while (da6Var2 != da6Var) {
+            a(e());
+            da6Var2 = da6Var;
+            da6Var = ma6Var2.m().b;
+        }
+    }
+
+    @Override // zg6
+    public final void c() {
+        this.e.m().b(this);
+    }
+
+    @Override // zg6
+    public final boolean d(ma6 ma6Var) {
+        return this.e == ma6Var;
+    }
+
+    @Override // zg6
+    public final boolean e() {
+        return this.e.m().b.compareTo(da6.d) >= 0;
     }
 }

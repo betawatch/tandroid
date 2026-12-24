@@ -1,208 +1,174 @@
 // default package
 
-import android.os.AsyncTask;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.Locale;
-import java.util.Scanner;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.p;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ci8 extends AsyncTask {
-    public final /* synthetic */ ef1 a;
-    public final /* synthetic */ p b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ci8 extends oya {
+    public int U;
+    public boolean V;
+    public final /* synthetic */ ei8 W;
 
-    public ci8(p pVar, ef1 ef1Var) {
-        this.b = pVar;
-        this.a = ef1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ci8(ei8 ei8Var, Context context) {
+        super(context, null);
+        this.W = ei8Var;
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(20:0|1|2|3|(15:52|53|(3:55|56|(1:58))|(1:7)(2:48|(1:50)(1:51))|8|9|10|11|12|13|14|15|(1:23)(1:19)|20|21)|5|(0)(0)|8|9|10|11|12|13|14|15|(1:17)|23|20|21|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0150, code lost:
-    
-        r15 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x013e, code lost:
-    
-        r15 = r14;
-        r14 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0158, code lost:
-    
-        pj4.g(r14, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x015b, code lost:
-    
-        if (r15 != null) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x015d, code lost:
-    
-        r15.disconnect();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0161, code lost:
-    
-        r14 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0162, code lost:
-    
-        r4 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0163, code lost:
-    
-        if (r4 != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0165, code lost:
-    
-        r4.disconnect();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0168, code lost:
-    
-        throw r14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x014e, code lost:
-    
-        r15 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x013b, code lost:
-    
-        r4 = r14;
-        r14 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x0079, code lost:
-    
-        if (r14.endsWith(".smart-glocal.com/cds/v1/tokenize/card") == false) goto L11;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0084 A[Catch: all -> 0x0154, Exception -> 0x0156, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x007e A[Catch: all -> 0x0154, Exception -> 0x0156, TRY_ENTER, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
-    @Override // android.os.AsyncTask
+    /* JADX WARN: Removed duplicated region for block: B:29:0x0089  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00b5  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00c1  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00cb  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00a5  */
+    @Override // oya, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object doInBackground(Object[] objArr) {
-        JSONObject jSONObject;
-        String string;
-        HttpURLConnection httpURLConnection;
-        OutputStream outputStream;
-        int responseCode;
-        p pVar = this.b;
-        ef1 ef1Var = this.a;
-        HttpURLConnection httpURLConnection2 = null;
-        r4 = null;
-        r4 = null;
-        String str = null;
-        try {
-            try {
-                jSONObject = new JSONObject();
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("number", (String) ef1Var.a);
-                jSONObject2.put("expiration_month", String.format(Locale.US, "%02d", (Integer) ef1Var.m));
-                jSONObject2.put("expiration_year", String.valueOf((Integer) ef1Var.n));
-                jSONObject2.put("security_code", String.valueOf((String) ef1Var.b));
-                jSONObject.put("card", jSONObject2);
-            } catch (Throwable th) {
-                th = th;
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        nx3 nx3Var;
+        int measuredHeight;
+        int measuredHeight2;
+        int i11 = this.U;
+        int i12 = i3 - i;
+        ei8 ei8Var = this.W;
+        if (i11 != i12) {
+            this.U = i12;
+            o8 o8Var = ei8Var.L;
+            if (o8Var != null && o8Var.isShowing()) {
+                ei8Var.L.d(true);
             }
-        } catch (Exception e) {
-            e = e;
-            HttpURLConnection httpURLConnection3 = null;
         }
-        try {
-            if (pVar.G0.native_params != null) {
-                try {
-                    string = new JSONObject(pVar.G0.native_params.data).getString("tokenize_url");
-                    if (string != null) {
-                        try {
-                            if (string.startsWith("https://")) {
-                            }
-                        } catch (Exception unused) {
+        int childCount = getChildCount();
+        int emojiPadding = (bm.M(20.0f) < 0 || bm.E || bm.S1()) ? 0 : ei8Var.P.getEmojiPadding();
+        setBottomClip(emojiPadding);
+        for (int i13 = 0; i13 < childCount; i13++) {
+            View childAt = getChildAt(i13);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int measuredWidth = childAt.getMeasuredWidth();
+                int measuredHeight3 = childAt.getMeasuredHeight();
+                int i14 = layoutParams.gravity;
+                if (i14 == -1) {
+                    i14 = 51;
+                }
+                int i15 = i14 & xw7.w1;
+                int i16 = i14 & 7;
+                if (i16 == 1) {
+                    i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
+                    i6 = layoutParams.rightMargin;
+                } else if (i16 != 5) {
+                    i7 = getPaddingLeft() + layoutParams.leftMargin;
+                    if (i15 == 16) {
+                        if (i15 == 48) {
+                            i10 = layoutParams.topMargin + getPaddingTop();
+                        } else if (i15 != 80) {
+                            i10 = layoutParams.topMargin;
+                        } else {
+                            i8 = ((i4 - emojiPadding) - i2) - measuredHeight3;
+                            i9 = layoutParams.bottomMargin;
                         }
+                        nx3Var = ei8Var.P;
+                        if (nx3Var != null && nx3Var.n(childAt)) {
+                            if (bm.S1()) {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            } else {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            }
+                            i10 = measuredHeight - measuredHeight2;
+                        }
+                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                    } else {
+                        i8 = ((((i4 - emojiPadding) - i2) - measuredHeight3) / 2) + layoutParams.topMargin;
+                        i9 = layoutParams.bottomMargin;
                     }
-                } catch (Exception unused2) {
-                }
-                httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.G0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
-                httpURLConnection.setConnectTimeout(30000);
-                httpURLConnection.setReadTimeout(80000);
-                httpURLConnection.setUseCaches(false);
-                httpURLConnection.setDoOutput(true);
-                httpURLConnection.setRequestMethod("POST");
-                httpURLConnection.setRequestProperty("Content-Type", "application/json");
-                httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.n0);
-                outputStream = httpURLConnection.getOutputStream();
-                outputStream.write(jSONObject.toString().getBytes("UTF-8"));
-                outputStream.close();
-                responseCode = httpURLConnection.getResponseCode();
-                if (responseCode >= 200 || responseCode >= 300) {
-                    boolean z = g31.a;
-                    InputStream errorStream = httpURLConnection.getErrorStream();
-                    String next = new Scanner(errorStream, "UTF-8").useDelimiter("\\A").next();
-                    errorStream.close();
-                    pj4.d(String.valueOf(next));
+                    i10 = i8 - i9;
+                    nx3Var = ei8Var.P;
+                    if (nx3Var != null) {
+                        if (bm.S1()) {
+                        }
+                        i10 = measuredHeight - measuredHeight2;
+                    }
+                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
                 } else {
-                    JSONObject jSONObject3 = new JSONObject();
-                    InputStream inputStream = httpURLConnection.getInputStream();
-                    String next2 = new Scanner(inputStream, "UTF-8").useDelimiter("\\A").next();
-                    inputStream.close();
-                    jSONObject3.put("token", new JSONObject(next2).getJSONObject("data").getString("token"));
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "card");
-                    str = jSONObject3.toString();
+                    i5 = (i12 - measuredWidth) - layoutParams.rightMargin;
+                    i6 = getPaddingRight();
                 }
-                httpURLConnection.disconnect();
-                return str;
-            }
-            outputStream.write(jSONObject.toString().getBytes("UTF-8"));
-            outputStream.close();
-            responseCode = httpURLConnection.getResponseCode();
-            if (responseCode >= 200) {
-            }
-            boolean z2 = g31.a;
-            InputStream errorStream2 = httpURLConnection.getErrorStream();
-            String next3 = new Scanner(errorStream2, "UTF-8").useDelimiter("\\A").next();
-            errorStream2.close();
-            pj4.d(String.valueOf(next3));
-            httpURLConnection.disconnect();
-            return str;
-        } catch (Throwable th2) {
-            if (outputStream != null) {
-                try {
-                    outputStream.close();
-                } catch (Throwable th3) {
-                    th2.addSuppressed(th3);
+                i7 = i5 - i6;
+                if (i15 == 16) {
                 }
+                i10 = i8 - i9;
+                nx3Var = ei8Var.P;
+                if (nx3Var != null) {
+                }
+                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
             }
-            throw th2;
         }
-        string = null;
-        httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.G0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
-        httpURLConnection.setConnectTimeout(30000);
-        httpURLConnection.setReadTimeout(80000);
-        httpURLConnection.setUseCaches(false);
-        httpURLConnection.setDoOutput(true);
-        httpURLConnection.setRequestMethod("POST");
-        httpURLConnection.setRequestProperty("Content-Type", "application/json");
-        httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.n0);
-        outputStream = httpURLConnection.getOutputStream();
+        K();
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        p pVar = this.b;
-        if (pVar.U0) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        ci8 ci8Var;
+        int i3;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int M = bm.M(20.0f);
+        int i4 = 0;
+        ei8 ei8Var = this.W;
+        if (M < 0) {
+            this.V = true;
+            ei8Var.P.k();
+            this.V = false;
+        } else if (!bm.E) {
+            size2 -= ei8Var.P.getEmojiPadding();
+            i2 = View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30);
+        }
+        int i5 = i2;
+        int childCount = getChildCount();
+        while (i4 < childCount) {
+            View childAt = this.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != 8) {
+                nx3 nx3Var = ei8Var.P;
+                if (nx3Var == null || !nx3Var.n(childAt)) {
+                    ci8Var = this;
+                    i3 = i;
+                    ci8Var.measureChildWithMargins(childAt, i3, 0, i5, 0);
+                    i4++;
+                    this = ci8Var;
+                    i = i3;
+                } else if (!bm.E && !bm.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
+                } else if (bm.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(bm.S1() ? 200.0f : 320.0f), this.getPaddingTop() + (size2 - bm.m)), TLObject.FLAG_30));
+                } else {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.getPaddingTop() + (size2 - bm.m), TLObject.FLAG_30));
+                }
+            }
+            ci8Var = this;
+            i3 = i;
+            i4++;
+            this = ci8Var;
+            i = i3;
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.V) {
             return;
         }
-        if (str == null) {
-            ek.t0(on6.M0(2131747010, null), pVar);
-        } else {
-            pVar.A0 = str;
-            pVar.p0();
-        }
-        pVar.V0(true, false);
-        pVar.R0(false);
+        super.requestLayout();
     }
 }

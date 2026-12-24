@@ -1,75 +1,124 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class mw3 implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qw3 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public class mw3 extends View {
+    public final dxb a;
+    public final Drawable b;
+    public final ImageReceiver c;
+    public final Rect d;
+    public final RectF e;
+    public qm0 f;
 
-    public /* synthetic */ mw3(qw3 qw3Var, byte b) {
-        this.a = b;
-        this.b = qw3Var;
+    public mw3(Context context, String str) {
+        super(context);
+        this.d = new Rect();
+        this.e = new RectF();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        imageReceiver.o0(bm.M(22.66f));
+        this.a = new dxb(str, 14.0f, bm.o());
+        Drawable e = o40.e(context, R.drawable.arrow_newchat);
+        this.b = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
-        File file;
-        File file2;
-        byte b = this.a;
-        qw3 qw3Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                long currentTimeMillis = System.currentTimeMillis();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i = 0; i < arrayList.size(); i++) {
-                    aqb a = ((pw3) arrayList.get(i)).a();
-                    if ((a.v() || ((file = a.L) != null && file.exists())) && currentTimeMillis - a.d <= 604800000) {
-                        arrayList4.add(a);
-                        arrayList2.add(Long.valueOf(a.b));
-                    } else {
-                        arrayList3.add(a);
-                    }
-                }
-                qw3Var.c(arrayList3);
-                qw3Var.f = false;
-                qw3Var.e = true;
-                vnb O1 = ep7.s1(qw3Var.a).O1();
-                int size = arrayList4.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList4.get(i2);
-                    i2++;
-                    unb unbVar = new unb(O1, (aqb) obj2);
-                    O1.c(unbVar.N, unbVar, O1.b, false);
-                }
-                v18.f(O1.a).k(v18.A5, new Object[0]);
-                break;
-            default:
-                ArrayList arrayList5 = (ArrayList) obj;
-                qw3Var.getClass();
-                long currentTimeMillis2 = System.currentTimeMillis();
-                ArrayList arrayList6 = new ArrayList();
-                ArrayList arrayList7 = new ArrayList();
-                for (int i3 = 0; i3 < arrayList5.size(); i3++) {
-                    aqb a2 = ((pw3) arrayList5.get(i3)).a();
-                    if ((a2.v() || ((file2 = a2.L) != null && file2.exists())) && (!a2.g ? currentTimeMillis2 - a2.d <= 604800000 : currentTimeMillis2 <= a2.J)) {
-                        qw3Var.b.add(a2);
-                        arrayList6.add(Long.valueOf(a2.b));
-                    } else {
-                        arrayList7.add(a2);
-                    }
-                }
-                qw3Var.c(arrayList7);
-                qw3Var.d = false;
-                qw3Var.c = true;
-                v18.f(qw3Var.a).k(v18.D5, new Object[0]);
-                break;
+    public final void a(TLRPC.Photo photo, Object obj) {
+        TLRPC.PhotoSize y = uf4.y(photo.sizes, bm.M(48.0f), false, null, true);
+        TLRPC.PhotoSize y2 = uf4.y(photo.sizes, bm.M(24.0f), false, y, false);
+        this.c.X(gu5.i(y, photo), "24_24", gu5.i(y2, photo), "24_24", null, 0L, null, obj, 0);
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.c;
+        boolean A = imageReceiver.A();
+        int M = bm.M(19.0f) + ((int) Math.ceil(this.a.c)) + bm.M(A ? 30.33f : 11.33f);
+        int M2 = bm.M(24.0f);
+        int width = (getWidth() - M) / 2;
+        int height = getHeight() / 2;
+        int i = height - (M2 / 2);
+        int i2 = M + width;
+        Rect rect = this.d;
+        rect.set(width, i, i2, M2 + i);
+        rect.inset(-bm.M(4.0f), -bm.M(4.0f));
+        qm0 qm0Var = this.f;
+        if (qm0Var != null) {
+            qm0Var.setBounds(rect);
+            this.f.draw(canvas);
+        }
+        if (A) {
+            float M3 = bm.M(0.66f) + width;
+            float f = height;
+            float M4 = f - (bm.M(22.66f) / 2.0f);
+            float M5 = bm.M(23.32f) + width;
+            float M6 = (bm.M(22.66f) / 2.0f) + f;
+            RectF rectF = this.e;
+            rectF.set(M3, M4, M5, M6);
+            imageReceiver.i0(rectF);
+            imageReceiver.g(canvas);
+        }
+        this.a.c(width + r2, height, 1.0f, -1, canvas);
+        int M7 = i2 - bm.M(17.0f);
+        int M8 = height - bm.M(6.0f);
+        int M9 = i2 - bm.M(5.0f);
+        int M10 = bm.M(6.0f) + height;
+        Drawable drawable = this.b;
+        drawable.setBounds(M7, M8, M9, M10);
+        drawable.draw(canvas);
+    }
+
+    public void setBlurredBackgroundDrawable(qm0 qm0Var) {
+        qm0Var.r(bm.M(4.0f));
+        qm0Var.s(bm.M(11.0f));
+        this.f = qm0Var;
+    }
+
+    public void setImage(String str) {
+        if (str == null) {
+            setImage((Bitmap) null);
+        } else {
+            Utilities.e.b(new uj3(this, str, (byte) 21));
+        }
+    }
+
+    public void setImage(Bitmap bitmap) {
+        this.c.d0(bitmap);
+        invalidate();
     }
 }

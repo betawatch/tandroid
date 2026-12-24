@@ -1,21 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
 public final class vz9 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+    public static final vz9 a;
+    public static final vz9 b;
+    public static final /* synthetic */ vz9[] c;
 
-    public vz9(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    static {
+        vz9 vz9Var = new vz9("FRONT", 0);
+        a = vz9Var;
+        vz9 vz9Var2 = new vz9("BACK", 1);
+        b = vz9Var2;
+        c = new vz9[]{vz9Var, vz9Var2};
+    }
+
+    public static vz9 valueOf(String str) {
+        return (vz9) Enum.valueOf(vz9.class, str);
+    }
+
+    public static vz9[] values() {
+        return (vz9[]) c.clone();
     }
 }

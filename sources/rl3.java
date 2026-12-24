@@ -1,38 +1,50 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class rl3 extends pq2 {
-    public int H;
-    public final /* synthetic */ Drawable I;
-    public final /* synthetic */ Drawable J;
-    public final /* synthetic */ qn3 K;
+public final class rl3 implements bk, nu4 {
+    public final /* synthetic */ om3 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rl3(qn3 qn3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
-        super(drawable, drawable2);
-        this.K = qn3Var;
-        this.I = drawable3;
-        this.J = drawable4;
+    public /* synthetic */ rl3(om3 om3Var) {
+        this.a = om3Var;
     }
 
-    @Override // pq2, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        qn3 qn3Var = this.K;
-        int i = qn3Var.b;
-        int f = qn3Var.f(i == 0 ? j6c.m8 : j6c.G8);
-        if (this.H != f) {
-            this.H = f;
-            int f2 = lq2.f(0.1f, qn3Var.f(i == 0 ? j6c.u8 : j6c.J8), f);
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            this.I.setColorFilter(new PorterDuffColorFilter(f2, mode));
-            this.J.setColorFilter(new PorterDuffColorFilter(f, mode));
+    @Override // bk
+    public final void F(int i, int i2, boolean z) {
+        om3 om3Var = this.a;
+        ArrayList arrayList = om3Var.K2;
+        om3Var.M2 = i;
+        om3Var.N2 = i2;
+        om3Var.O2 = false;
+        if (om3Var.E2 == null || arrayList.isEmpty()) {
+            return;
         }
-        super.draw(canvas);
+        ArrayList arrayList2 = new ArrayList();
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            arrayList2.add(dn7.a(((Long) om3Var.K2.get(i3)).longValue(), 0L));
+        }
+        om3Var.E2.r(om3Var, arrayList2, om3Var.D1.getFieldText(), false, z, i, i2, null);
+    }
+
+    public final void a(ml4 ml4Var) {
+        om3 om3Var = this.a;
+        if (om3Var.s3) {
+            ul3 ul3Var = om3Var.D0;
+            if (ul3Var != null) {
+                ul3Var.D0.remove(ml4Var);
+                ul3 ul3Var2 = om3Var.D0;
+                String obj = om3Var.k0.getSearchField().getText().toString();
+                View currentView = ul3Var2.getCurrentView();
+                boolean z = TextUtils.isEmpty(ul3Var2.N0) ? true : !ul3Var2.h0;
+                ul3Var2.N0 = obj;
+                ul3Var2.P(currentView, ul3Var2.getCurrentPosition(), obj, z);
+            }
+            om3Var.u5(true, null, null, false, true);
+            om3Var.Z.a.l(om3Var.Y.r);
+        }
     }
 }

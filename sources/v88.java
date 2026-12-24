@@ -1,49 +1,27 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v88 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ym2 b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class v88 {
-    public int a;
-    public int b;
-
-    public v88(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ v88(ym2 ym2Var, byte b) {
+        this.a = b;
+        this.b = ym2Var;
     }
 
-    public static String a(int i) {
-        int i2 = i % 60;
-        Calendar calendar = Calendar.getInstance();
-        calendar.set(0, 0, 0, ((i - i2) / 60) % 24, i2);
-        on6 D0 = on6.D0();
-        if (D0.c == null) {
-            synchronized (D0) {
-                if (D0.c == null) {
-                    Locale locale = D0.y;
-                    if (locale == null) {
-                        locale = Locale.getDefault();
-                    }
-                    String language = locale.getLanguage();
-                    if (language == null) {
-                        language = "en";
-                    }
-                    String lowerCase = language.toLowerCase();
-                    if (!lowerCase.toLowerCase().equals("ar") && !lowerCase.toLowerCase().equals("ko")) {
-                        locale = Locale.US;
-                    }
-                    boolean z = on6.c0;
-                    D0.c = on6.k(z ? "HH:mm" : "h:mm a", z ? "HH:mm" : "h:mm a", locale);
-                }
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ym2 ym2Var = this.b;
+        switch (b) {
+            case 0:
+                ym2Var.E(1.0f);
+                break;
+            default:
+                ym2Var.E(1.0f);
+                break;
         }
-        String format = D0.c.format(calendar.getTime());
-        return i > 1440 ? on6.a0(null, null, 2131752723, format) : format;
-    }
-
-    public final String toString() {
-        return a(this.a) + " - " + a(this.b);
     }
 }

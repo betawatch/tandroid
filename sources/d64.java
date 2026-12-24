@@ -1,39 +1,82 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.view.ViewGroup;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class d64 extends h44 {
-    public final /* synthetic */ TLRPC.StickerSet P1;
-    public final /* synthetic */ i84 Q1;
+public final /* synthetic */ class d64 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d64(i84 i84Var, e eVar, Context context, f6c f6cVar, ArrayList arrayList, TLRPC.StickerSet stickerSet) {
-        super(eVar, context, f6cVar, arrayList);
-        this.Q1 = i84Var;
-        this.P1 = stickerSet;
+    public /* synthetic */ d64(ViewGroup viewGroup, Serializable serializable, int i, byte b) {
+        this.a = b;
+        this.c = viewGroup;
+        this.d = serializable;
+        this.b = i;
     }
 
-    @Override // h44
-    public final void A0(boolean z) {
-        i84 i84Var = this.Q1;
-        ArrayList arrayList = i84Var.t1;
-        TLRPC.StickerSet stickerSet = this.P1;
-        if (!z) {
-            arrayList.remove(Long.valueOf(stickerSet.id));
-        } else if (!arrayList.contains(Long.valueOf(stickerSet.id))) {
-            arrayList.add(Long.valueOf(stickerSet.id));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        int i = 0;
+        Object obj = this.d;
+        int i2 = this.b;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                f64 f64Var = (f64) obj2;
+                float[] fArr = (float[]) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                while (i < 3) {
+                    f64Var.f[i] = bm.V1(fArr[i], i == i2 ? 1.0f : 0.0f, floatValue);
+                    i++;
+                }
+                f64Var.a();
+                break;
+            case 1:
+                i15 i15Var = (i15) obj2;
+                int[] iArr = (int[]) obj;
+                int round = Math.round(((Float) valueAnimator.getAnimatedValue()).floatValue() * i2);
+                int i3 = iArr[0];
+                if (round != i3) {
+                    i15Var.q1.scrollBy(0, round - i3);
+                    iArr[0] = round;
+                    break;
+                }
+                break;
+            case 2:
+                y56 y56Var = (y56) obj2;
+                y56Var.m1.a = fp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
+                u56 u56Var = y56Var.D0;
+                if (u56Var != null) {
+                    u56Var.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                l78 l78Var = (l78) obj2;
+                l78Var.d1.a = fp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), ((Integer) obj).intValue(), i2);
+                t68 t68Var = l78Var.u0;
+                if (t68Var != null) {
+                    t68Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ((lsa) obj2).e.C1.put(i2, (Float) valueAnimator.getAnimatedValue());
+                ((tra) obj).invalidate();
+                break;
         }
-        i84Var.T();
     }
 
-    @Override // h44, jz0, android.app.Dialog, android.content.DialogInterface, uh0
-    public final void dismiss() {
-        this.Q1.y2 = false;
-        super.dismiss();
+    public /* synthetic */ d64(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

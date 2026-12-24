@@ -1,21 +1,110 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.function.Supplier;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class co1 implements Supplier {
+public final /* synthetic */ class co1 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
+    public final /* synthetic */ de[] c;
+    public final /* synthetic */ int d;
 
-    @Override // java.util.function.Supplier
-    public final Object get() {
-        switch (this.a) {
+    public /* synthetic */ co1(zv1 zv1Var, de[] deVarArr, int i, byte b) {
+        this.a = b;
+        this.b = zv1Var;
+        this.c = deVarArr;
+        this.d = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        de[] deVarArr = this.c;
+        final zv1 zv1Var = this.b;
+        final byte b2 = 0;
+        switch (b) {
             case 0:
-                return new ArrayList();
+                de deVar = deVarArr[0];
+                if (deVar != null) {
+                    final byte b3 = 1;
+                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zo1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b3;
+                            int i2 = i;
+                            zv1 zv1Var2 = zv1Var;
+                            switch (b4) {
+                                case 0:
+                                    zv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    zv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    zv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    zv1Var.showDialog(deVarArr[0]);
+                    break;
+                }
+                break;
+            case 1:
+                de deVar2 = deVarArr[0];
+                if (deVar2 != null) {
+                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zo1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b2;
+                            int i2 = i;
+                            zv1 zv1Var2 = zv1Var;
+                            switch (b4) {
+                                case 0:
+                                    zv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    zv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    zv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    zv1Var.showDialog(deVarArr[0]);
+                    break;
+                }
+                break;
             default:
-                return new HashSet();
+                de deVar3 = deVarArr[0];
+                if (deVar3 != null) {
+                    final byte b4 = 2;
+                    deVar3.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: zo1
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b42 = b4;
+                            int i2 = i;
+                            zv1 zv1Var2 = zv1Var;
+                            switch (b42) {
+                                case 0:
+                                    zv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                case 1:
+                                    zv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                                default:
+                                    zv1Var2.getConnectionsManager().cancelRequest(i2, true);
+                                    break;
+                            }
+                        }
+                    });
+                    zv1Var.showDialog(deVarArr[0]);
+                    break;
+                }
+                break;
         }
     }
 }

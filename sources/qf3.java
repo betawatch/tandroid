@@ -1,152 +1,134 @@
 // default package
 
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.LockSupport;
-import sun.misc.Unsafe;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.util.Log;
+import android.view.View;
+import android.view.Window;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class qf3 extends za4 implements Runnable {
-    private static volatile Thread _thread;
-    private static volatile int debugStatus;
-    public static final qf3 w;
-    public static final long x;
+public final class qf3 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final /* synthetic */ Object c;
 
-    static {
-        Long l;
-        qf3 qf3Var = new qf3();
-        w = qf3Var;
-        qf3Var.i(false);
-        try {
-            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
-        } catch (SecurityException unused) {
-            l = 1000L;
-        }
-        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
+    public qf3(lac lacVar) {
+        this.a = (byte) 2;
+        this.c = lacVar;
+        Context context = lacVar.a.getContext();
+        CharSequence charSequence = lacVar.h;
+        y8 y8Var = new y8();
+        y8Var.e = TLObject.FLAG_12;
+        y8Var.g = TLObject.FLAG_12;
+        y8Var.l = null;
+        y8Var.m = null;
+        y8Var.n = false;
+        y8Var.o = false;
+        y8Var.p = 16;
+        y8Var.i = context;
+        y8Var.a = charSequence;
+        this.b = y8Var;
     }
 
-    @Override // za4, fj3
-    public final tu3 a(long j, ibc ibcVar, i13 i13Var) {
-        long j2 = j > 0 ? j >= 9223372036854L ? Long.MAX_VALUE : 1000000 * j : 0L;
-        if (j2 >= 4611686018427387903L) {
-            return b18.a;
-        }
-        long nanoTime = System.nanoTime();
-        wa4 wa4Var = new wa4(j2 + nanoTime, ibcVar);
-        s(nanoTime, wa4Var);
-        return wa4Var;
-    }
-
-    @Override // za4
-    public final void m(Runnable runnable) {
-        if (debugStatus == 4) {
-            throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
-        }
-        super.m(runnable);
-    }
-
-    @Override // za4
-    public final Thread p() {
-        Thread thread;
-        Thread thread2 = _thread;
-        if (thread2 != null) {
-            return thread2;
-        }
-        synchronized (this) {
-            thread = _thread;
-            if (thread == null) {
-                thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
-                _thread = thread;
-                thread.setContextClassLoader(w.getClass().getClassLoader());
-                thread.setDaemon(true);
-                thread.start();
-            }
-        }
-        return thread;
-    }
-
-    @Override // za4
-    public final void r(long j, xa4 xa4Var) {
-        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean q;
-        t9c.a.set(this);
-        try {
-            synchronized (this) {
-                int i = debugStatus;
-                if (i == 2 || i == 3) {
-                    _thread = null;
-                    t();
-                    if (q()) {
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00b9  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x00ca  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x00be  */
+    @Override // android.view.View.OnClickListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                if (!om3.F4) {
+                    om3.F4 = true;
+                    SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+                    String str = "Blue";
+                    String string = sharedPreferences.getString("lastDayTheme", "Blue");
+                    if (p0c.P0(string) == null || p0c.P0(string).o()) {
+                        string = "Blue";
                     }
-                } else {
-                    debugStatus = 1;
-                    notifyAll();
-                    long j = Long.MAX_VALUE;
-                    while (true) {
-                        Thread.interrupted();
-                        long k = k();
-                        if (k == Long.MAX_VALUE) {
-                            long nanoTime = System.nanoTime();
-                            if (j == Long.MAX_VALUE) {
-                                j = x + nanoTime;
-                            }
-                            long j2 = j - nanoTime;
-                            if (j2 <= 0) {
-                                _thread = null;
-                                t();
-                                if (q()) {
-                                    return;
-                                }
-                            } else if (k > j2) {
-                                k = j2;
-                            }
-                        } else {
-                            j = Long.MAX_VALUE;
-                        }
-                        if (k > 0) {
-                            int i2 = debugStatus;
-                            if (!(i2 == 2 || i2 == 3)) {
-                                LockSupport.parkNanos(this, k);
-                            } else if (q) {
-                                return;
-                            }
-                        }
+                    String str2 = "Dark Blue";
+                    String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+                    if (p0c.P0(string2) == null || !p0c.P0(string2).o()) {
+                        string2 = "Dark Blue";
                     }
+                    o0c o0cVar = p0c.I;
+                    if (!string.equals(string2)) {
+                        str2 = string2;
+                    } else if (o0cVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                        str2 = string2;
+                        boolean o = p0c.I.o();
+                        boolean z = !o;
+                        o0c P0 = o ? p0c.P0(str2) : p0c.P0(str);
+                        cd9 cd9Var = ((sf3) this.c).d;
+                        cd9Var.L(o ? cd9Var.e[0] - 1 : 0);
+                        ((sf3) this.c).e.getImageView().d();
+                        int[] iArr = {(((sf3) this.c).e.getImageView().getMeasuredWidth() / 2) + r6, nu9.w(3.0f, ((sf3) this.c).e.getImageView().getMeasuredHeight() / 2, r6)};
+                        ((sf3) this.c).e.getImageView().getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        int i2 = iArr[1];
+                        xw7.e().k(xw7.B4, P0, Boolean.FALSE, iArr, -1, Boolean.valueOf(z), ((sf3) this.c).e.getImageView(), ((sf3) this.c).e, new qy2((Object) this, this.b, (byte) 26));
+                        break;
+                    }
+                    str = string;
+                    boolean o2 = p0c.I.o();
+                    boolean z2 = !o2;
+                    if (o2) {
+                    }
+                    cd9 cd9Var2 = ((sf3) this.c).d;
+                    cd9Var2.L(o2 ? cd9Var2.e[0] - 1 : 0);
+                    ((sf3) this.c).e.getImageView().d();
+                    int[] iArr2 = {(((sf3) this.c).e.getImageView().getMeasuredWidth() / 2) + i, nu9.w(3.0f, ((sf3) this.c).e.getImageView().getMeasuredHeight() / 2, i2)};
+                    ((sf3) this.c).e.getImageView().getLocationInWindow(iArr2);
+                    int i3 = iArr2[0];
+                    int i22 = iArr2[1];
+                    xw7.e().k(xw7.B4, P0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(z2), ((sf3) this.c).e.getImageView(), ((sf3) this.c).e, new qy2((Object) this, this.b, (byte) 26));
                 }
-            }
-        } finally {
-            _thread = null;
-            t();
-            if (!q()) {
-                p();
-            }
+                break;
+            case 1:
+                t27 t27Var = (t27) this.c;
+                v27 v27Var = t27Var.z.r;
+                s37 s37Var = (s37) this.b;
+                v27Var.E = s37Var;
+                s37Var.l();
+                t27Var.w.setVisibility(4);
+                t27Var.x.setVisibility(0);
+                break;
+            case 2:
+                lac lacVar = (lac) this.c;
+                Window.Callback callback = lacVar.k;
+                if (callback != null && lacVar.l) {
+                    callback.onMenuItemSelected(0, (y8) this.b);
+                    break;
+                }
+                break;
+            default:
+                try {
+                    ((Context) this.b).startActivity((Intent) this.c);
+                    break;
+                } catch (ActivityNotFoundException e) {
+                    Log.e("DeferredLifecycleHelper", "Failed to start resolution intent", e);
+                    return;
+                }
         }
     }
 
-    @Override // za4, ua4
-    public final void shutdown() {
-        debugStatus = 4;
-        super.shutdown();
+    public /* synthetic */ qf3(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    public final synchronized void t() {
-        int i = debugStatus;
-        if (i == 2 || i == 3) {
-            debugStatus = 3;
-            Unsafe unsafe = ey.a;
-            unsafe.putObjectVolatile(this, za4.r, (Object) null);
-            unsafe.putObjectVolatile(this, za4.h, (Object) null);
-            notifyAll();
-        }
-    }
-
-    @Override // l13
-    public final String toString() {
-        return "DefaultExecutor";
+    public qf3(Context context, Intent intent) {
+        this.a = (byte) 3;
+        this.b = context;
+        this.c = intent;
     }
 }

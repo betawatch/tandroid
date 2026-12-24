@@ -1,17 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class bv2 {
-    public int a;
-    public final int b;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
-    public bv2(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class bv2 extends ju2 {
+    public int d;
+    public fs e;
+    public TimeUnit f;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r4v1, types: [av2] */
+    /* JADX WARN: Type inference failed for: r5v0, types: [bv2, ju2] */
+    public final cv2 u(wu2 wu2Var) {
+        if (this.e == null) {
+            long j = this.d;
+            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
+        }
+        if (this.f == null) {
+            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
+        }
+        String s = s();
+        fs fsVar = this.e;
+        if (fsVar == null) {
+            final long j2 = this.d;
+            fsVar = new LongSupplier(j2) { // from class: av2
+                public final /* synthetic */ int a;
+
+                {
+                    this.a = (int) j2;
+                }
+
+                @Override // java.util.function.LongSupplier
+                public final long getAsLong() {
+                    return this.a;
+                }
+            };
+        }
+        cv2 cv2Var = new cv2(s, fsVar, this.f, this.a);
+        q(wu2Var, cv2Var);
+        return cv2Var;
     }
 
-    public final String toString() {
-        return "Entry{count=" + this.a + ", offset=" + this.b + '}';
+    public final void v(long j) {
+        this.d = (int) j;
+        this.e = null;
     }
 }

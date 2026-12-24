@@ -1,13 +1,55 @@
 // default package
 
-import android.app.PendingIntent;
-import androidx.core.graphics.drawable.IconCompat;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g28 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k28 b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class g28 {
-    public PendingIntent a;
-    public IconCompat b;
-    public int c;
-    public int d;
+    public /* synthetic */ g28(k28 k28Var, byte b) {
+        this.a = b;
+        this.b = k28Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k28 k28Var = this.b;
+        switch (b) {
+            case 0:
+                if (k28Var.g2) {
+                    k28Var.g2 = false;
+                    k28Var.Y1.setLoading(false);
+                    k28Var.W0();
+                    break;
+                }
+                break;
+            case 1:
+                if (!k28Var.e2) {
+                    k28Var.e2 = true;
+                    k28Var.d2 = false;
+                    k28Var.c2 = false;
+                    k28Var.dismiss();
+                    Runnable runnable = k28Var.n2;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                }
+                if (!k28Var.f2) {
+                    k28Var.f2 = true;
+                    Runnable runnable2 = k28Var.p2;
+                    if (runnable2 != null) {
+                        runnable2.run();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                k28Var.V0();
+                break;
+            default:
+                k28Var.dismiss();
+                break;
+        }
+    }
 }

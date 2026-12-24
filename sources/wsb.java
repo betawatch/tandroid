@@ -1,40 +1,27 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class wsb extends ox3 {
-    public final /* synthetic */ qtb f0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wsb implements qz7, sz7 {
+    public final /* synthetic */ ysb a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wsb(qtb qtbVar, Context context, boolean z) {
-        super(context, z);
-        this.f0 = qtbVar;
+    @Override // qz7
+    public final String c(int i) {
+        return this.a.n[i];
     }
 
-    @Override // ox3
-    public final void k0(boolean z) {
-        qtb qtbVar = this.f0;
-        qtbVar.s1.b(qtbVar.g1.getText());
-        qtbVar.s1.a(false, z, qtbVar.o0);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        tl9 tl9Var = this.f0.S0;
-        if (tl9Var != null) {
-            tl9Var.k0 = Utilities.i((float) (d / 1800.0d), 1.0f, 0.0f);
+    @Override // sz7
+    public final void e(uz7 uz7Var, int i) {
+        ysb ysbVar = this.a;
+        ysbVar.b();
+        hqa.o1 = i;
+        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", hqa.o1).apply();
+        ysbVar.invalidate();
+        try {
+            uz7Var.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
         }
-    }
-
-    @Override // ox3, org.telegram.messenger.camera.CameraView
-    public final void toggleDual() {
-        super.toggleDual();
-        qtb qtbVar = this.f0;
-        qtbVar.J0.setValue(isDual());
-        qtbVar.J0.setContentDescription(on6.M0(isDual() ? 2131754882 : 2131754883, null));
-        qtbVar.e0(qtbVar.B());
     }
 }

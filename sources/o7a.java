@@ -1,66 +1,33 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RecordingCanvas;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class o7a implements t95, in0 {
-    public final RenderNode a;
-    public final dp9 b;
-    public boolean c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class o7a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SearchView b;
 
-    public o7a(dp9 dp9Var) {
-        RenderNode renderNode = new RenderNode("rtmpStreamGlass");
-        this.a = renderNode;
-        this.b = dp9Var;
-        float max = Math.max(0.0f, ((((cm.O(9.0f) * 0.57735f) + 0.5f) / 5.0f) - 0.5f) / 0.57735f);
-        renderNode.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        renderNode.setPivotX(0.0f);
-        renderNode.setPivotY(0.0f);
-        renderNode.setScaleX(5.0f);
-        renderNode.setScaleY(5.0f);
+    public /* synthetic */ o7a(SearchView searchView, byte b) {
+        this.a = b;
+        this.b = searchView;
     }
 
-    public final void a(int i, int i2) {
-        if (this.c || i <= 0 || i2 <= 0 || !b95.f().a) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SearchView searchView = this.b;
+        switch (b) {
+            case 0:
+                searchView.r();
+                break;
+            default:
+                l73 l73Var = searchView.i0;
+                if (l73Var instanceof trb) {
+                    l73Var.b(null);
+                    break;
+                }
+                break;
         }
-        int i3 = (i + 4) / 5;
-        int i4 = (i2 + 4) / 5;
-        this.a.setPosition(0, 0, i3, i4);
-        this.c = true;
-        RecordingCanvas beginRecording = this.a.beginRecording(i3, i4);
-        try {
-            beginRecording.scale(0.2f, 0.2f);
-            this.b.b(beginRecording);
-        } finally {
-            this.a.endRecording();
-            this.c = false;
-        }
-    }
-
-    @Override // in0
-    public final hn0 b() {
-        return new n7a(this);
-    }
-
-    @Override // t95
-    public final void t(float f, float f2, float f3, float f4, Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(f, f2, f3, f4);
-        if (b95.f().a && canvas.isHardwareAccelerated()) {
-            canvas.drawRenderNode(this.a);
-        } else {
-            canvas.drawColor(-14933463);
-        }
-        canvas.restore();
-    }
-
-    @Override // in0
-    public final void c(hn0 hn0Var) {
     }
 }

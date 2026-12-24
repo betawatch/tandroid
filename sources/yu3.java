@@ -1,70 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class yu3 extends x1 {
-    public final /* synthetic */ byte a;
-    public final hm0 b;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_payments_resolveStarGiftOffer;
+import org.telegram.ui.ActionBar.e;
+import org.webrtc.DtmfSender;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
 
-    public yu3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new s5c();
-                break;
-            default:
-                this.b = new xu3();
-                break;
-        }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yu3 implements NativeLifecycleLock.NativePointerCallable, vd, NativeLifecycleLock.NativeCallable {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ yu3(int i, int i2, Object obj) {
+        this.c = obj;
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // x1
-    public final void a(CharSequence charSequence) {
-        byte b = this.a;
+    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
+    public final Object call() {
+        Boolean lambda$startRtcEventLog$39;
+        lambda$startRtcEventLog$39 = ((PeerConnection) this.c).lambda$startRtcEventLog$39(this.a, this.b);
+        return lambda$startRtcEventLog$39;
     }
 
-    @Override // x1
-    public final boolean b(hm0 hm0Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.b(hm0Var);
-        }
+    @Override // vd
+    public final void u(de deVar, int i) {
+        e eVar = (e) this.c;
+        r11 h = deVar.h(-1, true, true);
+        h.d();
+        TLMethod_payments_resolveStarGiftOffer tLMethod_payments_resolveStarGiftOffer = new TLMethod_payments_resolveStarGiftOffer();
+        tLMethod_payments_resolveStarGiftOffer.offer_msg_id = this.a;
+        int i2 = this.b;
+        ConnectionsManager.getInstance(i2).sendRequestTyped(tLMethod_payments_resolveStarGiftOffer, new f(i2, eVar, h, deVar));
     }
 
-    @Override // x1
-    public final hm0 e() {
-        byte b = this.a;
-        hm0 hm0Var = this.b;
-        switch (b) {
-            case 0:
-                return (xu3) hm0Var;
-            default:
-                return (s5c) hm0Var;
-        }
+    public /* synthetic */ yu3(int i, int i2, e eVar) {
+        this.a = i;
+        this.b = i2;
+        this.c = eVar;
     }
 
-    @Override // x1
-    public final boolean f() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.f();
-        }
-    }
-
-    @Override // x1
-    public final fo2 h(bv3 bv3Var) {
-        switch (this.a) {
-            case 0:
-                return fo2.a(bv3Var.b);
-            default:
-                return null;
-        }
-    }
-
-    private final void i(CharSequence charSequence) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$insertDtmf$1;
+        lambda$insertDtmf$1 = DtmfSender.lambda$insertDtmf$1((String) this.c, this.a, this.b, j);
+        return lambda$insertDtmf$1;
     }
 }

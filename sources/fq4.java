@@ -1,35 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+import android.content.Context;
+import android.widget.LinearLayout;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
 public final class fq4 {
-    public final String a;
-    public final String b;
+    public final LinearLayout a;
+    public final int b;
+    public final int c;
+    public final Context d;
+    public final /* synthetic */ gq4 e;
 
-    public fq4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fq4)) {
-            return false;
-        }
-        fq4 fq4Var = (fq4) obj;
-        return j36.a(this.a, fq4Var.a) && j36.a(this.b, fq4Var.b);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str == null ? 0 : str.hashCode()) * 31;
-        String str2 = this.b;
-        return hashCode + (str2 != null ? str2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "FirebaseInstallationId(fid=" + this.a + ", authToken=" + this.b + ')';
+    public fq4(gq4 gq4Var, Context context, int i) {
+        this.e = gq4Var;
+        this.d = context;
+        this.b = i;
+        int M = bm.M(18.0f);
+        this.c = M;
+        iq4 iq4Var = gq4Var.Q;
+        up4 up4Var = iq4.p;
+        LinearLayout b = iq4Var.b(context, null, true, false, false);
+        b.setPadding(M, 0, M, 0);
+        this.a = b;
     }
 }

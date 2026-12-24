@@ -1,35 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ao7 extends e91 {
-    public final /* synthetic */ ep7 e;
+public final class ao7 {
+    public final ko7 a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final ao7 e;
+    public final int f;
 
-    public ao7(ep7 ep7Var) {
-        this.e = ep7Var;
-    }
-
-    @Override // e91
-    public final void e(int i, Object obj, rvc rvcVar) {
-        this.e.getMessagesStorage().a.b(new yn7(i, (e) rvcVar, (byte) 0));
-    }
-
-    @Override // e91
-    public final void f(int i, Object obj, long j, d91 d91Var) {
-        TLRPC.TL_help_getAppConfig tL_help_getAppConfig = new TLRPC.TL_help_getAppConfig();
-        tL_help_getAppConfig.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_help_getAppConfig, new zn7(d91Var, (byte) 0));
-    }
-
-    @Override // e91
-    public final void g(int i, Object obj, Object obj2) {
-        sr7.a0(i).a.b(new k43(i, (TLRPC.TL_help_appConfig) obj2, (byte) 27));
-    }
-
-    @Override // e91
-    public final boolean j(Object obj) {
-        return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ao7(sl4 sl4Var, ko7 ko7Var, int i, int i2, int i3, ao7 ao7Var, nrc nrcVar) {
+        this.a = ko7Var;
+        this.b = i;
+        ko7 ko7Var2 = ko7.h;
+        int i4 = (ko7Var == ko7Var2 || ao7Var == null) ? i2 : ao7Var.c;
+        this.c = i4;
+        this.d = i3;
+        this.e = ao7Var;
+        boolean z = false;
+        int i5 = ao7Var != null ? ao7Var.f : 0;
+        if ((ko7Var == ko7Var2 && ao7Var == null && i4 != 0) || (ao7Var != null && i4 != ao7Var.c)) {
+            z = true;
+        }
+        i5 = (ao7Var == null || ko7Var != ao7Var.a || z) ? i5 + ko7Var.a(nrcVar) + 4 : i5;
+        int ordinal = ko7Var.ordinal();
+        if (ordinal != 1) {
+            if (ordinal == 2) {
+                i5 += i3 != 1 ? 11 : 6;
+            } else if (ordinal == 4) {
+                i5 += ((String) sl4Var.b).substring(i, i3 + i).getBytes(((zv3) sl4Var.c).a[i2].charset()).length << 3;
+                if (z) {
+                    i5 += 12;
+                }
+            } else if (ordinal == 6) {
+                i5 += 13;
+            }
+        } else {
+            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
+        }
+        this.f = i5;
     }
 }

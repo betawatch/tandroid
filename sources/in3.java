@@ -1,52 +1,59 @@
 // default package
 
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.TextView;
+import android.widget.ViewSwitcher;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class in3 extends to {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ bp3 c;
+public final /* synthetic */ class in3 implements ViewSwitcher.ViewFactory {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public in3(bp3 bp3Var, byte b) {
-        super("animationValue", (byte) 0);
-        this.b = b;
+    public /* synthetic */ in3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.widget.ViewSwitcher.ViewFactory
+    public final View makeView() {
+        byte b = this.a;
+        byte b2 = 1;
+        Object obj = this.b;
         switch (b) {
+            case 0:
+                TextView textView = new TextView((Context) obj);
+                r1c.X(textView, p0c.a9, null);
+                textView.setTextSize(1, 14.0f);
+                textView.setGravity(17);
+                textView.setLineSpacing(bm.M(2.0f), 1.0f);
+                return textView;
             case 1:
-                this.c = bp3Var;
-                super("viewPagerTranslation", (byte) 0);
-                break;
+                TextView textView2 = new TextView((Context) obj);
+                textView2.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), bm.M(12.0f));
+                textView2.setTextSize(1, 16.0f);
+                r1c.X(textView2, p0c.A6, null);
+                r1c.D(textView2, p0c.B6, null);
+                textView2.setMaxLines(1);
+                textView2.setSingleLine(true);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity((wi6.a0 ? 5 : 3) | 1);
+                return textView2;
+            case 2:
+                TextView textView3 = new TextView((Context) obj);
+                r1c.X(textView3, p0c.x6, null);
+                textView3.setGravity(1);
+                textView3.setLineSpacing(bm.M(2.0f), 1.0f);
+                textView3.setTextSize(1, 15.0f);
+                return textView3;
             default:
-                this.c = bp3Var;
-                break;
-        }
-    }
-
-    @Override // to
-    public final void b(Object obj, float f) {
-        switch (this.b) {
-            case 0:
-                ((bp3) obj).e5(f);
-                break;
-            default:
-                bp3 bp3Var = this.c;
-                bp3Var.M0 = f;
-                ((View) obj).setTranslationY(bp3Var.N0 + f);
-                bp3Var.i3();
-                break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        bp3 bp3Var = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(bp3Var.R);
-            default:
-                return Float.valueOf(bp3Var.M0);
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                return new hn8(photoViewer.F, photoViewer.U1, photoViewer.R, new ok8(photoViewer, (byte) 0), new to6(photoViewer, b2));
         }
     }
 }

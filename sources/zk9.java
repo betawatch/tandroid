@@ -1,14 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class zk9 extends aib {
-    public final Throwable b;
+import android.net.Uri;
+import java.net.URL;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zk9(int i, Throwable th) {
-        super(i);
-        th.getClass();
-        this.b = th;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class zk9 {
+    public final rs a;
+    public final a03 b;
+
+    public zk9(rs rsVar, a03 a03Var) {
+        rsVar.getClass();
+        a03Var.getClass();
+        this.a = rsVar;
+        this.b = a03Var;
+    }
+
+    public final URL a() {
+        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
+        rs rsVar = this.a;
+        Uri.Builder appendPath2 = appendPath.appendPath(rsVar.a).appendPath("settings");
+        sk skVar = rsVar.b;
+        return new URL(appendPath2.appendQueryParameter("build_version", skVar.c).appendQueryParameter("display_version", skVar.b).build().toString());
     }
 }

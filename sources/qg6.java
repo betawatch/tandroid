@@ -1,76 +1,78 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.animation.LinearInterpolator;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class qg6 {
-    public rv2 a;
-    public int b;
-    public int c;
-    public boolean d;
-    public boolean e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class qg6 extends LinearLayout {
+    public qbb a;
+    final Path b;
+    public final Paint c;
+    public long d;
+    public final gn e;
+    public final /* synthetic */ tg6 f;
 
-    public final void a() {
-        boolean z = this.d;
-        rv2 rv2Var = this.a;
-        this.c = z ? rv2Var.f() : rv2Var.j();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qg6(tg6 tg6Var, Context context) {
+        super(context);
+        this.f = tg6Var;
+        this.b = new Path();
+        this.c = new Paint(1);
+        this.d = 0L;
+        this.e = new gn(this, 0L, 1000L, new LinearInterpolator());
     }
 
-    public final void b(int i, View view) {
-        rv2 rv2Var = this.a;
-        int k = Integer.MIN_VALUE == rv2Var.a ? 0 : rv2Var.k() - rv2Var.a;
-        if (k >= 0) {
-            boolean z = this.d;
-            rv2 rv2Var2 = this.a;
-            if (z) {
-                int a = rv2Var2.a(view);
-                rv2 rv2Var3 = this.a;
-                this.c = (Integer.MIN_VALUE != rv2Var3.a ? rv2Var3.k() - rv2Var3.a : 0) + a;
-            } else {
-                this.c = rv2Var2.d(view);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        this.b.rewind();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        this.b.addRoundRect(rectF, bm.M(13.0f), bm.M(13.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.b);
+        tg6 tg6Var = this.f;
+        vg6 vg6Var = tg6Var.f;
+        if (vg6Var != null) {
+            int b = bn5.b(vg6Var.a, vg6Var.b(), 3);
+            vg6 vg6Var2 = tg6Var.f;
+            int b2 = bn5.b(vg6Var2.a, vg6Var2.b(), 5);
+            canvas.drawColor(b);
+            long j = this.d;
+            vg6 vg6Var3 = tg6Var.f;
+            long j2 = vg6Var3.b;
+            gn gnVar = this.e;
+            if (j != j2) {
+                gnVar.f(true, vg6Var3.a());
             }
-            this.b = i;
-            return;
+            float f = gnVar.f(false, tg6Var.f.a());
+            this.d = tg6Var.f.b;
+            Paint paint = this.c;
+            paint.setColor(b2);
+            paint.setAlpha(xw7.K1);
+            canvas2 = canvas;
+            canvas2.drawRect(getWidth() * f, 0.0f, getWidth(), getHeight(), paint);
+        } else {
+            canvas2 = canvas;
         }
-        this.b = i;
-        boolean z2 = this.d;
-        rv2 rv2Var4 = this.a;
-        if (!z2) {
-            int d = rv2Var4.d(view);
-            int j = d - this.a.j();
-            this.c = d;
-            if (j > 0) {
-                int f = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
-                if (f < 0) {
-                    this.c -= Math.min(j, -f);
-                    return;
-                }
-                return;
-            }
-            return;
+        qbb qbbVar = this.a;
+        if (qbbVar == null) {
+            qbbVar = new qbb(1, xw7.Y3);
+            this.a = qbbVar;
         }
-        int f2 = (rv2Var4.f() - k) - this.a.a(view);
-        this.c = this.a.f() - f2;
-        if (f2 > 0) {
-            int b = this.c - this.a.b(view);
-            int j2 = this.a.j();
-            int min = b - (Math.min(this.a.d(view) - j2, 0) + j2);
-            if (min < 0) {
-                this.c = Math.min(f2, -min) + this.c;
-            }
-        }
-    }
-
-    public final void c() {
-        this.b = -1;
-        this.c = TLObject.FLAG_31;
-        this.d = false;
-        this.e = false;
-    }
-
-    public final String toString() {
-        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
+        qbbVar.f(0, 0, getWidth(), getHeight());
+        qbb qbbVar2 = this.a;
+        qbbVar2.h = 30.0f;
+        qbbVar2.d();
+        this.a.b(canvas2, -1, 0.85f);
+        invalidate();
+        canvas2.restore();
+        super.dispatchDraw(canvas2);
     }
 }

@@ -1,37 +1,25 @@
 // default package
 
-import java.util.Iterator;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class y5e extends e3e {
-    public final transient i6e h;
-    public final transient c6e n;
+public abstract class y5e {
+    public static final a7e a = new a7e();
+    public static final b7e b = new b7e();
 
-    public y5e(i6e i6eVar, c6e c6eVar) {
-        super((byte) 1);
-        this.h = i6eVar;
-        this.n = c6eVar;
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) yie.l(j, obj);
+        if (list instanceof t5e) {
+            unmodifiableList = ((t5e) list).h();
+        } else if (a7e.c.isAssignableFrom(list.getClass())) {
+            return;
+        } else {
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        }
+        yie.d(j, obj, unmodifiableList);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // dzd
-    public final int f(Object[] objArr) {
-        return this.n.f(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
-    }
+    public abstract void b(b2e b2eVar, b2e b2eVar2, long j);
 }

@@ -1,22 +1,14 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.media.MediaExtractor;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class ujb extends Drawable {
-    public final void a() {
-        wk2 e = wk2.e();
-        wk2.d();
-        e.d.add(this);
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public interface ujb {
+    boolean c();
 
-    public abstract void c(boolean z);
+    String g();
 
-    public abstract void d();
-
-    public abstract void e();
-
-    public void b(int i) {
-    }
+    Closeable o(MediaExtractor mediaExtractor);
 }

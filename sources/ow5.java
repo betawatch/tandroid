@@ -1,36 +1,12 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.content.Context;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public interface ow5 extends IInterface {
-    void A(long j, boolean z);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public interface ow5 {
+    List a();
 
-    void D(long j, float f);
-
-    long G(byte[] bArr, byte[] bArr2, float f, float f2, int i, byte[] bArr3, byte[] bArr4, byte[] bArr5, byte[] bArr6, boolean z, qw5 qw5Var);
-
-    void H(long j);
-
-    void K(long j, int i, float f, float f2, int i2);
-
-    void L();
-
-    void M(long j, byte[] bArr);
-
-    void k(long j, float f, boolean z, boolean z2, boolean z3);
-
-    void l(long j, long j2, int i, byte[] bArr);
-
-    void r(long j);
-
-    void s(long j, byte[] bArr);
-
-    void u(long j, byte[] bArr);
-
-    void v(IBinder iBinder);
-
-    void x(long j, int i, float f, float f2, int i2, boolean z, boolean z2, int i3, int i4);
+    Object b(Context context);
 }

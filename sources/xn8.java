@@ -1,115 +1,100 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.MotionEvent;
-import android.view.View;
+import android.content.Context;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class xn8 extends View {
-    public Paint a;
-    public Paint b;
-    public int c;
-    public int d;
-    public float e;
-    public boolean f;
-    public int h;
-    public byte n;
-    public wn8 r;
+public final class xn8 extends FrameLayout {
+    public final m5c a;
+    public final l61 b;
+    public final mw3 c;
+    public ctc d;
+    public long e;
+    public float f;
+    public py4 h;
+    public cqc n;
+    public Runnable r;
 
-    public final void a(int i, boolean z) {
-        wn8 wn8Var;
-        int i2 = this.h;
-        if (i < i2) {
-            i = i2;
+    public xn8(Context context, k0c k0cVar, an0 an0Var) {
+        super(context);
+        this.e = -1L;
+        this.f = 1.39f;
+        a aVar = new a(context, k0cVar);
+        aVar.setBackButtonImage(R.drawable.ic_ab_back);
+        aVar.setTitle(wi6.M0(2131751161, null));
+        aVar.K(-1, false);
+        aVar.J(587202559, false);
+        aVar.setActionBarMenuOnItemClick(new bz5(this, (byte) 23));
+        addView(aVar, n6f.e(-1, -2, 55));
+        m5c m5cVar = new m5c(context, null, null, k0cVar, an0Var);
+        this.a = m5cVar;
+        m5cVar.Y0 = true;
+        addView(m5cVar, n6f.d(-1, 388.0f, 87, 0.0f, 0.0f, 0.0f, 74.0f));
+        l61 l61Var = new l61(k0cVar, context, true);
+        this.b = l61Var;
+        l61Var.i(wi6.M0(2131751162, null), false, true);
+        l61Var.f();
+        addView(l61Var, n6f.d(-1, 48.0f, 87, 16.0f, 10.0f, 16.0f, 16.0f));
+        mw3 mw3Var = new mw3(context, wi6.M0(2131751163, null));
+        this.c = mw3Var;
+        mw3Var.setOnClickListener(new p25(this, context, k0cVar, (byte) 16));
+        addView(mw3Var, n6f.d(-1, 32.0f, 87, 60.0f, 0.0f, 60.0f, 134.0f));
+        m5cVar.setDelegate(new xq4(this));
+    }
+
+    public final void a(xv6 xv6Var, ctc ctcVar, k0c k0cVar) {
+        int i;
+        l61 l61Var = this.b;
+        l61Var.a = k0cVar;
+        l61Var.F = false;
+        l61Var.updateColors();
+        int i2 = xv6Var.F;
+        if (i2 <= 0 || (i = xv6Var.G) <= 0) {
+            this.f = 1.39f;
         } else {
-            byte b = this.n;
-            if (i > b) {
-                i = b;
-            }
+            this.f = Utilities.i(i / i2, 1.39f, 0.85f);
         }
-        this.e = (i - i2) / (this.n - i2);
-        invalidate();
-        if (!z || (wn8Var = this.r) == null) {
-            return;
-        }
-        wn8Var.h(((Integer) getTag()).intValue(), getProgress());
-    }
-
-    public int getProgress() {
-        return (int) ((this.e * (this.n - r0)) + this.h);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Paint paint = this.b;
-        int measuredHeight = getMeasuredHeight();
-        int i = this.c;
-        int i2 = (measuredHeight - i) / 2;
-        int measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-        float f2 = i / 2;
-        canvas.drawRect(f2, (getMeasuredHeight() / 2) - cm.M(1.0f), getMeasuredWidth() - r9, cm.M(1.0f) + (getMeasuredHeight() / 2), this.a);
-        if (this.h == 0) {
-            canvas.drawRect(f2, (getMeasuredHeight() / 2) - cm.M(1.0f), measuredWidth, cm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            f = f2;
+        this.d = ctcVar;
+        long j = xv6Var.d;
+        if (j >= 0) {
+            this.e = j;
+            ctcVar.p0(j, false);
         } else {
-            f = f2;
-            if (this.e > 0.5f) {
-                canvas.drawRect((getMeasuredWidth() / 2) - cm.M(1.0f), (getMeasuredHeight() - i) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i) / 2, paint);
-                paint = paint;
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - cm.M(1.0f), measuredWidth, cm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            } else {
-                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i) / 2, cm.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i) / 2, paint);
-                paint = paint;
-                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - cm.M(1.0f), getMeasuredWidth() / 2, cm.M(1.0f) + (getMeasuredHeight() / 2), paint);
-            }
+            this.e = ctcVar.S();
         }
-        canvas.drawCircle(measuredWidth + r9, r9 + i2, f, paint);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int i = this.c;
-        if (motionEvent != null) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
-            if (motionEvent.getAction() == 0) {
-                float measuredHeight = (getMeasuredHeight() - i) / 2;
-                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
-                    this.f = true;
-                    this.d = (int) (x - measuredWidth);
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (this.f) {
-                    this.f = false;
-                    invalidate();
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 2 && this.f) {
-                float f = (int) (x - this.d);
-                this.e = (f >= 0.0f ? f > ((float) (getMeasuredWidth() - i)) ? getMeasuredWidth() - i : f : 0.0f) / (getMeasuredWidth() - i);
-                wn8 wn8Var = this.r;
-                if (wn8Var != null) {
-                    wn8Var.h(((Integer) getTag()).intValue(), getProgress());
-                }
-                invalidate();
-                return true;
-            }
+        String path = ctcVar.G.getPath();
+        long U = ctcVar.U();
+        o94 o94Var = ctcVar.d;
+        o94Var.y1();
+        this.a.u(false, path, U, o94Var.b0);
+        long U2 = ctcVar.U();
+        float max = 2.8f / Math.max(60L, U2);
+        float max2 = (1.0f - max) * (this.e / Math.max(1L, ctcVar.U()));
+        m5c m5cVar = this.a;
+        m5cVar.setVideoLeft(max2);
+        m5cVar.setVideoRight(max2 + max);
+        m5cVar.a1 = 0L;
+        m5cVar.b1 = U2;
+        g5c g5cVar = m5cVar.h;
+        if (g5cVar != null) {
+            g5cVar.a(true);
         }
-        return false;
+        m5cVar.p();
     }
 
-    public void setDelegate(wn8 wn8Var) {
-        this.r = wn8Var;
+    public long getTime() {
+        return this.e;
     }
 
-    public void setProgress(int i) {
-        a(i, true);
+    public void setOnClose(Runnable runnable) {
+        this.r = runnable;
+    }
+
+    public void setOnGalleryImage(cqc cqcVar) {
+        this.n = cqcVar;
     }
 }

@@ -1,53 +1,45 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uc7 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class uc7 extends c8 {
+    public final /* synthetic */ byte b0;
 
-    public /* synthetic */ uc7(cd7 cd7Var, boolean z, tc7 tc7Var, String str, boolean z2) {
-        this.d = cd7Var;
-        this.b = z;
-        this.e = tc7Var;
-        this.f = str;
-        this.c = z2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uc7(Context context, int i, boolean z, boolean z2, k0c k0cVar, byte b) {
+        super(i, k0cVar, context, z, z2);
+        this.b0 = b;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
+    @Override // c8
+    public final void m() {
+        switch (this.b0) {
             case 0:
-                cd7 cd7Var = (cd7) obj3;
-                cd7Var.getClass();
-                cm.f3(new e37(cd7Var, this.b, (tc7) obj2, (String) obj, tL_error, tLObject, this.c));
+                setBackground(null);
                 break;
             default:
-                pcb pcbVar = (pcb) obj3;
-                pcbVar.getClass();
-                cm.f3(new e37(pcbVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
+                setBackground(null);
                 break;
         }
     }
 
-    public /* synthetic */ uc7(pcb pcbVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
-        this.d = pcbVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = savestargift;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.b0) {
+            case 0:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
+            default:
+                if (getVisibility() == 0 && getAlpha() >= 0.5f) {
+                    break;
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

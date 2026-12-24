@@ -1,19 +1,15 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
+import android.app.AlertDialog;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class imd {
-    public Canvas a;
-    public int b;
-    public Object c;
-    public int d;
-    public int e;
-    public Bitmap f;
-    public final Matrix g = new Matrix();
-    public float h;
-    public pp2 i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class imd extends hif {
+    public final /* synthetic */ AlertDialog a;
+    public final /* synthetic */ uva b;
+
+    public imd(uva uvaVar, AlertDialog alertDialog) {
+        this.a = alertDialog;
+        this.b = uvaVar;
+    }
 }

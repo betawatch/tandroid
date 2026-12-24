@@ -1,93 +1,116 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class kz8 extends gyb implements l05 {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ l05 d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class kz8 {
+    public byte a;
+    public final b61 b;
+    public final gn e;
+    public Drawable i;
+    public Drawable j;
+    public cd9 k;
+    public dxb l;
+    public ci6 r;
+    public boolean s;
+    public boolean t;
+    public int u;
+    public long w;
+    public short x;
+    public final /* synthetic */ nz8 y;
+    public final RectF c = new RectF();
+    public final RectF d = new RectF();
+    public final RectF f = new RectF();
+    public final RectF g = new RectF();
+    public final Rect h = new Rect();
+    public float m = 1.0f;
+    public boolean n = false;
+    public boolean o = false;
+    public boolean p = false;
+    public final float q = 1.0f;
+    public short v = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kz8(l05 l05Var, v03 v03Var, byte b) {
-        super(2, v03Var);
-        this.a = b;
-        this.d = l05Var;
+    public kz8(nz8 nz8Var, lz8 lz8Var) {
+        this.y = nz8Var;
+        this.b = new b61(nz8Var);
+        this.e = new gn(nz8Var, 0L, 250L, a73.f);
+        d(0, lz8Var.b, lz8Var.c);
+        c(wi6.M0(lz8Var.a, null));
     }
 
-    @Override // jh0
-    public final v03 create(Object obj, v03 v03Var) {
-        byte b = this.a;
-        l05 l05Var = this.d;
-        switch (b) {
-            case 0:
-                kz8 kz8Var = new kz8(l05Var, v03Var, (byte) 0);
-                kz8Var.c = obj;
-                return kz8Var;
-            default:
-                kz8 kz8Var2 = new kz8(l05Var, v03Var, (byte) 1);
-                kz8Var2.c = obj;
-                return kz8Var2;
+    public final void a() {
+        float f = this.e.f(false, 1.0f);
+        if (f == 1.0f) {
+            this.n = false;
+            if (this.o) {
+                this.p = true;
+                return;
+            }
+            return;
+        }
+        RectF rectF = this.g;
+        float f2 = rectF.left;
+        RectF rectF2 = this.f;
+        float V1 = bm.V1(f2, rectF2.left, f);
+        RectF rectF3 = this.d;
+        rectF3.left = V1;
+        rectF3.right = bm.V1(rectF.right, rectF2.right, f);
+    }
+
+    public final float b() {
+        boolean z = this.o;
+        gn gnVar = this.e;
+        if (z) {
+            return 1.0f - gnVar.f(false, 1.0f);
+        }
+        if (this.n) {
+            return gnVar.f(false, 1.0f);
+        }
+        return 1.0f;
+    }
+
+    public final void c(String str) {
+        dxb dxbVar = new dxb(str, 11.0f, bm.o());
+        dxbVar.l(3);
+        Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
+        dxbVar.a();
+        this.l = dxbVar;
+    }
+
+    public final void d(int i, int i2, int i3) {
+        nz8 nz8Var = this.y;
+        if (i != 0) {
+            cd9 cd9Var = new cd9(i, bm.M(56.0f), bm.M(56.0f), false, null);
+            cd9Var.N(nz8Var);
+            cd9Var.start();
+            this.k = cd9Var;
+        } else {
+            this.k = null;
+        }
+        this.i = i2 != 0 ? nz8Var.getResources().getDrawable(i2).mutate() : null;
+        this.j = i3 != 0 ? nz8Var.getResources().getDrawable(i3).mutate() : null;
+        cd9 cd9Var2 = this.k;
+        Rect rect = this.h;
+        if (cd9Var2 != null) {
+            cd9Var2.setBounds(rect);
+        }
+        Drawable drawable = this.i;
+        if (drawable != null) {
+            drawable.setBounds(rect);
+        }
+        Drawable drawable2 = this.j;
+        if (drawable2 != null) {
+            drawable2.setBounds(rect);
         }
     }
 
-    @Override // l05
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        fsc fscVar = fsc.a;
-        fw7 fw7Var = (fw7) obj;
-        v03 v03Var = (v03) obj2;
-        switch (b) {
-        }
-        return ((kz8) create(fw7Var, v03Var)).invokeSuspend(fscVar);
-    }
-
-    @Override // jh0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        l05 l05Var = this.d;
-        r13 r13Var = r13.a;
-        switch (b) {
-            case 0:
-                boolean z = this.b;
-                if (!z) {
-                    wjf.b(obj);
-                    fw7 fw7Var = (fw7) this.c;
-                    this.b = true;
-                    obj = l05Var.invoke(fw7Var, this);
-                    if (obj == r13Var) {
-                        return r13Var;
-                    }
-                } else {
-                    if (!z) {
-                        wzb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    wjf.b(obj);
-                }
-                fw7 fw7Var2 = (fw7) obj;
-                fw7Var2.getClass();
-                ((AtomicBoolean) fw7Var2.b.a).set(true);
-                return fw7Var2;
-            default:
-                boolean z2 = this.b;
-                if (!z2) {
-                    wjf.b(obj);
-                    fw7 fw7Var3 = new fw7(new LinkedHashMap(((fw7) this.c).a()), false);
-                    this.c = fw7Var3;
-                    this.b = true;
-                    return l05Var.invoke(fw7Var3, this) == r13Var ? r13Var : fw7Var3;
-                }
-                if (!z2) {
-                    wzb.b("call to 'resume' before 'invoke' with coroutine");
-                    return null;
-                }
-                fw7 fw7Var4 = (fw7) this.c;
-                wjf.b(obj);
-                return fw7Var4;
-        }
+    public kz8(nz8 nz8Var) {
+        this.y = nz8Var;
+        this.b = new b61(nz8Var);
+        this.e = new gn(nz8Var, 0L, 250L, a73.f);
     }
 }

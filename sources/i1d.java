@@ -1,71 +1,69 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.os.AsyncTask;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class i1d extends AsyncTask {
-    public int a = 0;
-    public final /* synthetic */ l1d b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class i1d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q1d b;
 
-    public i1d(l1d l1dVar) {
-        this.b = l1dVar;
+    public /* synthetic */ i1d(q1d q1dVar, byte b) {
+        this.a = b;
+        this.b = q1dVar;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        Bitmap frameAtTime;
-        l1d l1dVar = this.b;
-        this.a = ((Integer[]) objArr)[0].intValue();
-        Bitmap bitmap = null;
-        if (!isCancelled()) {
-            try {
-                frameAtTime = l1dVar.r.getFrameAtTime(l1dVar.y * this.a * 1000, 2);
-            } catch (Exception e) {
-                e = e;
-            }
-            try {
-                if (!isCancelled()) {
-                    if (frameAtTime == null) {
-                        return frameAtTime;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        q1d q1dVar = this.b;
+        switch (b) {
+            case 0:
+                q1dVar.k(true);
+                break;
+            case 1:
+                if (q1dVar.c == 2) {
+                    if (q1dVar.y != 0) {
+                        StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
+                        sb.append(q1dVar.y);
+                        sb.append(" in=");
+                        sb.append(q1dVar.w);
+                        sb.append("B out=");
+                        sb.append(q1dVar.x);
+                        sb.append("B (ratio ");
+                        sb.append(q1dVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(q1dVar.w / q1dVar.x)) : "-");
+                        sb.append(", expect 3.00 at 48 kHz) source=");
+                        nu9.s(q1dVar.F == 2 ? "AudioRecorderV2" : "none", sb);
+                        break;
+                    } else {
+                        zf4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
+                        break;
                     }
-                    Bitmap createBitmap = Bitmap.createBitmap(l1dVar.H, l1dVar.I, frameAtTime.getConfig());
-                    Canvas canvas = new Canvas(createBitmap);
-                    float max = Math.max(l1dVar.H / frameAtTime.getWidth(), l1dVar.I / frameAtTime.getHeight());
-                    int width = (int) (frameAtTime.getWidth() * max);
-                    int height = (int) (frameAtTime.getHeight() * max);
-                    canvas.drawBitmap(frameAtTime, new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight()), new Rect((l1dVar.H - width) / 2, (l1dVar.I - height) / 2, width, height), (Paint) null);
-                    frameAtTime.recycle();
-                    return createBitmap;
                 }
-            } catch (Exception e2) {
-                e = e2;
-                bitmap = frameAtTime;
-                pj4.g(e, true);
-                return bitmap;
-            }
-        }
-        return null;
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        Bitmap bitmap = (Bitmap) obj;
-        if (isCancelled()) {
-            return;
-        }
-        l1d l1dVar = this.b;
-        l1dVar.w.add(bitmap);
-        l1dVar.invalidate();
-        int i = this.a;
-        if (i < l1dVar.J) {
-            l1dVar.c(i + 1);
-        } else {
-            l1dVar.S = true;
+                break;
+            case 2:
+                if (q1dVar.c == 2) {
+                    q1dVar.x();
+                    break;
+                }
+                break;
+            case 3:
+                q1dVar.v();
+                zv1 zv1Var = q1dVar.b.a.E3;
+                if (zv1Var != null) {
+                    zv1Var.presentFragment(new m0b());
+                    break;
+                }
+                break;
+            default:
+                boolean z = q1dVar.c == 4;
+                q1dVar.l("field send preview", false);
+                h1d h1dVar = q1dVar.O;
+                if (h1dVar != null) {
+                    bm.h3(new dtc(q1dVar, h1dVar, (byte) 18), z ? 470L : 60L);
+                    break;
+                }
+                break;
         }
     }
 }

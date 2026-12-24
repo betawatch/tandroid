@@ -1,21 +1,15 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface mz9 {
-    void a();
+public final class mz9 {
+    public final long a;
+    public final long b;
+    public final String c;
 
-    void b(int i, int i2);
-
-    void c(TLRPC.Photo photo);
-
-    void d(TLRPC.Document document);
-
-    void e(TLRPC.Document document);
-
-    void f(TLRPC.Document document);
-
-    void g(float f);
+    public mz9(long j, long j2, String str) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
+    }
 }

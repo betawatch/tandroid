@@ -7,16 +7,16 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class SignInTemplate implements r2c {
+public final class SignInTemplate implements ywb {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mAdditionalText;
     private final Action mHeaderAction;
     private final CarText mInstructions;
     private final boolean mIsLoading;
-    private final j2b mSignInMethod;
+    private final gwa mSignInMethod;
     private final CarText mTitle;
 
     private SignInTemplate() {
@@ -62,10 +62,10 @@ public final class SignInTemplate implements r2c {
         return this.mInstructions;
     }
 
-    public j2b getSignInMethod() {
-        j2b j2bVar = this.mSignInMethod;
-        Objects.requireNonNull(j2bVar);
-        return j2bVar;
+    public gwa getSignInMethod() {
+        gwa gwaVar = this.mSignInMethod;
+        Objects.requireNonNull(gwaVar);
+        return gwaVar;
     }
 
     public CarText getTitle() {
@@ -84,7 +84,7 @@ public final class SignInTemplate implements r2c {
         return "SignInTemplate";
     }
 
-    public SignInTemplate(i2b i2bVar) {
+    public SignInTemplate(fwa fwaVar) {
         throw null;
     }
 }

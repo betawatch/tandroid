@@ -1,40 +1,41 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import java.io.BufferedOutputStream;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hdd implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ yvc c;
-    public final /* synthetic */ String d;
-
-    public /* synthetic */ hdd(WalletEngine2 walletEngine2, yvc yvcVar, String str) {
-        this.b = walletEngine2;
-        this.c = yvcVar;
-        this.d = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.d;
-        yvc yvcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, yvcVar);
-                break;
-            default:
-                walletEngine2.lambda$previewSignMessage$10(yvcVar, str);
-                break;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class hdd extends BufferedOutputStream {
+    public final void a(gdd gddVar) {
+        byte[] bArr;
+        write((gddVar.a ? 128 : 0) | (gddVar.b ? 64 : 0) | (gddVar.c ? 32 : 0) | (gddVar.d ? 16 : 0) | (gddVar.e & 15));
+        byte[] bArr2 = gddVar.g;
+        int length = bArr2 == null ? 0 : bArr2.length;
+        write(length <= 125 ? length | 128 : length <= 65535 ? xw7.c4 : 255);
+        byte[] bArr3 = gddVar.g;
+        int length2 = bArr3 == null ? 0 : bArr3.length;
+        if (length2 > 125) {
+            if (length2 <= 65535) {
+                bArr = new byte[]{(byte) ((length2 >> 8) & xw7.d4), (byte) (length2 & xw7.d4)};
+            } else {
+                bArr = new byte[8];
+                for (int i = 7; i >= 0; i--) {
+                    bArr[i] = (byte) (length2 & xw7.d4);
+                    length2 >>>= 8;
+                }
+            }
+            write(bArr);
         }
-    }
-
-    public /* synthetic */ hdd(WalletEngine2 walletEngine2, String str, yvc yvcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = yvcVar;
+        byte[] bArr4 = new byte[4];
+        co7.a.nextBytes(bArr4);
+        write(bArr4);
+        byte[] bArr5 = gddVar.g;
+        if (bArr5 == null) {
+            return;
+        }
+        byte[] bArr6 = new byte[bArr5.length];
+        for (int i2 = 0; i2 < bArr5.length; i2++) {
+            bArr6[i2] = (byte) ((bArr5[i2] ^ bArr4[i2 % 4]) & xw7.d4);
+        }
+        write(bArr6);
     }
 }

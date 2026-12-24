@@ -1,116 +1,114 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zk1 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rl1 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class zk1 extends daa {
+    public final f21 g;
+    public final /* synthetic */ AtomicReferenceArray h;
 
-    public /* synthetic */ zk1(rl1 rl1Var, byte b) {
-        this.a = b;
-        this.b = rl1Var;
+    public zk1(long j, zk1 zk1Var, f21 f21Var, int i) {
+        super(j, zk1Var, i);
+        this.g = f21Var;
+        this.h = new AtomicReferenceArray(h21.b << 1);
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final byte b2 = 0;
-        final rl1 rl1Var = this.b;
-        switch (b) {
-            case 0:
-                if (tL_error == null) {
-                    if (tLObject instanceof TLRPC.Updates) {
-                        cm.f3(new vk1(rl1Var, (byte) 3));
-                        ep7.s1(rl1Var.r0).Z3((TLRPC.Updates) tLObject, false);
-                        break;
+    @Override // daa
+    public final int g() {
+        return h21.b;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
+    
+        n(r5, null);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
+    
+        if (r0 == false) goto L57;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
+    
+        r2.getClass();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
+    
+        return;
+     */
+    @Override // daa
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(int i, a03 a03Var) {
+        int i2 = h21.b;
+        boolean z = i >= i2;
+        if (z) {
+            i -= i2;
+        }
+        this.h.get(i << 1);
+        while (true) {
+            Object l = l(i);
+            boolean z2 = l instanceof l2d;
+            f21 f21Var = this.g;
+            if (z2 || (l instanceof m2d)) {
+                if (k(i, l, z ? h21.j : h21.k)) {
+                    n(i, null);
+                    m(i, !z);
+                    if (z) {
+                        f21Var.getClass();
+                        return;
                     }
-                } else {
-                    cm.f3(new cl1(tL_error, (byte) 0));
+                    return;
+                }
+            } else {
+                if (l == h21.j || l == h21.k) {
                     break;
                 }
-                break;
-            case 1:
-                cm.f3(new Runnable() { // from class: dl1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        rl1 rl1Var2 = rl1Var;
-                        switch (b3) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    rl1Var2.o1 = njb.n0(tL_payments_starsRevenueStats.top_hours_graph, on6.M0(2131748077, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    rl1Var2.p1 = njb.n0(statsGraph, on6.M0(2131748076, null), 2, false);
-                                    ajb ajbVar = rl1Var2.o1;
-                                    if (ajbVar != null) {
-                                        ajbVar.n = true;
-                                    }
-                                    rl1Var2.j1 = tL_payments_starsRevenueStats.usd_rate;
-                                    rl1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    rl1Var2.b1.animate().alpha(0.0f).setDuration(380L).setInterpolator(i83.h).withEndAction(new vk1(rl1Var2, (byte) 5)).start();
-                                    rl1Var2.F();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    rl1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    break;
-                                }
-                                break;
-                        }
+                if (l != h21.g && l != h21.f) {
+                    if (l == h21.i || l == h21.d || l == h21.l) {
+                        return;
                     }
-                });
-                break;
-            default:
-                final byte b3 = 1;
-                cm.f3(new Runnable() { // from class: dl1
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        rl1 rl1Var2 = rl1Var;
-                        switch (b32) {
-                            case 0:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats = (TLRPC.TL_payments_starsRevenueStats) tLObject2;
-                                    rl1Var2.o1 = njb.n0(tL_payments_starsRevenueStats.top_hours_graph, on6.M0(2131748077, null), 0, false);
-                                    TL_stats.StatsGraph statsGraph = tL_payments_starsRevenueStats.revenue_graph;
-                                    if (statsGraph != null) {
-                                        statsGraph.rate = (float) (1.0E7d / tL_payments_starsRevenueStats.usd_rate);
-                                    }
-                                    rl1Var2.p1 = njb.n0(statsGraph, on6.M0(2131748076, null), 2, false);
-                                    ajb ajbVar = rl1Var2.o1;
-                                    if (ajbVar != null) {
-                                        ajbVar.n = true;
-                                    }
-                                    rl1Var2.j1 = tL_payments_starsRevenueStats.usd_rate;
-                                    rl1Var2.M(true, tL_payments_starsRevenueStats.status);
-                                    rl1Var2.b1.animate().alpha(0.0f).setDuration(380L).setInterpolator(i83.h).withEndAction(new vk1(rl1Var2, (byte) 5)).start();
-                                    rl1Var2.F();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats) {
-                                    rl1Var2.E((TLRPC.TL_payments_starsRevenueStats) tLObject2);
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+                    ad5.i(l, "unexpected state: ");
+                    return;
+                }
+            }
         }
+    }
+
+    public final boolean k(int i, Object obj, Object obj2) {
+        AtomicReferenceArray atomicReferenceArray;
+        int i2 = (i << 1) + 1;
+        do {
+            atomicReferenceArray = this.h;
+            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
+                return true;
+            }
+        } while (atomicReferenceArray.get(i2) == obj);
+        return false;
+    }
+
+    public final Object l(int i) {
+        return this.h.get((i << 1) + 1);
+    }
+
+    public final void m(int i, boolean z) {
+        if (z) {
+            f21 f21Var = this.g;
+            f21Var.getClass();
+            f21Var.F((this.d * h21.b) + i);
+        }
+        i();
+    }
+
+    public final void n(int i, Object obj) {
+        this.h.set(i << 1, obj);
+    }
+
+    public final void o(int i, kf3 kf3Var) {
+        this.h.set((i << 1) + 1, kf3Var);
     }
 }

@@ -1,122 +1,84 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class bpa extends ujb {
-    public boolean a = false;
-    public long b = 0;
-    public boolean c = false;
-    public float d;
-    public final Paint e;
+public final class bpa implements tw7 {
+    public final /* synthetic */ TLRPC.Dialog a;
+    public final /* synthetic */ AtomicReference b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ tpa d;
 
-    public bpa(boolean z) {
-        if (z) {
-            Paint paint = new Paint(1);
-            this.e = paint;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeCap(Paint.Cap.ROUND);
-            paint.setStrokeWidth(cm.M(2.0f));
-        }
+    public bpa(tpa tpaVar, TLRPC.Dialog dialog, AtomicReference atomicReference, View view) {
+        this.d = tpaVar;
+        this.a = dialog;
+        this.b = atomicReference;
+        this.c = view;
     }
 
-    @Override // ujb
-    public final void b(int i) {
-        Paint paint = this.e;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override // ujb
-    public final void c(boolean z) {
-        this.a = z;
-    }
-
-    @Override // ujb
-    public final void d() {
-        this.b = System.currentTimeMillis();
-        this.c = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = this.e;
-        if (paint == null) {
-            paint = j6c.b2;
-        }
-        Paint paint2 = paint;
-        int i = 0;
-        while (i < 3) {
-            if (i == 0) {
-                paint2.setAlpha((int) (this.d * 255.0f));
-            } else if (i == 2) {
-                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
-            } else {
-                paint2.setAlpha(v18.d4);
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        tpa tpaVar = this.d;
+        bi9 bi9Var = tpaVar.v1;
+        rpa rpaVar = tpaVar.C1;
+        a aVar = tpaVar.q2;
+        long longValue = ((Long) objArr[0]).longValue();
+        TLRPC.Dialog dialog = this.a;
+        if (longValue == (-dialog.id)) {
+            ArrayList arrayList = rpaVar.f;
+            AtomicReference atomicReference = this.b;
+            boolean z = (arrayList == null && pk7.u1(tpaVar.a).j4.m(-dialog.id) != null) || atomicReference.get() == null;
+            rpaVar.f = pk7.u1(tpaVar.a).j4.m(-dialog.id);
+            rpaVar.d = moc.w(pk7.u1(tpaVar.a).Z1(Long.valueOf(dialog.id)));
+            rpaVar.e = moc.x(pk7.u1(tpaVar.a).Z1(Long.valueOf(dialog.id)));
+            if (z) {
+                rpaVar.f();
             }
-            float M = (cm.M(5.0f) * i) + (cm.M(5.0f) * this.d);
-            float f = 8.0f;
-            Canvas canvas2 = canvas;
-            canvas2.drawLine(M, cm.M(this.a ? 3.0f : 4.0f), M + cm.M(4.0f), cm.M(this.a ? 7.0f : 8.0f), paint2);
-            float M2 = cm.M(this.a ? 11.0f : 12.0f);
-            float M3 = M + cm.M(4.0f);
-            if (this.a) {
-                f = 7.0f;
+            if (rpaVar.f != null) {
+                xw7.f(tpaVar.a).n(this, xw7.y5);
             }
-            canvas2.drawLine(M, M2, M3, cm.M(f), paint2);
-            i++;
-            canvas = canvas2;
-        }
-        if (!this.c) {
-            return;
-        }
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.b;
-        this.b = currentTimeMillis;
-        if (j > 50) {
-            j = 50;
-        }
-        this.d = (j / 500.0f) + this.d;
-        while (true) {
-            float f2 = this.d;
-            if (f2 <= 1.0f) {
-                a();
-                return;
+            if (z) {
+                bi9Var.setVisibility(0);
+                bi9Var.setAlpha(0.0f);
+                aVar.setVisibility(0);
+                aVar.setAlpha(0.0f);
+                if (moc.w(pk7.u1(tpaVar.a).Z1(Long.valueOf(dialog.id)))) {
+                    aVar.setTitle(qi3.t(pk7.u1(tpaVar.a).Z1(Long.valueOf(dialog.id))));
+                    aVar.setSubtitle(wi6.M0(2131745253, null));
+                } else if (bf2.o0(tpaVar.a, dialog.id)) {
+                    int i3 = tpaVar.a;
+                    aVar.setTitle(ps4.i(i3, pk7.u1(i3).M0(Long.valueOf(-dialog.id)), false));
+                    aVar.setSubtitle(wi6.M0(2131745253, null));
+                } else {
+                    aVar.setTitle(pk7.u1(tpaVar.a).M0(Long.valueOf(-dialog.id)).title);
+                    aVar.setSubtitle(wi6.M0(2131745233, null));
+                }
+                tpaVar.D2 = tpaVar.C2;
+                l1b l1bVar = tpaVar.s2;
+                if (l1bVar != null) {
+                    l1bVar.d();
+                }
+                int[] iArr = new int[2];
+                l1b l1bVar2 = new l1b(new to4(0.0f));
+                m1b m1bVar = new m1b(1000.0f);
+                zv1 zv1Var = tpaVar.W1;
+                m1bVar.b((zv1Var == null || !zv1Var.b) ? 800.0f : 10.0f);
+                m1bVar.a(1.0f);
+                l1bVar2.m = m1bVar;
+                tpaVar.s2 = l1bVar2;
+                l1bVar2.b(new moa(this, this.c, iArr, (byte) 1));
+                tpaVar.s2.a(new mx0(this, (byte) 12));
+                tpaVar.s2.h();
+                if (atomicReference.get() != null) {
+                    bm.r((Runnable) atomicReference.get());
+                    atomicReference.set(null);
+                }
             }
-            this.d = f2 - 1.0f;
         }
-    }
-
-    @Override // ujb
-    public final void e() {
-        this.c = false;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cm.M(14.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

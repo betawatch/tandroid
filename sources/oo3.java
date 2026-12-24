@@ -1,33 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class oo3 extends ky4 {
-    public final /* synthetic */ byte O;
+public final /* synthetic */ class oo3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ so3 b;
+    public final /* synthetic */ int c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oo3(Context context, f6c f6cVar, byte b) {
-        super(context, f6cVar);
-        this.O = b;
+    public /* synthetic */ oo3(so3 so3Var, int i, byte b) {
+        this.a = b;
+        this.b = so3Var;
+        this.c = i;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.O) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
             case 0:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
-                    break;
-                }
+                so3 so3Var = this.b;
+                so3Var.postOnAnimation(new oo3(so3Var, this.c, b));
                 break;
             default:
-                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
+                so3 so3Var2 = this.b;
+                int i = this.c;
+                if (so3Var2.e && !so3Var2.r && i == so3Var2.F) {
+                    so3Var2.y = true;
+                    so3Var2.requestRender();
                     break;
                 }
                 break;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

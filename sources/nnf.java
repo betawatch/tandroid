@@ -1,22 +1,199 @@
 // default package
 
-import java.util.Date;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class nnf {
-    public static e29 a(String str) {
-        JSONObject jSONObject = new JSONObject(str);
-        String a = llf.a(jSONObject.getString("id"));
-        long j = jSONObject.getLong("created");
-        jSONObject.getBoolean("livemode");
-        String str2 = "card".equals(llf.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
-        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
-        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
-        ef1 ef1Var = new ef1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, llf.a(jSONObject2.optString("name")), llf.a(jSONObject2.optString("address_line1")), llf.a(jSONObject2.optString("address_line2")), llf.a(jSONObject2.optString("address_city")), llf.a(jSONObject2.optString("address_state")), llf.a(jSONObject2.optString("address_zip")), llf.a(jSONObject2.optString("address_country")), nlf.a(llf.a(jSONObject2.optString("brand"))), llf.a(jSONObject2.optString("last4")), llf.a(jSONObject2.optString("fingerprint")), nlf.b(llf.a(jSONObject2.optString("funding"))), llf.a(jSONObject2.optString("country")), llf.a(jSONObject2.optString("currency")));
-        new Date(j * 1000);
-        return new e29(a, valueOf, ef1Var, str2);
+public final class nnf extends xxf {
+    private static final nnf zzb;
+    private int zzd;
+    private jpf zze;
+    private long zzf;
+    private int zzg;
+    private fyf zzh;
+    private fyf zzi;
+    private fyf zzj;
+    private fyf zzk;
+
+    static {
+        nnf nnfVar = new nnf();
+        zzb = nnfVar;
+        xxf.e(nnf.class, nnfVar);
+    }
+
+    public nnf() {
+        tzf tzfVar = tzf.d;
+        this.zzh = tzfVar;
+        this.zzi = tzfVar;
+        this.zzj = tzfVar;
+        this.zzk = tzfVar;
+    }
+
+    public static lnf l() {
+        return (lnf) zzb.j();
+    }
+
+    public static /* synthetic */ void m(nnf nnfVar, jpf jpfVar) {
+        nnfVar.zze = jpfVar;
+        nnfVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void n(nnf nnfVar, long j) {
+        nnfVar.zzd |= 2;
+        nnfVar.zzf = j;
+    }
+
+    public static void o(nnf nnfVar, ArrayList arrayList) {
+        fyf fyfVar = nnfVar.zzh;
+        if (!((nwf) fyfVar).a) {
+            fyfVar = xxf.b(fyfVar);
+            nnfVar.zzh = fyfVar;
+        }
+        Charset charset = gyf.a;
+        if (fyfVar instanceof ArrayList) {
+            ((ArrayList) fyfVar).ensureCapacity(arrayList.size() + fyfVar.size());
+        }
+        int size = fyfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ho4.n(fyfVar.size() - size, "Element at index ", " is null.");
+                int size3 = fyfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        hed.f(n);
+                        return;
+                    }
+                    fyfVar.remove(size3);
+                }
+            } else {
+                fyfVar.add(obj);
+            }
+        }
+    }
+
+    public static void p(nnf nnfVar, ArrayList arrayList) {
+        fyf fyfVar = nnfVar.zzi;
+        if (!((nwf) fyfVar).a) {
+            fyfVar = xxf.b(fyfVar);
+            nnfVar.zzi = fyfVar;
+        }
+        Charset charset = gyf.a;
+        if (fyfVar instanceof ArrayList) {
+            ((ArrayList) fyfVar).ensureCapacity(arrayList.size() + fyfVar.size());
+        }
+        int size = fyfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ho4.n(fyfVar.size() - size, "Element at index ", " is null.");
+                int size3 = fyfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        hed.f(n);
+                        return;
+                    }
+                    fyfVar.remove(size3);
+                }
+            } else {
+                fyfVar.add(obj);
+            }
+        }
+    }
+
+    public static void q(nnf nnfVar, ArrayList arrayList) {
+        fyf fyfVar = nnfVar.zzj;
+        if (!((nwf) fyfVar).a) {
+            fyfVar = xxf.b(fyfVar);
+            nnfVar.zzj = fyfVar;
+        }
+        Charset charset = gyf.a;
+        if (fyfVar instanceof ArrayList) {
+            ((ArrayList) fyfVar).ensureCapacity(arrayList.size() + fyfVar.size());
+        }
+        int size = fyfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ho4.n(fyfVar.size() - size, "Element at index ", " is null.");
+                int size3 = fyfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        hed.f(n);
+                        return;
+                    }
+                    fyfVar.remove(size3);
+                }
+            } else {
+                fyfVar.add(obj);
+            }
+        }
+    }
+
+    public static void r(nnf nnfVar, ArrayList arrayList) {
+        fyf fyfVar = nnfVar.zzk;
+        if (!((nwf) fyfVar).a) {
+            fyfVar = xxf.b(fyfVar);
+            nnfVar.zzk = fyfVar;
+        }
+        Charset charset = gyf.a;
+        if (fyfVar instanceof ArrayList) {
+            ((ArrayList) fyfVar).ensureCapacity(arrayList.size() + fyfVar.size());
+        }
+        int size = fyfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ho4.n(fyfVar.size() - size, "Element at index ", " is null.");
+                int size3 = fyfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        hed.f(n);
+                        return;
+                    }
+                    fyfVar.remove(size3);
+                }
+            } else {
+                fyfVar.add(obj);
+            }
+        }
+    }
+
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", klf.y, "zzh", jnf.class, "zzi", fnf.class, "zzj", wnf.class, "zzk", rnf.class});
+        }
+        if (i2 == 3) {
+            return new nnf();
+        }
+        if (i2 == 4) {
+            return new lnf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

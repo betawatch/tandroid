@@ -1,36 +1,13 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class oj5 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rk5 b;
+public final class oj5 extends TLRPC.TL_contact {
+    public final String a;
 
-    public /* synthetic */ oj5(rk5 rk5Var, byte b) {
-        this.a = b;
-        this.b = rk5Var;
-    }
-
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        byte b = this.a;
-        rk5 rk5Var = this.b;
-        switch (b) {
-            case 0:
-                rk5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
-                rk5Var.S3.h(null);
-                cm.Y3(rk5Var.d4);
-                rk5Var.b.requestLayout();
-                break;
-            default:
-                rk5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
-                rk5Var.S3.h(null);
-                cm.Y3(rk5Var.d4);
-                rk5Var.b.requestLayout();
-                break;
-        }
-        return false;
+    public oj5(String str) {
+        this.a = str;
     }
 }

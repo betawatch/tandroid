@@ -1,7 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface jf0 {
-    void a(boolean z);
+public final class jf0 extends sw5 {
+    public static final Pattern e = dt6.m;
+
+    @Override // sw5
+    public final jq6 b() {
+        int i = this.d + 1;
+        this.d = i;
+        dt6 dt6Var = this.a;
+        dt6Var.g = i;
+        if (dt6Var.d() == '\n') {
+            o54 o54Var = new o54((byte) 1);
+            this.d++;
+            return o54Var;
+        }
+        if (this.d < this.c.length()) {
+            String str = this.c;
+            int i2 = this.d;
+            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
+                String str2 = this.c;
+                int i3 = this.d;
+                this.a.getClass();
+                exb exbVar = new exb(str2.substring(i3, i3 + 1));
+                this.d++;
+                return exbVar;
+            }
+        }
+        return e("\\");
+    }
+
+    @Override // sw5
+    public final char c() {
+        return '\\';
+    }
 }

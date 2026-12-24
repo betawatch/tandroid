@@ -1,25 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class wfa extends ke0 implements xfa {
-    @Override // xfa
-    public final long a() {
-        return -1L;
+import android.graphics.Canvas;
+import android.graphics.PointF;
+import androidx.recyclerview.widget.RecyclerView;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class wfa extends mi9 {
+    public final PointF a = new PointF();
+    public final /* synthetic */ xfa b;
+
+    public wfa(xfa xfaVar) {
+        this.b = xfaVar;
     }
 
-    @Override // xfa
-    public final long b() {
-        return 0L;
-    }
-
-    @Override // xfa
-    public final long d(long j) {
-        return 0L;
-    }
-
-    @Override // xfa
-    public final int g() {
-        return -2147483647;
+    @Override // mi9
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        float f;
+        lya lyaVar;
+        float height = recyclerView.getHeight();
+        float width = recyclerView.getWidth();
+        xfa xfaVar = this.b;
+        sfa sfaVar = xfaVar.k2;
+        rfa rfaVar = xfaVar.Y1;
+        bi9 bi9Var = xfaVar.j1;
+        PointF pointF = this.a;
+        float f2 = 0.0f;
+        if (rwc.b(rfaVar, bi9Var, pointF)) {
+            float f3 = pointF.x;
+            height = Math.min(height, pointF.y);
+            f2 = Math.max(0.0f, pointF.y + rfaVar.getMeasuredHeight());
+            f = f3;
+            width = rfaVar.getMeasuredWidth() + f3;
+        } else {
+            f = 0.0f;
+        }
+        if (rwc.b(sfaVar, bi9Var, pointF)) {
+            height = Math.min(height, pointF.y);
+            f2 = Math.max(f2, pointF.y + sfaVar.getMeasuredHeight() + bm.M(12.0f));
+        }
+        if (height >= f2 || (lyaVar = rfaVar.M) == null) {
+            return;
+        }
+        float height2 = (f2 - height) / lyaVar.getHeight();
+        canvas.save();
+        canvas.clipRect(f, height, width, f2);
+        canvas.translate(f, height);
+        canvas.scale(height2, height2);
+        rfaVar.M.draw(canvas);
+        canvas.restore();
     }
 }

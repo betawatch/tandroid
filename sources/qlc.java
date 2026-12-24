@@ -1,51 +1,88 @@
 // default package
 
-import j$.util.Objects;
+import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLParseException;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class qlc {
-    public final int a;
-    public final String b;
-    public final String c;
+public final class qlc extends TLObject {
+    public final boolean a;
+    public final long b;
+    public final long c;
     public final int d;
+    public final String e;
+    public final String f;
+    public final /* synthetic */ rlc i;
 
-    public qlc(int i, int i2, String str, String str2) {
-        this.a = i;
-        this.b = str;
-        this.c = str2;
-        this.d = i2;
-    }
-
-    public final jr a() {
-        jr jrVar = new jr();
-        jrVar.a = this.a;
-        jrVar.c = this.b;
-        jrVar.d = this.c;
-        jrVar.b = this.d;
-        return jrVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public qlc(rlc rlcVar, NativeByteBuffer nativeByteBuffer) {
+        this.i = rlcVar;
+        int readInt32 = nativeByteBuffer.readInt32(true);
+        if (readInt32 == 2058772876) {
+            this.b = nativeByteBuffer.readInt64(true);
+            this.d = nativeByteBuffer.readInt32(true);
+            this.e = nativeByteBuffer.readString(true);
+            this.f = nativeByteBuffer.readString(true);
+            return;
         }
-        if (!(obj instanceof qlc)) {
-            return false;
+        if (readInt32 != 2058772877) {
+            TLParseException.doThrowOrLog(nativeByteBuffer, "UnconfirmedAuth", readInt32, true);
+            return;
         }
-        qlc qlcVar = (qlc) obj;
-        return this.a == qlcVar.a && Objects.equals(this.b, qlcVar.b) && Objects.equals(this.c, qlcVar.c) && this.d == qlcVar.d;
+        this.a = true;
+        long readInt64 = nativeByteBuffer.readInt64(true);
+        this.c = readInt64;
+        this.b = readInt64;
+        this.d = nativeByteBuffer.readInt32(true);
+        this.e = nativeByteBuffer.readString(true);
+        this.f = nativeByteBuffer.readString(true);
     }
 
-    public final int hashCode() {
-        int i = this.a * 31;
-        String str = this.b;
-        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.c;
-        return ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31) + this.d;
+    public final long a() {
+        return (pk7.u1(this.i.a).n4.x3.g(TimeUnit.SECONDS) + ConnectionsManager.getInstance(r0.a).getCurrentTime()) - this.d;
     }
 
-    public final String toString() {
-        return "TransformationRequest{outputHeight=" + this.a + ", audioMimeType='" + this.b + "', videoMimeType='" + this.c + "', hdrMode=" + this.d + '}';
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        boolean z = this.a;
+        String str = this.f;
+        String str2 = this.e;
+        int i = this.d;
+        if (z) {
+            outputSerializedData.writeInt32(2058772877);
+            outputSerializedData.writeInt64(this.c);
+            outputSerializedData.writeInt32(i);
+            outputSerializedData.writeString(str2);
+            outputSerializedData.writeString(str);
+            return;
+        }
+        outputSerializedData.writeInt32(2058772876);
+        outputSerializedData.writeInt64(this.b);
+        outputSerializedData.writeInt32(i);
+        outputSerializedData.writeString(str2);
+        outputSerializedData.writeString(str);
+    }
+
+    public qlc(rlc rlcVar, TL_update.TL_updateNewAuthorization tL_updateNewAuthorization) {
+        this.i = rlcVar;
+        this.b = tL_updateNewAuthorization.hash;
+        this.d = tL_updateNewAuthorization.date;
+        this.e = tL_updateNewAuthorization.device;
+        this.f = tL_updateNewAuthorization.location;
+    }
+
+    public qlc(rlc rlcVar, TL_update.TL_updateNewBotConnection tL_updateNewBotConnection) {
+        this.i = rlcVar;
+        this.a = true;
+        long j = tL_updateNewBotConnection.bot_id;
+        this.c = j;
+        this.b = j;
+        this.d = tL_updateNewBotConnection.date;
+        this.e = tL_updateNewBotConnection.device;
+        this.f = tL_updateNewBotConnection.location;
     }
 }

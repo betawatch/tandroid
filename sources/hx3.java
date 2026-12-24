@@ -1,204 +1,135 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
+import android.content.Context;
 import android.graphics.Rect;
-import android.graphics.Region;
 import android.graphics.drawable.Drawable;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class hx3 extends Drawable implements Drawable.Callback {
-    public Drawable a;
-    public boolean b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class hx3 extends zw3 {
+    public Drawable f2;
+    public final /* synthetic */ int g2;
+    public final /* synthetic */ nx3 h2;
 
-    public final void a(Canvas canvas) {
-        this.a.draw(canvas);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hx3(nx3 nx3Var, Context context, k0c k0cVar, int i) {
+        super(context, k0cVar);
+        this.h2 = nx3Var;
+        this.g2 = i;
+        this.f2 = null;
     }
 
-    public final void b(float f, float f2) {
-        this.a.setHotspot(f, f2);
+    @Override // zw3
+    public final void H(int i, int i2) {
+        this.h2.t(i, i2);
     }
 
-    public final void c(int i, int i2, int i3, int i4) {
-        this.a.setHotspotBounds(i, i2, i3, i4);
+    @Override // ex3
+    public final int e() {
+        return this.h2.i();
     }
 
-    public final boolean d(boolean z, boolean z2) {
-        return super.setVisible(z, z2) || this.a.setVisible(z, z2);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final int getActionModeStyle() {
+        int i = this.g2;
+        if (i == 2 || i == 3) {
+            return 2;
+        }
+        return super.getActionModeStyle();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.b) {
-            a(canvas);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void o(ActionMode actionMode, Menu menu) {
+        nx3 nx3Var = this.h2;
+        if (nx3Var.a()) {
+            zv1.D6(menu, null, nx3Var.L == 3, true, true, true);
+        } else {
+            nx3Var.j(actionMode, menu);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getChangingConfigurations() {
-        return this.a.getChangingConfigurations();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable getCurrent() {
-        return this.a.getCurrent();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        return this.a.getMinimumHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        return this.a.getMinimumWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.a.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean getPadding(Rect rect) {
-        return this.a.getPadding(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int[] getState() {
-        return this.a.getState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final Region getTransparentRegion() {
-        return this.a.getTransparentRegion();
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isAutoMirrored() {
-        return this.a.isAutoMirrored();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isStateful() {
-        return this.a.isStateful();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void jumpToCurrentState() {
-        this.a.jumpToCurrentState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        this.a.setBounds(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean onLevelChange(int i) {
-        return this.a.setLevel(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAutoMirrored(boolean z) {
-        this.a.setAutoMirrored(z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setChangingConfigurations(int i) {
-        this.a.setChangingConfigurations(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setDither(boolean z) {
-        this.a.setDither(z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setFilterBitmap(boolean z) {
-        this.a.setFilterBitmap(z);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspot(float f, float f2) {
-        if (this.b) {
-            b(f, f2);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        super.onFocusChanged(z, i, rect);
+        nx3 nx3Var = this.h2;
+        mx3 mx3Var = nx3Var.Q;
+        if (mx3Var != null) {
+            nx3Var.w = z && ((u22) ((mnd) mx3Var).b).G;
+            if (z) {
+                return;
+            }
+            nx3Var.e();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
-        if (this.b) {
-            c(i, i2, i3, i4);
+    @Override // ex3, android.widget.TextView
+    public final void onSelectionChanged(int i, int i2) {
+        super.onSelectionChanged(i, i2);
+        nx3 nx3Var = this.h2;
+        vl9 vl9Var = nx3Var.c;
+        if (vl9Var != null) {
+            boolean z = false;
+            boolean z2 = i2 != i;
+            if (nx3Var.a() && z2) {
+                aif.b();
+                z = true;
+            }
+            if (nx3Var.n != z) {
+                nx3Var.n = z;
+                if (z) {
+                    this.f2 = vl9Var.d;
+                    vl9Var.a(R.drawable.msg_edit, true);
+                } else {
+                    vl9Var.b(this.f2, true);
+                    this.f2 = null;
+                }
+            }
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setState(int[] iArr) {
-        if (this.b) {
-            return this.a.setState(iArr);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ix3 ix3Var;
+        nx3 nx3Var = this.h2;
+        if (nx3Var.e && motionEvent.getAction() == 0) {
+            nx3Var.x();
+            if (!nx3Var.y || (ix3Var = nx3Var.d) == null) {
+                nx3Var.B(bm.D ? 0 : 2);
+            } else {
+                ix3Var.r(false);
+                nx3Var.y = false;
+                nx3Var.m(true);
+                bm.I3(this);
+            }
+            nx3Var.z();
         }
-        return false;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setTint(int i) {
-        this.a.setTint(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setTintList(ColorStateList colorStateList) {
-        this.a.setTintList(colorStateList);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setTintMode(PorterDuff.Mode mode) {
-        this.a.setTintMode(mode);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setVisible(boolean z, boolean z2) {
-        if (this.b) {
-            return d(z, z2);
+        if (motionEvent.getAction() == 0) {
+            boolean isFocused = isFocused();
+            requestFocus();
+            if (!bm.I3(this)) {
+                clearFocus();
+                requestFocus();
+            }
+            if (!isFocused) {
+                setSelection(getText().length());
+            }
         }
-        return false;
+        try {
+            return super.onTouchEvent(motionEvent);
+        } catch (Exception e) {
+            zf4.g(e, true);
+            return false;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
+    @Override // android.view.View
+    public final void scrollTo(int i, int i2) {
+        if (this.h2.w(i2)) {
+            super.scrollTo(i, i2);
+        }
     }
 }

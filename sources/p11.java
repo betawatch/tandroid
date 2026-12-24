@@ -1,33 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.DialogInterface;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class p11 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public long c;
-    public int d;
+public final /* synthetic */ class p11 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    public p11(long j, int i, int i2) {
-        this.c = j;
+    public /* synthetic */ p11(int i, byte b) {
+        this.a = b;
         this.b = i;
-        this.d = i2;
     }
 
-    public final String toString() {
-        switch (this.a) {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.b;
+        switch (b) {
             case 0:
-                StringBuilder sb = new StringBuilder("part{");
-                sb.append(this.c);
-                sb.append(", ch=");
-                sb.append(this.b);
-                sb.append(", q=");
-                return cyb.h(sb, this.d, "}");
+                ConnectionsManager.getInstance(znc.t0).cancelRequest(i, true);
+                break;
             default:
-                return super.toString();
+                wi6 D0 = wi6.D0();
+                if (i != 0) {
+                    Iterator it = D0.T.entrySet().iterator();
+                    while (it.hasNext()) {
+                        si6 si6Var = (si6) ((Map.Entry) it.next()).getValue();
+                        if (si6Var.c == i) {
+                            ConnectionsManager.getInstance(si6Var.d).cancelRequest(i, true);
+                            it.remove();
+                            si6Var.a();
+                            break;
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-    }
-
-    public /* synthetic */ p11() {
     }
 }

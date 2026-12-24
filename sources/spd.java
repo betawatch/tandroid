@@ -1,51 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class spd extends tpd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ tpd w;
+public final class spd extends k65 {
+    public final Context F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public spd(tpd tpdVar, int i, int i2) {
-        super((byte) 0);
-        this.w = tpdVar;
-        this.r = i;
-        this.s = i2;
+    public spd(eh4 eh4Var, q65 q65Var, r65 r65Var, Context context, Looper looper) {
+        super(45, eh4Var, q65Var, r65Var, context, looper);
+        this.F = context;
     }
 
-    @Override // qpd
-    public final int g() {
-        return this.w.j() + this.r + this.s;
+    @Override // rh0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        return queryLocalInterface instanceof jve ? (jve) queryLocalInterface : new jve(iBinder);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        tpf.a(i, this.s);
-        return this.w.get(i + this.r);
+    @Override // rh0
+    public final int i() {
+        return 12200000;
     }
 
-    @Override // qpd
-    public final int j() {
-        return this.w.j() + this.r;
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
     }
 
-    @Override // qpd
-    public final Object[] k() {
-        return this.w.k();
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // tpd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final tpd subList(int i, int i2) {
-        tpf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

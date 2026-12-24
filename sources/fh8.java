@@ -1,48 +1,56 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class fh8 extends c4 {
-    public static final Parcelable.Creator<fh8> CREATOR = new evd((byte) 9);
-    public boolean a;
-    public boolean b;
-    public hf1 c;
-    public boolean d;
-    public k1b e;
-    public ArrayList f;
-    public ni8 h;
-    public flc n;
-    public boolean r;
-    public String s;
-    public Bundle w;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fh8 implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String[] b;
+    public final /* synthetic */ Activity c;
+    public final /* synthetic */ cqc d;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        boolean z = this.a;
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.b;
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        hkf.k(parcel, 3, this.c, i);
-        boolean z3 = this.d;
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        hkf.k(parcel, 5, this.e, i);
-        hkf.h(parcel, 6, this.f);
-        hkf.k(parcel, 7, this.h, i);
-        hkf.k(parcel, 8, this.n, i);
-        boolean z4 = this.r;
-        hkf.q(parcel, 9, 4);
-        parcel.writeInt(z4 ? 1 : 0);
-        hkf.l(parcel, 10, this.s);
-        hkf.b(parcel, 11, this.w);
-        hkf.s(parcel, r);
+    public /* synthetic */ fh8(String[] strArr, Activity activity, cqc cqcVar, byte b) {
+        this.a = b;
+        this.b = strArr;
+        this.c = activity;
+        this.d = cqcVar;
+    }
+
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        boolean z = false;
+        cqc cqcVar = this.d;
+        Activity activity = this.c;
+        String[] strArr = this.b;
+        switch (b) {
+            case 0:
+                int length = strArr.length;
+                int i = 0;
+                while (true) {
+                    if (i < length) {
+                        if (activity.checkSelfPermission(strArr[i]) == 0) {
+                            z = true;
+                        } else {
+                            i++;
+                        }
+                    }
+                }
+                cqcVar.a(Boolean.valueOf(z));
+                break;
+            default:
+                int length2 = strArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length2) {
+                        z = true;
+                    } else if (activity.checkSelfPermission(strArr[i2]) == 0) {
+                        i2++;
+                    }
+                }
+                cqcVar.a(Boolean.valueOf(z));
+                break;
+        }
     }
 }

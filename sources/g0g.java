@@ -1,36 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class g0g extends v4g {
-    private static final g0g zzb;
-    private int zzd;
-    private btf zze;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-    static {
-        g0g g0gVar = new g0g();
-        zzb = g0gVar;
-        v4g.e(g0g.class, g0gVar);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class g0g extends AbstractList implements RandomAccess, uyf {
+    public final syf a;
+
+    public g0g(syf syfVar) {
+        this.a = syfVar;
     }
 
-    @Override // v4g
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new s6g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zzd", "zze"});
-        }
-        if (i2 == 3) {
-            return new g0g();
-        }
-        if (i2 == 4) {
-            return new vyf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // uyf
+    public final Object b(int i) {
+        return this.a.b.get(i);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        return this.a.get(i);
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        return new jvd(this);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        return new jie(this, i);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.b.size();
+    }
+
+    @Override // uyf
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override // uyf
+    public final uyf zzd() {
+        return this;
     }
 }

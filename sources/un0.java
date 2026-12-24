@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class un0 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
+public final /* synthetic */ class un0 implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ r11 c;
+
+    public /* synthetic */ un0(AtomicBoolean atomicBoolean, r11 r11Var, byte b) {
+        this.a = b;
+        this.b = atomicBoolean;
+        this.c = r11Var;
+    }
+
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        r11 r11Var = this.c;
+        AtomicBoolean atomicBoolean = this.b;
+        switch (b) {
+            case 0:
+                if (!atomicBoolean.get()) {
+                    r11Var.b();
+                    break;
+                }
+                break;
+            default:
+                if (!atomicBoolean.get() && r11Var != null) {
+                    r11Var.b();
+                    break;
+                }
+                break;
+        }
+    }
 }

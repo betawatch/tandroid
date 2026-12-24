@@ -1,54 +1,93 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class c06 extends oz5 {
-    public g58 a;
-    public boolean b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class c06 extends gpc {
+    public float f;
+    public float h;
+    public final Paint n;
+    public float r;
+    public on9 s;
+    public final /* synthetic */ k06 w;
 
-    @Override // oz5
-    public final oz5 a(Object obj) {
-        c(1, obj);
-        return this;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c06(k06 k06Var, Context context) {
+        super(k06Var, context);
+        this.w = k06Var;
+        this.n = new Paint();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x001f, code lost:
-    
-        r3 = -1;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i, Object obj) {
-        int i2;
-        Objects.requireNonNull(this.a);
-        if (i == 0) {
-            return;
-        }
-        if (this.b) {
-            g58 g58Var = this.a;
-            g58 g58Var2 = new g58();
-            g58Var2.d(g58Var.c);
-            if (g58Var.c != 0) {
-                i2 = 0;
-                while (i2 != -1) {
-                    nif.j(i2, g58Var.c);
-                    Object obj2 = g58Var.a[i2];
-                    nif.j(i2, g58Var.c);
-                    g58Var2.e(g58Var.b[i2], obj2);
-                    i2++;
-                    if (i2 >= g58Var.c) {
-                    }
-                }
-                this.a = g58Var2;
+    @Override // gpc, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        k06 k06Var = this.w;
+        k06Var.L1.setTranslationY(bm.M(64.0f) + bm.M(6.0f) + (k06Var.t1 - k06Var.r0));
+        float f = k06Var.e2 + k06Var.k2;
+        teb tebVar = k06Var.p1;
+        if (tebVar.getVisibility() != 0) {
+            this.f = f;
+            this.h = f;
+        } else {
+            float f2 = this.h;
+            if (f2 != f) {
+                this.h = f;
+                this.r = (f - this.f) * 0.10666667f;
+            } else {
+                f = f2;
             }
-            i2 = -1;
         }
-        this.b = false;
-        obj.getClass();
-        g58 g58Var3 = this.a;
-        g58Var3.e(g58Var3.b(obj) + i, obj);
+        float f3 = this.f;
+        if (f3 != f) {
+            float f4 = this.r;
+            float f5 = f3 + f4;
+            this.f = f5;
+            if (f4 > 0.0f && f5 > f) {
+                this.f = f;
+            } else if (f4 >= 0.0f || f5 >= f) {
+                invalidate();
+            } else {
+                this.f = f;
+            }
+        }
+        tebVar.setTranslationY(k06Var.t1 + this.f);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        k06 k06Var = this.w;
+        if (view != k06Var.L1) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        canvas.clipRect(0.0f, view.getY() - bm.M(4.0f), getMeasuredWidth(), view.getY() + k06Var.a2 + 1.0f);
+        canvas.drawColor(fp2.p(p0c.v0(null, p0c.X5, false), (int) (k06Var.X1 * 255.0f)));
+        int p = fp2.p(p0c.v0(null, p0c.X6, false), (int) (k06Var.X1 * 255.0f));
+        Paint paint = this.n;
+        paint.setColor(p);
+        canvas.drawRect(0.0f, view.getY() + k06Var.a2, getMeasuredWidth(), view.getY() + k06Var.a2 + 1.0f, paint);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        on9 on9Var = this.s;
+        if (on9Var != null) {
+            ((rrc) on9Var.b).b = true;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        if (view == this.w.j2 && this.s == null) {
+            this.s = new on9(view);
+        }
     }
 }

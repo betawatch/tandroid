@@ -1,49 +1,128 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import org.telegram.messenger.video.OldVideoPlayerRewinder;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class od2 extends h86 {
-    public final /* synthetic */ TLRPC.Chat x;
-    public final /* synthetic */ pd2 y;
+public final class od2 extends OldVideoPlayerRewinder {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public od2(pd2 pd2Var, Context context, TLRPC.Chat chat, TLRPC.Chat chat2) {
-        super(context, chat);
-        this.y = pd2Var;
-        this.x = chat2;
+    public /* synthetic */ od2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // h86
-    public final boolean a(boolean z, f86 f86Var) {
-        sd2 sd2Var = this.y.d;
-        if (sd2Var.T) {
-            return false;
+    @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
+    public final void onRewindCanceled() {
+        tp4 tp4Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                yd2 yd2Var = (yd2) obj;
+                yd2Var.onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+                yd2Var.gc.d(false);
+                break;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                MotionEvent obtain = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
+                Drawable[] drawableArr = PhotoViewer.f9;
+                photoViewer.i1(obtain);
+                photoViewer.A1.d(false);
+                zo8 zo8Var = photoViewer.W8;
+                if (zo8Var != null && (tp4Var = zo8Var.e) != null) {
+                    tp4Var.I.d(false);
+                    break;
+                }
+                break;
         }
-        sd2Var.T = true;
-        e(new nd2(this, f86Var, (byte) 2), new gh(this, this.x, z, (Runnable) f86Var, (byte) 11));
-        return true;
     }
 
-    @Override // h86
-    public final boolean b(boolean z, g86 g86Var) {
-        sd2 sd2Var = this.y.d;
-        if (sd2Var.S) {
-            return false;
+    @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
+    public final void onRewindStart(boolean z) {
+        tp4 tp4Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                yd2 yd2Var = (yd2) obj;
+                jsc jscVar = yd2Var.gc;
+                jscVar.n = new d65(this);
+                jscVar.c(false);
+                yd2Var.gc.b(!z);
+                yd2Var.gc.d(true);
+                yd2Var.invalidate();
+                break;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                photoViewer.A1.c(false);
+                boolean z2 = !z;
+                photoViewer.A1.b(z2);
+                photoViewer.A1.d(true);
+                photoViewer.f0.invalidate();
+                zo8 zo8Var = photoViewer.W8;
+                if (zo8Var != null && (tp4Var = zo8Var.e) != null) {
+                    jsc jscVar2 = tp4Var.I;
+                    jscVar2.c(false);
+                    jscVar2.b(z2);
+                    jscVar2.d(true);
+                    es1 es1Var = tp4Var.q;
+                    if (es1Var != null) {
+                        es1Var.invalidate();
+                    }
+                    lp4 lp4Var = tp4Var.o;
+                    if (lp4Var != null) {
+                        lp4Var.invalidate();
+                        break;
+                    }
+                }
+                break;
         }
-        sd2Var.S = true;
-        e(new nd2(this, g86Var, (byte) 2), new gh(this, this.x, z, (Runnable) g86Var, (byte) 10));
-        return true;
     }
 
-    public final void e(nd2 nd2Var, Runnable runnable) {
-        sd2 sd2Var = this.y.d;
-        if (dg2.T(sd2Var.f)) {
-            runnable.run();
-        } else {
-            sd2Var.getMessagesController().R(sd2Var.getParentActivity(), this.x.id, sd2Var, new oa2((Object) this, (Object) runnable, (byte) 4), nd2Var);
+    @Override // org.telegram.messenger.video.OldVideoPlayerRewinder
+    public final void updateRewindProgressUi(long j, float f, boolean z) {
+        tp4 tp4Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                yd2 yd2Var = (yd2) obj;
+                yd2Var.gc.e(Math.abs(j));
+                if (z) {
+                    yd2Var.T5.b0 = f;
+                    yd2Var.l4();
+                    break;
+                }
+                break;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                photoViewer.A1.e(Math.abs(j));
+                if (z) {
+                    photoViewer.q3.h(false, f);
+                    photoViewer.r3.invalidate();
+                }
+                zo8 zo8Var = photoViewer.W8;
+                if (zo8Var != null && (tp4Var = zo8Var.e) != null) {
+                    tp4Var.I.e(0L);
+                    if (z) {
+                        tp4Var.L = f;
+                        es1 es1Var = tp4Var.q;
+                        if (es1Var != null) {
+                            es1Var.invalidate();
+                        }
+                        lp4 lp4Var = tp4Var.o;
+                        if (lp4Var != null) {
+                            lp4Var.invalidate();
+                            break;
+                        }
+                    }
+                }
+                break;
         }
     }
 }

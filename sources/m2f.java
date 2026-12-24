@@ -1,70 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class m2f extends c4 {
-    public static final Parcelable.Creator<m2f> CREATOR = new s7f((byte) 4);
-    public final boolean a;
-    public final q0f b;
-
-    public m2f(boolean z, q0f q0fVar) {
-        this.a = z;
-        this.b = q0fVar;
+public abstract class m2f {
+    public static ne4 a(Context context, GoogleSignInOptions googleSignInOptions) {
+        raf.h(googleSignInOptions);
+        return new ne4(context, y50.a, googleSignInOptions, new m65(new gxf((byte) 13), Looper.getMainLooper()));
     }
 
-    public final JSONObject b() {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            if (this.a) {
-                jSONObject.put("enabled", true);
-            }
-            q0f q0fVar = this.b;
-            byte[] p = q0fVar == null ? null : q0fVar.p();
-            if (p != null) {
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
-                if (p.length == 64) {
-                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
+    public static Task b(Intent intent) {
+        l75 l75Var;
+        GoogleSignInAccount googleSignInAccount;
+        vi0 vi0Var = lnd.a;
+        Status status = Status.h;
+        if (intent == null) {
+            l75Var = new l75(null, status);
+        } else {
+            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
+            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
+            if (googleSignInAccount2 == null) {
+                if (status2 != null) {
+                    status = status2;
                 }
-                jSONObject.put("results", jSONObject2);
+                l75Var = new l75(null, status);
+            } else {
+                l75Var = new l75(googleSignInAccount2, Status.e);
             }
-            return jSONObject;
-        } catch (JSONException e) {
-            nhc.k("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
-            return null;
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof m2f)) {
-            return false;
-        }
-        m2f m2fVar = (m2f) obj;
-        return this.a == m2fVar.a && ghf.a(this.b, m2fVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return ny6.m("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        q0f q0fVar = this.b;
-        hkf.c(parcel, 2, q0fVar == null ? null : q0fVar.p());
-        hkf.s(parcel, r);
+        Status status3 = l75Var.a;
+        return (!status3.b() || (googleSignInAccount = l75Var.b) == null) ? Tasks.forException(l5e.a(status3)) : Tasks.forResult(googleSignInAccount);
     }
 }

@@ -1,29 +1,15 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class wuc extends wtc {
-    public final f6c f0;
-    public pq2 g0;
-    public boolean h0;
-
-    public wuc(Context context, f6c f6cVar) {
-        super(6, 0, f6cVar, context, false, false);
-        this.f0 = f6cVar;
-        this.c.setTextSize(14);
-        this.b.setTranslationY(-cm.O(0.33f));
-        this.c.setTranslationY(-cm.O(0.67f));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class wuc {
+    public static int a(View view) {
+        return view.getImportantForAutofill();
     }
 
-    @Override // wtc
-    public final void i(int i) {
-        pq2 pq2Var;
-        super.i(i);
-        if (!this.h0 || (pq2Var = this.g0) == null) {
-            return;
-        }
-        this.a.setImageDrawable(pq2Var);
+    public static void b(View view, int i) {
+        view.setImportantForAutofill(i);
     }
 }

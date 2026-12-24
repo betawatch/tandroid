@@ -1,25 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
+import android.util.Log;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class uqd extends c4 {
-    public static final Parcelable.Creator<uqd> CREATOR = new k97((byte) 26);
-    public final List a;
+public final class uqd extends lpd {
+    public final /* synthetic */ byte i;
 
-    public uqd(List list) {
-        list.getClass();
-        this.a = list;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uqd(on9 on9Var, String str, Object obj, byte b) {
+        super(on9Var, str, obj);
+        this.i = b;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = hkf.r(parcel, 20293);
-        hkf.h(parcel, 1, this.a);
-        hkf.s(parcel, r);
+    @Override // lpd
+    public final /* synthetic */ Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (s0g.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (s0g.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
+        }
     }
 }

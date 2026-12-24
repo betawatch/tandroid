@@ -1,18 +1,111 @@
 // default package
 
-import java.util.Arrays;
-import java.util.List;
+import android.net.Uri;
+import android.system.ErrnoException;
+import android.system.OsConstants;
+import android.text.TextUtils;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.RandomAccessFile;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class te4 {
-    public final int a;
-    public final List b;
-    public final List c;
+public final class te4 extends ah0 {
+    public RandomAccessFile a;
+    public Uri b;
+    public long c;
+    public boolean d;
 
-    public te4(int i, wa6[] wa6VarArr, bt7[] bt7VarArr) {
-        this.a = i;
-        this.b = Arrays.asList(wa6VarArr);
-        this.c = Arrays.asList(bt7VarArr);
+    @Override // x93
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                RandomAccessFile randomAccessFile = this.a;
+                if (randomAccessFile != null) {
+                    randomAccessFile.close();
+                }
+            } catch (IOException e) {
+                throw new se4(e, 2000);
+            }
+        } finally {
+            this.a = null;
+            if (this.d) {
+                this.d = false;
+                transferEnded();
+            }
+        }
+    }
+
+    @Override // x93
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    @Override // x93
+    public final long open(da3 da3Var) {
+        Uri uri = da3Var.a;
+        long j = da3Var.e;
+        this.b = uri;
+        transferInitializing(da3Var);
+        try {
+            String path = uri.getPath();
+            path.getClass();
+            RandomAccessFile randomAccessFile = new RandomAccessFile(path, "r");
+            this.a = randomAccessFile;
+            try {
+                randomAccessFile.seek(j);
+                long j2 = da3Var.f;
+                if (j2 == -1) {
+                    j2 = this.a.length() - j;
+                }
+                this.c = j2;
+                if (j2 < 0) {
+                    throw new se4(null, null, 2008);
+                }
+                this.d = true;
+                transferStarted(da3Var);
+                return this.c;
+            } catch (IOException e) {
+                throw new se4(e, 2000);
+            }
+        } catch (FileNotFoundException e2) {
+            if (TextUtils.isEmpty(uri.getQuery()) && TextUtils.isEmpty(uri.getFragment())) {
+                throw new se4(e2, ((e2.getCause() instanceof ErrnoException) && ((ErrnoException) e2.getCause()).errno == OsConstants.EACCES) ? 2006 : 2005);
+            }
+            String path2 = uri.getPath();
+            String query = uri.getQuery();
+            String fragment = uri.getFragment();
+            StringBuilder l = m0c.l("uri has query and/or fragment, which are not supported. Did you call Uri.parse() on a string containing '?' or '#'? Use Uri.fromFile(new File(path)) to avoid this. path=", path2, ",query=", query, ",fragment=");
+            l.append(fragment);
+            throw new se4(l.toString(), e2, 1004);
+        } catch (SecurityException e3) {
+            throw new se4(e3, 2006);
+        } catch (RuntimeException e4) {
+            throw new se4(e4, 2000);
+        }
+    }
+
+    @Override // p93
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        try {
+            RandomAccessFile randomAccessFile = this.a;
+            String str = spc.a;
+            int read = randomAccessFile.read(bArr, i, (int) Math.min(j, i2));
+            if (read > 0) {
+                this.c -= read;
+                bytesTransferred(read);
+            }
+            return read;
+        } catch (IOException e) {
+            throw new se4(e, 2000);
+        }
     }
 }

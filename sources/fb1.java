@@ -1,29 +1,20 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import java.util.concurrent.atomic.AtomicBoolean;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class fb1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ AtomicBoolean a;
-    public final /* synthetic */ mi6 b;
-    public final /* synthetic */ String c;
+public final class fb1 extends b4 {
+    public final /* synthetic */ gb1 n;
 
-    public fb1(AtomicBoolean atomicBoolean, mi6 mi6Var, String str) {
-        this.a = atomicBoolean;
-        this.b = mi6Var;
-        this.c = str;
+    public fb1(gb1 gb1Var) {
+        this.n = gb1Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        AtomicBoolean atomicBoolean = this.a;
-        if (atomicBoolean.get()) {
-            return;
+    @Override // b4
+    public final String i() {
+        eb1 eb1Var = (eb1) this.n.a.get();
+        if (eb1Var == null) {
+            return "Completer object has been garbage collected, future will fail soon";
         }
-        atomicBoolean.set(true);
-        this.b.setText(this.c);
+        return "tag=[" + eb1Var.a + "]";
     }
 }

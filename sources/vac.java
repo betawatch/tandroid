@@ -1,45 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vac implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fbc b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class vac extends oya {
+    public boolean U;
 
-    public /* synthetic */ vac(fbc fbcVar, byte b) {
-        this.a = b;
-        this.b = fbcVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fbc fbcVar = this.b;
-        switch (b) {
-            case 0:
-                dbc dbcVar = fbcVar.Q;
-                if (dbcVar != null) {
-                    long j = dbcVar.a;
-                    if (j > 0) {
-                        fbcVar.L = j;
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                zac zacVar = fbcVar.a;
-                if (zacVar != null) {
-                    zacVar.u0();
-                    break;
-                }
-                break;
-            default:
-                zac zacVar2 = fbcVar.a;
-                if (zacVar2 != null) {
-                    zacVar2.H();
-                    break;
-                }
-                break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        J();
+        if (getKeyboardHeight() != 0 || this.U) {
+            this.U = true;
+            setPadding(0, 0, 0, 0);
+        } else {
+            int i3 = pk7.d1().getInt("kbd_height", bm.M(200.0f));
+            this.f = i3;
+            setPadding(0, 0, 0, i3);
         }
+        super.onMeasure(i, i2);
     }
 }

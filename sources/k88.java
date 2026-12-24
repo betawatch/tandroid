@@ -1,221 +1,84 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.os.Bundle;
+import android.os.Parcelable;
+import androidx.versionedparcelable.ParcelImpl;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class k88 {
-    public final byte a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public long i;
-    public final int j;
-    public boolean k;
-    public final String l;
-    public final int m;
+public abstract class k88 {
+    public static final kf3 a = new kf3("UNDEFINED", (byte) 2);
+    public static final kf3 b = new kf3("REUSABLE_CLAIMED", (byte) 2);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public k88(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = j4;
-        this.j = i4;
-        this.l = TextUtils.isEmpty(str) ? null : str;
-        this.m = i5;
-    }
-
-    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
-            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
-            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
-            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
-        }
-        return null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0090  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x008b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static k88 c(TL_wallet.walletTransaction wallettransaction) {
-        int i;
-        long j;
-        TL_wallet.nftItem nftitem;
-        if (wallettransaction == null) {
+    public static qrc a(Bundle bundle) {
+        try {
+            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
+            if (bundle2 == null) {
+                return null;
+            }
+            bundle2.setClassLoader(k88.class.getClassLoader());
+            Parcelable parcelable = bundle2.getParcelable("a");
+            if (parcelable instanceof ParcelImpl) {
+                return ((ParcelImpl) parcelable).a;
+            }
+            throw new IllegalArgumentException("Invalid parcel");
+        } catch (RuntimeException unused) {
             return null;
         }
-        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-        if (!(walletTransactionPeer instanceof TL_wallet.walletTransactionPeerOnchainGift)) {
-            return null;
+    }
+
+    public static final void b(nz2 nz2Var, Object obj) {
+        if (!(nz2Var instanceof bs3)) {
+            nz2Var.resumeWith(obj);
+            return;
         }
-        TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction = ((TL_wallet.walletTransactionPeerOnchainGift) walletTransactionPeer).action;
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionBuy) {
-            long j2 = wallettransaction.amount;
-            int i2 = (j2 > 0 || (j2 == 0 && !wallettransaction.incoming)) ? 1 : 0;
-            long abs = Math.abs(j2);
-            if (i2 != 0 && wallettransaction.amount > 0 && (nftitem = wallettransaction.nft) != null) {
-                TL_stars.StarGift starGift = nftitem.gift;
-                if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                    i = j88.h((TL_stars.TL_starGiftUnique) starGift);
-                    if (i > 0 || i >= 10000) {
-                        j = 0;
-                    } else {
-                        abs = new BigDecimal(wallettransaction.amount).multiply(BigDecimal.valueOf(10000L)).divide(BigDecimal.valueOf(10000 - i), 0, RoundingMode.HALF_UP).longValue();
-                        j = abs - wallettransaction.amount;
+        bs3 bs3Var = (bs3) nz2Var;
+        d03 d03Var = bs3Var.d;
+        oz2 oz2Var = bs3Var.e;
+        Throwable a2 = bp9.a(obj);
+        Object hs2Var = a2 == null ? obj : new hs2(a2, false);
+        if (d03Var.e(oz2Var.getContext())) {
+            bs3Var.f = hs2Var;
+            bs3Var.c = 1;
+            d03Var.d(oz2Var.getContext(), bs3Var);
+            return;
+        }
+        v74 a3 = y3c.a();
+        if (a3.c >= 4294967296L) {
+            bs3Var.f = hs2Var;
+            bs3Var.c = 1;
+            kt ktVar = a3.e;
+            if (ktVar == null) {
+                ktVar = new kt();
+                a3.e = ktVar;
+            }
+            ktVar.addLast(bs3Var);
+            return;
+        }
+        a3.h(true);
+        try {
+            f26 f26Var = (f26) oz2Var.getContext().get(nm5.c);
+            if (f26Var == null || f26Var.isActive()) {
+                Object obj2 = bs3Var.h;
+                a03 context = oz2Var.getContext();
+                Object c = qwd.c(context, obj2);
+                vlc c2 = c != qwd.a ? ese.c(oz2Var, context, c) : null;
+                try {
+                    oz2Var.resumeWith(obj);
+                } finally {
+                    if (c2 == null || c2.S()) {
+                        qwd.a(context, c);
                     }
-                    return new k88(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749446 : 2131749438);
                 }
+            } else {
+                bs3Var.resumeWith(icf.a(f26Var.getCancellationException()));
             }
-            i = -1;
-            if (i > 0) {
+            while (a3.j()) {
             }
-            j = 0;
-            return new k88(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749446 : 2131749438);
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionChangePrice) {
-            TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = (TL_wallet.walletOnchainGiftActionChangePrice) walletOnchainGiftAction;
-            boolean hasOldPrice = walletonchaingiftactionchangeprice.hasOldPrice();
-            long j3 = wallettransaction.amount;
-            if (!hasOldPrice) {
-                return new k88(3, R.drawable.wallet_transaction_out, false, -1, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
+        } finally {
+            try {
+            } finally {
             }
-            k88 k88Var = new k88(9, R.drawable.wallet_transaction_reprice, true, 0, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
-            k88Var.i = walletonchaingiftactionchangeprice.old_price;
-            return k88Var;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionDelist) {
-            return new k88(4, R.drawable.wallet_transaction_in, true, 1, wallettransaction.amount, 0L, 0L, 0L, 0, null, 0);
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
-            TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = (TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction;
-            long j4 = wallettransaction.amount;
-            return new k88(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : walletonchaingiftactionoffercreate.amount), walletonchaingiftactionoffercreate.price, walletonchaingiftactionoffercreate.service_fee, 0L, walletonchaingiftactionoffercreate.expires_at, walletonchaingiftactionoffercreate.counterparty_address, 2131742535);
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
-            TL_wallet.walletOnchainGiftActionOfferAccept walletonchaingiftactionofferaccept = (TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction;
-            boolean z = walletonchaingiftactionofferaccept.buyer;
-            long j5 = wallettransaction.amount;
-            if (z) {
-                return new k88(0, R.drawable.wallet_transaction_swap, true, 1, -(j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price + walletonchaingiftactionofferaccept.service_fee), walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749438);
-            }
-            return new k88(2, R.drawable.wallet_transaction_swap, true, 0, j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749446);
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
-            TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = (TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction;
-            k88 d = d(6, wallettransaction, walletonchaingiftactionoffercancel.refund_amount, walletonchaingiftactionoffercancel.price, walletonchaingiftactionoffercancel.fine, walletonchaingiftactionoffercancel.counterparty_address);
-            d.k = (walletonchaingiftactionoffercancel.flags & 4) != 0;
-            return d;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
-            TL_wallet.walletOnchainGiftActionOfferDecline walletonchaingiftactionofferdecline = (TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction;
-            return d(7, wallettransaction, walletonchaingiftactionofferdecline.refund_amount, walletonchaingiftactionofferdecline.price, 0L, walletonchaingiftactionofferdecline.counterparty_address);
-        }
-        if (!(walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire)) {
-            return null;
-        }
-        TL_wallet.walletOnchainGiftActionOfferExpire walletonchaingiftactionofferexpire = (TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction;
-        return d(8, wallettransaction, walletonchaingiftactionofferexpire.refund_amount, walletonchaingiftactionofferexpire.price, 0L, walletonchaingiftactionofferexpire.counterparty_address);
-    }
-
-    public static k88 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
-        long j4 = wallettransaction.amount;
-        return new k88(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742535);
-    }
-
-    public static SpannableStringBuilder f(int i, long j) {
-        return fhb.j1(true, on6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
-    }
-
-    public final CharSequence b() {
-        byte b = this.a;
-        long j = this.e;
-        long j2 = this.f;
-        switch (b) {
-            case 0:
-                if (j2 == 0) {
-                    j2 = Math.abs(j);
-                }
-                return f(2131742576, j2);
-            case 1:
-                if (j != 0) {
-                    j2 = Math.abs(j);
-                }
-                return f(2131742565, j2);
-            case 2:
-                return f(2131742575, Math.abs(j));
-            case 3:
-                return j2 != 0 ? f(2131742569, j2) : on6.M0(2131742570, null);
-            case 4:
-                return on6.M0(2131742568, null);
-            case 5:
-                return on6.M0(2131742571, null);
-            case 6:
-                return on6.M0(2131742574, null);
-            case 7:
-                return on6.M0(2131742573, null);
-            case 8:
-                return on6.M0(2131742572, null);
-            case 9:
-                return f(2131742567, j2);
-            default:
-                return "";
-        }
-    }
-
-    public final String e() {
-        switch (this.a) {
-            case 0:
-                return on6.M0(2131742562, null);
-            case 1:
-                return on6.M0(2131742559, null);
-            case 2:
-                return on6.M0(2131742564, null);
-            case 3:
-                return on6.M0(2131742561, null);
-            case 4:
-                return on6.M0(2131742560, null);
-            case 5:
-                return on6.M0(2131742571, null);
-            case 6:
-                return on6.M0(2131742574, null);
-            case 7:
-                return on6.M0(2131742573, null);
-            case 8:
-                return on6.M0(2131742572, null);
-            case 9:
-                return on6.M0(2131742563, null);
-            default:
-                return "";
         }
     }
 }

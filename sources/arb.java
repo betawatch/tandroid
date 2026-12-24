@@ -1,113 +1,246 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class arb extends jz0 implements r18 {
-    public final int k1;
-    public ArrayList l1;
-    public final TLRPC.InputPeer m1;
-    public final bn9 n1;
-    public final zqb o1;
-    public final TextView p1;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class arb implements za4 {
+    public final frb a;
+    public final is4 b;
+    public final ArrayList c;
+    public wec f;
+    public bb4 g;
+    public hw5 h;
+    public int i;
+    public byte j;
+    public long[] k;
+    public long l;
+    public byte[] e = spc.b;
+    public final m88 d = new m88();
 
-    public arb(Context context, final int i, boolean z, TLRPC.InputPeer inputPeer, final yvc yvcVar, final f6c f6cVar) {
-        super(1, f6cVar, context, false);
-        D();
-        ep7.s1(i).O1().T();
-        this.k1 = i;
-        this.l1 = ep7.s1(i).O1().T;
-        this.m1 = inputPeer;
-        this.b = new xqb(this, context, f6cVar);
-        bn9 bn9Var = new bn9(context, f6cVar);
-        this.n1 = bn9Var;
-        int i2 = this.v0;
-        bn9Var.setPadding(i2, 0, i2, 0);
-        zqb zqbVar = new zqb(this);
-        this.o1 = zqbVar;
-        bn9Var.setAdapter(zqbVar);
-        bn9Var.setLayoutManager(new ug6());
-        this.b.addView(bn9Var, zdf.e(-1, -1, v18.D1));
-        bn9Var.setOnItemClickListener(new pm9() { // from class: wqb
-            @Override // pm9
-            public final void d(int i3, View view) {
-                if (i3 <= 1) {
-                    return;
-                }
-                arb arbVar = arb.this;
-                TLRPC.InputPeer inputPeer2 = (TLRPC.InputPeer) arbVar.l1.get(i3 - 2);
-                long j = inputPeer2.channel_id;
-                yvc yvcVar2 = yvcVar;
-                if (j == 0 && inputPeer2.chat_id == 0) {
-                    yvcVar2.a(inputPeer2);
-                    arbVar.dismiss();
-                    return;
-                }
-                Context context2 = arbVar.getContext();
-                f6c f6cVar2 = f6cVar;
-                ee eeVar = new ee(3, f6cVar2, context2);
-                eeVar.r(200L);
-                ep7.s1(i).O1().j(gl3.m(inputPeer2), new a08((Object) eeVar, (Object) yvcVar2, (Object) inputPeer2, (byte) 13), true, f6cVar2);
-                arbVar.dismiss();
-            }
-        });
-        bn9Var.setOnScrollListener(new yqb(this));
-        TextView textView = new TextView(getContext());
-        this.p1 = textView;
-        m7c.X(textView, j6c.A6, f6cVar);
-        textView.setTextSize(1, 20.0f);
-        textView.setPadding(cm.M(22.0f) + this.v0, cm.M(2.0f), cm.M(22.0f) + this.v0, cm.M(14.0f));
-        m7c.h(j6c.b5, f6cVar, textView);
-        textView.setTypeface(cm.o());
-        textView.setText(on6.M0(z ? 2131744038 : 2131744039, null));
-        this.b.addView(textView, zdf.c(-2.0f, -1));
+    public arb(frb frbVar, is4 is4Var) {
+        is4 is4Var2;
+        this.a = frbVar;
+        if (is4Var != null) {
+            hs4 a = is4Var.a();
+            a.s = yn7.n("application/x-media3-cues");
+            a.k = is4Var.t;
+            a.T = frbVar.o();
+            is4Var2 = new is4(a);
+        } else {
+            is4Var2 = null;
+        }
+        this.b = is4Var2;
+        this.c = new ArrayList();
+        this.j = (byte) 0;
+        this.k = spc.c;
+        this.l = -9223372036854775807L;
     }
 
-    @Override // r18
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v18.f3) {
-            this.l1 = ep7.s1(this.k1).O1().T;
-            this.o1.f();
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0078, code lost:
+    
+        if (r19.i != r13) goto L32;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x007d, code lost:
+    
+        if (r1 == (-1)) goto L71;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x007f, code lost:
+    
+        r3 = r19.l;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x0083, code lost:
+    
+        if (r3 == (-9223372036854775807L)) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x0085, code lost:
+    
+        r1 = new erb(r3, true);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x008d, code lost:
+    
+        r17 = r1;
+        r1 = new java.util.concurrent.atomic.AtomicLong(-9223372036854775807L);
+        r19.a.n(r19.e, 0, r19.i, r17, new n2a(r19, r1, (byte) 10));
+        java.util.Collections.sort(r8);
+        r19.k = new long[r8.size()];
+        r3 = r21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x00ba, code lost:
+    
+        if (r3 >= r8.size()) goto L75;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x00bc, code lost:
+    
+        r19.k[r3] = ((zqb) r8.get(r3)).a;
+        r3 = r3 + 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x00d1, code lost:
+    
+        if (r1.get() == (-9223372036854775807L)) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x00d3, code lost:
+    
+        r3 = r19.f;
+        r3.getClass();
+        r3.d(r1.get());
+        r3 = r19.h;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x00e1, code lost:
+    
+        if (r3 == null) goto L46;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x00e3, code lost:
+    
+        r3.c = r1.get();
+        r1 = r19.g;
+        r1.getClass();
+        r1.u0(r19.h);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x00f3, code lost:
+    
+        r19.e = spc.b;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x00f7, code lost:
+    
+        r19.j = 4;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x008b, code lost:
+    
+        r1 = erb.c;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:69:0x00fa, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x0101, code lost:
+    
+        throw p88.a("SubtitleParser failed.", r0);
+     */
+    @Override // za4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(ab4 ab4Var, b31 b31Var) {
+        int i;
+        byte b = this.j;
+        uaf.p((b == 0 || b == 5) ? false : true);
+        byte b2 = this.j;
+        if (b2 == 1) {
+            int b3 = ((sd3) ab4Var).c != -1 ? o4f.b(((sd3) ab4Var).c) : 1024;
+            if (b3 > this.e.length) {
+                this.e = new byte[b3];
+            }
+            this.i = 0;
+            this.j = (byte) 2;
+            b2 = 2;
+        }
+        ArrayList arrayList = this.c;
+        if (b2 == 2) {
+            byte[] bArr = this.e;
+            if (bArr.length == this.i) {
+                bArr = Arrays.copyOf(bArr, bArr.length + 1024);
+                this.e = bArr;
+            }
+            int i2 = this.i;
+            sd3 sd3Var = (sd3) ab4Var;
+            int read = sd3Var.read(bArr, i2, bArr.length - i2);
+            if (read != -1) {
+                this.i += read;
+            }
+            long j = sd3Var.c;
+            if (j != -1) {
+                i = 0;
+            } else {
+                i = 0;
+            }
+        } else {
+            i = 0;
+        }
+        if (this.j == 3) {
+            if (((sd3) ab4Var).l(((sd3) ab4Var).c != -1 ? o4f.b(((sd3) ab4Var).c) : 1024) == -1) {
+                long j2 = this.l;
+                for (int f = j2 == -9223372036854775807L ? i : spc.f(this.k, j2, true); f < arrayList.size(); f++) {
+                    g((zqb) arrayList.get(f));
+                }
+                this.j = (byte) 4;
+            }
+        }
+        if (this.j == 4) {
+            return -1;
+        }
+        return i;
+    }
+
+    @Override // za4
+    public final boolean c(ab4 ab4Var) {
+        return true;
+    }
+
+    @Override // za4
+    public final void d(long j, long j2) {
+        byte b = this.j;
+        byte b2 = 1;
+        uaf.p((b == 0 || b == 5) ? false : true);
+        this.l = j2;
+        byte b3 = this.j;
+        if (b3 == 2) {
+            this.j = (byte) 1;
+        } else {
+            b2 = b3;
+        }
+        if (b2 == 4) {
+            this.j = (byte) 3;
         }
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v18.f(this.k1).b(this, v18.f3);
+    @Override // za4
+    public final List e() {
+        jv5 jv5Var = lv5.b;
+        return gk9.e;
     }
 
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v18.f(this.k1).n(this, v18.f3);
-    }
-
-    public final float x0() {
-        int U;
-        float measuredHeight = this.b.getMeasuredHeight();
-        int i = 0;
-        while (true) {
-            bn9 bn9Var = this.n1;
-            if (i >= bn9Var.getChildCount()) {
-                return measuredHeight;
-            }
-            View childAt = bn9Var.getChildAt(i);
-            if (childAt != null && (U = RecyclerView.U(childAt)) != -1 && U > 0) {
-                measuredHeight = Math.min(cm.U1(measuredHeight, childAt.getY(), childAt.getAlpha()), measuredHeight);
-            }
-            i++;
+    @Override // za4
+    public final void f(bb4 bb4Var) {
+        uaf.p(this.j == 0);
+        this.g = bb4Var;
+        wec r0 = bb4Var.r0(0, 3);
+        this.f = r0;
+        is4 is4Var = this.b;
+        if (is4Var != null) {
+            r0.g(is4Var);
+            bb4Var.j0();
+            hw5 hw5Var = new hw5(-9223372036854775807L, new long[]{0}, new long[]{0});
+            this.h = hw5Var;
+            bb4Var.u0(hw5Var);
         }
+        this.j = (byte) 1;
     }
 
-    @Override // jz0
-    public final boolean z() {
-        return x0() > ((float) ((int) (((float) cm.q.y) * 0.5f)));
+    public final void g(zqb zqbVar) {
+        this.f.getClass();
+        byte[] bArr = zqbVar.b;
+        int length = bArr.length;
+        int length2 = bArr.length;
+        m88 m88Var = this.d;
+        m88Var.L(length2, bArr);
+        this.f.e(length, m88Var);
+        this.f.a(zqbVar.a, 1, length, 0, null);
+    }
+
+    @Override // za4
+    public final void release() {
+        if (this.j == 5) {
+            return;
+        }
+        this.a.reset();
+        this.j = (byte) 5;
+    }
+
+    @Override // za4
+    public final za4 a() {
+        return this;
     }
 }

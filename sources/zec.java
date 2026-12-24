@@ -1,39 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum zec extends lfc {
-    public zec() {
-        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+public final class zec {
+    public static final zec d = new zec(new u02());
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+
+    static {
+        String str = spc.a;
+        e = "1";
+        f = "2";
+        g = "3";
     }
 
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        char d = qm1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
+    public zec(u02 u02Var) {
+        this.a = u02Var.a;
+        this.b = u02Var.b;
+        this.c = u02Var.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (d == '\"') {
-            vccVar.m(this);
-            vccVar.c = lfc.D0;
-            return;
+        if (obj != null && zec.class == obj.getClass()) {
+            zec zecVar = (zec) obj;
+            if (this.a == zecVar.a && this.b == zecVar.b && this.c == zecVar.c) {
+                return true;
+            }
         }
-        if (d == '\'') {
-            vccVar.m(this);
-            vccVar.c = lfc.E0;
-            return;
-        }
-        gdc gdcVar = lfc.a;
-        if (d == '>') {
-            vccVar.j();
-            vccVar.c = gdcVar;
-        } else if (d != 65535) {
-            vccVar.m(this);
-            vccVar.c = lfc.G0;
-        } else {
-            vccVar.l(this);
-            vccVar.j();
-            vccVar.c = gdcVar;
-        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((((this.a + 31) * 31) + (this.b ? 1 : 0)) * 31) + (this.c ? 1 : 0);
     }
 }

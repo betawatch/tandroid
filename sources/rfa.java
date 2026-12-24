@@ -1,42 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class rfa {
-    public final ufa a;
-    public final ufa b;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-    public rfa(ufa ufaVar, ufa ufaVar2) {
-        this.a = ufaVar;
-        this.b = ufaVar2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class rfa extends oya {
+    public int U;
+    public final /* synthetic */ xfa V;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rfa(xfa xfaVar, Context context) {
+        super(context, null);
+        this.V = xfaVar;
+        this.U = -1;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+    @Override // oya
+    public final boolean H() {
+        return false;
+    }
+
+    @Override // oya
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // oya
+    public final void M() {
+        this.V.j1.invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view == this.M) {
             return true;
         }
-        if (obj == null || rfa.class != obj.getClass()) {
-            return false;
-        }
-        rfa rfaVar = (rfa) obj;
-        return this.a.equals(rfaVar.a) && this.b.equals(rfaVar.b);
+        return super.drawChild(canvas, view, j);
     }
 
-    public final int hashCode() {
-        return this.b.hashCode() + (this.a.hashCode() * 31);
+    @Override // oya, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        xfa xfaVar = this.V;
+        LinearLayout linearLayout = xfaVar.Z1;
+        linearLayout.setTranslationY(((i4 - i2) - linearLayout.getMeasuredHeight()) / 2.0f);
+        ub2 ub2Var = xfaVar.b2;
+        ub2Var.g0(ub2Var.getY() + linearLayout.getY(), getBackgroundSizeY());
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("[");
-        ufa ufaVar = this.a;
-        sb.append(ufaVar);
-        ufa ufaVar2 = this.b;
-        if (ufaVar.equals(ufaVar2)) {
-            str = "";
-        } else {
-            str = ", " + ufaVar2;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.U != -1) {
+            super.onMeasure(i, i2);
+            int measuredHeight = getMeasuredHeight();
+            int i3 = this.U;
+            if (measuredHeight < i3) {
+                i2 = View.MeasureSpec.makeMeasureSpec(Math.max(i3, getMeasuredHeight()), TLObject.FLAG_31);
+            }
         }
-        return y40.k(sb, str, "]");
+        super.onMeasure(i, i2);
+        int i4 = this.U;
+        if (i4 == -1) {
+            this.U = Math.max(i4, getMeasuredHeight());
+        }
     }
 }

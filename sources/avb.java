@@ -1,37 +1,48 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.UnsupportedCharsetException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class avb {
-    public static final Charset a = Charset.defaultCharset();
-    public static final Charset b;
-    public static final Charset c;
-    public static final boolean d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class avb {
+    public final /* synthetic */ byte a;
 
-    static {
-        Charset charset;
-        Charset charset2;
-        Charset charset3 = null;
-        try {
-            charset = Charset.forName("SJIS");
-        } catch (UnsupportedCharsetException unused) {
-            charset = null;
+    public /* synthetic */ avb(byte b) {
+        this.a = b;
+    }
+
+    public final int a(hvb hvbVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return TLObject.FLAG_31;
+            case 1:
+                return 0;
+            case 2:
+                return i;
         }
-        b = charset;
-        try {
-            charset2 = Charset.forName("GB2312");
-        } catch (UnsupportedCharsetException unused2) {
-            charset2 = null;
+    }
+
+    public final int b(hvb hvbVar, int i) {
+        switch (this.a) {
+            case 0:
+                return TLObject.FLAG_31;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
         }
-        c = charset2;
-        try {
-            charset3 = Charset.forName("EUC_JP");
-        } catch (UnsupportedCharsetException unused3) {
+    }
+
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
         }
-        Charset charset4 = b;
-        d = (charset4 != null && charset4.equals(a)) || (charset3 != null && charset3.equals(a));
     }
 }

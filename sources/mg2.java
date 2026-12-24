@@ -1,90 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.text.Editable;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class mg2 extends gn9 {
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ ng2 d;
+public final class mg2 implements o22 {
+    public final /* synthetic */ u22 a;
+    public final /* synthetic */ TL_stories.TL_premium_boostsStatus b;
+    public final /* synthetic */ k0c c;
+    public final /* synthetic */ d65 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ ji1 f;
+    public final /* synthetic */ fj1 h;
 
-    public mg2(ng2 ng2Var, Context context) {
-        this.d = ng2Var;
-        this.c = context;
+    public mg2(u22 u22Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, k0c k0cVar, d65 d65Var, long j, ji1 ji1Var, fj1 fj1Var) {
+        this.a = u22Var;
+        this.b = tL_premium_boostsStatus;
+        this.c = k0cVar;
+        this.d = d65Var;
+        this.e = j;
+        this.f = ji1Var;
+        this.h = fj1Var;
     }
 
-    @Override // gn9
-    public final int b() {
-        ng2 ng2Var = this.d;
-        return (!ng2Var.d.isEmpty() ? ng2Var.n.size() + 1 : 0) + 2;
-    }
-
-    @Override // gn9
-    public final int d(int i) {
-        if (i == 0) {
-            return 3;
-        }
-        if (i == 1) {
-            return 0;
-        }
-        return i == 2 ? 1 : 2;
-    }
-
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        int i2;
-        View view = co9Var.a;
-        int d = d(i);
-        ng2 ng2Var = this.d;
-        if (d != 0) {
-            if (d == 1) {
-                ((qq5) view).setText(on6.M0(2131747428, null));
-                return;
-            } else {
-                if (d == 2) {
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) ng2Var.n.get(i - 3);
-                    boolean contains = ng2Var.d.contains(tL_availableReaction.reaction);
-                    i2 = ((e) ng2Var).currentAccount;
-                    ((rc0) view).a(tL_availableReaction, contains, i2);
-                    return;
-                }
+    @Override // o22
+    public final void E0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        u22 u22Var = this.a;
+        try {
+            HashMap<Object, Object> selectedPhotos = u22Var.p1.getSelectedPhotos();
+            if (selectedPhotos.isEmpty()) {
                 return;
             }
-        }
-        r3c r3cVar = (r3c) view;
-        m7c.X(r3cVar.getTextView(), j6c.v6, null);
-        int i3 = ng2Var.s;
-        if (i3 == 1) {
-            r3cVar.setText(on6.M0(2131751106, null));
-        } else if (i3 == 0) {
-            r3cVar.setText(on6.M0(2131751118, null));
-        } else if (i3 == 2) {
-            r3cVar.setText(on6.M0(2131751388, null));
+            xv6 xv6Var = (xv6) selectedPhotos.values().iterator().next();
+            String str = xv6Var.h;
+            if (str == null) {
+                str = xv6Var.I;
+            }
+            if (str != null) {
+                File file = new File(uf4.B(4), Utilities.b.nextInt() + ".jpg");
+                Point f1 = bm.f1();
+                Bitmap H = fu5.H(str, null, (float) f1.x, (float) f1.y, true);
+                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
+                lg2 lg2Var = new lg2(new lad(file, file, ""), H, false, (byte) 0);
+                lg2Var.X1 = this.b;
+                lg2Var.a.a = this.c;
+                lg2Var.r1 = this.d;
+                lg2Var.H1 = false;
+                lg2Var.G1 = false;
+                lg2Var.p1 = 0.2f;
+                lg2Var.i1(this.e);
+                lg2Var.K1 = new kg2(u22Var, this.f, (byte) 0);
+                kh0 kh0Var = new kh0();
+                kh0Var.a = true;
+                kh0Var.e = true;
+                this.h.showAsSheet(lg2Var, kh0Var);
+                u22Var.dismiss();
+            }
+        } catch (Throwable th) {
+            zf4.g(th, true);
         }
     }
 
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        Context context = this.c;
-        if (i == 0) {
-            return new lm9(new r3c(context));
-        }
-        if (i == 1) {
-            return new lm9(new qq5(context, 23));
-        }
-        if (i != 3) {
-            return new lm9(new rc0(context, false, false));
-        }
-        FrameLayout frameLayout = new FrameLayout(context);
-        ng2 ng2Var = this.d;
-        cm.E2(ng2Var.r);
-        frameLayout.addView(ng2Var.r);
-        frameLayout.setLayoutParams(new on9(-1, -2));
-        return new lm9(frameLayout);
+    @Override // o22
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // o22
+    public final boolean I0() {
+        System.currentTimeMillis();
+        return true;
+    }
+
+    @Override // o22
+    public final void j0(Object obj) {
+        lg2 lg2Var = new lg2(obj, null, true, (byte) 1);
+        lg2Var.X1 = this.b;
+        lg2Var.a.a = this.c;
+        lg2Var.r1 = this.d;
+        lg2Var.i1(this.e);
+        lg2Var.K1 = new kg2(this.a, this.f, (byte) 1);
+        kh0 kh0Var = new kh0();
+        kh0Var.a = true;
+        kh0Var.e = true;
+        this.h.showAsSheet(lg2Var, kh0Var);
+    }
+
+    @Override // o22
+    public final void s(p1 p1Var) {
+        p1Var.run();
+    }
+
+    @Override // o22
+    public final void Q() {
+    }
+
+    @Override // o22
+    public final void T() {
+    }
+
+    @Override // o22
+    public final void u0(TLRPC.User user) {
+    }
+
+    @Override // o22
+    public final void m0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

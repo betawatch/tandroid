@@ -1,352 +1,413 @@
 // default package
 
+import android.hardware.Camera;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.io.File;
+import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.BitSet;
 import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraInfo;
+import org.telegram.messenger.camera.CameraSession;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class vx6 implements a16 {
-    public static final Pattern j = Pattern.compile("^[!\"#\\$%&'\\(\\)\\*\\+,\\-\\./:;<=>\\?@\\[\\\\\\]\\^_`\\{\\|\\}~\\p{Pc}\\p{Pd}\\p{Pe}\\p{Pf}\\p{Pi}\\p{Po}\\p{Ps}]");
-    public static final Pattern k = Pattern.compile("^ *(?:\n *)?");
-    public static final Pattern l = Pattern.compile("^[\\p{Zs}\t\r\n\f]");
-    public static final Pattern m = Pattern.compile("^[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]");
-    public static final Pattern n = Pattern.compile("\\s+");
-    public final bb4 a;
-    public final BitSet b;
-    public final HashMap c;
-    public final HashMap d;
-    public bv6 e;
-    public String f;
-    public int g;
-    public yj3 h;
-    public z01 i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vx6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public vx6(bb4 bb4Var, ArrayList arrayList, ArrayList arrayList2) {
-        c8b c8bVar;
-        this.a = bb4Var;
-        HashMap hashMap = new HashMap(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            d16 d16Var = (d16) obj;
-            char c = d16Var.c();
-            List list = (List) hashMap.get(Character.valueOf(c));
-            if (list == null) {
-                list = new ArrayList(1);
-                hashMap.put(Character.valueOf(c), list);
-            }
-            list.add(d16Var);
-        }
-        this.c = hashMap;
-        HashMap hashMap2 = new HashMap();
-        int size2 = arrayList2.size();
-        while (i < size2) {
-            Object obj2 = arrayList2.get(i);
-            i++;
-            zj3 zj3Var = (zj3) obj2;
-            char e = zj3Var.e();
-            char b = zj3Var.b();
-            if (e == b) {
-                zj3 zj3Var2 = (zj3) hashMap2.get(Character.valueOf(e));
-                if (zj3Var2 == null || zj3Var2.e() != zj3Var2.b()) {
-                    b(e, zj3Var, hashMap2);
-                } else {
-                    if (zj3Var2 instanceof c8b) {
-                        c8bVar = (c8b) zj3Var2;
-                    } else {
-                        c8b c8bVar2 = new c8b(e);
-                        c8bVar2.f(zj3Var2);
-                        c8bVar = c8bVar2;
-                    }
-                    c8bVar.f(zj3Var);
-                    hashMap2.put(Character.valueOf(e), c8bVar);
-                }
-            } else {
-                b(e, zj3Var, hashMap2);
-                b(b, zj3Var, hashMap2);
-            }
-        }
-        this.d = hashMap2;
-        Set keySet = this.c.keySet();
-        Set keySet2 = hashMap2.keySet();
-        BitSet bitSet = new BitSet();
-        Iterator it = keySet.iterator();
-        while (it.hasNext()) {
-            bitSet.set(((Character) it.next()).charValue());
-        }
-        Iterator it2 = keySet2.iterator();
-        while (it2.hasNext()) {
-            bitSet.set(((Character) it2.next()).charValue());
-        }
-        this.b = bitSet;
+    public /* synthetic */ vx6(yx2 yx2Var, HashMap hashMap, HashMap hashMap2, boolean z, HashMap hashMap3, ArrayList arrayList, HashMap hashMap4, boolean[] zArr) {
+        this.a = (byte) 2;
+        this.c = yx2Var;
+        this.e = hashMap;
+        this.f = hashMap2;
+        this.b = z;
+        this.h = hashMap3;
+        this.d = arrayList;
+        this.n = hashMap4;
+        this.r = zArr;
     }
 
-    public static void b(char c, zj3 zj3Var, HashMap hashMap) {
-        if (((zj3) hashMap.put(Character.valueOf(c), zj3Var)) == null) {
-            return;
-        }
-        throw new IllegalArgumentException("Delimiter processor conflict with delimiter char '" + c + "'");
-    }
-
-    @Override // a16
-    public final void a(String str, bv6 bv6Var) {
-        bv6 z2cVar;
+    /* JADX WARN: Type inference failed for: r2v30 */
+    /* JADX WARN: Type inference failed for: r2v31, types: [java.util.ArrayList, kp6] */
+    /* JADX WARN: Type inference failed for: r2v45 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String str;
         boolean z;
-        boolean z2;
-        d22 d22Var;
-        this.f = str.trim();
-        this.g = 0;
-        this.h = null;
-        this.i = null;
-        this.e = bv6Var;
-        while (true) {
-            char d = d();
-            if (d == 0) {
-                z2cVar = null;
-            } else {
-                List list = (List) this.c.get(Character.valueOf(d));
-                if (list != null) {
-                    int i = this.g;
-                    Iterator it = list.iterator();
-                    z2cVar = null;
-                    while (true) {
-                        if (!it.hasNext()) {
-                            break;
-                        }
-                        d16 d16Var = (d16) it.next();
-                        d16Var.a = this;
-                        d16Var.b = this.e;
-                        d16Var.c = this.f;
-                        d16Var.d = this.g;
-                        bv6 b = d16Var.b();
-                        this.g = d16Var.d;
-                        if (b != null) {
-                            z2cVar = b;
-                            break;
-                        } else {
-                            this.g = i;
-                            z2cVar = b;
-                        }
-                    }
-                } else {
-                    zj3 zj3Var = (zj3) this.d.get(Character.valueOf(d));
-                    int i2 = this.g;
-                    if (zj3Var != null) {
-                        int i3 = 0;
-                        while (d() == d) {
-                            i3++;
-                            this.g++;
-                        }
-                        if (i3 < zj3Var.c()) {
-                            this.g = i2;
-                            d22Var = null;
-                        } else {
-                            String substring = i2 == 0 ? "\n" : this.f.substring(i2 - 1, i2);
-                            char d2 = d();
-                            String valueOf = d2 != 0 ? String.valueOf(d2) : "\n";
-                            Pattern pattern = j;
-                            boolean matches = pattern.matcher(substring).matches();
-                            Pattern pattern2 = l;
-                            boolean matches2 = pattern2.matcher(substring).matches();
-                            boolean matches3 = pattern.matcher(valueOf).matches();
-                            boolean matches4 = pattern2.matcher(valueOf).matches();
-                            boolean z3 = !matches4 && (!matches3 || matches2 || matches);
-                            boolean z4 = !matches2 && (!matches || matches4 || matches3);
-                            if (d == '_') {
-                                z2 = z3 && (!z4 || matches);
-                                z = z4 && (!z3 || matches3);
-                            } else {
-                                boolean z5 = z3 && d == zj3Var.e();
-                                z = z4 && d == zj3Var.b();
-                                z2 = z5;
-                            }
-                            this.g = i2;
-                            d22Var = new d22(i3, z2, z);
-                        }
-                        if (d22Var != null) {
-                            int i4 = d22Var.a;
-                            int i5 = i2 + i4;
-                            this.g = i5;
-                            z2c z2cVar2 = new z2c(this.f.substring(i2, i5));
-                            boolean z6 = d22Var.c;
-                            boolean z7 = d22Var.b;
-                            yj3 yj3Var = this.h;
-                            yj3 yj3Var2 = new yj3(z2cVar2, d, z6, z7, yj3Var);
-                            this.h = yj3Var2;
-                            yj3Var2.g = i4;
-                            yj3Var2.h = i4;
-                            if (yj3Var != null) {
-                                yj3Var.f = yj3Var2;
-                            }
-                            z2cVar = z2cVar2;
-                        }
-                        z2cVar = null;
-                    } else {
-                        int length = this.f.length();
-                        while (true) {
-                            int i6 = this.g;
-                            if (i6 == length) {
-                                break;
-                            }
-                            if (this.b.get(this.f.charAt(i6))) {
-                                break;
-                            } else {
-                                this.g++;
-                            }
-                        }
-                        int i7 = this.g;
-                        if (i2 != i7) {
-                            z2cVar = new z2c(this.f.substring(i2, i7));
-                        }
-                        z2cVar = null;
-                    }
-                }
-                if (z2cVar == null) {
-                    this.g++;
-                    z2cVar = new z2c(String.valueOf(d));
-                }
-            }
-            if (z2cVar == null) {
-                break;
-            } else {
-                bv6Var.b(z2cVar);
-            }
-        }
-        e(null);
-        bv6 bv6Var2 = (bv6) bv6Var.c;
-        bv6 bv6Var3 = (bv6) bv6Var.d;
-        if (bv6Var2 == bv6Var3) {
-            return;
-        }
-        qbf.b(bv6Var2, bv6Var3);
-    }
-
-    public final String c(Pattern pattern) {
-        if (this.g >= this.f.length()) {
-            return null;
-        }
-        Matcher matcher = pattern.matcher(this.f);
-        matcher.region(this.g, this.f.length());
-        if (!matcher.find()) {
-            return null;
-        }
-        this.g = matcher.end();
-        return matcher.group();
-    }
-
-    public final char d() {
-        if (this.g < this.f.length()) {
-            return this.f.charAt(this.g);
-        }
-        return (char) 0;
-    }
-
-    public final void e(yj3 yj3Var) {
-        boolean z;
-        bv6 bv6Var;
-        HashMap hashMap = new HashMap();
-        yj3 yj3Var2 = this.h;
-        while (yj3Var2 != null) {
-            yj3 yj3Var3 = yj3Var2.e;
-            if (yj3Var3 == yj3Var) {
-                break;
-            } else {
-                yj3Var2 = yj3Var3;
-            }
-        }
-        while (yj3Var2 != null) {
-            z2c z2cVar = yj3Var2.a;
-            char c = yj3Var2.b;
-            zj3 zj3Var = (zj3) this.d.get(Character.valueOf(c));
-            if (!yj3Var2.d || zj3Var == null) {
-                yj3Var2 = yj3Var2.f;
-            } else {
-                char e = zj3Var.e();
-                yj3 yj3Var4 = yj3Var2;
+        ?? r2;
+        String str2;
+        String str3;
+        ArrayList arrayList;
+        switch (this.a) {
+            case 0:
+                uz6 uz6Var = (uz6) this.c;
+                ArrayList arrayList2 = (ArrayList) this.d;
+                boolean z2 = this.b;
+                ArrayList arrayList3 = (ArrayList) this.e;
+                ArrayList arrayList4 = (ArrayList) this.f;
+                ArrayList arrayList5 = (ArrayList) this.h;
+                kp6 kp6Var = (kp6) this.n;
+                kp6 kp6Var2 = (kp6) this.r;
+                uz6Var.getMessagesController().m4(arrayList2, z2);
+                uz6Var.getMessagesController().f4(arrayList3, z2);
+                int size = arrayList4.size();
                 int i = 0;
-                boolean z2 = false;
-                while (true) {
-                    yj3Var4 = yj3Var4.e;
-                    if (yj3Var4 == null || yj3Var4 == yj3Var || yj3Var4 == hashMap.get(Character.valueOf(c))) {
+                int i2 = 0;
+                while (i < size) {
+                    TLRPC.Message message = (TLRPC.Message) arrayList4.get(i);
+                    if ((fc7.r1(message) instanceof TLRPC.TL_messageMediaDocument) || (fc7.r1(message) instanceof TLRPC.TL_messageMediaPhoto)) {
+                        i2++;
+                    }
+                    int i3 = i2;
+                    arrayList5.add(new fc7(uz6Var.currentAccount, message, kp6Var, kp6Var2, false, i3 < 30));
+                    i++;
+                    i2 = i3;
+                }
+                bm.g3(new gy6(uz6Var, arrayList5, (byte) 0));
+                break;
+            case 1:
+                ((CameraController) this.c).lambda$recordVideo$14((Camera) this.d, (CameraSession) this.e, this.b, (File) this.f, (CameraInfo) this.h, (CameraController.VideoTakeCallback) this.n, (Runnable) this.r);
+                break;
+            case 2:
+                yx2 yx2Var = (yx2) this.c;
+                HashMap hashMap = (HashMap) this.e;
+                HashMap hashMap2 = (HashMap) this.f;
+                boolean z3 = this.b;
+                HashMap hashMap3 = (HashMap) this.h;
+                ArrayList arrayList6 = (ArrayList) this.d;
+                HashMap hashMap4 = (HashMap) this.n;
+                boolean[] zArr = (boolean[]) this.r;
+                yx2Var.a0 = hashMap;
+                yx2Var.Z = hashMap2;
+                yx2Var.e = false;
+                yx2Var.r = true;
+                if (z3) {
+                    yx2Var.h = true;
+                }
+                if (!yx2Var.x.isEmpty() && yx2Var.h) {
+                    yx2Var.c(yx2Var.x, null, null, null);
+                    yx2Var.x.clear();
+                }
+                bm.g3(new mx2(yx2Var, hashMap3, arrayList6, hashMap4, (byte) 3));
+                if (zArr[0]) {
+                    Utilities.e.c(new ex2(yx2Var, (byte) 8), 300000L);
+                    break;
+                }
+                break;
+            case 3:
+                boolean z4 = this.b;
+                l61 l61Var = (l61) this.c;
+                c cVar = (c) this.d;
+                pb5 pb5Var = cVar.g;
+                TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) this.e;
+                kb5 kb5Var = (kb5) this.f;
+                TextView textView = (TextView) this.h;
+                mf0 mf0Var = (mf0) this.n;
+                TextView textView2 = (TextView) this.r;
+                if (!z4) {
+                    ArrayList arrayList7 = pb5Var.d;
+                    int size2 = arrayList7.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size2) {
+                            Object obj = arrayList7.get(i4);
+                            i4++;
+                            TL_wallet.tonConnectSession tonconnectsession2 = (TL_wallet.tonConnectSession) obj;
+                            if (tonconnectsession2.id == tonconnectsession.id) {
+                                kb5Var.e = tonconnectsession2;
+                            }
+                        }
+                    }
+                    TL_wallet.tonConnectSession tonconnectsession3 = kb5Var.e;
+                    boolean z5 = (tonconnectsession3.manifest == null || tonconnectsession3.manifest_error != null || tonconnectsession3.closed || tonconnectsession3.closing) ? false : true;
+                    l61Var.setEnabled(z5 && !kb5Var.f);
+                    TL_wallet.tonConnectManifest tonconnectmanifest = tonconnectsession3.manifest;
+                    if (tonconnectmanifest != null) {
+                        str = null;
+                        textView.setText(wi6.V(null, null, 2131742631, tonconnectmanifest.name));
+                        TLRPC.WebDocument webDocument = tonconnectsession3.manifest.icon;
+                        if (webDocument != null) {
+                            mf0Var.q(gu5.p(vbd.c(webDocument)), "76_76", null, tonconnectsession3.manifest);
+                        }
+                    } else {
+                        str = null;
+                    }
+                    Integer num = tonconnectsession3.manifest_error;
+                    if (num == null) {
+                        if (!z5) {
+                            textView2.setText(wi6.M0((tonconnectsession3.closed || tonconnectsession3.closing) ? 2131742380 : 2131748448, str));
+                            break;
+                        } else {
+                            pb5Var.getClass();
+                            textView2.setText(wi6.M0(pb5.w(kb5Var) ? 2131742632 : 2131742634, str));
+                            break;
+                        }
+                    } else {
+                        textView2.setText(wi6.a0(str, str, 2131742390, num));
                         break;
                     }
-                    if (yj3Var4.c && yj3Var4.b == e) {
-                        i = zj3Var.d(yj3Var4, yj3Var2);
-                        z2 = true;
-                        if (i > 0) {
+                } else {
+                    l61Var.setEnabled((!cVar.R() || cVar.A() == null || cVar.G() == null || l61Var.R) ? false : true);
+                    break;
+                }
+                break;
+            case 4:
+                b97 b97Var = (b97) this.c;
+                String str4 = (String) this.d;
+                boolean z6 = this.b;
+                TLObject tLObject = (TLObject) this.e;
+                TLRPC.User user = (TLRPC.User) this.f;
+                String str5 = (String) this.h;
+                en7 en7Var = (en7) this.n;
+                String str6 = (String) this.r;
+                g97 g97Var = b97Var.W;
+                if (str4.equals(b97Var.s0)) {
+                    b97Var.v0 = 0;
+                    if (z6 && tLObject == null) {
+                        b97Var.T(false, user, str4, str5);
+                    } else if (g97Var != null) {
+                        g97Var.b(false);
+                    }
+                    if (tLObject instanceof TLRPC.TL_messages_botResults) {
+                        TLRPC.TL_messages_botResults tL_messages_botResults = (TLRPC.TL_messages_botResults) tLObject;
+                        if (!z6 && tL_messages_botResults.cache_time != 0) {
+                            en7Var.z1(str6, tL_messages_botResults);
+                        }
+                        b97Var.t0 = tL_messages_botResults.next_offset;
+                        if (b97Var.U == null) {
+                            b97Var.U = tL_messages_botResults.switch_pm;
+                        }
+                        b97Var.V = tL_messages_botResults.switch_webview;
+                        int i5 = 0;
+                        while (i5 < tL_messages_botResults.results.size()) {
+                            TLRPC.BotInlineResult botInlineResult = tL_messages_botResults.results.get(i5);
+                            if (!(botInlineResult.document instanceof TLRPC.TL_document) && !(botInlineResult.photo instanceof TLRPC.TL_photo) && !"game".equals(botInlineResult.type) && botInlineResult.content == null && (botInlineResult.send_message instanceof TLRPC.TL_botInlineMessageMediaAuto)) {
+                                tL_messages_botResults.results.remove(i5);
+                                i5--;
+                            }
+                            botInlineResult.query_id = tL_messages_botResults.query_id;
+                            i5++;
+                        }
+                        if (b97Var.S == null || str5.length() == 0) {
+                            b97Var.S = tL_messages_botResults.results;
+                            b97Var.y0 = tL_messages_botResults.gallery;
+                            z = false;
+                        } else {
+                            b97Var.S.addAll(tL_messages_botResults.results);
+                            if (tL_messages_botResults.results.isEmpty()) {
+                                b97Var.t0 = "";
+                            }
                             z = true;
+                        }
+                        vn6 vn6Var = b97Var.q0;
+                        if (vn6Var != null) {
+                            bm.r(vn6Var);
+                            r2 = 0;
+                            b97Var.q0 = null;
+                        } else {
+                            r2 = 0;
+                        }
+                        b97Var.J = r2;
+                        b97Var.B0 = r2;
+                        b97Var.y = r2;
+                        b97Var.E = r2;
+                        b97Var.K = r2;
+                        b97Var.R = r2;
+                        b97Var.N = r2;
+                        b97Var.O = r2;
+                        b97Var.L = r2;
+                        b97Var.Q = r2;
+                        b97Var.p0 = false;
+                        g97Var.a((b97Var.S.isEmpty() && b97Var.U == null && b97Var.V == null) ? false : true);
+                        if (!z) {
+                            b97Var.f();
+                            break;
+                        } else {
+                            int i6 = (b97Var.U == null && b97Var.V == null) ? 0 : 1;
+                            b97Var.g(((b97Var.S.size() - tL_messages_botResults.results.size()) + i6) - 1);
+                            b97Var.p((b97Var.S.size() - tL_messages_botResults.results.size()) + i6, tL_messages_botResults.results.size());
                             break;
                         }
                     }
                 }
-                z = z2;
-                z2 = false;
-                if (z2) {
-                    z2c z2cVar2 = yj3Var4.a;
-                    yj3Var4.g -= i;
-                    yj3Var2.g -= i;
-                    z2cVar2.g = xv2.n(i, 0, z2cVar2.g);
-                    z2cVar.g = xv2.n(i, 0, z2cVar.g);
-                    yj3 yj3Var5 = yj3Var2.e;
-                    while (yj3Var5 != null && yj3Var5 != yj3Var4) {
-                        yj3 yj3Var6 = yj3Var5.e;
-                        f(yj3Var5);
-                        yj3Var5 = yj3Var6;
-                    }
-                    if (z2cVar2 != z2cVar && (bv6Var = (bv6) z2cVar2.f) != z2cVar) {
-                        qbf.b(bv6Var, (bv6) z2cVar.e);
-                    }
-                    zj3Var.a(z2cVar2, z2cVar, i);
-                    if (yj3Var4.g == 0) {
-                        yj3Var4.a.g();
-                        f(yj3Var4);
-                    }
-                    if (yj3Var2.g == 0) {
-                        yj3 yj3Var7 = yj3Var2.f;
-                        z2cVar.g();
-                        f(yj3Var2);
-                        yj3Var2 = yj3Var7;
-                    }
-                } else {
-                    if (!z) {
-                        hashMap.put(Character.valueOf(c), yj3Var2.e);
-                        if (!yj3Var2.c) {
-                            f(yj3Var2);
+                break;
+            case 5:
+                LinearLayout linearLayout = (LinearLayout) this.c;
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.d;
+                String str7 = (String) this.e;
+                boolean z7 = this.b;
+                HashSet hashSet = (HashSet) this.f;
+                g16 g16Var = (g16) this.h;
+                k0c k0cVar = (k0c) this.n;
+                nv7 nv7Var = (nv7) this.r;
+                linearLayout.removeAllViews();
+                String lowerCase = editTextBoldCursor.getText().toString().trim().toLowerCase();
+                HashSet hashSet2 = new HashSet();
+                ArrayList n = aic.n();
+                if (lowerCase.isEmpty()) {
+                    ArrayList arrayList8 = new ArrayList();
+                    arrayList8.add(str7);
+                    if (z7) {
+                        int size3 = n.size();
+                        int i7 = 0;
+                        str2 = null;
+                        while (i7 < size3) {
+                            Object obj2 = n.get(i7);
+                            i7++;
+                            shc shcVar = (shc) obj2;
+                            if (hashSet.contains(shcVar.a) && !arrayList8.contains(shcVar.a)) {
+                                arrayList8.add(shcVar.a);
+                            }
                         }
+                    } else {
+                        str2 = null;
                     }
-                    yj3Var2 = yj3Var2.f;
+                    ArrayList o = aic.o(str2);
+                    int size4 = o.size();
+                    int i8 = 0;
+                    while (i8 < size4) {
+                        Object obj3 = o.get(i8);
+                        i8++;
+                        shc shcVar2 = (shc) obj3;
+                        ArrayList arrayList9 = o;
+                        String str8 = shcVar2.a;
+                        if (str8 != null && !arrayList8.contains(str8)) {
+                            arrayList8.add(shcVar2.a);
+                        }
+                        o = arrayList9;
+                    }
+                    int size5 = arrayList8.size();
+                    int i9 = 0;
+                    while (i9 < size5) {
+                        Object obj4 = arrayList8.get(i9);
+                        i9++;
+                        String str9 = (String) obj4;
+                        String H0 = qgc.H0(str9);
+                        if (H0 == null) {
+                            H0 = str9;
+                            arrayList = arrayList8;
+                            str3 = H0;
+                        } else {
+                            ArrayList arrayList10 = arrayList8;
+                            str3 = str9;
+                            arrayList = arrayList10;
+                        }
+                        d9f.a(g16Var, linearLayout, k0cVar, str3, H0, z7, hashSet, str7, nv7Var);
+                        hashSet2.add(str3);
+                        arrayList8 = arrayList;
+                    }
+                    if (!arrayList8.isEmpty()) {
+                        linearLayout.addView(new l8(linearLayout.getContext(), k0cVar), n6f.o(-1, 8));
+                    }
                 }
-            }
-        }
-        while (true) {
-            yj3 yj3Var8 = this.h;
-            if (yj3Var8 == null || yj3Var8 == yj3Var) {
-                return;
-            } else {
-                f(yj3Var8);
-            }
+                int size6 = n.size();
+                int i10 = 0;
+                while (i10 < size6) {
+                    Object obj5 = n.get(i10);
+                    i10++;
+                    shc shcVar3 = (shc) obj5;
+                    if (!lowerCase.isEmpty() || !hashSet2.contains(shcVar3.a)) {
+                        if (!lowerCase.isEmpty()) {
+                            String str10 = shcVar3.b;
+                            String lowerCase2 = str10 == null ? "" : str10.toLowerCase();
+                            String str11 = shcVar3.c;
+                            String lowerCase3 = str11 == null ? "" : str11.toLowerCase();
+                            if (!lowerCase2.contains(lowerCase)) {
+                                if (!lowerCase3.contains(lowerCase)) {
+                                    String str12 = shcVar3.a;
+                                    if (str12 != null && str12.equalsIgnoreCase(lowerCase)) {
+                                    }
+                                }
+                            }
+                        }
+                        d9f.a(g16Var, linearLayout, k0cVar, shcVar3.a, shcVar3.b, z7, hashSet, str7, nv7Var);
+                    }
+                }
+                break;
+            default:
+                pia piaVar = (pia) this.c;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
+                TLObject tLObject2 = (TLObject) this.e;
+                TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.f;
+                boolean z8 = this.b;
+                fc7 fc7Var = (fc7) this.h;
+                TL_keyboard.KeyboardButtonProto keyboardButtonProto = (TL_keyboard.KeyboardButtonProto) this.n;
+                zv1 zv1Var = (zv1) this.r;
+                if (tL_error == null) {
+                    TL_account.Password password = (TL_account.Password) tLObject2;
+                    twoStepVerificationActivity.E = password;
+                    TwoStepVerificationActivity.f0(password);
+                    piaVar.m0(z8, fc7Var, keyboardButtonProto, twoStepVerificationActivity.e0(), twoStepVerificationActivity, zv1Var);
+                    break;
+                }
+                break;
         }
     }
 
-    public final void f(yj3 yj3Var) {
-        yj3 yj3Var2 = yj3Var.e;
-        if (yj3Var2 != null) {
-            yj3Var2.f = yj3Var.f;
-        }
-        yj3 yj3Var3 = yj3Var.f;
-        if (yj3Var3 == null) {
-            this.h = yj3Var2;
-        } else {
-            yj3Var3.e = yj3Var2;
-        }
+    public /* synthetic */ vx6(pia piaVar, TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, fc7 fc7Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, zv1 zv1Var) {
+        this.a = (byte) 6;
+        this.c = piaVar;
+        this.d = tL_error;
+        this.e = tLObject;
+        this.f = twoStepVerificationActivity;
+        this.b = z;
+        this.h = fc7Var;
+        this.n = keyboardButtonProto;
+        this.r = zv1Var;
+    }
+
+    public /* synthetic */ vx6(Object obj, Serializable serializable, boolean z, Object obj2, Object obj3, Serializable serializable2, Object obj4, Object obj5, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = serializable;
+        this.b = z;
+        this.e = obj2;
+        this.f = obj3;
+        this.h = serializable2;
+        this.n = obj4;
+        this.r = obj5;
+    }
+
+    public /* synthetic */ vx6(Object obj, Object obj2, Object obj3, boolean z, Serializable serializable, Object obj4, Object obj5, Object obj6, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = z;
+        this.f = serializable;
+        this.h = obj4;
+        this.n = obj5;
+        this.r = obj6;
+    }
+
+    public /* synthetic */ vx6(boolean z, l61 l61Var, c cVar, TL_wallet.tonConnectSession tonconnectsession, kb5 kb5Var, TextView textView, mf0 mf0Var, TextView textView2) {
+        this.a = (byte) 3;
+        this.b = z;
+        this.c = l61Var;
+        this.d = cVar;
+        this.e = tonconnectsession;
+        this.f = kb5Var;
+        this.h = textView;
+        this.n = mf0Var;
+        this.r = textView2;
     }
 }

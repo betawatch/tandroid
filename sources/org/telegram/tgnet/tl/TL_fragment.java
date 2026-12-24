@@ -7,50 +7,25 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public class TL_fragment {
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class AssignUsernameResult extends TLObject {
         public static AssignUsernameResult TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (AssignUsernameResult) TLObject.TLdeserialize(AssignUsernameResult.class, i != -150084943 ? i != 1352137268 ? null : new TL_assignUsernameResultAssigned() : new TL_assignUsernameResultWallet(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class InputCollectible extends TLObject {
         public static InputCollectible TLdeserialize(InputSerializedData inputSerializedData, int i, boolean z) {
             return (InputCollectible) TLObject.TLdeserialize(InputCollectible.class, i != -1562241884 ? i != -476815191 ? null : new TL_inputCollectibleUsername() : new TL_inputCollectiblePhone(), inputSerializedData, i, z);
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class TL_assignUsername extends TLObject {
-        public static final int constructor = 1657372132;
-        public int flags;
-        public TLRPC.InputPeer peer;
-        public String username;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return AssignUsernameResult.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            int flag = TLObject.setFlag(this.flags, 1, this.peer != null);
-            this.flags = flag;
-            outputSerializedData.writeInt32(flag);
-            if (TLObject.hasFlag(this.flags, 1)) {
-                this.peer.serializeToStream(outputSerializedData);
-            }
-            outputSerializedData.writeString(this.username);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_assignUsernameResultAssigned extends AssignUsernameResult {
         public static final int constructor = 1352137268;
 
@@ -60,7 +35,7 @@ public class TL_fragment {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_assignUsernameResultWallet extends AssignUsernameResult {
         public static final int constructor = -150084943;
         public long amount;
@@ -83,7 +58,7 @@ public class TL_fragment {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_collectibleInfo extends TLObject {
         public static final int constructor = 1651093407;
         public long amount;
@@ -110,6 +85,7 @@ public class TL_fragment {
             int readInt32 = inputSerializedData.readInt32(z);
             this.flags = readInt32;
             this.bot_allowed = TLObject.hasFlag(readInt32, 1);
+            byte b = 16;
             this.is_assigned_to_my_wallet = TLObject.hasFlag(this.flags, 16);
             if (TLObject.hasFlag(this.flags, 2)) {
                 this.backdrop = TLRPC.TL_shareThemeBackdropOption.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
@@ -126,8 +102,8 @@ public class TL_fragment {
             this.crypto_currency = inputSerializedData.readString(z);
             this.crypto_amount = inputSerializedData.readInt64(z);
             this.url = inputSerializedData.readString(z);
-            this.chats = Vector.deserialize(inputSerializedData, new gzb((byte) 12), z);
-            this.users = Vector.deserialize(inputSerializedData, new gzb((byte) 5), z);
+            this.chats = Vector.deserialize(inputSerializedData, new stb((byte) 23), z);
+            this.users = Vector.deserialize(inputSerializedData, new stb(b), z);
         }
 
         @Override // org.telegram.tgnet.TLObject
@@ -164,24 +140,7 @@ public class TL_fragment {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-    public static class TL_getCollectibleInfo extends TLObject {
-        public static final int constructor = -1105295942;
-        public InputCollectible collectible;
-
-        @Override // org.telegram.tgnet.TLObject
-        public TLObject deserializeResponse(InputSerializedData inputSerializedData, int i, boolean z) {
-            return TL_collectibleInfo.TLdeserialize(inputSerializedData, i, z);
-        }
-
-        @Override // org.telegram.tgnet.TLObject
-        public void serializeToStream(OutputSerializedData outputSerializedData) {
-            outputSerializedData.writeInt32(constructor);
-            this.collectible.serializeToStream(outputSerializedData);
-        }
-    }
-
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_inputCollectiblePhone extends InputCollectible {
         public static final int constructor = -1562241884;
         public String phone;
@@ -198,7 +157,7 @@ public class TL_fragment {
         }
     }
 
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     public static class TL_inputCollectibleUsername extends InputCollectible {
         public static final int constructor = -476815191;
         public String username;

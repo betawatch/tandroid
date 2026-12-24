@@ -1,49 +1,47 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.UserInfoActivity;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class buc {
+    public static final buc d = new buc(0, 0);
+    public static final String e;
+    public static final String f;
+    public static final String g;
+    public final int a;
+    public final int b;
+    public final float c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class buc implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UserInfoActivity b;
-
-    public /* synthetic */ buc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
+    static {
+        String str = spc.a;
+        e = "0";
+        f = "1";
+        g = "3";
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.N = (TL_account.TL_birthday) obj;
-                za zaVar = userInfoActivity.y;
-                if (zaVar != null) {
-                    zaVar.k3.O(true);
-                }
-                userInfoActivity.m0(true);
-                break;
-            default:
-                TLRPC.Chat chat = (TLRPC.Chat) obj;
-                if (userInfoActivity.O != chat) {
-                    userInfoActivity.O = chat;
-                    if (chat != null) {
-                        xv2.v(null, 2131751192, d51.b0(userInfoActivity), R.raw.contact_check, 36);
-                    }
-                    userInfoActivity.m0(true);
-                    za zaVar2 = userInfoActivity.y;
-                    if (zaVar2 != null) {
-                        zaVar2.k3.O(true);
-                        break;
-                    }
-                }
-                break;
+    public buc(float f2, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        this.c = f2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof buc) {
+            buc bucVar = (buc) obj;
+            if (this.a == bucVar.a && this.b == bucVar.b && this.c == bucVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.floatToRawIntBits(this.c) + ((((xw7.t3 + this.a) * 31) + this.b) * 31);
+    }
+
+    public buc(int i, int i2) {
+        this(1.0f, i, i2);
     }
 }

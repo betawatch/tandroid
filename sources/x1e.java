@@ -1,7 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class x1e {
-    public static final cv3 a = new cv3("NULL", (byte) 3);
+public final class x1e extends c4 {
+    public static final Parcelable.Creator<x1e> CREATOR = new nzd((byte) 13);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+
+    public x1e(int i, boolean z, boolean z2, boolean z3, boolean z4) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
+        this.e = z4;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        ucf.s(parcel, r);
+    }
 }

@@ -1,80 +1,87 @@
 // default package
 
-import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class jef {
-    public static void a(owb owbVar, int i, kx2 kx2Var) {
-        long d = owbVar.d(i);
-        List h = owbVar.h(d);
-        if (h.isEmpty()) {
-            return;
-        }
-        if (i == owbVar.l() - 1) {
-            wzb.a();
-            return;
-        }
-        long d2 = owbVar.d(i + 1) - owbVar.d(i);
-        if (d2 > 0) {
-            kx2Var.accept(new n83(d, d2, h));
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:16:0x0059 A[LOOP:0: B:14:0x0053->B:16:0x0059, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0063  */
-    /* JADX WARN: Removed duplicated region for block: B:31:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void b(owb owbVar, xwb xwbVar, kx2 kx2Var) {
-        int a;
+    public static final long a(String str, long j, long j2, long j3) {
+        String str2;
+        Long l;
         boolean z;
-        int i;
-        long j = xwbVar.a;
-        if (j == -9223372036854775807L) {
-            a = 0;
-        } else {
-            a = owbVar.a(j);
-            if (a == -1) {
-                a = owbVar.l();
-            }
-            if (a > 0 && owbVar.d(a - 1) == j) {
-                a--;
-            }
+        int i = ptb.a;
+        try {
+            str2 = System.getProperty(str);
+        } catch (SecurityException unused) {
+            str2 = null;
         }
-        if (j != -9223372036854775807L && a < owbVar.l()) {
-            List h = owbVar.h(j);
-            long d = owbVar.d(a);
-            if (!h.isEmpty()) {
-                long j2 = xwbVar.a;
-                if (j2 < d) {
-                    kx2Var.accept(new n83(j2, d - j2, h));
-                    z = true;
-                    for (i = a; i < owbVar.l(); i++) {
-                        a(owbVar, i, kx2Var);
+        if (str2 == null) {
+            return j;
+        }
+        str2.getClass();
+        int length = str2.length();
+        if (length != 0) {
+            int i2 = 0;
+            char charAt = str2.charAt(0);
+            long j4 = -9223372036854775807L;
+            if (ry5.b(charAt, 48) < 0) {
+                z = true;
+                if (length != 1) {
+                    if (charAt == '+') {
+                        z = false;
+                        i2 = 1;
+                    } else if (charAt == '-') {
+                        j4 = Long.MIN_VALUE;
+                        i2 = 1;
                     }
-                    if (xwbVar.b) {
-                        return;
+                }
+            } else {
+                z = false;
+            }
+            long j5 = 0;
+            long j6 = -256204778801521550L;
+            while (i2 < length) {
+                int digit = Character.digit((int) str2.charAt(i2), 10);
+                if (digit >= 0) {
+                    if (j5 < j6) {
+                        if (j6 == -256204778801521550L) {
+                            j6 = j4 / 10;
+                            if (j5 < j6) {
+                            }
+                        }
                     }
-                    if (z) {
-                        a--;
+                    long j7 = j5 * 10;
+                    int i3 = length;
+                    int i4 = i2;
+                    long j8 = digit;
+                    if (j7 >= j4 + j8) {
+                        j5 = j7 - j8;
+                        i2 = i4 + 1;
+                        length = i3;
                     }
-                    for (int i2 = 0; i2 < a; i2++) {
-                        a(owbVar, i2, kx2Var);
-                    }
-                    if (z) {
-                        kx2Var.accept(new n83(owbVar.d(a), j - owbVar.d(a), owbVar.h(j)));
-                        return;
-                    }
-                    return;
                 }
             }
+            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
+            if (l != null) {
+                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
+            }
+            long longValue = l.longValue();
+            if (j2 <= longValue && longValue <= j3) {
+                return longValue;
+            }
+            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
         }
-        z = false;
-        while (i < owbVar.l()) {
+        l = null;
+        if (l != null) {
         }
-        if (xwbVar.b) {
-        }
+    }
+
+    public static int b(int i, int i2, String str) {
+        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
     }
 }

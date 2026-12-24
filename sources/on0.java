@@ -1,36 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class on0 implements mn0 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f6c b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class on0 implements h46 {
+    public static final on0 a = new on0();
+    public static final ex8 b = new ex8("kotlin.Boolean", dx8.b);
 
-    public /* synthetic */ on0(f6c f6cVar, byte b) {
-        this.a = b;
-        this.b = f6cVar;
+    @Override // h46
+    public final void b(k40 k40Var, Object obj) {
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        if (k40Var.a) {
+            k40Var.k(String.valueOf(booleanValue));
+        } else {
+            ((fl1) ((t41) k40Var.b).c).c(String.valueOf(booleanValue));
+        }
     }
 
-    @Override // mn0
-    public final int o(f6c f6cVar, boolean z) {
-        byte b = this.a;
-        f6c f6cVar2 = this.b;
-        switch (b) {
-            case 0:
-                if (pfe.d(ztc.w0, f6cVar2)) {
-                    return j6c.p1(fk6.e(262144) ? 0.85f : 0.76f, j6c.u0(j6c.De, f6cVar));
-                }
-                return lq2.o(j6c.u0(j6c.De, f6cVar), v18.d4);
-            case 1:
-                if (pfe.d(ztc.w0, f6cVar2)) {
-                    return j6c.p1(fk6.e(262144) ? 0.85f : 0.76f, j6c.u0(j6c.Ne, f6cVar));
-                }
-                return lq2.o(j6c.u0(z ? j6c.m8 : j6c.Ne, f6cVar), v18.d4);
-            default:
-                if (pfe.d(ztc.w0, f6cVar2)) {
-                    return j6c.p1(fk6.e(262144) ? 0.85f : 0.76f, j6c.u0(j6c.Ne, f6cVar));
-                }
-                return lq2.o(j6c.u0(z ? j6c.m8 : j6c.Ne, f6cVar), v18.d4);
+    @Override // h46
+    public final Object c(kzf kzfVar) {
+        boolean z;
+        boolean z2;
+        bs6 bs6Var = (bs6) kzfVar.d;
+        int w = bs6Var.w();
+        String str = (String) bs6Var.f;
+        if (w == str.length()) {
+            bs6.m(bs6Var, "EOF", 0, 6);
+            throw null;
         }
+        if (str.charAt(w) == '\"') {
+            w++;
+            z = true;
+        } else {
+            z = false;
+        }
+        int u = bs6Var.u(w);
+        if (u >= str.length() || u == -1) {
+            bs6.m(bs6Var, "EOF", 0, 6);
+            throw null;
+        }
+        int i = u + 1;
+        int charAt = str.charAt(u) | ' ';
+        if (charAt == 102) {
+            bs6Var.f(i, "alse");
+            z2 = false;
+        } else {
+            if (charAt != 116) {
+                bs6.m(bs6Var, "Expected valid boolean literal prefix, but had '" + bs6Var.k() + '\'', 0, 6);
+                throw null;
+            }
+            bs6Var.f(i, "rue");
+            z2 = true;
+        }
+        if (z) {
+            if (bs6Var.b == str.length()) {
+                bs6.m(bs6Var, "EOF", 0, 6);
+                throw null;
+            }
+            if (str.charAt(bs6Var.b) != '\"') {
+                bs6.m(bs6Var, "Expected closing quotation mark", 0, 6);
+                throw null;
+            }
+            bs6Var.b++;
+        }
+        return Boolean.valueOf(z2);
+    }
+
+    @Override // h46
+    public final nja d() {
+        return b;
     }
 }

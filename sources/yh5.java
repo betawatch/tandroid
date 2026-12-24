@@ -1,18 +1,23 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class yh5 extends sn9 {
-    public final /* synthetic */ rk5 a;
+public final class yh5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ zh5 a;
 
-    public yh5(rk5 rk5Var) {
-        this.a = rk5Var;
+    public yh5(zh5 zh5Var) {
+        this.a = zh5Var;
     }
 
-    @Override // sn9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        this.a.b.invalidate();
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        bm.g3(new ya5(this.a, (byte) 9));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        bm.g3(new ya5(this.a, (byte) 9));
     }
 }

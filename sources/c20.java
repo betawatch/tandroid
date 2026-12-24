@@ -1,31 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class c20 {
-    public static final c20 d = new b20().a();
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
+import android.view.View;
+import org.telegram.messenger.MediaController;
 
-    public c20(b20 b20Var) {
-        this.a = b20Var.a;
-        this.b = b20Var.b;
-        this.c = b20Var.c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class c20 implements o7, rh9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p30 b;
+
+    public /* synthetic */ c20(p30 p30Var, byte b) {
+        this.a = b;
+        this.b = p30Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || c20.class != obj.getClass()) {
+    @Override // rh9
+    public final boolean e(int i, View view) {
+        if (!(view instanceof q30)) {
             return false;
         }
-        c20 c20Var = (c20) obj;
-        return this.a == c20Var.a && this.b == c20Var.b && this.c == c20Var.c;
+        p30 p30Var = this.b;
+        if (p30Var.E0()) {
+            return false;
+        }
+        q30 q30Var = (q30) view;
+        p30Var.N0(q30Var, q30Var.getMessageObject());
+        return true;
     }
 
-    public final int hashCode() {
-        return ((this.a ? 1 : 0) << 2) + ((this.b ? 1 : 0) << 1) + (this.c ? 1 : 0);
+    @Override // o7
+    public final void k(int i) {
+        byte b = this.a;
+        p30 p30Var = this.b;
+        switch (b) {
+            case 0:
+                if (i >= 0) {
+                    float[] fArr = p30.P2;
+                    if (i < 6) {
+                        MediaController.y().k0(true, fArr[i]);
+                        p30Var.R0(true);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                if (i == 1 || i == 2) {
+                    boolean z = hqa.L0;
+                    if ((z && i == 1) || (hqa.K0 && i == 2)) {
+                        MediaController.y().j0(0);
+                    } else {
+                        MediaController.y().j0(i);
+                    }
+                    p30Var.p1.f();
+                    if (z != hqa.L0) {
+                        p30Var.n1.I0();
+                        p30Var.I0(false);
+                    }
+                } else if (i == 4) {
+                    if (hqa.P0 == 1) {
+                        hqa.F(0);
+                    } else {
+                        hqa.F(1);
+                    }
+                } else if (hqa.P0 == 2) {
+                    hqa.F(0);
+                } else {
+                    hqa.F(2);
+                }
+                p30Var.T0();
+                break;
+            default:
+                p30Var.F0(i);
+                break;
+        }
     }
 }

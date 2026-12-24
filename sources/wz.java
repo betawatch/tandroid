@@ -1,22 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wz implements df4, w13 {
-    public final /* synthetic */ k00 a;
+import android.content.Context;
+import android.view.View;
 
-    @Override // df4
-    public final void L(int i, float f, float f2, ef4 ef4Var) {
-        this.a.Z0();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wz implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ k0c c;
+
+    public /* synthetic */ wz(Context context, k0c k0cVar, byte b) {
+        this.a = b;
+        this.b = context;
+        this.c = k0cVar;
     }
 
-    @Override // w13
-    public final void n(long j) {
-        k00 k00Var = this.a;
-        k00Var.a1(j, k00Var.q2);
-    }
-
-    @Override // df4
-    public final void z0(float f, int i) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                new vab(this.b, this.c).show();
+                break;
+            case 1:
+                new vab(this.b, this.c).show();
+                break;
+            case 2:
+                new vab(this.b, this.c).show();
+                break;
+            default:
+                new vab(this.b, this.c).show();
+                break;
+        }
     }
 }

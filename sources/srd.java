@@ -1,22 +1,36 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class srd extends iqf {
-    public final WeakReference a;
+public final class srd extends wqd {
+    public final transient asd r;
+    public final transient xrd s;
 
-    public srd(trd trdVar) {
-        this.a = new WeakReference(trdVar);
+    public srd(asd asdVar, xrd xrdVar) {
+        super((byte) 2);
+        this.r = asdVar;
+        this.s = xrdVar;
     }
 
-    @Override // iqf
-    public final void a() {
-        trd trdVar = (trd) this.a.get();
-        if (trdVar == null) {
-            return;
-        }
-        trdVar.i();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.r.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.s.listIterator(0);
+    }
+
+    @Override // oid
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r.h;
     }
 }

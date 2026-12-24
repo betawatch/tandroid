@@ -1,6 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Map;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface ee3 {
+public final /* synthetic */ class ee3 implements cu8 {
+    public final /* synthetic */ byte a;
+
+    @Override // cu8
+    public final boolean apply(Object obj) {
+        switch (this.a) {
+            case 0:
+                if (((Map.Entry) obj).getKey() != null) {
+                    break;
+                }
+                break;
+            case 1:
+                if (((String) obj) != null) {
+                    break;
+                }
+                break;
+            default:
+                ny5 ny5Var = (ny5) obj;
+                if (ny5Var.b.equals("com.apple.iTunes") && ny5Var.c.equals("iTunSMPB")) {
+                    break;
+                }
+                break;
+        }
+        return true;
+    }
 }

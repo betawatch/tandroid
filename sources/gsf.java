@@ -1,26 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class gsf {
-    public static String a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
-                }
-                return String.valueOf(charArray);
-            }
-            i++;
-        }
-        return str;
+public final class gsf extends hid {
+    public final /* synthetic */ uje b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gsf(uje ujeVar) {
+        super((byte) 11, false);
+        this.b = ujeVar;
+        attachInterface(this, "com.google.android.gms.safetynet.internal.ISafetyNetCallbacks");
     }
 }

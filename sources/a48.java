@@ -1,23 +1,119 @@
 // default package
 
-import android.widget.ImageView;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class a48 extends b3c {
-    public ImageView e0;
+public final class a48 extends e {
+    public final CharSequence a;
+    public final ArrayList b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public hb7 f;
+    public b08 h;
+    public pmc n;
+    public boolean r;
 
-    @Override // b3c, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        int M = on6.a0 ? cm.M(17.0f) : (i3 - i) - cm.M(41.0f);
-        int E = wz8.E(24.0f, i4 - i2, 2);
-        this.e0.layout(M, E, cm.M(24.0f) + M, cm.M(24.0f) + E);
+    public a48(CharSequence charSequence, ArrayList arrayList, int i, int i2, int i3) {
+        super(null);
+        this.a = charSequence;
+        this.b = arrayList;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.r = !arrayList.isEmpty();
     }
 
-    @Override // b3c, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.e0.measure(i, i2);
+    public final boolean Z() {
+        ArrayList arrayList = this.b;
+        return arrayList.size() == 1 && ((x38) arrayList.get(0)).a == 0 && ((x38) arrayList.get(0)).b == 1439;
+    }
+
+    public final boolean a0() {
+        ArrayList arrayList = this.b;
+        if (arrayList.size() >= this.e) {
+            return false;
+        }
+        return arrayList.isEmpty() || Z() || ((x38) o40.h(1, arrayList)).b < Math.min(1438, this.d + (-2));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(this.a);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new bz5(this, (byte) 16));
+        FrameLayout frameLayout = new FrameLayout(context);
+        pmc pmcVar = new pmc(this, new ny4(this, (byte) 26), new rq6(this, (byte) 27), null);
+        this.n = pmcVar;
+        pmcVar.z1();
+        this.n.setSectionsDrawBackground(true);
+        frameLayout.addView(this.n, n6f.c(-1.0f, -1));
+        this.fragmentView = frameLayout;
+        return frameLayout;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final bi9 getListViewForSimpleGlass() {
+        return this.n;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyHidden() {
+        b08 b08Var = this.h;
+        if (b08Var != null) {
+            b08Var.run();
+        }
+        super.onBecomeFullyHidden();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.r) {
+            return;
+        }
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        arrayList.clear();
+        hb7 hb7Var = this.f;
+        if (hb7Var != null) {
+            hb7Var.run();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            if (this.n != null) {
+                for (int i = 0; i < this.n.getChildCount(); i++) {
+                    View childAt = this.n.getChildAt(i);
+                    if ((childAt instanceof kxb) && ((kxb) childAt).b == -1) {
+                        r1c.h(this.r ? p0c.Z5 : p0c.Y5, null, childAt);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

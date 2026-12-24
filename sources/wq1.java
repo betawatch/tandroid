@@ -1,64 +1,82 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wq1 implements Runnable {
+public final class wq1 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zw1 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ ug7 h;
-    public final /* synthetic */ TLRPC.TL_messages_getDiscussionMessage n;
-    public final /* synthetic */ TLRPC.Chat r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ ug7 w;
+    public final int[] b;
+    public final /* synthetic */ Rect c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ wq1(zw1 zw1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, ug7 ug7Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, ug7 ug7Var2, byte b) {
-        this.a = b;
-        this.b = zw1Var;
-        this.c = i;
-        this.d = tLObject;
-        this.e = tL_error;
-        this.f = i2;
-        this.h = ug7Var;
-        this.n = tL_messages_getDiscussionMessage;
-        this.r = chat;
-        this.s = i3;
-        this.w = ug7Var2;
+    public wq1(jg5 jg5Var, Rect rect) {
+        this.a = (byte) 1;
+        this.d = jg5Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        mf5 mf5Var;
+        byte b = this.a;
+        Object obj = this.d;
+        int[] iArr = this.b;
+        Rect rect = this.c;
+        switch (b) {
             case 0:
-                zw1 zw1Var = this.b;
-                zw1Var.F6(new wq1(zw1Var, this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
-                break;
-            default:
-                zw1 zw1Var2 = this.b;
-                if (this.c == zw1Var2.qd) {
-                    zw1Var2.sd = -1;
-                    TLObject tLObject = this.d;
-                    if (tLObject == null) {
-                        if ("CHANNEL_PRIVATE".equals(this.e.text)) {
-                            ep7.g5(on6.M0(2131752413, null), zw1Var2);
-                            zw1Var2.td = 0;
-                            zw1Var2.ud = false;
-                            zw1Var2.D0.m1();
+                zv1 zv1Var = (zv1) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4) {
+                        zv1Var.L5(true);
+                        break;
+                    }
+                } else {
+                    o8 o8Var = zv1Var.k9;
+                    if (o8Var != null && o8Var.isShowing()) {
+                        View contentView = zv1Var.k9.getContentView();
+                        contentView.getLocationInWindow(iArr);
+                        int i = iArr[0];
+                        rect.set(i, iArr[1], contentView.getMeasuredWidth() + i, contentView.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            zv1Var.L5(true);
                             break;
                         }
-                    } else {
-                        zw1Var2.xd = (TLRPC.messages_Messages) tLObject;
                     }
-                    zw1Var2.Ta(zw1Var2.wd, zw1Var2.xd, this.f, this.h, this.n, this.r, this.s, this.w);
-                    break;
+                }
+                break;
+            default:
+                jg5 jg5Var = (jg5) obj;
+                if (motionEvent.getActionMasked() != 0) {
+                    if (motionEvent.getActionMasked() == 4 && (mf5Var = jg5Var.Q4) != null && mf5Var.isShowing()) {
+                        jg5Var.Q4.dismiss();
+                        break;
+                    }
+                } else {
+                    mf5 mf5Var2 = jg5Var.Q4;
+                    if (mf5Var2 != null && mf5Var2.isShowing()) {
+                        View contentView2 = jg5Var.Q4.getContentView();
+                        contentView2.getLocationInWindow(iArr);
+                        int i2 = iArr[0];
+                        rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
+                        if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            jg5Var.Q4.dismiss();
+                            break;
+                        }
+                    }
                 }
                 break;
         }
+        return false;
+    }
+
+    public wq1(zv1 zv1Var, Rect rect) {
+        this.a = (byte) 0;
+        this.d = zv1Var;
+        this.c = rect;
+        this.b = new int[2];
     }
 }

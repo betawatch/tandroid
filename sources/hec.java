@@ -1,25 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public enum hec extends lfc {
-    public hec() {
-        super("MarkupDeclarationOpen", 43);
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hec implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jec b;
+
+    public /* synthetic */ hec(jec jecVar, byte b) {
+        this.a = b;
+        this.b = jecVar;
     }
 
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        if (qm1Var.k("--")) {
-            vccVar.n.s();
-            vccVar.c = lfc.l0;
-        } else if (qm1Var.l("DOCTYPE")) {
-            vccVar.c = lfc.r0;
-        } else if (qm1Var.k("[CDATA[")) {
-            vccVar.e();
-            vccVar.c = lfc.H0;
-        } else {
-            vccVar.m(this);
-            vccVar.a(lfc.j0);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        jec jecVar = this.b;
+        switch (b) {
+            case 0:
+                jecVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jecVar.h();
+                jecVar.g();
+                break;
+            default:
+                jecVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                jecVar.h.invalidate();
+                break;
         }
     }
 }

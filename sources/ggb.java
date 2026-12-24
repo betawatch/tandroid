@@ -1,33 +1,59 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tlgen.TLMethod_stickers_changeStickerPosition;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ggb extends ClickableSpan {
-    public final /* synthetic */ jz0[] a;
-    public final /* synthetic */ long b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ggb extends l16 {
+    public int f;
+    public final /* synthetic */ ngb g;
 
-    public ggb(jz0[] jz0VarArr, long j) {
-        this.a = jz0VarArr;
-        this.b = j;
+    public ggb(ngb ngbVar) {
+        this.g = ngbVar;
+        this.e = (byte) 15;
+        this.f = -1;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        this.a[0].dismiss();
-        e S = LaunchActivity.S();
-        if (S != null) {
-            S.presentFragment(zw1.ka(this.b));
+    @Override // j16
+    public final boolean o(RecyclerView recyclerView, cj9 cj9Var, cj9 cj9Var2) {
+        int i = cj9Var.f;
+        if (i == 3 || i != cj9Var2.f) {
+            return false;
+        }
+        ngb ngbVar = this.g;
+        if (ngbVar.I1 == null) {
+            return false;
+        }
+        int b = cj9Var.b();
+        int b2 = cj9Var2.b();
+        ngbVar.I1.documents.add(b2, ngbVar.I1.documents.remove(b));
+        ngbVar.j1.j(b, b2);
+        this.f = b2;
+        return true;
+    }
+
+    @Override // j16
+    public final void q(cj9 cj9Var, int i) {
+        ngb ngbVar = this.g;
+        if (i != 0 || ngbVar.l1 == null || this.f <= 0) {
+            if (i == 2) {
+                ngbVar.l1 = ((reb) cj9Var.a).getSticker();
+            }
+        } else {
+            TLMethod_stickers_changeStickerPosition tLMethod_stickers_changeStickerPosition = new TLMethod_stickers_changeStickerPosition();
+            tLMethod_stickers_changeStickerPosition.position = this.f;
+            tLMethod_stickers_changeStickerPosition.sticker = uz6.d0(ngbVar.l1, "").document;
+            this.f = -1;
+            ngbVar.l1 = null;
         }
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
+    @Override // j16
+    public final void r(cj9 cj9Var) {
+    }
+
+    @Override // j16
+    public final void p(RecyclerView recyclerView, cj9 cj9Var, cj9 cj9Var2, int i, int i2, int i3) {
     }
 }

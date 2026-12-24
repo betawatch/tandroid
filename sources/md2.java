@@ -1,27 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class md2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ od2 b;
+public final class md2 extends n9a {
+    public final /* synthetic */ yd2 H;
 
-    public /* synthetic */ md2(od2 od2Var, byte b) {
-        this.a = b;
-        this.b = od2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public md2(yd2 yd2Var, yd2 yd2Var2) {
+        super(yd2Var2);
+        this.H = yd2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        od2 od2Var = this.b;
-        switch (b) {
-            case 0:
-                od2Var.y.d.T = false;
-                break;
-            default:
-                od2Var.y.d.T = false;
-                break;
-        }
+    @Override // n9a
+    public final void d(clc clcVar) {
+        this.H.E3(clcVar);
     }
 }

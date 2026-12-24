@@ -1,30 +1,29 @@
 // default package
 
-import android.net.Uri;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class s47 {
-    public static final String b;
-    public final Uri a;
-
-    static {
-        String str = ovc.a;
-        b = "0";
-    }
-
-    public s47(hn4 hn4Var) {
-        this.a = (Uri) hn4Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this != obj) {
-            return (obj instanceof s47) && this.a.equals(((s47) obj).a);
+public class s47 extends o47 {
+    @Override // o47
+    public final b67 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        b67 b67Var = new b67();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            hed.f("package shouldn't be null");
+            return null;
         }
-        return true;
+        if (TextUtils.isEmpty(packageName)) {
+            vi6.i("packageName should be nonempty");
+            return null;
+        }
+        b67Var.a = new e67(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return b67Var;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() * 31;
+    @Override // o47
+    public final void e(b67 b67Var) {
     }
 }

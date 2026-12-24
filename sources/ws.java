@@ -1,79 +1,34 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ws extends c4 {
-    public static final Parcelable.Creator<ws> CREATOR = new k6e(27);
-    public final String a;
-    public final String b;
-    public final ArrayList c;
-    public final String d;
-    public final Uri e;
-    public final String f;
-    public final String h;
-    public final Boolean n;
-    public final Boolean r;
+public final class ws extends mef {
+    public static volatile ws b;
+    public final pf3 a = new pf3();
 
-    public ws(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
-        this.a = str;
-        this.b = str2;
-        this.c = arrayList;
-        this.d = str3;
-        this.e = uri;
-        this.f = str4;
-        this.h = str5;
-        this.n = bool;
-        this.r = bool2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static ws a() {
+        if (b != null) {
+            return b;
         }
-        if (!(obj instanceof ws)) {
-            return false;
+        synchronized (ws.class) {
+            if (b == null) {
+                b = new ws();
+            }
         }
-        ws wsVar = (ws) obj;
-        return vf1.d(this.a, wsVar.a) && vf1.d(this.b, wsVar.b) && vf1.d(this.c, wsVar.c) && vf1.d(this.d, wsVar.d) && vf1.d(this.e, wsVar.e) && vf1.d(this.f, wsVar.f) && vf1.d(this.h, wsVar.h);
+        return b;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
-    }
-
-    public final String toString() {
-        ArrayList arrayList = this.c;
-        int size = arrayList == null ? 0 : arrayList.size();
-        String valueOf = String.valueOf(this.e);
-        StringBuilder j = cyb.j("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
-        j.append(size);
-        j.append(", senderAppIdentifier: ");
-        j.append(this.d);
-        j.append(", senderAppLaunchUrl: ");
-        ny6.v(j, valueOf, ", iconUrl: ", this.f, ", type: ");
-        j.append(this.h);
-        return j.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
-        hkf.l(parcel, 6, this.d);
-        hkf.k(parcel, 7, this.e, i);
-        hkf.l(parcel, 8, this.f);
-        hkf.l(parcel, 9, this.h);
-        hkf.a(parcel, 10, this.n);
-        hkf.a(parcel, 11, this.r);
-        hkf.s(parcel, r);
+    public final void b(Runnable runnable) {
+        pf3 pf3Var = this.a;
+        if (pf3Var.c == null) {
+            synchronized (pf3Var.a) {
+                if (pf3Var.c == null) {
+                    pf3Var.c = pf3.a(Looper.getMainLooper());
+                }
+            }
+        }
+        pf3Var.c.post(runnable);
     }
 }

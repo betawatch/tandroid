@@ -1,162 +1,88 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class xxc extends TextureView implements TextureView.SurfaceTextureListener {
-    public b0d a;
-    public gn4 b;
-    public final yl9 c;
-    public int d;
-    public int e;
-    public zpb f;
-    public wxc h;
-    public int n;
-    public int r;
-    public tn0 s;
+public final class xxc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hyc b;
 
-    public xxc(b0d b0dVar, Context context) {
-        super(context);
-        this.c = new yl9();
-        this.a = b0dVar;
-        setSurfaceTextureListener(this);
+    public /* synthetic */ xxc(hyc hycVar, byte b) {
+        this.a = b;
+        this.b = hycVar;
     }
 
-    public final void a(float f, float f2, float f3, float f4) {
-        yl9 yl9Var = this.c;
-        yl9Var.a = f;
-        yl9Var.b = f2;
-        yl9Var.c = f3;
-        yl9Var.d = f4;
-    }
-
-    public Bitmap getUiBlurBitmap() {
-        yn0 yn0Var;
-        gn4 gn4Var = this.b;
-        if (gn4Var == null || (yn0Var = gn4Var.M) == null) {
-            return null;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        hm hmVar;
+        hm hmVar2;
+        byte b = this.a;
+        hyc hycVar = this.b;
+        switch (b) {
+            case 0:
+                hycVar.i1 = null;
+                hycVar.f1 = 1.0f;
+                hycVar.Y0 = 0.0f;
+                hycVar.Z0 = 0.0f;
+                hycVar.s.invalidate();
+                break;
+            case 1:
+                yyc.d().a.setAlpha(1.0f);
+                bm.h3(new hsc(this, (byte) 13), 200L);
+                break;
+            case 2:
+                hycVar.L0.e();
+                hycVar.Z.setCornerRadius(-1.0f);
+                hycVar.E0 = false;
+                hycVar.Z.c0 = false;
+                hycVar.q0 = hycVar.p0;
+                hycVar.y();
+                break;
+            case 3:
+                for (mf0 mf0Var : hycVar.W) {
+                    qm qmVar = mf0Var.e;
+                    if (qmVar != null && (hmVar = qmVar.k) != null) {
+                        hmVar.u0 = true;
+                        hmVar.u0(false);
+                    }
+                }
+                break;
+            case 4:
+                hycVar.s();
+                for (mf0 mf0Var2 : hycVar.W) {
+                    qm qmVar2 = mf0Var2.e;
+                    if (qmVar2 != null && (hmVar2 = qmVar2.k) != null) {
+                        hmVar2.u0 = false;
+                        hmVar2.v0();
+                    }
+                }
+                hycVar.S.setVisibility(8);
+                break;
+            case 5:
+                hycVar.F.setText(wi6.M0(2131742963, null));
+                hycVar.F.animate().alpha(1.0f).setDuration(70L).setListener(null).start();
+                break;
+            case 6:
+                if (hycVar.a0.getTag() == null) {
+                    hycVar.a0.setVisibility(8);
+                    break;
+                }
+                break;
+            case 7:
+                hycVar.Z.setTranslationX(0.0f);
+                hycVar.Z.setTranslationY(0.0f);
+                hycVar.Z.setScaleY(1.0f);
+                hycVar.Z.setScaleX(1.0f);
+                hycVar.Z.setVisibility(8);
+                break;
+            case 8:
+                hycVar.E.setVisibility(8);
+                break;
+            default:
+                hycVar.f0.setVisibility(8);
+                break;
         }
-        synchronized (yn0Var.n) {
-            if (yn0Var.q) {
-                return yn0Var.p;
-            }
-            return null;
-        }
-    }
-
-    public int getVideoHeight() {
-        return this.e;
-    }
-
-    public int getVideoWidth() {
-        return this.d;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int i3;
-        if (this.b != null || surfaceTexture == null || this.a == null) {
-            return;
-        }
-        gn4 gn4Var = new gn4(surfaceTexture, new t6c((Object) this, (byte) 16), this.f, this.s, i, i2);
-        this.b = gn4Var;
-        gn4Var.f(this.n, this.r);
-        gn4 gn4Var2 = this.b;
-        tn0 tn0Var = this.s;
-        yn0 yn0Var = gn4Var2.M;
-        if (yn0Var != null) {
-            tn0 tn0Var2 = yn0Var.t;
-            if (tn0Var2 != null && tn0Var2.m != null) {
-                tn0Var2.m = null;
-            }
-            yn0Var.t = tn0Var;
-            if (tn0Var != null && tn0Var.m != yn0Var) {
-                tn0Var.m = yn0Var;
-                tn0Var.d();
-            }
-        }
-        int i4 = this.d;
-        byte b = 0;
-        if (i4 != 0 && (i3 = this.e) != 0) {
-            gn4 gn4Var3 = this.b;
-            gn4Var3.getClass();
-            gn4Var3.postRunnable(new cn4(gn4Var3, i4, i3, b));
-        }
-        this.b.b(true, true, false);
-        wxc wxcVar = this.h;
-        if (wxcVar != null) {
-            wxcVar.a(this.b);
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        gn4 gn4Var = this.b;
-        if (gn4Var == null) {
-            return true;
-        }
-        gn4Var.postRunnable(new en4(gn4Var, (byte) 0));
-        this.b = null;
-        return true;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        gn4 gn4Var = this.b;
-        if (gn4Var != null) {
-            gn4Var.postRunnable(new cn4(gn4Var, i, i2, (byte) 1));
-            this.b.b(false, true, false);
-            this.b.postRunnable(new noc(this, (byte) 10));
-        }
-    }
-
-    public void setDelegate(wxc wxcVar) {
-        this.h = wxcVar;
-        gn4 gn4Var = this.b;
-        if (gn4Var != null) {
-            if (wxcVar == null) {
-                gn4Var.c(null);
-            } else {
-                wxcVar.a(gn4Var);
-            }
-        }
-    }
-
-    public void setHDRInfo(zpb zpbVar) {
-        this.f = zpbVar;
-        gn4 gn4Var = this.b;
-        if (gn4Var != null) {
-            gn4Var.postRunnable(new hm4(gn4Var, zpbVar, (byte) 4));
-        }
-    }
-
-    @Override // android.view.TextureView
-    public void setTransform(Matrix matrix) {
-        super.setTransform(matrix);
-        gn4 gn4Var = this.b;
-        if (gn4Var != null) {
-            int width = getWidth();
-            int height = getHeight();
-            yn0 yn0Var = gn4Var.M;
-            if (yn0Var != null) {
-                Matrix matrix2 = yn0Var.v;
-                matrix.invert(matrix2);
-                float f = width;
-                float f2 = height;
-                matrix2.preScale(f, f2);
-                matrix2.postScale(1.0f / f, 1.0f / f2);
-                yn0Var.c(matrix2);
-                gn4Var.b(false, false, false);
-            }
-        }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

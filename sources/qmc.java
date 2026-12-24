@@ -1,40 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class qmc extends gn9 {
-    public Context c;
-    public View d;
-    public int e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class qmc extends bh0 {
+    public ByteBuffer d;
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
+    static {
+        Logger.getLogger(qmc.class.getName());
     }
 
-    @Override // gn9
-    public final int b() {
-        return 2;
+    @Override // bh0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
     }
 
-    @Override // gn9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
-    }
-
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        return i == 0 ? new lm9(new pmc(this.c, (byte) 0)) : new lm9(this.d);
+    public final String toString() {
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

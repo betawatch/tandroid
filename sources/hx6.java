@@ -1,7 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface hx6 {
-    Object c(Object obj, Object obj2);
+public final /* synthetic */ class hx6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uz6 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+
+    public /* synthetic */ hx6(uz6 uz6Var, boolean z, int i, byte b) {
+        this.a = b;
+        this.b = uz6Var;
+        this.c = z;
+        this.d = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        boolean z = this.c;
+        uz6 uz6Var = this.b;
+        switch (b) {
+            case 0:
+                uz6Var.r0[z ? 1 : 0] = i;
+                break;
+            default:
+                uz6Var.x0[z ? 1 : 0] = false;
+                uz6Var.y0[z ? 1 : 0] = true;
+                uz6Var.r0[z ? 1 : 0] = i;
+                break;
+        }
+    }
 }

@@ -1,36 +1,148 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
 import android.view.View;
-import java.io.Serializable;
+import android.widget.FrameLayout;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h42 implements a42, wvc, xvc {
-    public final /* synthetic */ n42 a;
+public final class h42 extends FrameLayout {
+    public final mf0 a;
+    public final og0 b;
+    public final xxa c;
+    public final yi2 d;
+    public final ad0 e;
+    public TLRPC.User f;
+    public int h;
+    public CharSequence n;
+    public CharSequence r;
+    public TLRPC.User s;
+    public String w;
+    public boolean x;
 
-    public /* synthetic */ h42(n42 n42Var) {
-        this.a = n42Var;
+    public h42(Context context, k0c k0cVar) {
+        super(context);
+        this.e = new ad0(k0cVar);
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        mf0Var.setRoundRadius(bm.M(23.0f));
+        boolean z = wi6.a0;
+        addView(mf0Var, n6f.d(46, 46.0f, (z ? 5 : 3) | 48, z ? 0.0f : 14.0f, 9.0f, z ? 14.0f : 0.0f, 0.0f));
+        og0 og0Var = new og0(context, (byte) 1);
+        this.b = og0Var;
+        xw7.i(og0Var);
+        r1c.W(og0Var, p0c.d5, k0cVar);
+        og0Var.setTypeface(bm.o());
+        og0Var.setTextSize(16);
+        og0Var.setGravity((wi6.a0 ? 5 : 3) | 48);
+        boolean z2 = wi6.a0;
+        addView(og0Var, n6f.d(-1, 20.0f, (z2 ? 5 : 3) | 48, z2 ? 28.0f : 72.0f, 12.0f, z2 ? 72.0f : 28.0f, 0.0f));
+        xxa xxaVar = new xxa(context);
+        this.c = xxaVar;
+        xxaVar.setTextSize(13);
+        r1c.W(xxaVar, p0c.k5, k0cVar);
+        xxaVar.setGravity((wi6.a0 ? 5 : 3) | 48);
+        boolean z3 = wi6.a0;
+        addView(xxaVar, n6f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 28.0f : 72.0f, 36.0f, z3 ? 72.0f : 28.0f, 0.0f));
+        yi2 yi2Var = new yi2(21, k0cVar, context);
+        this.d = yi2Var;
+        yi2Var.b(-1, p0c.X5, p0c.e7);
+        yi2Var.setDrawUnchecked(false);
+        yi2Var.setDrawBackgroundAsArc(3);
+        boolean z4 = wi6.a0;
+        addView(yi2Var, n6f.d(24, 24.0f, (z4 ? 5 : 3) | 48, z4 ? 0.0f : 44.0f, 37.0f, z4 ? 44.0f : 0.0f, 0.0f));
     }
 
-    @Override // xvc
-    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
-        this.a.d0(zqcVar, view);
-        return Boolean.TRUE;
-    }
-
-    @Override // a42
-    public final float get() {
-        n42 n42Var = this.a;
-        float bottom = n42Var.O.getBottom();
-        ep3 ep3Var = n42Var.R;
-        if (ep3Var == null) {
-            return bottom;
+    public final void a(TLRPC.User user, CharSequence charSequence, g42 g42Var, boolean z) {
+        mf0 mf0Var = this.a;
+        og0 og0Var = this.b;
+        if (user == null && charSequence == null) {
+            this.r = null;
+            this.n = null;
+            og0Var.l("", false);
+            this.c.l("", false);
+            mf0Var.setImageDrawable(null);
+        } else {
+            this.r = null;
+            this.n = charSequence;
+            this.f = user;
+            this.x = z;
+            setWillNotDraw(!z);
+            ad0 ad0Var = this.e;
+            TLRPC.User user2 = this.f;
+            if (user2 != null) {
+                ad0Var.q(user2);
+                TLRPC.UserStatus userStatus = this.f.status;
+            } else {
+                CharSequence charSequence2 = this.n;
+                long j = this.h;
+                if (charSequence2 != null) {
+                    ad0Var.j(j, charSequence2.toString(), null, null);
+                } else {
+                    ad0Var.j(j, "#", null, null);
+                }
+            }
+            CharSequence charSequence3 = this.n;
+            if (charSequence3 != null) {
+                og0Var.l(charSequence3, false);
+            } else {
+                TLRPC.User user3 = this.f;
+                og0Var.l(user3 != null ? moc.r(user3) : "", false);
+            }
+            setStatus(this.r);
+            TLRPC.User user4 = this.f;
+            if (user4 != null) {
+                mf0Var.g(user4, ad0Var);
+            } else {
+                mf0Var.setImageDrawable(ad0Var);
+            }
         }
-        return Math.max(bottom, cm.U1(bottom, ((ep3Var.getPaddingBottom() + (ep3Var.getPaddingTop() + ep3Var.getTop())) + ep3Var.getMetadata().g.a) - cm.M(14.0f), ep3Var.getMetadata().c.a));
+        Utilities.e.b(new dz1(this, g42Var, (byte) 11));
     }
 
-    @Override // wvc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.d0((zqc) obj, (View) obj2);
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.x) {
+            canvas.drawLine(wi6.a0 ? 0.0f : bm.M(70.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(70.0f) : 0), getMeasuredHeight() - 1, p0c.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.x ? 1 : 0), TLObject.FLAG_30));
+    }
+
+    public void setCurrentId(int i) {
+        this.h = i;
+    }
+
+    public void setStatus(CharSequence charSequence) {
+        String str;
+        this.r = charSequence;
+        if (charSequence != null) {
+            this.c.l(charSequence, false);
+            return;
+        }
+        TLRPC.User user = this.f;
+        if (user != null) {
+            if (TextUtils.isEmpty(user.phone)) {
+                this.c.l(wi6.M0(2131747425, null), false);
+            } else if (this.s != this.f && (str = this.w) != null) {
+                this.c.l(str, false);
+            } else {
+                this.c.l("", false);
+                Utilities.e.b(new f42(this, (byte) 0));
+            }
+        }
     }
 }

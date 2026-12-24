@@ -1,34 +1,58 @@
 // default package
 
-import java.text.Collator;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sy2 implements Comparator {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sy2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Collator b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ fz2 b;
 
-    public /* synthetic */ sy2(Object obj, Collator collator, byte b) {
+    public /* synthetic */ sy2(fz2 fz2Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = collator;
+        this.b = fz2Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
+        fz2 fz2Var = this.b;
         switch (b) {
             case 0:
-                gz2 gz2Var = (gz2) obj3;
-                return collator.compare(muc.k(gz2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), muc.k(gz2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
+                fz2Var.K = false;
+                fz2Var.z.invalidate();
+                fz2Var.b();
+                break;
+            case 1:
+                Activity activity = fz2Var.w;
+                if (activity instanceof LaunchActivity) {
+                    LaunchActivity launchActivity = (LaunchActivity) activity;
+                    if (launchActivity.O() != null && launchActivity.O().getLastFragment() != null) {
+                        launchActivity.O().getLastFragment().dismissCurrentDialog();
+                    }
+                    launchActivity.u0(new PremiumPreviewFragment(0, PremiumPreviewFragment.q0(5)));
+                }
+                fz2Var.K = false;
+                fz2Var.z.invalidate();
+                fz2Var.b();
+                break;
+            case 2:
+                dz2 dz2Var = fz2Var.l;
+                if (dz2Var != null) {
+                    dz2Var.N();
+                }
+                fz2Var.d();
+                break;
             default:
-                cu6 cu6Var = (cu6) obj3;
-                return collator.compare(muc.k((TLRPC.User) cu6Var.f(((TLRPC.TL_contact) obj).user_id), true), muc.k((TLRPC.User) cu6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+                dz2 dz2Var2 = fz2Var.l;
+                if (dz2Var2 != null) {
+                    dz2Var2.q();
+                }
+                fz2Var.d();
+                break;
         }
     }
 }

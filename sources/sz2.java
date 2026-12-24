@@ -1,36 +1,58 @@
 // default package
 
-import android.content.ClipData;
-import android.net.Uri;
-import android.os.Bundle;
-import android.view.ContentInfo;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class sz2 implements tz2 {
-    public final ContentInfo.Builder a;
+public final class sz2 implements Iterable {
+    public final Object a = new Object();
+    public final HashMap b = new HashMap();
+    public Set c = Collections.EMPTY_SET;
+    public List d = Collections.EMPTY_LIST;
 
-    public sz2(ClipData clipData, int i) {
-        this.a = rz2.a(clipData, i);
+    public final int c(nu3 nu3Var) {
+        int intValue;
+        synchronized (this.a) {
+            intValue = this.b.containsKey(nu3Var) ? ((Integer) this.b.get(nu3Var)).intValue() : 0;
+        }
+        return intValue;
     }
 
-    @Override // tz2
-    public final xz2 build() {
-        return new xz2(new vz2(this.a.build()));
+    public final void i(nu3 nu3Var) {
+        synchronized (this.a) {
+            Integer num = (Integer) this.b.get(nu3Var);
+            if (num == null) {
+                return;
+            }
+            ArrayList arrayList = new ArrayList(this.d);
+            arrayList.remove(nu3Var);
+            this.d = DesugarCollections.unmodifiableList(arrayList);
+            int intValue = num.intValue();
+            HashMap hashMap = this.b;
+            if (intValue == 1) {
+                hashMap.remove(nu3Var);
+                HashSet hashSet = new HashSet(this.c);
+                hashSet.remove(nu3Var);
+                this.c = DesugarCollections.unmodifiableSet(hashSet);
+            } else {
+                hashMap.put(nu3Var, Integer.valueOf(num.intValue() - 1));
+            }
+        }
     }
 
-    @Override // tz2
-    public final void c(Uri uri) {
-        this.a.setLinkUri(uri);
-    }
-
-    @Override // tz2
-    public final void d(int i) {
-        this.a.setFlags(i);
-    }
-
-    @Override // tz2
-    public final void setExtras(Bundle bundle) {
-        this.a.setExtras(bundle);
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        Iterator it;
+        synchronized (this.a) {
+            it = this.d.iterator();
+        }
+        return it;
     }
 }

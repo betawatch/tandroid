@@ -1,18 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class i7c {
-    public final int a;
-    public final int b;
-    public final byte c;
-    public final float d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum i7c extends t9c {
+    public i7c() {
+        super("RawtextLessthanSign", 13);
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public i7c(int i, int i2, float f, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = f;
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        if (rl1Var.m('/')) {
+            d7cVar.e();
+            d7cVar.a(t9c.E);
+        } else {
+            d7cVar.f('<');
+            d7cVar.c = t9c.e;
+        }
     }
 }

@@ -1,61 +1,61 @@
 // default package
 
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class lx1 extends LinearLayout {
-    public ImageView a;
-    public TextView b;
-    public Space c;
-    public boolean d;
+public final /* synthetic */ class lx1 implements zpc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
+    public final /* synthetic */ long c;
 
-    public final void a(ImageView imageView, LinearLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = imageView;
-            addView(imageView, layoutParams);
-        }
+    public /* synthetic */ lx1(ChatActivityEnterView chatActivityEnterView, long j, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+        this.c = j;
     }
 
-    public final void b(Space space, LinearLayout.LayoutParams layoutParams) {
-        if (this.c == null) {
-            this.c = space;
-            addView(space, layoutParams);
-        }
-    }
-
-    public final void c(TextView textView, LinearLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = textView;
-            addView(textView, layoutParams);
-        }
-    }
-
-    public abstract void d();
-
-    public ImageView getImageView() {
-        return this.a;
-    }
-
-    public TextView getTextView() {
-        return this.b;
-    }
-
-    public void setEditButton(boolean z) {
-        this.d = z;
-    }
-
-    public void setOnlyIconMode(boolean z) {
-        TextView textView = this.b;
-        if (textView != null) {
-            textView.setVisibility(z ? 8 : 0);
-        }
-        Space space = this.c;
-        if (space != null) {
-            space.setVisibility(z ? 8 : 0);
+    @Override // zpc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        long j = this.c;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj2;
+                Integer num2 = (Integer) obj3;
+                Boolean bool = (Boolean) obj4;
+                int i = ChatActivityEnterView.V7;
+                ChatActivityEnterView chatActivityEnterView = this.b;
+                chatActivityEnterView.C1((TL_iv.RichMessage) obj);
+                if (!chatActivityEnterView.c() || num.intValue() != 0) {
+                    chatActivityEnterView.F1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
+                    break;
+                } else {
+                    dk.I(chatActivityEnterView.D3, j, new iy1(chatActivityEnterView), chatActivityEnterView.K4);
+                    break;
+                }
+                break;
+            default:
+                Integer num3 = (Integer) obj2;
+                Integer num4 = (Integer) obj3;
+                Boolean bool2 = (Boolean) obj4;
+                int i2 = ChatActivityEnterView.V7;
+                ChatActivityEnterView chatActivityEnterView2 = this.b;
+                chatActivityEnterView2.F0.setText((CharSequence) obj);
+                if (chatActivityEnterView2.O2 == null) {
+                    if (!chatActivityEnterView2.c() || num3.intValue() != 0) {
+                        chatActivityEnterView2.F1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
+                        break;
+                    } else {
+                        dk.I(chatActivityEnterView2.D3, j, new fy1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
+                        break;
+                    }
+                } else {
+                    chatActivityEnterView2.w0();
+                    break;
+                }
+                break;
         }
     }
 }

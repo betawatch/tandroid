@@ -1,26 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import org.telegram.messenger.a;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
 public abstract class ydf {
-    public static boolean a(ce6 ce6Var) {
-        Context context = a.b;
-        int componentEnabledSetting = context.getPackageManager().getComponentEnabledSetting(ce6Var.a(context));
-        return componentEnabledSetting == 1 || (componentEnabledSetting == 0 && ce6Var == ce6.h);
-    }
-
-    public static void b(ce6 ce6Var) {
-        Context context = a.b;
-        PackageManager packageManager = context.getPackageManager();
-        ce6[] values = ce6.values();
-        int length = values.length;
-        for (int i = 0; i < length; i++) {
-            ce6 ce6Var2 = values[i];
-            packageManager.setComponentEnabledSetting(ce6Var2.a(context), ce6Var2 == ce6Var ? 1 : 2, 1);
+    public static String a(String str, Object... objArr) {
+        int indexOf;
+        String sb;
+        String valueOf = String.valueOf(str);
+        int i = 0;
+        for (int i2 = 0; i2 < objArr.length; i2++) {
+            Object obj = objArr[i2];
+            if (obj == null) {
+                sb = "null";
+            } else {
+                try {
+                    sb = obj.toString();
+                } catch (Exception e) {
+                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
+                    Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str2), (Throwable) e);
+                    StringBuilder p = vu8.p("<", str2, " threw ");
+                    p.append(e.getClass().getName());
+                    p.append(">");
+                    sb = p.toString();
+                }
+            }
+            objArr[i2] = sb;
         }
+        StringBuilder sb2 = new StringBuilder(valueOf.length() + (objArr.length << 4));
+        int i3 = 0;
+        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i3)) != -1) {
+            sb2.append((CharSequence) valueOf, i3, indexOf);
+            sb2.append(objArr[i]);
+            i3 = indexOf + 2;
+            i++;
+        }
+        sb2.append((CharSequence) valueOf, i3, valueOf.length());
+        if (i < objArr.length) {
+            sb2.append(" [");
+            sb2.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb2.append(", ");
+                sb2.append(objArr[i4]);
+            }
+            sb2.append(']');
+        }
+        return sb2.toString();
     }
 }

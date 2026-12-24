@@ -1,56 +1,76 @@
 // default package
 
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.PopupWindow;
 import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class rp implements Runnable {
+public final class rp extends wwc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cq b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ rp(cq cqVar, byte b) {
+    public /* synthetic */ rp(Object obj, byte b) {
         this.a = b;
-        this.b = cqVar;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ViewGroup viewGroup;
+    @Override // wwc, vwc
+    public final void b() {
         byte b = this.a;
-        cq cqVar = this.b;
-        byte b2 = 0;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                if ((cqVar.m0 & 1) != 0) {
-                    cqVar.j(0);
+                ((qp) obj).b.E.setVisibility(0);
+                break;
+            case 1:
+                bq bqVar = (bq) obj;
+                bqVar.E.setVisibility(0);
+                if (bqVar.E.getParent() instanceof View) {
+                    View view = (View) bqVar.E.getParent();
+                    WeakHashMap weakHashMap = cvc.a;
+                    suc.c(view);
+                    break;
                 }
-                if ((cqVar.m0 & TLObject.FLAG_12) != 0) {
-                    cqVar.j(v18.s1);
-                }
-                cqVar.l0 = false;
-                cqVar.m0 = 0;
+                break;
+        }
+    }
+
+    @Override // vwc
+    public final void c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                bq bqVar = ((qp) obj).b;
+                bqVar.E.setAlpha(1.0f);
+                bqVar.H.d(null);
+                bqVar.H = null;
+                break;
+            case 1:
+                bq bqVar2 = (bq) obj;
+                bqVar2.E.setAlpha(1.0f);
+                bqVar2.H.d(null);
+                bqVar2.H = null;
                 break;
             default:
-                cqVar.I.showAtLocation(cqVar.H, 55, 0, 0);
-                t3d t3dVar = cqVar.K;
-                if (t3dVar != null) {
-                    t3dVar.b();
+                bq bqVar3 = (bq) ((vj2) obj).c;
+                bqVar3.E.setVisibility(8);
+                PopupWindow popupWindow = bqVar3.F;
+                if (popupWindow != null) {
+                    popupWindow.dismiss();
+                } else if (bqVar3.E.getParent() instanceof View) {
+                    View view = (View) bqVar3.E.getParent();
+                    WeakHashMap weakHashMap = cvc.a;
+                    suc.c(view);
                 }
-                if (cqVar.M && (viewGroup = cqVar.N) != null) {
-                    WeakHashMap weakHashMap = c2d.a;
-                    if (viewGroup.isLaidOut()) {
-                        cqVar.H.setAlpha(0.0f);
-                        t3d a = c2d.a(cqVar.H);
-                        a.a(1.0f);
-                        cqVar.K = a;
-                        a.d(new sp(this, b2));
-                        break;
-                    }
-                }
-                cqVar.H.setAlpha(1.0f);
-                cqVar.H.setVisibility(0);
+                bqVar3.E.e();
+                bqVar3.H.d(null);
+                bqVar3.H = null;
+                ViewGroup viewGroup = bqVar3.K;
+                WeakHashMap weakHashMap2 = cvc.a;
+                suc.c(viewGroup);
                 break;
         }
     }

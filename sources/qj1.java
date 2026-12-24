@@ -1,145 +1,126 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class qj1 extends FrameLayout implements c6c {
-    public t3b a;
-    public y2c b;
-    public pm c;
-    public f6c d;
-    public boolean e;
-    public int f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class qj1 extends lsb implements ow4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public final void a(int i, int i2, boolean z) {
-        if (i2 < 0) {
-            b(null);
-        } else if (i2 < 7) {
-            this.f = j6c.u0(j6c.l8[i2], this.d);
-        } else {
-            ep7 s1 = ep7.s1(i);
-            vo7 vo7Var = z ? s1.K3 : s1.L3;
-            b(vo7Var != null ? vo7Var.d(i2) : null);
-        }
-        invalidate();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qj1(Object obj, Object obj2, nz2 nz2Var, byte b) {
+        super(2, nz2Var);
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
     }
 
-    public final void b(uo7 uo7Var) {
-        f6c f6cVar = this.d;
-        if (uo7Var != null) {
-            this.f = uo7Var.e(0, f6cVar);
-            return;
-        }
-        int i = j6c.m8;
-        if (cm.B(j6c.u0(i, f6cVar)) > 0.8f) {
-            this.f = j6c.u0(j6c.h6, f6cVar);
-        } else if (cm.B(j6c.u0(i, f6cVar)) < 0.2f) {
-            this.f = j6c.p1(0.5f, j6c.u0(j6c.u8, f6cVar));
-        } else {
-            this.f = j6c.s(j6c.u0(j6c.X5, f6cVar), j6c.p1(0.7f, qj8.H0(j6c.u0(i, f6cVar))));
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                qj1 qj1Var = new qj1((kq4) obj3, (sj1) obj2, nz2Var, (byte) 0);
+                qj1Var.c = obj;
+                return qj1Var;
+            default:
+                qj1 qj1Var2 = new qj1((eb3) obj3, (ow4) obj2, nz2Var, (byte) 1);
+                qj1Var2.c = obj;
+                return qj1Var2;
         }
     }
 
-    public final void c(long j, boolean z, boolean z2) {
-        pm pmVar = this.c;
-        if (j == 0) {
-            pmVar.g(null, z2);
-            if (this.b == null) {
-                this.b = new y2c(on6.M0(2131752271, null), 16.0f, null);
-            }
-        } else {
-            pmVar.j(j, z2);
-            this.b = null;
+    @Override // ow4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        i03 i03Var = (i03) obj;
+        nz2 nz2Var = (nz2) obj2;
+        switch (b) {
         }
-        pmVar.m(z, z2);
+        return ((qj1) create(i03Var, nz2Var)).invokeSuspend(emcVar);
     }
 
-    public final void d(TLRPC.Document document) {
-        pm pmVar = this.c;
-        if (document == null) {
-            pmVar.g(null, false);
-            if (this.b == null) {
-                this.b = new y2c(on6.M0(2131752271, null), 16.0f, null);
-            }
-        } else {
-            pmVar.i(document, false);
-            this.b = null;
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        j03 j03Var = j03.a;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                emc emcVar = emc.a;
+                if (!z) {
+                    icf.b(obj);
+                    i03 i03Var = (i03) this.c;
+                    kq4 kq4Var = (kq4) obj3;
+                    sj1 sj1Var = (sj1) obj2;
+                    a03 a03Var = sj1Var.a;
+                    int i = sj1Var.b;
+                    if (i == -3) {
+                        i = -2;
+                    }
+                    d21 d21Var = sj1Var.c;
+                    ow4 rj1Var = new rj1(sj1Var, null, (byte) 0);
+                    fz8 fz8Var = new fz8(ese.b(i03Var, a03Var), aae.a(i, d21Var, 4));
+                    fz8Var.R(l03.b, fz8Var, rj1Var);
+                    this.b = true;
+                    Object a = m0f.a(kq4Var, fz8Var, true, this);
+                    if (a != j03Var) {
+                        a = emcVar;
+                    }
+                    if (a == j03Var) {
+                        return j03Var;
+                    }
+                } else {
+                    if (!z) {
+                        cub.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    icf.b(obj);
+                }
+                return emcVar;
+            default:
+                eb3 eb3Var = (eb3) obj3;
+                boolean z2 = this.b;
+                if (!z2) {
+                    icf.b(obj);
+                    i03 i03Var2 = (i03) this.c;
+                    es2 a2 = uce.a();
+                    ua7 ua7Var = new ua7((ow4) obj2, a2, eb3Var.h.P(), i03Var2.c());
+                    yja yjaVar = eb3Var.l;
+                    Object d = ((f21) yjaVar.d).d(ua7Var);
+                    if (d instanceof wk1) {
+                        Throwable th = ((wk1) d).a;
+                        if (th == null) {
+                            throw new fm2("Channel was closed normally");
+                        }
+                        throw th;
+                    }
+                    if (!(d instanceof xk1)) {
+                        if (((AtomicInteger) ((mnd) yjaVar.e).b).getAndIncrement() == 0) {
+                            y8e.b((i03) yjaVar.b, new zm4(yjaVar, null));
+                        }
+                        this.b = true;
+                        Object h = a2.h(this);
+                        return h == j03Var ? j03Var : h;
+                    }
+                    cub.b("Check failed.");
+                } else {
+                    if (z2) {
+                        icf.b(obj);
+                        return obj;
+                    }
+                    cub.b("call to 'resume' before 'invoke' with coroutine");
+                }
+                return null;
         }
-        pmVar.m(false, false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        f6c f6cVar = this.d;
-        super.dispatchDraw(canvas);
-        f();
-        pm pmVar = this.c;
-        pmVar.k(Integer.valueOf(this.f));
-        y2c y2cVar = this.b;
-        if (y2cVar != null) {
-            canvas2 = canvas;
-            y2cVar.c((getMeasuredWidth() - this.b.j()) - cm.M(19.0f), getMeasuredHeight() / 2.0f, 1.0f, j6c.u0(j6c.k6, f6cVar), canvas2);
-        } else {
-            canvas2 = canvas;
-            pmVar.draw(canvas2);
-        }
-        if (this.e) {
-            Paint c = f6cVar != null ? f6cVar.c("paintDivider") : j6c.h0;
-            if (c != null) {
-                canvas2.drawLine(on6.a0 ? 0.0f : cm.M(23.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (on6.a0 ? cm.M(23.0f) : 0), getMeasuredHeight() - 1, c);
-            }
-        }
-    }
-
-    public final void e(int i) {
-        t3b t3bVar = this.a;
-        if (i <= 0) {
-            t3bVar.i(null);
-            return;
-        }
-        t3bVar.i(new sc(i, this.d, getContext(), false));
-        t3bVar.setDrawablePadding(cm.M(6.0f));
-    }
-
-    public final void f() {
-        pm pmVar = this.c;
-        pmVar.setBounds((getWidth() - pmVar.s) - cm.M(21.0f), (getHeight() - pmVar.s) / 2, getWidth() - cm.M(21.0f), (getHeight() + pmVar.s) / 2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.a();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.b();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // c6c
-    public final void updateColors() {
-        t3b t3bVar = this.a;
-        if (t3bVar != null) {
-            t3bVar.setTextColor(j6c.u0(j6c.A6, this.d));
-        }
-    }
-
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

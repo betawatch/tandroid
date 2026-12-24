@@ -1,96 +1,192 @@
 // default package
 
+import android.animation.AnimatorSet;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import java.util.ArrayList;
+import android.graphics.RectF;
+import android.graphics.drawable.BitmapDrawable;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class lua {
-    public nq9 a;
-    public hq9 b;
-    public Paint c;
-    public Paint d;
-    public Paint e;
-    public Paint f;
-    public Paint g;
-    public cua h;
-    public float i;
-    public float j;
-    public kua k;
-    public hua l;
-    public ArrayList m;
-    public ArrayList n;
-    public Matrix o;
-    public float[] p;
+public final class lua extends FrameLayout {
+    public final mf0 a;
+    public final TextView b;
+    public final ii8 c;
+    public final View d;
+    public final yi2 e;
+    public final FrameLayout f;
+    public AnimatorSet h;
+    public fc7 n;
+    public final /* synthetic */ oua r;
 
-    public static float a(float f, float f2, float f3, float f4, float f5, float f6) {
-        float f7 = f5 - f3;
-        float f8 = f6 - f4;
-        float max = Math.max(Math.min((((f2 - f4) * f8) + ((f - f3) * f7)) / ((f8 * f8) + (f7 * f7)), 1.0f), 0.0f);
-        float f9 = ((f7 * max) + f3) - f;
-        float f10 = ((max * f8) + f4) - f2;
-        return (float) Math.sqrt((f10 * f10) + (f9 * f9));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lua(oua ouaVar, Context context) {
+        super(context);
+        this.r = ouaVar;
+        setWillNotDraw(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.f = frameLayout;
+        addView(frameLayout, n6f.c(-1.0f, -1));
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        mf0Var.getImageReceiver().G0 = true;
+        mf0Var.getImageReceiver().H0 = true;
+        frameLayout.addView(mf0Var, n6f.c(-1.0f, -1));
+        ii8 ii8Var = new ii8(context, (byte) 1);
+        ii8Var.b = new RectF();
+        this.c = ii8Var;
+        ii8Var.setWillNotDraw(false);
+        ii8Var.setPadding(bm.M(5.0f), 0, bm.M(5.0f), 0);
+        frameLayout.addView(ii8Var, n6f.d(-2, 17.0f, 83, 4.0f, 0.0f, 0.0f, 4.0f));
+        ImageView imageView = new ImageView(context);
+        imageView.setImageResource(R.drawable.play_mini_video);
+        ii8Var.addView(imageView, n6f.e(-2, -2, 19));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setTextColor(-1);
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 12.0f);
+        textView.setImportantForAccessibility(2);
+        ii8Var.addView(textView, n6f.d(-2, -2.0f, 19, 13.0f, -0.7f, 0.0f, 0.0f));
+        View view = new View(context);
+        this.d = view;
+        view.setBackgroundDrawable(p0c.L0(false));
+        addView(view, n6f.c(-1.0f, -1));
+        yi2 yi2Var = new yi2(21, null, context);
+        this.e = yi2Var;
+        yi2Var.setVisibility(4);
+        yi2Var.b(-1, p0c.ui, p0c.e7);
+        yi2Var.setDrawUnchecked(false);
+        yi2Var.setDrawBackgroundAsArc(1);
+        addView(yi2Var, n6f.d(24, 24.0f, 53, 0.0f, 1.0f, 1.0f, 0.0f));
     }
 
-    public final void b(Canvas canvas, g4b g4bVar, kua kuaVar) {
-        float width = (kuaVar.d / g4bVar.a) * canvas.getWidth();
-        float height = (kuaVar.e / g4bVar.b) * canvas.getHeight();
-        float M = cm.M(5.0f);
-        boolean z = kuaVar.a;
-        canvas.drawCircle(width, height, M, z ? this.d : this.f);
-        canvas.drawCircle((kuaVar.d / g4bVar.a) * canvas.getWidth(), (kuaVar.e / g4bVar.b) * canvas.getHeight(), cm.M(5.0f), z ? this.e : this.g);
+    @Override // android.view.View
+    public final void clearAnimation() {
+        super.clearAnimation();
+        AnimatorSet animatorSet = this.h;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.h = null;
+        }
     }
 
-    public final void c(float f, float f2, boolean z) {
-        float[] fArr = this.p;
-        fArr[0] = f;
-        fArr[1] = f2;
-        d(z);
-    }
-
-    public final void d(boolean z) {
-        float[] fArr = this.p;
-        cua cuaVar = this.h;
-        if (cuaVar != null) {
-            float f = cuaVar.h;
-            if (f != 0.0f) {
-                float f2 = fArr[0] - cuaVar.b;
-                fArr[0] = f2;
-                fArr[1] = fArr[1] - cuaVar.c;
-                double d = f * (z ? -1 : 1);
-                float cos = (float) ((Math.cos(d) * f2) - (Math.sin(d) * fArr[1]));
-                float d2 = (float) wz8.d(d, fArr[1], Math.sin(d) * fArr[0]);
-                cua cuaVar2 = this.h;
-                fArr[0] = cos + cuaVar2.b;
-                fArr[1] = d2 + cuaVar2.c;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (!this.e.a.q) {
+            mf0 mf0Var = this.a;
+            if (mf0Var.getImageReceiver().A() && mf0Var.getImageReceiver().i1 == 1.0f && !PhotoViewer.Q0(this.n)) {
+                return;
             }
         }
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), this.r.n);
     }
 
-    public final void e() {
-        cua cuaVar;
-        nq9 nq9Var = this.a;
-        if (nq9Var == null || nq9Var.getPainting() == null || (cuaVar = this.h) == null) {
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        if (this.n.N3()) {
+            accessibilityNodeInfo.setText(wi6.M0(2131753947, null));
+        } else if (fc7.V4(this.n.k)) {
+            accessibilityNodeInfo.setText(wi6.M0(2131753918, null) + ", " + wi6.z((int) this.n.P0()));
+        } else {
+            accessibilityNodeInfo.setText(wi6.M0(2131753933, null));
+        }
+        if (this.e.a.q) {
+            accessibilityNodeInfo.setCheckable(true);
+            accessibilityNodeInfo.setChecked(true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        this.d.drawableHotspotChanged(motionEvent.getX(), motionEvent.getY());
+        return super.onTouchEvent(motionEvent);
+    }
+
+    public void setMessageObject(fc7 fc7Var) {
+        TLRPC.PhotoSize photoSize;
+        this.n = fc7Var;
+        this.a.getImageReceiver().t0(!PhotoViewer.Q0(fc7Var), false);
+        if (!TextUtils.isEmpty(pk7.u1(this.r.s).G1(fc7Var.k.restriction_reason))) {
+            this.c.setVisibility(4);
+            this.a.setImageResource(R.drawable.photo_placeholder_in);
             return;
         }
-        cuaVar.f = nq9Var.getCurrentWeight();
-        sc8 painting = nq9Var.getPainting();
-        cua cuaVar2 = this.h;
-        int currentColor = nq9Var.getCurrentColor();
-        if (cuaVar2 == null) {
-            painting.getClass();
-        } else if (painting.r != null) {
-            painting.f.f(new rh5((Object) painting, (Object) cuaVar2, currentColor, (byte) 25));
+        if (fc7.V4(fc7Var.k)) {
+            this.c.setVisibility(0);
+            this.b.setText(bm.h0((int) fc7Var.P0(), false, false));
+            TLRPC.Document I0 = fc7Var.I0();
+            TLRPC.PhotoSize y = uf4.y(I0.thumbs, 50, false, null, false);
+            TLRPC.PhotoSize y2 = uf4.y(I0.thumbs, xw7.q5, false, null, false);
+            photoSize = y != y2 ? y2 : null;
+            if (y == null) {
+                this.a.setImageResource(R.drawable.photo_placeholder_in);
+                return;
+            }
+            BitmapDrawable bitmapDrawable = fc7Var.I1;
+            mf0 mf0Var = this.a;
+            if (bitmapDrawable != null) {
+                mf0Var.o(gu5.c(photoSize, I0), "100_100", null, fc7Var.I1, fc7Var);
+                return;
+            } else {
+                mf0Var.l(gu5.c(photoSize, I0), "100_100", gu5.c(y, I0), "b", a.b.getResources().getDrawable(R.drawable.photo_placeholder_in), null, 0, fc7Var);
+                return;
+            }
         }
-        this.m.clear();
-        this.n.clear();
-        this.h = null;
-        mq9 mq9Var = nq9Var.a;
-        if (mq9Var != null) {
-            mq9Var.G();
+        TLRPC.MessageMedia messageMedia = fc7Var.k.media;
+        if (!(messageMedia instanceof TLRPC.TL_messageMediaPhoto) || messageMedia.photo == null || fc7Var.p0.isEmpty()) {
+            this.c.setVisibility(4);
+            this.a.setImageResource(R.drawable.photo_placeholder_in);
+            return;
         }
-        nq9Var.e.z = true;
+        this.c.setVisibility(4);
+        TLRPC.PhotoSize y3 = uf4.y(fc7Var.p0, 50, false, null, false);
+        TLRPC.PhotoSize y4 = uf4.y(fc7Var.p0, xw7.q5, false, y3, false);
+        if (!fc7Var.z0 && !ot3.q(this.r.s).d(fc7Var)) {
+            BitmapDrawable bitmapDrawable2 = fc7Var.I1;
+            mf0 mf0Var2 = this.a;
+            if (bitmapDrawable2 != null) {
+                mf0Var2.l(null, null, null, null, bitmapDrawable2, null, 0, fc7Var);
+                return;
+            } else {
+                mf0Var2.l(null, null, gu5.f(y3, fc7Var.n0), "b", a.b.getResources().getDrawable(R.drawable.photo_placeholder_in), null, 0, fc7Var);
+                return;
+            }
+        }
+        photoSize = y4 != y3 ? y3 : null;
+        BitmapDrawable bitmapDrawable3 = fc7Var.I1;
+        mf0 mf0Var3 = this.a;
+        if (bitmapDrawable3 != null) {
+            ImageReceiver imageReceiver = mf0Var3.getImageReceiver();
+            gu5 f = gu5.f(y4, fc7Var.n0);
+            long j = 0;
+            BitmapDrawable bitmapDrawable4 = fc7Var.I1;
+            if (y4 != null) {
+                j = y4.size;
+            }
+            imageReceiver.X(f, "100_100", null, null, bitmapDrawable4, j, null, fc7Var, fc7.d6(fc7Var.k) ? 2 : 1);
+            return;
+        }
+        long j2 = 0;
+        ImageReceiver imageReceiver2 = mf0Var3.getImageReceiver();
+        gu5 f2 = gu5.f(y4, fc7Var.n0);
+        gu5 f3 = gu5.f(photoSize, fc7Var.n0);
+        if (y4 != null) {
+            j2 = y4.size;
+        }
+        imageReceiver2.X(f2, "100_100", f3, "b", null, j2, null, fc7Var, fc7.d6(fc7Var.k) ? 2 : 1);
     }
 }

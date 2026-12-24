@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class c1f {
-    public static final void a(i13 i13Var, Throwable th) {
-        try {
-            zk zkVar = (zk) i13Var.get(bt7.a);
-            if (zkVar != null) {
-                zkVar.c(th);
-            } else {
-                r0f.a(i13Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                v6f.a(runtimeException, th);
-                th = runtimeException;
-            }
-            r0f.a(i13Var, th);
+public final class c1f implements m08 {
+    public static final c1f a = new c1f();
+
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

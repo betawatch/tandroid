@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class d extends AnimatorListenerAdapter {
     public final /* synthetic */ o a;
@@ -16,44 +16,44 @@ public final class d extends AnimatorListenerAdapter {
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         o oVar = this.a;
-        rx rxVar = oVar.O;
-        if (oVar.j0.e) {
-            oVar.y0[0].setBackgroundDrawable(null);
-            m[] mVarArr = oVar.y0;
+        px pxVar = oVar.L;
+        if (oVar.g0.e) {
+            oVar.v0[0].setBackgroundDrawable(null);
+            m[] mVarArr = oVar.v0;
             m mVar = mVarArr[1];
             mVarArr[1] = mVarArr[0];
             mVarArr[0] = mVar;
-            oVar.l0.i();
-            oVar.e1.a(oVar.y0[0].getBackgroundColor(), true);
-            oVar.f1.a(oVar.y0[1].getBackgroundColor(), true);
-            if (rxVar != null) {
-                rxVar.z();
+            oVar.i0.i();
+            oVar.b1.a(oVar.v0[0].getBackgroundColor(), true);
+            oVar.c1.a(oVar.v0[1].getBackgroundColor(), true);
+            if (pxVar != null) {
+                pxVar.z();
             }
-            Object n = nk4.n(1, oVar.h0);
-            oVar.T0.Q(oVar.y0[0].b);
-            k4c k4cVar = oVar.T0;
-            k4cVar.z0 = oVar.y0[0].d;
-            k4cVar.e(true);
+            Object l = ho4.l(1, oVar.e0);
+            oVar.Q0.Q(oVar.v0[0].b);
+            qyb qybVar = oVar.Q0;
+            qybVar.z0 = oVar.v0[0].d;
+            qybVar.e(true);
             oVar.g0(false);
             oVar.d0();
-            oVar.y0[1].a();
-            oVar.y0[1].setVisibility(8);
-            if (n instanceof yw) {
-                ((yw) n).a();
+            oVar.v0[1].a();
+            oVar.v0[1].setVisibility(8);
+            if (l instanceof ww) {
+                ((ww) l).a();
             }
-            if (n instanceof TLRPC.WebPage) {
-                fjd.o((TLRPC.WebPage) n);
+            if (l instanceof TLRPC.WebPage) {
+                dcd.o((TLRPC.WebPage) l);
             }
-        } else if (rxVar != null) {
-            rxVar.release();
+        } else if (pxVar != null) {
+            pxVar.release();
             oVar.p();
         } else {
             oVar.S();
             oVar.K();
         }
-        ArticleViewer$WindowView articleViewer$WindowView = oVar.j0;
+        ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
         articleViewer$WindowView.e = false;
         articleViewer$WindowView.d = false;
-        oVar.Y0 = false;
+        oVar.V0 = false;
     }
 }

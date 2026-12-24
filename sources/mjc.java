@@ -1,36 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mjc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ekc b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public interface mjc {
+    void a(int i, m88 m88Var);
 
-    public /* synthetic */ mjc(ekc ekcVar, byte b) {
-        this.a = b;
-        this.b = ekcVar;
-    }
+    void c(w5c w5cVar, bb4 bb4Var, ljc ljcVar);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ekc ekcVar = this.b;
-        switch (b) {
-            case 0:
-                if (ekcVar.i()) {
-                    ekcVar.j();
-                    break;
-                }
-                break;
-            default:
-                ujc ujcVar = ekcVar.N;
-                ujcVar.G1(true);
-                sjc sjcVar = ekcVar.y;
-                sjcVar.G1(true);
-                ekcVar.Q.a(true, true);
-                cm.Y3(sjcVar);
-                cm.Y3(ujcVar);
-                break;
-        }
-    }
+    void d();
 }

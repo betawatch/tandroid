@@ -1,43 +1,147 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class lm8 {
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float g;
-    public final float h;
-    public final float i;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-    public lm8(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
-        this.a = f;
-        this.b = f4;
-        this.c = f7;
-        this.d = f2;
-        this.e = f5;
-        this.f = f8;
-        this.g = f3;
-        this.h = f6;
-        this.i = f9;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class lm8 extends ctc {
+    public final /* synthetic */ byte q0;
+    public final /* synthetic */ tw7 r0;
+
+    public /* synthetic */ lm8(tw7 tw7Var, byte b) {
+        this.q0 = b;
+        this.r0 = tw7Var;
     }
 
-    public static lm8 a(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8) {
-        float f9 = ((f - f3) + f5) - f7;
-        float f10 = ((f2 - f4) + f6) - f8;
-        if (f9 == 0.0f && f10 == 0.0f) {
-            return new lm8(f3 - f, f5 - f3, f, f4 - f2, f6 - f4, f2, 0.0f, 0.0f, 1.0f);
+    @Override // ctc
+    public final void f0() {
+        byte b = this.q0;
+        tw7 tw7Var = this.r0;
+        switch (b) {
+            case 0:
+                super.f0();
+                PhotoViewer photoViewer = (PhotoViewer) tw7Var;
+                if (photoViewer.t4 == 0) {
+                    photoViewer.r1(false);
+                }
+                if (!photoViewer.V8) {
+                    gp.F(S());
+                    gp.z(false);
+                    break;
+                }
+                break;
+            default:
+                super.f0();
+                ((SecretMediaViewer) tw7Var).V.a(false, true);
+                break;
         }
-        float f11 = f3 - f5;
-        float f12 = f7 - f5;
-        float f13 = f4 - f6;
-        float f14 = f8 - f6;
-        float f15 = (f11 * f14) - (f12 * f13);
-        float c = y40.c(f12, f10, f14 * f9, f15);
-        float c2 = y40.c(f9, f13, f11 * f10, f15);
-        return new lm8((c * f3) + (f3 - f), (c2 * f7) + (f7 - f), f, (c * f4) + (f4 - f2), (c2 * f8) + (f8 - f2), f2, c, c2, 1.0f);
+    }
+
+    @Override // ctc
+    public final void g0() {
+        byte b = this.q0;
+        tw7 tw7Var = this.r0;
+        switch (b) {
+            case 0:
+                super.g0();
+                PhotoViewer photoViewer = (PhotoViewer) tw7Var;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                photoViewer.r1(true);
+                if (!photoViewer.V8) {
+                    gp.F(S());
+                    gp.z(true);
+                    break;
+                }
+                break;
+            default:
+                super.g0();
+                ((SecretMediaViewer) tw7Var).V.a(true, true);
+                break;
+        }
+    }
+
+    @Override // ctc
+    public final void o0(long j) {
+        switch (this.q0) {
+            case 0:
+                p0(j, false);
+                PhotoViewer photoViewer = (PhotoViewer) this.r0;
+                if (photoViewer.s1) {
+                    photoViewer.C1(j);
+                }
+                if (!photoViewer.V8) {
+                    gp.F(j);
+                    break;
+                }
+                break;
+            default:
+                super.o0(j);
+                break;
+        }
+    }
+
+    @Override // ctc, oq8
+    public final void onRenderedFirstFrame() {
+        bq8 f;
+        switch (this.q0) {
+            case 0:
+                super.onRenderedFirstFrame();
+                PhotoViewer photoViewer = (PhotoViewer) this.r0;
+                boolean z = true;
+                photoViewer.S = true;
+                if (photoViewer.E2) {
+                    photoViewer.f0.invalidate();
+                }
+                photoViewer.O2();
+                if (!gp.w() && !photoViewer.r) {
+                    z = false;
+                }
+                s0(z);
+                if (!photoViewer.V8) {
+                    gp.F(S());
+                    o94 o94Var = this.d;
+                    float f2 = 1.0f;
+                    if (o94Var != null && (f = o94Var.f()) != null) {
+                        f2 = f.a;
+                    }
+                    gp.B(f2);
+                    break;
+                }
+                break;
+            default:
+                super.onRenderedFirstFrame();
+                break;
+        }
+    }
+
+    @Override // ctc
+    public final void t0(boolean z) {
+        switch (this.q0) {
+            case 1:
+                super.t0(z);
+                ((SecretMediaViewer) this.r0).V.a(z, true);
+                break;
+            default:
+                super.t0(z);
+                break;
+        }
+    }
+
+    @Override // ctc
+    public final void u0(float f) {
+        switch (this.q0) {
+            case 0:
+                super.u0(f);
+                if (!((PhotoViewer) this.r0).V8) {
+                    gp.B(f);
+                    break;
+                }
+                break;
+            default:
+                super.u0(f);
+                break;
+        }
     }
 }

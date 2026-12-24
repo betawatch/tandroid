@@ -1,49 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class apb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ppb b;
-    public final /* synthetic */ re3 c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class apb {
+    public wec b;
+    public bb4 c;
+    public j18 d;
+    public long e;
+    public long f;
+    public long g;
+    public byte h;
+    public int i;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public final h18 a = new h18();
+    public zob j = new zob((byte) 0, false);
 
-    public /* synthetic */ apb(ppb ppbVar, re3 re3Var, byte b) {
-        this.a = b;
-        this.b = ppbVar;
-        this.c = re3Var;
+    public void a(long j) {
+        this.g = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Runnable runnable;
-        byte b = this.a;
-        re3 re3Var = this.c;
-        ppb ppbVar = this.b;
-        switch (b) {
-            case 0:
-                if (!ppbVar.h) {
-                    ppbVar.f = re3Var;
-                    ppbVar.a();
-                    Runnable runnable2 = ppbVar.e;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (re3Var != null) {
-                    ppb.L = ppbVar.b;
-                    ppb.M = re3Var;
-                }
-                if (!ppbVar.h) {
-                    ppbVar.f = re3Var;
-                    if (re3Var != null && (runnable = ppbVar.e) != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
+    public long b(m88 m88Var) {
+        byte[] bArr = m88Var.a;
+        if (bArr[0] != -1) {
+            return -1L;
         }
+        int i = (bArr[2] & 255) >> 4;
+        if (i == 6 || i == 7) {
+            m88Var.O(4);
+            m88Var.I();
+        }
+        int b = yze.b(i, m88Var);
+        m88Var.N(0);
+        return b;
+    }
+
+    public abstract boolean c(m88 m88Var, long j, zob zobVar);
+
+    public void d(boolean z) {
+        if (z) {
+            this.j = new zob((byte) 0, false);
+            this.f = 0L;
+            this.h = (byte) 0;
+        } else {
+            this.h = (byte) 1;
+        }
+        this.e = -1L;
+        this.g = 0L;
     }
 }

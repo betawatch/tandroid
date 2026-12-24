@@ -1,32 +1,62 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class o00 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ f6c c;
-    public final /* synthetic */ TL_stars.StarGift d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class o00 extends k6b {
+    Path I0;
+    public final float[] J0;
+    public final /* synthetic */ q00 K0;
 
-    public /* synthetic */ o00(Context context, f6c f6cVar, TL_stars.StarGift starGift, byte b) {
-        this.a = b;
-        this.b = context;
-        this.c = f6cVar;
-        this.d = starGift;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o00(q00 q00Var, Context context, k0c k0cVar, g00 g00Var, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6) {
+        super(context, k0cVar, g00Var, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
+        this.K0 = q00Var;
+        this.I0 = new Path();
+        this.J0 = new float[8];
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                v00.W0(this.c, this.b, this.d);
-                break;
-            default:
-                v00.W0(this.c, this.b, this.d);
-                break;
+    @Override // k6b, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.I0);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // k6b
+    public final int getFinalHeight() {
+        return bm.M(288.0f);
+    }
+
+    @Override // k6b
+    public final float getRealHeight() {
+        return bm.M(288.0f);
+    }
+
+    @Override // k6b
+    public final void k(int i) {
+        TextView textView = this.K0.S1;
+        if (textView == null || !p0c.F1(textView.getBackground(), i, false)) {
+            return;
         }
+        textView.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = bm.M(12.0f);
+        float[] fArr = this.J0;
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        this.I0.rewind();
+        this.I0.addRoundRect(0.0f, 0.0f, i, i2, this.J0, Path.Direction.CW);
     }
 }

@@ -1,41 +1,30 @@
 // default package
 
-import android.text.Spanned;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class hcb implements View.OnClickListener {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hcb implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lcb b;
+    public final /* synthetic */ pdb b;
 
-    public /* synthetic */ hcb(lcb lcbVar, byte b) {
+    public /* synthetic */ hcb(pdb pdbVar, byte b) {
         this.a = b;
-        this.b = lcbVar;
+        this.b = pdbVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        View.OnClickListener onClickListener;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        lcb lcbVar = this.b;
+        pdb pdbVar = this.b;
         switch (b) {
             case 0:
-                CharSequence text = lcbVar.w.getText();
-                if (text instanceof Spanned) {
-                    ClickableSpan[] clickableSpanArr = (ClickableSpan[]) ((Spanned) text).getSpans(0, text.length(), ClickableSpan.class);
-                    if (clickableSpanArr.length > 0) {
-                        clickableSpanArr[0].onClick(view);
-                        break;
-                    }
-                }
+                pdbVar.i0(tLObject);
                 break;
             default:
-                if (lcbVar.T.getVisibility() == 0 && (onClickListener = lcbVar.e0) != null) {
-                    onClickListener.onClick(view);
-                    break;
-                }
+                pdbVar.j0(tLObject);
                 break;
         }
     }

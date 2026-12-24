@@ -1,82 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.FileOutputStream;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class phf {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
-            return false;
+    public static volatile File a;
+
+    public static File a(String str) {
+        File file = a;
+        if (file == null) {
+            file = new File(a.b.getCacheDir(), "wallpaper/image");
+            a = file;
         }
-        char charAt = charSequence.charAt(i);
-        switch (charAt) {
-            case '!':
-            case '\"':
-            case '#':
-            case '$':
-            case '%':
-            case '&':
-            case '\'':
-            case '(':
-            case ')':
-            case '*':
-            case '+':
-            case ',':
-            case '-':
-            case '.':
-            case '/':
-                return true;
-            default:
-                switch (charAt) {
-                    case v18.u0 /* 58 */:
-                    case v18.v0 /* 59 */:
-                    case v18.w0 /* 60 */:
-                    case v18.x0 /* 61 */:
-                    case v18.y0 /* 62 */:
-                    case v18.z0 /* 63 */:
-                    case '@':
-                        return true;
-                    default:
-                        switch (charAt) {
-                            case v18.b1 /* 91 */:
-                            case v18.c1 /* 92 */:
-                            case v18.d1 /* 93 */:
-                            case v18.e1 /* 94 */:
-                            case v18.f1 /* 95 */:
-                            case '`':
-                                return true;
-                            default:
-                                switch (charAt) {
-                                    case '{':
-                                    case v18.H1 /* 124 */:
-                                    case v18.I1 /* 125 */:
-                                    case v18.J1 /* 126 */:
-                                        return true;
-                                    default:
-                                        return false;
-                                }
-                        }
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        return new File(file, str);
+    }
+
+    public static Bitmap b(String str) {
+        File a2 = a(str);
+        Bitmap bitmap = null;
+        if (!a2.exists()) {
+            return null;
+        }
+        try {
+            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
+        } catch (Throwable th) {
+            zf4.g(th, true);
+        }
+        if (bitmap == null) {
+            a2.delete();
+        }
+        return bitmap;
+    }
+
+    public static String c(long j) {
+        StringBuilder o = vu8.o(j, "photo_", "_w");
+        ConcurrentHashMap concurrentHashMap = w9d.a;
+        Point point = bm.q;
+        o.append(Math.min(1440, Math.min(point.x, point.y)));
+        return o.toString();
+    }
+
+    public static void d(String str, Bitmap bitmap) {
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
+        }
+        File a2 = a(str);
+        File parentFile = a2.getParentFile();
+        StringBuilder m = o40.m(str, ".");
+        m.append(Thread.currentThread().getId());
+        m.append(".tmp");
+        File file = new File(parentFile, m.toString());
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            try {
+                if (bitmap.hasAlpha() ? bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream) : bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream)) {
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    if (file.renameTo(a2)) {
+                    }
+                } else {
+                    fileOutputStream.close();
                 }
-        }
-    }
-
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
+            } finally {
             }
-            i++;
-        }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
+        } finally {
+            try {
+            } finally {
             }
-            i++;
         }
-        return i2;
     }
 }

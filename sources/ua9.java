@@ -1,18 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ua9 implements wd {
-    public final /* synthetic */ za9 a;
-    public final /* synthetic */ String b;
+public final class ua9 {
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final long f;
+    public final boolean g;
 
-    public /* synthetic */ ua9(za9 za9Var, String str) {
-        this.a = za9Var;
-        this.b = str;
-    }
-
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        this.a.t0(this.b);
+    public ua9(String str, String str2, boolean z, boolean z2, boolean z3, long j, boolean z4) {
+        this.a = str;
+        this.b = str2;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
+        this.f = j;
+        this.g = z4;
     }
 }

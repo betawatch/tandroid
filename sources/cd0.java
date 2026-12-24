@@ -1,37 +1,15 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class cd0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ id0 d;
+public final class cd0 extends md0 {
+    public final /* synthetic */ sl4 H;
 
-    public cd0(id0 id0Var, float f, float f2, boolean z) {
-        this.d = id0Var;
-        this.a = f;
-        this.b = f2;
-        this.c = z;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        z2b z2bVar;
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        id0 id0Var = this.d;
-        id0Var.Q = floatValue;
-        float U1 = cm.U1(this.a, this.b, floatValue);
-        z2bVar = ((e) id0Var).simpleActionBar;
-        z2bVar.setTitlesAlpha(id0Var.Q);
-        if (id0Var.J && !this.c) {
-            id0Var.w0(false, 1.0f - id0Var.Q);
-        }
-        id0Var.r.setTranslationY(U1);
-        id0Var.y.setTranslationY(U1);
-        id0Var.fragmentView.invalidate();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cd0(sl4 sl4Var, Context context, k0c k0cVar, fd0 fd0Var) {
+        super(context, k0cVar, fd0Var);
+        this.H = sl4Var;
     }
 }

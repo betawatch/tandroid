@@ -4,16 +4,16 @@ import java.util.ArrayList;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class AnimatedFileDrawableStream implements vi4 {
-    public final boolean H;
-    public int I;
-    public boolean J;
-    public ui4 a;
+public class AnimatedFileDrawableStream implements ff4 {
+    public final boolean E;
+    public int F;
+    public boolean G;
+    public ef4 a;
     public CountDownLatch b;
     public final TLRPC.Document c;
-    public final qy5 d;
+    public final gu5 d;
     public final Object e;
     public final int f;
     public volatile boolean h;
@@ -25,22 +25,22 @@ public class AnimatedFileDrawableStream implements vi4 {
     public String y;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public AnimatedFileDrawableStream(TLRPC.Document document, qy5 qy5Var, Object obj, int i, boolean z, int i2, int i3) {
+    public AnimatedFileDrawableStream(TLRPC.Document document, gu5 gu5Var, Object obj, int i, boolean z, int i2, int i3) {
         this.c = document;
-        this.d = qy5Var;
+        this.d = gu5Var;
         this.e = obj;
         this.f = i;
         this.w = z;
-        this.H = i2;
-        kj4 H = kj4.H(i);
+        this.E = i2;
+        uf4 I = uf4.I(i);
         CountDownLatch countDownLatch = new CountDownLatch(1);
-        ui4[] ui4VarArr = new ui4[1];
-        kj4.N.b(new wi4(H, ui4VarArr, document, qy5Var, obj, i2, this, 0L, z, i3, countDownLatch));
-        kj4.a(countDownLatch, true);
-        this.a = ui4VarArr[0];
+        ef4[] ef4VarArr = new ef4[1];
+        uf4.K.b(new gf4(I, ef4VarArr, document, gu5Var, obj, i2, this, 0L, z, i3, countDownLatch));
+        uf4.a(countDownLatch, true);
+        this.a = ef4VarArr[0];
     }
 
-    @Override // vi4
+    @Override // ff4
     public final void a() {
         CountDownLatch countDownLatch = this.b;
         if (countDownLatch != null) {
@@ -60,22 +60,22 @@ public class AnimatedFileDrawableStream implements vi4 {
                 countDownLatch.countDown();
                 this.b = null;
                 if (z && !this.h && !this.w) {
-                    kj4.H(this.f).b0(this.c, false, true);
+                    uf4.I(this.f).c0(this.c, false, true);
                 }
             }
             Object obj = this.e;
-            if (obj instanceof ug7) {
-                ug7 ug7Var = (ug7) obj;
-                bw3 q = bw3.q(ug7Var.K1);
-                int f1 = ug7Var.f1();
-                ArrayList arrayList = q.K;
+            if (obj instanceof fc7) {
+                fc7 fc7Var = (fc7) obj;
+                ot3 q = ot3.q(fc7Var.K1);
+                int i1 = fc7Var.i1();
+                ArrayList arrayList = q.H;
                 int i = 0;
                 while (true) {
                     if (i >= arrayList.size()) {
                         z2 = false;
                         break;
                     } else {
-                        if (((ug7) arrayList.get(i)).k.id == f1) {
+                        if (((fc7) arrayList.get(i)).k.id == i1) {
                             z2 = true;
                             break;
                         }
@@ -95,10 +95,10 @@ public class AnimatedFileDrawableStream implements vi4 {
 
     public final void c() {
         int i = this.f;
-        kj4.H(i).g(this.c);
-        qy5 qy5Var = this.d;
-        if (qy5Var != null) {
-            kj4.H(i).e(null, null, null, qy5Var.f, "mp4", null);
+        uf4.I(i).g(this.c);
+        gu5 gu5Var = this.d;
+        if (gu5Var != null) {
+            uf4.I(i).e(null, null, null, gu5Var.f, "mp4", null);
         }
     }
 
@@ -139,11 +139,11 @@ public class AnimatedFileDrawableStream implements vi4 {
             int i5 = 0;
             ?? r2 = 1;
             if (this.h) {
-                int i6 = this.I + 1;
-                this.I = i6;
-                if (!this.J && i6 > 200) {
-                    this.J = true;
-                    pj4.g(new RuntimeException("infinity stream reading!!!"), true);
+                int i6 = this.F + 1;
+                this.F = i6;
+                if (!this.G && i6 > 200) {
+                    this.G = true;
+                    zf4.g(new RuntimeException("infinity stream reading!!!"), true);
                 }
                 return 0;
             }
@@ -153,12 +153,12 @@ public class AnimatedFileDrawableStream implements vi4 {
             long j3 = 0;
             while (j3 == 0) {
                 try {
-                    ui4 ui4Var = this.a;
+                    ef4 ef4Var = this.a;
                     j = i;
-                    ui4Var.getClass();
+                    ef4Var.getClass();
                     CountDownLatch countDownLatch = new CountDownLatch(r2);
                     long[] jArr = new long[2];
-                    Utilities.d.b(new b45(ui4Var, jArr, j, i4, countDownLatch));
+                    Utilities.d.b(new e05(ef4Var, jArr, j, i4, countDownLatch));
                     try {
                         countDownLatch.await();
                     } catch (Exception unused) {
@@ -169,7 +169,7 @@ public class AnimatedFileDrawableStream implements vi4 {
                             try {
                                 if (jArr[r2] != 0) {
                                     this.x = r2;
-                                    this.y = this.a.L0.getAbsolutePath();
+                                    this.y = this.a.M0.getAbsolutePath();
                                 }
                             } catch (Exception e) {
                                 e = e;
@@ -191,28 +191,28 @@ public class AnimatedFileDrawableStream implements vi4 {
                             return i5;
                         }
                         this.b = new CountDownLatch(r2);
-                        if (this.a.Z || this.r != j || this.w) {
-                            kj4 H = kj4.H(this.f);
+                        if (this.a.a0 || this.r != j || this.w) {
+                            uf4 I = uf4.I(this.f);
                             TLRPC.Document document = this.c;
-                            qy5 qy5Var = this.d;
+                            gu5 gu5Var = this.d;
                             Object obj = this.e;
                             boolean z3 = this.w;
-                            boolean z4 = this.H;
+                            boolean z4 = this.E;
                             int i7 = document == null ? r2 : i5;
                             CountDownLatch countDownLatch2 = new CountDownLatch(r2);
                             int i8 = r2;
-                            ui4[] ui4VarArr = new ui4[i8];
+                            ef4[] ef4VarArr = new ef4[i8];
                             boolean z5 = i8;
                             i3 = i5;
-                            kj4.N.b(new wi4(H, ui4VarArr, document, qy5Var, obj, z4 ? 1 : 0, this, j, z3, i7, countDownLatch2));
-                            kj4.a(countDownLatch2, z5);
-                            ui4 ui4Var2 = ui4VarArr[i3];
-                            ui4 ui4Var3 = this.a;
-                            if (ui4Var3 != ui4Var2) {
+                            uf4.K.b(new gf4(I, ef4VarArr, document, gu5Var, obj, z4 ? 1 : 0, this, j, z3, i7, countDownLatch2));
+                            uf4.a(countDownLatch2, z5);
+                            ef4 ef4Var2 = ef4VarArr[i3];
+                            ef4 ef4Var3 = this.a;
+                            if (ef4Var3 != ef4Var2) {
                                 try {
-                                    ui4Var3.getClass();
-                                    Utilities.d.b(new li4(ui4Var3, this, z5 ? (byte) 1 : (byte) 0));
-                                    this.a = ui4Var2;
+                                    ef4Var3.getClass();
+                                    Utilities.d.b(new ve4(ef4Var3, this, z5 ? (byte) 1 : (byte) 0));
+                                    this.a = ef4Var2;
                                 } catch (Exception e4) {
                                     e = e4;
                                     j3 = j2;
@@ -233,7 +233,7 @@ public class AnimatedFileDrawableStream implements vi4 {
                             }
                         }
                         if (!this.w) {
-                            kj4.H(this.f).d0(this.c, i3, z2);
+                            uf4.I(this.f).e0(this.c, i3, z2);
                         }
                         CountDownLatch countDownLatch3 = this.b;
                         if (countDownLatch3 != null) {
@@ -244,7 +244,7 @@ public class AnimatedFileDrawableStream implements vi4 {
                         e = e2;
                         j3 = j2;
                         z = 0;
-                        pj4.g(e, z);
+                        zf4.g(e, z);
                         return (int) j3;
                     }
                 }

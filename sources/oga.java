@@ -1,46 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oga implements ValueAnimator.AnimatorUpdateListener {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class oga implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ iia b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ pia b;
+    public final /* synthetic */ TLRPC.Message c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ oga(iia iiaVar, boolean z, byte b) {
+    public /* synthetic */ oga(pia piaVar, TLRPC.Message message, int i, byte b) {
         this.a = b;
-        this.b = iiaVar;
-        this.c = z;
+        this.b = piaVar;
+        this.c = message;
+        this.d = i;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z = this.c;
-        iia iiaVar = this.b;
+        int i = this.d;
+        TLRPC.Message message = this.c;
+        pia piaVar = this.b;
         switch (b) {
             case 0:
-                fha fhaVar = iiaVar.l0;
-                vga vgaVar = iiaVar.m0;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue = 1.0f - floatValue;
-                }
-                float f = 1.0f - floatValue;
-                fhaVar.setAlpha(f);
-                fhaVar.setTranslationY(cm.M(8.0f) * floatValue);
-                vgaVar.setAlpha(floatValue);
-                vgaVar.setTranslationY(cm.M(8.0f) * f);
-                iiaVar.n0.setAlpha(vgaVar.getAlpha() * floatValue);
+                message.send_state = 2;
+                piaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
+                piaVar.c0(message.id);
+                piaVar.h0(message.id, i != 0);
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (!z) {
-                    floatValue2 = 1.0f - floatValue2;
-                }
-                iiaVar.n0.setAlpha(iiaVar.m0.getAlpha() * floatValue2);
+                message.send_state = 0;
+                piaVar.getNotificationCenter().k(20, Integer.valueOf(i));
                 break;
         }
     }

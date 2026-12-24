@@ -1,28 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ls6 implements wd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ys6 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ls6 implements kw4 {
+    public final /* synthetic */ pr4 a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ls6(ys6 ys6Var, byte b) {
-        this.a = b;
-        this.b = ys6Var;
+    public ls6(pr4 pr4Var, Object obj) {
+        this.a = pr4Var;
+        this.b = obj;
     }
 
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        ys6 ys6Var = this.b;
-        switch (b) {
-            case 0:
-                ys6Var.c(true);
-                ys6Var.y0.S1(0, true, null, true);
-                break;
-            default:
-                ys6Var.y0.S1(0, true, null, true);
-                break;
-        }
+    @Override // kw4
+    public final Object apply(Object obj) {
+        return ((kw4) this.a.b).apply(obj);
     }
 }

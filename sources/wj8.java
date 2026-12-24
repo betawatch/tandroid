@@ -1,38 +1,101 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.SdpObserver;
-import org.webrtc.SessionDescription;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wj8 implements NativeLifecycleLock.NativeRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ SdpObserver c;
-    public final /* synthetic */ SessionDescription d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class wj8 extends FrameLayout {
+    public mf0 a;
+    public FrameLayout b;
+    public yi2 c;
+    public TextView d;
+    public vj8 e;
+    public int f;
+    public int h;
 
-    public /* synthetic */ wj8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = sdpObserver;
-        this.d = sessionDescription;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.b(p0c.Q9, p0c.R9, p0c.P9);
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        byte b = this.a;
-        SessionDescription sessionDescription = this.d;
-        SdpObserver sdpObserver = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
-                break;
-            default:
-                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
-                break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.f + this.h, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.f, TLObject.FLAG_30));
+    }
+
+    public void setImage(xv6 xv6Var) {
+        vj8 vj8Var = this.e;
+        mf0 mf0Var = this.a;
+        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
+        String str = xv6Var.c;
+        int i = xv6Var.C;
+        if (str != null) {
+            mf0Var.p(str, null, drawable);
+            return;
+        }
+        if (xv6Var.I == null) {
+            mf0Var.setImageDrawable(drawable);
+            return;
+        }
+        mf0Var.s(xv6Var.J, xv6Var.K, true);
+        if (xv6Var.d()) {
+            vj8Var.setVisibility(4);
+            setContentDescription(wi6.M0(2131753947, null));
+            StringBuilder m = nu9.m(i, "thumb://", ":");
+            m.append(xv6Var.I);
+            mf0Var.p(m.toString(), null, drawable);
+            return;
+        }
+        if (!xv6Var.b) {
+            vj8Var.setVisibility(4);
+            setContentDescription(wi6.M0(2131753933, null));
+            StringBuilder m2 = nu9.m(i, "thumb://", ":");
+            m2.append(xv6Var.I);
+            mf0Var.p(m2.toString(), null, drawable);
+            return;
+        }
+        vj8Var.setVisibility(0);
+        this.d.setText(bm.h0(xv6Var.E, false, false));
+        setContentDescription(wi6.M0(2131753918, null) + ", " + wi6.z(xv6Var.E));
+        mf0Var.p("vthumb://" + i + ":" + xv6Var.I, null, drawable);
+    }
+
+    public void setNum(int i) {
+        this.c.setNum(i);
+    }
+
+    public void setImage(bw6 bw6Var) {
+        mf0 mf0Var = this.a;
+        Drawable drawable = getResources().getDrawable(R.drawable.nophotos);
+        TLRPC.PhotoSize photoSize = bw6Var.M;
+        if (photoSize != null) {
+            mf0Var.n(gu5.i(photoSize, bw6Var.K), null, drawable, bw6Var);
+            return;
+        }
+        TLRPC.PhotoSize photoSize2 = bw6Var.L;
+        if (photoSize2 != null) {
+            mf0Var.n(gu5.i(photoSize2, bw6Var.K), "80_80", drawable, bw6Var);
+            return;
+        }
+        String str = bw6Var.c;
+        if (str != null) {
+            mf0Var.p(str, null, drawable);
+            return;
+        }
+        String str2 = bw6Var.D;
+        if (str2 != null && str2.length() > 0) {
+            mf0Var.p(bw6Var.D, null, drawable);
+        } else if (fc7.g3(bw6Var.J)) {
+            mf0Var.n(gu5.c(uf4.y(bw6Var.J.thumbs, xw7.q5, false, null, false), bw6Var.J), null, drawable, bw6Var);
+        } else {
+            mf0Var.setImageDrawable(drawable);
         }
     }
 }

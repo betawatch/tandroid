@@ -1,49 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class z27 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l47 b;
-    public final /* synthetic */ ArrayList c;
+public final class z27 extends cj9 {
+    public s37 A;
+    public final /* synthetic */ e37 B;
+    public final View v;
+    public final ImageView w;
+    public final ProgressBar x;
+    public final TextView y;
+    public final float z;
 
-    public /* synthetic */ z27(l47 l47Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = l47Var;
-        this.c = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        l47 l47Var = this.b;
-        switch (b) {
-            case 0:
-                l47Var.getNotificationCenter().k(59, Long.valueOf(ug7.B0(((ug7) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
-                break;
-            default:
-                try {
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    cu6 cu6Var = new cu6();
-                    cu6 cu6Var2 = new cu6();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        try {
-                            sr7.c((TLRPC.Message) arrayList.get(i), cu6Var, cu6Var2);
-                        } catch (Exception e) {
-                            l47Var.getMessagesStorage().p(e, true);
-                        }
-                    }
-                    l47Var.getMessagesStorage().N0(cu6Var, cu6Var2, arrayList2, arrayList3, 0);
-                    break;
-                } catch (Exception e2) {
-                    pj4.g(e2, true);
-                    return;
-                }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z27(e37 e37Var, View view) {
+        super(view);
+        this.B = e37Var;
+        this.v = view;
+        this.w = (ImageView) view.findViewById(R.id.mr_cast_group_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_group_progress_bar);
+        this.x = progressBar;
+        this.y = (TextView) view.findViewById(R.id.mr_cast_group_name);
+        g37 g37Var = e37Var.x;
+        this.z = d8f.c(g37Var.E);
+        d8f.i(g37Var.E, progressBar);
     }
 }

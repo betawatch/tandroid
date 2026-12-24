@@ -1,16 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class v5e {
-    public static final l5e a = new l5e();
-    public static final l5e b;
+public final class v5e implements m08 {
+    public static final v5e a = new v5e();
 
     static {
-        l5e l5eVar = null;
-        try {
-            l5eVar = (l5e) Class.forName("com.google.protobuf.ExtensionSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        m0c.y(m0c.n(lqd.class, new ipd(1)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        b = l5eVar;
+        throw null;
     }
 }

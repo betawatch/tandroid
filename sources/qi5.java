@@ -1,113 +1,154 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class qi5 extends FrameLayout {
-    public final Rect a;
-    public final RectF b;
-    final Path c;
-    public final /* synthetic */ rk5 d;
+public final class qi5 extends ai9 {
+    public ze2 c;
+    public final int d;
+    public ArrayList f;
+    public de5 h;
+    public final jg5 n;
+    public final ArrayList e = new ArrayList();
+    public boolean r = false;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qi5(rk5 rk5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.d = rk5Var;
-        this.a = new Rect();
-        this.b = new RectF();
-        this.c = new Path();
+    public qi5(ze2 ze2Var, int i, jg5 jg5Var) {
+        this.c = ze2Var;
+        this.d = i;
+        this.n = jg5Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        View view;
-        rl5 rl5Var;
-        rk5 rk5Var = this.d;
-        oi5 oi5Var = rk5Var.k1;
-        if (rk5Var.V3 != 1.0f) {
-            if (rk5Var.L4 != null && rk5Var.P4) {
-                canvas.save();
-                float measuredHeight = (rk5Var.L4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / rk5Var.L4.getAvatarImageView().getMeasuredHeight());
-                float f = (1.0f - rk5Var.V3) * measuredHeight;
-                float M = cm.M(13.0f);
-                float f2 = rk5Var.V3;
-                int i = (int) ((M * f2) + f);
-                int i2 = (int) ((1.0f - f2) * measuredHeight);
-                rk5Var.L4.getAvatarWavesDrawable().a(canvas, rk5Var.L4.getAvatarImageView().getMeasuredHeight() / 2, rk5Var.L4.getAvatarImageView().getMeasuredHeight() / 2, this);
-                rk5Var.L4.getAvatarImageView().getImageReceiver().h0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                rk5Var.L4.getAvatarImageView().t(i, i, i2, i2);
-                rk5Var.L4.getAvatarImageView().getImageReceiver().g(canvas);
-                rk5Var.L4.getAvatarImageView().setRoundRadius(rk5Var.L4.getAvatarImageView().getMeasuredHeight() / 2);
-                canvas.restore();
-            } else if (rk5Var.O4 != null && rk5Var.N4 == null && rk5Var.D4) {
-                canvas.save();
-                float measuredHeight2 = (rk5Var.O4.getAvatarImageView().getMeasuredHeight() / 2.0f) * (getMeasuredHeight() / rk5Var.O4.getAvatarImageView().getMeasuredHeight());
-                float f3 = (1.0f - rk5Var.V3) * measuredHeight2;
-                float M2 = cm.M(13.0f);
-                float f4 = rk5Var.V3;
-                int i3 = (int) ((M2 * f4) + f3);
-                int i4 = (int) ((1.0f - f4) * measuredHeight2);
-                rk5Var.O4.getAvatarImageView().getImageReceiver().h0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                rk5Var.O4.getAvatarImageView().t(i3, i3, i4, i4);
-                rk5Var.O4.getAvatarImageView().getImageReceiver().g(canvas);
-                rk5Var.O4.getAvatarImageView().setRoundRadius(rk5Var.O4.getAvatarImageView().getMeasuredHeight() / 2);
-                canvas.restore();
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return false;
+    }
+
+    public final void E(qg5 qg5Var, boolean z) {
+        if (z) {
+            if (qg5Var.getRenderer() == null) {
+                qg5Var.setRenderer(jh5.c(this.f, this.h, null, null, qg5Var, qg5Var.getParticipant(), this.c, this.n));
             }
+        } else if (qg5Var.getRenderer() != null) {
+            qg5Var.getRenderer().setTabletGridView(null);
+            qg5Var.setRenderer(null);
         }
-        oi5Var.setAlpha(rk5Var.V3);
-        this.c.reset();
-        float measuredHeight3 = getMeasuredHeight();
-        float measuredWidth = getMeasuredWidth();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, measuredHeight3, measuredWidth);
-        this.c.addRoundRect(rectF, new float[]{cm.M(13.0f), cm.M(13.0f), cm.M(13.0f), cm.M(13.0f), 0.0f, 0.0f, 0.0f, 0.0f}, Path.Direction.CCW);
-        canvas.save();
-        canvas.clipPath(this.c);
-        if (oi5Var.m1) {
-            for (int i5 = 0; i5 < oi5Var.getChildCount(); i5++) {
-                view = oi5Var.getChildAt(i5);
-                if (view instanceof c99) {
-                    break;
+    }
+
+    public final int F() {
+        bi9 bi9Var = this.n.b4;
+        int size = this.e.size();
+        return size <= 1 ? bi9Var.getMeasuredHeight() : size <= 4 ? bi9Var.getMeasuredHeight() / 2 : (int) (bi9Var.getMeasuredHeight() / 2.5f);
+    }
+
+    public final void G(ArrayList arrayList, de5 de5Var) {
+        this.f = arrayList;
+        this.h = de5Var;
+    }
+
+    public final void H(bi9 bi9Var, boolean z, boolean z2) {
+        this.r = z;
+        if (z2) {
+            for (int i = 0; i < bi9Var.getChildCount(); i++) {
+                View childAt = bi9Var.getChildAt(i);
+                if (childAt instanceof qg5) {
+                    qg5 qg5Var = (qg5) childAt;
+                    if (qg5Var.getParticipant() != null) {
+                        E(qg5Var, z);
+                    }
                 }
             }
         }
-        view = null;
-        if (view != null && (rl5Var = rk5Var.N4) != null && rl5Var.w && !rk5Var.u4) {
-            canvas.save();
-            Rect rect = this.a;
-            rect.setEmpty();
-            oi5Var.getChildVisibleRect(view, rect, null);
-            int i6 = rect.left;
-            if (i6 < (-oi5Var.getMeasuredWidth())) {
-                i6 += oi5Var.getMeasuredWidth() << 1;
-            } else if (i6 > oi5Var.getMeasuredWidth()) {
-                i6 -= oi5Var.getMeasuredWidth() << 1;
-            }
-            canvas.translate(i6, 0.0f);
-            rk5Var.N4.draw(canvas);
-            canvas.restore();
+    }
+
+    public final void I(bi9 bi9Var, boolean z) {
+        if (this.c == null) {
+            return;
         }
-        super.dispatchDraw(canvas);
-        canvas.restore();
+        ArrayList arrayList = this.e;
+        if (!z) {
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            f();
+        } else {
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.addAll(arrayList);
+            arrayList.clear();
+            arrayList.addAll(this.c.f);
+            kw7.a(new u62(this, arrayList2, (byte) 4), true).c(this);
+            bm.Z3(bi9Var);
+        }
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.d.b.invalidate();
+    @Override // gi9
+    public final int b() {
+        return this.e.size();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + min, TLObject.FLAG_30));
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0027, code lost:
+    
+        if (r7 != 1) goto L10;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0038  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0066  */
+    /* JADX WARN: Removed duplicated region for block: B:27:? A[RETURN, SYNTHETIC] */
+    @Override // gi9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(cj9 cj9Var, int i) {
+        int i2;
+        qg5 qg5Var = (qg5) cj9Var.a;
+        af2 participant = qg5Var.getParticipant();
+        ArrayList arrayList = this.e;
+        af2 af2Var = (af2) arrayList.get(i);
+        TLRPC.GroupCallParticipant groupCallParticipant = ((af2) arrayList.get(i)).a;
+        int size = arrayList.size();
+        if (size > 1 && size != 2) {
+            i2 = 3;
+            if (size == 3) {
+                if (i != 0) {
+                }
+            }
+            qg5Var.a = i2;
+            qg5Var.b = this;
+            if (qg5Var.getMeasuredHeight() != F()) {
+                qg5Var.requestLayout();
+            }
+            k5.a(this.d);
+            TLRPC.Peer peer = this.c.J;
+            qg5Var.d = af2Var;
+            if (participant == null && !participant.equals(af2Var) && qg5Var.e && qg5Var.getRenderer() != null) {
+                E(qg5Var, false);
+                E(qg5Var, true);
+                return;
+            } else {
+                if (qg5Var.getRenderer() == null) {
+                    qg5Var.getRenderer().j(true);
+                    return;
+                }
+                return;
+            }
+        }
+        i2 = 6;
+        qg5Var.a = i2;
+        qg5Var.b = this;
+        if (qg5Var.getMeasuredHeight() != F()) {
+        }
+        k5.a(this.d);
+        TLRPC.Peer peer2 = this.c.J;
+        qg5Var.d = af2Var;
+        if (participant == null) {
+        }
+        if (qg5Var.getRenderer() == null) {
+        }
+    }
+
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        return new lh9(new dg5(this, viewGroup.getContext()));
     }
 }

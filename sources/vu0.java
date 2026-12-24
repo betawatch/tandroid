@@ -1,48 +1,120 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.graphics.Point;
+import android.text.SpannableStringBuilder;
+import java.util.Arrays;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class vu0 extends h3d {
-    public final wu0[] a = new wu0[3];
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ en9 c;
-    public final /* synthetic */ xu0 d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vu0 implements cqc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    public vu0(xu0 xu0Var, Context context, en9 en9Var) {
-        this.d = xu0Var;
-        this.b = context;
-        this.c = en9Var;
+    public /* synthetic */ vu0(int i, long j, cqc cqcVar, TLRPC.WallPaper wallPaper) {
+        this.d = cqcVar;
+        this.e = wallPaper;
+        this.b = i;
+        this.c = j;
     }
 
-    @Override // h3d
-    public final void b(View view, int i, int i2) {
-        this.c.L(view);
-    }
-
-    @Override // h3d
-    public final View d(int i) {
-        wu0[] wu0VarArr = this.a;
-        if (wu0VarArr[i] == null) {
-            wu0VarArr[i] = new wu0(this.d, this.b, i);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // cqc
+    public final void a(Object obj) {
+        String str;
+        TLRPC.Chat chat;
+        byte b = this.a;
+        int i = this.b;
+        long j = this.c;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                scc sccVar = (scc) obj3;
+                om3 om3Var = (om3) obj2;
+                Boolean bool = (Boolean) obj;
+                if (sccVar != null) {
+                    sccVar.finishFragment();
+                    om3Var.removeSelfFromStack();
+                } else {
+                    om3Var.finishFragment();
+                }
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (j >= 0) {
+                        TLRPC.User Z1 = pk7.u1(i).Z1(Long.valueOf(j));
+                        str = moc.l(Z1);
+                        chat = Z1;
+                    } else {
+                        TLRPC.Chat M0 = pk7.u1(i).M0(Long.valueOf(-j));
+                        if (M0 == null) {
+                            str = "";
+                            chat = M0;
+                        } else {
+                            str = M0.title;
+                            chat = M0;
+                        }
+                    }
+                    j41 b0 = j41.b0(T);
+                    SpannableStringBuilder W2 = bm.W2(wi6.a0(null, null, bool.booleanValue() ? 2131752963 : 2131752962, str));
+                    b0.getClass();
+                    b0.V(Arrays.asList(chat), W2, null, null).k(false);
+                    break;
+                }
+                break;
+            case 1:
+                cqc cqcVar = (cqc) obj3;
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj2;
+                i9d i9dVar = (i9d) obj;
+                if (i9dVar == null) {
+                    gu5 b2 = gu5.b(wallPaper.document);
+                    ImageReceiver imageReceiver = new ImageReceiver(null);
+                    imageReceiver.z1 = false;
+                    Point point = bm.q;
+                    imageReceiver.b0(b2, (Math.min(point.x, point.y) / bm.p) + "_" + (Math.max(point.x, point.y) / bm.p) + "_f", null, ".jpg", wallPaper, 1);
+                    imageReceiver.h1 = new fg((Object) cqcVar, this.b, this.c, (byte) 3);
+                    fu5.z().J(imageReceiver, null);
+                    break;
+                } else {
+                    cqcVar.a(i9dVar);
+                    break;
+                }
+            default:
+                String str2 = (String) obj3;
+                TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer = (TLRPC.TL_messageActionStarGiftOnchainOffer) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    t28.g(j);
+                    t28.d.remove(t28.a(i, j));
+                    t28.c();
+                    t28.s(2131749462, tL_messageActionStarGiftOnchainOffer.gift);
+                    break;
+                } else {
+                    b41 G = t28.h().G(R.raw.contact_check, 3, wi6.a0(null, null, 2131749502, str2));
+                    G.u = true;
+                    G.j();
+                    break;
+                }
         }
-        return wu0VarArr[i];
     }
 
-    @Override // h3d
-    public final int e() {
-        return this.a.length;
+    public /* synthetic */ vu0(scc sccVar, om3 om3Var, long j, int i) {
+        this.d = sccVar;
+        this.e = om3Var;
+        this.c = j;
+        this.b = i;
     }
 
-    @Override // h3d
-    public final CharSequence g(int i) {
-        return on6.M0(i == 1 ? 2131744443 : i == 2 ? 2131744442 : 2131744444, null);
-    }
-
-    @Override // h3d
-    public final int h(int i) {
-        return i;
+    public /* synthetic */ vu0(String str, long j, int i, TLRPC.TL_messageActionStarGiftOnchainOffer tL_messageActionStarGiftOnchainOffer) {
+        this.d = str;
+        this.c = j;
+        this.b = i;
+        this.e = tL_messageActionStarGiftOnchainOffer;
     }
 }

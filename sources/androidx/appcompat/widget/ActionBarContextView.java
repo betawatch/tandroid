@@ -18,22 +18,22 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class ActionBarContextView extends ViewGroup {
-    public LinearLayout H;
-    public TextView I;
-    public TextView J;
+    public LinearLayout E;
+    public TextView F;
+    public TextView G;
+    public final int H;
+    public final int I;
+    public boolean J;
     public final int K;
-    public final int L;
-    public boolean M;
-    public final int N;
-    public final zf3 a;
+    public final yd3 a;
     public final Context b;
     public ActionMenuView c;
     public e9 d;
     public int e;
-    public t3d f;
+    public swc f;
     public boolean h;
     public boolean n;
     public CharSequence r;
@@ -45,24 +45,24 @@ public class ActionBarContextView extends ViewGroup {
     public ActionBarContextView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.actionModeStyle);
         int resourceId;
-        zf3 zf3Var = new zf3();
-        zf3Var.c = this;
-        zf3Var.a = false;
-        this.a = zf3Var;
+        yd3 yd3Var = new yd3();
+        yd3Var.c = this;
+        yd3Var.a = false;
+        this.a = yd3Var;
         TypedValue typedValue = new TypedValue();
         if (!context.getTheme().resolveAttribute(R.attr.actionBarPopupTheme, typedValue, true) || typedValue.resourceId == 0) {
             this.b = context;
         } else {
             this.b = new ContextThemeWrapper(context, typedValue.resourceId);
         }
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, wh9.d, R.attr.actionModeStyle, 0);
-        Drawable drawable = (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0) ? obtainStyledAttributes.getDrawable(0) : tce.a(context, resourceId);
-        WeakHashMap weakHashMap = c2d.a;
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, wc9.d, R.attr.actionModeStyle, 0);
+        Drawable drawable = (!obtainStyledAttributes.hasValue(0) || (resourceId = obtainStyledAttributes.getResourceId(0, 0)) == 0) ? obtainStyledAttributes.getDrawable(0) : q5e.a(context, resourceId);
+        WeakHashMap weakHashMap = cvc.a;
         setBackground(drawable);
-        this.K = obtainStyledAttributes.getResourceId(5, 0);
-        this.L = obtainStyledAttributes.getResourceId(4, 0);
+        this.H = obtainStyledAttributes.getResourceId(5, 0);
+        this.I = obtainStyledAttributes.getResourceId(4, 0);
         this.e = obtainStyledAttributes.getLayoutDimension(3, 0);
-        this.N = obtainStyledAttributes.getResourceId(2, R.layout.abc_action_mode_close_item_material);
+        this.K = obtainStyledAttributes.getResourceId(2, R.layout.abc_action_mode_close_item_material);
         obtainStyledAttributes.recycle();
     }
 
@@ -74,12 +74,12 @@ public class ActionBarContextView extends ViewGroup {
     public static int g(int i, int i2, int i3, View view, boolean z) {
         int measuredWidth = view.getMeasuredWidth();
         int measuredHeight = view.getMeasuredHeight();
-        int g = wz8.g(i3, measuredHeight, 2, i2);
+        int h = vu8.h(i3, measuredHeight, 2, i2);
         if (z) {
-            view.layout(i - measuredWidth, g, i, measuredHeight + g);
+            view.layout(i - measuredWidth, h, i, measuredHeight + h);
             return -measuredWidth;
         }
-        view.layout(i, g, i + measuredWidth, measuredHeight + g);
+        view.layout(i, h, i + measuredWidth, measuredHeight + h);
         return measuredWidth;
     }
 
@@ -87,7 +87,7 @@ public class ActionBarContextView extends ViewGroup {
         View view = this.w;
         byte b = 0;
         if (view == null) {
-            View inflate = LayoutInflater.from(getContext()).inflate(this.N, (ViewGroup) this, false);
+            View inflate = LayoutInflater.from(getContext()).inflate(this.K, (ViewGroup) this, false);
             this.w = inflate;
             addView(inflate);
         } else if (view.getParent() == null) {
@@ -96,11 +96,11 @@ public class ActionBarContextView extends ViewGroup {
         View findViewById = this.w.findViewById(R.id.action_mode_close_button);
         this.x = findViewById;
         findViewById.setOnClickListener(new h6(i9Var, b));
-        de7 d = i9Var.d();
+        p97 d = i9Var.d();
         e9 e9Var = this.d;
         if (e9Var != null) {
-            e9Var.d();
-            b9 b9Var = e9Var.N;
+            e9Var.e();
+            b9 b9Var = e9Var.K;
             if (b9Var != null && b9Var.b()) {
                 b9Var.i.dismiss();
             }
@@ -112,48 +112,48 @@ public class ActionBarContextView extends ViewGroup {
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-2, -1);
         d.b(this.d, this.b);
         e9 e9Var3 = this.d;
-        af7 af7Var = e9Var3.n;
-        if (af7Var == null) {
-            af7 af7Var2 = (af7) e9Var3.d.inflate(e9Var3.f, (ViewGroup) this, false);
-            e9Var3.n = af7Var2;
-            af7Var2.b(e9Var3.c);
+        ma7 ma7Var = e9Var3.n;
+        if (ma7Var == null) {
+            ma7 ma7Var2 = (ma7) e9Var3.d.inflate(e9Var3.f, (ViewGroup) this, false);
+            e9Var3.n = ma7Var2;
+            ma7Var2.b(e9Var3.c);
             e9Var3.j();
         }
-        af7 af7Var3 = e9Var3.n;
-        if (af7Var != af7Var3) {
-            ((ActionMenuView) af7Var3).setPresenter(e9Var3);
+        ma7 ma7Var3 = e9Var3.n;
+        if (ma7Var != ma7Var3) {
+            ((ActionMenuView) ma7Var3).setPresenter(e9Var3);
         }
-        ActionMenuView actionMenuView = (ActionMenuView) af7Var3;
+        ActionMenuView actionMenuView = (ActionMenuView) ma7Var3;
         this.c = actionMenuView;
-        WeakHashMap weakHashMap = c2d.a;
+        WeakHashMap weakHashMap = cvc.a;
         actionMenuView.setBackground(null);
         addView(this.c, layoutParams);
     }
 
     public final void d() {
-        if (this.H == null) {
+        if (this.E == null) {
             LayoutInflater.from(getContext()).inflate(R.layout.abc_action_bar_title_item, this);
             LinearLayout linearLayout = (LinearLayout) getChildAt(getChildCount() - 1);
-            this.H = linearLayout;
-            this.I = (TextView) linearLayout.findViewById(R.id.action_bar_title);
-            this.J = (TextView) this.H.findViewById(R.id.action_bar_subtitle);
-            int i = this.K;
+            this.E = linearLayout;
+            this.F = (TextView) linearLayout.findViewById(R.id.action_bar_title);
+            this.G = (TextView) this.E.findViewById(R.id.action_bar_subtitle);
+            int i = this.H;
             if (i != 0) {
-                this.I.setTextAppearance(getContext(), i);
+                this.F.setTextAppearance(getContext(), i);
             }
-            int i2 = this.L;
+            int i2 = this.I;
             if (i2 != 0) {
-                this.J.setTextAppearance(getContext(), i2);
+                this.G.setTextAppearance(getContext(), i2);
             }
         }
-        this.I.setText(this.r);
-        this.J.setText(this.s);
+        this.F.setText(this.r);
+        this.G.setText(this.s);
         boolean isEmpty = TextUtils.isEmpty(this.r);
         boolean isEmpty2 = TextUtils.isEmpty(this.s);
-        this.J.setVisibility(!isEmpty2 ? 0 : 8);
-        this.H.setVisibility((isEmpty && isEmpty2) ? 8 : 0);
-        if (this.H.getParent() == null) {
-            addView(this.H);
+        this.G.setVisibility(!isEmpty2 ? 0 : 8);
+        this.E.setVisibility((isEmpty && isEmpty2) ? 8 : 0);
+        if (this.E.getParent() == null) {
+            addView(this.E);
         }
     }
 
@@ -198,46 +198,46 @@ public class ActionBarContextView extends ViewGroup {
     /* renamed from: h, reason: merged with bridge method [inline-methods] */
     public final void setVisibility(int i) {
         if (i != getVisibility()) {
-            t3d t3dVar = this.f;
-            if (t3dVar != null) {
-                t3dVar.b();
+            swc swcVar = this.f;
+            if (swcVar != null) {
+                swcVar.b();
             }
             super.setVisibility(i);
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final t3d i(int i, long j) {
-        t3d t3dVar = this.f;
-        if (t3dVar != null) {
-            t3dVar.b();
+    public final swc i(int i, long j) {
+        swc swcVar = this.f;
+        if (swcVar != null) {
+            swcVar.b();
         }
-        zf3 zf3Var = this.a;
+        yd3 yd3Var = this.a;
         if (i != 0) {
-            t3d a = c2d.a(this);
+            swc a = cvc.a(this);
             a.a(0.0f);
             a.c(j);
-            ((ActionBarContextView) zf3Var.c).f = a;
-            zf3Var.b = i;
-            a.d(zf3Var);
+            ((ActionBarContextView) yd3Var.c).f = a;
+            yd3Var.b = i;
+            a.d(yd3Var);
             return a;
         }
         if (getVisibility() != 0) {
             setAlpha(0.0f);
         }
-        t3d a2 = c2d.a(this);
+        swc a2 = cvc.a(this);
         a2.a(1.0f);
         a2.c(j);
-        ((ActionBarContextView) zf3Var.c).f = a2;
-        zf3Var.b = i;
-        a2.d(zf3Var);
+        ((ActionBarContextView) yd3Var.c).f = a2;
+        yd3Var.b = i;
+        a2.d(yd3Var);
         return a2;
     }
 
     @Override // android.view.View
     public final void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(null, wh9.a, R.attr.actionBarStyle, 0);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(null, wc9.a, R.attr.actionBarStyle, 0);
         setContentHeight(obtainStyledAttributes.getLayoutDimension(13, 0));
         obtainStyledAttributes.recycle();
         e9 e9Var = this.d;
@@ -245,10 +245,10 @@ public class ActionBarContextView extends ViewGroup {
             Configuration configuration2 = e9Var.b.getResources().getConfiguration();
             int i = configuration2.screenWidthDp;
             int i2 = configuration2.screenHeightDp;
-            e9Var.J = (configuration2.smallestScreenWidthDp > 600 || i > 600 || (i > 960 && i2 > 720) || (i > 720 && i2 > 960)) ? 5 : (i >= 500 || (i > 640 && i2 > 480) || (i > 480 && i2 > 640)) ? 4 : i >= 360 ? 3 : 2;
-            de7 de7Var = e9Var.c;
-            if (de7Var != null) {
-                de7Var.p(true);
+            e9Var.G = (configuration2.smallestScreenWidthDp > 600 || i > 600 || (i > 960 && i2 > 720) || (i > 720 && i2 > 960)) ? 5 : (i >= 500 || (i > 640 && i2 > 480) || (i > 480 && i2 > 640)) ? 4 : i >= 360 ? 3 : 2;
+            p97 p97Var = e9Var.c;
+            if (p97Var != null) {
+                p97Var.p(true);
             }
         }
     }
@@ -258,8 +258,8 @@ public class ActionBarContextView extends ViewGroup {
         super.onDetachedFromWindow();
         e9 e9Var = this.d;
         if (e9Var != null) {
-            e9Var.d();
-            b9 b9Var = this.d.N;
+            e9Var.e();
+            b9 b9Var = this.d.K;
             if (b9Var == null || !b9Var.b()) {
                 return;
             }
@@ -290,7 +290,7 @@ public class ActionBarContextView extends ViewGroup {
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int i5;
         int i6;
-        boolean a = z3d.a(this);
+        boolean a = ywc.a(this);
         int paddingRight = a ? (i3 - i) - getPaddingRight() : getPaddingLeft();
         int paddingTop = getPaddingTop();
         int paddingTop2 = ((i4 - i2) - getPaddingTop()) - getPaddingBottom();
@@ -309,9 +309,9 @@ public class ActionBarContextView extends ViewGroup {
             int g = g(i6, paddingTop, paddingTop2, this.w, a) + i6;
             paddingRight = a ? g - i5 : g + i5;
         }
-        LinearLayout linearLayout = this.H;
+        LinearLayout linearLayout = this.E;
         if (linearLayout != null && this.y == null && linearLayout.getVisibility() != 8) {
-            paddingRight += g(paddingRight, paddingTop, paddingTop2, this.H, a);
+            paddingRight += g(paddingRight, paddingTop, paddingTop2, this.E, a);
         }
         View view2 = this.y;
         if (view2 != null) {
@@ -329,11 +329,11 @@ public class ActionBarContextView extends ViewGroup {
         int mode = View.MeasureSpec.getMode(i);
         int i3 = TLObject.FLAG_30;
         if (mode != 1073741824) {
-            wzb.b(getClass().getSimpleName().concat(" can only be used with android:layout_width=\"match_parent\" (or fill_parent)"));
+            cub.b(getClass().getSimpleName().concat(" can only be used with android:layout_width=\"match_parent\" (or fill_parent)"));
             return;
         }
         if (View.MeasureSpec.getMode(i2) == 0) {
-            wzb.b(getClass().getSimpleName().concat(" can only be used with android:layout_height=\"wrap_content\""));
+            cub.b(getClass().getSimpleName().concat(" can only be used with android:layout_height=\"wrap_content\""));
             return;
         }
         int size = View.MeasureSpec.getSize(i);
@@ -355,16 +355,16 @@ public class ActionBarContextView extends ViewGroup {
         if (actionMenuView != null && actionMenuView.getParent() == this) {
             paddingLeft = f(this.c, paddingLeft, makeMeasureSpec);
         }
-        LinearLayout linearLayout = this.H;
+        LinearLayout linearLayout = this.E;
         if (linearLayout != null && this.y == null) {
-            if (this.M) {
+            if (this.J) {
                 linearLayout.measure(0, makeMeasureSpec);
-                int measuredWidth = this.H.getMeasuredWidth();
+                int measuredWidth = this.E.getMeasuredWidth();
                 boolean z = measuredWidth <= paddingLeft;
                 if (z) {
                     paddingLeft -= measuredWidth;
                 }
-                this.H.setVisibility(z ? 0 : 8);
+                this.E.setVisibility(z ? 0 : 8);
             } else {
                 paddingLeft = f(linearLayout, paddingLeft, makeMeasureSpec);
             }
@@ -431,9 +431,9 @@ public class ActionBarContextView extends ViewGroup {
             removeView(view2);
         }
         this.y = view;
-        if (view != null && (linearLayout = this.H) != null) {
+        if (view != null && (linearLayout = this.E) != null) {
             removeView(linearLayout);
-            this.H = null;
+            this.E = null;
         }
         if (view != null) {
             addView(view);
@@ -449,14 +449,14 @@ public class ActionBarContextView extends ViewGroup {
     public void setTitle(CharSequence charSequence) {
         this.r = charSequence;
         d();
-        c2d.m(this, charSequence);
+        cvc.m(this, charSequence);
     }
 
     public void setTitleOptional(boolean z) {
-        if (z != this.M) {
+        if (z != this.J) {
             requestLayout();
         }
-        this.M = z;
+        this.J = z;
     }
 
     @Override // android.view.ViewGroup

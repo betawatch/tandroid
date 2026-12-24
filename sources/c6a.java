@@ -1,52 +1,238 @@
 // default package
 
-import android.opengl.GLES20;
-import java.nio.ByteBuffer;
-import java.nio.FloatBuffer;
+import android.app.IntentService;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.os.ResultReceiver;
+import android.util.Log;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class c6a {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public final FloatBuffer k;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class c6a extends IntentService {
+    public final boolean a;
+    public final short b;
+    public final Intent c;
+    public final Intent d;
+    public b6a e;
+    public b6a f;
 
     public c6a() {
-        int n = p4a.n(35633, "attribute vec2 aSheet;\nuniform float uCos;\nuniform float uSin;\nuniform vec2 uScale;\nvarying vec2 vSheet;\nvoid main() {\n    float z = aSheet.x * uSin;\n    float w = (3.4 - z) / 3.4;\n    gl_Position = vec4(aSheet.x * uCos * uScale.x, aSheet.y * uScale.y, 0.0, w);\n    vSheet = aSheet;\n}\n");
-        int n2 = p4a.n(35632, "#extension GL_OES_standard_derivatives : enable\n#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 vSheet;\nuniform sampler2D uFace;\nuniform float uBias;\nuniform float uMirror;\nuniform float uShade;\nuniform float uShaped;\nuniform sampler2D uRadii;\nfloat shapeSample(sampler2D t, float k) {\n    vec2 rg = texture2D(t, vec2((k + 0.5) / 512.0, 0.5)).rg;\n    return (rg.r * 65280.0 + rg.g * 255.0) / 65535.0;\n}\nfloat shapeRadius(sampler2D t, vec2 p) {\n    float u = fract(atan(p.y, p.x) / 6.28318531 + 1.0);\n    float x = u * 512.0 - 0.5;\n    float i = floor(x);\n    float f = x - i;\n    float r0 = shapeSample(t, i - 1.0), r1 = shapeSample(t, i), r2 = shapeSample(t, i + 1.0), r3 = shapeSample(t, i + 2.0);\n    return 0.5 * (2.0 * r1 + (r2 - r0) * f + (2.0 * r0 - 5.0 * r1 + 4.0 * r2 - r3) * f * f + (3.0 * r1 - r0 - 3.0 * r2 + r3) * f * f * f);\n}\nvoid main() {\n    vec2 p = vec2(vSheet.x, -vSheet.y);\n    float r = uShaped > 0.5 ? shapeRadius(uRadii, p) : 1.0;\n    float m = length(p) - r;\n    float aa = max(fwidth(m), 1e-4);\n    float a = 1.0 - smoothstep(-aa, aa, m);\n    if (a <= 0.0) discard;\n    vec2 uv = vec2(0.5 + 0.5 * vSheet.x * uMirror, 0.5 + 0.5 * vSheet.y);\n    vec3 c = texture2D(uFace, uv, uBias).rgb * uShade;\n    gl_FragColor = vec4(c * a, a);\n}\n");
-        int glCreateProgram = GLES20.glCreateProgram();
-        this.a = glCreateProgram;
-        GLES20.glAttachShader(glCreateProgram, n);
-        GLES20.glAttachShader(glCreateProgram, n2);
-        GLES20.glBindAttribLocation(glCreateProgram, 0, "aSheet");
-        GLES20.glLinkProgram(glCreateProgram);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] == 0) {
-            String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-            GLES20.glDeleteProgram(glCreateProgram);
-            wzb.b(y40.i("Unable to link turn program: ", glGetProgramInfoLog));
-            throw null;
+        super("SearchActionVerificationClientService");
+        this.c = new Intent("com.google.android.googlequicksearchbox.SEARCH_ACTION_VERIFICATION_SERVICE").setPackage("com.google.android.googlequicksearchbox");
+        this.d = new Intent("com.google.android.apps.assistant.go.verification.VERIFICATION_SERVICE").setPackage("com.google.android.apps.assistant");
+        this.a = !"user".equals(Build.TYPE);
+        this.b = (short) 1000;
+    }
+
+    public final boolean a(String str) {
+        ApplicationInfo applicationInfo;
+        try {
+            PackageInfo packageInfo = getPackageManager().getPackageInfo(str, 0);
+            if (packageInfo != null && (applicationInfo = packageInfo.applicationInfo) != null) {
+                if (applicationInfo.enabled) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.w("SAVerificationClientS", "Couldn't find package name ".concat(str), e);
+            return false;
         }
-        this.b = GLES20.glGetUniformLocation(glCreateProgram, "uCos");
-        this.c = GLES20.glGetUniformLocation(glCreateProgram, "uSin");
-        this.d = GLES20.glGetUniformLocation(glCreateProgram, "uScale");
-        this.e = GLES20.glGetUniformLocation(glCreateProgram, "uFace");
-        this.f = GLES20.glGetUniformLocation(glCreateProgram, "uBias");
-        this.g = GLES20.glGetUniformLocation(glCreateProgram, "uMirror");
-        this.h = GLES20.glGetUniformLocation(glCreateProgram, "uShade");
-        this.i = GLES20.glGetUniformLocation(glCreateProgram, "uShaped");
-        this.j = GLES20.glGetUniformLocation(glCreateProgram, "uRadii");
-        FloatBuffer m = y40.m(ByteBuffer.allocateDirect(32));
-        this.k = m;
-        m.put(new float[]{-1.0f, -1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f}).position(0);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0190  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(String str, Intent intent, b6a b6aVar) {
+        String message;
+        boolean b;
+        boolean equals = str.equals("com.google.android.googlequicksearchbox");
+        boolean z = this.a;
+        if (equals || str.equals("com.google.android.apps.assistant")) {
+            if (!"user".equals(Build.TYPE) || cdf.a(this, str)) {
+                if (intent.hasExtra("SearchActionVerificationClientExtraIntent")) {
+                    Intent intent2 = (Intent) intent.getParcelableExtra("SearchActionVerificationClientExtraIntent");
+                    if (z) {
+                        Log.d("SAVerificationClientU", "Intent:");
+                        String valueOf = String.valueOf(intent2);
+                        StringBuilder sb = new StringBuilder(valueOf.length() + 1);
+                        sb.append("\t");
+                        sb.append(valueOf);
+                        Log.d("SAVerificationClientU", sb.toString());
+                        Bundle extras = intent2.getExtras();
+                        if (extras != null) {
+                            Log.d("SAVerificationClientU", "Extras:");
+                            for (String str2 : extras.keySet()) {
+                                Log.d("SAVerificationClientU", String.format("\t%s: %s", str2, extras.get(str2)));
+                            }
+                        }
+                    }
+                    if (b6aVar.a()) {
+                        try {
+                            as5 as5Var = (as5) b6aVar.a;
+                            as5Var.getClass();
+                            Parcel obtain = Parcel.obtain();
+                            obtain.writeInterfaceToken("com.google.android.search.verification.api.ISearchActionVerificationService");
+                            Parcel a = as5Var.a(obtain, 2);
+                            int readInt = a.readInt();
+                            a.recycle();
+                            Log.i("SAVerificationClientS", str + " Service API version: " + readInt);
+                            b = b6aVar.b(intent2, new Bundle());
+                            Typeface typeface = bm.a;
+                            if (b) {
+                                bm.g3(new bl(intent2, r2));
+                            }
+                            message = "";
+                        } catch (RemoteException e) {
+                            String valueOf2 = String.valueOf(e.getMessage());
+                            Log.e("SAVerificationClientS", valueOf2.length() != 0 ? "Remote exception: ".concat(valueOf2) : new String("Remote exception: "));
+                            message = e.getMessage();
+                        } catch (Exception e2) {
+                            String valueOf3 = String.valueOf(e2.getMessage());
+                            Log.e("SAVerificationClientS", valueOf3.length() != 0 ? "Exception: ".concat(valueOf3) : new String("Exception: "));
+                            message = e2.getMessage();
+                        }
+                        if (intent2.hasExtra("com.google.android.voicesearch.extra.SEND_MESSAGE_RESULT_RECEIVER")) {
+                            ResultReceiver resultReceiver = (ResultReceiver) intent2.getExtras().getParcelable("com.google.android.voicesearch.extra.SEND_MESSAGE_RESULT_RECEIVER");
+                            Bundle bundle = new Bundle();
+                            bundle.putString("com.google.android.voicesearch.extra.ERROR_MESSAGE", message);
+                            resultReceiver.send(b ? (byte) 0 : (byte) -1, bundle);
+                        }
+                        return b;
+                    }
+                    Object[] objArr = {str, intent};
+                    message = "VerificationService is not connected to %s, unable to check intent: %s";
+                    Log.e("SAVerificationClientS", String.format("VerificationService is not connected to %s, unable to check intent: %s", objArr));
+                    b = false;
+                    if (intent2.hasExtra("com.google.android.voicesearch.extra.SEND_MESSAGE_RESULT_RECEIVER")) {
+                    }
+                    return b;
+                }
+                if (z) {
+                    String valueOf4 = String.valueOf(intent);
+                    StringBuilder sb2 = new StringBuilder(valueOf4.length() + 28);
+                    sb2.append("No extra, nothing to check: ");
+                    sb2.append(valueOf4);
+                    Log.d("SAVerificationClientS", sb2.toString());
+                }
+            } else if (z) {
+                Log.d("SAVerificationClientS", "Cannot verify the intent with package " + str + " in unsafe mode.");
+                return false;
+            }
+        } else if (z) {
+            Log.d("SAVerificationClientS", "Unsupported package " + str + " for verification.");
+            return false;
+        }
+        return false;
+    }
+
+    @Override // android.app.IntentService, android.app.Service
+    public final void onCreate() {
+        if (this.a) {
+            Log.d("SAVerificationClientS", "onCreate");
+        }
+        super.onCreate();
+        this.e = new b6a(this);
+        if (a("com.google.android.googlequicksearchbox") && (!"user".equals(Build.TYPE) || cdf.a(this, "com.google.android.googlequicksearchbox"))) {
+            bindService(this.c, this.e, 1);
+        }
+        this.f = new b6a(this);
+        if (a("com.google.android.apps.assistant") && (!"user".equals(Build.TYPE) || cdf.a(this, "com.google.android.apps.assistant"))) {
+            bindService(this.d, this.f, 1);
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            al.g();
+            NotificationChannel notificationChannel = new NotificationChannel("Assistant_verifier", getApplicationContext().getResources().getString(R.drawable.$avd_flip__0), 2);
+            notificationChannel.enableVibration(false);
+            notificationChannel.enableLights(false);
+            notificationChannel.setShowBadge(false);
+            ((NotificationManager) getApplicationContext().getSystemService(NotificationManager.class)).createNotificationChannel(notificationChannel);
+            kx7 kx7Var = new kx7(getApplicationContext(), "Assistant_verifier");
+            kx7Var.q = "Assistant_verifier";
+            kx7Var.e = kx7.c(getApplicationContext().getResources().getString(R.drawable.$avd_flip__1));
+            kx7Var.F.icon = android.R.drawable.ic_dialog_email;
+            kx7Var.j = -2;
+            kx7Var.x = 1;
+            startForeground(10000, kx7Var.b());
+        }
+    }
+
+    @Override // android.app.IntentService, android.app.Service
+    public final void onDestroy() {
+        if (this.a) {
+            Log.d("SAVerificationClientS", "onDestroy");
+        }
+        super.onDestroy();
+        if (this.e.a()) {
+            unbindService(this.e);
+        }
+        if (this.f.a()) {
+            unbindService(this.f);
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            stopForeground(true);
+        }
+    }
+
+    @Override // android.app.IntentService
+    public final void onHandleIntent(Intent intent) {
+        boolean z = this.a;
+        if (intent == null) {
+            if (z) {
+                Log.d("SAVerificationClientS", "Unable to verify null intent");
+                return;
+            }
+            return;
+        }
+        long nanoTime = System.nanoTime();
+        while (true) {
+            boolean a = a("com.google.android.googlequicksearchbox");
+            boolean z2 = true;
+            boolean z3 = !a || this.e.a();
+            if (z) {
+                Log.d("SAVerificationClientS", "GSA app com.google.android.googlequicksearchbox installed: " + a + " connected " + this.e.a());
+            }
+            boolean a2 = a("com.google.android.apps.assistant");
+            if (a2 && !this.f.a()) {
+                z2 = false;
+            }
+            if (z) {
+                Log.d("SAVerificationClientS", "AssistantGo app com.google.android.apps.assistant installed: " + a2 + " connected " + this.f.a());
+            }
+            if ((!z3 || !z2) && System.nanoTime() - nanoTime < this.b * 1000000) {
+                try {
+                    Thread.sleep(50L);
+                } catch (InterruptedException e) {
+                    if (z) {
+                        String valueOf = String.valueOf(e);
+                        StringBuilder sb = new StringBuilder(valueOf.length() + 33);
+                        sb.append("Unexpected InterruptedException: ");
+                        sb.append(valueOf);
+                        Log.d("SAVerificationClientS", sb.toString());
+                    }
+                }
+            }
+        }
+        if (b("com.google.android.googlequicksearchbox", intent, this.e)) {
+            Log.i("SAVerificationClientS", "Verified the intent with GSA.");
+            return;
+        }
+        Log.i("SAVerificationClientS", "Unable to verify the intent with GSA.");
+        if (b("com.google.android.apps.assistant", intent, this.f)) {
+            Log.i("SAVerificationClientS", "Verified the intent with Assistant Go.");
+        } else {
+            Log.i("SAVerificationClientS", "Unable to verify the intent with Assistant Go.");
+        }
     }
 }

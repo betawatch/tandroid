@@ -1,58 +1,108 @@
 // default package
 
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.PasscodeActivity;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class h55 implements View.OnFocusChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ EditTextBoldCursor c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class h55 {
+    public final ArrayList a = new ArrayList();
+    public int b;
 
-    public /* synthetic */ h55(Object obj, EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = editTextBoldCursor;
+    public final RectF a(float f, float f2, float f3, float f4) {
+        RectF rectF;
+        int i = this.b;
+        ArrayList arrayList = this.a;
+        if (i < arrayList.size()) {
+            rectF = (RectF) arrayList.get(this.b);
+            rectF.set(f, f2, f3, f4);
+        } else {
+            rectF = new RectF(f, f2, f3, f4);
+            arrayList.add(rectF);
+        }
+        this.b++;
+        return rectF;
     }
 
-    @Override // android.view.View.OnFocusChangeListener
-    public final void onFocusChange(View view, boolean z) {
-        byte b = this.a;
-        byte b2 = 1;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                m55 m55Var = (m55) obj;
-                if (!z) {
-                    m55Var.i(editTextBoldCursor.getText().toString());
-                }
-                m55Var.m();
-                if (m55Var.B != z) {
-                    m55Var.B = z;
-                    m55Var.m.setPadding(0, 0, z ? cm.M(28.0f) : 0, 0);
-                    m55Var.o.animate().cancel();
-                    ImageView imageView = m55Var.o;
-                    if (z) {
-                        imageView.setVisibility(0);
-                        m55Var.o.setAlpha(0.0f);
-                        m55Var.o.setScaleX(0.6f);
-                        m55Var.o.setScaleY(0.6f);
-                        m55Var.o.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(200L).setInterpolator(i83.h).withEndAction(null).start();
-                    } else {
-                        imageView.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setDuration(160L).setInterpolator(i83.h).withEndAction(new d55(m55Var, b2)).start();
+    public final void b(float f, float f2, float f3) {
+        int i = 0;
+        while (i < this.b) {
+            RectF rectF = (RectF) this.a.get(i);
+            float f4 = rectF.right;
+            if (f4 > 0.0f) {
+                float f5 = rectF.bottom;
+                if (f5 > f) {
+                    float f6 = rectF.left;
+                    if (f6 < f2) {
+                        float f7 = rectF.top;
+                        if (f7 < f3) {
+                            if (f6 < 0.0f) {
+                                rectF.left = 0.0f;
+                            }
+                            if (f7 < f) {
+                                rectF.top = f;
+                            }
+                            if (f4 > f2) {
+                                rectF.right = f2;
+                            }
+                            if (f5 > f3) {
+                                rectF.bottom = f3;
+                            }
+                            i++;
+                        }
                     }
                 }
-                m55Var.l();
-                break;
-            default:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                passcodeActivity.w.setEditText((co2) editTextBoldCursor);
-                passcodeActivity.w.setDispatchBackWhenEmpty(true);
-                break;
+            }
+            d(i);
         }
+    }
+
+    public final RectF c(int i) {
+        if (i >= 0 && i < this.b) {
+            return (RectF) this.a.get(i);
+        }
+        vi6.g(this.b, nu9.m(i, "index=", ", size="));
+        return null;
+    }
+
+    public final void d(int i) {
+        int i2;
+        if (i < 0 || i >= (i2 = this.b)) {
+            vi6.g(this.b, nu9.m(i, "index=", ", size="));
+            return;
+        }
+        int i3 = i2 - 1;
+        ArrayList arrayList = this.a;
+        RectF rectF = (RectF) arrayList.get(i);
+        if (i != i3) {
+            arrayList.set(i, (RectF) arrayList.get(i3));
+            arrayList.set(i3, rectF);
+        }
+        this.b = i3;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof h55) {
+            h55 h55Var = (h55) obj;
+            if (this.b == h55Var.b) {
+                for (int i = 0; i < this.b; i++) {
+                    if (((RectF) this.a.get(i)).equals(h55Var.a.get(i))) {
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + ((RectF) this.a.get(i2)).hashCode();
+        }
+        return i;
     }
 }

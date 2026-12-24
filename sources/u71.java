@@ -1,52 +1,55 @@
 // default package
 
-import android.os.Process;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.Date;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.atomic.AtomicLong;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class u71 {
-    public static final String b = yq2.k(UUID.randomUUID().toString() + System.currentTimeMillis());
-    public static final AtomicLong c = new AtomicLong(0);
-    public final String a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class u71 extends g91 {
+    public final /* synthetic */ byte I = 0;
+    public final /* synthetic */ Object J;
 
-    public u71() {
-        long time = new Date().getTime();
-        ByteBuffer allocate = ByteBuffer.allocate(4);
-        allocate.putInt((int) (time / 1000));
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        byte[] array = allocate.array();
-        byte b2 = array[0];
-        byte b3 = array[1];
-        byte b4 = array[2];
-        byte b5 = array[3];
-        byte[] a = a(time % 1000);
-        byte b6 = a[0];
-        byte b7 = a[1];
-        byte[] a2 = a(c.incrementAndGet());
-        byte b8 = a2[0];
-        byte b9 = a2[1];
-        byte[] a3 = a(Integer.valueOf(Process.myPid()).shortValue());
-        String g = yq2.g(new byte[]{b2, b3, b4, b5, b6, b7, b8, b9, a3[0], a3[1]});
-        Locale locale = Locale.US;
-        this.a = String.format(locale, "%s%s%s%s", g.substring(0, 12), g.substring(12, 16), g.subSequence(16, 20), b.substring(0, 12)).toUpperCase(locale);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u71(wh3 wh3Var, Context context, e eVar) {
+        super(context, eVar, null, null);
+        this.J = wh3Var;
     }
 
-    public static byte[] a(long j) {
-        ByteBuffer allocate = ByteBuffer.allocate(2);
-        allocate.putShort((short) j);
-        allocate.order(ByteOrder.BIG_ENDIAN);
-        allocate.position(0);
-        return allocate.array();
+    public final void f(boolean z) {
+        dxa dxaVar;
+        dxa dxaVar2;
+        i81 i81Var = (i81) this.J;
+        if (!z) {
+            dxaVar = ((e) i81Var).simpleActionBar;
+            dxaVar.K();
+            return;
+        }
+        mn0 mn0Var = i81Var.T;
+        if (mn0Var != null) {
+            mn0Var.a(true, true);
+        }
+        dxaVar2 = ((e) i81Var).simpleActionBar;
+        dxaVar2.e0();
     }
 
-    public final String toString() {
-        return this.a;
+    @Override // g91, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.I) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((wh3) this.J).m1 - a.getCurrentActionBarHeight()) - bm.m, TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u71(i81 i81Var, Context context, i81 i81Var2, x45 x45Var, bwa bwaVar) {
+        super(context, i81Var2, x45Var, bwaVar);
+        this.J = i81Var;
     }
 }

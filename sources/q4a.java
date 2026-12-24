@@ -1,274 +1,105 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.app.Application;
+import android.os.Bundle;
+import java.lang.reflect.Constructor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class q4a implements wt8 {
-    public final zt8 a = vg3.c().h(this);
-    public au8 b;
-    public a5a c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class q4a implements kvc {
+    public final Application a;
+    public final jvc b;
+    public final Bundle c;
+    public final ea6 d;
+    public final op e;
 
-    @Override // wt8
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // wt8
-    public final void C(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // wt8
-    public final View E(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override // wt8
-    public final boolean I() {
-        ug7 ug7Var = MediaController.x().y0;
-        z5a R1 = (ug7Var == null || !ug7Var.l4() || ug7Var.F0() == null) ? null : ug7Var.R1(y5a.a(ug7Var.F0().id));
-        return R1 != null && MediaController.x().A(ug7Var) <= R1.e + 100;
-    }
-
-    @Override // wt8
-    public final View L() {
-        return null;
-    }
-
-    @Override // wt8
-    public final boolean M() {
-        return false;
-    }
-
-    @Override // wt8
-    public final int Q() {
-        return 1;
-    }
-
-    @Override // wt8
-    public final int V() {
-        return 1;
-    }
-
-    @Override // wt8
-    public final boolean X() {
-        return false;
-    }
-
-    @Override // wt8
-    public final boolean Y() {
-        return false;
-    }
-
-    @Override // wt8
-    public final rv8 Z() {
-        return null;
-    }
-
-    @Override // wt8
-    public final void a() {
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null) {
-            MediaController.x().P(ug7Var, true);
-        }
-    }
-
-    @Override // wt8
-    public final boolean a0() {
-        return false;
-    }
-
-    public final void b() {
-        this.a.b();
-    }
-
-    @Override // wt8
-    public final void c(long j) {
-        ug7 ug7Var = MediaController.x().y0;
-        long duration = getDuration();
-        if (ug7Var == null || duration <= 0) {
-            return;
-        }
-        MediaController.x().f0(ug7Var, j / duration);
-    }
-
-    @Override // wt8
-    public final void e0() {
-        this.b = null;
-        MediaController x = MediaController.x();
-        boolean z = this.a.f;
-        if (x.L0 == this) {
-            x.L0 = null;
-            b0d b0dVar = x.I0;
-            if (b0dVar != null) {
-                b0dVar.z0(null);
+    public q4a(Application application, p4a p4aVar, Bundle bundle) {
+        jvc jvcVar;
+        this.e = p4aVar.g();
+        this.d = p4aVar.m();
+        this.c = bundle;
+        this.a = application;
+        if (application != null) {
+            jvcVar = jvc.H;
+            if (jvcVar == null) {
+                jvcVar = new jvc(application);
+                jvc.H = jvcVar;
             }
-            if (z) {
-                x.l(true, true, false, false);
-            }
+        } else {
+            jvcVar = new jvc(null);
         }
+        this.b = jvcVar;
     }
 
-    @Override // wt8
-    public final boolean g() {
-        return (MediaController.x().y0 == null || MediaController.x().G()) ? false : true;
-    }
-
-    @Override // wt8
-    public final long getDuration() {
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null) {
-            return (long) (ug7Var.M0() * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override // wt8
-    public final void i() {
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var != null) {
-            MediaController.x().Q(ug7Var);
-        }
-    }
-
-    @Override // wt8
-    public final int i0() {
-        return 1;
-    }
-
-    @Override // wt8
-    public final long k() {
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var == null) {
-            return 0L;
-        }
-        return (long) (ug7Var.M0() * ug7Var.b0 * 1000.0d);
-    }
-
-    @Override // wt8
-    public final a5a o0() {
-        ug7 ug7Var = MediaController.x().y0;
-        z5a R1 = (ug7Var == null || !ug7Var.l4() || ug7Var.F0() == null) ? null : ug7Var.R1(y5a.a(ug7Var.F0().id));
-        if (R1 == null) {
+    @Override // kvc
+    public final hvc f(Class cls, t43 t43Var) {
+        AutoCloseable autoCloseable;
+        Application application;
+        t43Var.getClass();
+        String str = (String) t43Var.b(kif.e);
+        if (str == null) {
+            cub.b("VIEW_MODEL_KEY must always be provided by ViewModelProvider");
             return null;
         }
-        a5a a5aVar = this.c;
-        if (a5aVar == null) {
-            a5aVar = new a5a();
-            this.c = a5aVar;
+        byte b = 1;
+        if (t43Var.b(yvd.a) != null && t43Var.b(yvd.b) != null) {
+            Application application2 = (Application) t43Var.b(jvc.I);
+            boolean isAssignableFrom = cm.class.isAssignableFrom(cls);
+            Constructor a = (!isAssignableFrom || application2 == null) ? r4a.a(cls, r4a.b) : r4a.a(cls, r4a.a);
+            return a == null ? this.b.f(cls, t43Var) : (!isAssignableFrom || application2 == null) ? r4a.b(cls, a, yvd.a(t43Var)) : r4a.b(cls, a, application2, yvd.a(t43Var));
         }
-        a5aVar.f(R1, Math.max(0L, MediaController.x().A(ug7Var)));
-        return this.c;
-    }
-
-    @Override // wt8
-    public final int p() {
-        return 0;
-    }
-
-    @Override // wt8
-    public final float p0() {
-        return 0.0f;
-    }
-
-    @Override // wt8
-    public final void q(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override // wt8
-    public final boolean s() {
-        TLRPC.Message message;
-        ug7 ug7Var = MediaController.x().y0;
-        if (ug7Var == null) {
-            return false;
+        if (this.d == null) {
+            cub.b("SAVED_STATE_REGISTRY_OWNER_KEY andVIEW_MODEL_STORE_OWNER_KEY must be provided in the creation extras tosuccessfully create a ViewModel.");
+            return null;
         }
-        if (!ug7Var.k4() && ((message = ug7Var.k) == null || !message.noforwards)) {
-            long B0 = ug7.B0(message);
-            if (!gl3.B(B0) && !ep7.s1(ug7Var.K1).E2(B0)) {
-                return false;
+        ea6 ea6Var = this.d;
+        if (ea6Var == null) {
+            gic.g("SavedStateViewModelFactory constructed with empty constructor supports only calls to create(modelClass: Class<T>, extras: CreationExtras).");
+            return null;
+        }
+        boolean isAssignableFrom2 = cm.class.isAssignableFrom(cls);
+        Constructor a2 = (!isAssignableFrom2 || this.a == null) ? r4a.a(cls, r4a.b) : r4a.a(cls, r4a.a);
+        if (a2 == null) {
+            if (this.a != null) {
+                return this.b.e(cls);
             }
+            nm5 nm5Var = nm5.F;
+            if (nm5Var == null) {
+                nm5Var = new nm5((byte) 29);
+                nm5.F = nm5Var;
+            }
+            return nm5Var.e(cls);
         }
-        return true;
+        op opVar = this.e;
+        opVar.getClass();
+        Bundle bundle = this.c;
+        Bundle c = opVar.c(str);
+        Class[] clsArr = i4a.f;
+        i4a a3 = zcf.a(c, bundle);
+        j4a j4aVar = new j4a(str, a3);
+        j4aVar.a(opVar, ea6Var);
+        da6 da6Var = ((oa6) ea6Var).b;
+        if (da6Var == da6.b || da6Var.compareTo(da6.d) >= 0) {
+            opVar.g();
+        } else {
+            ea6Var.a(new se3(ea6Var, opVar, b));
+        }
+        hvc b2 = (!isAssignableFrom2 || (application = this.a) == null) ? r4a.b(cls, a2, a3) : r4a.b(cls, a2, application, a3);
+        b2.getClass();
+        ivc ivcVar = b2.a;
+        if (ivcVar.d) {
+            ivc.a(j4aVar);
+            return b2;
+        }
+        synchronized (ivcVar.a) {
+            autoCloseable = (AutoCloseable) ivcVar.b.put("androidx.lifecycle.savedstate.vm.tag", j4aVar);
+        }
+        ivc.a(autoCloseable);
+        return b2;
     }
 
-    @Override // wt8
-    public final boolean t() {
-        return false;
-    }
-
-    @Override // wt8
-    public final boolean u0() {
-        TLRPC.Document F0;
-        ug7 ug7Var = MediaController.x().y0;
-        return (ug7Var == null || (F0 = ug7Var.F0()) == null || ug7Var.R1(y5a.a(F0.id)) == null) ? false : true;
-    }
-
-    @Override // wt8
-    public final boolean x0() {
-        return false;
-    }
-
-    @Override // wt8
-    public final boolean y(boolean z, float f, vfa vfaVar) {
-        return false;
-    }
-
-    @Override // wt8
-    public final boolean y0() {
-        return false;
-    }
-
-    @Override // wt8
-    public final void T() {
-    }
-
-    @Override // wt8
-    public final void h0() {
-    }
-
-    @Override // wt8
-    public final void G(View view) {
-    }
-
-    @Override // wt8
-    public final void J(View view) {
-    }
-
-    @Override // wt8
-    public final void P(au8 au8Var) {
-    }
-
-    @Override // wt8
-    public final void W(float f) {
-    }
-
-    @Override // wt8
-    public final void f0(View view) {
-    }
-
-    @Override // wt8
-    public final void l(View view) {
-    }
-
-    @Override // wt8
-    public final void z0(int i) {
-    }
-
-    @Override // wt8
-    public final void q0(int i, ArrayList arrayList) {
-    }
-
-    @Override // wt8
-    public final void t0(Canvas canvas, int i, int i2) {
+    @Override // kvc
+    public final /* synthetic */ hvc g(uk2 uk2Var, t43 t43Var) {
+        return m0c.a(this, uk2Var, t43Var);
     }
 }

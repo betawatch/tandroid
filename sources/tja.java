@@ -1,48 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import java.util.ArrayList;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class tja extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ uja c;
-
-    public /* synthetic */ tja(uja ujaVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.c = ujaVar;
-        this.b = arrayList;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        uja ujaVar = this.c;
-        ArrayList arrayList = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ujaVar.removeView((View) arrayList.get(i));
-                }
-                ujaVar.getClass();
-                ujaVar.h.clear();
-                ujaVar.b = null;
-                ujaVar.c = false;
-                ((vja) ujaVar.n).b.setAllowDrawCursor(true);
-                break;
-            default:
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    ujaVar.removeView((View) arrayList.get(i2));
-                }
-                ujaVar.h.clear();
-                ujaVar.b = null;
-                ujaVar.c = false;
-                ((vja) ujaVar.n).b.setAllowDrawCursor(true);
-                break;
-        }
-    }
+public final class tja {
+    public float[] a;
+    public Bitmap g;
+    public s55 h;
+    public Bitmap i;
+    public boolean j;
+    public int m;
+    public Bitmap n;
+    public Canvas o;
+    public final t55 b = new t55();
+    public final u55 c = new u55();
+    public final u55 d = new u55();
+    public final Paint e = new Paint(2);
+    public final Paint f = new Paint(5);
+    public float k = 1.0f;
+    public int l = -1;
 }

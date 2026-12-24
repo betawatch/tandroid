@@ -1,92 +1,72 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class d68 {
-    public static final byte[] d = {79, 103, 103, 83, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, -43, -59, -9, 1, 19, 79, 112, 117, 115, 72, 101, 97, 100, 1, 2, 56, 1, Byte.MIN_VALUE, -69, 0, 0, 0, 0, 0};
-    public static final byte[] e = {79, 103, 103, 83, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 11, -103, 87, 83, 1, 16, 79, 112, 117, 115, 84, 97, 103, 115, 0, 0, 0, 0, 0, 0, 0, 0};
-    public ByteBuffer a;
-    public int b;
-    public int c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class d68 extends bi9 implements tw7 {
+    private Path f3;
+    public dw2 g3;
 
-    public d68(ByteBuffer byteBuffer, byte b) {
-        switch (b) {
-            case 2:
-                this.c = 0;
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                break;
-            default:
-                this.a = byteBuffer;
-                this.b = byteBuffer.position();
-                break;
+    public d68(Context context) {
+        super(context, null);
+        this.f3 = new Path();
+        setWillNotDraw(false);
+        setLayoutManager(new cc6());
+        setAdapter(new c68());
+        setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
+        setClipToPadding(false);
+    }
+
+    @Override // bi9
+    public final Integer d1(int i) {
+        return 285212671;
+    }
+
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == xw7.K5) {
+            getAdapter().f();
         }
     }
 
-    public static void d(ByteBuffer byteBuffer, long j, int i, int i2, boolean z) {
-        byteBuffer.put((byte) 79);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 103);
-        byteBuffer.put((byte) 83);
-        byteBuffer.put((byte) 0);
-        byteBuffer.put(z ? (byte) 2 : (byte) 0);
-        byteBuffer.putLong(j);
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(i);
-        byteBuffer.putInt(0);
-        byteBuffer.put(mof.a(i2));
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        dw2 dw2Var = this.g3;
+        if (dw2Var != null) {
+            dw2Var.accept(this.f3);
+            canvas.save();
+            canvas.clipPath(this.f3);
+        }
+        super.draw(canvas);
+        if (this.g3 != null) {
+            canvas.restore();
+        }
     }
 
-    public final int a(int i) {
-        int a;
-        ByteBuffer byteBuffer = this.a;
-        int i2 = this.b;
-        int i3 = byteBuffer.get((this.c / 8) + i2);
-        if (i3 < 0) {
-            i3 += 256;
-        }
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i <= i5) {
-            a = ((i3 << (i4 % 8)) & v18.d4) >> ((i5 - i) + (i4 % 8));
-            this.c = i4 + i;
-        } else {
-            int i6 = i - i5;
-            a = (a(i5) << i6) + a(i6);
-        }
-        byteBuffer.position(i2 + ((int) Math.ceil(this.c / 8.0d)));
-        return a;
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        xw7.e().b(this, xw7.K5);
     }
 
-    public final boolean b() {
-        return a(1) == 1;
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        xw7.e().n(this, xw7.K5);
     }
 
-    public final void c(int i, int i2) {
-        int i3 = this.b;
-        ByteBuffer byteBuffer = this.a;
-        int i4 = this.c;
-        int i5 = 8 - (i4 % 8);
-        if (i2 <= i5) {
-            int i6 = byteBuffer.get((i4 / 8) + i3);
-            if (i6 < 0) {
-                i6 += 256;
-            }
-            int i7 = i6 + (i << (i5 - i2));
-            int i8 = (this.c / 8) + i3;
-            if (i7 > 127) {
-                i7 -= 256;
-            }
-            byteBuffer.put(i8, (byte) i7);
-            this.c += i2;
-        } else {
-            int i9 = i2 - i5;
-            c(i >> i9, i5);
-            c(i & ((1 << i9) - 1), i9);
-        }
-        int i10 = this.c;
-        byteBuffer.position((i10 / 8) + i3 + (i10 % 8 <= 0 ? 0 : 1));
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(16.0f) + (bm.M(48.0f) * Math.min(b68.a().size(), 6)), TLObject.FLAG_30));
+    }
+
+    public void setMaskProvider(dw2 dw2Var) {
+        this.g3 = dw2Var;
+        invalidate();
     }
 }

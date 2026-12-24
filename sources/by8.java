@@ -1,89 +1,175 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class by8 {
-    public static int a(ug7 ug7Var) {
-        if (ug7Var.D == 17) {
-            TLRPC.Message message = ug7Var.k;
-            int i = ug7Var.K1;
-            TLRPC.MessageMedia o1 = ug7.o1(message);
-            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(o1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(o1) : null);
-            if (tL_messageMediaPoll != null) {
-                TLRPC.Poll poll = tL_messageMediaPoll.poll;
-                int i2 = poll.closed ? 8 : 0;
-                if (poll.subscribers_only) {
-                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
-                    TLRPC.Chat M0 = ep7.s1(i).M0(Long.valueOf(-(messageFwdHeader != null ? gl3.n(messageFwdHeader.from_id) : ug7.B0(ug7Var.k))));
-                    if (M0 != null) {
-                        if (M0.left || M0.kicked) {
-                            i2 |= 1;
-                        }
-                        TLRPC.MessageFwdHeader messageFwdHeader2 = message.fwd_from;
-                        if ((messageFwdHeader2 != null ? messageFwdHeader2.date : message.date) - M0.date < 86400) {
-                            i2 |= 2;
-                        }
-                    }
-                }
-                ArrayList<String> arrayList = tL_messageMediaPoll.poll.countries_iso2;
-                if (arrayList == null || arrayList.isEmpty()) {
-                    return i2;
-                }
-                return !tL_messageMediaPoll.poll.countries_iso2.contains(ep7.s1(i).q4.c0.f) ? i2 | 4 : i2;
-            }
-        }
-        return 0;
+public final class by8 extends FrameLayout {
+    public gf0 a;
+    public final yd2 b;
+    public Drawable c;
+    public final Drawable d;
+    public final fc7 e;
+    public final /* synthetic */ PrivacyControlActivity f;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public by8(PrivacyControlActivity privacyControlActivity, Context context) {
+        super(context);
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        this.f = privacyControlActivity;
+        setWillNotDraw(false);
+        setClipToPadding(false);
+        this.d = p0c.X0(context, R.drawable.greydivider_bottom, p0c.V6);
+        setPadding(0, bm.M(11.0f), 0, bm.M(11.0f));
+        int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+        i = ((e) privacyControlActivity).currentAccount;
+        pk7 u1 = pk7.u1(i);
+        i2 = ((e) privacyControlActivity).currentAccount;
+        TLRPC.User Z1 = u1.Z1(Long.valueOf(znc.h(i2).e()));
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.message = wi6.M0(2131746426, null);
+        tL_message.date = currentTimeMillis - 3540;
+        tL_message.dialog_id = 1L;
+        tL_message.flags = xw7.j4;
+        tL_message.from_id = new TLRPC.TL_peerUser();
+        tL_message.id = 1;
+        TLRPC.TL_messageFwdHeader tL_messageFwdHeader = new TLRPC.TL_messageFwdHeader();
+        tL_message.fwd_from = tL_messageFwdHeader;
+        tL_messageFwdHeader.from_name = yx2.m(0, Z1.first_name, Z1.last_name);
+        tL_message.media = new TLRPC.TL_messageMediaEmpty();
+        tL_message.out = false;
+        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+        tL_message.peer_id = tL_peerUser;
+        i3 = ((e) privacyControlActivity).currentAccount;
+        tL_peerUser.user_id = znc.h(i3).e();
+        i4 = ((e) privacyControlActivity).currentAccount;
+        fc7 fc7Var = new fc7(i4, tL_message, true, false);
+        this.e = fc7Var;
+        fc7Var.T = 1L;
+        fc7Var.S1 = false;
+        i5 = ((e) privacyControlActivity).currentAccount;
+        yd2 yd2Var = new yd2(context, i5);
+        this.b = yd2Var;
+        yd2Var.setDelegate(new qof((byte) 23));
+        yd2Var.i6 = false;
+        yd2Var.setFullyDraw(true);
+        yd2Var.L3(fc7Var, null, false, false, false, false);
+        addView(yd2Var, n6f.o(-1, -2));
     }
 
-    public static SpannableStringBuilder b(int i, ug7 ug7Var) {
-        if (ug7Var.D == 17) {
-            TLRPC.Message message = ug7Var.k;
-            int i2 = ug7Var.K1;
-            TLRPC.MessageMedia o1 = ug7.o1(message);
-            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(o1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(o1) : null);
-            if (tL_messageMediaPoll != null) {
-                if (dfe.a(i, 4)) {
-                    ArrayList arrayList = new ArrayList(tL_messageMediaPoll.poll.countries_iso2.size());
-                    ArrayList<String> arrayList2 = tL_messageMediaPoll.poll.countries_iso2;
-                    int size = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        String str = arrayList2.get(i3);
-                        i3++;
-                        String str2 = str;
-                        String i0 = on6.i0(2131750475, str2);
-                        if (!TextUtils.isEmpty(i0)) {
-                            str2 = i0;
-                        }
-                        arrayList.add(str2);
-                    }
-                    boolean z = tL_messageMediaPoll.poll.subscribers_only;
-                    if (arrayList.size() == 1) {
-                        return cm.V2(on6.a0(null, null, z ? 2131746723 : 2131746720, arrayList.get(0)));
-                    }
-                    StringBuffer stringBuffer = new StringBuffer();
-                    for (int i4 = 0; i4 < arrayList.size() - 1; i4++) {
-                        if (stringBuffer.length() > 0) {
-                            stringBuffer.append(", ");
-                        }
-                        stringBuffer.append((String) arrayList.get(i4));
-                    }
-                    return cm.V2(on6.a0(null, null, z ? 2131746722 : 2131746719, stringBuffer, y40.g(1, arrayList)));
-                }
-                if (dfe.a(i, 1)) {
-                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
-                    return cm.V2(on6.a0(null, null, 2131746724, gl3.t(ep7.s1(i2).M0(Long.valueOf(-(messageFwdHeader != null ? gl3.n(messageFwdHeader.from_id) : ug7.B0(ug7Var.k)))))));
-                }
-                if (dfe.a(i, 2)) {
-                    return cm.V2(on6.M0(2131746721, null));
-                }
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.f.Q0();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.f.Q0();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.f.Q0();
+        gf0 gf0Var = this.a;
+        if (gf0Var != null) {
+            gf0Var.dispose();
+            this.a = null;
         }
-        return null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Drawable r0 = p0c.r0();
+        if (r0 != null && this.c != r0) {
+            gf0 gf0Var = this.a;
+            if (gf0Var != null) {
+                gf0Var.dispose();
+                this.a = null;
+            }
+            this.c = r0;
+        }
+        Drawable drawable = this.c;
+        if ((drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof cp7)) {
+            drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            Drawable drawable2 = this.c;
+            if (drawable2 instanceof hf0) {
+                this.a = ((hf0) drawable2).b(canvas, this);
+            } else {
+                drawable2.draw(canvas);
+            }
+        } else if (drawable instanceof BitmapDrawable) {
+            if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
+                canvas.save();
+                float f = 2.0f / bm.p;
+                canvas.scale(f, f);
+                this.c.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+            } else {
+                int measuredHeight = getMeasuredHeight();
+                float max = Math.max(getMeasuredWidth() / this.c.getIntrinsicWidth(), measuredHeight / this.c.getIntrinsicHeight());
+                int ceil = (int) Math.ceil(this.c.getIntrinsicWidth() * max);
+                int ceil2 = (int) Math.ceil(this.c.getIntrinsicHeight() * max);
+                int measuredWidth = (getMeasuredWidth() - ceil) / 2;
+                int i = (measuredHeight - ceil2) / 2;
+                canvas.save();
+                canvas.clipRect(0, 0, ceil, getMeasuredHeight());
+                this.c.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
+            }
+            this.c.draw(canvas);
+            canvas.restore();
+        } else {
+            super.onDraw(canvas);
+        }
+        if ((getParent() instanceof bi9) && ((bi9) getParent()).h1()) {
+            return;
+        }
+        int measuredWidth2 = getMeasuredWidth();
+        int measuredHeight2 = getMeasuredHeight();
+        Drawable drawable3 = this.d;
+        drawable3.setBounds(0, 0, measuredWidth2, measuredHeight2);
+        drawable3.draw(canvas);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchSetPressed(boolean z) {
     }
 }

@@ -1,16 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class w4e {
-    public static final Class a;
+public final class w4e implements m08 {
+    public static final w4e a = new w4e();
 
     static {
-        Class<?> cls;
-        try {
-            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
-        } catch (ClassNotFoundException unused) {
-            cls = null;
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = cls;
+        throw null;
     }
 }

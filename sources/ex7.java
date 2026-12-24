@@ -1,31 +1,50 @@
 // default package
 
-import java.io.FilterOutputStream;
+import android.app.Notification;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.os.Build;
+import androidx.core.graphics.drawable.IconCompat;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ex7 extends FilterOutputStream {
-    public final void a() {
-        ((FilterOutputStream) this).out.write("0\r\n\r\n".getBytes());
-    }
+public final class ex7 extends tx7 {
+    public IconCompat e;
+    public IconCompat f;
+    public boolean g;
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
-    public final void write(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return;
+    @Override // tx7
+    public final void b(w41 w41Var) {
+        Notification.Builder builder = (Notification.Builder) w41Var.c;
+        Context context = (Context) w41Var.b;
+        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle(builder).setBigContentTitle(this.b);
+        IconCompat iconCompat = this.e;
+        if (iconCompat != null) {
+            if (Build.VERSION.SDK_INT >= 31) {
+                dx7.a(bigContentTitle, d4f.a(iconCompat, context));
+            } else if (iconCompat.i() == 1) {
+                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+            }
         }
-        ((FilterOutputStream) this).out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
-        ((FilterOutputStream) this).out.write(bArr, i, i2);
-        ((FilterOutputStream) this).out.write("\r\n".getBytes());
+        if (this.g) {
+            IconCompat iconCompat2 = this.f;
+            if (iconCompat2 == null) {
+                bigContentTitle.bigLargeIcon((Bitmap) null);
+            } else {
+                cx7.a(bigContentTitle, d4f.a(iconCompat2, context));
+            }
+        }
+        if (this.d) {
+            bigContentTitle.setSummaryText(this.c);
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            dx7.c(bigContentTitle, false);
+            dx7.b(bigContentTitle, null);
+        }
     }
 
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
-    public final void write(byte[] bArr) {
-        write(bArr, 0, bArr.length);
-    }
-
-    @Override // java.io.FilterOutputStream, java.io.OutputStream
-    public final void write(int i) {
-        write(new byte[]{(byte) i}, 0, 1);
+    @Override // tx7
+    public final String c() {
+        return "androidx.core.app.NotificationCompat$BigPictureStyle";
     }
 }

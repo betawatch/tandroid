@@ -1,45 +1,149 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class jw8 {
-    public final double a;
-    public final double b;
-    public final double c;
-    public boolean d;
+    public final TLRPC.TL_premiumSubscriptionOption a;
+    public int b;
+    public long c;
+    public long d;
+    public long e;
+    public jz8 f;
+    public iz8 g;
+    public int h;
 
-    public jw8(double d, double d2, double d3, int i) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = true;
+    public jw8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
+        this.a = tL_premiumSubscriptionOption;
     }
 
-    public final float a(jw8 jw8Var) {
-        return (float) Math.sqrt(Math.pow(this.c - jw8Var.c, 2.0d) + Math.pow(this.b - jw8Var.b, 2.0d) + Math.pow(this.a - jw8Var.a, 2.0d));
-    }
-
-    public final jw8 b(jw8 jw8Var) {
-        return new jw8((this.a + jw8Var.a) * 0.5d, (this.b + jw8Var.b) * 0.5d, (this.c + jw8Var.c) * 0.5d);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    public final void a() {
+        jz8 jz8Var = this.f;
+        if (jz8Var == null || this.g != null) {
+            return;
         }
-        if (obj == this) {
-            return true;
+        ArrayList arrayList = jz8Var.h;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            iz8 iz8Var = (iz8) obj;
+            String str = ((hz8) iz8Var.b.a.get(0)).d;
+            int i2 = this.a.months;
+            if (i2 != 12) {
+                Locale locale = Locale.ROOT;
+                if (str.equals("P" + i2 + "M")) {
+                    this.g = iz8Var;
+                    return;
+                }
+            } else if (str.equals("P1Y")) {
+                this.g = iz8Var;
+                return;
+            }
         }
-        if (!(obj instanceof jw8)) {
-            return false;
-        }
-        jw8 jw8Var = (jw8) obj;
-        return this.a == jw8Var.a && this.b == jw8Var.b && this.c == jw8Var.c;
     }
 
-    public jw8(double d, double d2, double d3) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
+    public final String b() {
+        boolean b = l21.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (b || tL_premiumSubscriptionOption.store_product == null) {
+            return tL_premiumSubscriptionOption.currency;
+        }
+        if (this.f == null) {
+            return "";
+        }
+        a();
+        iz8 iz8Var = this.g;
+        return iz8Var == null ? "" : ((hz8) iz8Var.b.a.get(0)).c;
+    }
+
+    public final int c() {
+        if (this.b == 0) {
+            if (h() == 0) {
+                return 0;
+            }
+            if (this.e != 0) {
+                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
+                this.b = i;
+                if (i == 0) {
+                    this.b = -1;
+                }
+            }
+        }
+        return this.b;
+    }
+
+    public final String d() {
+        if (l21.b() || this.a.store_product == null) {
+            return mj0.h().e(g(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        mj0.h();
+        return mj0.f(b(), 6, g(), false);
+    }
+
+    public final String e() {
+        if (l21.b() || this.a.store_product == null) {
+            return mj0.h().e(h(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        mj0.h();
+        return mj0.f(b(), 6, h(), false);
+    }
+
+    public final String f() {
+        if (l21.b() || this.a.store_product == null) {
+            return mj0.h().e(i(), b());
+        }
+        if (this.f == null) {
+            return "";
+        }
+        mj0.h();
+        return mj0.f(b(), 6, i(), false);
+    }
+
+    public final long g() {
+        boolean b = l21.b();
+        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
+        if (b || tL_premiumSubscriptionOption.store_product == null) {
+            return tL_premiumSubscriptionOption.amount;
+        }
+        if (this.f == null) {
+            return 0L;
+        }
+        a();
+        iz8 iz8Var = this.g;
+        if (iz8Var == null) {
+            return 0L;
+        }
+        return ((hz8) iz8Var.b.a.get(0)).b;
+    }
+
+    public final long h() {
+        if (this.c == 0) {
+            long g = g();
+            if (g != 0) {
+                this.c = g / this.a.months;
+            }
+        }
+        return this.c;
+    }
+
+    public final long i() {
+        if (this.d == 0) {
+            long g = g();
+            if (g != 0) {
+                this.d = (long) ((g / this.a.months) * 12.0d);
+            }
+        }
+        return this.d;
     }
 }

@@ -1,85 +1,37 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
 public final class djd {
-    public final int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e;
-    public boolean f;
-    public boolean g;
-    public TLRPC.WebPage h;
-    public boolean i;
-    public TLRPC.TL_webPage j;
-    public int k;
-    public ro1 l;
-    public final ArrayList m = new ArrayList();
+    public final byte a;
+    public final long b;
 
-    public djd(int i) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public djd(int i, long j) {
         this.a = i;
+        this.b = j;
     }
 
-    public final void a() {
-        ro1 ro1Var;
-        if (this.c) {
-            return;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        this.c = true;
-        if (!this.g) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
+        if (!(obj instanceof djd)) {
+            return false;
         }
-        if (this.i || (ro1Var = this.l) == null) {
-            return;
-        }
-        ro1Var.run();
+        djd djdVar = (djd) obj;
+        return this.a == djdVar.a && this.b == djdVar.b;
     }
 
-    public final TLRPC.WebPage b() {
-        TLRPC.WebPage webPage;
-        if (!hwa.s0 && (webPage = this.h) != null) {
-            return webPage;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            return tL_webPage;
-        }
-        return null;
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
     }
 
-    public final void c() {
-        ArrayList arrayList = this.m;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-    }
-
-    public final void d(ix0 ix0Var) {
-        if (this.c) {
-            return;
-        }
-        TLRPC.TL_webPage tL_webPage = this.j;
-        if (tL_webPage != null) {
-            fjd.o(tL_webPage);
-            this.j = null;
-        }
-        this.i = false;
-        this.d = ix0Var.getUrl();
-        this.e = ix0Var.getProgress();
-        this.f = ix0Var.b;
-        ro1 ro1Var = this.l;
-        if (ro1Var != null) {
-            ro1Var.run();
-        }
-        this.l = fjd.e(ix0Var, new bjd(this, (byte) 1));
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return j47.p(sb, this.b, "}");
     }
 }

@@ -1,63 +1,66 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Build;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class mw0 extends yv5 {
-    public final /* synthetic */ byte d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class mw0 extends WebViewClient {
+    public final /* synthetic */ WebView a;
+    public final /* synthetic */ nw0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mw0(f6c f6cVar, byte b) {
-        super(f6cVar);
-        this.d = b;
+    public mw0(nw0 nw0Var, WebView webView) {
+        this.b = nw0Var;
+        this.a = webView;
     }
 
-    @Override // yv5
-    public final void l() {
-        switch (this.d) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
-                sparseIntArray.append(j6c.b5, -14803426);
-                sparseIntArray.append(j6c.U6, -16777216);
-                break;
-            case 1:
-                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
-                sparseIntArray2.append(j6c.b5, -14803426);
-                sparseIntArray2.append(j6c.U6, -16777216);
-                break;
-            case 2:
-                ((SparseIntArray) this.b).put(j6c.tf, lq2.o(-1, 30));
-                break;
-            case 3:
-                SparseIntArray sparseIntArray3 = (SparseIntArray) this.b;
-                sparseIntArray3.append(j6c.b5, -14737633);
-                sparseIntArray3.append(j6c.U6, -13421773);
-                break;
-            case 4:
-                ((SparseIntArray) this.b).put(j6c.tf, -1071635414);
-                break;
-            case 5:
-                SparseIntArray sparseIntArray4 = (SparseIntArray) this.b;
-                sparseIntArray4.put(j6c.tf, lq2.f(0.2f, -16777216, -1));
-                sparseIntArray4.put(j6c.Ie, lq2.f(0.5f, -16777216, -1));
-                break;
-            case 6:
-                ((SparseIntArray) this.b).put(j6c.tf, lq2.o(-1, 30));
-                break;
-            case 7:
-                ((SparseIntArray) this.b).put(j6c.tf, lq2.o(-1, 30));
-                break;
-            case 8:
-                SparseIntArray sparseIntArray5 = (SparseIntArray) this.b;
-                sparseIntArray5.append(j6c.b5, -14737633);
-                sparseIntArray5.append(j6c.U6, -13421773);
-                break;
-            default:
-                SparseIntArray sparseIntArray6 = (SparseIntArray) this.b;
-                sparseIntArray6.append(j6c.b5, -14803426);
-                sparseIntArray6.append(j6c.U6, -16777216);
-                break;
+    @Override // android.webkit.WebViewClient
+    public final boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
+        int i = Build.VERSION.SDK_INT;
+        qw0 qw0Var = this.b.e;
+        if (i >= 26) {
+            StringBuilder sb = new StringBuilder("newWebView.onRenderProcessGone priority=");
+            sb.append(renderProcessGoneDetail == null ? null : Integer.valueOf(renderProcessGoneDetail.rendererPriorityAtExit()));
+            sb.append(" didCrash=");
+            sb.append(renderProcessGoneDetail == null ? null : Boolean.valueOf(renderProcessGoneDetail.didCrash()));
+            qw0Var.b(sb.toString());
+        } else {
+            qw0Var.b("newWebView.onRenderProcessGone");
         }
+        try {
+            if (!bm.O1(qw0Var.getContext())) {
+                return true;
+            }
+            Context context = qw0Var.getContext();
+            vw0 vw0Var = qw0Var.R;
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vw0Var == null ? null : vw0Var.e, context);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = wi6.M0(2131752060, null);
+            deVar.U = bm.R2(wi6.M0(2131752061, null), -1, 0, new ys0(this, (byte) 4), null);
+            alertDialog$Builder.j(wi6.M0(2131747424, null), null);
+            deVar.setOnDismissListener(new o1(this, (byte) 8));
+            alertDialog$Builder.o();
+            return true;
+        } catch (Exception e) {
+            zf4.g(e, true);
+            return false;
+        }
+    }
+
+    @Override // android.webkit.WebViewClient
+    public final boolean shouldOverrideUrlLoading(WebView webView, String str) {
+        vw0 vw0Var = this.b.e.R;
+        if (vw0Var != null) {
+            Uri parse = Uri.parse(str);
+            boolean z = vw0.R0;
+            vw0Var.E(parse, null, !vw0Var.p0, false, false);
+            this.a.destroy();
+        }
+        return true;
     }
 }

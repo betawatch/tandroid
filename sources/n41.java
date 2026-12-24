@@ -1,29 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class n41 extends r31 {
-    public float a;
-    public m41 b;
-    public xf0 c;
-    public ko d;
-    public boolean e;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.ArrayMap;
+import android.util.Log;
+import java.util.ArrayDeque;
 
-    @Override // a41
-    public CharSequence getAccessibilityText() {
-        return this.d.getText();
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class n41 implements Parcelable {
+    public static final Parcelable.Creator<n41> CREATOR = new m41(0);
+    public final Bundle a;
 
-    public void setProgress(float f) {
-        if (this.e != (f < 1.0f)) {
-            this.e = f < 1.0f;
-            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(i83.h).start();
+    public n41(Object obj) {
+        ArrayMap arrayMap = b51.a;
+        String i = b51.i(obj.getClass());
+        if (Log.isLoggable("CarApp.Bun", 3)) {
+            Log.d("CarApp.Bun", "Bundling ".concat(i));
         }
-        this.a = f;
-        this.b.invalidate();
+        this.a = b51.o(obj, i, new z41(null, "", new ArrayDeque()));
     }
 
-    public void setTextColor(int i) {
-        this.d.setTextColor(i);
+    public final Object a() {
+        ArrayMap arrayMap = b51.a;
+        boolean isLoggable = Log.isLoggable("CarApp.Bun", 3);
+        Bundle bundle = this.a;
+        if (isLoggable) {
+            String str = (String) b51.b.get(Integer.valueOf(bundle.getInt("tag_class_type")));
+            if (str == null) {
+                str = "unknown";
+            }
+            Log.d("CarApp.Bun", "Unbundling ".concat(str));
+        }
+        return b51.f(bundle, new z41(null, "", new ArrayDeque()));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
+    }
+
+    public n41(Bundle bundle) {
+        this.a = bundle;
     }
 }

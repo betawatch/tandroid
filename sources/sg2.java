@@ -1,32 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sg2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ah2 b;
-    public final /* synthetic */ long c;
+import android.widget.Toast;
+import java.util.ArrayList;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ sg2(ah2 ah2Var, long j, byte b) {
-        this.a = b;
-        this.b = ah2Var;
-        this.c = j;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class sg2 implements ResultCallback {
+    public final /* synthetic */ hh2 a;
+    public final /* synthetic */ vg2 b;
+
+    public sg2(vg2 vg2Var, hh2 hh2Var) {
+        this.b = vg2Var;
+        this.a = hh2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        ah2 ah2Var = this.b;
-        switch (b) {
-            case 0:
-                ah2Var.n = j;
-                ah2Var.r = true;
-                ah2Var.k0();
-                break;
-            default:
-                ah2Var.p0(j);
-                break;
-        }
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        hh2 hh2Var = this.a;
+        ArrayList d = hh2Var.d((hh2Var.f.c ? 2 : 0) | 5);
+        vg2 vg2Var = this.b;
+        xw7.f(vg2Var.a).d(new jc2(this, d, (byte) 8));
+        vg2Var.Q1 = false;
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

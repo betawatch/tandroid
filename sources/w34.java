@@ -1,46 +1,203 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Point;
+import android.os.SystemClock;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class w34 extends zp {
-    public final /* synthetic */ h44 c;
+public class w34 extends r5a {
+    public float A0;
+    public boolean B0;
+    public boolean C0;
+    public VelocityTracker D0;
+    public final /* synthetic */ n54 E0;
+    public final int v0;
+    public boolean w0;
+    public float x0;
+    public boolean y0;
+    public float z0;
 
-    public w34(h44 h44Var) {
-        this.c = h44Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w34(n54 n54Var, Context context, k0c k0cVar) {
+        super(k0cVar, context, n54Var.i2);
+        this.E0 = n54Var;
+        this.y0 = true;
+        this.v0 = ViewConfiguration.get(context).getScaledTouchSlop();
     }
 
-    @Override // zp
-    public final int i(int i) {
-        TLRPC.StickerSet stickerSet;
-        h44 h44Var = this.c;
-        tg5 tg5Var = h44Var.w1;
-        u34 u34Var = h44Var.n1;
-        gx gxVar = h44Var.p1;
-        if (gxVar.getAdapter() == null || gxVar.getAdapter().d(i) != 1) {
-            return tg5Var.J;
+    @Override // r5a, android.widget.HorizontalScrollView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (this.s != null) {
+            return super.onInterceptTouchEvent(motionEvent);
         }
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = u34Var.c;
-            if (i2 >= arrayListArr.length) {
-                break;
-            }
-            int size = arrayListArr[i2].size();
-            if (u34Var.c.length > 1) {
-                size = Math.min(tg5Var.J << 1, size);
-            }
-            i3 += size + 2;
-            if (i < i3) {
-                break;
-            }
-            i2++;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
         }
-        ArrayList arrayList = u34Var.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (arrayList == null || i2 >= arrayList.size()) ? null : (TLRPC.TL_messages_stickerSet) u34Var.b.get(i2);
-        return (tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || stickerSet.emojis) ? 5 : 8;
+        if (motionEvent.getAction() == 0) {
+            this.C0 = false;
+            this.B0 = false;
+            this.z0 = motionEvent.getRawX();
+            this.A0 = motionEvent.getRawY();
+        } else if (!this.B0 && !this.C0) {
+            n54 n54Var = this.E0;
+            if (n54Var.P0 != null && Math.abs(motionEvent.getRawY() - this.A0) >= this.v0) {
+                this.B0 = true;
+                this.A0 = motionEvent.getRawY();
+                ((pqc) n54Var.P0).d();
+                if (this.w0) {
+                    n54Var.h.i();
+                    this.w0 = false;
+                }
+                return true;
+            }
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // r5a, android.widget.HorizontalScrollView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        n54 n54Var = this.E0;
+        gx3 gx3Var = n54Var.f2;
+        d34 d34Var = n54Var.h;
+        if (this.s != null) {
+            return super.onTouchEvent(motionEvent);
+        }
+        if (this.y0) {
+            this.y0 = false;
+            this.x0 = motionEvent.getX();
+        }
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+            n54Var.X1 = motionEvent.getRawX();
+        }
+        if (motionEvent.getAction() == 0) {
+            this.C0 = false;
+            this.B0 = false;
+            this.z0 = motionEvent.getRawX();
+            this.A0 = motionEvent.getRawY();
+        } else if (!this.B0 && !this.C0 && n54Var.P0 != null) {
+            float abs = Math.abs(motionEvent.getRawX() - this.z0);
+            float f = this.v0;
+            if (abs >= f && canScrollHorizontally((int) (this.z0 - motionEvent.getRawX()))) {
+                this.C0 = true;
+                bm.r(gx3Var);
+                n54Var.Y1 = true;
+                n54Var.Y();
+            } else if (Math.abs(motionEvent.getRawY() - this.A0) >= f) {
+                this.B0 = true;
+                this.A0 = motionEvent.getRawY();
+                ((pqc) n54Var.P0).d();
+                if (this.w0) {
+                    d34Var.i();
+                    this.w0 = false;
+                }
+            }
+        }
+        if (n54Var.Y1 && (motionEvent.getAction() == 1 || motionEvent.getAction() == 3)) {
+            bm.h3(gx3Var, 1500L);
+        }
+        if (!this.B0) {
+            float translationX = getTranslationX();
+            if (getScrollX() == 0 && translationX == 0.0f) {
+                if (this.w0 || this.x0 - motionEvent.getX() >= 0.0f) {
+                    if (this.w0 && this.x0 - motionEvent.getX() > 0.0f && d34Var.f0) {
+                        d34Var.i();
+                        this.w0 = false;
+                    }
+                } else if (!d34Var.N) {
+                    d34Var.f0 = true;
+                    d34Var.setScrollState(1);
+                    d34Var.S = 0.0f;
+                    d34Var.U = 0.0f;
+                    VelocityTracker velocityTracker = d34Var.a0;
+                    if (velocityTracker == null) {
+                        d34Var.a0 = VelocityTracker.obtain();
+                    } else {
+                        velocityTracker.clear();
+                    }
+                    long uptimeMillis = SystemClock.uptimeMillis();
+                    MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 0, 0.0f, 0.0f, 0);
+                    d34Var.a0.addMovement(obtain);
+                    obtain.recycle();
+                    this.w0 = true;
+                    getTranslationX();
+                }
+            }
+            if (this.w0) {
+                motionEvent.getX();
+            }
+            this.x0 = motionEvent.getX();
+            if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+                this.y0 = true;
+                this.C0 = false;
+                this.B0 = false;
+                if (this.w0) {
+                    d34Var.i();
+                    this.w0 = false;
+                }
+            }
+            return this.w0 || super.onTouchEvent(motionEvent);
+        }
+        VelocityTracker velocityTracker2 = this.D0;
+        if (velocityTracker2 == null) {
+            velocityTracker2 = VelocityTracker.obtain();
+            this.D0 = velocityTracker2;
+        }
+        velocityTracker2.addMovement(motionEvent);
+        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            this.D0.computeCurrentVelocity(1000);
+            float yVelocity = this.D0.getYVelocity();
+            this.D0.recycle();
+            this.D0 = null;
+            int action = motionEvent.getAction();
+            v34 v34Var = n54Var.P0;
+            if (action == 1) {
+                pqc pqcVar = (pqc) v34Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) pqcVar.c;
+                if (pqcVar.a()) {
+                    chatActivityEnterView.t4 = false;
+                    if ((!pqcVar.a || yVelocity < bm.M(200.0f)) && (pqcVar.a || yVelocity > bm.M(-200.0f))) {
+                        boolean z = pqcVar.a;
+                        float f2 = chatActivityEnterView.r4;
+                        if (!z ? f2 < 0.4f : f2 > 0.6f) {
+                            chatActivityEnterView.a2(z, true, true, true);
+                        }
+                    }
+                    chatActivityEnterView.a2(!pqcVar.a, true, true, true);
+                }
+            } else {
+                pqc pqcVar2 = (pqc) v34Var;
+                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) pqcVar2.c;
+                if (chatActivityEnterView2.m4) {
+                    chatActivityEnterView2.t4 = false;
+                    chatActivityEnterView2.a2(pqcVar2.a, true, false, true);
+                }
+            }
+            this.y0 = true;
+            this.C0 = false;
+            this.B0 = false;
+        } else {
+            v34 v34Var2 = n54Var.P0;
+            int round = Math.round(motionEvent.getRawY() - this.A0);
+            pqc pqcVar3 = (pqc) v34Var2;
+            ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) pqcVar3.c;
+            if (pqcVar3.a()) {
+                Point point = bm.q;
+                int max = Math.max(Math.min(round + pqcVar3.b, 0), -(chatActivityEnterView3.s4 - (point.x > point.y ? chatActivityEnterView3.n3 : chatActivityEnterView3.m3)));
+                if (chatActivityEnterView3.G7 == null) {
+                    float f3 = max;
+                    chatActivityEnterView3.V0.setTranslationY(f3);
+                    chatActivityEnterView3.setTranslationY(f3);
+                }
+                chatActivityEnterView3.r4 = max / (-(chatActivityEnterView3.s4 - r4));
+                chatActivityEnterView3.b2.invalidate();
+            }
+        }
+        cancelLongPress();
+        return true;
     }
 }

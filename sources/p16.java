@@ -1,20 +1,18 @@
 // default package
 
-import android.content.ClipDescription;
-import android.net.Uri;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface p16 {
-    Uri d();
+public final class p16 extends v2 {
+    public static final p16 e = new p16(new Object[0]);
+    public final Object[] d;
 
-    void e();
+    public p16(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
+    }
 
-    Uri f();
-
-    ClipDescription getDescription();
-
-    Object h();
-
-    void j();
+    @Override // v2
+    public final Object a(int i) {
+        return this.d[i];
+    }
 }

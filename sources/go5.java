@@ -1,118 +1,91 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class go5 extends an9 {
-    public final Context c;
-    public final /* synthetic */ ho5 d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class go5 extends ho5 {
+    public static final go5 o;
+    public final List d;
+    public final List e;
+    public final List f;
+    public final List g;
+    public final List h;
+    public final List i;
+    public final is4 j;
+    public final List k;
+    public final Map l;
+    public final List m;
+    public final fn4 n;
 
-    public go5(ho5 ho5Var, Context context) {
-        this.d = ho5Var;
-        this.c = context;
+    static {
+        List list = Collections.EMPTY_LIST;
+        o = new go5("", list, list, list, list, list, list, null, list, false, Collections.EMPTY_MAP, list, null);
     }
 
-    @Override // an9
-    public final boolean D(co9 co9Var) {
-        int b = co9Var.b();
-        ho5 ho5Var = this.d;
-        return b == ho5Var.r || b == ho5Var.n || b == ho5Var.s || b == 0;
-    }
-
-    @Override // gn9
-    public final int b() {
-        ho5 ho5Var = this.d;
-        if (ho5Var.e) {
-            return 0;
+    public go5(String str, List list, List list2, List list3, List list4, List list5, List list6, is4 is4Var, List list7, boolean z, Map map, List list8, fn4 fn4Var) {
+        super(str, list, z);
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < list2.size(); i++) {
+            Uri uri = ((fo5) list2.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
+            }
         }
-        return ho5Var.x;
+        b(arrayList, list3);
+        b(arrayList, list4);
+        b(arrayList, list5);
+        b(arrayList, list6);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = DesugarCollections.unmodifiableList(list2);
+        this.f = DesugarCollections.unmodifiableList(list3);
+        this.g = DesugarCollections.unmodifiableList(list4);
+        this.h = DesugarCollections.unmodifiableList(list5);
+        this.i = DesugarCollections.unmodifiableList(list6);
+        this.j = is4Var;
+        this.k = list7 != null ? DesugarCollections.unmodifiableList(list7) : null;
+        this.l = DesugarCollections.unmodifiableMap(map);
+        this.m = DesugarCollections.unmodifiableList(list8);
+        this.n = fn4Var;
     }
 
-    @Override // gn9
-    public final int d(int i) {
-        ho5 ho5Var = this.d;
-        if (i == ho5Var.n || i == ho5Var.s || i == ho5Var.r) {
-            return 0;
+    public static void b(ArrayList arrayList, List list) {
+        for (int i = 0; i < list.size(); i++) {
+            Uri uri = ((eo5) list.get(i)).a;
+            if (!arrayList.contains(uri)) {
+                arrayList.add(uri);
+            }
         }
-        if (i == ho5Var.w || i == ho5Var.h) {
-            return 1;
-        }
-        return i == 0 ? 2 : 0;
     }
 
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        int i2 = co9Var.f;
-        View view = co9Var.a;
-        ho5 ho5Var = this.d;
-        if (i2 == 0) {
-            z4c z4cVar = (z4c) view;
-            if (i == ho5Var.n) {
-                z4cVar.b(on6.M0(2131751721, null), true);
-                return;
-            } else if (i == ho5Var.s) {
-                z4cVar.b(on6.M0(2131745056, null), false);
-                return;
-            } else {
-                if (i == ho5Var.r) {
-                    z4cVar.b(on6.M0(2131745626, null), true);
-                    return;
+    public static ArrayList c(List list, int i, List list2) {
+        ArrayList arrayList = new ArrayList(list2.size());
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            int i3 = 0;
+            while (true) {
+                if (i3 < list2.size()) {
+                    xob xobVar = (xob) list2.get(i3);
+                    if (xobVar.b == i && xobVar.c == i2) {
+                        arrayList.add(obj);
+                        break;
+                    }
+                    i3++;
                 }
-                return;
             }
         }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                a3c a3cVar = (a3c) view;
-                TLRPC.TL_chatInviteExported tL_chatInviteExported = ho5Var.f;
-                a3cVar.a.setText(tL_chatInviteExported != null ? tL_chatInviteExported.link : "error");
-                a3cVar.setWillNotDraw(true);
-                return;
-            }
-            return;
-        }
-        r3c r3cVar = (r3c) view;
-        if (i == ho5Var.w) {
-            r3cVar.setText("");
-            return;
-        }
-        if (i == ho5Var.h) {
-            TLRPC.Chat M0 = ho5Var.getMessagesController().M0(Long.valueOf(ho5Var.d));
-            if (!dg2.T(M0) || M0.megagroup) {
-                r3cVar.setText(on6.M0(2131748593, null));
-            } else {
-                r3cVar.setText(on6.M0(2131752352, null));
-            }
-        }
+        return arrayList;
     }
 
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        Context context = this.c;
-        if (i == 0) {
-            FrameLayout z4cVar = new z4c(context);
-            m7c.h(j6c.X5, null, z4cVar);
-            frameLayout = z4cVar;
-        } else if (i != 1) {
-            a3c a3cVar = new a3c(context);
-            TextView textView = new TextView(context);
-            a3cVar.a = textView;
-            m7c.X(textView, j6c.A6, null);
-            textView.setTextSize(1, 16.0f);
-            textView.setGravity((on6.a0 ? 5 : 3) | 16);
-            a3cVar.addView(textView, zdf.d(-1, -2.0f, (on6.a0 ? 5 : 3) | 48, 23.0f, 10.0f, 23.0f, 10.0f));
-            m7c.h(j6c.X5, null, a3cVar);
-            frameLayout = a3cVar;
-        } else {
-            frameLayout = new r3c(context);
-        }
-        return new lm9(frameLayout);
+    @Override // dk4
+    public final Object a(List list) {
+        ArrayList c = c(this.e, 0, list);
+        List list2 = Collections.EMPTY_LIST;
+        return new go5(this.a, this.b, c, list2, c(this.g, 1, list), c(this.h, 2, list), list2, this.j, this.k, this.c, this.l, this.m, this.n);
     }
 }

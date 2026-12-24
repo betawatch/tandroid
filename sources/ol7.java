@@ -1,138 +1,303 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.Comparator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import android.util.Pair;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ol7 implements Comparator {
+public final /* synthetic */ class ol7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ep7 b;
+    public final /* synthetic */ en7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
 
-    public /* synthetic */ ol7(ep7 ep7Var, byte b) {
-        this.a = b;
-        this.b = ep7Var;
+    public /* synthetic */ ol7(en7 en7Var, ArrayList arrayList, int i) {
+        this.a = (byte) 2;
+        this.b = en7Var;
+        this.d = arrayList;
+        this.c = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x005d, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L40;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x0062, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:0x00c3, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L67;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x00c8, code lost:
-    
-        if ((r13 instanceof org.telegram.tgnet.TLRPC.TL_dialogFolder) == false) goto L57;
-     */
-    @Override // java.util.Comparator
+    /* JADX WARN: Removed duplicated region for block: B:149:0x0237  */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x023c  */
+    /* JADX WARN: Removed duplicated region for block: B:153:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0128  */
+    /* JADX WARN: Removed duplicated region for block: B:75:0x012d  */
+    /* JADX WARN: Removed duplicated region for block: B:77:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0134  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x0139  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int compare(Object obj, Object obj2) {
-        TLRPC.Dialog dialog;
-        int i;
-        int i2;
+    public final void run() {
+        Exception e;
+        SQLiteDatabase sQLiteDatabase;
+        SQLitePreparedStatement executeFast;
+        SQLitePreparedStatement sQLitePreparedStatement;
+        SQLitePreparedStatement executeFast2;
         byte b = this.a;
-        ep7 ep7Var = this.b;
+        SQLitePreparedStatement sQLitePreparedStatement2 = null;
+        r2 = null;
+        SQLitePreparedStatement sQLitePreparedStatement3 = null;
+        r2 = null;
+        r2 = null;
+        r2 = null;
+        SQLiteCursor sQLiteCursor = null;
+        SQLitePreparedStatement sQLitePreparedStatement4 = null;
+        int i = 0;
+        ArrayList arrayList = this.d;
+        int i2 = this.c;
+        en7 en7Var = this.b;
         switch (b) {
             case 0:
-                TLRPC.Dialog dialog2 = (TLRPC.Dialog) obj;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) obj2;
-                ko7 ko7Var = ep7Var.w4;
-                int i3 = ko7Var == null ? Integer.MIN_VALUE : ko7Var.j.get(dialog2.id, TLObject.FLAG_31);
-                ko7 ko7Var2 = ep7Var.w4;
-                int i4 = ko7Var2 == null ? Integer.MIN_VALUE : ko7Var2.j.get(dialog3.id, TLObject.FLAG_31);
-                if (!(dialog2 instanceof TLRPC.TL_dialogFolder)) {
-                    break;
-                } else {
-                    break;
-                }
-                if (i3 != Integer.MIN_VALUE) {
-                    if (i4 != Integer.MIN_VALUE) {
-                        if (i3 <= i4) {
-                            if (i3 >= i4) {
-                                return 0;
+                try {
+                    if (i2 == 1) {
+                        try {
+                            en7Var.b.executeFast("DELETE FROM wallpapers2 WHERE num >= -1").stepThis().dispose();
+                        } catch (Exception e2) {
+                            e = e2;
+                            en7Var.p(e, true);
+                            sQLiteDatabase = en7Var.b;
+                            if (sQLiteDatabase != null) {
+                                sQLiteDatabase.commitTransaction();
                             }
+                            if (sQLitePreparedStatement4 == null) {
+                                sQLitePreparedStatement4.dispose();
+                                return;
+                            }
+                            return;
                         }
-                        return 1;
                     }
-                    return -1;
+                    en7Var.b.beginTransaction();
+                    SQLiteDatabase sQLiteDatabase2 = en7Var.b;
+                    executeFast = i2 != 0 ? sQLiteDatabase2.executeFast("REPLACE INTO wallpapers2 VALUES(?, ?, ?)") : sQLiteDatabase2.executeFast("UPDATE wallpapers2 SET data = ? WHERE uid = ?");
+                } catch (Throwable th) {
+                    th = th;
                 }
-                if (i4 == Integer.MIN_VALUE) {
-                    l47 mediaDataController = ep7Var.getMediaDataController();
-                    long i5 = gl3.i(dialog2, mediaDataController.T(dialog2.id, 0L));
-                    long i6 = gl3.i(dialog3, mediaDataController.T(dialog3.id, 0L));
-                    if (i5 >= i6) {
-                        if (i5 <= i6) {
-                            return 0;
+                try {
+                    int size = arrayList.size();
+                    while (i < size) {
+                        TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) arrayList.get(i);
+                        executeFast.requery();
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(wallPaper.getObjectSize());
+                        wallPaper.serializeToStream(nativeByteBuffer);
+                        if (i2 != 0) {
+                            executeFast.bindLong(1, wallPaper.id);
+                            executeFast.bindByteBuffer(2, nativeByteBuffer);
+                            if (i2 < 0) {
+                                executeFast.bindInteger(3, i2);
+                            } else {
+                                executeFast.bindInteger(3, i2 == 2 ? -1 : i);
+                            }
+                        } else {
+                            executeFast.bindByteBuffer(1, nativeByteBuffer);
+                            executeFast.bindLong(2, wallPaper.id);
                         }
-                        return -1;
+                        executeFast.step();
+                        nativeByteBuffer.reuse();
+                        i++;
                     }
+                    executeFast.dispose();
+                    en7Var.b.commitTransaction();
+                    SQLiteDatabase sQLiteDatabase3 = en7Var.b;
+                    if (sQLiteDatabase3 != null) {
+                        sQLiteDatabase3.commitTransaction();
+                        return;
+                    }
+                    return;
+                } catch (Exception e3) {
+                    sQLitePreparedStatement4 = executeFast;
+                    e = e3;
+                    en7Var.p(e, true);
+                    sQLiteDatabase = en7Var.b;
+                    if (sQLiteDatabase != null) {
+                    }
+                    if (sQLitePreparedStatement4 == null) {
+                    }
+                } catch (Throwable th2) {
+                    sQLitePreparedStatement2 = executeFast;
+                    th = th2;
+                    SQLiteDatabase sQLiteDatabase4 = en7Var.b;
+                    if (sQLiteDatabase4 != null) {
+                        sQLiteDatabase4.commitTransaction();
+                    }
+                    if (sQLitePreparedStatement2 != null) {
+                        sQLitePreparedStatement2.dispose();
+                    }
+                    throw th;
                 }
-                return 1;
             case 1:
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) obj;
-                TLRPC.Dialog dialog5 = (TLRPC.Dialog) obj2;
-                if (!(dialog4 instanceof TLRPC.TL_dialogFolder)) {
-                    break;
-                } else {
-                    break;
+                try {
+                    en7Var.b.beginTransaction();
+                    en7Var.b.executeFast("DELETE FROM shortcut_widget WHERE id = " + i2).stepThis().dispose();
+                    SQLitePreparedStatement executeFast3 = en7Var.b.executeFast("REPLACE INTO shortcut_widget VALUES(?, ?, ?)");
+                    if (arrayList.isEmpty()) {
+                        executeFast3.requery();
+                        executeFast3.bindInteger(1, i2);
+                        executeFast3.bindLong(2, -1L);
+                        executeFast3.bindInteger(3, 0);
+                        executeFast3.step();
+                    } else {
+                        int size2 = arrayList.size();
+                        while (i < size2) {
+                            long j = ((dn7) arrayList.get(i)).a;
+                            executeFast3.requery();
+                            executeFast3.bindInteger(1, i2);
+                            executeFast3.bindLong(2, j);
+                            executeFast3.bindInteger(3, i);
+                            executeFast3.step();
+                            i++;
+                        }
+                    }
+                    executeFast3.dispose();
+                    en7Var.b.commitTransaction();
+                    return;
+                } catch (Exception e4) {
+                    en7Var.p(e4, true);
+                    return;
                 }
-                if (dialog4.pinned) {
-                    if (dialog5.pinned) {
-                        int i7 = dialog4.pinnedNum;
-                        int i8 = dialog5.pinnedNum;
-                        if (i7 >= i8) {
-                            if (i7 <= i8) {
-                                return 0;
+            case 2:
+                try {
+                    try {
+                        ArrayList arrayList2 = new ArrayList();
+                        SQLiteDatabase sQLiteDatabase5 = en7Var.b;
+                        Locale locale = Locale.US;
+                        try {
+                            SQLiteCursor queryFinalized = sQLiteDatabase5.queryFinalized("SELECT did, folder_id FROM dialogs WHERE pinned > 0 AND did NOT IN (" + TextUtils.join(",", arrayList) + ")", new Object[0]);
+                            while (queryFinalized.next()) {
+                                try {
+                                    long longValue = queryFinalized.longValue(0);
+                                    if (queryFinalized.intValue(1) == i2 && !qi3.B(longValue) && !qi3.C(longValue)) {
+                                        arrayList2.add(Long.valueOf(queryFinalized.longValue(0)));
+                                    }
+                                } catch (Exception e5) {
+                                    e = e5;
+                                    sQLiteCursor = queryFinalized;
+                                    sQLitePreparedStatement = null;
+                                } catch (Throwable th3) {
+                                    th = th3;
+                                    sQLiteCursor = queryFinalized;
+                                    sQLitePreparedStatement = null;
+                                    if (sQLiteCursor != null) {
+                                    }
+                                    if (sQLitePreparedStatement != null) {
+                                    }
+                                    throw th;
+                                }
+                            }
+                            queryFinalized.dispose();
+                            if (arrayList2.isEmpty()) {
+                                return;
+                            }
+                            sQLitePreparedStatement = en7Var.b.executeFast("UPDATE dialogs SET pinned = ? WHERE did = ?");
+                            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+                                try {
+                                    try {
+                                        long longValue2 = ((Long) arrayList2.get(i3)).longValue();
+                                        sQLitePreparedStatement.requery();
+                                        sQLitePreparedStatement.bindInteger(1, 0);
+                                        sQLitePreparedStatement.bindLong(2, longValue2);
+                                        sQLitePreparedStatement.step();
+                                    } catch (Exception e6) {
+                                        e = e6;
+                                        en7Var.p(e, true);
+                                        if (sQLiteCursor != null) {
+                                            sQLiteCursor.dispose();
+                                        }
+                                        if (sQLitePreparedStatement == null) {
+                                            sQLitePreparedStatement.dispose();
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                } catch (Throwable th4) {
+                                    th = th4;
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    if (sQLitePreparedStatement != null) {
+                                        sQLitePreparedStatement.dispose();
+                                    }
+                                    throw th;
+                                }
+                            }
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        } catch (Exception e7) {
+                            e = e7;
+                            sQLitePreparedStatement = null;
+                            en7Var.p(e, true);
+                            if (sQLiteCursor != null) {
+                            }
+                            if (sQLitePreparedStatement == null) {
                             }
                         }
-                        return 1;
+                    } catch (Exception e8) {
+                        e = e8;
                     }
-                    return -1;
+                } catch (Throwable th5) {
+                    th = th5;
+                    sQLitePreparedStatement = null;
                 }
-                if (!dialog5.pinned) {
-                    l47 mediaDataController2 = ep7Var.getMediaDataController();
-                    long i9 = gl3.i(dialog4, mediaDataController2.T(dialog4.id, 0L));
-                    long i10 = gl3.i(dialog5, mediaDataController2.T(dialog5.id, 0L));
-                    if (i9 >= i10) {
-                        if (i9 <= i10) {
-                            return 0;
-                        }
-                        return -1;
-                    }
-                }
-                return 1;
-            case 2:
-                jo7 jo7Var = (jo7) obj2;
-                TLRPC.Dialog dialog6 = ((jo7) obj).d;
-                if (dialog6 != null && (dialog = jo7Var.d) != null) {
-                    return ep7Var.y4.compare(dialog6, dialog);
-                }
-                if (jo7Var.d != null) {
-                    return 1;
-                }
-                return dialog6 != null ? -1 : 0;
-            case 3:
-                SparseIntArray sparseIntArray = ep7Var.K0;
-                i = sparseIntArray.get(((j19) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                i2 = sparseIntArray.get(((j19) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
                 break;
             default:
-                SparseIntArray sparseIntArray2 = ep7Var.J0;
-                i = sparseIntArray2.get(((j19) obj).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                i2 = sparseIntArray2.get(((j19) obj2).a, ConnectionsManager.DEFAULT_DATACENTER_ID);
-                break;
+                try {
+                    try {
+                        en7Var.b.beginTransaction();
+                        en7Var.b.executeFast("DELETE FROM dialog_filter_cache WHERE filter_id = " + i2).stepThis().dispose();
+                        executeFast2 = en7Var.b.executeFast("REPLACE INTO dialog_filter_cache VALUES(?, ?, ?)");
+                    } catch (Exception e9) {
+                        e = e9;
+                    }
+                } catch (Throwable th6) {
+                    th = th6;
+                }
+                try {
+                    int size3 = arrayList.size();
+                    while (i < size3) {
+                        Pair pair = (Pair) arrayList.get(i);
+                        executeFast2.requery();
+                        executeFast2.bindInteger(1, i2);
+                        executeFast2.bindLong(2, ((Long) pair.first).longValue());
+                        executeFast2.bindInteger(3, ((Integer) pair.second).intValue());
+                        executeFast2.step();
+                        i++;
+                    }
+                    executeFast2.dispose();
+                    en7Var.b.commitTransaction();
+                    return;
+                } catch (Exception e10) {
+                    e = e10;
+                    sQLitePreparedStatement3 = executeFast2;
+                    en7Var.p(e, true);
+                    if (sQLitePreparedStatement3 != null) {
+                        sQLitePreparedStatement3.dispose();
+                        return;
+                    }
+                    return;
+                } catch (Throwable th7) {
+                    th = th7;
+                    sQLitePreparedStatement3 = executeFast2;
+                    if (sQLitePreparedStatement3 != null) {
+                        sQLitePreparedStatement3.dispose();
+                    }
+                    throw th;
+                }
         }
-        return i - i2;
+    }
+
+    public /* synthetic */ ol7(en7 en7Var, int i, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = en7Var;
+        this.c = i;
+        this.d = arrayList;
     }
 }

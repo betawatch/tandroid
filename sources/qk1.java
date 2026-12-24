@@ -1,106 +1,129 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.RelativeSizeSpan;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class qk1 extends yg0 {
-    public rz5 i;
-    public rz5 j;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class qk1 extends LinearLayout {
+    public final LinearLayout a;
+    public final LinearLayout[] b;
+    public final an[] c;
+    public final TextView[] d;
+    public final TextView e;
+    public final DecimalFormat f;
 
-    @Override // yg0
-    public final c40 a(c40 c40Var) {
-        rz5 rz5Var = this.i;
-        if (rz5Var == null) {
-            return c40.e;
+    public qk1(Context context, k0c k0cVar) {
+        super(context);
+        this.b = new LinearLayout[2];
+        this.c = new an[2];
+        this.d = new TextView[2];
+        setOrientation(1);
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.a = linearLayout;
+        linearLayout.setOrientation(1);
+        addView(linearLayout, n6f.k(22.0f, 9.0f, 22.0f, 0.0f, -1, -2));
+        for (int i = 0; i < 2; i++) {
+            this.b[i] = new LinearLayout(context);
+            this.b[i].setOrientation(0);
+            this.a.addView(this.b[i], n6f.p(-1, -2, 1.0f, xw7.D1));
+            this.c[i] = new an(context);
+            this.c[i].setTypeface(bm.o());
+            this.c[i].setTextSize(1, 16.0f);
+            r1c.X(this.c[i], p0c.A6, k0cVar);
+            this.b[i].addView(this.c[i], n6f.t(-2, -2, 80, 0, 0, 5, 0));
+            this.d[i] = new an(context);
+            this.d[i].setTextSize(1, 11.5f);
+            r1c.X(this.d[i], p0c.s6, k0cVar);
+            this.b[i].addView(this.d[i], n6f.r(-2, -2, 80));
         }
-        int i = c40Var.c;
-        int i2 = c40Var.b;
-        if (!ovc.P(i)) {
-            throw new f40(c40Var);
-        }
-        int i3 = rz5Var.b;
-        boolean z = i2 != i3;
-        int i4 = 0;
-        while (i4 < i3) {
-            int b = rz5Var.b(i4);
-            if (b >= i2) {
-                throw new f40("Channel map (" + rz5Var + ") trying to access non-existent input channel.", c40Var);
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 13.0f);
+        r1c.X(textView, p0c.s6, k0cVar);
+        addView(textView, n6f.t(-1, -2, 55, 22, 5, 22, 9));
+        DecimalFormatSymbols decimalFormatSymbols = new DecimalFormatSymbols(Locale.US);
+        decimalFormatSymbols.setDecimalSeparator('.');
+        DecimalFormat decimalFormat = new DecimalFormat("#.##", decimalFormatSymbols);
+        this.f = decimalFormat;
+        decimalFormat.setMinimumFractionDigits(2);
+        decimalFormat.setMaximumFractionDigits(12);
+        decimalFormat.setGroupingUsed(false);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void set(pk1 pk1Var) {
+        String str;
+        long j;
+        int i;
+        int indexOf;
+        this.e.setText(pk1Var.c);
+        int i2 = 0;
+        while (i2 < 2) {
+            if (i2 == 0) {
+                str = pk1Var.b;
+                j = pk1Var.e;
+            } else {
+                str = pk1Var.h;
+                j = pk1Var.j;
             }
-            z |= b != i4;
-            i4++;
-        }
-        return z ? new c40(c40Var.a, i3, c40Var.c) : c40.e;
-    }
-
-    @Override // yg0
-    public final void b() {
-        this.j = this.i;
-    }
-
-    @Override // g40
-    public final void f(ByteBuffer byteBuffer) {
-        rz5 rz5Var = this.j;
-        rz5Var.getClass();
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
-        while (position < limit) {
-            for (int i = 0; i < rz5Var.b; i++) {
-                int w = (ovc.w(this.b.c) * rz5Var.b(i)) + position;
-                int i2 = this.b.c;
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        if (i2 != 4) {
-                            if (i2 != 21) {
-                                if (i2 != 22) {
-                                    if (i2 != 268435456) {
-                                        if (i2 != 1342177280) {
-                                            if (i2 != 1610612736) {
-                                                if (i2 != 1879048192) {
-                                                    if (i2 != 1895825408) {
-                                                        if (i2 != 1912602624) {
-                                                            hpd.f(this.b.c, "Unexpected encoding: ");
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                                l.putDouble(byteBuffer.getDouble(w));
-                                            }
-                                        }
-                                    }
-                                }
-                                l.putInt(byteBuffer.getInt(w));
-                            }
-                            ByteOrder order = byteBuffer.order();
-                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-                            byte b = byteBuffer.get(order == byteOrder ? w : w + 2);
-                            byte b2 = byteBuffer.get(w + 1);
-                            if (byteBuffer.order() == byteOrder) {
-                                w += 2;
-                            }
-                            int i3 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(w) << 8) & 65280)) >> 8;
-                            nif.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
-                            nif.f(l.remaining() >= 3);
-                            l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & v18.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & v18.d4 : (i3 & 16711680) >> 16));
-                        }
-                        l.putFloat(byteBuffer.getFloat(w));
+            LinearLayout[] linearLayoutArr = this.b;
+            if (i2 == 0 && !pk1Var.a) {
+                linearLayoutArr[i2].setVisibility(8);
+            } else if (i2 != 1 || pk1Var.g) {
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ho4.o(str, " "));
+                boolean equalsIgnoreCase = "TON".equalsIgnoreCase(str);
+                TextView[] textViewArr = this.c;
+                if (equalsIgnoreCase) {
+                    String format = this.f.format(pk1Var.d / 1.0E9d);
+                    int indexOf2 = format.indexOf(46);
+                    i = i2;
+                    if (indexOf2 >= 0) {
+                        spannableStringBuilder.append((CharSequence) wi6.E((long) Math.floor(pk1Var.d / 1.0E9d), ' '));
+                        spannableStringBuilder.append((CharSequence) format.substring(indexOf2));
                     } else {
-                        l.put(byteBuffer.get(w));
+                        spannableStringBuilder.append((CharSequence) format);
+                    }
+                    spannableStringBuilder = sk1.L(spannableStringBuilder, textViewArr[i].getPaint(), 1.05f, 0.0f, true);
+                } else {
+                    i = i2;
+                    if ("XTR".equalsIgnoreCase(str)) {
+                        if (i == 0) {
+                            spannableStringBuilder.append((CharSequence) wi6.E(pk1Var.d, ' '));
+                        } else {
+                            spannableStringBuilder.append((CharSequence) fbb.I0(pk1Var.i, 0.8f, ' '));
+                        }
+                        spannableStringBuilder = fbb.c1(false, spannableStringBuilder, 0.7f, null);
+                    } else {
+                        spannableStringBuilder.append((CharSequence) Long.toString(pk1Var.d));
                     }
                 }
-                l.putShort(byteBuffer.getShort(w));
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
+                if ("TON".equalsIgnoreCase(str) && (indexOf = TextUtils.indexOf(spannableStringBuilder2, ".")) >= 0) {
+                    spannableStringBuilder2.setSpan(new RelativeSizeSpan(0.8125f), indexOf, spannableStringBuilder2.length(), 33);
+                }
+                linearLayoutArr[i].setVisibility(0);
+                textViewArr[i].setText(spannableStringBuilder2);
+                this.d[i].setText("≈" + mj0.h().e(j, pk1Var.f));
+                i2 = i + 1;
+            } else {
+                linearLayoutArr[i2].setVisibility(8);
             }
-            position += this.b.d;
+            i = i2;
+            i2 = i + 1;
         }
-        byteBuffer.position(limit);
-        l.flip();
-    }
-
-    @Override // yg0
-    public final void k() {
-        this.j = null;
-        this.i = null;
     }
 }

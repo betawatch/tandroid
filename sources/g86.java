@@ -1,33 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class g86 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h86 b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.LaunchActivity;
 
-    public /* synthetic */ g86(h86 h86Var, boolean z, boolean z2, byte b) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g86 implements vd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ boolean e;
+
+    public /* synthetic */ g86(int i, HashMap hashMap, boolean z, boolean z2, byte b) {
         this.a = b;
-        this.b = h86Var;
-        this.c = z;
-        this.d = z2;
+        this.b = i;
+        this.c = hashMap;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        boolean z2 = this.c;
-        h86 h86Var = this.b;
-        switch (b) {
+    @Override // vd
+    public final void u(de deVar, int i) {
+        switch (this.a) {
             case 0:
-                cm.f3(new g86(h86Var, z2, z, (byte) 1));
+                int i2 = this.b;
+                HashMap hashMap = this.c;
+                boolean z = this.d;
+                boolean z2 = this.e;
+                String str = LaunchActivity.G1;
+                Utilities.e.b(new kx2(yx2.r(i2), hashMap, z, z2, false, (byte) 0));
+                break;
+            case 1:
+                int i3 = this.b;
+                HashMap hashMap2 = this.c;
+                boolean z3 = this.d;
+                boolean z4 = this.e;
+                String str2 = LaunchActivity.G1;
+                Utilities.e.b(new kx2(yx2.r(i3), hashMap2, z3, z4, true, (byte) 0));
                 break;
             default:
-                h86Var.setJoinRequest(z2);
-                h86Var.setJoinToSend(z);
+                int i4 = this.b;
+                HashMap hashMap3 = this.c;
+                boolean z5 = this.d;
+                boolean z6 = this.e;
+                String str3 = LaunchActivity.G1;
+                Utilities.e.b(new kx2(yx2.r(i4), hashMap3, z5, z6, true, (byte) 0));
                 break;
         }
     }

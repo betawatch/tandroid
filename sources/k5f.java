@@ -1,15 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class k5f {
-    public final Long a;
-    public final c7f b;
-    public final Boolean c;
+public abstract /* synthetic */ class k5f {
+    public static final /* synthetic */ int[] a;
+    public static final /* synthetic */ int[] b;
 
-    public /* synthetic */ k5f(r2e r2eVar) {
-        this.a = (Long) r2eVar.b;
-        this.b = (c7f) r2eVar.c;
-        this.c = (Boolean) r2eVar.d;
+    static {
+        int[] iArr = new int[r8f.values().length];
+        b = iArr;
+        try {
+            iArr[r8f.r.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            b[r8f.w.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            int[] iArr2 = b;
+            r8f r8fVar = r8f.b;
+            iArr2[6] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        int[] iArr3 = new int[vu8.G(4).length];
+        a = iArr3;
+        try {
+            iArr3[3] = 1;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[1] = 2;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[0] = 3;
+        } catch (NoSuchFieldError unused6) {
+        }
     }
 }

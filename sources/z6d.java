@@ -1,40 +1,30 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class z6d implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ b7d b;
 
-    public /* synthetic */ z6d(VoIPService voIPService, byte b) {
+    public /* synthetic */ z6d(b7d b7dVar, byte b) {
         this.a = b;
-        this.b = voIPService;
+        this.b = b7dVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        VoIPService voIPService = this.b;
+        b7d b7dVar = this.b;
         switch (b) {
             case 0:
-                voIPService.destroyConverting();
-                break;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                break;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                break;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                break;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, b7dVar.getResourceProvider(), b7dVar.getParentActivity());
+                alertDialog$Builder.a.U = wi6.M0(2131742595, null);
+                o40.v(null, 2131747424, alertDialog$Builder, null);
                 break;
             default:
-                voIPService.lambda$onConnectionStateChanged$115();
+                b7dVar.d0();
                 break;
         }
     }

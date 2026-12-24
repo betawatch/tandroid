@@ -1,38 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class hx5 {
-    public static final nz8 c = new nz8("|S||P|");
-    public static final nz8 d = new nz8("|S|id");
-    public static final String[] e = {"*", "FCM", "GCM", ""};
-    public final v66 a;
-    public final String b;
+import android.graphics.Insets;
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
-    
-        if (r1.isEmpty() != false) goto L12;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public hx5(aq4 aq4Var) {
-        aq4Var.a();
-        this.a = new v66(aq4Var.a, "com.google.android.gms.appid");
-        aq4Var.a();
-        pq4 pq4Var = aq4Var.c;
-        String str = pq4Var.e;
-        if (str == null) {
-            aq4Var.a();
-            str = pq4Var.b;
-            if (str.startsWith("1:") || str.startsWith("2:")) {
-                String[] split = str.split(":");
-                if (split.length == 4) {
-                    str = split[1];
-                }
-                str = null;
-            }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class hx5 {
+    public static final hx5 e = new hx5(0, 0, 0, 0);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+
+    public hx5(int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+    }
+
+    public static hx5 a(hx5 hx5Var, hx5 hx5Var2) {
+        return b(Math.max(hx5Var.a, hx5Var2.a), Math.max(hx5Var.b, hx5Var2.b), Math.max(hx5Var.c, hx5Var2.c), Math.max(hx5Var.d, hx5Var2.d));
+    }
+
+    public static hx5 b(int i, int i2, int i3, int i4) {
+        return (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? e : new hx5(i, i2, i3, i4);
+    }
+
+    public static hx5 c(Insets insets) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        i = insets.left;
+        i2 = insets.top;
+        i3 = insets.right;
+        i4 = insets.bottom;
+        return b(i, i2, i3, i4);
+    }
+
+    public final Insets d() {
+        return td.m(this.a, this.b, this.c, this.d);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.b = str;
+        if (obj == null || hx5.class != obj.getClass()) {
+            return false;
+        }
+        hx5 hx5Var = (hx5) obj;
+        return this.d == hx5Var.d && this.a == hx5Var.a && this.c == hx5Var.c && this.b == hx5Var.b;
+    }
+
+    public final int hashCode() {
+        return (((((this.a * 31) + this.b) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        return "Insets{left=" + this.a + ", top=" + this.b + ", right=" + this.c + ", bottom=" + this.d + '}';
     }
 }

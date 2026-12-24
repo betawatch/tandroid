@@ -1,53 +1,76 @@
 // default package
 
-import android.os.IBinder;
-import android.os.Parcel;
-import android.support.v4.media.session.PlaybackStateCompat;
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class mv5 implements ov5 {
-    public IBinder a;
+public class mv5 extends sh0 implements Serializable {
+    public final transient lk9 e;
+    public final transient int f;
 
-    @Override // ov5
-    public final void N(PlaybackStateCompat playbackStateCompat) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(1);
-            playbackStateCompat.writeToParcel(obtain, 0);
-            this.a.transact(3, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    public mv5(lk9 lk9Var, int i) {
+        this.e = lk9Var;
+        this.f = i;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    @Override // r3
+    public final boolean c(Object obj) {
+        return obj != null && super.c(obj);
     }
 
-    @Override // ov5
-    public final void g(int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(i);
-            this.a.transact(9, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
+    @Override // r3
+    public final Collection e() {
+        return new rv5(this);
     }
 
-    @Override // ov5
-    public final void i(int i) {
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("android.support.v4.media.session.IMediaControllerCallback");
-            obtain.writeInt(i);
-            this.a.transact(12, obtain, null, 1);
-        } finally {
-            obtain.recycle();
+    @Override // r3
+    public final Collection g() {
+        return (fv5) super.g();
+    }
+
+    @Override // r3
+    public final Iterator h() {
+        return new qv5(this);
+    }
+
+    @Override // r3
+    public final Collection i(Object obj) {
+        lv5 lv5Var = (lv5) this.e.get(obj);
+        if (lv5Var != null) {
+            return lv5Var;
         }
+        jv5 jv5Var = lv5.b;
+        return gk9.e;
+    }
+
+    @Override // r3
+    public final Set j() {
+        lk9 lk9Var = this.e;
+        xv5 xv5Var = lk9Var.b;
+        if (xv5Var != null) {
+            return xv5Var;
+        }
+        jk9 d = lk9Var.d();
+        lk9Var.b = d;
+        return d;
+    }
+
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // r3
+    public final int l() {
+        return this.f;
+    }
+
+    @Override // r3
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public pv5 a() {
+        return this.e;
     }
 }

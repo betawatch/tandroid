@@ -1,37 +1,54 @@
 // default package
 
-import java.util.Iterator;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class i4e extends b1e {
-    public final transient o4e h;
-    public final transient l4e n;
+public final class i4e extends q4e implements Serializable {
+    public static final i4e b = new i4e(0);
+    public static final i4e c = new i4e(1);
+    public final /* synthetic */ byte a;
 
-    public i4e(o4e o4eVar, l4e l4eVar) {
-        super((byte) 0);
-        this.h = o4eVar;
-        this.n = l4eVar;
+    public /* synthetic */ i4e(byte b2) {
+        this.a = b2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
+    @Override // q4e
+    public final q4e a() {
+        switch (this.a) {
+            case 0:
+                return c;
+            default:
+                return b;
+        }
     }
 
-    @Override // dzd
-    public final int f(Object[] objArr) {
-        return this.n.f(objArr);
+    @Override // java.util.Comparator
+    public final /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                Comparable comparable = (Comparable) obj;
+                Comparable comparable2 = (Comparable) obj2;
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
+            default:
+                Comparable comparable3 = (Comparable) obj;
+                Comparable comparable4 = (Comparable) obj2;
+                comparable3.getClass();
+                if (comparable3 == comparable4) {
+                    return 0;
+                }
+                return comparable4.compareTo(comparable3);
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final String toString() {
+        switch (this.a) {
+            case 0:
+                return "Ordering.natural()";
+            default:
+                return "Ordering.natural().reverse()";
+        }
     }
 }

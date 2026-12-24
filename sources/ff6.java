@@ -1,20 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Looper;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class ff6 {
-    public ve6 a;
-    public bf6 b;
+    public final kl5 a;
+    public volatile df6 b;
 
-    public final void a(ef6 ef6Var, ue6 ue6Var) {
-        ve6 a = ue6Var.a();
-        ve6 ve6Var = this.a;
-        ve6Var.getClass();
-        if (a.compareTo(ve6Var) < 0) {
-            ve6Var = a;
-        }
-        this.a = ve6Var;
-        this.b.b(ef6Var, ue6Var);
-        this.a = a;
+    public ff6(Looper looper, Object obj, String str) {
+        this.a = new kl5(looper);
+        raf.i(obj, "Listener must not be null");
+        raf.f(str);
+        this.b = new df6(obj, str);
+    }
+
+    public final void a(ef6 ef6Var) {
+        this.a.execute(new dx4((Object) this, (Object) ef6Var, (byte) 15));
     }
 }

@@ -1,295 +1,372 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class fpa implements ny, my {
-    public static final ew4 A;
-    public static final ew4 B;
-    public final hp9 a;
-    public final g06 b;
-    public final bb4 c;
-    public final ly d;
-    public final xlc e;
-    public final fzb f;
-    public final HashMap g;
-    public final HashMap h;
-    public final sz5 i;
-    public final AtomicInteger j;
-    public final AtomicInteger k;
-    public boolean l;
-    public int m;
-    public ny n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public int r;
-    public int s;
-    public ew4 t;
-    public ew4 u;
-    public volatile boolean v;
-    public volatile long w;
-    public volatile long x;
-    public volatile boolean y;
-    public volatile boolean z;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class fpa extends oya {
+    public boolean U;
+    public final RectF V;
+    public boolean W;
+    public int a0;
+    public int b0;
+    public int c0;
+    public int d0;
+    public int e0;
+    public int f0;
+    public final gn g0;
+    public final /* synthetic */ tpa h0;
 
-    static {
-        dw4 dw4Var = new dw4();
-        dw4Var.s = ns7.n("audio/mp4a-latm");
-        dw4Var.O = 44100;
-        dw4Var.M = 2;
-        A = new ew4(dw4Var);
-        dw4 dw4Var2 = new dw4();
-        dw4Var2.z = 16;
-        dw4Var2.A = 16;
-        dw4Var2.s = ns7.n("image/raw");
-        dw4Var2.K = rp2.i;
-        B = new ew4(dw4Var2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fpa(tpa tpaVar, Context context) {
+        super(context, null);
+        this.h0 = tpaVar;
+        this.U = false;
+        this.V = new RectF();
+        this.I = new epa(this, this);
+        bm.B(p0c.u0(p0c.b5, tpaVar.H0));
+        this.g0 = new gn(this, 0L, 350L, a73.h);
     }
 
-    public fpa(k04 k04Var, ke3 ke3Var, ly lyVar, xlc xlcVar, Looper looper) {
-        g06 g06Var = k04Var.b;
-        this.b = g06Var;
-        hp9 hp9Var = k04Var.a;
-        boolean z = false;
-        if (!g06Var.contains(-2)) {
-            sz5 sz5Var = new sz5(4);
-            xu4 listIterator = hp9Var.listIterator(0);
-            while (listIterator.hasNext()) {
-                j04 j04Var = (j04) listIterator.next();
-                if (j04.d(j04Var.a)) {
-                    sz5Var.c(j04Var);
-                } else {
-                    i04 a = j04Var.a();
-                    a.b = j04Var.b || !g06Var.contains(1);
-                    a.c = j04Var.c || !g06Var.contains(2);
-                    sz5Var.c(new j04(a));
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        float paddingTop = getPaddingTop();
+        tpa tpaVar = this.h0;
+        canvas.clipRect(0.0f, paddingTop + tpaVar.k2, getMeasuredWidth(), getMeasuredHeight() + tpaVar.k2 + bm.M(50.0f));
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        qm0 qm0Var = this.h0.L2;
+        if (!(view instanceof n54) || qm0Var == null) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        qm0Var.setBounds(0, view.getTop(), getMeasuredWidth(), getMeasuredHeight());
+        canvas.clipPath(qm0Var.m());
+        qm0Var.draw(canvas);
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
+
+    @Override // oya, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        kb kbVar = this.I;
+        kbVar.b = this;
+        kbVar.c();
+    }
+
+    @Override // oya, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.I.d();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        canvas.save();
+        tpa tpaVar = this.h0;
+        Drawable drawable = tpaVar.I1;
+        FrameLayout frameLayout = tpaVar.s1;
+        canvas.translate(0.0f, tpaVar.k2);
+        int M = bm.M(6.0f) + (tpaVar.g2 - tpaVar.r0) + this.a0;
+        int M2 = ((tpaVar.g2 - tpaVar.r0) - bm.M(13.0f)) + this.a0;
+        tpaVar.O1 = M2;
+        int M3 = bm.M(60.0f) + getMeasuredHeight();
+        int i = tpaVar.r0;
+        int i2 = M3 + i;
+        if (tpaVar.V) {
+            f = 0.0f;
+        } else {
+            int i3 = tpaVar.x2.b;
+            M += i3;
+            f = this.g0.e(this.W && M2 + i < i3);
+            M2 = bm.Y1(f, M2 + i3, -i);
+        }
+        drawable.setBounds(0, M2, getMeasuredWidth(), i2);
+        drawable.draw(canvas);
+        float f2 = tpaVar.r0 + M2 + tpaVar.k2;
+        if (tpaVar.n1 != f2) {
+            tpaVar.n1 = f2;
+            tpaVar.h1.invalidate();
+        }
+        if (frameLayout != null) {
+            if (M2 > tpaVar.x2.b || frameLayout.getChildCount() <= 0) {
+                frameLayout.setTranslationY(Math.max(0, ((M2 + tpaVar.r0) - frameLayout.getTop()) - frameLayout.getMeasuredHeight()));
+            } else {
+                frameLayout.setTranslationY(0.0f);
+                b41 b41Var = b41.x;
+                if (b41Var != null) {
+                    f31 f31Var = b41Var.e;
+                    if (f31Var != null) {
+                        f31Var.setTop(true);
+                    }
+                    b41Var.b();
                 }
             }
-            hp9Var = sz5Var.g();
         }
-        this.a = hp9Var;
-        bb4 bb4Var = new bb4(this, ke3Var, z, (byte) 29);
-        this.c = bb4Var;
-        this.d = lyVar;
-        this.e = xlcVar;
-        this.f = new fzb(new Handler(looper, null));
-        this.g = new HashMap();
-        this.h = new HashMap();
-        this.i = new sz5(4);
-        this.j = new AtomicInteger();
-        this.k = new AtomicInteger();
-        this.l = true;
-        this.n = bb4Var.e((j04) hp9Var.get(0), looper, this, lyVar);
+        if (f < 1.0f) {
+            int M4 = bm.M(36.0f);
+            float measuredWidth = (getMeasuredWidth() - M4) / 2;
+            float f3 = M;
+            float measuredWidth2 = (getMeasuredWidth() + M4) / 2;
+            float M5 = bm.M(4.0f) + M;
+            RectF rectF = this.V;
+            rectF.set(measuredWidth, f3, measuredWidth2, M5);
+            p0c.q0.setColor(p0c.u0(p0c.rj, tpaVar.H0));
+            p0c.q0.setAlpha((int) ((1.0f - f) * r2.getAlpha()));
+            canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), p0c.q0);
+        }
+        int systemUiVisibility = getSystemUiVisibility();
+        boolean z = bm.B(p0c.u0(p0c.b5, tpaVar.H0)) > 0.721f && 0.0f > ((float) tpaVar.x2.b) * 0.5f;
+        if (z != ((systemUiVisibility & TLObject.FLAG_13) > 0)) {
+            setSystemUiVisibility(z ? systemUiVisibility | TLObject.FLAG_13 : systemUiVisibility & (-8193));
+        }
+        canvas.restore();
+        this.b0 = this.a0;
     }
 
-    @Override // my
-    public final void a(td4 td4Var) {
-        this.e.a(td4Var);
-    }
-
-    @Override // ny
-    public final int b(z40 z40Var) {
-        int b = this.n.b(z40Var);
-        int i = this.a.d;
-        if (i == 1 || b == 0) {
-            return b;
-        }
-        int b0 = ovc.b0(this.m, i);
-        if (b == 2) {
-            b0 += z40Var.a / i;
-        }
-        z40Var.a = b0;
-        return 2;
-    }
-
-    @Override // my
-    public final void c(int i) {
-        this.j.set(i);
-        this.k.set(i);
-    }
-
-    @Override // ny
-    public final yz5 e() {
-        return this.n.e();
-    }
-
-    @Override // my
-    public final void f(long j) {
-        nif.c(this.m, "Could not retrieve required duration for EditedMediaItem %s", j != -9223372036854775807L || j());
-        this.x = ((j04) this.a.get(this.m)).b(j);
-        this.w = j;
-        if (this.a.d == 1) {
-            this.e.getClass();
-        }
-    }
-
-    @Override // my
-    public final boolean g(int i, ew4 ew4Var) {
-        boolean z;
-        boolean z2;
-        boolean z3 = xnf.b(ew4Var.t) == 1;
-        LinkedHashMap linkedHashMap = nd3.a;
-        synchronized (nd3.class) {
-        }
-        if (z3) {
-            this.t = ew4Var;
-        } else {
-            this.u = ew4Var;
-        }
-        if (!this.l) {
-            boolean z4 = z3 ? this.p : this.q;
-            if (z4) {
-                return z4;
-            }
-            nif.f((i & 1) != 0);
-            return z4;
-        }
-        if (this.j.get() == 1) {
-            boolean z5 = this.b.contains(1) && !z3;
-            if (this.b.contains(2) && z3) {
-                z2 = true;
-                z = z5;
-            } else {
-                z2 = false;
-                z = z5;
-            }
-        } else {
-            z = false;
-            z2 = false;
-        }
-        if (!this.o) {
-            this.e.c(this.j.get() + ((z || z2) ? 1 : 0));
-            this.o = true;
-        }
-        boolean g = this.e.g(i, ew4Var);
-        if (z3) {
-            this.p = g;
-        } else {
-            this.q = g;
-        }
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        boolean z = this.W;
+        tpa tpaVar = this.h0;
         if (z) {
-            this.e.g(2, A);
-            this.p = true;
+            if (motionEvent.getAction() == 0 && tpaVar.g2 != 0 && motionEvent.getY() < tpaVar.g2 - bm.M(30.0f)) {
+                tpaVar.dismiss();
+                return true;
+            }
+        } else if (motionEvent.getAction() == 0 && motionEvent.getY() < this.a0 - bm.M(30.0f)) {
+            tpaVar.dismiss();
+            return true;
         }
-        if (z2) {
-            this.e.g(2, B);
-            this.q = true;
-        }
-        return g;
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    public final void h() {
-        int i = this.r;
-        hp9 hp9Var = this.a;
-        int i2 = hp9Var.d * i;
-        int i3 = this.m;
-        if (i2 + i3 >= this.s) {
-            yz5 e = this.n.e();
-            this.i.c(new vd4(this.w, this.t, this.u, (String) e.get(1), (String) e.get(2)));
-            this.s++;
+    /* JADX WARN: Removed duplicated region for block: B:22:0x0082  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x00b2  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00be  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00c8  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00d6  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00a1  */
+    @Override // oya, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        int measuredHeight;
+        int measuredHeight2;
+        int childCount = getChildCount();
+        int J = J();
+        tpa tpaVar = this.h0;
+        yoa yoaVar = tpaVar.j1;
+        int max = (tpaVar.d || J > bm.M(20.0f) || bm.E) ? 0 : Math.max(tpaVar.x2.d, yoaVar.getEmojiPadding());
+        setBottomClip(max);
+        for (int i11 = 0; i11 < childCount; i11++) {
+            View childAt = getChildAt(i11);
+            if (childAt.getVisibility() != 8) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                int measuredWidth = childAt.getMeasuredWidth();
+                int measuredHeight3 = childAt.getMeasuredHeight();
+                int i12 = layoutParams.gravity;
+                if (i12 == -1) {
+                    i12 = 51;
+                }
+                int i13 = i12 & xw7.w1;
+                int i14 = i12 & 7;
+                if (i14 == 1) {
+                    i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
+                    i6 = layoutParams.rightMargin;
+                } else if (i14 != 5) {
+                    i7 = getPaddingLeft() + layoutParams.leftMargin;
+                    if (i13 == 16) {
+                        if (i13 == 48) {
+                            i10 = this.a0 + getPaddingTop() + layoutParams.topMargin;
+                        } else if (i13 != 80) {
+                            i10 = layoutParams.topMargin;
+                        } else {
+                            i8 = ((i4 - max) - i2) - measuredHeight3;
+                            i9 = layoutParams.bottomMargin;
+                        }
+                        if (yoaVar != null && yoaVar.n(childAt)) {
+                            if (bm.S1()) {
+                                measuredHeight = getMeasuredHeight() + J;
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            } else {
+                                measuredHeight = getMeasuredHeight();
+                                measuredHeight2 = childAt.getMeasuredHeight();
+                            }
+                            i10 = measuredHeight - measuredHeight2;
+                        }
+                        if (childAt == tpaVar.o1) {
+                            i10 += tpaVar.x2.d;
+                        }
+                        childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                    } else {
+                        i8 = ((((i4 - max) - (this.a0 + i2)) - measuredHeight3) / 2) + layoutParams.topMargin;
+                        i9 = layoutParams.bottomMargin;
+                    }
+                    i10 = i8 - i9;
+                    if (yoaVar != null) {
+                        if (bm.S1()) {
+                        }
+                        i10 = measuredHeight - measuredHeight2;
+                    }
+                    if (childAt == tpaVar.o1) {
+                    }
+                    childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+                } else {
+                    i5 = (((i3 - i) - measuredWidth) - layoutParams.rightMargin) - getPaddingRight();
+                    i6 = tpaVar.s0;
+                }
+                i7 = i5 - i6;
+                if (i13 == 16) {
+                }
+                i10 = i8 - i9;
+                if (yoaVar != null) {
+                }
+                if (childAt == tpaVar.o1) {
+                }
+                childAt.layout(i7, i10, measuredWidth + i7, measuredHeight3 + i10);
+            }
         }
+        K();
+        tpaVar.P0();
+        tpaVar.Q0();
     }
 
-    public final void i(Bitmap bitmap) {
-        epa epaVar = (epa) this.g.get(2);
-        epaVar.getClass();
-        if (epaVar.a.e(bitmap, new gx2(30.0f, 0, this.w).a()) != 1) {
-            this.f.g(new gka((Object) this, (Object) bitmap, (byte) 7), 10L);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        fpa fpaVar = this;
+        tpa tpaVar = fpaVar.h0;
+        uoa uoaVar = tpaVar.x1;
+        FrameLayout frameLayout = tpaVar.T1;
+        uoa uoaVar2 = tpaVar.w1;
+        bi9 bi9Var = tpaVar.v1;
+        int size = fpaVar.getLayoutParams().height > 0 ? fpaVar.getLayoutParams().height : View.MeasureSpec.getSize(i2);
+        int i4 = 0;
+        tpaVar.y1.G = fpaVar.getLayoutParams().height <= 0;
+        tpaVar.A1.G = fpaVar.getLayoutParams().height <= 0;
+        if (!tpaVar.V) {
+            fpaVar.U = true;
+            int i5 = tpaVar.s0;
+            fpaVar.setPadding(i5, tpaVar.x2.b, i5, 0);
+            fpaVar.U = false;
+        }
+        int paddingTop = size - fpaVar.getPaddingTop();
+        int y = nu9.y(103.0f, Math.max(2, (int) Math.ceil(Math.max(tpaVar.D1.b(), tpaVar.B1.b() - 1) / 4.0f)), bm.M(48.0f) + bm.M(103.0f)) + tpaVar.r0;
+        if (bi9Var.getVisibility() != 8) {
+            int y2 = nu9.y(103.0f, Math.max(2, (int) Math.ceil((tpaVar.C1.b() - 1) / 4.0f)), bm.M(48.0f) + bm.M(103.0f)) + tpaVar.r0;
+            if (y2 > y) {
+                y = bm.Y1(bi9Var.getAlpha(), y, y2);
+            }
+        }
+        int i6 = y < paddingTop ? 0 : paddingTop - ((paddingTop / 5) * 3);
+        int M = bm.M((frameLayout != null ? 48 : 0) + 100) + tpaVar.x2.d;
+        if (uoaVar2.getPaddingTop() != i6 || uoaVar2.getPaddingBottom() != M) {
+            fpaVar.U = true;
+            uoaVar2.setPadding(0, i6, 0, M);
+            bi9Var.setPadding(0, i6, 0, M);
+            fpaVar.U = false;
+        }
+        if (tpaVar.d && fpaVar.getLayoutParams().height <= 0 && uoaVar.getPaddingTop() != i6) {
+            fpaVar.U = true;
+            uoaVar.setPadding(0, 0, 0, bm.M((frameLayout == null ? 0 : 48) + 60) + tpaVar.x2.d);
+            fpaVar.U = false;
+        }
+        boolean z = y >= size;
+        fpaVar.W = z;
+        fpaVar.a0 = z ? 0 : size - y;
+        fpaVar.U = true;
+        tpaVar.z0(false);
+        fpaVar.U = false;
+        fpaVar.setMeasuredDimension(View.MeasureSpec.getSize(i), size);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        int size2 = View.MeasureSpec.getSize(i);
+        int size3 = View.MeasureSpec.getSize(makeMeasureSpec);
+        int i7 = tpaVar.s0;
+        FrameLayout frameLayout2 = tpaVar.p1;
+        yoa yoaVar = tpaVar.j1;
+        int i8 = size2 - (i7 << 1);
+        int J = fpaVar.J();
+        tpaVar.E2 = J;
+        if (!yoaVar.N && J <= bm.M(20.0f) && !yoaVar.e && !yoaVar.O) {
+            fpaVar.U = true;
+            yoaVar.k();
+            fpaVar.U = false;
+        }
+        fpaVar.U = true;
+        if (tpaVar.E2 <= bm.M(20.0f)) {
+            if (!bm.E) {
+                size3 -= tpaVar.d ? 0 : yoaVar.getEmojiPadding();
+                makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size3, TLObject.FLAG_30);
+            }
+            int i9 = yoaVar.e ? 8 : 0;
+            if (frameLayout2 != null) {
+                frameLayout2.setVisibility(i9);
+            }
+            i3 = 8;
         } else {
-            epaVar.f();
-        }
-    }
-
-    public final boolean j() {
-        return this.m == this.a.d - 1;
-    }
-
-    public final void k(int i, ew4 ew4Var) {
-        a78 a78Var = (a78) this.h.get(Integer.valueOf(i));
-        if (a78Var == null) {
-            return;
-        }
-        j04 j04Var = (j04) this.a.get(this.m);
-        long j = this.w;
-        if (j04.d(j04Var.a) && i == 1) {
-            ew4Var = null;
-        }
-        a78Var.c(j04Var, j, ew4Var, j());
-    }
-
-    @Override // my
-    /* renamed from: l, reason: merged with bridge method [inline-methods] */
-    public final epa d(ew4 ew4Var) {
-        epa epaVar;
-        int b = xnf.b(ew4Var.t);
-        ovc.M(b);
-        LinkedHashMap linkedHashMap = nd3.a;
-        synchronized (nd3.class) {
-        }
-        if (this.l) {
-            if (b == 2) {
-                this.z = true;
-            } else {
-                this.y = true;
+            if (!yoaVar.o()) {
+                yoaVar.k();
             }
-            g9a d = this.e.d(ew4Var);
-            if (d == null) {
-                return null;
+            i3 = 8;
+            if (frameLayout2 != null) {
+                frameLayout2.setVisibility(8);
             }
-            epaVar = new epa(this, d, b);
-            this.g.put(Integer.valueOf(b), epaVar);
-            if (this.j.get() == 1) {
-                if (this.b.contains(1) && b == 2) {
-                    xlc xlcVar = this.e;
-                    dw4 a = A.a();
-                    a.s = ns7.n("audio/raw");
-                    a.P = 2;
-                    g9a d2 = xlcVar.d(new ew4(a));
-                    d2.getClass();
-                    this.g.put(1, new epa(this, d2, 1));
-                } else if (this.b.contains(2) && b == 1) {
-                    g9a d3 = this.e.d(B);
-                    d3.getClass();
-                    this.g.put(2, new epa(this, d3, 2));
+        }
+        int i10 = makeMeasureSpec;
+        int i11 = size3;
+        fpaVar.U = false;
+        int childCount = fpaVar.getChildCount();
+        while (i4 < childCount) {
+            View childAt = fpaVar.getChildAt(i4);
+            if (childAt != null && childAt.getVisibility() != i3) {
+                if (!yoaVar.n(childAt)) {
+                    fpaVar.measureChildWithMargins(childAt, i, 0, i10, 0);
+                } else if (!bm.E && !bm.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(childAt.getLayoutParams().height, TLObject.FLAG_30));
+                } else if (bm.S1()) {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(200.0f), fpaVar.getPaddingTop() + (i11 - tpaVar.x2.b)), TLObject.FLAG_30));
+                } else {
+                    childAt.measure(View.MeasureSpec.makeMeasureSpec(i8, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(fpaVar.getPaddingTop() + (i11 - tpaVar.x2.b), TLObject.FLAG_30));
                 }
             }
-        } else {
-            String str = b == 1 ? "The preceding MediaItem does not contain any audio track. If the sequence starts with an item without audio track (like images), followed by items with audio tracks, then EditedMediaItemSequence.Builder.experimentalSetForceAudioTrack() needs to be set to true." : "The preceding MediaItem does not contain any video track. If the sequence starts with an item without video track (audio only), followed by items with video tracks, then EditedMediaItemSequence.Builder.experimentalSetForceVideoTrack() needs to be set to true.";
-            epaVar = (epa) this.g.get(Integer.valueOf(b));
-            nif.l(epaVar, str);
+            i4++;
+            fpaVar = this;
         }
-        k(b, ew4Var);
-        if (this.j.get() == 1 && this.g.size() == 2) {
-            if (b == 1) {
-                k(2, B);
-                this.k.incrementAndGet();
-                this.f.f(new cla(this, (byte) 5));
-                return epaVar;
-            }
-            k(1, null);
-        }
-        return epaVar;
+        tpaVar.P0();
     }
 
-    @Override // ny
-    public final void release() {
-        this.n.release();
-        this.v = true;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.h0.I && super.onTouchEvent(motionEvent);
     }
 
-    @Override // ny
-    public final void start() {
-        this.n.start();
-        if (this.a.d <= 1) {
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.U) {
             return;
         }
-        this.e.getClass();
+        super.requestLayout();
     }
 }

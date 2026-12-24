@@ -1,70 +1,35 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Build;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class zy implements j5b {
-    public final /* synthetic */ byte a = 2;
-    public final long b;
-    public final int c;
-    public final byte d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class zy extends jhd {
+    public final /* synthetic */ byte J;
+    public final /* synthetic */ Object K;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zy(int i, long j, int i2) {
-        this.c = i;
-        this.b = j;
-        this.d = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zy(Object obj, Runnable runnable, byte b) {
+        super(runnable);
+        this.J = b;
+        this.K = obj;
     }
 
-    public final boolean a(int i, int i2) {
-        byte b = this.d;
-        if (b != 1) {
-            if ((b == 2 || b == 3) && ConnectionsManager.getInstance(i).getCurrentTime() >= this.b) {
-                return false;
-            }
-        } else if (this.c >= i2) {
-            return false;
-        }
-        return true;
-    }
-
-    public final int b() {
-        byte b = this.d;
-        if (b != 2) {
-            return b != 3 ? 14 : 16;
-        }
-        return 15;
-    }
-
-    public final String toString() {
-        switch (this.a) {
+    @Override // jhd
+    public final bhd b(bhd bhdVar) {
+        byte b = this.J;
+        Object obj = this.K;
+        switch (b) {
             case 0:
-                StringBuilder sb = new StringBuilder("AtomSizeTooSmall{type=");
-                String str = ovc.a;
-                int i = this.c;
-                sb.append(new String(new byte[]{(byte) (i >> 24), (byte) (i >> 16), (byte) (i >> 8), (byte) i}, StandardCharsets.US_ASCII));
-                sb.append(", size=");
-                sb.append(this.b);
-                sb.append(", minHeaderSize=");
-                return cyb.h(sb, this.d, "}");
+                if (bhdVar == null || ((hz) obj).i(bhdVar)) {
+                    return bhdVar;
+                }
+                int i = Build.VERSION.SDK_INT;
+                rgd qgdVar = i >= 34 ? new qgd(bhdVar) : i >= 30 ? new pgd(bhdVar) : i >= 29 ? new ogd(bhdVar) : new ngd(bhdVar);
+                qgdVar.c(8, hx5.e);
+                return qgdVar.b();
             default:
-                return super.toString();
+                return ((zv1) obj).P6(bhdVar);
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public zy(long j, int i, int i2) {
-        this.b = j;
-        this.c = i;
-        this.d = i2;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public zy(int i, int i2, long j) {
-        this.d = i;
-        this.b = j;
-        this.c = i2;
     }
 }

@@ -1,76 +1,33 @@
 // default package
 
-import java.util.Map;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class tqa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gta b;
+    public final /* synthetic */ int c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class tqa {
-    public static final sqa Companion = new sqa();
-    public static final de6[] d = {null, null, aef.a(new hw8())};
-    public final xqa a;
-    public final hac b;
-    public final Map c;
-
-    public /* synthetic */ tqa(int i, xqa xqaVar, hac hacVar, Map map) {
-        if (1 != (i & 1)) {
-            jif.a(i, 1, rqa.a.d());
-            throw null;
-        }
-        this.a = xqaVar;
-        if ((i & 2) == 0) {
-            this.b = null;
-        } else {
-            this.b = hacVar;
-        }
-        if ((i & 4) == 0) {
-            this.c = null;
-        } else {
-            this.c = map;
-        }
+    public /* synthetic */ tqa(gta gtaVar, int i, byte b) {
+        this.a = b;
+        this.b = gtaVar;
+        this.c = i;
     }
 
-    public static tqa a(tqa tqaVar, xqa xqaVar, hac hacVar, Map map, int i) {
-        if ((i & 1) != 0) {
-            xqaVar = tqaVar.a;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        gta gtaVar = this.b;
+        switch (b) {
+            case 0:
+                gtaVar.h.scrollBy(0, i);
+                break;
+            case 1:
+                gtaVar.h.scrollBy(0, i);
+                break;
+            default:
+                gtaVar.h.scrollBy(0, i);
+                break;
         }
-        if ((i & 2) != 0) {
-            hacVar = tqaVar.b;
-        }
-        if ((i & 4) != 0) {
-            map = tqaVar.c;
-        }
-        tqaVar.getClass();
-        xqaVar.getClass();
-        return new tqa(xqaVar, hacVar, map);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof tqa)) {
-            return false;
-        }
-        tqa tqaVar = (tqa) obj;
-        return j36.a(this.a, tqaVar.a) && j36.a(this.b, tqaVar.b) && j36.a(this.c, tqaVar.c);
-    }
-
-    public final int hashCode() {
-        int hashCode = this.a.hashCode() * 31;
-        hac hacVar = this.b;
-        int hashCode2 = (hashCode + (hacVar == null ? 0 : hacVar.hashCode())) * 31;
-        Map map = this.c;
-        return hashCode2 + (map != null ? map.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "SessionData(sessionDetails=" + this.a + ", backgroundTime=" + this.b + ", processDataMap=" + this.c + ')';
-    }
-
-    public tqa(xqa xqaVar, hac hacVar, Map map) {
-        xqaVar.getClass();
-        this.a = xqaVar;
-        this.b = hacVar;
-        this.c = map;
     }
 }

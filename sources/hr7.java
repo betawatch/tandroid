@@ -1,199 +1,147 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
+import android.os.Looper;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hr7 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+public class hr7 {
+    public static final Object k = new Object();
+    public final Object a = new Object();
+    public final h3a b = new h3a();
+    public int c = 0;
+    public boolean d;
+    public volatile Object e;
+    public volatile Object f;
+    public int g;
+    public boolean h;
+    public boolean i;
+    public final gx3 j;
 
-    public /* synthetic */ hr7(sr7 sr7Var, int i, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i2, CountDownLatch countDownLatch) {
-        this.e = sr7Var;
-        this.b = i;
-        this.f = arrayList;
-        this.h = arrayList2;
-        this.n = arrayList3;
-        this.c = z;
-        this.d = i2;
-        this.r = countDownLatch;
+    public hr7() {
+        Object obj = k;
+        this.f = obj;
+        this.j = new gx3(this, (byte) 23);
+        this.e = obj;
+        this.g = -1;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        float[] fArr;
-        byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        Object obj4 = this.f;
-        int i = this.d;
-        boolean z = this.c;
-        Object obj5 = this.e;
-        switch (b) {
-            case 0:
-                sr7 sr7Var = (sr7) obj5;
-                int i2 = this.b;
-                ArrayList arrayList = (ArrayList) obj4;
-                ArrayList arrayList2 = (ArrayList) obj3;
-                ArrayList arrayList3 = (ArrayList) obj2;
-                CountDownLatch countDownLatch = (CountDownLatch) obj;
-                SQLiteCursor sQLiteCursor = null;
-                try {
-                    try {
-                        ArrayList arrayList4 = new ArrayList();
-                        ArrayList arrayList5 = new ArrayList();
-                        SQLiteDatabase sQLiteDatabase = sr7Var.b;
-                        Locale locale = Locale.US;
-                        SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT did FROM shortcut_widget WHERE id = " + i2 + " ORDER BY ord ASC", new Object[0]);
-                        while (queryFinalized.next()) {
-                            try {
-                                long longValue = queryFinalized.longValue(0);
-                                if (longValue != -1) {
-                                    arrayList.add(Long.valueOf(longValue));
-                                    if (arrayList2 != null && arrayList3 != null) {
-                                        if (gl3.D(longValue)) {
-                                            arrayList4.add(Long.valueOf(longValue));
-                                        } else {
-                                            arrayList5.add(Long.valueOf(-longValue));
-                                        }
-                                    }
-                                }
-                            } catch (Exception e) {
-                                e = e;
-                                sQLiteCursor = queryFinalized;
-                                sr7Var.p(e, true);
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                countDownLatch.countDown();
-                                return;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteCursor = queryFinalized;
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                countDownLatch.countDown();
-                                throw th;
-                            }
-                        }
-                        queryFinalized.dispose();
-                        if (!z && arrayList.isEmpty()) {
-                            if (i == 0) {
-                                SQLiteCursor queryFinalized2 = sr7Var.b.queryFinalized("SELECT did FROM dialogs WHERE folder_id = 0 ORDER BY pinned DESC, date DESC LIMIT 0,10", new Object[0]);
-                                while (queryFinalized2.next()) {
-                                    long longValue2 = queryFinalized2.longValue(0);
-                                    if (!gl3.C(longValue2)) {
-                                        arrayList.add(Long.valueOf(longValue2));
-                                        if (arrayList2 != null && arrayList3 != null) {
-                                            if (gl3.D(longValue2)) {
-                                                arrayList4.add(Long.valueOf(longValue2));
-                                            } else {
-                                                arrayList5.add(Long.valueOf(-longValue2));
-                                            }
-                                        }
-                                    }
-                                }
-                                queryFinalized2.dispose();
-                            } else {
-                                SQLiteCursor queryFinalized3 = sr7Var.getMessagesStorage().b.queryFinalized("SELECT did FROM chat_hints WHERE type = 0 ORDER BY rating DESC LIMIT 4", new Object[0]);
-                                while (queryFinalized3.next()) {
-                                    long longValue3 = queryFinalized3.longValue(0);
-                                    arrayList.add(Long.valueOf(longValue3));
-                                    if (arrayList2 != null && arrayList3 != null) {
-                                        if (gl3.D(longValue3)) {
-                                            arrayList4.add(Long.valueOf(longValue3));
-                                        } else {
-                                            arrayList5.add(Long.valueOf(-longValue3));
-                                        }
-                                    }
-                                }
-                                queryFinalized3.dispose();
-                            }
-                        }
-                        if (arrayList2 != null && arrayList3 != null) {
-                            if (!arrayList5.isEmpty()) {
-                                sr7Var.R(TextUtils.join(",", arrayList5), arrayList3);
-                            }
-                            if (!arrayList4.isEmpty()) {
-                                sr7Var.m0(arrayList4, arrayList2, false);
-                            }
-                        }
-                    } catch (Exception e2) {
-                        e = e2;
-                    }
-                    countDownLatch.countDown();
-                    return;
-                } catch (Throwable th2) {
-                    th = th2;
-                }
-                break;
-            default:
-                ppb ppbVar = (ppb) obj5;
-                re3 re3Var = (re3) obj4;
-                boolean[] zArr = (boolean[]) obj3;
-                hpb hpbVar = (hpb) obj2;
-                String[] strArr = (String[]) obj;
-                if (ppbVar.h) {
-                    return;
-                }
-                int i3 = ppbVar.l;
-                int i4 = this.b;
-                if (i3 == i4 && ppbVar.m) {
-                    ppbVar.l = -1;
-                }
-                if (z) {
-                    ppbVar.g(ppb.b(ppbVar.x.get()), i);
-                    return;
-                }
-                if (re3Var != null && !zArr[0] && i == 0) {
-                    new Thread(new zg9((Object) ppbVar, hpbVar.c, (Object) new lq(i4, hpbVar, re3Var), (Object) new qta((Object) ppbVar, i4, (Object) hpbVar, (Object) re3Var, (byte) 10), (byte) 14), "StoryCaptions").start();
-                    return;
-                }
-                if (re3Var != null || strArr[0] != null) {
-                    ppbVar.j(i4, hpbVar, re3Var, strArr[0]);
-                    return;
-                }
-                if (i >= 2 || hpbVar == null || (fArr = hpbVar.a) == null) {
-                    return;
-                }
-                byte b2 = 16;
-                long length = fArr.length / 16;
-                long j = hpbVar.c;
-                if (length >= (j - hpbVar.b) - 2000) {
-                    if (i == 0) {
-                        new Thread(new zg9((Object) ppbVar, j, (Object) null, (Object) new cu(ppbVar, i4, i, b2), (byte) 14), "StoryCaptions").start();
-                        return;
-                    } else {
-                        ppbVar.g(i4 + 1, i + 1);
-                        return;
-                    }
-                }
+    public static void a(String str) {
+        ws.a().getClass();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
+            return;
+        }
+        cub.b(ho4.x("Cannot invoke ", str, " on a background thread"));
+    }
+
+    public final void b(zg6 zg6Var) {
+        if (zg6Var.b) {
+            if (!zg6Var.e()) {
+                zg6Var.a(false);
                 return;
+            }
+            int i = zg6Var.c;
+            int i2 = this.g;
+            if (i >= i2) {
+                return;
+            }
+            zg6Var.c = i2;
+            zg6Var.a.P0(this.e);
         }
     }
 
-    public /* synthetic */ hr7(ppb ppbVar, int i, boolean z, int i2, re3 re3Var, boolean[] zArr, hpb hpbVar, String[] strArr) {
-        this.e = ppbVar;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.f = re3Var;
-        this.h = zArr;
-        this.n = hpbVar;
-        this.r = strArr;
+    public final void c(zg6 zg6Var) {
+        if (this.h) {
+            this.i = true;
+            return;
+        }
+        this.h = true;
+        do {
+            this.i = false;
+            if (zg6Var != null) {
+                b(zg6Var);
+                zg6Var = null;
+            } else {
+                h3a h3aVar = this.b;
+                f3a f3aVar = new f3a(h3aVar);
+                h3aVar.c.put(f3aVar, Boolean.FALSE);
+                while (f3aVar.hasNext()) {
+                    b((zg6) ((Map.Entry) f3aVar.next()).getValue());
+                    if (this.i) {
+                        break;
+                    }
+                }
+            }
+        } while (this.i);
+        this.h = false;
+    }
+
+    public final void d(ma6 ma6Var, p08 p08Var) {
+        Object obj;
+        a("observe");
+        if (ma6Var.m().b != da6.a) {
+            yg6 yg6Var = new yg6(this, ma6Var, p08Var);
+            h3a h3aVar = this.b;
+            e3a c = h3aVar.c(p08Var);
+            if (c != null) {
+                obj = c.b;
+            } else {
+                e3a e3aVar = new e3a(p08Var, yg6Var);
+                h3aVar.d++;
+                e3a e3aVar2 = h3aVar.b;
+                if (e3aVar2 == null) {
+                    h3aVar.a = e3aVar;
+                    h3aVar.b = e3aVar;
+                } else {
+                    e3aVar2.c = e3aVar;
+                    e3aVar.d = e3aVar2;
+                    h3aVar.b = e3aVar;
+                }
+                obj = null;
+            }
+            zg6 zg6Var = (zg6) obj;
+            if (zg6Var == null) {
+                ma6Var.m().a(yg6Var);
+            } else {
+                if (zg6Var.d(ma6Var)) {
+                    return;
+                }
+                vi6.i("Cannot add the same observer with different lifecycles");
+            }
+        }
+    }
+
+    public final void g(Object obj) {
+        boolean z;
+        synchronized (this.a) {
+            z = this.f == k;
+            this.f = obj;
+        }
+        if (z) {
+            ws.a().b(this.j);
+        }
+    }
+
+    public void h(p08 p08Var) {
+        a("removeObserver");
+        zg6 zg6Var = (zg6) this.b.i(p08Var);
+        if (zg6Var == null) {
+            return;
+        }
+        zg6Var.c();
+        zg6Var.a(false);
+    }
+
+    public final void i(Object obj) {
+        a("setValue");
+        this.g++;
+        this.e = obj;
+        c(null);
+    }
+
+    public void e() {
+    }
+
+    public void f() {
     }
 }

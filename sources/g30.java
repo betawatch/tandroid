@@ -1,52 +1,64 @@
 // default package
 
-import android.view.ContextThemeWrapper;
-import org.telegram.ui.PhotoViewer;
+import android.app.Activity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.KeyEvent;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class g30 extends pf1 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ r18 c;
+public final class g30 extends j30 {
+    public final /* synthetic */ byte E;
+    public final /* synthetic */ Context F;
+    public final /* synthetic */ KeyEvent.Callback G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ g30(r18 r18Var, ContextThemeWrapper contextThemeWrapper, byte b) {
-        super(contextThemeWrapper);
-        this.b = b;
-        this.c = r18Var;
+    public /* synthetic */ g30(KeyEvent.Callback callback, Context context, Context context2, byte b) {
+        super(context);
+        this.E = b;
+        this.G = callback;
+        this.F = context2;
     }
 
-    @Override // pf1
-    public final void c(boolean z) {
-        byte b = this.b;
-        r18 r18Var = this.c;
+    @Override // j30
+    public final TextView a() {
+        byte b = this.E;
+        KeyEvent.Callback callback = this.G;
+        Context context = this.F;
         switch (b) {
             case 0:
-                z30 z30Var = (z30) r18Var;
-                z30Var.updateColors();
-                rk2 rk2Var = z30Var.G1;
-                if (rk2Var != null) {
-                    rk2Var.a(hp.w());
-                    break;
-                }
-                break;
+                et6 et6Var = new et6((Activity) context);
+                r1c.X(et6Var, p0c.xj, ((p30) callback).H0);
+                et6Var.setTextSize(1, 17.0f);
+                et6Var.setTypeface(bm.o());
+                et6Var.setEllipsize(TextUtils.TruncateAt.END);
+                et6Var.setSingleLine(true);
+                return et6Var;
+            case 1:
+                et6 et6Var2 = new et6((Activity) context);
+                p30 p30Var = (p30) callback;
+                r1c.X(et6Var2, p0c.Bj, p30Var.H0);
+                et6Var2.setTextSize(1, 13.0f);
+                et6Var2.setEllipsize(TextUtils.TruncateAt.END);
+                et6Var2.setSingleLine(true);
+                et6Var2.setPadding(bm.M(6.0f), 0, bm.M(6.0f), bm.M(1.0f));
+                int i = p0c.c6;
+                tx9 W = p0c.W(p0c.u0(i, p30Var.H0), bm.M(4.0f), bm.M(4.0f));
+                n1c M = r1c.M(i);
+                k0c k0cVar = p30Var.H0;
+                et6Var2.setBackground(W);
+                r1c.j(et6Var2, W, null, M, k0cVar);
+                et6Var2.setOnClickListener(new t(this, et6Var2, (byte) 21));
+                return et6Var2;
             default:
-                PhotoViewer photoViewer = (PhotoViewer) r18Var;
-                c8 c8Var = photoViewer.J0;
-                if (c8Var != null) {
-                    c8Var.g(z);
-                    photoViewer.J0.setSelectorColor(z ? 259241196 : 268435455);
-                }
-                b0d b0dVar = photoViewer.J2;
-                if (b0dVar != null) {
-                    b0dVar.s0(hp.w() || photoViewer.r);
-                }
-                rk2 rk2Var2 = photoViewer.A0;
-                if (rk2Var2 != null) {
-                    rk2Var2.a(hp.w());
-                    break;
-                }
-                break;
+                et6 et6Var3 = new et6(context);
+                r1c.X(et6Var3, p0c.Bj, ((q9a) callback).O);
+                et6Var3.setTextSize(1, 12.0f);
+                et6Var3.setEllipsize(TextUtils.TruncateAt.END);
+                et6Var3.setSingleLine(true);
+                et6Var3.setPadding(bm.M(0.0f), 0, bm.M(0.0f), bm.M(0.0f));
+                return et6Var3;
         }
     }
 }

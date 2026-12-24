@@ -1,22 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class soe extends c4 {
-    public static final Parcelable.Creator<soe> CREATOR = new roe((byte) 8);
-    public final String a;
+public final class soe extends yme {
+    public final /* synthetic */ yoe r;
 
-    public soe(String str) {
-        this.a = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public soe(yoe yoeVar) {
+        super((byte) 5);
+        this.r = yoeVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.s(parcel, r);
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        yoe yoeVar = this.r;
+        ykf.a(i, yoeVar.x);
+        Object[] objArr = yoeVar.w;
+        int i2 = i << 1;
+        Object obj = objArr[i2];
+        obj.getClass();
+        Object obj2 = objArr[i2 + 1];
+        obj2.getClass();
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.x;
     }
 }

@@ -1,22 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class kke {
-    public static int a(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (i == 90) {
-            return 1;
-        }
-        if (i == 180) {
-            return 2;
-        }
-        if (i == 270) {
-            return 3;
-        }
-        nn6.k(le9.l(i, "Invalid rotation: "));
-        return 0;
-    }
+public final class kke extends l6f {
 }

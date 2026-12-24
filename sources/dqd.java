@@ -1,24 +1,20 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class dqd extends c4 {
-    public static final Parcelable.Creator<dqd> CREATOR = new k97((byte) 21);
-    public final String a;
+public final class dqd {
+    public static final dqd a;
+    public static final /* synthetic */ dqd[] b;
 
-    public dqd(String str) {
-        str.getClass();
-        this.a = str;
+    static {
+        dqd dqdVar = new dqd("DEFAULT", 0);
+        a = dqdVar;
+        b = new dqd[]{dqdVar, new dqd("SIGNED", 1), new dqd("FIXED", 2)};
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 1, this.a);
-        hkf.s(parcel, r);
+    public static dqd[] values() {
+        return (dqd[]) b.clone();
     }
 }

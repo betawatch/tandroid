@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class jqe implements j58 {
-    public static final jqe a = new jqe();
+public enum jqe {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4);
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
-    }
+    public final byte a;
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    /* JADX WARN: Multi-variable type inference failed */
+    jqe(int i) {
+        this.a = i;
     }
 }

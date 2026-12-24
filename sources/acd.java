@@ -1,38 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class acd extends FrameLayout {
-    private final Path a;
+public final /* synthetic */ class acd implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bcd b;
 
-    public acd(Context context) {
-        super(context);
-        this.a = new Path();
-        setClipChildren(false);
-        setClipToPadding(false);
+    public /* synthetic */ acd(bcd bcdVar, byte b) {
+        this.a = b;
+        this.b = bcdVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int save = canvas.save();
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restoreToCount(save);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        Path path = this.a;
-        float paddingLeft = (i - getPaddingLeft()) - getPaddingRight();
-        float paddingTop = (i2 - getPaddingTop()) - getPaddingBottom();
-        path.rewind();
-        path.addRoundRect(0.0f, 0.0f, paddingLeft, paddingTop, (paddingLeft * 0.15f) / 2.0f, (0.15f * paddingTop) / 1.212122f, Path.Direction.CW);
-        this.a.offset(getPaddingLeft(), getPaddingTop());
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        bcd bcdVar = this.b;
+        dcd dcdVar = (dcd) obj;
+        switch (b) {
+            case 0:
+                bcdVar.l = null;
+                bcdVar.i = true;
+                TLRPC.TL_webPage tL_webPage = bcdVar.j;
+                if (tL_webPage != null) {
+                    dcd.o(tL_webPage);
+                }
+                bcdVar.j = dcdVar.c;
+                bcdVar.c();
+                break;
+            default:
+                bcdVar.l = null;
+                bcdVar.i = true;
+                TLRPC.TL_webPage tL_webPage2 = bcdVar.j;
+                if (tL_webPage2 != null) {
+                    dcd.o(tL_webPage2);
+                }
+                bcdVar.j = dcdVar.c;
+                bcdVar.c();
+                break;
+        }
     }
 }

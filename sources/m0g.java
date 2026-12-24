@@ -1,36 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class m0g extends v4g {
-    private static final m0g zzb;
-    private int zzd;
-    private String zze = "";
+import java.util.Iterator;
 
-    static {
-        m0g m0gVar = new m0g();
-        zzb = m0gVar;
-        v4g.e(m0g.class, m0gVar);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class m0g extends vvf {
+    public final transient c1g h;
+    public final transient v0g n;
+
+    public m0g(c1g c1gVar, v0g v0gVar) {
+        super((byte) 2);
+        this.h = c1gVar;
+        this.n = v0gVar;
     }
 
-    @Override // v4g
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new s6g(zzb, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဈ\u0000", new Object[]{"zzd", "zze"});
-        }
-        if (i2 == 3) {
-            return new m0g();
-        }
-        if (i2 == 4) {
-            return new vyf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // dsd
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

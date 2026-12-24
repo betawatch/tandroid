@@ -1,57 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jt6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tt6 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class jt6 extends y4c {
+    public final p07 e;
 
-    public /* synthetic */ jt6(tt6 tt6Var, byte b) {
-        this.a = b;
-        this.b = tt6Var;
+    public jt6(p07 p07Var) {
+        this.e = p07Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tt6 tt6Var = this.b;
-        switch (b) {
-            case 0:
-                rt6 rt6Var = tt6Var.a;
-                ut6 ut6Var = tt6Var.k0;
-                rt6 rt6Var2 = tt6Var.b;
-                if (rt6Var2 != null) {
-                    if (ut6Var.g0) {
-                        rt6Var.clearFocus();
-                        rt6Var2.clearFocus();
-                    } else if (rt6Var.length() != 0) {
-                        rt6Var2.requestFocus();
-                        if (!tt6Var.a0) {
-                            rt6Var2.setSelection(rt6Var2.length());
-                        }
-                        ut6Var.V1(rt6Var2);
-                    } else {
-                        rt6Var.requestFocus();
-                        ut6Var.V1(rt6Var);
-                    }
-                }
-                if (ut6Var.J == 0) {
-                    tt6Var.s();
-                    break;
-                }
-                break;
-            case 1:
-                tt6Var.postDelayed(new jt6(tt6Var, (byte) 2), 200L);
-                break;
-            case 2:
-                tt6Var.h(null);
-                break;
-            case 3:
-                tt6Var.t(true);
-                break;
-            default:
-                tt6Var.k0.V1(tt6Var.b);
-                break;
-        }
+    @Override // y4c
+    public final x4c m(int i, x4c x4cVar, long j) {
+        x4cVar.b(x4c.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        x4cVar.j = true;
+        return x4cVar;
+    }
+
+    @Override // y4c
+    public final int o() {
+        return 1;
     }
 }

@@ -1,29 +1,57 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.view.ViewGroup;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class qp {
-    public static final int a = -100;
-    public static final tt b = new tt(0);
-    public static final Object c = new Object();
+public final class qp implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bq b;
 
-    public static void b(cq cqVar) {
-        synchronized (c) {
-            tt ttVar = b;
-            ttVar.getClass();
-            ot otVar = new ot(ttVar);
-            while (otVar.hasNext()) {
-                qp qpVar = (qp) ((WeakReference) otVar.next()).get();
-                if (qpVar == cqVar || qpVar == null) {
-                    otVar.remove();
-                }
-            }
-        }
+    public /* synthetic */ qp(bq bqVar, byte b) {
+        this.a = b;
+        this.b = bqVar;
     }
 
-    public abstract void a();
-
-    public abstract boolean c(int i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        bq bqVar = this.b;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                if ((bqVar.j0 & 1) != 0) {
+                    bqVar.j(0);
+                }
+                if ((bqVar.j0 & TLObject.FLAG_12) != 0) {
+                    bqVar.j(xw7.s1);
+                }
+                bqVar.i0 = false;
+                bqVar.j0 = 0;
+                break;
+            default:
+                bqVar.F.showAtLocation(bqVar.E, 55, 0, 0);
+                swc swcVar = bqVar.H;
+                if (swcVar != null) {
+                    swcVar.b();
+                }
+                if (bqVar.J && (viewGroup = bqVar.K) != null) {
+                    WeakHashMap weakHashMap = cvc.a;
+                    if (viewGroup.isLaidOut()) {
+                        bqVar.E.setAlpha(0.0f);
+                        swc a = cvc.a(bqVar.E);
+                        a.a(1.0f);
+                        bqVar.H = a;
+                        a.d(new rp(this, b2));
+                        break;
+                    }
+                }
+                bqVar.E.setAlpha(1.0f);
+                bqVar.E.setVisibility(0);
+                break;
+        }
+    }
 }

@@ -1,79 +1,114 @@
 // default package
 
+import android.text.TextUtils;
 import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kca implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ rca b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ ArrayList e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kca implements vpc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oca b;
 
-    public /* synthetic */ kca(rca rcaVar, String str, ArrayList arrayList, ArrayList arrayList2) {
-        this.b = rcaVar;
-        this.c = str;
-        this.d = arrayList;
-        this.e = arrayList2;
+    public /* synthetic */ kca(oca ocaVar, byte b) {
+        this.a = b;
+        this.b = ocaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        String str = this.c;
-        rca rcaVar = this.b;
-        switch (b) {
+    @Override // vpc
+    public final void a(Object obj, Object obj2) {
+        boolean z = false;
+        switch (this.a) {
             case 0:
-                int i = rcaVar.d;
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    String C = kj4.C(((ug7) arrayList2.get(i2)).F0());
-                    if (C != null && C.toLowerCase().contains(str)) {
-                        ug7 ug7Var = new ug7(i, ((ug7) arrayList2.get(i2)).k, false, false);
-                        ug7Var.z0 = ((ug7) arrayList2.get(i2)).z0;
-                        ug7Var.R5(rcaVar.O, true);
-                        arrayList3.add(ug7Var);
+                ArrayList arrayList = (ArrayList) obj;
+                jmc jmcVar = (jmc) obj2;
+                oca ocaVar = this.b;
+                kk7 kk7Var = ocaVar.V1;
+                jmcVar.G = true;
+                int M = bm.M(64.0f);
+                arrayList.add(ykc.F(bm.M(64.0f)));
+                if (ocaVar.Q1 || ocaVar.Y1) {
+                    M += ocaVar.U0(true, arrayList, wi6.M0(2131753891, null), ocaVar.S1, false, false, -1);
+                }
+                if (!ocaVar.Q1) {
+                    if (TextUtils.isEmpty(ocaVar.h2) && !ocaVar.Y1) {
+                        jmcVar.V();
+                        ykc c = ykc.c(1, R.drawable.msg2_folder, wi6.M0(2131744087, null));
+                        c.r = true;
+                        arrayList.add(c);
+                        jmcVar.U();
+                        M += bm.M(50.0f);
+                    }
+                    if (!ocaVar.Y1 && kk7Var != null) {
+                        M += ocaVar.U0(true, arrayList, wi6.M0(2131753890, null), kk7Var.c, kk7Var.f, !kk7Var.e, 2);
+                    }
+                    M = M + ocaVar.U0(false, arrayList, wi6.M0(2131753893, null), ocaVar.T1, ocaVar.l2 || ocaVar.k2, ocaVar.j2, 3) + ocaVar.U0(false, arrayList, wi6.M0(2131753892, null), ocaVar.U1, ocaVar.s2 || ocaVar.r2, ocaVar.q2, 4);
+                }
+                if (arrayList.size() <= ((ocaVar.Q1 || !TextUtils.isEmpty(ocaVar.h2) || ocaVar.Y1) ? 1 : 2)) {
+                    if (TextUtils.isEmpty(ocaVar.h2)) {
+                        arrayList.add(c32.i(wi6.M0(2131747841, null), wi6.M0(2131747840, null)));
+                    } else {
+                        arrayList.add(c32.i(bm.W2(wi6.a0(null, null, ocaVar.h2.length() >= 3 ? 2131747838 : 2131747839, ocaVar.h2)), wi6.M0(2131747840, null)));
                     }
                 }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    String C2 = kj4.C(((ug7) arrayList.get(i3)).F0());
-                    if (C2 != null && C2.toLowerCase().contains(str)) {
-                        ug7 ug7Var2 = new ug7(i, ((ug7) arrayList.get(i3)).k, false, false);
-                        ug7Var2.z0 = ((ug7) arrayList.get(i3)).z0;
-                        ug7Var2.R5(rcaVar.O, true);
-                        arrayList4.add(ug7Var2);
-                    }
-                }
-                cm.f3(new kca(rcaVar, str, arrayList3, arrayList4));
+                arrayList.add(ykc.E(null));
+                arrayList.add(ykc.F(Math.max(0, bm.M(24.0f) + (((bm.q.y - (bm.M(12.0f) + M)) - bm.m) - a.getCurrentActionBarHeight()))));
                 break;
             default:
-                rkb rkbVar = rcaVar.a;
-                if (str.equals(rcaVar.P)) {
-                    if (rcaVar.r == 0) {
-                        rcaVar.R.b(0);
+                TLRPC.messages_BotResults messages_botresults = (TLRPC.messages_BotResults) obj;
+                oca ocaVar2 = this.b;
+                ArrayList arrayList2 = ocaVar2.U1;
+                ocaVar2.r2 = false;
+                ocaVar2.s2 = false;
+                if (messages_botresults == null) {
+                    ocaVar2.f2.O(true);
+                    break;
+                } else {
+                    pk7.u1(ocaVar2.a).m4(messages_botresults.users, false);
+                    ArrayList<TLRPC.BotInlineResult> arrayList3 = messages_botresults.results;
+                    int size = arrayList3.size();
+                    int i = 0;
+                    while (i < size) {
+                        TLRPC.BotInlineResult botInlineResult = arrayList3.get(i);
+                        i++;
+                        TLRPC.BotInlineResult botInlineResult2 = botInlineResult;
+                        if (botInlineResult2 instanceof TLRPC.TL_botInlineMediaResult) {
+                            TLRPC.TL_botInlineMediaResult tL_botInlineMediaResult = (TLRPC.TL_botInlineMediaResult) botInlineResult2;
+                            if (tL_botInlineMediaResult.document != null) {
+                                TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                                tL_message.out = true;
+                                int i2 = ocaVar2.y2;
+                                ocaVar2.y2 = i2 - 1;
+                                tL_message.id = i2;
+                                tL_message.peer_id = new TLRPC.TL_peerUser();
+                                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                                tL_message.from_id = tL_peerUser;
+                                TLRPC.Peer peer = tL_message.peer_id;
+                                long e = znc.h(ocaVar2.a).e();
+                                tL_peerUser.user_id = e;
+                                peer.user_id = e;
+                                tL_message.date = (int) (System.currentTimeMillis() / 1000);
+                                tL_message.message = "";
+                                TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+                                tL_message.media = tL_messageMediaDocument;
+                                tL_messageMediaDocument.flags |= 3;
+                                tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
+                                tL_message.flags |= 768;
+                                arrayList2.add(new fc7(ocaVar2.a, tL_message, false, true));
+                            }
+                        }
                     }
-                    rcaVar.e(arrayList2, arrayList, true);
-                    if (rcaVar.r == 0) {
-                        rkbVar.e(false, true);
-                        mi6 mi6Var = rkbVar.e;
-                        rkbVar.d.setText(on6.M0(2131745404, null));
-                        mi6Var.setVisibility(0);
-                        mi6Var.setText(on6.M0(2131745411, null));
-                        break;
+                    ocaVar2.p2 = messages_botresults.next_offset;
+                    if (!arrayList2.isEmpty() && !TextUtils.isEmpty(ocaVar2.p2)) {
+                        z = true;
                     }
+                    ocaVar2.q2 = z;
+                    ocaVar2.f2.O(true);
+                    break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ kca(rca rcaVar, ArrayList arrayList, String str, ArrayList arrayList2) {
-        this.b = rcaVar;
-        this.d = arrayList;
-        this.c = str;
-        this.e = arrayList2;
     }
 }

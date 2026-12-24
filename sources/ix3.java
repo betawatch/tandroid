@@ -1,21 +1,50 @@
 // default package
 
-import android.widget.AbsListView;
-import java.lang.reflect.Field;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class ix3 {
-    public static final Field a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ix3 extends n54 {
+    public int U2;
+    public boolean V2;
+    public boolean W2;
+    public final /* synthetic */ nx3 X2;
 
-    static {
-        Field field = null;
-        try {
-            field = AbsListView.class.getDeclaredField("mIsChildViewEnabled");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException e) {
-            e.printStackTrace();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ix3(nx3 nx3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, k0c k0cVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, k0cVar, false, z4);
+        this.X2 = nx3Var;
+    }
+
+    @Override // n54, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        nx3 nx3Var = this.X2;
+        int i = nx3Var.L;
+        if (i == 2 || i == 3) {
+            nx3Var.h(canvas, this);
         }
-        a = field;
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // n54, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        super.onLayout(z, i, i2, i3, i4);
+        nx3 nx3Var = this.X2;
+        if (nx3Var.b()) {
+            int i6 = i4 - i2;
+            if (!this.V2 && nx3Var.y) {
+                this.W2 = true;
+            }
+            if (this.W2 && (i5 = this.U2) > 0 && i6 > 0 && i6 != i5) {
+                setTranslationY(i6 - i5);
+                vu8.u(animate().translationY(0.0f), kb.w, 250L);
+                this.W2 = false;
+            }
+            this.V2 = nx3Var.y;
+            this.U2 = i6;
+        }
     }
 }

@@ -1,27 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class s26 extends c4 {
-    public static final Parcelable.Creator<s26> CREATOR = new cqf(8);
-    public String a;
-    public String b;
-    public int c;
+public final /* synthetic */ class s26 extends ax4 implements qw4 {
+    public static final s26 a = new s26(3, t26.class, "registerSelectForOnJoin", "registerSelectForOnJoin(Lkotlinx/coroutines/selects/SelectInstance;Ljava/lang/Object;)V", 0);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.l(parcel, 3, this.b);
-        int i2 = this.c;
-        if (i2 != 1 && i2 != 2 && i2 != 3) {
-            i2 = 0;
+    @Override // qw4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        Object v;
+        t26 t26Var = (t26) obj;
+        if (obj2 != null) {
+            throw new ClassCastException();
         }
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        hkf.s(parcel, r);
+        int i = t26.c;
+        do {
+            v = t26Var.v();
+            if (!(v instanceof dw5)) {
+                throw null;
+            }
+        } while (t26Var.K(v) < 0);
+        x4f.c(t26Var, true, new o26());
+        throw null;
     }
 }

@@ -1,19 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class fve implements j58 {
-    public static final fve a = new fve();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        cyb.w(cyb.l(nxd.class, new mwd(1)));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class fve extends c4 {
+    public static final Parcelable.Creator<fve> CREATOR = new uhe((byte) 29);
+    public final String a;
+    public final String b;
+    public final float c;
+    public final int d;
+
+    public fve(float f, int i, String str, String str2) {
+        this.b = str2;
+        this.c = f;
+        this.a = str;
+        this.d = i;
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.b);
+        ucf.q(parcel, 3, 4);
+        parcel.writeFloat(this.c);
+        ucf.l(parcel, 4, this.a);
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        ucf.s(parcel, r);
     }
 }

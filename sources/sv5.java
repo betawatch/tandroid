@@ -1,14 +1,36 @@
 // default package
 
-import android.os.IInterface;
-import android.support.v4.media.session.PlaybackStateCompat;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface sv5 extends IInterface {
-    void C(ov5 ov5Var);
+public final class sv5 extends xmc {
+    public int b;
+    public Object c;
+    public final /* synthetic */ xmc d;
 
-    void F(ov5 ov5Var);
+    public sv5(xmc xmcVar) {
+        super((byte) 0);
+        this.d = xmcVar;
+    }
 
-    PlaybackStateCompat h();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b > 0 || this.d.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            i08 i08Var = (i08) this.d.next();
+            this.c = i08Var.a;
+            i = i08Var.a();
+            this.b = i;
+        }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
+    }
 }

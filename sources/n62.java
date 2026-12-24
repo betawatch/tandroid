@@ -1,84 +1,76 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
-import android.text.TextUtils;
-import java.math.BigDecimal;
+import java.util.HashMap;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n62 implements InputFilter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final /* synthetic */ class n62 implements cqc {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ c72 e;
 
-    public /* synthetic */ n62(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ n62(t62 t62Var, boolean z, boolean z2, int i) {
+        this.e = t62Var;
+        this.b = z;
+        this.c = z2;
+        this.d = i;
     }
 
-    @Override // android.text.InputFilter
-    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+    @Override // cqc
+    public final void a(Object obj) {
         byte b = this.a;
-        Object obj = this.b;
+        c72 c72Var = this.e;
         switch (b) {
             case 0:
-                break;
-            case 1:
-                yv9 yv9Var = (yv9) obj;
-                if (yv9Var.q2 && !yv9Var.m2) {
-                    xv9 xv9Var = yv9Var.i2;
-                    if (xv9Var != null && charSequence != null && i2 > i && i3 == i4) {
-                        xv9Var.Z0(charSequence.subSequence(i, i2));
-                    }
-                    break;
+                Long l = (Long) obj;
+                u22 u22Var = ((v62) c72Var).b.d;
+                if (u22Var != null) {
+                    u22Var.M2 = true;
                 }
-                break;
-            case 2:
-                omb ombVar = (omb) obj;
-                if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
-                    if (TextUtils.isEmpty(ombVar.getText()) || i3 == 0) {
-                    }
-                }
+                u22Var.d3.E0(7, true, this.b, this.d, 0, 0L, u22Var.w0(), this.c, l.longValue());
+                HashMap hashMap = ChatAttachAlertPhotoLayout.S1;
+                hashMap.clear();
+                ChatAttachAlertPhotoLayout.R1.clear();
+                ChatAttachAlertPhotoLayout.T1.clear();
+                hashMap.clear();
+                PhotoViewer.s0();
+                PhotoViewer.s0().C(PhotoViewer.s0().Q, false);
+                PhotoViewer.s0().v2 = true;
                 break;
             default:
-                ffd ffdVar = (ffd) obj;
-                String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
-                int i5 = 9;
-                BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
-                if (ffdVar.o0) {
-                    BigDecimal q0 = ffdVar.q0();
-                    valueOf = valueOf.multiply(q0);
-                    i5 = ffd.p0(q0);
-                }
-                int max = Math.max(str.indexOf(46), str.indexOf(44));
-                if (max < 0 || (str.length() - max) - 1 <= i5) {
-                    if (ffd.C0(str).compareTo(valueOf) > 0) {
-                        break;
-                    } else if (i != i2) {
-                        boolean z = false;
-                        for (int i6 = 0; i6 < str.length(); i6++) {
-                            char charAt = str.charAt(i6);
-                            if (charAt == '.' || charAt == ',') {
-                                if (z) {
-                                    break;
-                                } else {
-                                    z = true;
-                                }
-                            }
-                        }
-                        if (i3 != 0 || (!str.startsWith(".") && !str.startsWith(","))) {
-                            if (str.startsWith("00")) {
-                                break;
-                            }
-                        } else {
-                            break;
-                        }
-                    }
-                } else {
-                    break;
-                }
+                Long l2 = (Long) obj;
+                PhotoViewer.s0();
+                PhotoViewer.s0().P = false;
+                PhotoViewer.s0().v2 = false;
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = ((t62) c72Var).c;
+                u22 u22Var2 = chatAttachAlertPhotoLayout.d;
+                u22Var2.u4 = true;
+                u22Var2.M2 = true;
+                chatAttachAlertPhotoLayout.r0(false);
+                o22 o22Var = u22Var2.d3;
+                boolean z = this.b;
+                o22Var.E0(z ? 4 : 8, true, this.c, this.d, 0, 0L, u22Var2.w0(), z, l2.longValue());
+                ChatAttachAlertPhotoLayout.R1.clear();
+                ChatAttachAlertPhotoLayout.T1.clear();
+                ChatAttachAlertPhotoLayout.S1.clear();
+                chatAttachAlertPhotoLayout.S.f();
+                chatAttachAlertPhotoLayout.M.f();
+                u22Var2.V(true);
+                PhotoViewer.s0();
+                PhotoViewer.s0().C(PhotoViewer.s0().Q, false);
+                PhotoViewer.s0().v2 = true;
                 break;
         }
-        return spanned.subSequence(i3, i4);
+    }
+
+    public /* synthetic */ n62(v62 v62Var, boolean z, int i, boolean z2) {
+        this.e = v62Var;
+        this.b = z;
+        this.d = i;
+        this.c = z2;
     }
 }

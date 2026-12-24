@@ -1,38 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class vxf extends v4g {
-    private static final vxf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private exf zzg;
+public final class vxf implements fzf {
+    public static final vxf b = new vxf(0);
+    public final /* synthetic */ byte a;
 
-    static {
-        vxf vxfVar = new vxf();
-        zzb = vxfVar;
-        v4g.e(vxf.class, vxfVar);
+    public /* synthetic */ vxf(byte b2) {
+        this.a = b2;
     }
 
-    @Override // v4g
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // fzf
+    public final uzf zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!xxf.class.isAssignableFrom(cls)) {
+                    vi6.i("Unsupported message type: ".concat(cls.getName()));
+                    return null;
+                }
+                try {
+                    return (uzf) xxf.k(cls.asSubclass(xxf.class)).h(3, null);
+                } catch (Exception e) {
+                    gic.h("Unable to get message info for ".concat(cls.getName()), e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        if (i2 == 2) {
-            return new s6g(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+    }
+
+    @Override // fzf
+    public final boolean zzc(Class cls) {
+        switch (this.a) {
+            case 0:
+                return xxf.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        if (i2 == 3) {
-            return new vxf();
-        }
-        if (i2 == 4) {
-            return new vye(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
     }
 }

@@ -1,23 +1,62 @@
 // default package
 
-import java.nio.charset.Charset;
+import java.util.Arrays;
 
 /* loaded from: classes.dex */
-public final class jee {
-    public static final u8e b = new u8e((byte) 1);
-    public final xee a;
+public abstract class jee {
+    public static final Class a;
+    public static final nhe b;
+    public static final nhe c;
+    public static final nhe d;
 
-    public jee() {
-        pge pgeVar;
+    static {
+        Class<?> cls;
         try {
-            pgeVar = (pge) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
-        } catch (Exception unused) {
-            pgeVar = b;
+            cls = Class.forName("com.google.protobuf.GeneratedMessage");
+        } catch (Throwable unused) {
+            cls = null;
         }
-        pge[] pgeVarArr = {u8e.b, pgeVar};
-        xee xeeVar = new xee();
-        xeeVar.a = pgeVarArr;
-        Charset charset = g9e.a;
-        this.a = xeeVar;
+        a = cls;
+        b = b(false);
+        c = b(true);
+        d = new nhe();
+    }
+
+    public static void a(nhe nheVar, b2e b2eVar, b2e b2eVar2) {
+        nheVar.getClass();
+        hhe hheVar = b2eVar.zzjp;
+        hhe hheVar2 = b2eVar2.zzjp;
+        if (!hheVar2.equals(hhe.e)) {
+            int i = hheVar.a + hheVar2.a;
+            int[] copyOf = Arrays.copyOf(hheVar.b, i);
+            System.arraycopy(hheVar2.b, 0, copyOf, hheVar.a, hheVar2.a);
+            Object[] copyOf2 = Arrays.copyOf(hheVar.c, i);
+            System.arraycopy(hheVar2.c, 0, copyOf2, hheVar.a, hheVar2.a);
+            hheVar = new hhe(i, copyOf, copyOf2, true);
+        }
+        b2eVar.zzjp = hheVar;
+    }
+
+    public static nhe b(boolean z) {
+        Class<?> cls;
+        try {
+            cls = Class.forName("com.google.protobuf.UnknownFieldSetSchema");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        if (cls != null) {
+            try {
+                return (nhe) cls.getConstructor(Boolean.TYPE).newInstance(Boolean.valueOf(z));
+            } catch (Throwable unused2) {
+            }
+        }
+        return null;
+    }
+
+    public static boolean c(Object obj, Object obj2) {
+        if (obj != obj2) {
+            return obj != null && obj.equals(obj2);
+        }
+        return true;
     }
 }

@@ -1,22 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class j4a {
-    public long a = Long.MIN_VALUE;
-    public long b = Long.MIN_VALUE;
-    public long c = Long.MIN_VALUE;
-    public long d;
+import java.io.Closeable;
 
-    public j4a(long j) {
-        this.d = j;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class j4a implements ja6, Closeable {
+    public final String a;
+    public final i4a b;
+    public boolean c;
+
+    public j4a(String str, i4a i4aVar) {
+        this.a = str;
+        this.b = i4aVar;
     }
 
-    public final long a() {
-        long j = this.c;
-        if (j == Long.MIN_VALUE) {
-            return 0L;
+    public final void a(op opVar, ea6 ea6Var) {
+        opVar.getClass();
+        ea6Var.getClass();
+        if (this.c) {
+            cub.b("Already attached to lifecycleOwner");
+            return;
         }
-        return Math.max(1L, this.d) + j;
+        this.c = true;
+        ea6Var.a(this);
+        opVar.f(this.a, this.b.e);
+    }
+
+    @Override // ja6
+    public final void b(ma6 ma6Var, ca6 ca6Var) {
+        if (ca6Var == ca6.ON_DESTROY) {
+            this.c = false;
+            ma6Var.m().b(this);
+        }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
     }
 }

@@ -1,20 +1,18 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class c96 {
-    public static final /* synthetic */ c96[] a = {new c96("PUBLIC", 0), new c96("PROTECTED", 1), new c96("INTERNAL", 2), new c96("PRIVATE", 3)};
+import android.view.View;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    c96 EF5;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class c96 implements View.OnLayoutChangeListener {
+    public boolean a;
 
-    public static c96 valueOf(String str) {
-        return (c96) Enum.valueOf(c96.class, str);
-    }
-
-    public static c96[] values() {
-        return (c96[]) a.clone();
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z = i4 - i2 > i3 - i;
+        if (z != this.a) {
+            bm.g3(new fp3(this, (byte) 21));
+            this.a = z;
+        }
     }
 }

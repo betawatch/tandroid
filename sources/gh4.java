@@ -1,27 +1,66 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import java.nio.ByteBuffer;
+import java.util.Iterator;
+import java.util.LinkedList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class gh4 {
-    public final String a;
-    public final String b;
-    public String c;
-    public boolean d;
-    public bz7 e;
-    public Boolean f;
-    public String g;
-    public qy7 h;
-    public yvc k;
-    public Runnable m;
-    public final ArrayList i = new ArrayList();
-    public final HashSet j = new HashSet();
-    public final ArrayList l = new ArrayList();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class gh4 extends z1 {
+    public static final /* synthetic */ gm3 d;
+    public static final /* synthetic */ gm3 e;
+    public String a;
+    public long b;
+    public LinkedList c;
 
-    public gh4(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    static {
+        pb4 pb4Var = new pb4(gh4.class, "FileTypeBox.java");
+        d = pb4Var.e(pb4Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
+        pb4Var.e(pb4Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
+        pb4Var.e(pb4Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
+        e = pb4Var.e(pb4Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
+        pb4Var.e(pb4Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
+        pb4Var.e(pb4Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
+    }
+
+    @Override // z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        this.a = p4f.b(byteBuffer);
+        this.b = p4f.g(byteBuffer);
+        int remaining = byteBuffer.remaining() / 4;
+        this.c = new LinkedList();
+        for (int i = 0; i < remaining; i++) {
+            this.c.add(p4f.b(byteBuffer));
+        }
+    }
+
+    @Override // z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        byteBuffer.put(p06.e(this.a));
+        byteBuffer.putInt((int) this.b);
+        Iterator it = this.c.iterator();
+        while (it.hasNext()) {
+            byteBuffer.put(p06.e((String) it.next()));
+        }
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (this.c.size() << 2) + 8;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
+        xr1.s(pb4.b(d, this, this));
+        sb.append(this.a);
+        sb.append(";minorVersion=");
+        xr1.s(pb4.b(e, this, this));
+        sb.append(this.b);
+        for (String str : this.c) {
+            sb.append(";compatibleBrand=");
+            sb.append(str);
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }

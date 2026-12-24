@@ -1,0 +1,71 @@
+// default package
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import java.util.WeakHashMap;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class t22 extends View {
+    public final int a;
+    public final n83 b;
+    public final t75 c;
+    public final t75 d;
+    public int e;
+    public int f;
+
+    public t22(Context context, int i, n83 n83Var) {
+        super(context);
+        this.c = new t75(2);
+        this.d = new t75(2);
+        this.e = -1;
+        this.f = -1;
+        this.b = n83Var;
+        this.a = i;
+    }
+
+    private int getStatusBarInset() {
+        WeakHashMap weakHashMap = cvc.a;
+        bhd a = vuc.a(this);
+        return a != null ? bm.J0(a, false).b : bm.m;
+    }
+
+    public final void a() {
+        int width = getWidth();
+        int statusBarInset = getStatusBarInset();
+        if (width == this.e && statusBarInset == this.f) {
+            return;
+        }
+        this.e = width;
+        this.f = statusBarInset;
+        int M = bm.M(12.0f) + statusBarInset;
+        t75 t75Var = this.c;
+        t75Var.c(M, 0);
+        t75Var.setBounds(0, 0, width, bm.M(52.0f) + statusBarInset);
+        t75 t75Var2 = this.d;
+        t75Var2.c(statusBarInset / 3, 0);
+        t75Var2.setBounds(0, 0, width, statusBarInset);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        a();
+        int i = this.a;
+        n83 n83Var = this.b;
+        int p1 = p0c.p1(0.5f, p0c.u0(i, n83Var));
+        t75 t75Var = this.c;
+        t75Var.b(p1);
+        t75Var.draw(canvas);
+        int p12 = p0c.p1(0.95f, p0c.u0(i, n83Var));
+        t75 t75Var2 = this.d;
+        t75Var2.b(p12);
+        t75Var2.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+}

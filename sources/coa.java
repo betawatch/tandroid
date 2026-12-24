@@ -1,22 +1,47 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class coa implements RequestDelegate {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ eoa b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class coa {
+    public final a21 a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public boolean l;
 
-    public coa(eoa eoaVar, String str) {
-        this.b = eoaVar;
-        this.a = str;
+    public coa(a21 a21Var) {
+        this.a = a21Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        cm.f3(new gka((Object) this, (Object) this.a, (byte) 3));
+    public final void a(RectF rectF) {
+        a21 a21Var = this.a;
+        if (a21Var.n() == 4) {
+            float f = this.b;
+            float f2 = this.k;
+            float f3 = this.c;
+            rectF.set(f - f2, f3 - f2, f + f2, f3 + f2);
+            rectF.union(this.d, this.e);
+            rectF.union(this.i, this.j);
+        } else {
+            float max = Math.max(Math.abs(this.d), Math.abs(this.e));
+            float f4 = this.b;
+            float f5 = max * 1.42f;
+            float f6 = this.c;
+            rectF.set(f4 - f5, f6 - f5, f4 + f5, f6 + f5);
+            if (a21Var.n() == 3) {
+                rectF.union(this.i, this.j);
+            }
+        }
+        float f7 = (-this.f) - 3.0f;
+        rectF.inset(f7, f7);
     }
 }

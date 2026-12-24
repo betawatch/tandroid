@@ -1,25 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class va4 extends xa4 {
-    public final ad1 c;
-    public final /* synthetic */ za4 d;
+import android.content.DialogInterface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ExternalActionActivity;
+import org.telegram.ui.LaunchActivity;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public va4(za4 za4Var, long j, ad1 ad1Var) {
-        super(j);
-        this.d = za4Var;
-        this.c = ad1Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class va4 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int[] c;
+
+    public /* synthetic */ va4(byte b, int i, int[] iArr) {
+        this.a = b;
+        this.b = i;
+        this.c = iArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.C(this.d);
-    }
-
-    @Override // xa4
-    public final String toString() {
-        return super.toString() + this.c;
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int[] iArr = this.c;
+        int i = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = ExternalActionActivity.y;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                break;
+            default:
+                String str = LaunchActivity.G1;
+                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+                break;
+        }
     }
 }

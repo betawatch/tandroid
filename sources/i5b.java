@@ -1,38 +1,50 @@
 // default package
 
 import android.content.Context;
-import android.util.DisplayMetrics;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class i5b extends vg6 {
-    public final /* synthetic */ rbd r;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class i5b extends View {
+    public final Paint a;
+    public final gn b;
+    public final gn c;
+    public float d;
+    public float e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i5b(rbd rbdVar, Context context) {
+    public i5b(Context context) {
         super(context);
-        this.r = rbdVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        byte b = 22;
+        jha jhaVar = new jha(this, b);
+        a73 a73Var = a73.h;
+        this.b = new gn(jhaVar, 420L, a73Var, 0);
+        this.c = new gn(new jha(this, b), 420L, a73Var, 0);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // vg6, yn9
-    public final void g(View view, xn9 xn9Var) {
-        za zaVar = this.r.a;
-        if (zaVar != null) {
-            nn9 layoutManager = zaVar.getLayoutManager();
-            layoutManager.getClass();
-            int[] iArr = {0, nn9.y(view) - layoutManager.E()};
-            int i = iArr[0];
-            int i2 = iArr[1];
-            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
-            if (m > 0) {
-                xn9Var.b(i, i2, m, this.j);
-            }
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.b.f(false, this.d);
+        float e = this.c.e(this.d > 0.0f);
+        float width = getWidth() / 2.0f;
+        float height = getHeight() / 2.0f;
+        float f2 = this.e;
+        RectF rectF = bm.P;
+        rectF.set(width - f2, height - f2, width + f2, height + f2);
+        int p1 = p0c.p1(0.25f, -1);
+        Paint paint = this.a;
+        paint.setColor(p1);
+        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
+        if (e > 0.0f) {
+            paint.setColor(p0c.p1(e, -1));
+            canvas.drawArc(rectF, 135.0f, f * 270.0f, false, paint);
         }
-    }
-
-    @Override // vg6
-    public final float l(DisplayMetrics displayMetrics) {
-        return 100.0f / displayMetrics.densityDpi;
     }
 }

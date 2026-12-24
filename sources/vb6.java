@@ -1,118 +1,286 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vb6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ TLObject c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ String e;
-    public final /* synthetic */ TLRPC.TL_error f;
-    public final /* synthetic */ xb6 h;
-
-    public /* synthetic */ vb6(LaunchActivity launchActivity, TLObject tLObject, int i, String str, TLRPC.TL_error tL_error, xb6 xb6Var) {
-        this.b = launchActivity;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.f = tL_error;
-        this.h = xb6Var;
+public final class vb6 extends xg0 {
+    @Override // xg0
+    public final tb6 h(wl1 wl1Var) {
+        return new tb6(wl1Var, false, null);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        d51 b0;
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0157  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0164  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x016b  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x015d  */
+    @Override // xg0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void k(Canvas canvas) {
+        boolean z;
+        float f;
+        float f2;
+        float f3;
+        float f4;
         int i;
-        int i2;
-        byte b = this.a;
-        xb6 xb6Var = this.h;
-        TLRPC.TL_error tL_error = this.f;
-        String str = this.e;
-        TLObject tLObject = this.c;
-        switch (b) {
-            case 0:
-                String str2 = LaunchActivity.G1;
-                if (tL_error != null) {
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        if ("STARGIFT_ALREADY_BURNED".equalsIgnoreCase(tL_error.text)) {
-                            b0 = d51.b0(S);
-                            i = R.raw.fire_on;
-                            i2 = 2131743402;
-                        } else {
-                            b0 = d51.b0(S);
-                            i = R.raw.error;
-                            i2 = 2131743403;
-                        }
-                        xv2.v(null, i2, b0, i, 36);
+        float f5;
+        float f6;
+        float f7;
+        if (this.i0 == null) {
+            return;
+        }
+        float f8 = this.G0;
+        dm1 dm1Var = this.h0;
+        float f9 = dm1Var.l;
+        float f10 = dm1Var.k;
+        float f11 = f8 / (f9 - f10);
+        float f12 = xg0.l1;
+        float f13 = (f10 * f11) - f12;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.d;
+            if (i3 >= arrayList.size()) {
+                return;
+            }
+            tb6 tb6Var = (tb6) arrayList.get(i3);
+            boolean z2 = tb6Var.n;
+            float[] fArr = tb6Var.k;
+            Paint paint = tb6Var.c;
+            if (z2 || tb6Var.o != 0.0f) {
+                float[] fArr2 = this.i0.b;
+                float f14 = fArr2.length < 2 ? 0.0f : fArr2[1] * f11;
+                long[] jArr = tb6Var.a.a;
+                int i4 = ((int) (f12 / f14)) + 1;
+                tb6Var.f.reset();
+                int max = Math.max(i2, this.G - i4);
+                int min = Math.min(this.i0.b.length - 1, this.H + i4);
+                boolean z3 = true;
+                int i5 = 0;
+                while (true) {
+                    z = xg0.B1;
+                    if (max > min) {
+                        break;
                     }
-                } else if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
-                    TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    LaunchActivity launchActivity = this.b;
-                    ep7.s1(launchActivity.S).k4(tL_payments_uniqueStarGift.users, false);
-                    ep7.s1(launchActivity.S).d4(tL_payments_uniqueStarGift.chats, false);
-                    e S2 = LaunchActivity.S();
-                    TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
-                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                        pcb pcbVar = new pcb(launchActivity, this.d, 0L, null, null);
-                        pcbVar.j2(str, (TL_stars.TL_starGiftUnique) starGift, null);
-                        if (S2 == null) {
-                            pcbVar.show();
-                        } else if (S2.getLastStoryViewer() == null || !S2.getLastStoryViewer().N0) {
-                            S2.showDialog(pcbVar);
+                    int i6 = max;
+                    long j = jArr[i6];
+                    if (j < 0) {
+                        f5 = f11;
+                        f6 = f13;
+                        f7 = f12;
+                    } else {
+                        float f15 = (this.i0.b[i6] * f11) - f13;
+                        float f16 = this.x;
+                        f5 = f11;
+                        float f17 = (j - f16) / (this.w - f16);
+                        float strokeWidth = paint.getStrokeWidth() / 2.0f;
+                        f6 = f13;
+                        f7 = f12;
+                        float z4 = j47.z((getMeasuredHeight() - this.s) - xg0.o1, strokeWidth, f17, (getMeasuredHeight() - this.s) - strokeWidth);
+                        if (z) {
+                            int i7 = i5 + 1;
+                            if (i5 == 0) {
+                                fArr[i5] = f15;
+                                i5 += 2;
+                                fArr[i7] = z4;
+                            } else {
+                                fArr[i5] = f15;
+                                fArr[i7] = z4;
+                                int i8 = i5 + 3;
+                                fArr[i5 + 2] = f15;
+                                i5 += 4;
+                                fArr[i8] = z4;
+                            }
                         } else {
-                            S2.getLastStoryViewer().t(pcbVar);
+                            Path path = tb6Var.f;
+                            if (z3) {
+                                path.moveTo(f15, z4);
+                                z3 = false;
+                            } else {
+                                path.lineTo(f15, z4);
+                            }
                         }
                     }
+                    max = i6 + 1;
+                    f11 = f5;
+                    f13 = f6;
+                    f12 = f7;
                 }
-                try {
-                    xb6Var.run();
-                    break;
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                    return;
-                }
-                break;
-            default:
-                String str3 = LaunchActivity.G1;
-                boolean z = tLObject instanceof TLRPC.User;
-                LaunchActivity launchActivity2 = this.b;
-                if (z) {
-                    TLRPC.User user = (TLRPC.User) tLObject;
-                    ep7.s1(this.d).j4(user, false, false);
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("user_id", user.id);
-                    launchActivity2.t0(new zw1(bundle));
+                f = f11;
+                f2 = f13;
+                f3 = f12;
+                canvas.save();
+                byte b = this.z0;
+                float f18 = 1.0f;
+                if (b == 2) {
+                    yfc yfcVar = this.A0;
+                    float f19 = yfcVar.f;
+                    f4 = f19 > 0.5f ? 0.0f : 1.0f - (f19 * 2.0f);
+                    canvas.scale((f19 * 2.0f) + 1.0f, 1.0f, yfcVar.d, yfcVar.e);
+                } else if (b == 1) {
+                    float f20 = this.A0.f;
+                    f4 = f20 < 0.3f ? 0.0f : f20;
+                    canvas.save();
+                    yfc yfcVar2 = this.A0;
+                    float f21 = yfcVar2.f;
+                    canvas.scale(f21, f21, yfcVar2.d, yfcVar2.e);
                 } else {
-                    StringBuilder p = wz8.p("cant import contact token. token=", str, " err=");
-                    p.append(tL_error == null ? null : tL_error.text);
-                    pj4.d(p.toString());
-                    cyb.v(null, 2131747744, d51.b0((e) y40.g(1, launchActivity2.h0)), null);
+                    if (b == 3) {
+                        f18 = this.A0.f;
+                    }
+                    paint.setAlpha((int) (tb6Var.o * 255.0f * f18));
+                    if (this.H - this.G <= 100) {
+                        paint.setStrokeCap(Paint.Cap.SQUARE);
+                    } else {
+                        paint.setStrokeCap(Paint.Cap.ROUND);
+                    }
+                    if (z) {
+                        canvas.drawPath(tb6Var.f, paint);
+                        i = 0;
+                    } else {
+                        i = 0;
+                        canvas.drawLines(fArr, 0, i5, paint);
+                    }
+                    canvas.restore();
                 }
-                try {
-                    xb6Var.run();
-                    break;
-                } catch (Exception e2) {
-                    pj4.g(e2, true);
+                f18 = f4;
+                paint.setAlpha((int) (tb6Var.o * 255.0f * f18));
+                if (this.H - this.G <= 100) {
                 }
+                if (z) {
+                }
+                canvas.restore();
+            } else {
+                f = f11;
+                f2 = f13;
+                f3 = f12;
+                i = i2;
+            }
+            i3++;
+            i2 = i;
+            f11 = f;
+            f13 = f2;
+            f12 = f3;
         }
     }
 
-    public /* synthetic */ vb6(LaunchActivity launchActivity, TLRPC.TL_error tL_error, TLObject tLObject, int i, String str, xb6 xb6Var) {
-        this.b = launchActivity;
-        this.f = tL_error;
-        this.c = tLObject;
-        this.d = i;
-        this.e = str;
-        this.h = xb6Var;
+    @Override // xg0
+    public final void n(Canvas canvas) {
+        boolean z;
+        ArrayList arrayList;
+        int i;
+        float f;
+        ArrayList arrayList2;
+        int i2;
+        float f2;
+        float f3;
+        getMeasuredHeight();
+        getMeasuredHeight();
+        ArrayList arrayList3 = this.d;
+        int size = arrayList3.size();
+        if (this.i0 != null) {
+            int i3 = 0;
+            while (i3 < size) {
+                tb6 tb6Var = (tb6) arrayList3.get(i3);
+                boolean z2 = tb6Var.n;
+                float[] fArr = tb6Var.l;
+                Paint paint = tb6Var.b;
+                float f4 = 0.0f;
+                if (z2 || tb6Var.o != 0.0f) {
+                    tb6Var.e.reset();
+                    int length = this.i0.b.length;
+                    long[] jArr = tb6Var.a.a;
+                    tb6Var.f.reset();
+                    int i4 = 0;
+                    int i5 = 0;
+                    while (true) {
+                        z = xg0.B1;
+                        if (i4 >= length) {
+                            break;
+                        }
+                        float f5 = f4;
+                        long[] jArr2 = jArr;
+                        long j = jArr2[i4];
+                        if (j < 0) {
+                            arrayList2 = arrayList3;
+                            i2 = size;
+                            f = f5;
+                        } else {
+                            f = f5;
+                            xl1 xl1Var = this.i0;
+                            arrayList2 = arrayList3;
+                            float f6 = xl1Var.b[i4] * this.D0;
+                            if (xg0.C1) {
+                                f3 = this.k0;
+                                f2 = this.l0;
+                                i2 = size;
+                            } else {
+                                i2 = size;
+                                float f7 = xl1Var.e;
+                                f2 = xl1Var.f;
+                                f3 = f7;
+                            }
+                            float f8 = (1.0f - ((j - f2) / (f3 - f2))) * this.C0;
+                            if (z) {
+                                int i6 = i5 + 1;
+                                if (i5 == 0) {
+                                    fArr[i5] = f6;
+                                    i5 += 2;
+                                    fArr[i6] = f8;
+                                } else {
+                                    fArr[i5] = f6;
+                                    fArr[i6] = f8;
+                                    int i7 = i5 + 3;
+                                    fArr[i5 + 2] = f6;
+                                    i5 += 4;
+                                    fArr[i7] = f8;
+                                }
+                            } else {
+                                Path path = tb6Var.e;
+                                if (i4 == 0) {
+                                    path.moveTo(f6, f8);
+                                } else {
+                                    path.lineTo(f6, f8);
+                                }
+                            }
+                        }
+                        i4++;
+                        jArr = jArr2;
+                        f4 = f;
+                        arrayList3 = arrayList2;
+                        size = i2;
+                    }
+                    arrayList = arrayList3;
+                    i = size;
+                    float f9 = f4;
+                    tb6Var.j = i5;
+                    if (tb6Var.n || tb6Var.o != f9) {
+                        paint.setAlpha((int) (tb6Var.o * 255.0f));
+                        if (z) {
+                            canvas.drawLines(fArr, 0, tb6Var.j, paint);
+                        } else {
+                            canvas.drawPath(tb6Var.e, paint);
+                        }
+                    }
+                } else {
+                    arrayList = arrayList3;
+                    i = size;
+                }
+                i3++;
+                arrayList3 = arrayList;
+                size = i;
+            }
+        }
+    }
+
+    @Override // xg0
+    public final void t() {
+        this.Q0 = true;
+        super.t();
     }
 }

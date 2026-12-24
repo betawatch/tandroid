@@ -1,30 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.HashMap;
+import org.telegram.tgnet.TLMethod;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class fga {
-    public final long a;
-    public final long b;
+public final /* synthetic */ class fga implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pia b;
+    public final /* synthetic */ TLMethod c;
+    public final /* synthetic */ fc7 d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ bia f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ bia n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ HashMap s;
+    public final /* synthetic */ boolean w;
 
-    public fga(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+    public /* synthetic */ fga(pia piaVar, TLMethod tLMethod, fc7 fc7Var, String str, bia biaVar, boolean z, bia biaVar2, Object obj, HashMap hashMap, boolean z2, byte b) {
+        this.a = b;
+        this.b = piaVar;
+        this.c = tLMethod;
+        this.d = fc7Var;
+        this.e = str;
+        this.f = biaVar;
+        this.h = z;
+        this.n = biaVar2;
+        this.r = obj;
+        this.s = hashMap;
+        this.w = z2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                break;
+            case 1:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                break;
+            default:
+                this.b.N(this.c, this.d, this.e, this.f, this.h, this.n, this.r, this.s, this.w);
+                break;
         }
-        if (obj != null && fga.class == obj.getClass()) {
-            fga fgaVar = (fga) obj;
-            if (this.a == fgaVar.a && this.b == fgaVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

@@ -1,43 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class uh1 extends fe2 {
-    public int W;
-    public rt0 X;
-    public final /* synthetic */ ci1 Y;
+import android.content.Context;
+import android.view.View;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uh1(ci1 ci1Var, bn9 bn9Var, f6c f6cVar) {
-        super(null, bn9Var, f6cVar);
-        this.Y = ci1Var;
-        this.W = -1;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class uh1 extends xkc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        xkc.h(new uh1());
     }
 
-    @Override // fe2, pg3
-    public final void N() {
-        super.N();
-        rt0 rt0Var = this.X;
-        if (rt0Var != null) {
-            cm.r(rt0Var);
-        }
-        rt0 rt0Var2 = new rt0(this, (byte) 25);
-        this.X = rt0Var2;
-        cm.f3(rt0Var2);
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        vh1 vh1Var = (vh1) view;
+        CharSequence charSequence = ykcVar.m;
+        CharSequence charSequence2 = ykcVar.n;
+        vh1Var.setText(charSequence);
+        vh1Var.r.setText(charSequence2);
     }
 
-    @Override // fe2
-    public final void V() {
-        if (this.W == -1) {
-            this.W = this.Y.getNotificationCenter().p(ci1.V0, this.W, false);
-        }
-        rt0 rt0Var = this.X;
-        if (rt0Var != null) {
-            cm.r(rt0Var);
-            this.X = null;
-        }
-        if (g31.a) {
-            pj4.b("admin logs chatItemAnimator disable notifications");
-        }
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new vh1(context, k0cVar);
+    }
+
+    @Override // xkc
+    public final boolean f() {
+        return false;
     }
 }

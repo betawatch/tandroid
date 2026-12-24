@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class yaf {
-    public final Long a;
-    public final paf b;
-    public final o9f c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+public final class yaf implements m08 {
+    public static final yaf a = new yaf();
 
-    public /* synthetic */ yaf(nu2 nu2Var) {
-        this.a = (Long) nu2Var.a;
-        this.b = (paf) nu2Var.b;
-        this.c = (o9f) nu2Var.c;
-        this.d = (Integer) nu2Var.d;
-        this.e = (Integer) nu2Var.e;
-        this.f = (Integer) nu2Var.f;
-        this.g = (Integer) nu2Var.h;
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,434 +1,441 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.ToggleButton;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public class h7d extends FrameLayout {
-    public int H;
-    public String I;
-    public int J;
-    public boolean K;
-    public int L;
-    public final Paint M;
-    public final Paint N;
-    public float O;
-    public boolean P;
-    public float Q;
-    public w2a R;
-    public boolean S;
-    public boolean T;
-    public float U;
-    public int V;
-    public int W;
-    public final Paint a;
-    public final float a0;
-    public boolean b;
-    public ValueAnimator b0;
-    public boolean c;
-    public ValueAnimator c0;
-    public boolean d;
-    public float d0;
-    public final Drawable[] e;
-    public final FrameLayout f;
-    public final TextView[] h;
-    public int n;
-    public int r;
-    public float s;
-    public ValueAnimator w;
-    public int x;
-    public int y;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class h7d extends lmc implements tw7 {
+    public final ArrayList e = new ArrayList();
+    public boolean f;
 
-    public h7d(Context context, float f) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = true;
-        this.c = true;
-        this.e = new Drawable[2];
-        this.h = new TextView[2];
-        this.M = new Paint(1);
-        this.N = new Paint(1);
-        this.d0 = 1.0f;
-        this.a0 = f;
-        setWillNotDraw(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.f = frameLayout;
-        addView(frameLayout);
-        for (int i = 0; i < 2; i++) {
+    public static LinearLayout i0(Activity activity, k0c k0cVar, int i, String str) {
+        LinearLayout k = xu2.k(activity, 0);
+        k.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        int i2 = p0c.A6;
+        r1c.s(imageView, i2, k0cVar, PorterDuff.Mode.SRC_IN);
+        imageView.setImageResource(i);
+        k.addView(imageView, n6f.t(28, 28, 16, 0, 0, 14, 0));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 14.0f);
+        r1c.X(textView, i2, k0cVar);
+        textView.setText(bm.W2(str));
+        k.addView(textView, n6f.p(-1, -2, 1.0f, 16));
+        return k;
+    }
+
+    public static LinearLayout j0(int i, int i2, k0c k0cVar, Context context, ArrayList arrayList) {
+        LinearLayout i3 = nu9.i(context, 1);
+        int i4 = i;
+        while (i4 < i2) {
+            LinearLayout linearLayout = new LinearLayout(context);
+            linearLayout.setOrientation(0);
+            linearLayout.setGravity(16);
             TextView textView = new TextView(context);
-            textView.setGravity(1);
-            textView.setTextSize(1, 11.0f);
-            textView.setTextColor(-1);
-            textView.setImportantForAccessibility(2);
-            this.f.addView(textView, zdf.d(-1, -2.0f, 0, 0.0f, f + 6.0f, 0.0f, 0.0f));
-            this.h[i] = textView;
+            textView.setTextSize(1, 15.0f);
+            textView.setGravity(8388613);
+            textView.setIncludeFontPadding(false);
+            textView.setLineSpacing(0.0f, 1.0f);
+            r1c.X(textView, p0c.t6, k0cVar);
+            StringBuilder sb = new StringBuilder();
+            int i5 = i4 + 1;
+            sb.append(i5);
+            sb.append(".");
+            textView.setText(sb.toString());
+            TextView j = nu9.j(linearLayout, textView, n6f.t(26, -2, 8388613, 0, 0, 6, 0), context);
+            j.setTextSize(1, 15.0f);
+            j.setTypeface(bm.o());
+            j.setIncludeFontPadding(false);
+            j.setLineSpacing(0.0f, 1.0f);
+            r1c.X(j, p0c.A6, k0cVar);
+            j.setText((CharSequence) arrayList.get(i4));
+            linearLayout.addView(j, n6f.o(-2, -2));
+            i3.addView(linearLayout, n6f.t(-2, -2, 8388611, 0, i4 != i ? 10 : 0, 0, 0));
+            i4 = i5;
         }
-        this.h[1].setVisibility(8);
-        this.N.setColor(-16777216);
-        this.N.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.N.setStrokeWidth(cm.M(3.0f));
-        this.M.setStrokeWidth(cm.M(2.0f));
-        this.M.setStrokeCap(Paint.Cap.ROUND);
+        return i3;
     }
 
-    public final void a(int i, int i2) {
-        this.V = i;
-        this.W = i2;
-        this.n = lq2.f(this.U, i, i2);
-        invalidate();
-    }
-
-    public final void b(boolean z, boolean z2) {
-        if (this.T != z) {
-            this.T = z;
-            if (this.S) {
-                if (!z2) {
-                    this.U = z ? 1.0f : 0.0f;
-                    a(this.V, this.W);
-                    return;
-                }
-                ValueAnimator valueAnimator = this.b0;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    this.b0.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.U, this.T ? 1.0f : 0.0f);
-                this.b0 = ofFloat;
-                ofFloat.addUpdateListener(new g7d(this, (byte) 0));
-                this.b0.addListener(new ckb(this, (byte) 29));
-                this.b0.setDuration(150L);
-                this.b0.start();
+    public static void k0(Activity activity, ArrayList arrayList, k0c k0cVar, c5d c5dVar) {
+        ry0 ry0Var;
+        ry0 j = vu8.j(activity, false, 1, k0cVar);
+        LinearLayout k = xu2.k(activity, 1);
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(1);
+        linearLayout.setPadding(0, bm.M(24.0f), 0, 0);
+        mf0 mf0Var = new mf0(activity);
+        mf0Var.setAspectFit(true);
+        mf0Var.getImageReceiver().d = bm.u0();
+        uz6.e0(bm.u0()).g2(mf0Var, "RestrictedEmoji", "📝", "100_100");
+        linearLayout.addView(mf0Var, n6f.t(100, 100, 1, 0, 0, 0, 12));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 17.0f);
+        textView.setTypeface(bm.o());
+        textView.setGravity(1);
+        vu8.y(textView, p0c.A6, k0cVar, null, 2131742329);
+        linearLayout.addView(textView, n6f.t(-2, -2, 1, 0, 0, 0, 0));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity(1);
+        vu8.y(textView2, p0c.t6, k0cVar, null, 2131742487);
+        textView2.setMaxWidth(bm.M(330.0f));
+        textView2.setPadding(bm.M(12.0f), bm.M(4.0f), bm.M(12.0f), 0);
+        textView2.setGravity(1);
+        linearLayout.addView(textView2, n6f.r(-2, -2, 1));
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        linearLayout2.setOrientation(1);
+        linearLayout2.setGravity(1);
+        LinearLayout linearLayout3 = new LinearLayout(activity);
+        linearLayout3.setOrientation(0);
+        linearLayout3.setGravity(1);
+        int size = (arrayList.size() + 1) / 2;
+        LinearLayout j0 = j0(0, size, k0cVar, activity, arrayList);
+        LinearLayout j02 = j0(size, arrayList.size(), k0cVar, activity, arrayList);
+        linearLayout3.addView(j0, n6f.p(0, -2, 1.0f, 48));
+        linearLayout3.addView(new View(activity), n6f.o(10, 0));
+        linearLayout3.addView(j02, n6f.p(0, -2, 1.0f, 48));
+        linearLayout2.addView(linearLayout3, n6f.r(-1, -2, 1));
+        linearLayout.addView(linearLayout2, n6f.k(40.0f, 32.0f, 40.0f, 28.0f, -1, -2));
+        k.addView(linearLayout, n6f.o(-1, -2));
+        l61 l61Var = new l61(k0cVar, activity, true);
+        l61Var.setRoundRadius(24);
+        k.addView(l61Var, n6f.d(-1, 48.0f, 1, 14.0f, 14.0f, 14.0f, 14.0f));
+        j.N = k;
+        j.F();
+        if (c5dVar != null) {
+            int i = p0c.k7;
+            l61Var.setColor(p0c.u0(i, k0cVar));
+            if (l61Var.getBackground() != null) {
+                Drawable background = l61Var.getBackground();
+                n1c M = r1c.M(i);
+                l61Var.setBackground(background);
+                r1c.j(l61Var, background, M, null, k0cVar);
             }
-        }
-    }
-
-    public final void c(int i, int i2, int i3, float f, boolean z, String str, boolean z2, boolean z3) {
-        String str2;
-        if (getVisibility() != 0) {
-            setVisibility(0);
-            z3 = false;
-        }
-        if (this.x == i && this.y == i2 && ((this.S || this.H == i3) && (str2 = this.I) != null && str2.equals(str) && z2 == this.P)) {
-            return;
-        }
-        if (this.R == null || z) {
-            int alpha = Color.alpha(i3);
-            float f2 = this.a0;
-            if (alpha != 255 || cm.B(i3) <= 0.5d) {
-                w2a f0 = j6c.f0(cm.M(f2), 0, lq2.o(-1, (int) (f * 76.5f)));
-                this.R = f0;
-                f0.setCallback(this);
-            } else {
-                w2a f02 = j6c.f0(cm.M(f2), 0, lq2.o(-16777216, (int) (f * 25.5f)));
-                this.R = f02;
-                f02.setCallback(this);
-            }
-        }
-        ValueAnimator valueAnimator = this.w;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.d = this.H != i3;
-        boolean z4 = this.x == i;
-        this.K = z4;
-        if (z4) {
-            this.L = this.y;
-        }
-        this.x = i;
-        this.y = i2;
-        this.H = i3;
-        this.I = str;
-        this.P = z2;
-        Drawable[] drawableArr = this.e;
-        TextView[] textViewArr = this.h;
-        if (!z3) {
-            if (i != 0) {
-                Drawable mutate = getContext().getDrawable(i).mutate();
-                drawableArr[0] = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-            }
-            this.M.setColor(i2);
-            if (!this.S) {
-                this.n = i3;
-            }
-            textViewArr[0].setText(str);
-            this.O = this.P ? 1.0f : 0.0f;
-            this.K = false;
-            this.s = 0.0f;
-            invalidate();
-            return;
-        }
-        if (!z4 && i != 0) {
-            Drawable mutate2 = getContext().getDrawable(i).mutate();
-            drawableArr[1] = mutate2;
-            mutate2.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.MULTIPLY));
-        }
-        if (!this.S) {
-            this.r = i3;
-        }
-        boolean equals = textViewArr[0].getText().toString().equals(str);
-        boolean z5 = !equals;
-        if (equals) {
-            textViewArr[0].setText(str);
+            l61Var.setText(wi6.M0(2131742613, null));
+            ry0Var = j;
+            l61Var.setOnClickListener(new wg((Object) activity, (Object) k0cVar, (Object) c5dVar, (Object) ry0Var, (byte) 19));
         } else {
-            textViewArr[1].setText(str);
-            textViewArr[1].setVisibility(0);
-            textViewArr[1].setAlpha(0.0f);
-            textViewArr[1].setScaleX(0.0f);
-            textViewArr[1].setScaleY(0.0f);
+            ry0Var = j;
+            l61Var.setText(wi6.M0(2131742599, null));
+            l61Var.setOnClickListener(new lh(ry0Var, (byte) 8));
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.w = ofFloat;
-        ofFloat.addUpdateListener(new u30((byte) 11, this, z5));
-        this.w.addListener(new tsa((byte) 13, this, z5));
-        this.w.setDuration(150L).start();
-        invalidate();
+        ry0Var.show();
     }
 
-    public final void d(boolean z, boolean z2) {
-        FrameLayout frameLayout = this.f;
-        if (!z2) {
-            frameLayout.animate().cancel();
-            frameLayout.setAlpha(z ? 1.0f : 0.0f);
-        } else {
-            float f = z ? 1.0f : 0.0f;
-            if (frameLayout.getAlpha() != f) {
-                frameLayout.animate().alpha(f).start();
-            }
-        }
+    public static void l0(Activity activity, k0c k0cVar, cqc cqcVar) {
+        ry0 j = vu8.j(activity, false, 1, k0cVar);
+        LinearLayout k = xu2.k(activity, 1);
+        k.setPadding(0, 0, 0, bm.M(8.0f));
+        LinearLayout k2 = xu2.k(activity, 1);
+        k2.setPadding(bm.M(36.0f), 0, bm.M(36.0f), 0);
+        rac racVar = new rac(activity, k0cVar);
+        racVar.setPadding(bm.M(0.0f), bm.M(24.0f), bm.M(0.0f), bm.M(4.0f));
+        racVar.setEmojiSize(100);
+        mf0 mf0Var = racVar.b;
+        mf0Var.getImageReceiver().d = bm.u0();
+        uz6.e0(bm.u0()).g2(mf0Var, "RestrictedEmoji", "📝", "100_100");
+        k2.addView(racVar, n6f.r(-1, -2, 7));
+        String M0 = wi6.M0(2131742484, null);
+        ud6 ud6Var = racVar.c;
+        CharSequence m = sy3.m(M0, ud6Var.getPaint().getFontMetricsInt(), false, null, 0);
+        String M02 = wi6.M0(2131742485, null);
+        ud6 ud6Var2 = racVar.d;
+        racVar.a(m, sy3.m(M02, ud6Var2.getPaint().getFontMetricsInt(), false, null, 0));
+        r1c.X(ud6Var, p0c.A6, k0cVar);
+        r1c.X(ud6Var2, p0c.t6, k0cVar);
+        xw7.i(ud6Var);
+        xw7.i(ud6Var2);
+        k2.addView(i0(activity, k0cVar, R.drawable.wallet_learn_hidden, wi6.M0(2131742483, null)));
+        k2.addView(i0(activity, k0cVar, R.drawable.wallet_learn_warn, wi6.M0(2131742488, null)));
+        k2.addView(i0(activity, k0cVar, R.drawable.wallet_learn_protected, wi6.M0(2131742482, null)));
+        k.addView(k2, n6f.o(-1, -2));
+        l61 l61Var = new l61(k0cVar, activity, true);
+        l61Var.setRoundRadius(24);
+        l61Var.i(wi6.M0(2131742486, null), false, true);
+        k.addView(l61Var, n6f.d(-1, 48.0f, 7, 14.0f, 14.0f, 14.0f, 0.0f));
+        j.N = k;
+        j.F();
+        l61Var.setOnClickListener(new wg((Object) l61Var, (Object) cqcVar, (Object) j, (Object) k0cVar, (byte) 20));
+        j.show();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void drawableStateChanged() {
-        super.drawableStateChanged();
-        w2a w2aVar = this.R;
-        if (w2aVar != null) {
-            w2aVar.setState(getDrawableState());
-        }
-    }
-
-    public View getTextView() {
-        return this.h[0];
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState();
-        w2a w2aVar = this.R;
-        if (w2aVar != null) {
-            w2aVar.jumpToCurrentState();
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:11:0x005a  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0052  */
-    @Override // android.view.View
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0076, code lost:
+    
+        if (r0.f(r10.public_key) != false) goto L26;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x0024, code lost:
+    
+        if (r8.f() != false) goto L12;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x001e, code lost:
+    
+        if (r0.f(r10.public_key) == false) goto L10;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00ec  */
+    /* JADX WARN: Removed duplicated region for block: B:44:? A[RETURN, SYNTHETIC] */
+    @Override // lmc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Canvas canvas2 = canvas;
-        canvas2.save();
-        float f2 = this.d0;
-        float f3 = 2.0f;
-        canvas2.scale(f2, f2, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
-        boolean z = this.d;
-        Paint paint = this.a;
-        if (z) {
-            float f4 = this.s;
-            if (f4 != 0.0f) {
-                paint.setColor(lq2.f(f4, this.n, this.r));
-                float width = getWidth() / 2.0f;
-                float f5 = this.a0;
-                float M = cm.M(f5) / 2.0f;
-                float M2 = cm.M(f5) / 2.0f;
-                if (this.b) {
-                    canvas2.drawCircle(width, M, M2, paint);
+    public final void Z(ArrayList arrayList, jmc jmcVar) {
+        List<i95> list;
+        c F = c.F(this.currentAccount);
+        TL_wallet.WalletState walletState = F.e;
+        boolean z = true;
+        if (walletState instanceof TL_wallet.TL_walletState) {
+            TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState;
+            if (!tL_walletState.can_export_phrase) {
+                y95 y95Var = F.c;
+                if (y95Var != null) {
                 }
-                if (this.R == null) {
-                    w2a f0 = j6c.f0(cm.M(f5), 0, -16777216);
-                    this.R = f0;
-                    f0.setCallback(this);
-                }
-                if (this.c) {
-                    this.R.setBounds((int) (width - M2), (int) (M - M2), (int) (width + M2), (int) (M2 + M));
-                    this.R.draw(canvas2);
-                }
-                if (this.x != 0) {
-                    boolean z2 = this.P;
-                    Paint paint2 = this.M;
-                    Drawable[] drawableArr = this.e;
-                    if (!z2 && this.O == 0.0f) {
-                        int i = 0;
-                        while (true) {
-                            if (i >= ((this.s == 0.0f || this.K) ? 1 : 2)) {
-                                break;
-                            }
-                            if (drawableArr[i] != null) {
-                                canvas2.save();
-                                float f6 = this.s;
-                                if (f6 == 0.0f || this.K || drawableArr[0] == null || drawableArr[1] == null) {
-                                    if (this.K) {
-                                        int f7 = lq2.f(f6, this.L, this.y);
-                                        drawableArr[i].setColorFilter(new PorterDuffColorFilter(f7, PorterDuff.Mode.MULTIPLY));
-                                        paint2.setColor(f7);
-                                    }
-                                    drawableArr[i].setAlpha(v18.d4);
-                                } else {
-                                    if (i == 0) {
-                                        f6 = 1.0f - f6;
-                                    }
-                                    canvas2.scale(f6, f6, width, M);
-                                    drawableArr[i].setAlpha((int) (f6 * 255.0f));
-                                }
-                                f = f3;
-                                drawableArr[i].setBounds((int) (width - (r6.getIntrinsicWidth() / f3)), (int) (M - (drawableArr[i].getIntrinsicHeight() / f3)), (int) ((drawableArr[i].getIntrinsicWidth() / f3) + width), (int) ((drawableArr[i].getIntrinsicHeight() / f) + M));
-                                drawableArr[i].draw(canvas2);
-                                canvas2.restore();
-                            } else {
-                                f = f3;
-                            }
-                            i++;
-                            f3 = f;
-                        }
-                    } else {
-                        if (this.K) {
-                            int f8 = lq2.f(this.s, this.L, this.y);
-                            drawableArr[0].setColorFilter(new PorterDuffColorFilter(f8, PorterDuff.Mode.MULTIPLY));
-                            paint2.setColor(f8);
-                        }
-                        drawableArr[0].setAlpha(v18.d4);
-                        float f9 = this.s;
-                        if (f9 != 0.0f && this.K) {
-                            int f10 = lq2.f(f9, this.L, this.y);
-                            drawableArr[0].setColorFilter(new PorterDuffColorFilter(f10, PorterDuff.Mode.MULTIPLY));
-                            paint2.setColor(f10);
-                        }
-                        drawableArr[0].setAlpha(v18.d4);
-                        boolean z3 = this.P;
-                        float f11 = this.O;
-                        if (!z3) {
-                            float f12 = f11 - 0.08f;
-                            this.O = f12;
-                            if (f12 < 0.0f) {
-                                this.O = 0.0f;
-                            } else {
-                                invalidate();
-                            }
-                        } else if (f11 < 1.0f) {
-                            float f13 = f11 + 0.08f;
-                            this.O = f13;
-                            if (f13 > 1.0f) {
-                                this.O = 1.0f;
-                            } else {
-                                invalidate();
-                            }
-                        }
-                        if (this.O > 0.0f) {
-                            float O = cm.O(8.0f) + ((int) (width - (drawableArr[0].getIntrinsicWidth() / 2.0f))) + this.Q;
-                            float O2 = cm.O(8.0f) + ((int) (M - (drawableArr[0].getIntrinsicHeight() / 2.0f)));
-                            float M3 = cm.M(17.0f);
-                            i83 i83Var = i83.f;
-                            float interpolation = (i83Var.getInterpolation(this.O) * M3) + (O - cm.M(1.0f));
-                            float interpolation2 = (i83Var.getInterpolation(this.O) * cm.M(17.0f)) + O2;
-                            canvas2.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), v18.d4, 31);
-                            drawableArr[0].setBounds((int) (width - (r2.getIntrinsicWidth() / 2.0f)), (int) (M - (drawableArr[0].getIntrinsicHeight() / 2.0f)), (int) ((drawableArr[0].getIntrinsicWidth() / 2.0f) + width), (int) ((drawableArr[0].getIntrinsicHeight() / 2.0f) + M));
-                            drawableArr[0].draw(canvas2);
-                            canvas2.drawLine(O, O2 - cm.M(2.0f), interpolation, interpolation2 - cm.M(2.0f), this.N);
-                            canvas2.drawLine(O, O2, interpolation, interpolation2, paint2);
-                            canvas2 = canvas2;
-                            canvas2.restore();
-                        } else {
-                            drawableArr[0].setBounds((int) (width - (r0.getIntrinsicWidth() / 2.0f)), (int) (M - (drawableArr[0].getIntrinsicHeight() / 2.0f)), (int) ((drawableArr[0].getIntrinsicWidth() / 2.0f) + width), (int) ((drawableArr[0].getIntrinsicHeight() / 2.0f) + M));
-                            drawableArr[0].draw(canvas2);
+            }
+            arrayList.add(ykc.v(wi6.M0(2131742484, null)));
+            ykc e = ykc.e(1, wi6.M0(2131742486, null));
+            e.r = true;
+            arrayList.add(e);
+            arrayList.add(ykc.E(wi6.M0(2131742481, null)));
+            TL_wallet.WalletState walletState2 = F.e;
+            if (!(!(walletState2 instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState2).backup_enabled)) {
+                if (walletState2 instanceof TL_wallet.TL_walletState) {
+                    TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState2;
+                    if (tL_walletState2.can_enable_backup) {
+                        y95 y95Var2 = F.c;
+                        if (y95Var2 != null) {
                         }
                     }
                 }
-                canvas2.restore();
+                ykc e2 = ykc.e(4, wi6.M0(2131742611, null));
+                e2.s = true;
+                arrayList.add(e2);
+                list = F.L;
+                if (list.isEmpty()) {
+                    for (i95 i95Var : list) {
+                        if (i95Var.e) {
+                            boolean z2 = l21.a;
+                        } else {
+                            if (z) {
+                                arrayList.add(ykc.E(null));
+                                arrayList.add(ykc.v(wi6.M0(2131742500, null)));
+                                z = false;
+                            }
+                            String str = i95Var.a;
+                            long j = i95Var.c;
+                            int i = i95Var.b;
+                            boolean z3 = i95Var.e;
+                            int i2 = f7d.b;
+                            ykc M = ykc.M(f7d.class);
+                            M.m = str;
+                            M.C = j;
+                            M.A = i;
+                            M.r = z3;
+                            arrayList.add(M);
+                        }
+                    }
+                    if (z) {
+                        return;
+                    }
+                    arrayList.add(ykc.E(wi6.M0(2131742499, null)));
+                    return;
+                }
+                return;
+            }
+            arrayList.add(ykc.v(wi6.M0(2131742597, null)));
+            TL_wallet.WalletState walletState3 = F.e;
+            if (!(walletState3 instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState3).backup_enabled) {
+                ykc e3 = ykc.e(3, wi6.M0(2131742606, null));
+                e3.s = true;
+                arrayList.add(e3);
+                arrayList.add(ykc.E(wi6.M0(2131742659, null)));
+            } else {
+                ykc e4 = ykc.e(2, wi6.M0(2131742598, null));
+                e4.r = true;
+                arrayList.add(e4);
+                arrayList.add(ykc.E(wi6.M0(2131742662, null)));
+            }
+            ykc e22 = ykc.e(4, wi6.M0(2131742611, null));
+            e22.s = true;
+            arrayList.add(e22);
+            list = F.L;
+            if (list.isEmpty()) {
             }
         }
-        paint.setColor(this.n);
-        float width2 = getWidth() / 2.0f;
-        float f52 = this.a0;
-        float M4 = cm.M(f52) / 2.0f;
-        float M22 = cm.M(f52) / 2.0f;
-        if (this.b) {
-        }
-        if (this.R == null) {
-        }
-        if (this.c) {
-        }
-        if (this.x != 0) {
-        }
-        canvas2.restore();
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(this.I);
-        if (!this.S) {
-            accessibilityNodeInfo.setClassName(Button.class.getName());
+    @Override // lmc
+    public final CharSequence a0() {
+        return wi6.M0(2131742550, null);
+    }
+
+    @Override // lmc
+    public final void b0(ykc ykcVar, View view) {
+        int i = ykcVar.d;
+        byte b = 1;
+        if (i == 1) {
+            c F = c.F(this.currentAccount);
+            if (!F.f()) {
+                l0(getParentActivity(), getResourceProvider(), new c7d(this, (byte) 0));
+                return;
+            }
+            b7d b7dVar = new b7d();
+            b7dVar.s = F.G();
+            presentFragment(b7dVar);
             return;
         }
-        accessibilityNodeInfo.setClassName(ToggleButton.class.getName());
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.T);
-    }
-
-    public void setCheckable(boolean z) {
-        this.S = z;
-    }
-
-    public void setCrossOffset(float f) {
-        this.Q = f;
-    }
-
-    public void setDrawBackground(boolean z) {
-        this.b = z;
-    }
-
-    public void setDrawRipple(boolean z) {
-        this.c = z;
-    }
-
-    public void setPressedBtn(boolean z) {
-        ValueAnimator valueAnimator = this.c0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        if (i == 3) {
+            c F2 = c.F(this.currentAccount);
+            de deVar = new de(3, null, getParentActivity());
+            deVar.r(500L);
+            n3d n3dVar = new n3d(this, deVar, F2);
+            c.V("emulate disable backup: when ready");
+            pi4 pi4Var = new pi4(F2, n3dVar, (byte) 20);
+            if (!F2.R() || F2.f == null) {
+                F2.y.add(new WeakReference(pi4Var));
+                return;
+            } else {
+                pi4Var.run();
+                return;
+            }
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d0, z ? 0.8f : 1.0f);
-        this.c0 = ofFloat;
-        ofFloat.addUpdateListener(new g7d(this, (byte) 1));
-        this.c0.setDuration(150L);
-        this.c0.start();
-    }
-
-    public void setTextSize(int i) {
-        for (int i2 = 0; i2 < 2; i2++) {
-            this.h[i2].setTextSize(1, i);
+        byte b2 = 2;
+        if (i == 2) {
+            c F3 = c.F(this.currentAccount);
+            c7d c7dVar = new c7d(this, b);
+            c.V("enable backup: when ready...");
+            F3.H0(new pi4(F3, c7dVar, (byte) 18));
+            return;
+        }
+        if (i != 4) {
+            if (ykcVar.J(f7d.class)) {
+                String charSequence = ykcVar.m.toString();
+                l0(getParentActivity(), getResourceProvider(), new pv0((Object) this, (Object) c.F(this.currentAccount), (Object) charSequence, (Object) new y95(this.currentAccount, getParentActivity(), charSequence), (byte) 25));
+                return;
+            }
+            return;
+        }
+        Activity parentActivity = getParentActivity();
+        String M0 = wi6.M0(2131742609, null);
+        String M02 = wi6.M0(2131742610, null);
+        boolean z = l21.a;
+        de f0 = dk.f0(parentActivity, M0, M02, null, wi6.M0(2131742612, null), new c7d(this, b2), getResourceProvider(), false);
+        TextView textView = (TextView) f0.d(-1);
+        if (textView != null) {
+            r1c.X(textView, p0c.k7, f0.j1);
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.R == drawable || super.verifyDrawable(drawable);
+    @Override // lmc
+    public final boolean c0(ykc ykcVar, View view) {
+        return false;
+    }
+
+    @Override // lmc, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.fragmentView = super.createView(context);
+        this.actionBar.setAdaptiveBackground(this.a);
+        this.a.z1();
+        this.a.setClipToPadding(false);
+        return this.fragmentView;
+    }
+
+    public final void d0() {
+        s4d.P0(this.currentAccount, getResourceProvider(), getParentActivity());
+    }
+
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        za zaVar;
+        if (i != xw7.h4 || (zaVar = this.a) == null) {
+            return;
+        }
+        zaVar.g3.O(true);
+    }
+
+    public final void e0(Boolean bool) {
+        c F = c.F(this.currentAccount);
+        if (bool.booleanValue()) {
+            boolean z = l21.a;
+        }
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, getResourceProvider(), getParentActivity());
+        alertDialog$Builder.a.S = wi6.M0(2131742480, null);
+        alertDialog$Builder.j(wi6.M0(2131742622, null), new ve8((Object) this, (Object) bool, (Object) F, (byte) 22));
+        alertDialog$Builder.g(wi6.M0(2131742562, null), new n2a(this, bool, (byte) 27));
+        alertDialog$Builder.o();
+    }
+
+    public final void f0(cqc cqcVar, y95 y95Var, j95 j95Var) {
+        if (j95Var == null) {
+            cqcVar.a("STORAGE_FAILED");
+            return;
+        }
+        cqcVar.a(null);
+        ArrayList g = j95Var.g();
+        Activity parentActivity = getParentActivity();
+        k0c k0cVar = this.resourceProvider;
+        boolean z = l21.a;
+        k0(parentActivity, g, k0cVar, new c5d(this, y95Var, (byte) 6));
+    }
+
+    public final void g0(cqc cqcVar, j95 j95Var, String str) {
+        if (str != null) {
+            cqcVar.a(str);
+        } else if (j95Var == null) {
+            cqcVar.a("WORDS_NULL");
+        } else {
+            cqcVar.a(null);
+            k0(getParentActivity(), j95Var.g(), this.resourceProvider, null);
+        }
+    }
+
+    public final void h0(cqc cqcVar) {
+        c.F(this.currentAccount).H(true, false, false, new ji7(this, cqcVar, (byte) 19));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        getNotificationCenter().b(this, xw7.h4);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        getNotificationCenter().n(this, xw7.h4);
+        this.f = true;
+        ArrayList arrayList = this.e;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((g95) obj).close();
+        }
+        arrayList.clear();
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onInsets(int i, int i2, int i3, int i4) {
+        this.a.setPadding(0, 0, 0, i4);
+        this.a.setClipToPadding(false);
     }
 }

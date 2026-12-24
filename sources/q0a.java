@@ -1,40 +1,21 @@
 // default package
 
-import android.text.Layout;
-import android.view.View;
+import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class q0a implements cv7 {
-    public final r0a a;
-    public final c1c b;
+public final /* synthetic */ class q0a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ NativeInstance b;
 
-    public q0a(r0a r0aVar, c1c c1cVar) {
-        this.a = r0aVar;
-        this.b = c1cVar;
+    public /* synthetic */ q0a(NativeInstance nativeInstance, byte b) {
+        this.a = b;
+        this.b = nativeInstance;
     }
 
-    @Override // cv7
-    public final Layout a() {
-        b1c b1cVar = this.b.b;
-        if (b1cVar == null) {
-            return null;
-        }
-        return b1cVar.a();
-    }
-
-    @Override // cv7
-    public final boolean e() {
-        return this.a.Q;
-    }
-
-    @Override // cv7
-    public final View f() {
-        return null;
-    }
-
-    @Override // cv7
-    public final String g() {
-        return this.a.P;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.stopGroup();
     }
 }

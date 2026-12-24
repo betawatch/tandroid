@@ -1,27 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ra1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nb1 b;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ra1(nb1 nb1Var, byte b) {
-        this.a = b;
-        this.b = nb1Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ra1 extends xkc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        xkc.h(new ra1());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nb1 nb1Var = this.b;
-        switch (b) {
-            case 0:
-                nb1Var.s0(false);
-                break;
-            default:
-                nb1Var.j0();
-                break;
-        }
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        sa1 sa1Var = (sa1) view;
+        TLRPC.Chat chat = (TLRPC.Chat) ykcVar.H;
+        View.OnClickListener onClickListener = ykcVar.E;
+        sa1Var.c = chat;
+        w69 w69Var = sa1Var.b;
+        w69Var.setTag(Long.valueOf(chat.id));
+        sa1Var.a.x(chat, null, null, (!bf2.T(chat) || chat.megagroup) ? chat.has_geo ? wi6.M0(2131748311, null) : !bf2.t0(chat) ? wi6.M0(2131748310, null).toLowerCase() : wi6.M0(2131748307, null).toLowerCase() : !bf2.t0(chat) ? wi6.M0(2131752290, null).toLowerCase() : wi6.M0(2131752279, null).toLowerCase(), false, false);
+        w69Var.setOnClickListener(onClickListener);
+    }
+
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new sa1(context);
     }
 }

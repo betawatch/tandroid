@@ -1,49 +1,53 @@
 // default package
 
-import android.view.View;
+import j$.util.Objects;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class bi1 extends ojf {
-    public ug7 a;
-    public int b = 0;
-    public boolean c = true;
-    public int d = 0;
-    public int e;
-    public final /* synthetic */ ci1 f;
+public final class bi1 extends na {
+    public final String c;
+    public final TL_stories.Boost d;
+    public TL_stories.PrepaidGiveaway e;
+    public boolean f;
+    public final int g;
 
-    public bi1(ci1 ci1Var) {
-        this.f = ci1Var;
+    public bi1(TL_stories.Boost boost, boolean z, int i) {
+        super(5, true);
+        this.d = boost;
+        this.f = z;
+        this.g = i;
     }
 
-    @Override // ojf
-    public final void a() {
-        ug7 ug7Var = this.a;
-        ci1 ci1Var = this.f;
-        if (ug7Var != null) {
-            int indexOf = ci1Var.t0.indexOf(ug7Var) + ci1Var.I.f;
-            if (indexOf >= 0) {
-                ci1Var.y.h1(indexOf, this.e, false);
-            }
-        } else {
-            ci1Var.y.h1(this.b, this.d, this.c);
+    public final boolean equals(Object obj) {
+        TL_stories.PrepaidGiveaway prepaidGiveaway;
+        boolean z = this.f;
+        if (this == obj) {
+            return true;
         }
-        this.a = null;
-        ci1Var.Z = true;
-        ci1Var.q1();
-        cm.f3(new rt0(this, (byte) 26));
-    }
-
-    @Override // ojf
-    public final void c() {
-        ci1 ci1Var = this.f;
-        ci1Var.O0 = ci1Var.getNotificationCenter().p(ci1.V0, ci1Var.O0, true);
-    }
-
-    @Override // ojf
-    public final void d(View view) {
-        if (view instanceof bf2) {
-            this.f.h.add((bf2) view);
+        if (obj == null || bi1.class != obj.getClass()) {
+            return false;
         }
+        bi1 bi1Var = (bi1) obj;
+        TL_stories.Boost boost = bi1Var.d;
+        boolean z2 = bi1Var.f;
+        TL_stories.PrepaidGiveaway prepaidGiveaway2 = this.e;
+        if (prepaidGiveaway2 != null && (prepaidGiveaway = bi1Var.e) != null) {
+            return prepaidGiveaway2.id == prepaidGiveaway.id && z == z2;
+        }
+        TL_stories.Boost boost2 = this.d;
+        if (boost2 == null || boost == null) {
+            return true;
+        }
+        return boost2.id.hashCode() == boost.id.hashCode() && z == z2 && this.g == bi1Var.g;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.c, this.d, this.e, Boolean.valueOf(this.f), Integer.valueOf(this.g));
+    }
+
+    public bi1(int i, String str) {
+        super(i, false);
+        this.c = str;
     }
 }

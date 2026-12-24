@@ -1,17 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class kqf {
-    public final boolean equals(Object obj) {
-        return obj == this || (obj instanceof kqf);
+public final class kqf implements cp9 {
+    public final Status a;
+    public final xnd b;
+
+    public kqf(Status status, xnd xndVar) {
+        this.a = status;
+        this.b = xndVar;
     }
 
-    public final int hashCode() {
-        return 1269983555;
-    }
-
-    public final String toString() {
-        return "MLKitLoggingOptions{libraryName=vision-common, enableFirelog=true, firelogEventType=1}";
+    @Override // cp9
+    public final Status a() {
+        return this.a;
     }
 }

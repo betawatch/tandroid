@@ -1,383 +1,535 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Bundle;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Typeface;
+import android.util.SparseArray;
+import j$.util.concurrent.ConcurrentHashMap;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.util.Collections;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PrivacySettingsActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hi7 implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class hi7 implements Runnable {
+    public final /* synthetic */ pk7 a;
+    public final /* synthetic */ TLRPC.TL_messages_dialogs b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ TLRPC.TL_messages_dialogs d;
+    public final /* synthetic */ byte e;
+    public final /* synthetic */ ArrayList f;
+    public final /* synthetic */ ArrayList h;
+    public final /* synthetic */ ArrayList n;
+    public final /* synthetic */ Runnable r;
 
-    public /* synthetic */ hi7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ hi7(pk7 pk7Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, ArrayList arrayList, TLRPC.TL_messages_dialogs tL_messages_dialogs2, int i, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, Runnable runnable) {
+        this.a = pk7Var;
+        this.b = tL_messages_dialogs;
+        this.c = arrayList;
+        this.d = tL_messages_dialogs2;
+        this.e = i;
+        this.f = arrayList2;
+        this.h = arrayList3;
+        this.n = arrayList4;
+        this.r = runnable;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:187:0x03d7, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x00b7, code lost:
     
-        if (android.text.TextUtils.isEmpty(r0.O1.y) != false) goto L171;
+        if (r10 != (-r5.id)) goto L38;
      */
-    @Override // yvc
+    /* JADX WARN: Code restructure failed: missing block: B:38:0x00d5, code lost:
+    
+        r6 = r22;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x00d3, code lost:
+    
+        if (r5.migrated_to != null) goto L38;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:103:0x01dc  */
+    /* JADX WARN: Removed duplicated region for block: B:106:0x0203  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00f4  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00fe  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(Object obj) {
-        float height;
-        ArrayList<TLRPC.Document> arrayList;
-        byte b = this.a;
-        int i = 2;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                ui7 ui7Var = (ui7) obj2;
-                Integer num = (Integer) obj;
-                ui7Var.getClass();
-                boolean z = num.intValue() - ui7Var.d.d > cm.M(20.0f);
-                ui7Var.e0 = z;
-                float f = ui7Var.f0;
-                if (z) {
-                    f = Math.min(f, (ui7Var.I.getHeight() - num.intValue()) - ui7Var.g0.getMeasuredHeight());
-                }
-                ui7Var.g0.animate().translationY(f - ui7Var.g0.getTop()).setDuration(250L).setInterpolator(kb.w).start();
+    public final void run() {
+        TLRPC.TL_messages_dialogs tL_messages_dialogs;
+        SparseArray sparseArray;
+        TLRPC.User user;
+        int i;
+        TLRPC.Chat chat;
+        Integer num;
+        Integer num2;
+        ArrayList arrayList;
+        TLRPC.Message message;
+        int i2;
+        ArrayList arrayList2;
+        int i3;
+        ArrayList arrayList3;
+        long E0;
+        final pk7 pk7Var = this.a;
+        ConcurrentHashMap concurrentHashMap = pk7Var.S;
+        ConcurrentHashMap concurrentHashMap2 = pk7Var.R;
+        final kp6 kp6Var = new kp6();
+        final kp6 kp6Var2 = new kp6();
+        kp6 kp6Var3 = new kp6();
+        kp6 kp6Var4 = new kp6();
+        Integer num3 = 0;
+        int i4 = 0;
+        while (true) {
+            tL_messages_dialogs = this.b;
+            if (i4 >= tL_messages_dialogs.users.size()) {
                 break;
-            case 1:
-                zu7 zu7Var = (zu7) obj2;
-                zu7Var.d2 = (String) obj;
-                zi7 zi7Var = zu7Var.n2;
-                cm.r(zi7Var);
-                cm.g3(zi7Var, 100L);
-                break;
-            case 2:
-                aw7 aw7Var = (aw7) obj2;
-                View view = (View) obj;
-                za zaVar = aw7Var.b;
-                if (view instanceof zv7) {
-                    zaVar.getClass();
-                    int U = RecyclerView.U(view);
-                    zqc G = zaVar.k3.G(U);
-                    if (G != null) {
-                        zv7 zv7Var = (zv7) view;
-                        zv7Var.setPosition(aw7Var.c(U));
-                        zv7Var.b(aw7Var.f == G.d, true);
-                        boolean contains = aw7Var.e.contains(Integer.valueOf(G.d));
-                        if (zv7Var.h != contains) {
-                            zv7Var.h = contains;
-                            zv7Var.invalidate();
-                        }
-                        view.setPressed(false);
-                        break;
+            }
+            TLRPC.User user2 = tL_messages_dialogs.users.get(i4);
+            kp6Var3.k(user2.id, user2);
+            i4++;
+        }
+        for (int i5 = 0; i5 < tL_messages_dialogs.chats.size(); i5++) {
+            TLRPC.Chat chat2 = tL_messages_dialogs.chats.get(i5);
+            kp6Var4.k(chat2.id, chat2);
+        }
+        ArrayList arrayList4 = this.c;
+        if (arrayList4 != null) {
+            sparseArray = new SparseArray();
+            int size = arrayList4.size();
+            for (int i6 = 0; i6 < size; i6++) {
+                TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) arrayList4.get(i6);
+                sparseArray.put(encryptedChat.id, encryptedChat);
+            }
+        } else {
+            sparseArray = null;
+        }
+        SparseArray sparseArray2 = sparseArray;
+        ArrayList arrayList5 = new ArrayList();
+        int i7 = 0;
+        while (i7 < tL_messages_dialogs.messages.size()) {
+            TLRPC.Message message2 = tL_messages_dialogs.messages.get(i7);
+            TLRPC.Peer peer = message2.peer_id;
+            Integer num4 = num3;
+            ArrayList arrayList6 = arrayList4;
+            long j = peer.channel_id;
+            if (j != 0) {
+                TLRPC.Chat chat3 = (TLRPC.Chat) kp6Var4.f(j);
+                if (chat3 == null || !chat3.left) {
+                    arrayList2 = arrayList5;
+                    i3 = i7;
+                } else {
+                    arrayList3 = arrayList5;
+                    i3 = i7;
+                    long j2 = pk7Var.u2;
+                    if (j2 != 0) {
+                        arrayList2 = arrayList3;
                     }
                 }
-                break;
-            case 3:
-                za zaVar2 = (za) obj2;
-                View view2 = (View) obj;
-                if (view2 instanceof zv7) {
-                    nsb nsbVar = (nsb) zaVar2.s3;
-                    nsbVar.b.getClass();
-                    ((zv7) view2).setPosition(nsbVar.c(RecyclerView.U(view2)));
-                    view2.setPressed(false);
-                    break;
+                arrayList3 = arrayList2;
+                fc7 fc7Var = new fc7(pk7Var.currentAccount, message2, kp6Var3, kp6Var4, false, false);
+                arrayList3.add(fc7Var);
+                E0 = fc7.E0(fc7Var.k);
+                if (kp6Var2.d(E0)) {
+                    ArrayList arrayList7 = new ArrayList(1);
+                    arrayList7.add(fc7Var);
+                    kp6Var2.k(E0, arrayList7);
+                } else {
+                    ((ArrayList) kp6Var2.f(E0)).add(fc7Var);
                 }
-                break;
-            case 4:
-                jy7 jy7Var = (jy7) obj2;
-                if (((Boolean) obj).booleanValue()) {
-                    jy7Var.x0();
-                    break;
+            } else {
+                arrayList2 = arrayList5;
+                i3 = i7;
+                long j3 = peer.chat_id;
+                if (j3 != 0) {
+                    TLRPC.Chat chat4 = (TLRPC.Chat) kp6Var4.f(j3);
+                    if (chat4 != null) {
+                    }
                 }
-                break;
-            case 5:
-                ((View) obj2).invalidate();
-                break;
-            case 6:
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    r78.s(2131749500, tL_starGiftUnique);
-                    break;
+                arrayList3 = arrayList2;
+                fc7 fc7Var2 = new fc7(pk7Var.currentAccount, message2, kp6Var3, kp6Var4, false, false);
+                arrayList3.add(fc7Var2);
+                E0 = fc7.E0(fc7Var2.k);
+                if (kp6Var2.d(E0)) {
                 }
-                break;
-            case 7:
-                ((f71) obj2).setLoading(((Boolean) obj).booleanValue());
-                break;
-            case 8:
-                vsb vsbVar = (vsb) ((ic8) obj2);
-                qtb qtbVar = vsbVar.i2;
-                qtbVar.b1.p((ug7) obj);
-                aqb aqbVar = qtbVar.O1;
-                if (aqbVar != null && qtbVar.S1 != 1) {
-                    boolean isEmpty = TextUtils.isEmpty(aqbVar.y);
-                    boolean z2 = !isEmpty;
-                    ((zu8) qtbVar.n1.c).a(!qtbVar.b1.j(), false);
-                    qtbVar.n1.setVisibility(0);
-                    qtbVar.n1.animate().alpha(isEmpty ? 0.0f : 1.0f).withEndAction(new lb8((byte) 18, (Object) vsbVar, z2)).start();
+            }
+            i7 = i3 + 1;
+            arrayList5 = arrayList3;
+            num3 = num4;
+            arrayList4 = arrayList6;
+        }
+        Integer num5 = num3;
+        final ArrayList arrayList8 = arrayList4;
+        for (int i8 = 0; i8 < tL_messages_dialogs.dialogs.size(); i8 = i + 1) {
+            TLRPC.Dialog dialog = tL_messages_dialogs.dialogs.get(i8);
+            qi3.w(dialog);
+            long j4 = dialog.id;
+            if (j4 == 0 || (qi3.B(j4) && sparseArray2 != null && sparseArray2.get((int) (dialog.id & 4294967295L)) == null)) {
+                i = i8;
+            } else {
+                long j5 = pk7Var.u2;
+                if (j5 != 0) {
+                    i = i8;
+                    if (j5 == dialog.id) {
+                        pk7Var.s2 = dialog;
+                    }
+                } else {
+                    i = i8;
                 }
-                if (qtbVar.E0.i()) {
-                    ArrayList arrayList2 = qtbVar.E0.h;
-                    int size = arrayList2.size();
-                    while (true) {
-                        if (r8 < size) {
-                            Object obj3 = arrayList2.get(r8);
-                            r8++;
-                            aqb aqbVar2 = ((yo2) obj3).n;
-                            if (aqbVar2 != null && aqbVar2.K) {
-                                break;
+                if (dialog.last_message_date == 0 && (arrayList = (ArrayList) kp6Var2.f(dialog.id)) != null) {
+                    int i9 = TLObject.FLAG_31;
+                    for (int i10 = 0; i10 < arrayList.size(); i10++) {
+                        fc7 fc7Var3 = (fc7) arrayList.get(i10);
+                        if (fc7Var3 != null && (message = fc7Var3.k) != null && i9 < (i2 = message.date)) {
+                            i9 = i2;
+                        }
+                    }
+                    if (i9 > Integer.MIN_VALUE) {
+                        dialog.last_message_date = i9;
+                    }
+                }
+                boolean x = qi3.x(dialog);
+                long j6 = dialog.id;
+                if (x) {
+                    TLRPC.Chat chat5 = (TLRPC.Chat) kp6Var4.f(-j6);
+                    if (chat5 != null && chat5.left) {
+                        long j7 = pk7Var.u2;
+                        if (j7 != 0) {
+                            if (j7 != dialog.id) {
                             }
                         }
                     }
-                }
-                i = -1;
-                qtbVar.l0(i, true, true);
-                break;
-            case 9:
-                me8 me8Var = (me8) obj2;
-                Integer num2 = (Integer) obj;
-                FrameLayout frameLayout = me8Var.h;
-                if (me8Var.getContext() != null) {
-                    r8 = me8Var.getContext().getResources().getConfiguration().orientation == 2 ? 1 : 0;
-                    int intValue = num2.intValue() - cm.n;
-                    if (hwa.q == 1) {
-                        ViewPropertyAnimator animate = frameLayout.animate();
-                        if (intValue <= cm.M(20.0f)) {
-                            height = 0.0f;
-                        } else {
-                            height = (((me8Var.getHeight() - intValue) / 2.0f) - (frameLayout.getHeight() / (r8 != 0 ? 1.0f : 2.0f))) - frameLayout.getTop();
-                        }
-                        ViewPropertyAnimator duration = animate.translationY(height).setDuration(320L);
-                        i83 i83Var = i83.h;
-                        duration.setInterpolator(i83Var).start();
-                        me8Var.Q.animate().alpha(intValue > cm.M(20.0f) ? 0.0f : 1.0f).setDuration(320L).setInterpolator(i83Var);
-                        break;
+                    pk7Var.R0.put(-dialog.id, dialog.pts);
+                    kp6Var.k(dialog.id, dialog);
+                    num = (Integer) concurrentHashMap2.get(Long.valueOf(dialog.id));
+                    if (num == null) {
+                        num = num5;
                     }
+                    concurrentHashMap2.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(num.intValue(), dialog.read_inbox_max_id)));
+                    num2 = (Integer) concurrentHashMap.get(Long.valueOf(dialog.id));
+                    if (num2 == null) {
+                        num2 = num5;
+                    }
+                    concurrentHashMap.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(num2.intValue(), dialog.read_outbox_max_id)));
+                } else {
+                    if (j6 < 0 && (chat = (TLRPC.Chat) kp6Var4.f(-j6)) != null && chat.migrated_to != null) {
+                    }
+                    kp6Var.k(dialog.id, dialog);
+                    num = (Integer) concurrentHashMap2.get(Long.valueOf(dialog.id));
+                    if (num == null) {
+                    }
+                    concurrentHashMap2.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(num.intValue(), dialog.read_inbox_max_id)));
+                    num2 = (Integer) concurrentHashMap.get(Long.valueOf(dialog.id));
+                    if (num2 == null) {
+                    }
+                    concurrentHashMap.put(Long.valueOf(dialog.id), Integer.valueOf(Math.max(num2.intValue(), dialog.read_outbox_max_id)));
                 }
-                break;
-            case 10:
-                jj8 jj8Var = (jj8) obj2;
-                View view3 = (View) obj;
-                qj8 qj8Var = jj8Var.t0;
-                if (!(view3 instanceof mj8)) {
-                    if (!(view3 instanceof b3c)) {
-                        if (!(view3 instanceof ij8)) {
-                            if (!(view3 instanceof qq5)) {
-                                if (!(view3 instanceof xi8)) {
-                                    if (!(view3 instanceof pj8)) {
-                                        if (view3 instanceof hj8) {
-                                            ((hj8) view3).updateColors();
-                                            break;
-                                        }
-                                    } else {
-                                        jj8Var.l((pj8) view3);
-                                        break;
-                                    }
-                                } else {
-                                    ((xi8) view3).d.invalidate();
-                                    break;
+            }
+        }
+        final TLRPC.TL_messages_dialogs tL_messages_dialogs2 = this.d;
+        if (tL_messages_dialogs2 != null && !tL_messages_dialogs2.dialogs.isEmpty()) {
+            fu5.T(tL_messages_dialogs2.messages);
+            for (int i11 = 0; i11 < tL_messages_dialogs2.messages.size(); i11++) {
+                TLRPC.Message message3 = tL_messages_dialogs2.messages.get(i11);
+                TLRPC.MessageAction messageAction = message3.action;
+                if ((messageAction instanceof TLRPC.TL_messageActionChatDeleteUser) && (user = (TLRPC.User) kp6Var3.f(messageAction.user_id)) != null && user.bot) {
+                    message3.reply_markup = new TLRPC.TL_replyKeyboardHide();
+                    message3.flags |= 64;
+                }
+                TLRPC.MessageAction messageAction2 = message3.action;
+                if ((messageAction2 instanceof TLRPC.TL_messageActionChatMigrateTo) || (messageAction2 instanceof TLRPC.TL_messageActionChannelCreate)) {
+                    message3.unread = false;
+                    message3.media_unread = false;
+                } else {
+                    ConcurrentHashMap concurrentHashMap3 = message3.out ? concurrentHashMap : concurrentHashMap2;
+                    Integer num6 = (Integer) concurrentHashMap3.get(Long.valueOf(message3.dialog_id));
+                    if (num6 == null) {
+                        num6 = Integer.valueOf(pk7Var.getMessagesStorage().U(message3.dialog_id, message3.out));
+                        concurrentHashMap3.put(Long.valueOf(message3.dialog_id), num6);
+                    }
+                    message3.unread = num6.intValue() < message3.id;
+                }
+            }
+            pk7Var.getMessagesStorage().h1(tL_messages_dialogs2, 0);
+        }
+        final byte b = this.e;
+        final ArrayList arrayList9 = this.f;
+        final ArrayList arrayList10 = this.h;
+        final ArrayList arrayList11 = this.n;
+        final Runnable runnable = this.r;
+        bm.g3(new Runnable() { // from class: si7
+            /* JADX WARN: Multi-variable type inference failed */
+            /* JADX WARN: Type inference failed for: r2v1 */
+            /* JADX WARN: Type inference failed for: r2v4 */
+            @Override // java.lang.Runnable
+            public final void run() {
+                pk7 pk7Var2;
+                byte b2;
+                int i12;
+                TLRPC.TL_messages_dialogs tL_messages_dialogs3;
+                byte b3;
+                pk7 pk7Var3;
+                int i13;
+                pk7 pk7Var4;
+                si7 si7Var = this;
+                pk7 pk7Var5 = pk7.this;
+                ArrayList arrayList12 = pk7Var5.y;
+                aic aicVar = pk7Var5.l4;
+                SparseArray sparseArray3 = pk7Var5.L0;
+                kp6 kp6Var5 = pk7Var5.U;
+                kp6 kp6Var6 = pk7Var5.V;
+                SparseArray sparseArray4 = pk7Var5.X;
+                kp6 kp6Var7 = pk7Var5.T;
+                byte b4 = b;
+                boolean z = true;
+                if (b4 != 2) {
+                    pk7Var5.I0 = arrayList9;
+                    sparseArray3.clear();
+                    int size2 = pk7Var5.I0.size();
+                    for (int i14 = 0; i14 < size2; i14++) {
+                        vj7 vj7Var = (vj7) pk7Var5.I0.get(i14);
+                        sparseArray3.put(vj7Var.a, vj7Var);
+                    }
+                    Iterator it = pk7Var5.q4.iterator();
+                    boolean z2 = false;
+                    while (it.hasNext()) {
+                        int intValue = ((Integer) it.next()).intValue();
+                        if (intValue != 0 && sparseArray3.get(intValue) == null) {
+                            it.remove();
+                            z2 = true;
+                        }
+                    }
+                    if (z2) {
+                        pk7Var5.N4();
+                    }
+                    Collections.sort(pk7Var5.I0, new ig6((byte) 22));
+                    pk7Var5.m4(arrayList10, true);
+                    pk7Var5.f4(arrayList11, true);
+                    pk7Var5.N0 = true;
+                    pk7Var5.getNotificationCenter().k(xw7.P2, new Object[0]);
+                    if (b4 == 0) {
+                        pk7Var5.m3(false, null);
+                    }
+                    TLRPC.TL_messages_dialogs tL_messages_dialogs4 = tL_messages_dialogs2;
+                    if (tL_messages_dialogs4 != null && !tL_messages_dialogs4.dialogs.isEmpty()) {
+                        pk7Var5.n(tL_messages_dialogs4.dialogs);
+                    }
+                    ArrayList arrayList13 = arrayList8;
+                    if (arrayList13 != null) {
+                        int i15 = 0;
+                        while (i15 < arrayList13.size()) {
+                            TLRPC.EncryptedChat encryptedChat2 = (TLRPC.EncryptedChat) arrayList13.get(i15);
+                            if (encryptedChat2 instanceof TLRPC.TL_encryptedChat) {
+                                int i16 = encryptedChat2.layer;
+                                Typeface typeface = bm.a;
+                                if ((i16 & 65535) < 151) {
+                                    pk7Var5.getSecretChatHelper().w(encryptedChat2, null);
                                 }
-                            } else {
-                                view3.setBackgroundColor(qj8Var.getThemedColor(j6c.X5));
-                                break;
+                                z = true;
                             }
-                        } else {
-                            view3.setBackgroundColor(qj8Var.getThemedColor(j6c.X5));
-                            ((ij8) view3).updateColors();
+                            pk7Var5.i4(encryptedChat2, z);
+                            i15++;
+                            z = true;
+                        }
+                    }
+                    int i17 = 0;
+                    while (true) {
+                        kp6 kp6Var8 = kp6Var;
+                        if (i17 >= kp6Var8.m()) {
                             break;
                         }
-                    } else {
-                        view3.setBackgroundColor(qj8Var.getThemedColor(j6c.X5));
-                        ((b3c) view3).updateColors();
-                        break;
+                        long j8 = kp6Var8.j(i17);
+                        TLRPC.Dialog dialog2 = (TLRPC.Dialog) kp6Var8.n(i17);
+                        TLRPC.Dialog dialog3 = (TLRPC.Dialog) kp6Var7.f(j8);
+                        if (tL_messages_dialogs4 == null || !tL_messages_dialogs4.dialogs.contains(dialog2)) {
+                            tL_messages_dialogs3 = tL_messages_dialogs4;
+                            b3 = b4;
+                        } else {
+                            tL_messages_dialogs3 = tL_messages_dialogs4;
+                            b3 = b4;
+                            pk7Var5.getMediaDataController().D1(dialog2.id, 0L, dialog2.draft);
+                            if (dialog2.draft instanceof TLRPC.TL_draftMessage) {
+                                pk7Var5.getMediaDataController().W1(dialog2.id, 0L, dialog2.draft, null, false);
+                            }
+                            if (dialog3 != null) {
+                                dialog3.notify_settings = dialog2.notify_settings;
+                            }
+                        }
+                        ArrayList arrayList14 = (ArrayList) kp6Var2.f(dialog2.id);
+                        if (dialog3 == null) {
+                            kp6Var7.k(j8, dialog2);
+                            kp6Var5.k(j8, arrayList14);
+                            if (arrayList14 != null) {
+                                for (int i18 = 0; i18 < arrayList14.size(); i18++) {
+                                    fc7 fc7Var4 = (fc7) arrayList14.get(i18);
+                                    if (fc7Var4 != null && fc7Var4.k.peer_id.channel_id == 0) {
+                                        sparseArray4.put(fc7Var4.i1(), fc7Var4);
+                                        long j9 = fc7Var4.k.random_id;
+                                        if (j9 != 0) {
+                                            kp6Var6.k(j9, fc7Var4);
+                                        }
+                                    }
+                                }
+                            }
+                            aicVar.d(j8);
+                            pk7Var3 = pk7Var5;
+                            i13 = i17;
+                        } else {
+                            dialog3.pinned = dialog2.pinned;
+                            dialog3.pinnedNum = dialog2.pinnedNum;
+                            ArrayList arrayList15 = (ArrayList) kp6Var5.f(j8);
+                            int i19 = 0;
+                            while (arrayList15 != null) {
+                                i13 = i17;
+                                if (i19 < arrayList15.size()) {
+                                    if (arrayList15.get(i19) == null || !((fc7) arrayList15.get(i19)).Z) {
+                                        i19++;
+                                        i17 = i13;
+                                    }
+                                } else if (dialog3.top_message <= 0) {
+                                    kp6Var7.k(j8, dialog2);
+                                    kp6Var5.k(j8, arrayList14);
+                                    int i20 = 0;
+                                    while (i20 < arrayList15.size()) {
+                                        fc7 fc7Var5 = (fc7) arrayList15.get(i20);
+                                        if (fc7Var5 == null) {
+                                            pk7Var4 = pk7Var5;
+                                        } else {
+                                            pk7Var4 = pk7Var5;
+                                            if (fc7Var5.k.peer_id.channel_id == 0) {
+                                                sparseArray4.remove(fc7Var5.i1());
+                                            }
+                                            long j10 = fc7Var5.k.random_id;
+                                            if (j10 != 0) {
+                                                kp6Var6.l(j10);
+                                            }
+                                        }
+                                        i20++;
+                                        pk7Var5 = pk7Var4;
+                                    }
+                                    pk7Var3 = pk7Var5;
+                                    if (arrayList14 != null) {
+                                        for (int i21 = 0; i21 < arrayList14.size(); i21++) {
+                                            fc7 fc7Var6 = (fc7) arrayList14.get(i21);
+                                            if (fc7Var6 != null && fc7Var6.k.peer_id.channel_id == 0) {
+                                                int i22 = 0;
+                                                while (true) {
+                                                    if (i22 >= arrayList15.size()) {
+                                                        break;
+                                                    }
+                                                    fc7 fc7Var7 = (fc7) arrayList15.get(i22);
+                                                    if (fc7Var7 != null && fc7Var7.i1() == fc7Var6.i1()) {
+                                                        fc7Var6.Z = fc7Var7.Z;
+                                                        break;
+                                                    }
+                                                    i22++;
+                                                }
+                                                sparseArray4.put(fc7Var6.i1(), fc7Var6);
+                                                long j11 = fc7Var6.k.random_id;
+                                                if (j11 != 0) {
+                                                    kp6Var6.k(j11, fc7Var6);
+                                                }
+                                            }
+                                        }
+                                    }
+                                    aicVar.d(j8);
+                                }
+                                pk7Var3 = pk7Var5;
+                                break;
+                            }
+                            pk7Var3 = pk7Var5;
+                            i13 = i17;
+                            if (dialog2.top_message < dialog3.top_message) {
+                                if ((arrayList15 == null) == (arrayList14 == null)) {
+                                    if (arrayList15 != null) {
+                                        if (arrayList14 != null) {
+                                            if (arrayList15.size() == arrayList14.size()) {
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            kp6Var7.k(j8, dialog2);
+                            kp6Var5.k(j8, arrayList14);
+                            if (arrayList15 != null) {
+                                for (int i23 = 0; i23 < arrayList15.size(); i23++) {
+                                    fc7 fc7Var8 = (fc7) arrayList15.get(i23);
+                                    if (fc7Var8 != null) {
+                                        if (fc7Var8.k.peer_id.channel_id == 0) {
+                                            sparseArray4.remove(fc7Var8.i1());
+                                        }
+                                        long j12 = fc7Var8.k.random_id;
+                                        if (j12 != 0) {
+                                            kp6Var6.l(j12);
+                                        }
+                                    }
+                                }
+                            }
+                            if (arrayList14 != null) {
+                                for (int i24 = 0; i24 < arrayList14.size(); i24++) {
+                                    fc7 fc7Var9 = (fc7) arrayList14.get(i24);
+                                    if (fc7Var9 != null && fc7Var9.k.peer_id.channel_id == 0) {
+                                        int i25 = 0;
+                                        while (true) {
+                                            if (arrayList15 == null || i25 >= arrayList15.size()) {
+                                                break;
+                                            }
+                                            fc7 fc7Var10 = (fc7) arrayList15.get(i25);
+                                            if (fc7Var10 != null && fc7Var10.i1() == fc7Var9.i1()) {
+                                                fc7Var9.Z = fc7Var10.Z;
+                                                break;
+                                            }
+                                            i25++;
+                                        }
+                                        sparseArray4.put(fc7Var9.i1(), fc7Var9);
+                                        long j13 = fc7Var9.k.random_id;
+                                        if (j13 != 0) {
+                                            kp6Var6.k(j13, fc7Var9);
+                                        }
+                                    }
+                                }
+                            }
+                            aicVar.d(j8);
+                        }
+                        i17 = i13 + 1;
+                        si7Var = this;
+                        pk7Var5 = pk7Var3;
+                        tL_messages_dialogs4 = tL_messages_dialogs3;
+                        b4 = b3;
                     }
+                    pk7 pk7Var6 = pk7Var5;
+                    b2 = b4;
+                    arrayList12.clear();
+                    int m = kp6Var7.m();
+                    int i26 = 0;
+                    while (i26 < m) {
+                        TLRPC.Dialog dialog4 = (TLRPC.Dialog) kp6Var7.n(i26);
+                        pk7 pk7Var7 = pk7Var6;
+                        if (pk7Var7.w0.h(dialog4.id) < 0) {
+                            arrayList12.add(dialog4);
+                        }
+                        i26++;
+                        pk7Var6 = pk7Var7;
+                    }
+                    pk7Var2 = pk7Var6;
+                    pk7Var2.k5(null);
+                    i12 = 0;
+                    pk7Var2.getNotificationCenter().k(xw7.r, new Object[0]);
                 } else {
-                    view3.setBackgroundColor(qj8Var.getThemedColor(j6c.X5));
-                    ((mj8) view3).updateColors();
-                    break;
+                    pk7Var2 = pk7Var5;
+                    b2 = b4;
+                    i12 = 0;
                 }
-                break;
-            case 11:
-                ((ej8) obj2).c((Canvas) obj);
-                break;
-            case 12:
-                ((hj8) obj2).c.d();
-                break;
-            case 13:
-                kub kubVar = (kub) obj2;
-                kubVar.n1 = false;
-                kubVar.U();
-                break;
-            case 14:
-                an8 an8Var = (an8) obj2;
-                an8Var.D1.b(an8Var.G1, true, 0, ((Long) obj).longValue());
-                an8Var.dismiss();
-                break;
-            case 15:
-                lw8 lw8Var = (lw8) obj2;
-                nw8 nw8Var = (nw8) obj;
-                lw8Var.h = nw8Var;
-                lw8Var.c.a(nw8Var, true);
-                cm.g3(new pr8(lw8Var, (byte) 14), 200L);
-                break;
-            case 16:
-                ((jt1) obj2).E(((Integer) obj).intValue());
-                break;
-            case 17:
-                wy8 wy8Var = (wy8) obj2;
-                wy8Var.r = ((Integer) obj).intValue();
-                View I1 = wy8Var.d.I1(4);
-                if (I1 instanceof r3c) {
-                    r3c r3cVar = (r3c) I1;
-                    if (r3cVar.getFixedSize() <= 0 && wy8Var.r > 0) {
-                        r3cVar.setText(wy8Var.h0());
-                        wy8Var.g0(true);
-                        break;
-                    }
+                if (b2 != 0) {
+                    pk7Var2.getUserConfig().Q = true;
+                    pk7Var2.getUserConfig().u(i12);
+                    pk7Var2.getNotificationCenter().k(xw7.S2, new Object[i12]);
                 }
-                wy8Var.d.k3.O(true);
-                wy8Var.g0(true);
-                break;
-            case 18:
-                zpb zpbVar = (zpb) obj;
-                xxc xxcVar = ((f29) obj2).n;
-                if (xxcVar != null) {
-                    xxcVar.setHDRInfo(zpbVar);
-                    break;
+                pk7Var2.s3();
+                Runnable runnable2 = runnable;
+                if (runnable2 != null) {
+                    runnable2.run();
                 }
-                break;
-            case 19:
-                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) obj2;
-                ArrayList arrayList3 = privacySettingsActivity.T;
-                arrayList3.clear();
-                arrayList3.addAll((ArrayList) obj);
-                privacySettingsActivity.N0(true);
-                break;
-            case 20:
-                mi6[] mi6VarArr = (mi6[]) obj2;
-                Boolean bool = (Boolean) obj;
-                RectF rectF = ProfileActivity.v7;
-                ViewPropertyAnimator scaleY = mi6VarArr[0].animate().alpha(bool.booleanValue() ? 0.0f : 1.0f).scaleX(bool.booleanValue() ? 0.8f : 1.0f).scaleY(bool.booleanValue() ? 0.8f : 1.0f);
-                i83 i83Var2 = i83.h;
-                wz8.u(scaleY, i83Var2, 600L);
-                mi6VarArr[1].animate().alpha(bool.booleanValue() ? 1.0f : 0.0f).scaleX(!bool.booleanValue() ? 0.8f : 1.0f).scaleY(bool.booleanValue() ? 1.0f : 0.8f).setInterpolator(i83Var2).setDuration(600L).start();
-                break;
-            case 21:
-                df9 df9Var = (df9) obj2;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
-                if (df9Var.H == null) {
-                    if (tL_messages_stickerSet == null || tL_messages_stickerSet.documents == null) {
-                        df9Var.J = true;
-                    } else {
-                        df9Var.H = tL_messages_stickerSet;
-                    }
-                    df9Var.e();
-                    break;
-                }
-                break;
-            case 22:
-                xf9 xf9Var = (xf9) obj2;
-                TLRPC.TL_exportedContactToken tL_exportedContactToken = (TLRPC.TL_exportedContactToken) obj;
-                hg9 hg9Var = xf9Var.b;
-                if (!xf9Var.I && tL_exportedContactToken != null) {
-                    xf9Var.r = tL_exportedContactToken;
-                    xf9Var.s = 0L;
-                    String str = tL_exportedContactToken.url;
-                    String str2 = xf9Var.c.b;
-                    if (!TextUtils.equals(hg9Var.f, str2) || hg9Var.h) {
-                        hg9Var.f = str2;
-                        hg9Var.h = false;
-                        hg9Var.L5 = null;
-                        hg9Var.M5 = 0;
-                    }
-                    if (!TextUtils.equals(hg9Var.d, str)) {
-                        hg9Var.d = str;
-                        Utilities.e.b(new ks3(str, new zf9(hg9Var, str, (byte) 0)));
-                    }
-                    hg9Var.setLinkExpires(tL_exportedContactToken.expires);
-                    break;
-                }
-                break;
-            case 23:
-                hg9 hg9Var2 = (hg9) obj2;
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) obj;
-                if (tL_messages_stickerSet2 != null && (arrayList = tL_messages_stickerSet2.documents) != null && !arrayList.isEmpty()) {
-                    hg9Var2.t8 = tL_messages_stickerSet2.documents.get(0);
-                }
-                hg9Var2.invalidate();
-                break;
-            case 24:
-                xg9 xg9Var = (xg9) obj2;
-                xg9Var.getClass();
-                Bundle bundle = new Bundle();
-                bundle.putInt("chatMode", 5);
-                bundle.putLong("user_id", xg9Var.getUserConfig().e());
-                bundle.putString("quick_reply", (String) obj);
-                zw1 zw1Var = new zw1(bundle);
-                zw1Var.ia = true;
-                xg9Var.presentFragment(zw1Var);
-                break;
-            case 25:
-                cm.w1((u62) obj2);
-                cm.g3((Runnable) obj, 80L);
-                break;
-            case 26:
-                ih9 ih9Var = (ih9) obj2;
-                Bitmap bitmap = (Bitmap) obj;
-                Matrix matrix = ih9Var.O;
-                if (!ih9Var.X) {
-                    ih9Var.M = bitmap;
-                    Bitmap bitmap2 = ih9Var.M;
-                    Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                    ih9Var.N = new BitmapShader(bitmap2, tileMode, tileMode);
-                    Paint paint = new Paint(2);
-                    ih9Var.P = paint;
-                    paint.setShader(ih9Var.N);
-                    ColorMatrix colorMatrix = new ColorMatrix();
-                    cm.i(colorMatrix, j6c.I.o() ? 0.08f : 1.25f);
-                    cm.h(colorMatrix, j6c.I.o() ? 0.02f : -0.15f);
-                    ih9Var.P.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                    matrix.reset();
-                    matrix.setScale(15.0f, 15.0f);
-                    ih9Var.N.setLocalMatrix(matrix);
-                    break;
-                } else {
-                    ih9Var.M.recycle();
-                    break;
-                }
-            case 27:
-                il9 il9Var = (il9) obj2;
-                il9Var.U1.setLoading(false);
-                xo0.j(il9Var.getContext(), (TLRPC.TL_error) obj);
-                break;
-            case 28:
-                ((Boolean) obj).getClass();
-                dt9 dt9Var = ((gt9) obj2).d;
-                if (dt9Var != null) {
-                    dt9Var.run();
-                    break;
-                }
-                break;
-            default:
-                ((tw9) obj2).T.X1((TL_iv.RichMessage) obj);
-                break;
-        }
+            }
+        });
     }
 }

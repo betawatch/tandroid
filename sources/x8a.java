@@ -1,53 +1,84 @@
 // default package
 
-import java.util.Map;
+import android.app.Activity;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class x8a implements Map.Entry {
-    public final Object a;
-    public final Object b;
-    public x8a c;
-    public x8a d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class x8a extends FrameLayout {
+    public static final /* synthetic */ int E = 0;
+    public final Paint a;
+    public final Paint b;
+    public final RectF c;
+    public final v5c d;
+    public boolean e;
+    public long f;
+    public long h;
+    public final cd9 n;
+    public final TextPaint r;
+    public StaticLayout s;
+    public float w;
+    public float x;
+    public final /* synthetic */ SecretMediaViewer y;
 
-    public x8a(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x8a(SecretMediaViewer secretMediaViewer, Activity activity) {
+        super(activity);
+        this.y = secretMediaViewer;
+        this.c = new RectF();
+        this.d = new v5c();
+        this.r = new TextPaint(1);
+        setWillNotDraw(false);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeWidth(bm.M(1.5f));
+        paint.setColor(-1644826);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint paint2 = new Paint(1);
+        this.a = paint2;
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setColor(-1644826);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        new Paint(1).setColor(2130706432);
+        cd9 cd9Var = new cd9(R.raw.fire_on, bm.M(16.0f), bm.M(16.0f));
+        this.n = cd9Var;
+        cd9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        cd9Var.N(this);
+        cd9Var.start();
     }
 
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof x8a)) {
-            return false;
-        }
-        x8a x8aVar = (x8a) obj;
-        return this.a.equals(x8aVar.a) && this.b.equals(x8aVar.b);
+    /*  JADX ERROR: NullPointerException in pass: LoopRegionVisitor
+        java.lang.NullPointerException
+        */
+    @Override // android.view.View
+    public final void onDraw(android.graphics.Canvas r15) {
+        /*
+            Method dump skipped, instructions count: 213
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: x8a.onDraw(android.graphics.Canvas):void");
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        return this.a.hashCode() ^ this.b.hashCode();
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException("An entry modification is not supported");
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        float measuredWidth = getMeasuredWidth() - bm.M(35.0f);
+        float measuredHeight = getMeasuredHeight() / 2.0f;
+        float O = bm.O(10.5f);
+        this.c.set(measuredWidth - O, measuredHeight - O, measuredWidth + O, O + measuredHeight);
+        setPivotX(measuredWidth);
+        setPivotY(measuredHeight);
     }
 }

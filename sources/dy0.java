@@ -1,41 +1,78 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class dy0 extends d6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ty0 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class dy0 extends View {
+    public final Paint a;
+    public float b;
+    public int c;
+    public int d;
+    public final RectF e;
+    public final yvc f;
+    public final int h;
+    public int n;
+    public int r;
 
-    public /* synthetic */ dy0(ty0 ty0Var, byte b) {
-        this.a = b;
-        this.b = ty0Var;
+    public dy0(Context context, yvc yvcVar, int i) {
+        super(context);
+        this.a = new Paint(1);
+        this.e = new RectF();
+        this.n = -1;
+        this.r = -1;
+        this.f = yvcVar;
+        this.h = i;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        byte b = this.a;
-        ty0 ty0Var = this.b;
-        switch (b) {
-            case 0:
-                if (i != -1) {
-                    if (i == R.id.menu_collapse_bot) {
-                        ty0Var.C0 = true;
-                        ty0Var.m(true);
-                        break;
-                    }
-                } else if (!ty0Var.H.A()) {
-                    ty0Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (i == -1) {
-                    ty0Var.v();
-                    break;
-                }
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        RectF rectF;
+        bm.M(5.0f);
+        int i = this.n;
+        Paint paint = this.a;
+        if (i >= 0) {
+            paint.setColor((p0c.v0(null, i, false) & 16777215) | (-1275068416));
+        } else {
+            paint.setColor(p0c.B0().o() ? -11184811 : -4473925);
         }
+        this.d = this.f.getCurrentItem();
+        int i2 = 0;
+        while (true) {
+            int i3 = this.h;
+            rectF = this.e;
+            if (i2 >= i3) {
+                break;
+            }
+            if (i2 != this.d) {
+                rectF.set(bm.M(11.0f) * i2, 0.0f, bm.M(5.0f) + r5, bm.M(5.0f));
+                canvas.drawRoundRect(rectF, bm.M(2.5f), bm.M(2.5f), paint);
+            }
+            i2++;
+        }
+        int i4 = this.r;
+        if (i4 >= 0) {
+            paint.setColor(p0c.v0(null, i4, false));
+        } else {
+            paint.setColor(-14509328);
+        }
+        int M = bm.M(11.0f) * this.d;
+        if (this.b == 0.0f) {
+            rectF.set(M, 0.0f, bm.M(5.0f) + M, bm.M(5.0f));
+        } else if (this.c >= this.d) {
+            rectF.set(M, 0.0f, (bm.M(11.0f) * this.b) + bm.M(5.0f) + M, bm.M(5.0f));
+        } else {
+            rectF.set(j47.z(1.0f, this.b, bm.M(11.0f), M), 0.0f, bm.M(5.0f) + M, bm.M(5.0f));
+        }
+        canvas.drawRoundRect(rectF, bm.M(2.5f), bm.M(2.5f), paint);
+    }
+
+    public void setCurrentPage(int i) {
+        this.d = i;
+        invalidate();
     }
 }

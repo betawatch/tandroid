@@ -1,8 +1,8 @@
 package org.telegram.utils.twidget;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class q implements cmd, old {
+public final /* synthetic */ class q implements bfd, ned {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ int c;
@@ -13,12 +13,12 @@ public final /* synthetic */ class q implements cmd, old {
         this.c = i;
     }
 
-    @Override // old
+    @Override // ned
     public final void a(byte[] bArr) {
         ((WidgetEngineBackend) this.b).lambda$signal$3(this.c, bArr);
     }
 
-    @Override // cmd
+    @Override // bfd
     public final Object run() {
         byte b = this.a;
         int i = this.c;

@@ -1,277 +1,291 @@
 // default package
 
-import android.graphics.Matrix;
-import android.opengl.GLES20;
-import java.nio.ByteBuffer;
-import org.webrtc.GlUtil;
-import org.webrtc.Logging;
-import org.webrtc.RendererCommon;
-import org.webrtc.VideoFrame;
-import org.webrtc.YuvHelper;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.Build;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+import java.util.Arrays;
+import java.util.Random;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class k7d {
-    public static final float[] g = {0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f};
-    public int b;
-    public int c;
-    public VideoFrame e;
-    public final float[] a = new float[6];
-    public final j7d d = new j7d();
-    public final Matrix f = new Matrix();
+public final class k7d extends View {
+    public ValueAnimator E;
+    public final /* synthetic */ l7d F;
+    public final Paint a;
+    public final char[] b;
+    public final Random c;
+    public final int[] d;
+    public final float[] e;
+    public final float f;
+    public final float h;
+    public final float n;
+    public final float r;
+    public final Paint.FontMetrics s;
+    public String w;
+    public float x;
+    public boolean y;
 
-    public final void a(VideoFrame videoFrame, k5d k5dVar, Matrix matrix, int i, int i2, boolean z, boolean z2) {
-        int rotatedWidth;
-        int rotatedHeight;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k7d(l7d l7dVar, Context context) {
+        super(context);
+        this.F = l7dVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new char[1];
+        this.c = new Random();
+        this.d = new int[48];
+        this.e = new float[48];
+        paint.setTypeface(bm.r1("fonts/rmono.ttf"));
+        paint.setTextSize(bm.M(12.0f));
+        this.f = paint.measureText("U");
+        Paint.FontMetrics fontMetrics = paint.getFontMetrics();
+        this.s = fontMetrics;
+        float f = fontMetrics.top;
+        this.n = -f;
+        float f2 = fontMetrics.descent - fontMetrics.ascent;
+        this.h = f2;
+        this.r = (fontMetrics.bottom - f) + f2;
+        setImportantForAccessibility(1);
+        setContentDescription(wi6.M0(2131748448, null));
+    }
+
+    public final float a() {
+        String str = this.w;
+        int min = str != null ? Math.min(24, str.length()) : 24;
+        return this.f * (Math.max(0, (min - 1) / 4) + min);
+    }
+
+    public final int b() {
+        int max = Math.max(0, Math.min(24, this.w.length()) - 1);
+        return (((max / 4) + max) * 18) + 560;
+    }
+
+    public final void c(String str, boolean z) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        if (z || !TextUtils.equals(this.w, str)) {
+            ValueAnimator valueAnimator = this.E;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.E = null;
+            }
+            this.w = str;
+            this.x = 0.0f;
+            Arrays.fill(this.d, -1);
+            String str2 = this.w;
+            this.y = str2 != null;
+            if (str2 == null) {
+                str2 = wi6.M0(2131748448, null);
+            }
+            setContentDescription(str2);
+            requestLayout();
+            d();
+            invalidate();
+        }
+    }
+
+    public final void d() {
+        if (this.y && isAttachedToWindow() && isShown()) {
+            this.y = false;
+            int b = b();
+            if (Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
+                this.x = b;
+                invalidate();
+                return;
+            }
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, b);
+            this.E = ofFloat;
+            ofFloat.setDuration(b);
+            this.E.setInterpolator(new LinearInterpolator());
+            this.E.addUpdateListener(new wlb(this, (byte) 28));
+            this.E.start();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        d();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.E = null;
+        }
+        if (this.w != null && !this.y) {
+            this.x = b();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        float f;
+        float f2;
+        Paint paint;
+        int i2;
+        float f3;
+        float f4;
+        float f5;
         int i3;
+        float f6;
+        float cos;
+        float f7;
+        char charAt;
+        float[] fArr;
+        float f8;
         int i4;
         int i5;
-        int i6;
-        ByteBuffer byteBuffer;
-        ByteBuffer byteBuffer2;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        if (z) {
-            rotatedWidth = videoFrame.getRotatedHeight();
-            rotatedHeight = videoFrame.getRotatedWidth();
-        } else {
-            rotatedWidth = videoFrame.getRotatedWidth();
-            rotatedHeight = videoFrame.getRotatedHeight();
-        }
-        float[] fArr = g;
-        float[] fArr2 = this.a;
-        matrix.mapPoints(fArr2, fArr);
-        for (int i11 = 0; i11 < 3; i11++) {
-            int i12 = i11 << 1;
-            fArr2[i12] = fArr2[i12] * rotatedWidth;
-            int i13 = i12 + 1;
-            fArr2[i13] = fArr2[i13] * rotatedHeight;
-        }
-        this.b = (int) Math.round(Math.hypot(fArr2[2] - fArr2[0], fArr2[3] - fArr2[1]));
-        int round = (int) Math.round(Math.hypot(fArr2[4] - fArr2[0], fArr2[5] - fArr2[1]));
-        this.c = round;
-        if (this.b <= 0 || round <= 0) {
-            Logging.w("VoIPVideoFrameDrawer", "Illegal frame size: " + this.b + "x" + this.c);
-            return;
-        }
-        boolean z3 = videoFrame.getBuffer() instanceof VideoFrame.TextureBuffer;
-        Matrix matrix2 = this.f;
-        matrix2.reset();
-        matrix2.preTranslate(0.5f, 0.5f);
-        if (!z3) {
-            matrix2.preScale(1.0f, -1.0f);
-        }
-        matrix2.preRotate(videoFrame.getRotation());
-        matrix2.preTranslate(-0.5f, -0.5f);
-        matrix2.preConcat(matrix);
-        if (z3) {
-            this.e = null;
-            VideoFrame.TextureBuffer textureBuffer = (VideoFrame.TextureBuffer) videoFrame.getBuffer();
-            int rotatedWidth2 = videoFrame.getRotatedWidth();
-            int rotatedHeight2 = videoFrame.getRotatedHeight();
-            Matrix matrix3 = new Matrix(textureBuffer.getTransformMatrix());
-            matrix3.preConcat(matrix2);
-            float[] convertMatrixFromAndroidGraphicsMatrix = RendererCommon.convertMatrixFromAndroidGraphicsMatrix(matrix3);
-            int i14 = i7d.a[textureBuffer.getType().ordinal()];
-            if (i14 != 1) {
-                if (i14 != 2) {
-                    cq4.i("Unknown texture type.");
-                    return;
-                }
-                int textureId = textureBuffer.getTextureId();
-                textureBuffer.getWidth();
-                textureBuffer.getHeight();
-                k5dVar.c(1, convertMatrixFromAndroidGraphicsMatrix, rotatedWidth2, rotatedHeight2, 0);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(3553, textureId);
-                GLES20.glViewport(0, 0, i, i2);
-                GLES20.glDrawArrays(5, 0, 4);
-                GLES20.glBindTexture(3553, 0);
+        super.onDraw(canvas);
+        int i6 = p0c.x6;
+        k0c k0cVar = this.F.a;
+        int u0 = p0c.u0(i6, k0cVar);
+        int u02 = p0c.u0(p0c.A6, k0cVar);
+        String str = this.w;
+        int min = str != null ? Math.min(48, str.length()) : 48;
+        int i7 = 0;
+        while (true) {
+            int i8 = i7 << 2;
+            if (i8 >= min) {
                 return;
             }
-            int textureId2 = textureBuffer.getTextureId();
-            int width = textureBuffer.getWidth();
-            int height = textureBuffer.getHeight();
-            int[] iArr = k5dVar.f;
-            if (!z2) {
-                k5dVar.c(0, convertMatrixFromAndroidGraphicsMatrix, rotatedWidth2, rotatedHeight2, 0);
-                GLES20.glActiveTexture(33984);
-                GLES20.glBindTexture(36197, textureId2);
-                GLES20.glViewport(0, 0, i, i2);
-                GLES20.glDrawArrays(5, 0, 4);
-                GLES20.glBindTexture(36197, 0);
-                return;
-            }
-            k5dVar.b(width, height, 1);
-            k5dVar.k = convertMatrixFromAndroidGraphicsMatrix;
-            float f = k5dVar.l;
-            int i15 = (int) (width / f);
-            int i16 = (int) (height / f);
-            GLES20.glViewport(0, 0, i15, i16);
-            k5dVar.c(0, k5dVar.h, rotatedWidth2, rotatedHeight2, 0);
-            GLES20.glActiveTexture(33984);
-            GLES20.glBindTexture(36197, textureId2);
-            GLES20.glBindFramebuffer(36160, k5dVar.g[1]);
-            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[1], 0);
-            GLES20.glDrawArrays(5, 0, 4);
-            GLES20.glBindTexture(36197, 0);
-            GLES20.glBindFramebuffer(36160, 0);
-            if (rotatedWidth2 != width) {
-                i16 = i15;
-                i15 = i16;
-            }
-            k5dVar.b(width, height, 0);
-            float[] fArr3 = k5dVar.h;
-            if (rotatedWidth2 != width) {
-                i8 = i15;
-                i7 = i16;
+            int i9 = i8 / 24;
+            int i10 = (i7 % 6) * 5;
+            float f9 = this.f;
+            float f10 = i10 * f9;
+            float f11 = i9 * this.h;
+            float f12 = this.n;
+            float f13 = f11 + f12;
+            float max = this.w == null ? 1.0f : 1.0f - Math.max(0.0f, Math.min(1.0f, (this.x - (r1 * 90)) / 180.0f));
+            float f14 = 0.0f;
+            Paint.FontMetrics fontMetrics = this.s;
+            Paint paint2 = this.a;
+            if (max > 0.0f) {
+                paint2.setColor(u0);
+                paint2.setAlpha(Math.round(paint2.getAlpha() * 0.22f * max));
+                i = i10;
+                float w = ho4.w(fontMetrics.ascent, fontMetrics.descent, 2.0f, f13);
+                f = f9;
+                f2 = f12;
+                i2 = i7;
+                f3 = 1.0f;
+                f5 = f13;
+                canvas2 = canvas;
+                canvas2.drawRoundRect(f10, w - bm.M(2.0f), (Math.min(4, min - i8) * f9) + f10, w + bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), paint2);
+                paint = paint2;
+                f4 = f10;
             } else {
-                i7 = i15;
-                i8 = i16;
+                canvas2 = canvas;
+                i = i10;
+                f = f9;
+                f2 = f12;
+                paint = paint2;
+                i2 = i7;
+                f3 = 1.0f;
+                f4 = f10;
+                f5 = f13;
             }
-            k5dVar.c(1, fArr3, i7, i8, 1);
-            GLES20.glActiveTexture(33984);
-            GLES20.glBindTexture(3553, iArr[1]);
-            GLES20.glBindFramebuffer(36160, k5dVar.g[0]);
-            GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr[0], 0);
-            GLES20.glDrawArrays(5, 0, 4);
-            GLES20.glBindFramebuffer(36160, 0);
-            GLES20.glViewport(0, 0, i, i2);
-            if (rotatedWidth2 != width) {
-                i10 = i15;
-                i9 = i16;
-            } else {
-                i9 = i15;
-                i10 = i16;
+            if (this.w != null) {
+                int i11 = 0;
+                int i12 = 4;
+                while (i11 < i12) {
+                    int i13 = i8 + i11;
+                    if (i13 < min) {
+                        float f15 = this.x - ((i + i11) * 18);
+                        if (f15 <= f14) {
+                            i5 = i12;
+                            i3 = i8;
+                            f8 = f14;
+                            i4 = i11;
+                        } else {
+                            if (j47.d(f15, 560.0f, f3, f14) >= f3) {
+                                f6 = f15;
+                                i3 = i8;
+                                cos = 0.0f;
+                            } else {
+                                i3 = i8;
+                                f6 = f15;
+                                cos = (float) (Math.cos(r5 * 12.0f) * Math.exp((-8.0f) * r5));
+                            }
+                            int i14 = (int) (f6 / 50.0f);
+                            boolean z = f6 < 260.0f;
+                            if (z) {
+                                f7 = f6;
+                                charAt = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".charAt(((i14 * 13) + (i13 * 17)) % 64);
+                            } else {
+                                f7 = f6;
+                                charAt = this.w.charAt(i13);
+                            }
+                            this.b[0] = charAt;
+                            float[] fArr2 = this.e;
+                            if (z) {
+                                int[] iArr = this.d;
+                                fArr = fArr2;
+                                if (iArr[i13] != i14) {
+                                    iArr[i13] = i14;
+                                    fArr[i13] = this.c.nextFloat();
+                                }
+                            } else {
+                                fArr = fArr2;
+                            }
+                            paint.setColor(z ? fp2.f(fArr[i13], u0, u02) : (i2 + i9) % 2 == 0 ? u0 : u02);
+                            paint.setAlpha(Math.round(Math.max(0.0f, Math.min(1.0f, f7 / 100.0f)) * paint.getAlpha()));
+                            int save = canvas2.save();
+                            float M = bm.M(1.0f) + f2 + fontMetrics.descent;
+                            float f16 = i9 == 0 ? 0.0f : M;
+                            float width = getWidth();
+                            if (i9 != 0) {
+                                M = getHeight();
+                            }
+                            f8 = 0.0f;
+                            canvas2.clipRect(0.0f, f16, width, M);
+                            i4 = i11;
+                            i5 = 4;
+                            canvas2.drawText(this.b, 0, 1, (i11 * f) + f4, f5 - (bm.M(24.0f) * cos), paint);
+                            canvas2.restoreToCount(save);
+                        }
+                        i11 = i4 + 1;
+                        f14 = f8;
+                        i12 = i5;
+                        i8 = i3;
+                        f3 = 1.0f;
+                    }
+                }
             }
-            k5dVar.c(1, convertMatrixFromAndroidGraphicsMatrix, i9, i10, 2);
-            GLES20.glActiveTexture(33984);
-            GLES20.glBindTexture(3553, iArr[0]);
-            GLES20.glDrawArrays(5, 0, 4);
+            i7 = i2 + 1;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.resolveSize((int) Math.ceil(a()), i), View.resolveSize((int) Math.ceil(this.r), i2));
+    }
+
+    @Override // android.view.View
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        if (isShown()) {
+            d();
             return;
         }
-        VideoFrame videoFrame2 = this.e;
-        j7d j7dVar = this.d;
-        if (videoFrame != videoFrame2) {
-            this.e = videoFrame;
-            VideoFrame.I420Buffer i420 = videoFrame.getBuffer().toI420();
-            int[] iArr2 = {i420.getStrideY(), i420.getStrideU(), i420.getStrideV()};
-            ByteBuffer[] byteBufferArr = {i420.getDataY(), i420.getDataU(), i420.getDataV()};
-            int width2 = i420.getWidth();
-            int height2 = i420.getHeight();
-            int i17 = width2 / 2;
-            int[] iArr3 = {width2, i17, i17};
-            int i18 = height2 / 2;
-            int[] iArr4 = {height2, i18, i18};
-            int i19 = 0;
-            for (int i20 = 0; i20 < 3; i20++) {
-                int i21 = iArr2[i20];
-                int i22 = iArr3[i20];
-                if (i21 > i22) {
-                    i19 = Math.max(i19, i22 * iArr4[i20]);
-                }
+        ValueAnimator valueAnimator = this.E;
+        if (valueAnimator != null) {
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.E = null;
             }
-            if (i19 > 0 && ((byteBuffer2 = j7dVar.a) == null || byteBuffer2.capacity() < i19)) {
-                j7dVar.a = ByteBuffer.allocateDirect(i19);
-            }
-            if (j7dVar.b == null) {
-                j7dVar.b = new int[3];
-                for (int i23 = 0; i23 < 3; i23++) {
-                    j7dVar.b[i23] = GlUtil.generateTexture(3553);
-                }
-            }
-            for (int i24 = 0; i24 < 3; i24++) {
-                GLES20.glActiveTexture(i24 + 33984);
-                GLES20.glBindTexture(3553, j7dVar.b[i24]);
-                int i25 = iArr2[i24];
-                int i26 = iArr3[i24];
-                if (i25 == i26) {
-                    byteBuffer = byteBufferArr[i24];
-                } else {
-                    YuvHelper.copyPlane(byteBufferArr[i24], i25, j7dVar.a, i26, i26, iArr4[i24]);
-                    byteBuffer = j7dVar.a;
-                }
-                GLES20.glTexImage2D(3553, 0, 6409, iArr3[i24], iArr4[i24], 0, 6409, 5121, byteBuffer);
-            }
-            i420.release();
+            this.x = this.w == null ? 0.0f : b();
         }
-        int[] iArr5 = j7dVar.b;
-        int width3 = videoFrame.getBuffer().getWidth();
-        int height3 = videoFrame.getBuffer().getHeight();
-        int rotatedWidth3 = videoFrame.getRotatedWidth();
-        int rotatedHeight3 = videoFrame.getRotatedHeight();
-        float[] convertMatrixFromAndroidGraphicsMatrix2 = RendererCommon.convertMatrixFromAndroidGraphicsMatrix(matrix2);
-        int[] iArr6 = k5dVar.f;
-        if (!z2 || width3 <= 0 || height3 <= 0) {
-            k5dVar.c(2, convertMatrixFromAndroidGraphicsMatrix2, rotatedWidth3, rotatedHeight3, 0);
-            for (int i27 = 0; i27 < 3; i27++) {
-                GLES20.glActiveTexture(i27 + 33984);
-                GLES20.glBindTexture(3553, iArr5[i27]);
-            }
-            GLES20.glViewport(0, 0, i, i2);
-            GLES20.glDrawArrays(5, 0, 4);
-            for (int i28 = 0; i28 < 3; i28++) {
-                GLES20.glActiveTexture(i28 + 33984);
-                GLES20.glBindTexture(3553, 0);
-            }
-            return;
-        }
-        k5dVar.k = convertMatrixFromAndroidGraphicsMatrix2;
-        k5dVar.b(width3, height3, 1);
-        float f2 = k5dVar.l;
-        int i29 = (int) (width3 / f2);
-        int i30 = (int) (height3 / f2);
-        GLES20.glViewport(0, 0, i29, i30);
-        k5dVar.c(2, k5dVar.h, rotatedWidth3, rotatedHeight3, 0);
-        for (int i31 = 0; i31 < 3; i31++) {
-            GLES20.glActiveTexture(i31 + 33984);
-            GLES20.glBindTexture(3553, iArr5[i31]);
-        }
-        int i32 = 3553;
-        GLES20.glBindFramebuffer(36160, k5dVar.g[1]);
-        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr6[1], 0);
-        GLES20.glDrawArrays(5, 0, 4);
-        int i33 = 0;
-        while (i33 < 3) {
-            GLES20.glActiveTexture(i33 + 33984);
-            GLES20.glBindTexture(i32, 0);
-            i33++;
-            i32 = 3553;
-        }
-        GLES20.glBindFramebuffer(36160, 0);
-        if (rotatedWidth3 != width3) {
-            i30 = i29;
-            i29 = i30;
-        }
-        k5dVar.b(width3, height3, 0);
-        float[] fArr4 = k5dVar.h;
-        if (rotatedWidth3 != width3) {
-            i4 = i29;
-            i3 = i30;
-        } else {
-            i3 = i29;
-            i4 = i30;
-        }
-        k5dVar.c(1, fArr4, i3, i4, 1);
-        GLES20.glActiveTexture(33984);
-        GLES20.glBindTexture(3553, iArr6[1]);
-        GLES20.glBindFramebuffer(36160, k5dVar.g[0]);
-        GLES20.glFramebufferTexture2D(36160, 36064, 3553, iArr6[0], 0);
-        GLES20.glDrawArrays(5, 0, 4);
-        GLES20.glBindFramebuffer(36160, 0);
-        GLES20.glViewport(0, 0, i, i2);
-        if (rotatedWidth3 != width3) {
-            i6 = i29;
-            i5 = i30;
-        } else {
-            i5 = i29;
-            i6 = i30;
-        }
-        k5dVar.c(1, convertMatrixFromAndroidGraphicsMatrix2, i5, i6, 2);
-        GLES20.glActiveTexture(33984);
-        GLES20.glBindTexture(3553, iArr6[0]);
-        GLES20.glDrawArrays(5, 0, 4);
     }
 }

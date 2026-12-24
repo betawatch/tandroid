@@ -1,96 +1,54 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.CheckBoxSquare;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class hxb extends e implements r18 {
-    public final long a;
-    public qsc b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class hxb extends FrameLayout {
+    public TextView a;
+    public CheckBoxSquare b;
+    public boolean c;
 
-    public hxb(long j) {
-        super(null);
-        this.a = j;
+    public final void a(String str, boolean z, boolean z2) {
+        this.a.setText(str);
+        this.b.a(z, false);
+        this.c = z2;
+        setWillNotDraw(!z2);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(on6.M0(2131752440, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new h39(this, (byte) 19));
-        l4b l4bVar = new l4b(context, null);
-        m7c.h(j6c.U6, this.resourceProvider, l4bVar);
-        qsc qscVar = new qsc(this, new bhb(this, (byte) 4), new uva(this, (byte) 26), null);
-        this.b = qscVar;
-        l4bVar.addView(qscVar, zdf.e(-1, -1, v18.D1));
-        this.b.y1();
-        this.fragmentView = l4bVar;
-        return l4bVar;
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.b.invalidate();
     }
 
-    @Override // r18
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        qsc qscVar;
-        if (i == v18.O3 && ((Long) objArr[0]).longValue() == this.a && (qscVar = this.b) != null && (qscVar.getAdapter() instanceof ksc)) {
-            ((ksc) this.b.getAdapter()).O(true);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c) {
+            canvas.drawLine(wi6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, p0c.h0);
         }
     }
 
-    public final void g0(ArrayList arrayList, ksc kscVar) {
-        fv0 e = hv0.g(this.currentAccount).e(this.a);
-        ArrayList arrayList2 = e.e;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            Object obj = arrayList2.get(i);
-            int i2 = pi1.b;
-            zqc M = zqc.M(pi1.class);
-            M.H = obj;
-            M.s = false;
-            arrayList.add(M);
-        }
-        if (e.h) {
-            arrayList.add(zqc.p(29));
-            arrayList.add(zqc.p(29));
-            arrayList.add(zqc.p(29));
-        }
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.b.h);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final bn9 getListViewForSimpleGlass() {
-        return this.b;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f) + (this.c ? 1 : 0), TLObject.FLAG_30));
     }
 
-    public final void h0(zqc zqcVar) {
-        Object obj = zqcVar.H;
-        if (obj instanceof TL_payments.starRefProgram) {
-            ti1.R0(getParentActivity(), this.currentAccount, (TL_payments.starRefProgram) obj, this.a, this.resourceProvider, false);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        v18.f(this.currentAccount).b(this, v18.O3);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        v18.f(this.currentAccount).n(this, v18.O3);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public void setChecked(boolean z) {
+        this.b.a(z, true);
     }
 }

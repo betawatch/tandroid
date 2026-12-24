@@ -1,25 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class rc4 implements xb7 {
-    public final Object a;
-    public final by6 b;
-    public uac c;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-    public rc4(Object obj, by6 by6Var) {
-        this.a = obj;
-        this.b = by6Var;
-        this.c = by6Var.o;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rc4 implements hd4, ku5 {
+    public final /* synthetic */ cd4 a;
+
+    public /* synthetic */ rc4(cd4 cd4Var) {
+        this.a = cd4Var;
     }
 
-    @Override // xb7
-    public final Object a() {
-        return this.a;
+    @Override // ku5
+    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (!z || z2) {
+            return;
+        }
+        cd4 cd4Var = this.a;
+        if (cd4Var.e0 >= 1.0f) {
+            cd4Var.post(new qc4(cd4Var, (byte) 1));
+        }
     }
 
-    @Override // xb7
-    public final uac b() {
-        return this.c;
+    @Override // ku5
+    public final void o(ImageReceiver imageReceiver) {
+    }
+
+    @Override // ku5
+    public final void G(int i, Drawable drawable) {
     }
 }

@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class bp implements xpd {
-    private final bqd a;
-    private final bqd b;
-    private final bqd c;
+public final class bp implements vid {
+    private final zid a;
+    private final zid b;
+    private final zid c;
 
-    public bp(bqd bqdVar, bqd bqdVar2, bqd bqdVar3, bqd bqdVar4) {
-        this.a = bqdVar;
-        this.b = bqdVar2;
-        this.c = bqdVar3;
+    public bp(zid zidVar, zid zidVar2, zid zidVar3, zid zidVar4) {
+        this.a = zidVar;
+        this.b = zidVar2;
+        this.c = zidVar3;
     }
 
-    @Override // bqd
+    @Override // zid
     public final /* bridge */ /* synthetic */ Object a() {
-        return new bn((Context) this.a.a(), (wqd) this.b.a(), ((au) this.c).a(), new j());
+        return new bn((Context) this.a.a(), (ujd) this.b.a(), ((au) this.c).a(), new j());
     }
 }

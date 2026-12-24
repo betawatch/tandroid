@@ -1,32 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum s2f implements cef {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    H(12),
-    I(13);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    s2f(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + s2f.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
-    }
+public abstract class s2f {
+    public static int a = 22336;
+    public static da5 b;
 }

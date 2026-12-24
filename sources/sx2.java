@@ -1,68 +1,43 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class sx2 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yx2 b;
+    public final /* synthetic */ HashMap c;
+    public final /* synthetic */ HashMap d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ sx2(yx2 yx2Var, TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
-        this.c = yx2Var;
-        this.d = fileLocation;
-        this.f = inputFile;
-        this.h = tLObject;
-        this.e = fileLocation2;
-        this.b = i;
+    public /* synthetic */ sx2(yx2 yx2Var, HashMap hashMap, HashMap hashMap2, byte b) {
+        this.a = b;
+        this.b = yx2Var;
+        this.c = hashMap;
+        this.d = hashMap2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                ((yx2) obj5).n0((TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj2, (TLObject) obj, (TLRPC.FileLocation) obj3, this.b);
-                break;
-            default:
-                l47 l47Var = (l47) obj5;
-                boolean[] zArr = (boolean[]) obj4;
-                ArrayList arrayList = (ArrayList) obj3;
-                Context context = (Context) obj2;
-                e eVar = (e) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        l47Var.k2(context, 0, eVar, null, true, (TLObject) arrayList.get(i), ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set, null, this.b, false);
-                    }
+                yx2 yx2Var = this.b;
+                Utilities.e.b(new sx2(yx2Var, this.c, this.d, (byte) 1));
+                if (!yx2Var.e) {
+                    yx2Var.e = true;
+                    en7 messagesStorage = yx2Var.getMessagesStorage();
+                    messagesStorage.a.b(new em7(messagesStorage, false, (byte) 0));
                     break;
                 }
                 break;
+            default:
+                yx2 yx2Var2 = this.b;
+                HashMap hashMap = this.c;
+                HashMap hashMap2 = this.d;
+                yx2Var2.l0 = hashMap;
+                yx2Var2.m0 = hashMap2;
+                break;
         }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ sx2(l47 l47Var, boolean[] zArr, ArrayList arrayList, Context context, e eVar, int i) {
-        this.c = l47Var;
-        this.d = zArr;
-        this.e = arrayList;
-        this.f = context;
-        this.h = eVar;
-        this.b = i;
     }
 }

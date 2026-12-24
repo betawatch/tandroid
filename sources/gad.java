@@ -1,30 +1,26 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gad implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vbd b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class gad implements cad {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    public /* synthetic */ gad(vbd vbdVar, byte b) {
-        this.a = b;
-        this.b = vbdVar;
+    public gad(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        vbd vbdVar = this.b;
-        switch (b) {
-            case 0:
-                vbdVar.a1(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                vbdVar.T0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vbdVar.j1();
-                break;
-        }
+    @Override // cad
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        k3c k3cVar = new k3c(new lad(file, file, ""), bitmap, false);
+        k3cVar.i1(0L);
+        this.a.presentFragment(k3cVar, z);
+    }
+
+    @Override // cad
+    public final void a() {
     }
 }

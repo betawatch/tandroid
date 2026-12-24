@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.graphics.Bitmap;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class x9d extends r75 {
-    public final /* synthetic */ oj2 H;
+public final class x9d {
+    public final pqc a;
+    public int b;
+    public Bitmap c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x9d(oj2 oj2Var, oj2 oj2Var2) {
-        super(oj2Var, 1.0f);
-        this.H = oj2Var2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.H.invalidate();
+    public x9d(byte b) {
+        switch (b) {
+            case 1:
+                this.a = new pqc();
+                break;
+            default:
+                this.a = new pqc();
+                this.b = -1;
+                break;
+        }
     }
 }

@@ -1,77 +1,55 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class s22 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ c32 c;
+public final class s22 extends View {
+    public final d55 a;
+    public final r22 b;
 
-    public /* synthetic */ s22(c32 c32Var, boolean z, byte b) {
-        this.a = b;
-        this.c = c32Var;
-        this.b = z;
+    public s22(Context context, u22 u22Var, r22 r22Var) {
+        super(context);
+        this.b = r22Var;
+        d55 a = oh0.a(u22Var.e, u22Var.I4, u22Var.J4, this);
+        this.a = a;
+        a.setCallback(this);
+        a.setAlpha(0);
+        u22Var.g1.add(a);
+        setVisibility(4);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int M;
-        byte b = this.a;
-        boolean z = this.b;
-        c32 c32Var = this.c;
-        switch (b) {
-            case 0:
-                d42 d42Var = c32Var.e;
-                if (z) {
-                    d42Var.E2.setVisibility(8);
-                    M = cm.M(36.0f);
-                } else {
-                    d42Var.L2.setVisibility(8);
-                    M = 0;
-                }
-                for (int i = 0; i < d42Var.J1.size(); i++) {
-                    ((x42) d42Var.J1.valueAt(i)).setMeasureOffsetY(M);
-                }
-                if (c32Var.a == animator) {
-                    c32Var.a = null;
-                    break;
-                }
-                break;
-            default:
-                d42 d42Var2 = c32Var.e;
-                d42Var2.I2 = z;
-                if (!z) {
-                    d42Var2.J2.setVisibility(8);
-                    break;
-                }
-                break;
-        }
+    @Override // android.view.View
+    public final boolean hasOverlappingRendering() {
+        return false;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                d42 d42Var = this.c.e;
-                if (this.b) {
-                    d42Var.L2.setAlpha(0.0f);
-                    d42Var.L2.setVisibility(0);
-                    int M = cm.M(36.0f);
-                    for (int i = 0; i < d42Var.J1.size(); i++) {
-                        ((x42) d42Var.J1.valueAt(i)).setMeasureOffsetY(M);
-                    }
-                    break;
-                } else {
-                    d42Var.E2.setAlpha(0.0f);
-                    d42Var.E2.setVisibility(0);
-                    break;
-                }
-            default:
-                super.onAnimationStart(animator);
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int min = Math.min(getHeight(), (int) Math.ceil(this.b.get() + bm.M(5.33f)));
+        d55 d55Var = this.a;
+        Rect bounds = d55Var.getBounds();
+        if (bounds.right != getWidth() || bounds.bottom != min || bounds.left != 0 || bounds.top != 0) {
+            d55Var.setBounds(0, 0, getWidth(), min);
         }
+        d55Var.draw(canvas);
+    }
+
+    public void setFadeAlpha(float f) {
+        int i = (int) (f * 255.0f);
+        d55 d55Var = this.a;
+        if (d55Var.c != i) {
+            d55Var.setAlpha(i);
+        }
+        setVisibility(i > 0 ? 0 : 4);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

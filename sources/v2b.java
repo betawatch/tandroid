@@ -1,278 +1,391 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
+import java.util.HashMap;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_payments_displayStarGift;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class v2b extends View implements df4 {
-    public final /* synthetic */ byte a = 1;
-    public Object b;
-    public Object c;
-    public final Object d;
-    public Object e;
-    public Object f;
-    public final /* synthetic */ Object h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class v2b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o6b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v2b(Context context, f6c f6cVar) {
-        super(context);
-        this.h = f6cVar;
-        this.b = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{-1135603, -404714}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.c = new Matrix();
-        this.d = new Paint(1);
-        this.e = new Paint(1);
-        this.f = new y2c(on6.M0(2131744560, null), 14.16f, cm.o());
+    public /* synthetic */ v2b(o6b o6bVar, byte b) {
+        this.a = b;
+        this.b = o6bVar;
     }
 
-    public static void a(Canvas canvas, Drawable drawable, float f, float f2, float f3, float f4) {
-        int intrinsicWidth = drawable.getIntrinsicWidth();
-        int intrinsicHeight = drawable.getIntrinsicHeight();
-        if (intrinsicWidth <= 0 || intrinsicHeight <= 0) {
-            intrinsicWidth = cm.M(24.0f);
-            intrinsicHeight = intrinsicWidth;
-        }
-        drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
-        drawable.setAlpha((int) (255.0f * f3));
-        canvas.save();
-        canvas.rotate(f4, f, f2);
-        float U1 = cm.U1(0.6f, 1.0f, f3);
-        canvas.scale(U1, U1, f, f2);
-        le9.n(intrinsicHeight, 2.0f, f2, f - (intrinsicWidth / 2.0f), canvas);
-        drawable.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // df4
-    public final void L(int i, float f, float f2, ef4 ef4Var) {
-        invalidate();
-    }
-
-    public final void b(boolean z, boolean z2) {
-        fo0 fo0Var = (fo0) this.e;
-        Drawable drawable = (Drawable) this.b;
-        if (drawable == null) {
-            if (z) {
-                fo0Var.a(true, false);
-            }
-        } else if (drawable instanceof af0) {
-            ((af0) drawable).c(z2, z ? 1.0f : 0.0f);
-        } else {
-            fo0Var.a(z, z2);
-        }
-    }
-
-    public final void c(Drawable drawable) {
-        ef4 ef4Var = (ef4) this.f;
-        ef4Var.b();
-        ef4Var.c(1.0f);
-        this.c = null;
-        Drawable drawable2 = (Drawable) this.b;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.b = drawable;
-        if (drawable != null) {
-            drawable.setCallback(this);
-            if (!((z2b) this.h).R) {
-                ((fo0) this.e).a(false, false);
-            }
-        }
-        d();
-        invalidate();
-    }
-
-    public final void d() {
-        z2b z2bVar = (z2b) this.h;
-        setBackground(j6c.c0(z2bVar.w0, 1, -1));
-        Drawable drawable = (Drawable) this.b;
-        if (drawable instanceof af0) {
-            ((af0) drawable).a(z2bVar.u0);
-            ((af0) ((Drawable) this.b)).b(z2bVar.v0);
-        } else if (drawable instanceof fe7) {
-            ((fe7) drawable).j = z2bVar.u0;
-        } else if (drawable != null) {
-            drawable.setColorFilter(new PorterDuffColorFilter(z2bVar.u0, PorterDuff.Mode.SRC_IN));
-        }
-        ((Drawable) this.d).setColorFilter(new PorterDuffColorFilter(z2bVar.v0, PorterDuff.Mode.SRC_IN));
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                Matrix matrix = (Matrix) this.c;
-                matrix.reset();
-                matrix.postTranslate(cm.M(14.0f), 0.0f);
-                matrix.postScale((getWidth() - cm.M(28.0f)) / 255.0f, 1.0f);
-                LinearGradient linearGradient = (LinearGradient) this.b;
-                linearGradient.setLocalMatrix(matrix);
-                Paint paint = (Paint) this.d;
-                paint.setShader(linearGradient);
-                y2c y2cVar = (y2c) this.f;
-                float M = y2cVar.c + cm.M(30.0f);
-                Paint paint2 = (Paint) this.e;
-                paint2.setColor(j6c.u0(j6c.X6, (f6c) this.h));
-                canvas.drawRect(cm.M(24.0f), (getHeight() / 2.0f) - 1.0f, ((getWidth() - M) / 2.0f) - cm.M(8.0f), getHeight() / 2.0f, paint2);
-                canvas.drawRect(cm.M(8.0f) + ((getWidth() + M) / 2.0f), (getHeight() / 2.0f) - 1.0f, getWidth() - cm.M(24.0f), getHeight() / 2.0f, paint2);
-                RectF rectF = cm.P;
-                rectF.set((getWidth() - M) / 2.0f, 0.0f, (getWidth() + M) / 2.0f, getHeight());
-                canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, paint);
-                ((y2c) this.f).c((getWidth() - y2cVar.c) / 2.0f, getHeight() / 2.0f, 1.0f, -1, canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    /* JADX WARN: Code restructure failed: missing block: B:141:0x0210, code lost:
+    
+        if (r2 != null) goto L117;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:101:0x0241  */
+    /* JADX WARN: Removed duplicated region for block: B:110:0x0266  */
+    /* JADX WARN: Removed duplicated region for block: B:115:0x0289  */
+    /* JADX WARN: Removed duplicated region for block: B:120:0x02a9  */
+    /* JADX WARN: Removed duplicated region for block: B:125:0x02ca  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0199  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x01b2  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x01bf  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x01dc  */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x0222  */
+    @Override // android.view.View.OnClickListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onClick(View view) {
+        boolean z;
+        TL_stars.TL_starGiftUnique A1;
+        long j;
+        boolean z2;
+        boolean z3;
+        boolean z4;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique;
+        TLRPC.Message message;
         byte b = this.a;
-        Object obj = this.d;
+        byte b2 = 18;
+        byte b3 = 0;
+        final o6b o6bVar = this.b;
         switch (b) {
             case 0:
-                float width = getWidth() / 2.0f;
-                float height = getHeight() / 2.0f;
-                float f = ((fo0) this.e).e;
-                float f2 = ((ef4) this.f).f;
-                Drawable drawable = (Drawable) this.c;
-                if (drawable == null || f2 >= 0.5f) {
-                    Drawable drawable2 = (Drawable) this.b;
-                    if (drawable2 != null && f < 1.0f) {
-                        a(canvas, drawable2, width, height, Math.min(1.0f, ((f2 - 0.5f) * 2.0f) + (drawable == null ? 1.0f : 0.0f)) * (1.0f - f), f * (-90.0f));
-                    }
+                o6bVar.f2();
+                break;
+            case 1:
+                o6bVar.onBackPressed();
+                break;
+            case 2:
+                o6bVar.X1();
+                break;
+            case 3:
+                o6bVar.M1(o6bVar.z1());
+                break;
+            case 4:
+                if (!o6bVar.e1()) {
+                    o6bVar.w2();
+                    break;
                 } else {
-                    a(canvas, drawable, width, height, cyb.B(f2, 2.0f, 1.0f, 1.0f - f), 0.0f);
+                    o6bVar.y2();
+                    break;
                 }
-                if (f > 0.0f) {
-                    a(canvas, (Drawable) obj, width, height, f, (1.0f - f) * 90.0f);
+            case 5:
+                o6bVar.onBackPressed();
+                break;
+            case 6:
+                o6bVar.R1();
+                break;
+            case 7:
+                a6b a6bVar = o6bVar.J2;
+                a6bVar.h.e();
+                a6bVar.i.e();
+                a6bVar.j.e();
+                a6bVar.k.e();
+                break;
+            case 8:
+                c4d c4dVar = o6bVar.f3;
+                if (c4dVar != null) {
+                    o6bVar.dismiss();
+                    bm.h3(new jha(c4dVar, b2), 250L);
                     break;
                 }
                 break;
-            case 1:
-            default:
-                super.onDraw(canvas);
+            case 9:
+                o6bVar.f2();
                 break;
-            case 2:
-                RectF rectF = (RectF) obj;
-                Drawable drawable3 = (Drawable) this.b;
-                if (((y2c) this.e) != null) {
-                    rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                    canvas.drawRoundRect(rectF, getHeight() / 2.0f, getHeight() / 2.0f, (Paint) this.c);
-                    float height2 = getHeight() / 2.0f;
-                    int M = cm.M(12.0f);
-                    float M2 = cm.M(7.0f);
-                    int i = (int) M2;
-                    int i2 = (int) (height2 - (M / 2.0f));
-                    drawable3.setBounds(i, i2, i + M, i2 + M);
-                    drawable3.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                    drawable3.draw(canvas);
-                    float M3 = M2 + cm.M(4.0f) + M;
-                    ((y2c) this.e).c(M3, height2, 1.0f, -1, canvas);
-                    if (((y2c) this.f) != null) {
-                        float M4 = M3 + ((y2c) this.e).c + cm.M(4.0f);
-                        y2c y2cVar = (y2c) this.f;
-                        float[] fArr = ((hcd) this.h).f0;
-                        y2cVar.c(M4, height2, 1.0f, fArr != null ? lq2.f(fArr[8], ndd.p(-7868417, 0, fArr), ndd.p(-7868417, 3, fArr)) : -7868417, canvas);
-                        break;
+            case 10:
+                o6bVar.R1();
+                break;
+            case 11:
+                if (o6bVar.A1() != null && o6bVar.A1().host_id != null) {
+                    o6bVar.S1();
+                    break;
+                } else {
+                    xu2.u(null, 2131749732, o6bVar.j(), R.raw.info, 36);
+                    break;
+                }
+            case 12:
+                o6bVar.W2 = true;
+                o6bVar.E2(false);
+                break;
+            case 13:
+                o6bVar.W2 = true;
+                o6bVar.E2(false);
+                break;
+            case 14:
+                o6bVar.k1();
+                break;
+            case 15:
+                cd9 x = o6bVar.W1.d[0].getImageReceiver().x();
+                if (x != null && !x.j0) {
+                    x.J(0, false, false);
+                    x.D(false);
+                    break;
+                }
+                break;
+            case 16:
+                o6bVar.onBackPressed();
+                break;
+            case 17:
+                o6bVar.onBackPressed();
+                break;
+            case 18:
+                o6bVar.M1(o6bVar.z1());
+                break;
+            case 19:
+                o6bVar.d2();
+                break;
+            case 20:
+                o6bVar.onBackPressed();
+                break;
+            case 21:
+                o6bVar.dismiss();
+                break;
+            case 22:
+                o6bVar.T1(true);
+                break;
+            case 23:
+                o6bVar.d2();
+                break;
+            case 24:
+                if (view.getAlpha() >= 1.0f) {
+                    l61 l61Var = o6bVar.b2;
+                    l61Var.i(wi6.M0(2131749687, null), true, true);
+                    l61Var.g(null, true);
+                    l61Var.setOnClickListener(new i4b(o6bVar, (byte) 8));
+                    o6bVar.W1.i(3, wi6.M0(2131749679, null), wi6.M0(2131749680, null), null);
+                    o6bVar.D2(3, true, null);
+                    break;
+                }
+                break;
+            case 25:
+                if (!o6bVar.b2.R && o6bVar.g1()) {
+                    e35 e35Var = o6bVar.e2;
+                    if (e35Var == null || !e35Var.isShowing()) {
+                        if (l38.p(o6bVar.A1()) && !pk7.u1(o6bVar.a).n4.B0.f) {
+                            o6bVar.M1(o6bVar.z1());
+                            break;
+                        } else {
+                            c35 c35Var = new c35();
+                            c35Var.a = wi6.M0(2131749647, null);
+                            c35Var.e = new k4b(o6bVar, r1, b3);
+                            Context context = o6bVar.getContext();
+                            int i = o6bVar.a;
+                            e35 e35Var2 = new e35(context, i, false, yk0.a(i).b(), null, c35Var, o6bVar.H0);
+                            e35[] e35VarArr = {e35Var2};
+                            o6bVar.e2 = e35Var2;
+                            e35Var2.show();
+                            break;
+                        }
                     }
                 }
                 break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 2:
-                float M = cm.M(23.0f);
-                y2c y2cVar = (y2c) this.e;
-                float M2 = M + (y2cVar == null ? 0.0f : y2cVar.c) + cm.M(8.0f);
-                if (((y2c) this.f) != null) {
-                    M2 += cm.M(4.0f) + ((y2c) this.f).c;
+            case 26:
+                if (!o6bVar.b2.R) {
+                    o6bVar.q2.a(!r0.a.q, true);
+                    break;
                 }
-                setMeasuredDimension((int) Math.ceil(M2), cm.M(18.0f));
+                break;
+            case 27:
+                final TL_stars.TL_starGiftUnique A12 = o6bVar.A1();
+                if (A12 != null && !TextUtils.isEmpty(A12.slug)) {
+                    final boolean z5 = A12.host_id == null;
+                    if (o6bVar.x3 == null) {
+                        o6bVar.x3 = Boolean.valueOf(!z5);
+                    }
+                    o6bVar.r2(A12, z5);
+                    final int i2 = o6bVar.w3 + 1;
+                    o6bVar.w3 = i2;
+                    TLMethod_payments_displayStarGift tLMethod_payments_displayStarGift = new TLMethod_payments_displayStarGift();
+                    tLMethod_payments_displayStarGift.peer = z5 ? pk7.u1(o6bVar.a).l1(znc.h(o6bVar.a).e()) : null;
+                    tLMethod_payments_displayStarGift.slug = A12.slug;
+                    ConnectionsManager.getInstance(o6bVar.a).sendRequestTyped(tLMethod_payments_displayStarGift, new tc((byte) 0), new vpc() { // from class: c3b
+                        @Override // vpc
+                        public final void a(Object obj, Object obj2) {
+                            TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                            boolean z6 = ((TLRPC.Bool) obj) instanceof TLRPC.TL_boolTrue;
+                            o6b o6bVar2 = o6b.this;
+                            if (z6) {
+                                o6bVar2.x3 = Boolean.valueOf(z5);
+                                return;
+                            }
+                            if (i2 != o6bVar2.w3) {
+                                return;
+                            }
+                            o6bVar2.r2(A12, o6bVar2.x3.booleanValue());
+                            o6bVar2.j().f0(tL_error != null ? tL_error.text : "NULL_ERROR", false);
+                        }
+                    });
+                    break;
+                }
+                break;
+            case 28:
+                String u1 = o6bVar.u1();
+                TL_stars.TL_starGiftUnique A13 = o6bVar.A1();
+                a5b a5bVar = o6bVar.P1;
+                a5bVar.getLocationInWindow(new int[2]);
+                g16 I = g16.I(a5bVar, o6bVar.H0, view);
+                boolean z6 = (o6bVar.A1() == null || !o6b.G1(o6bVar.a, qi3.n(o6bVar.A1().owner_id)) || !(o6bVar.A2 instanceof r8b) || o6bVar.z2 == null || o6bVar.t1() == null) ? false : true;
+                TL_stars.SavedStarGift savedStarGift = o6bVar.z2;
+                I.l((savedStarGift == null || !savedStarGift.pinned_to_top) ? R.drawable.msg_pin : R.drawable.msg_unpin, wi6.M0((savedStarGift == null || !savedStarGift.pinned_to_top) ? 2131749989 : 2131749784, null), new y2b(o6bVar, (byte) 17), z6);
+                I.l(R.drawable.outline_craft, wi6.M0(2131749701, null), new y2b(o6bVar, (byte) 24), o6bVar.c1());
+                I.l(R.drawable.menu_edit_price, wi6.M0(2131750176, null), new y2b(o6bVar, (byte) 25), (o6bVar.A1() == null || !o6b.G1(o6bVar.a, qi3.n(o6bVar.A1().owner_id)) || o6bVar.A1().resell_amount == null || l38.B(o6bVar.A1())) ? false : true);
+                I.l(R.drawable.msg_link, wi6.M0(2131751718, null), new r3b(o6bVar, u1, (byte) 5), u1 != null);
+                I.l(R.drawable.msg_share, wi6.M0(2131745043, null), new y2b(o6bVar, (byte) 26), u1 != null);
+                I.l(R.drawable.input_suggest_paid_24, wi6.M0(2131749565, null), new y2b(o6bVar, (byte) 27), o6bVar.e1());
+                if (o6bVar.g3 == null) {
+                    HashMap hashMap = t28.a;
+                    if (A13 != null && TextUtils.isEmpty(A13.owner_address) && A13.offer_min_stars > 0 && A13.owner_id != null) {
+                        z = true;
+                        I.l(R.drawable.input_suggest_paid_24, wi6.M0(2131749565, null), new y2b(o6bVar, (byte) 28), z);
+                        A1 = o6bVar.A1();
+                        if (A1 == null && A1.theme_available) {
+                            long n = qi3.n(A1.owner_id);
+                            j = 0;
+                            long n2 = qi3.n(A1.host_id);
+                            if ((n > 0 && o6b.G1(o6bVar.a, n)) || (n2 > 0 && o6b.G1(o6bVar.a, n2))) {
+                                z2 = true;
+                                I.l(R.drawable.msg_colors, wi6.M0(2131749297, null), new y2b(o6bVar, (byte) 29), z2);
+                                boolean z7 = o6bVar.d3 != null && o6bVar.y2 && o6bVar.z2 != null && o6b.F1(o6bVar.a, o6bVar.O1);
+                                TL_stars.SavedStarGift savedStarGift2 = o6bVar.z2;
+                                I.l((savedStarGift2 != null || savedStarGift2.unsaved) ? R.drawable.menu_show_on_profile : R.drawable.menu_hide_from_profile, wi6.M0((savedStarGift2 != null || savedStarGift2.unsaved) ? 2131749880 : 2131750100, null), new y2b(o6bVar, (byte) 13), z7);
+                                if (o6bVar.d3 == null) {
+                                    if (o6bVar.t1() != null) {
+                                        fc7 fc7Var = o6bVar.B2;
+                                        if (fc7Var != null && (message = fc7Var.k) != null) {
+                                            TLRPC.MessageAction messageAction = message.action;
+                                            if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                                                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                                                if ((tL_messageActionStarGiftUnique.flags & 16) != 0) {
+                                                    TL_stars.StarGift starGift = tL_messageActionStarGiftUnique.gift;
+                                                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                                                        tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
+                                                        z4 = o6b.G1(o6bVar.a, qi3.n(tL_starGiftUnique.owner_id));
+                                                        if (z4 && !l38.p(A13)) {
+                                                            z3 = true;
+                                                            I.l(R.drawable.menu_transfer, wi6.M0(2131749818, null), new j4b(o6bVar, b3), z3);
+                                                            I.l(R.drawable.menu_transfer, wi6.M0(2131749818, null), new y2b(o6bVar, b2), o6bVar.d3 == null || (o6bVar.g3 == null && (o6bVar.B2(A13) || o6bVar.H1(A13))));
+                                                            I.l(R.drawable.menu_feature_paid, wi6.M0(2131749416, null), new y2b(o6bVar, (byte) 19), (o6bVar.f1() || l38.p(A13)) ? false : true);
+                                                            I.l(R.drawable.menu_edit_price, wi6.M0(2131750176, null), new y2b(o6bVar, (byte) 20), !o6bVar.f1() && l38.p(A13));
+                                                            I.l(R.drawable.msg_delete, wi6.M0(2131750346, null), new y2b(o6bVar, (byte) 21), !o6bVar.f1() && l38.p(A13));
+                                                            I.l(R.drawable.msg_view_file, wi6.M0(2131749746, null), new y2b(o6bVar, (byte) 22), (o6bVar.z2 == null || o6bVar.p1() == j) ? false : true);
+                                                            I.m(R.drawable.msg_delete, new y2b(o6bVar, (byte) 23), wi6.M0(2131750130, null), o6bVar.d1(), true);
+                                                            I.t = false;
+                                                            I.q0 = true;
+                                                            I.s = (short) 0;
+                                                            I.d0(r8[0] + o6bVar.s0, -bm.M(2.0f));
+                                                            o6bVar.x0(view, I, false);
+                                                            break;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        TL_stars.SavedStarGift savedStarGift3 = o6bVar.z2;
+                                        if (savedStarGift3 != null) {
+                                            TL_stars.StarGift starGift2 = savedStarGift3.gift;
+                                            if (starGift2 instanceof TL_stars.TL_starGiftUnique) {
+                                                tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift2;
+                                                z4 = o6b.G1(o6bVar.a, qi3.n(tL_starGiftUnique.owner_id));
+                                                if (z4) {
+                                                    z3 = true;
+                                                    I.l(R.drawable.menu_transfer, wi6.M0(2131749818, null), new j4b(o6bVar, b3), z3);
+                                                    I.l(R.drawable.menu_transfer, wi6.M0(2131749818, null), new y2b(o6bVar, b2), o6bVar.d3 == null || (o6bVar.g3 == null && (o6bVar.B2(A13) || o6bVar.H1(A13))));
+                                                    I.l(R.drawable.menu_feature_paid, wi6.M0(2131749416, null), new y2b(o6bVar, (byte) 19), (o6bVar.f1() || l38.p(A13)) ? false : true);
+                                                    I.l(R.drawable.menu_edit_price, wi6.M0(2131750176, null), new y2b(o6bVar, (byte) 20), !o6bVar.f1() && l38.p(A13));
+                                                    I.l(R.drawable.msg_delete, wi6.M0(2131750346, null), new y2b(o6bVar, (byte) 21), !o6bVar.f1() && l38.p(A13));
+                                                    I.l(R.drawable.msg_view_file, wi6.M0(2131749746, null), new y2b(o6bVar, (byte) 22), (o6bVar.z2 == null || o6bVar.p1() == j) ? false : true);
+                                                    I.m(R.drawable.msg_delete, new y2b(o6bVar, (byte) 23), wi6.M0(2131750130, null), o6bVar.d1(), true);
+                                                    I.t = false;
+                                                    I.q0 = true;
+                                                    I.s = (short) 0;
+                                                    I.d0(r8[0] + o6bVar.s0, -bm.M(2.0f));
+                                                    o6bVar.x0(view, I, false);
+                                                }
+                                            }
+                                        }
+                                        tL_starGiftUnique = o6bVar.D2;
+                                        break;
+                                    }
+                                    z4 = false;
+                                    if (z4) {
+                                    }
+                                }
+                                z3 = false;
+                                I.l(R.drawable.menu_transfer, wi6.M0(2131749818, null), new j4b(o6bVar, b3), z3);
+                                I.l(R.drawable.menu_transfer, wi6.M0(2131749818, null), new y2b(o6bVar, b2), o6bVar.d3 == null || (o6bVar.g3 == null && (o6bVar.B2(A13) || o6bVar.H1(A13))));
+                                I.l(R.drawable.menu_feature_paid, wi6.M0(2131749416, null), new y2b(o6bVar, (byte) 19), (o6bVar.f1() || l38.p(A13)) ? false : true);
+                                I.l(R.drawable.menu_edit_price, wi6.M0(2131750176, null), new y2b(o6bVar, (byte) 20), !o6bVar.f1() && l38.p(A13));
+                                I.l(R.drawable.msg_delete, wi6.M0(2131750346, null), new y2b(o6bVar, (byte) 21), !o6bVar.f1() && l38.p(A13));
+                                I.l(R.drawable.msg_view_file, wi6.M0(2131749746, null), new y2b(o6bVar, (byte) 22), (o6bVar.z2 == null || o6bVar.p1() == j) ? false : true);
+                                I.m(R.drawable.msg_delete, new y2b(o6bVar, (byte) 23), wi6.M0(2131750130, null), o6bVar.d1(), true);
+                                I.t = false;
+                                I.q0 = true;
+                                I.s = (short) 0;
+                                I.d0(r8[0] + o6bVar.s0, -bm.M(2.0f));
+                                o6bVar.x0(view, I, false);
+                            }
+                        } else {
+                            j = 0;
+                        }
+                        z2 = false;
+                        I.l(R.drawable.msg_colors, wi6.M0(2131749297, null), new y2b(o6bVar, (byte) 29), z2);
+                        if (o6bVar.d3 != null) {
+                        }
+                        TL_stars.SavedStarGift savedStarGift22 = o6bVar.z2;
+                        I.l((savedStarGift22 != null || savedStarGift22.unsaved) ? R.drawable.menu_show_on_profile : R.drawable.menu_hide_from_profile, wi6.M0((savedStarGift22 != null || savedStarGift22.unsaved) ? 2131749880 : 2131750100, null), new y2b(o6bVar, (byte) 13), z7);
+                        if (o6bVar.d3 == null) {
+                        }
+                        z3 = false;
+                        I.l(R.drawable.menu_transfer, wi6.M0(2131749818, null), new j4b(o6bVar, b3), z3);
+                        I.l(R.drawable.menu_transfer, wi6.M0(2131749818, null), new y2b(o6bVar, b2), o6bVar.d3 == null || (o6bVar.g3 == null && (o6bVar.B2(A13) || o6bVar.H1(A13))));
+                        I.l(R.drawable.menu_feature_paid, wi6.M0(2131749416, null), new y2b(o6bVar, (byte) 19), (o6bVar.f1() || l38.p(A13)) ? false : true);
+                        I.l(R.drawable.menu_edit_price, wi6.M0(2131750176, null), new y2b(o6bVar, (byte) 20), !o6bVar.f1() && l38.p(A13));
+                        I.l(R.drawable.msg_delete, wi6.M0(2131750346, null), new y2b(o6bVar, (byte) 21), !o6bVar.f1() && l38.p(A13));
+                        I.l(R.drawable.msg_view_file, wi6.M0(2131749746, null), new y2b(o6bVar, (byte) 22), (o6bVar.z2 == null || o6bVar.p1() == j) ? false : true);
+                        I.m(R.drawable.msg_delete, new y2b(o6bVar, (byte) 23), wi6.M0(2131750130, null), o6bVar.d1(), true);
+                        I.t = false;
+                        I.q0 = true;
+                        I.s = (short) 0;
+                        I.d0(r8[0] + o6bVar.s0, -bm.M(2.0f));
+                        o6bVar.x0(view, I, false);
+                    }
+                }
+                z = false;
+                I.l(R.drawable.input_suggest_paid_24, wi6.M0(2131749565, null), new y2b(o6bVar, (byte) 28), z);
+                A1 = o6bVar.A1();
+                if (A1 == null) {
+                }
+                j = 0;
+                z2 = false;
+                I.l(R.drawable.msg_colors, wi6.M0(2131749297, null), new y2b(o6bVar, (byte) 29), z2);
+                if (o6bVar.d3 != null) {
+                }
+                TL_stars.SavedStarGift savedStarGift222 = o6bVar.z2;
+                I.l((savedStarGift222 != null || savedStarGift222.unsaved) ? R.drawable.menu_show_on_profile : R.drawable.menu_hide_from_profile, wi6.M0((savedStarGift222 != null || savedStarGift222.unsaved) ? 2131749880 : 2131750100, null), new y2b(o6bVar, (byte) 13), z7);
+                if (o6bVar.d3 == null) {
+                }
+                z3 = false;
+                I.l(R.drawable.menu_transfer, wi6.M0(2131749818, null), new j4b(o6bVar, b3), z3);
+                I.l(R.drawable.menu_transfer, wi6.M0(2131749818, null), new y2b(o6bVar, b2), o6bVar.d3 == null || (o6bVar.g3 == null && (o6bVar.B2(A13) || o6bVar.H1(A13))));
+                I.l(R.drawable.menu_feature_paid, wi6.M0(2131749416, null), new y2b(o6bVar, (byte) 19), (o6bVar.f1() || l38.p(A13)) ? false : true);
+                I.l(R.drawable.menu_edit_price, wi6.M0(2131750176, null), new y2b(o6bVar, (byte) 20), !o6bVar.f1() && l38.p(A13));
+                I.l(R.drawable.msg_delete, wi6.M0(2131750346, null), new y2b(o6bVar, (byte) 21), !o6bVar.f1() && l38.p(A13));
+                I.l(R.drawable.msg_view_file, wi6.M0(2131749746, null), new y2b(o6bVar, (byte) 22), (o6bVar.z2 == null || o6bVar.p1() == j) ? false : true);
+                I.m(R.drawable.msg_delete, new y2b(o6bVar, (byte) 23), wi6.M0(2131750130, null), o6bVar.d1(), true);
+                I.t = false;
+                I.q0 = true;
+                I.s = (short) 0;
+                I.d0(r8[0] + o6bVar.s0, -bm.M(2.0f));
+                o6bVar.x0(view, I, false);
                 break;
             default:
-                super.onMeasure(i, i2);
+                o6bVar.T1(true);
                 break;
         }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                ((z2b) this.h).invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        switch (this.a) {
-            case 0:
-                super.setTranslationX(f);
-                ((z2b) this.h).invalidate();
-                break;
-            default:
-                super.setTranslationX(f);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        switch (this.a) {
-            case 0:
-                return drawable == ((Drawable) this.b) || drawable == ((Drawable) this.c) || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
-        }
-    }
-
-    @Override // df4
-    public final void z0(float f, int i) {
-        if (i == 1 && f == 1.0f) {
-            this.c = null;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v2b(hcd hcdVar, Context context) {
-        super(context);
-        this.h = hcdVar;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.d = new RectF();
-        this.b = y40.e(context, R.drawable.filled_gram_earnings);
-        paint.setColor(654311423);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v2b(z2b z2bVar, Context context) {
-        super(context);
-        this.h = z2bVar;
-        i83 i83Var = i83.h;
-        this.e = new fo0(0, this, i83Var, 380L, false);
-        this.f = new ef4(1, this, i83Var, 380L, 1.0f);
-        this.d = context.getDrawable(R.drawable.ic_ab_close).mutate();
-        d();
     }
 }

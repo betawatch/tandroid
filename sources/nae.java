@@ -1,14 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.io.Closeable;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class nae {
-    public static final lf4 a;
-    public static final lf4[] b;
-
-    static {
-        lf4 lf4Var = new lf4("register", -1, 1L, true);
-        a = lf4Var;
-        b = new lf4[]{lf4Var, new lf4("unregister", -1, 1L, true)};
+    public static final void a(Closeable closeable, Throwable th) {
+        if (closeable != null) {
+            if (th == null) {
+                closeable.close();
+                return;
+            }
+            try {
+                closeable.close();
+            } catch (Throwable th2) {
+                aze.a(th, th2);
+            }
+        }
     }
 }

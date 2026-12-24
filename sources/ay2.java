@@ -1,47 +1,62 @@
 // default package
 
-import android.view.ViewPropertyAnimator;
-import java.util.ArrayList;
-import org.telegram.ui.ContactsActivity;
+import org.telegram.messenger.voip.VoIPPendingCall;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ay2 implements Runnable {
+public final /* synthetic */ class ay2 implements tw7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ContactsActivity b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ ay2(ContactsActivity contactsActivity, byte b) {
+    public /* synthetic */ ay2(Object obj, byte b) {
         this.a = b;
-        this.b = contactsActivity;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+        za zaVar;
         byte b = this.a;
-        ContactsActivity contactsActivity = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                contactsActivity.i0 = null;
+                k40 k40Var = (k40) obj;
+                if (i == 25) {
+                    k40Var.o(false);
+                    break;
+                }
+                break;
+            case 1:
+                fzb fzbVar = (fzb) obj;
+                if (i == 268) {
+                    fzbVar.getTextView().invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                ((jy0) obj).invalidate();
+                break;
+            case 3:
+                hb9 hb9Var = (hb9) obj;
+                if (objArr.length > 1 && objArr[1] == hb9Var.k2) {
+                    hb9Var.y0();
+                    break;
+                }
+                break;
+            case 4:
+                rwb rwbVar = (rwb) obj;
+                if (i == 262) {
+                    bm.g3(new mcb((Object) rwbVar, (byte) 28));
+                    break;
+                }
+                break;
+            case 5:
+                ((VoIPPendingCall) obj).lambda$new$0(i, i2, objArr);
                 break;
             default:
-                ef4 ef4Var = contactsActivity.a;
-                ef4Var.c(contactsActivity.r ? 0.0f : 1.0f);
-                ey2 ey2Var = contactsActivity.b;
-                float f = ef4Var.f;
-                ArrayList arrayList = ey2Var.R;
-                ey2Var.P = f;
-                byte b2 = 0;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    ((pe6) arrayList.get(i)).setLetterProgress(f);
-                }
-                contactsActivity.b.Y(contactsActivity.r ? 1 : 2, false);
-                contactsActivity.d.B0(0);
-                ViewPropertyAnimator withEndAction = contactsActivity.d.animate().alpha(1.0f).setDuration(220L).setInterpolator(i83.h).withEndAction(new ay2(contactsActivity, b2));
-                contactsActivity.i0 = withEndAction;
-                withEndAction.start();
-                if (contactsActivity.r) {
-                    ef4Var.e = (byte) 80;
-                    ef4Var.a(1.0f);
+                m8d m8dVar = (m8d) obj;
+                if (!m8dVar.r && (zaVar = m8dVar.a) != null) {
+                    zaVar.g3.O(true);
                     break;
                 }
                 break;

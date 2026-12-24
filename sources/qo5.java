@@ -1,161 +1,125 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
+import j$.util.Objects;
+import java.io.EOFException;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class qo5 extends an9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public dg5 f;
-    public String h;
-    public int n;
-    public final /* synthetic */ ro5 r;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class qo5 implements wec {
+    public static final is4 f;
+    public static final is4 g;
+    public final wec a;
+    public final is4 b;
+    public is4 c;
+    public byte[] d;
+    public int e;
 
-    public qo5(ro5 ro5Var, Context context) {
-        this.r = ro5Var;
-        this.c = context;
-        C(true);
+    static {
+        hs4 hs4Var = new hs4();
+        hs4Var.s = yn7.n("application/id3");
+        f = new is4(hs4Var);
+        hs4 hs4Var2 = new hs4();
+        hs4Var2.s = yn7.n("application/x-emsg");
+        g = new is4(hs4Var2);
     }
 
-    @Override // an9
-    public final boolean D(co9 co9Var) {
-        return d(co9Var.b()) == 0;
-    }
-
-    public final void E(String str) {
-        ro5 ro5Var = this.r;
-        if (ro5Var.R) {
-            boolean isEmpty = TextUtils.isEmpty(str);
-            bn9 bn9Var = ro5Var.d;
-            if (isEmpty) {
-                bn9Var.setBackground(null);
-            } else {
-                m7c.h(j6c.X5, ro5Var.getResourceProvider(), bn9Var);
+    public qo5(wec wecVar, int i) {
+        this.a = wecVar;
+        if (i == 1) {
+            this.b = f;
+        } else {
+            if (i != 3) {
+                vi6.i(nu9.k(i, "Unknown metadataType: "));
+                throw null;
             }
+            this.b = g;
         }
-        if (this.n != 0) {
-            ro5Var.getConnectionsManager().cancelRequest(this.n, true);
-            this.n = 0;
-        }
-        dg5 dg5Var = this.f;
-        if (dg5Var != null) {
-            cm.r(dg5Var);
-            this.f = null;
-        }
-        this.h = null;
-        int b = b();
-        if (b > 0) {
-            this.d.clear();
-            this.e.clear();
-            q(0, b);
-        }
-        boolean isEmpty2 = TextUtils.isEmpty(str);
-        rkb rkbVar = ro5Var.b;
-        if (isEmpty2) {
-            rkbVar.setVisibility(8);
-            ro5Var.b.e(false, true);
-            return;
-        }
-        int visibility = rkbVar.getVisibility();
-        rkb rkbVar2 = ro5Var.b;
-        if (visibility != 0) {
-            rkbVar2.setVisibility(0);
-            ro5Var.b.e(true, false);
-        } else {
-            rkbVar2.e(true, true);
-        }
-        dg5 dg5Var2 = new dg5(this, str, (byte) 9);
-        this.f = dg5Var2;
-        cm.g3(dg5Var2, 300L);
+        this.d = new byte[0];
+        this.e = 0;
     }
 
-    @Override // gn9
-    public final int b() {
-        return this.e.size() + this.d.size() + (!this.e.isEmpty() ? 1 : 0);
+    @Override // wec
+    public final void a(long j, int i, int i2, int i3, vec vecVar) {
+        this.c.getClass();
+        int i4 = this.e - i3;
+        m88 m88Var = new m88(Arrays.copyOfRange(this.d, i4 - i2, i4));
+        byte[] bArr = this.d;
+        System.arraycopy(bArr, i4, bArr, 0, i3);
+        this.e = i3;
+        String str = this.c.t;
+        is4 is4Var = this.b;
+        String str2 = is4Var.t;
+        String str3 = is4Var.t;
+        if (!Objects.equals(str, str2)) {
+            if (!"application/x-emsg".equals(this.c.t)) {
+                rtd.f("HlsSampleStreamWrapper", "Ignoring sample for unsupported format: " + this.c.t);
+                return;
+            }
+            b84 c = qs.c(m88Var);
+            is4 a = c.a();
+            if (a == null || !Objects.equals(str3, a.t)) {
+                rtd.f("HlsSampleStreamWrapper", "Ignoring EMSG. Expected it to contain wrapped " + str3 + " but actual wrapped format: " + c.a());
+                return;
+            }
+            byte[] c2 = c.c();
+            c2.getClass();
+            m88Var = new m88(c2);
+        }
+        int a2 = m88Var.a();
+        wec wecVar = this.a;
+        wecVar.e(a2, m88Var);
+        wecVar.a(j, i, a2, 0, vecVar);
     }
 
-    @Override // gn9
-    public final long c(int i) {
-        if (d(i) != 0) {
-            return -1L;
+    @Override // wec
+    public final void b(m88 m88Var, int i, int i2) {
+        int i3 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i3) {
+            bArr = Arrays.copyOf(bArr, (i3 / 2) + i3);
+            this.d = bArr;
         }
-        ArrayList arrayList = i > this.d.size() ? this.e : this.d;
-        if (i > this.d.size()) {
-            i = (i - this.d.size()) - 1;
-        }
-        return ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).set.id;
+        m88Var.k(this.e, i, bArr);
+        this.e += i;
     }
 
-    @Override // gn9
-    public final int d(int i) {
-        return this.d.size() == i ? 1 : 0;
-    }
-
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        ArrayList arrayList;
-        if (d(i) != 0) {
-            return;
+    @Override // wec
+    public final int c(p93 p93Var, int i, boolean z) {
+        int i2 = this.e + i;
+        byte[] bArr = this.d;
+        if (bArr.length < i2) {
+            bArr = Arrays.copyOf(bArr, (i2 / 2) + i2);
+            this.d = bArr;
         }
-        boolean z = i > this.d.size();
+        int read = p93Var.read(bArr, this.e, i);
+        if (read != -1) {
+            this.e += read;
+            return read;
+        }
         if (z) {
-            arrayList = this.e;
-            i = (i - this.d.size()) - 1;
-        } else {
-            arrayList = this.d;
+            return -1;
         }
-        ilb ilbVar = (ilb) co9Var.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) arrayList.get(i);
-        ilbVar.d(tL_messages_stickerSet, i != arrayList.size() - 1, !z);
-        String str = this.h;
-        String lowerCase = str != null ? str.toLowerCase(Locale.ROOT) : "";
-        ro5 ro5Var = this.r;
-        f6c resourceProvider = ro5Var.getResourceProvider();
-        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-        String str2 = stickerSet.title;
-        Locale locale = Locale.ROOT;
-        int indexOf = str2.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf != -1) {
-            SpannableString spannableString = new SpannableString(stickerSet.title);
-            spannableString.setSpan(new bw4(j6c.k6, resourceProvider), indexOf, lowerCase.length() + indexOf, 0);
-            ilbVar.b.setText(spannableString);
-        }
-        int indexOf2 = stickerSet.short_name.toLowerCase(locale).indexOf(lowerCase);
-        if (indexOf2 != -1) {
-            String str3 = stickerSet.emojis ? "t.me/addemoji/" : "t.me/addstickers/";
-            int length = str3.length() + indexOf2;
-            SpannableString spannableString2 = new SpannableString(str3 + stickerSet.short_name);
-            spannableString2.setSpan(new bw4(j6c.k6, resourceProvider), length, lowerCase.length() + length, 0);
-            ilbVar.c.setText(spannableString2);
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = ro5Var.r;
-        ilbVar.b(tL_messages_stickerSet.set.id == (tL_messages_stickerSet2 != null ? tL_messages_stickerSet2.set.id : ro5Var.k0(ro5Var.w) != null ? ro5Var.k0(ro5Var.w).id : 0L), false);
+        throw new EOFException();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        ilb ilbVar;
-        if (i != 0) {
-            int i2 = j6c.v6;
-            ro5 ro5Var = this.r;
-            qq5 qq5Var = new qq5(this.c, i2, 21, 0, 0, false, false, ro5Var.getResourceProvider());
-            qq5Var.setText(on6.M0(ro5Var.R ? 2131752078 : 2131752077, null));
-            ilbVar = qq5Var;
-        } else {
-            ilb ilbVar2 = new ilb(this.c, 3);
-            m7c.h(j6c.X5, null, ilbVar2);
-            ilbVar = ilbVar2;
-        }
-        ilbVar.setLayoutParams(new on9(-1, -2));
-        return new lm9(ilbVar);
+    @Override // wec
+    public final /* synthetic */ void e(int i, m88 m88Var) {
+        m0c.b(this, m88Var, i);
+    }
+
+    @Override // wec
+    public final int f(p93 p93Var, int i, boolean z) {
+        return c(p93Var, i, z);
+    }
+
+    @Override // wec
+    public final void g(is4 is4Var) {
+        this.c = is4Var;
+        this.a.g(this.b);
+    }
+
+    @Override // wec
+    public final void d(long j) {
     }
 }

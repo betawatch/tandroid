@@ -1,33 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class nk0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wk0 b;
+import android.content.Context;
 
-    public /* synthetic */ nk0(wk0 wk0Var, byte b) {
-        this.a = b;
-        this.b = wk0Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class nk0 {
+    public Context a;
+
+    public nk0(Context context) {
+        this.a = context.getApplicationContext();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wk0 wk0Var = this.b;
-        switch (b) {
-            case 0:
-                hl0 hl0Var = wk0Var.p0;
-                wee weeVar = hl0Var.c;
-                if (weeVar == null) {
-                    weeVar = new el0();
-                    hl0Var.c = weeVar;
-                }
-                weeVar.b();
-                break;
-            default:
-                wk0Var.p0.u = false;
-                break;
+    public final k83 a() {
+        Context context = this.a;
+        if (context == null) {
+            throw new IllegalStateException(Context.class.getCanonicalName() + " must be set");
         }
+        k83 k83Var = new k83();
+        k83Var.a = ts3.a(fsd.a);
+        lx5 lx5Var = new lx5(context);
+        k83Var.b = lx5Var;
+        k83Var.c = ts3.a(new xq4((Object) lx5Var, (Object) new q43(lx5Var, (byte) 0), (byte) 11));
+        lx5 lx5Var2 = k83Var.b;
+        k83Var.d = new k59((Object) lx5Var2, (byte) 8);
+        w79 a = ts3.a(new fn4(k83Var.d, ts3.a(new q43(lx5Var2, (byte) 1)), (byte) 23));
+        k83Var.e = a;
+        klf klfVar = new klf((byte) 25);
+        lx5 lx5Var3 = k83Var.b;
+        on9 on9Var = new on9((Object) lx5Var3, (Object) a, (Object) klfVar, (byte) 6);
+        w79 w79Var = k83Var.a;
+        w79 w79Var2 = k83Var.c;
+        k83Var.f = ts3.a(new on9((Object) new ko2(w79Var, w79Var2, on9Var, a, a, (byte) 3), (Object) new gt2(lx5Var3, w79Var2, a, on9Var, w79Var, a, a), (Object) new yja(w79Var, a, on9Var, a, false, (byte) 20), (byte) 14));
+        return k83Var;
     }
 }

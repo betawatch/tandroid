@@ -1,33 +1,65 @@
 // default package
 
-import android.graphics.Color;
 import android.os.SystemClock;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class st3 extends CharacterStyle implements UpdateAppearance {
-    public final long a;
-    public long b;
-    public final int c;
-    public final int d;
-    public boolean e;
+public abstract class st3 {
+    public static double a;
+    public static long b;
+    public static final int[] c = new int[0];
+    public static final long[] d = new long[0];
+    public static final Object[] e = new Object[0];
 
-    public st3(long j, int i, int i2) {
-        this.a = j;
-        this.c = i;
-        this.d = i2;
+    public static final int a(int i, int i2, int[] iArr) {
+        iArr.getClass();
+        int i3 = i - 1;
+        int i4 = 0;
+        while (i4 <= i3) {
+            int i5 = (i4 + i3) >>> 1;
+            int i6 = iArr[i5];
+            if (i6 < i2) {
+                i4 = i5 + 1;
+            } else {
+                if (i6 <= i2) {
+                    return i5;
+                }
+                i3 = i5 - 1;
+            }
+        }
+        return ~i4;
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        long uptimeMillis = SystemClock.uptimeMillis();
-        textPaint.setColor(lq2.f(vt3.b(Math.max(0.0f, Math.min(1.0f, (uptimeMillis - this.a) / 750.0f))), this.c, this.d));
-        if (this.b > 0) {
-            float max = 1.0f - Math.max(0.0f, Math.min(1.0f, (uptimeMillis - r5) / 220.0f));
-            textPaint.setAlpha((int) (Color.alpha(r2) * fr1.f(max, max, max, 1.0f)));
+    public static final int b(long[] jArr, int i, long j) {
+        jArr.getClass();
+        int i2 = i - 1;
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) >>> 1;
+            long j2 = jArr[i4];
+            if (j2 < j) {
+                i3 = i4 + 1;
+            } else {
+                if (j2 <= j) {
+                    return i4;
+                }
+                i2 = i4 - 1;
+            }
         }
+        return ~i3;
+    }
+
+    public static synchronized long c() {
+        synchronized (st3.class) {
+            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
+                return bd3.d(a.b).b();
+            }
+            return (long) a;
+        }
+    }
+
+    public static boolean d() {
+        return c() >= 3000000;
     }
 }

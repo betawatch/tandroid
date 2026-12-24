@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-final class zzeb extends gyb implements l05 {
+final class zzeb extends lsb implements ow4 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ String zzc;
@@ -13,8 +13,8 @@ final class zzeb extends gyb implements l05 {
     private /* synthetic */ Object zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzeb(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, zzhh zzhhVar, v03 v03Var) {
-        super(2, v03Var);
+    public zzeb(zzeh zzehVar, String str, zzdw zzdwVar, zzdq zzdqVar, long j, zzhh zzhhVar, nz2 nz2Var) {
+        super(2, nz2Var);
         this.zzb = zzehVar;
         this.zzc = str;
         this.zzd = zzdwVar;
@@ -23,16 +23,16 @@ final class zzeb extends gyb implements l05 {
         this.zzg = zzhhVar;
     }
 
-    @Override // jh0
-    public final v03 create(Object obj, v03 v03Var) {
-        zzeb zzebVar = new zzeb(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, this.zzg, v03Var);
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        zzeb zzebVar = new zzeb(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, this.zzg, nz2Var);
         zzebVar.zzh = obj;
         return zzebVar;
     }
 
-    @Override // l05
+    @Override // ow4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzeb) create((zzgr) obj, (v03) obj2)).invokeSuspend(fsc.a);
+        return ((zzeb) create((zzgr) obj, (nz2) obj2)).invokeSuspend(emc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x00ae, code lost:
@@ -51,7 +51,7 @@ final class zzeb extends gyb implements l05 {
     
         if (r15 != r5) goto L28;
      */
-    @Override // jh0
+    @Override // yg0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -59,9 +59,9 @@ final class zzeb extends gyb implements l05 {
         zzgr zzgrVar;
         zzeq zzeqVar;
         int i = this.zza;
-        r13 r13Var = r13.a;
+        j03 j03Var = j03.a;
         if (i == 0) {
-            wjf.b(obj);
+            icf.b(obj);
             zzgrVar = (zzgr) this.zzh;
             zzeh zzehVar = this.zzb;
             zzeqVar = zzehVar.zzc;
@@ -76,7 +76,7 @@ final class zzeb extends gyb implements l05 {
                     String str2 = this.zzc;
                     zzdq zzdqVar = this.zze;
                     zzfp zzfpVar = new zzfp(str2);
-                    zzdwVar = j36.a(zzdqVar, zzdq.zza) ? new zzge(zzfpVar) : new zzgb(zzfpVar, new zzct());
+                    zzdwVar = ry5.a(zzdqVar, zzdq.zza) ? new zzge(zzfpVar) : new zzgb(zzfpVar, new zzct());
                 }
                 zzdw zzdwVar2 = zzdwVar;
                 String str3 = this.zzc;
@@ -86,25 +86,25 @@ final class zzeb extends gyb implements l05 {
                 this.zza = 3;
                 obj = new zzhg(new zzee(zzehVar, j, zzdwVar2, str3, zzhhVar, null));
             }
-            return r13Var;
+            return j03Var;
         }
         if (i == 1) {
             zzgrVar = (zzgr) this.zzh;
-            wjf.b(obj);
+            icf.b(obj);
             this.zzh = null;
             this.zza = 2;
             obj = ((zzhf) obj).zza(zzgrVar.zza(), this);
         } else {
             if (i == 2) {
-                wjf.b(obj);
+                icf.b(obj);
                 return (zzeq) obj;
             }
             if (i != 3) {
-                wjf.b(obj);
+                icf.b(obj);
                 return (zzeq) obj;
             }
             zzgrVar = (zzgr) this.zzh;
-            wjf.b(obj);
+            icf.b(obj);
             this.zzh = null;
             this.zza = 4;
             obj = ((zzhg) obj).zza(zzgrVar.zza(), this);

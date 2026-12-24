@@ -2,7 +2,7 @@ package com.google.mlkit.nl.languageid;
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class IdentifiedLanguage {
     public final String a;
@@ -37,18 +37,18 @@ public final class IdentifiedLanguage {
     }
 
     public final String toString() {
-        r2e r2eVar = new r2e("IdentifiedLanguage", (byte) 11);
-        r2e r2eVar2 = new r2e((byte) 5);
-        ((r2e) r2eVar.d).d = r2eVar2;
-        r2eVar.d = r2eVar2;
-        r2eVar2.c = this.a;
-        r2eVar2.b = "languageTag";
+        b0e b0eVar = new b0e("IdentifiedLanguage", (byte) 8);
+        b0e b0eVar2 = new b0e((byte) 2);
+        ((b0e) b0eVar.d).d = b0eVar2;
+        b0eVar.d = b0eVar2;
+        b0eVar2.c = this.a;
+        b0eVar2.b = "languageTag";
         String valueOf = String.valueOf(this.b);
-        w6e w6eVar = new w6e((byte) 5);
-        ((r2e) r2eVar.d).d = w6eVar;
-        r2eVar.d = w6eVar;
-        w6eVar.c = valueOf;
-        w6eVar.b = "confidence";
-        return r2eVar.toString();
+        zzd zzdVar = new zzd((byte) 2);
+        ((b0e) b0eVar.d).d = zzdVar;
+        b0eVar.d = zzdVar;
+        zzdVar.c = valueOf;
+        zzdVar.b = "confidence";
+        return b0eVar.toString();
     }
 }

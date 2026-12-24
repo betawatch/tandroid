@@ -2,38 +2,38 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 final class w implements aw {
-    private final aqd a;
-    private final aqd b;
-    private final aqd c;
-    private final aqd d;
-    private final aqd e;
-    private final aqd f;
+    private final yid a;
+    private final yid b;
+    private final yid c;
+    private final yid d;
+    private final yid e;
+    private final yid f;
 
     public w(Context context, v vVar) {
         bc bcVar;
         o oVar;
         o oVar2;
         if (context == null) {
-            ild.c("instance cannot be null");
+            hed.f("instance cannot be null");
             throw null;
         }
-        rl0 rl0Var = new rl0(context, (byte) 2);
-        this.a = rl0Var;
+        x43 x43Var = new x43(context, (char) 0);
+        this.a = x43Var;
         bcVar = bb.a;
-        wpd b = wpd.b(bcVar);
+        uid b = uid.b(bcVar);
         this.b = b;
         oVar = n.a;
-        au auVar = new au(rl0Var, oVar);
+        au auVar = new au(x43Var, oVar);
         this.c = auVar;
         oVar2 = n.a;
-        wpd b2 = wpd.b(new bp(rl0Var, b, auVar, oVar2));
+        uid b2 = uid.b(new bp(x43Var, b, auVar, oVar2));
         this.d = b2;
-        wpd b3 = wpd.b(new bu(b2));
+        uid b3 = uid.b(new bu(b2));
         this.e = b3;
-        this.f = wpd.b(new ba(b2, b3));
+        this.f = uid.b(new ba(b2, b3));
     }
 
     @Override // com.google.android.play.core.integrity.aw

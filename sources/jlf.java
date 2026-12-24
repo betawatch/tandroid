@@ -1,52 +1,39 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class jlf {
-    public static String a(String str, Object... objArr) {
-        int indexOf;
-        String sb;
-        String valueOf = String.valueOf(str);
-        int i = 0;
-        for (int i2 = 0; i2 < objArr.length; i2++) {
-            Object obj = objArr[i2];
-            if (obj == null) {
-                sb = "null";
-            } else {
-                try {
-                    sb = obj.toString();
-                } catch (Exception e) {
-                    String str2 = obj.getClass().getName() + '@' + Integer.toHexString(System.identityHashCode(obj));
-                    Logger.getLogger("com.google.common.base.Strings").log(Level.WARNING, "Exception during lenientFormat for ".concat(str2), (Throwable) e);
-                    StringBuilder p = wz8.p("<", str2, " threw ");
-                    p.append(e.getClass().getName());
-                    p.append(">");
-                    sb = p.toString();
-                }
-            }
-            objArr[i2] = sb;
+public final class jlf extends xxf {
+    private static final byf zzb = new mvd();
+    private static final jlf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private ayf zzh = yxf.d;
+
+    static {
+        jlf jlfVar = new jlf();
+        zzd = jlfVar;
+        xxf.e(jlf.class, jlfVar);
+    }
+
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        StringBuilder sb2 = new StringBuilder(valueOf.length() + (objArr.length << 4));
-        int i3 = 0;
-        while (i < objArr.length && (indexOf = valueOf.indexOf("%s", i3)) != -1) {
-            sb2.append((CharSequence) valueOf, i3, indexOf);
-            sb2.append(objArr[i]);
-            i3 = indexOf + 2;
-            i++;
+        if (i2 == 2) {
+            return new uzf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", kif.E});
         }
-        sb2.append((CharSequence) valueOf, i3, valueOf.length());
-        if (i < objArr.length) {
-            sb2.append(" [");
-            sb2.append(objArr[i]);
-            for (int i4 = i + 1; i4 < objArr.length; i4++) {
-                sb2.append(", ");
-                sb2.append(objArr[i4]);
-            }
-            sb2.append(']');
+        if (i2 == 3) {
+            return new jlf();
         }
-        return sb2.toString();
+        if (i2 == 4) {
+            return new xre(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

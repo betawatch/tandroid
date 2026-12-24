@@ -1,159 +1,265 @@
 // default package
 
-import java.util.Locale;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class qcc extends b66 {
-    public String e;
-    public String f;
-    public String g;
-    public final StringBuilder h;
-    public String i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public uz m;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class qcc extends zm0 {
+    public static final /* synthetic */ int o3 = 0;
+    public boolean k3;
+    public boolean l3;
+    public float m3;
+    public final /* synthetic */ scc n3;
 
-    public qcc(int i) {
-        super(i, (byte) 2);
-        this.h = new StringBuilder();
-        this.j = false;
-        this.k = false;
-        this.l = false;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qcc(scc sccVar, Context context) {
+        super(context, null);
+        this.n3 = sccVar;
+        this.k3 = true;
+        this.g1 = true;
+        this.i3 = bm.M(200.0f);
     }
 
-    public final void A() {
-        if (this.m == null) {
-            this.m = new uz();
-        }
-        String str = this.g;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            String trim = str.trim();
-            this.g = trim;
-            if (trim.length() > 0) {
-                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
-                uz uzVar = this.m;
-                String str2 = this.g;
-                int f = uzVar.f(str2);
-                if (f != -1) {
-                    uzVar.c[f] = sb2;
-                } else {
-                    int i = uzVar.a;
-                    int i2 = i + 1;
-                    if (i2 < i) {
-                        nn6.k("Must be true");
-                        return;
-                    }
-                    String[] strArr = uzVar.b;
-                    int length = strArr.length;
-                    if (length < i2) {
-                        int i3 = length >= 4 ? i << 1 : 4;
-                        if (i2 <= i3) {
-                            i2 = i3;
-                        }
-                        String[] strArr2 = new String[i2];
-                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
-                        uzVar.b = strArr2;
-                        String[] strArr3 = uzVar.c;
-                        String[] strArr4 = new String[i2];
-                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-                        uzVar.c = strArr4;
-                    }
-                    String[] strArr5 = uzVar.b;
-                    int i4 = uzVar.a;
-                    strArr5[i4] = str2;
-                    uzVar.c[i4] = sb2;
-                    uzVar.a = i4 + 1;
-                }
+    public final void J1(boolean z, ii3 ii3Var) {
+        byte b;
+        scc sccVar = this.n3;
+        sccVar.F = z;
+        if (z) {
+            sccVar.G.g1(0, 0);
+            b = sccVar.F ? (byte) 0 : (byte) 2;
+            sccVar.E = b;
+            rk3 rk3Var = sccVar.x;
+            if (rk3Var != null) {
+                rk3Var.X = b != 0;
+            }
+            if (ii3Var != null) {
+                ii3Var.a0();
+                ii3Var.invalidate();
+            }
+        } else if (ii3Var != null) {
+            sccVar.G.g1(1, 0);
+            b = sccVar.F ? (byte) 0 : (byte) 2;
+            sccVar.E = b;
+            rk3 rk3Var2 = sccVar.x;
+            if (rk3Var2 != null) {
+                rk3Var2.X = b != 0;
             }
         }
-        this.g = null;
-        this.j = false;
-        this.k = false;
-        b66.t(sb);
-        this.i = null;
-    }
-
-    @Override // b66
-    /* renamed from: B, reason: merged with bridge method [inline-methods] */
-    public qcc s() {
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        b66.t(this.h);
-        this.i = null;
-        this.j = false;
-        this.k = false;
-        this.l = false;
-        this.m = null;
-        return this;
-    }
-
-    public final void u(char c) {
-        String valueOf = String.valueOf(c);
-        String str = this.g;
-        if (str != null) {
-            valueOf = str.concat(valueOf);
-        }
-        this.g = valueOf;
-    }
-
-    public final void v(char c) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        sb.append(c);
-    }
-
-    public final void w(String str) {
-        this.k = true;
-        String str2 = this.i;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            sb.append(str2);
-            this.i = null;
-        }
-        if (sb.length() == 0) {
-            this.i = str;
-        } else {
-            sb.append(str);
+        jcc jccVar = sccVar.F0;
+        if (jccVar != null) {
+            jccVar.forceLayout();
         }
     }
 
-    public final void x(int[] iArr) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
+    @Override // bi9
+    public final boolean M0(View view) {
+        return !(view instanceof jm5) || view.isClickable();
+    }
+
+    @Override // android.view.ViewGroup
+    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
+        super.addView(view, i, layoutParams);
+        view.setTranslationY(this.m3);
+        view.setTranslationX(0.0f);
+        view.setAlpha(1.0f);
+    }
+
+    @Override // zm0, bi9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        scc sccVar = this.n3;
+        if (sccVar.d1 != null) {
+            canvas.save();
+            canvas.translate(sccVar.d1.getLeft(), sccVar.d1.getY());
+            sccVar.d1.draw(canvas);
+            canvas.restore();
         }
-        for (int i : iArr) {
-            sb.appendCodePoint(i);
+        super.dispatchDraw(canvas);
+        if (getItemAnimator() != null) {
+            getItemAnimator().k();
         }
     }
 
-    public final void y(String str) {
-        String str2 = this.e;
-        if (str2 != null) {
-            str = str2.concat(str);
+    @Override // zm0, bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (getItemAnimator() != null) {
+            getItemAnimator().k();
         }
-        this.e = str;
-        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
+        if (this.n3.d1 == view) {
+            return true;
+        }
+        return super.drawChild(canvas, view, j);
     }
 
-    public final String z() {
-        String str = this.e;
-        if (str != null && str.length() != 0) {
-            return this.e;
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        scc sccVar = this.n3;
+        if (sccVar.x != null && this.m3 != 0.0f) {
+            int paddingTop = getPaddingTop();
+            if (paddingTop != 0) {
+                canvas.save();
+                canvas.translate(0.0f, paddingTop);
+            }
+            sccVar.x.c(canvas, true);
+            if (paddingTop != 0) {
+                canvas.restore();
+            }
         }
-        nn6.k("Must be false");
-        return null;
+        super.onDraw(canvas);
+    }
+
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        if (!this.W1) {
+            HashSet hashSet = scc.s1;
+            scc sccVar = this.n3;
+            if (sccVar.getParentLayout() == null || !((ActionBarLayout) sccVar.getParentLayout()).v()) {
+                if (motionEvent.getAction() == 0) {
+                    aVar = ((e) sccVar).actionBar;
+                    aVar.getClass();
+                    gi9 adapter = getAdapter();
+                    if (sccVar.c != adapter.b()) {
+                        this.l3 = true;
+                        adapter.f();
+                        this.l3 = false;
+                    }
+                }
+                return super.onInterceptTouchEvent(motionEvent);
+            }
+        }
+        return false;
+    }
+
+    @Override // zm0, bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        if (this.k3) {
+            scc sccVar = this.n3;
+            if (sccVar.getMessagesController().T1) {
+                if (sccVar.y > 0) {
+                    this.l3 = true;
+                    cc6 cc6Var = (cc6) getLayoutManager();
+                    aVar = ((e) sccVar).actionBar;
+                    cc6Var.g1(1, (int) aVar.getTranslationY());
+                    this.l3 = false;
+                }
+                this.k3 = false;
+            }
+        }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        cc6 cc6Var;
+        int K0;
+        if (!this.W1) {
+            HashSet hashSet = scc.s1;
+            scc sccVar = this.n3;
+            if (sccVar.getParentLayout() == null || !((ActionBarLayout) sccVar.getParentLayout()).v()) {
+                int action = motionEvent.getAction();
+                if (action == 0) {
+                    setOverScrollMode(0);
+                }
+                if (action == 1 || action == 3) {
+                    ybc ybcVar = sccVar.P;
+                    if (ybcVar.E != 0 && sccVar.Q.e && ybcVar.i(null, 4) != 0) {
+                        sccVar.Q.getClass();
+                    }
+                }
+                boolean onTouchEvent = super.onTouchEvent(motionEvent);
+                if ((action == 1 || action == 3) && sccVar.E == 2 && sccVar.y > 0 && (K0 = (cc6Var = (cc6) getLayoutManager()).K0()) == 0) {
+                    int paddingTop = getPaddingTop();
+                    View m = cc6Var.m(K0);
+                    int M = (int) (bm.M(hqa.m1 ? 78.0f : 72.0f) * 0.85f);
+                    int measuredHeight = m.getMeasuredHeight() + (m.getTop() - paddingTop);
+                    long currentTimeMillis = System.currentTimeMillis() - sccVar.Z;
+                    if (measuredHeight < M || currentTimeMillis < 200) {
+                        C0(0, measuredHeight, a73.h);
+                        sccVar.E = (byte) 2;
+                    } else if (sccVar.E != 1) {
+                        if (this.m3 == 0.0f) {
+                            C0(0, m.getTop() - paddingTop, a73.h);
+                        }
+                        if (!sccVar.a0) {
+                            sccVar.a0 = true;
+                            try {
+                                performHapticFeedback(3, 2);
+                            } catch (Exception unused) {
+                            }
+                            rk3 rk3Var = sccVar.x;
+                            if (rk3Var != null) {
+                                rk3Var.a(true);
+                            }
+                        }
+                        ((ii3) m).g0();
+                        sccVar.E = (byte) 1;
+                    }
+                    float f = this.m3;
+                    if (f != 0.0f) {
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                        ofFloat.addUpdateListener(new wlb(this, (byte) 12));
+                        ofFloat.setDuration(Math.max(100L, (long) nu9.x(this.m3, bm.M(72.0f), 120.0f, 350.0f)));
+                        ofFloat.setInterpolator(a73.h);
+                        setScrollEnabled(false);
+                        ofFloat.addListener(new eeb(this, (byte) 15));
+                        ofFloat.start();
+                    }
+                }
+                return onTouchEvent;
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewManager
+    public final void removeView(View view) {
+        super.removeView(view);
+        view.setTranslationY(0.0f);
+        view.setTranslationX(0.0f);
+        view.setAlpha(1.0f);
+    }
+
+    @Override // zm0, bi9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.l3) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView
+    public final void setAdapter(gi9 gi9Var) {
+        super.setAdapter(gi9Var);
+        this.k3 = true;
+    }
+
+    public final void setViewsOffset(float f) {
+        View m;
+        this.m3 = f;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            getChildAt(i).setTranslationY(f);
+        }
+        if (this.D1 != -1 && (m = getLayoutManager().m(this.D1)) != null) {
+            int left = m.getLeft();
+            int top = (int) (m.getTop() + f);
+            int right = m.getRight();
+            int bottom = (int) (m.getBottom() + f);
+            Rect rect = this.F1;
+            rect.set(left, top, right, bottom);
+            this.C1.setBounds(rect);
+        }
+        invalidate();
     }
 }

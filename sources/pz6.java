@@ -1,21 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class pz6 {
-    public final Context a;
-    public boolean b;
-    public zk0 c;
-    public short d;
-    public Handler e;
-    public pc4 f;
-    public byte g;
+    public String a;
+    public long b;
+    public boolean c;
+    public float d = 0.0f;
+    public float e = 1.0f;
 
-    public pz6(Context context) {
-        this.a = context;
-        this.c = new zk0(context, false);
+    public final String toString() {
+        return "@" + this.a + "\n0\n0\n" + this.b + "\n" + (this.c ? 1 : 0) + ";" + this.d + ";" + this.e + "\n0";
     }
 }

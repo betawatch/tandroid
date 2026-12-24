@@ -1,100 +1,105 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import java.nio.FloatBuffer;
-import java.util.ArrayList;
-import org.telegram.messenger.video.MediaCodecPlayer;
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.KeyEvent;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ayc extends TLObject {
-    public static final /* synthetic */ int C = 0;
-    public MediaCodecPlayer B;
-    public int a;
-    public boolean b;
-    public boolean c;
-    public String d;
-    public float e = 1.0f;
-    public long f = 0;
-    public boolean i = true;
-    public float j;
-    public float k;
-    public int l;
-    public int m;
-    public long o;
-    public oo2 r;
-    public FloatBuffer s;
-    public FloatBuffer t;
-    public gn u;
-    public float v;
-    public SurfaceTexture z;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ayc extends m0d {
+    private final Path s;
+    public final RectF w;
+    public up x;
+    public final /* synthetic */ hyc y;
 
-    public static ArrayList a(aqb aqbVar) {
-        if (aqbVar == null || aqbVar.T == null) {
-            return null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ayc(Activity activity, boolean z, hyc hycVar) {
+        super(activity);
+        this.y = hycVar;
+        this.c = new qo((int[]) null);
+        this.a = activity;
+        setSystemUiVisibility(1792);
+        bm.i2(activity);
+        OrientationHelper.cameraRotationDisabled = true;
+        if (!z) {
+            this.e = true;
         }
-        ArrayList arrayList = new ArrayList();
-        for (int i = 0; i < aqbVar.T.size(); i++) {
-            aqb aqbVar2 = (aqb) aqbVar.T.get(i);
-            ayc aycVar = new ayc();
-            aycVar.e = 1.0f;
-            aycVar.f = 0L;
-            aycVar.i = true;
-            aycVar.b = aqbVar2.K;
-            aycVar.c = aqbVar2.Y;
-            aycVar.d = aqbVar2.L.getAbsolutePath();
-            aycVar.e = aqbVar2.P;
-            aycVar.i = aqbVar2.U;
-            aycVar.f = aqbVar2.X;
-            aycVar.j = aqbVar2.V;
-            aycVar.k = aqbVar2.W;
-            aycVar.l = aqbVar2.k0;
-            aycVar.m = aqbVar2.l0;
-            aycVar.o = aqbVar2.h0;
-            aycVar.r = (oo2) aqbVar.S.e.get(i);
-            arrayList.add(aycVar);
-        }
-        return arrayList;
+        this.s = new Path();
+        this.w = new RectF();
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        int readInt32 = inputSerializedData.readInt32(z);
-        this.a = readInt32;
-        this.b = (readInt32 & 1) != 0;
-        this.i = (readInt32 & 2) != 0;
-        this.c = (readInt32 & 4) != 0;
-        this.d = inputSerializedData.readString(z);
-        this.e = inputSerializedData.readFloat(z);
-        this.f = inputSerializedData.readInt64(z);
-        this.j = inputSerializedData.readFloat(z);
-        this.k = inputSerializedData.readFloat(z);
-        this.l = inputSerializedData.readInt32(z);
-        this.m = inputSerializedData.readInt32(z);
-        this.o = inputSerializedData.readInt64(z);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        hyc hycVar = this.y;
+        if (!hycVar.E0 || getAlpha() == 0.0f) {
+            super.dispatchDraw(canvas);
+            return;
+        }
+        float scaleX = hycVar.d0.getScaleX() * hycVar.d0.getWidth();
+        float scaleY = hycVar.d0.getScaleY() * hycVar.d0.getHeight();
+        float x = hycVar.d0.getX() + ((hycVar.d0.getWidth() - scaleX) / 2.0f);
+        float y = hycVar.d0.getY() + ((hycVar.d0.getHeight() - scaleY) / 2.0f);
+        canvas.save();
+        this.s.rewind();
+        RectF rectF = this.w;
+        rectF.set(x, y, scaleX + x, scaleY + y);
+        float M = bm.M(4.0f);
+        this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
+        this.s.close();
+        canvas.clipPath(this.s);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 
-    @Override // org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        boolean z = this.b;
-        int i = this.a;
-        int i2 = z ? i | 1 : i & (-2);
-        this.a = i2;
-        int i3 = this.i ? i2 | 2 : i2 & (-3);
-        this.a = i3;
-        int i4 = this.c ? i3 | 4 : i3 & (-5);
-        this.a = i4;
-        outputSerializedData.writeInt32(i4);
-        outputSerializedData.writeString(this.d);
-        outputSerializedData.writeFloat(this.e);
-        outputSerializedData.writeInt64(this.f);
-        outputSerializedData.writeFloat(this.j);
-        outputSerializedData.writeFloat(this.k);
-        outputSerializedData.writeInt32(this.l);
-        outputSerializedData.writeInt32(this.m);
-        outputSerializedData.writeInt64(this.o);
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        VoIPServiceState sharedState;
+        hyc hycVar = this.y;
+        if (hycVar.G0 || hycVar.E0) {
+            return false;
+        }
+        int keyCode = keyEvent.getKeyCode();
+        if (keyCode == 4 && keyEvent.getAction() == 1) {
+            hycVar.g();
+            return true;
+        }
+        if ((keyCode != 25 && keyCode != 24) || hycVar.p0 != 15 || (sharedState = VoIPService.getSharedState()) == null) {
+            return super.dispatchKeyEvent(keyEvent);
+        }
+        sharedState.stopRinging();
+        return true;
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        if (this.y.l1) {
+            return;
+        }
+        super.draw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (Build.VERSION.SDK_INT < 33 || this.x != null) {
+            return;
+        }
+        this.x = t4.j(this, new rxc(this.y, (byte) 14));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        up upVar;
+        if (Build.VERSION.SDK_INT >= 33 && (upVar = this.x) != null) {
+            t4.l(this, upVar);
+            this.x = null;
+        }
+        super.onDetachedFromWindow();
     }
 }

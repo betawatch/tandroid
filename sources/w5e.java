@@ -1,19 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class w5e implements j58 {
-    public static final w5e a = new w5e();
-
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class w5e {
+    public static final int a(rt rtVar, Object obj, int i) {
+        int i2 = rtVar.c;
+        if (i2 == 0) {
+            return -1;
         }
-        throw null;
+        try {
+            int a = st3.a(i2, i, rtVar.a);
+            if (a < 0 || ry5.a(obj, rtVar.b[a])) {
+                return a;
+            }
+            int i3 = a + 1;
+            while (i3 < i2 && rtVar.a[i3] == i) {
+                if (ry5.a(obj, rtVar.b[i3])) {
+                    return i3;
+                }
+                i3++;
+            }
+            for (int i4 = a - 1; i4 >= 0 && rtVar.a[i4] == i; i4--) {
+                if (ry5.a(obj, rtVar.b[i4])) {
+                    return i4;
+                }
+            }
+            return ~i3;
+        } catch (IndexOutOfBoundsException unused) {
+            vg.b();
+            return 0;
+        }
     }
 }

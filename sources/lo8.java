@@ -1,67 +1,42 @@
 // default package
 
-import android.view.KeyEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lo8 implements wd, ck, rm9, m8 {
+public final /* synthetic */ class lo8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ so8 b;
+    public final /* synthetic */ mo8 b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ lo8(so8 so8Var, byte b) {
+    public /* synthetic */ lo8(mo8 mo8Var, Runnable runnable, byte b) {
         this.a = b;
-        this.b = so8Var;
+        this.b = mo8Var;
+        this.c = runnable;
     }
 
-    @Override // ck
-    public final void B(int i, int i2, boolean z) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        so8 so8Var = this.b;
+        Runnable runnable = this.c;
+        mo8 mo8Var = this.b;
         switch (b) {
-            case 1:
-                so8Var.q0(i, z);
+            case 0:
+                mxa mxaVar = mo8Var.d;
+                if (mxaVar.I) {
+                    mo8Var.I = runnable;
+                    mxaVar.a(true);
+                    break;
+                }
                 break;
             default:
-                so8Var.q0(i, z);
+                mxa mxaVar2 = mo8Var.d;
+                if (mxaVar2.I) {
+                    mo8Var.I = runnable;
+                    mxaVar2.a(true);
+                    break;
+                }
                 break;
-        }
-    }
-
-    @Override // rm9
-    public final boolean d(int i, View view) {
-        so8 so8Var = this.b;
-        if (so8Var.c0) {
-            so8Var.m0(view, so8Var.N.e.get(i));
-            return true;
-        }
-        if (!(view instanceof mn8)) {
-            return false;
-        }
-        go9 go9Var = so8Var.Z;
-        boolean z = !((mn8) view).d();
-        so8Var.b0 = z;
-        go9Var.d(i, view, z);
-        return false;
-    }
-
-    @Override // m8
-    public final void o(KeyEvent keyEvent) {
-        so8 so8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (so8Var = this.b).q0) != null && o8Var.isShowing()) {
-            so8Var.q0.d(true);
-        }
-    }
-
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        so8 so8Var = this.b;
-        ro8 ro8Var = so8Var.x0;
-        if (ro8Var != null) {
-            ro8Var.c();
-        } else {
-            so8Var.j0();
         }
     }
 }

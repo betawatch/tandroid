@@ -1,34 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class z97 implements ma7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ na7 b;
-    public final /* synthetic */ long c;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.FrameLayout;
+import android.widget.HeaderViewListAdapter;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
 
-    public /* synthetic */ z97(na7 na7Var, long j, byte b) {
-        this.a = b;
-        this.b = na7Var;
-        this.c = j;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class z97 implements sva, ja7, AdapterView.OnItemClickListener {
+    public Rect a;
+
+    public static int m(ListAdapter listAdapter, Context context, int i) {
+        int count = listAdapter.getCount();
+        FrameLayout frameLayout = null;
+        View view = null;
+        int i2 = 0;
+        int i3 = 0;
+        for (int i4 = 0; i4 < count; i4++) {
+            int itemViewType = listAdapter.getItemViewType(i4);
+            if (itemViewType != i3) {
+                view = null;
+                i3 = itemViewType;
+            }
+            if (frameLayout == null) {
+                frameLayout = new FrameLayout(context);
+            }
+            view = listAdapter.getView(i4, view, frameLayout);
+            view.measure(0, 0);
+            int measuredWidth = view.getMeasuredWidth();
+            if (measuredWidth >= i) {
+                return i;
+            }
+            if (measuredWidth > i2) {
+                i2 = measuredWidth;
+            }
+        }
+        return i2;
     }
 
-    @Override // ma7
-    public final void a(v87 v87Var) {
-        byte b = this.a;
-        long j = this.c;
-        na7 na7Var = this.b;
-        switch (b) {
-            case 0:
-                w97 w97Var = na7Var.j;
-                w97Var.t();
-                w97Var.t.W((int) j);
-                break;
-            default:
-                w97 w97Var2 = na7Var.j;
-                w97Var2.t();
-                w97Var2.t.c(j);
-                break;
-        }
+    @Override // ja7
+    public final boolean d(t97 t97Var) {
+        return false;
+    }
+
+    @Override // ja7
+    public final boolean i(t97 t97Var) {
+        return false;
+    }
+
+    public abstract void n(View view);
+
+    public abstract void o(boolean z);
+
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        ListAdapter listAdapter = (ListAdapter) adapterView.getAdapter();
+        (listAdapter instanceof HeaderViewListAdapter ? (m97) ((HeaderViewListAdapter) listAdapter).getWrappedAdapter() : (m97) listAdapter).a.q((MenuItem) listAdapter.getItem(i), this, !(this instanceof pe1) ? 0 : 4);
+    }
+
+    public abstract void p(int i);
+
+    public abstract void q(int i);
+
+    public abstract void r(PopupWindow.OnDismissListener onDismissListener);
+
+    public abstract void s(boolean z);
+
+    public abstract void t(int i);
+
+    public void l(p97 p97Var) {
+    }
+
+    @Override // ja7
+    public final void k(Context context, p97 p97Var) {
     }
 }

@@ -1,46 +1,19 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class wde extends uce {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class wde implements m08 {
+    public static final wde a = new wde();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // uce
-    public final void b(x8e x8eVar, x8e x8eVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) vpe.l(j, x8eVar2);
-        int size = list.size();
-        List list2 = (List) vpe.l(j, x8eVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof pce ? new ece(size) : new ArrayList(size);
-            vpe.d(j, x8eVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof fpe) {
-                fpe fpeVar = (fpe) list2;
-                ece eceVar = new ece(fpeVar.a.size() + size);
-                eceVar.addAll(fpeVar);
-                arrayList = eceVar;
-            }
-            vpe.d(j, x8eVar, arrayList);
-            list2 = arrayList;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        vpe.d(j, x8eVar, list);
+        throw null;
     }
 }

@@ -1,65 +1,25 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.drawable.Drawable;
 import android.window.OnBackInvokedCallback;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
+import android.window.OnBackInvokedDispatcher;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vp implements OnBackInvokedCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ vp(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+public abstract class vp {
+    public static OnBackInvokedDispatcher a(Activity activity) {
+        return activity.getOnBackInvokedDispatcher();
     }
 
-    public final void onBackInvoked() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((cq) obj).r();
-                break;
-            case 1:
-                ((vz4) obj).invoke();
-                break;
-            case 2:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                Activity activity = photoViewer.H;
-                if (!(activity instanceof LaunchActivity)) {
-                    if (photoViewer.V0()) {
-                        photoViewer.A(true, false);
-                        break;
-                    }
-                } else {
-                    ((LaunchActivity) activity).onBackPressed();
-                    break;
-                }
-                break;
-            case 3:
-                ((qtb) obj).L();
-                break;
-            case 4:
-                kub kubVar = (kub) obj;
-                LaunchActivity launchActivity = LaunchActivity.L1;
-                if (launchActivity == null) {
-                    kubVar.p();
-                    break;
-                } else {
-                    launchActivity.onBackPressed();
-                    break;
-                }
-            case 5:
-                ((Runnable) obj).run();
-                break;
-            default:
-                ((t4d) obj).run();
-                break;
-        }
+    public static OnBackInvokedCallback b(Object obj, bq bqVar) {
+        Objects.requireNonNull(bqVar);
+        up upVar = new up(bqVar, (byte) 0);
+        vg.a(obj).registerOnBackInvokedCallback(1000000, upVar);
+        return upVar;
+    }
+
+    public static void c(Object obj, Object obj2) {
+        vg.a(obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

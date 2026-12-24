@@ -1,58 +1,37 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Set;
+import android.view.View;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class a13 implements Iterable {
-    public final Object a = new Object();
-    public final HashMap b = new HashMap();
-    public Set c = Collections.EMPTY_SET;
-    public List d = Collections.EMPTY_LIST;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a13 implements pu4, l18 {
+    public final /* synthetic */ f13 a;
 
-    public final int f(ax3 ax3Var) {
-        int intValue;
-        synchronized (this.a) {
-            intValue = this.b.containsKey(ax3Var) ? ((Integer) this.b.get(ax3Var)).intValue() : 0;
-        }
-        return intValue;
+    public /* synthetic */ a13(f13 f13Var) {
+        this.a = f13Var;
     }
 
-    public final void g(ax3 ax3Var) {
-        synchronized (this.a) {
-            Integer num = (Integer) this.b.get(ax3Var);
-            if (num == null) {
-                return;
-            }
-            ArrayList arrayList = new ArrayList(this.d);
-            arrayList.remove(ax3Var);
-            this.d = DesugarCollections.unmodifiableList(arrayList);
-            int intValue = num.intValue();
-            HashMap hashMap = this.b;
-            if (intValue == 1) {
-                hashMap.remove(ax3Var);
-                HashSet hashSet = new HashSet(this.c);
-                hashSet.remove(ax3Var);
-                this.c = DesugarCollections.unmodifiableSet(hashSet);
-            } else {
-                hashMap.put(ax3Var, Integer.valueOf(num.intValue() - 1));
-            }
-        }
+    @Override // l18
+    public final bhd N1(View view, bhd bhdVar) {
+        WindowInsets g = bhdVar.g();
+        f13 f13Var = this.a;
+        f13Var.m0(g);
+        f13Var.P1.a(bhdVar.a.f(8).d > 0, true);
+        return bhd.b;
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        Iterator it;
-        synchronized (this.a) {
-            it = this.d.iterator();
+    @Override // pu4
+    public final void a(int i) {
+        int min = Math.min(i, bm.M(144.0f));
+        if (i > 0) {
+            min -= bm.M(8.0f);
         }
-        return it;
+        f13 f13Var = this.a;
+        if (f13Var.c2 != min) {
+            f13Var.c2 = min;
+            f13Var.O1.a(min);
+            f13Var.Y1.postOnAnimation(new pe2(f13Var, (byte) 20));
+        }
     }
 }

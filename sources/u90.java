@@ -1,34 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class u90 extends rt2 {
-    public final pb0 a;
+public final class u90 extends u13 {
+    public final int a;
 
-    public u90(pb0 pb0Var) {
-        qt2 qt2Var = qt2.a;
-        this.a = pb0Var;
+    public u90(int i) {
+        this.a = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof rt2)) {
-            return false;
+        if (obj instanceof u13) {
+            if (this.a == ((u90) ((u13) obj)).a) {
+                return true;
+            }
         }
-        if (!this.a.equals(((u90) ((rt2) obj)).a)) {
-            return false;
-        }
-        Object obj2 = qt2.a;
-        return obj2.equals(obj2);
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ qt2.a.hashCode();
+        return 1000003 ^ this.a;
     }
 
     public final String toString() {
-        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + qt2.a + "}";
+        return nu9.l(new StringBuilder("ProfilingTrigger{trigger="), this.a, "}");
     }
 }

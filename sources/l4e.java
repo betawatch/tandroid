@@ -1,30 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class l4e extends g0e {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public l4e(int i, Object[] objArr) {
-        super((byte) 0);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        juf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+public abstract class l4e {
+    public static void a(int i, int i2, int i3) {
+        if (i < 0 || i2 > i3) {
+            vi6.g(i3, xu2.n("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
+        } else {
+            if (i <= i2) {
+                return;
+            }
+            vi6.i(o40.i(i, i2, "fromIndex: ", " > toIndex: "));
+        }
     }
 }

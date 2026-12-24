@@ -1,42 +1,43 @@
 // default package
 
-import android.content.Context;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class uza extends bf2 {
-    public final /* synthetic */ byte qe = 1;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public interface uza {
+    void a(int i, ByteBuffer byteBuffer);
 
-    public /* synthetic */ uza(Context context, int i) {
-        super(context, i);
-    }
+    void b(int i, ByteBuffer byteBuffer);
 
-    @Override // bf2
-    public final int getParentWidth() {
-        int i;
-        int M;
-        switch (this.qe) {
-            case 1:
-                if (getMeasuredWidth() != 0) {
-                    i = getMeasuredWidth();
-                    M = cm.M(24.0f);
-                } else {
-                    i = cm.q.x;
-                    M = cm.M(24.0f);
-                }
-                return i - M;
-            default:
-                return super.getParentWidth();
-        }
-    }
+    void c(int i, int i2);
 
-    @Override // android.view.View
-    public final boolean isPressed() {
-        byte b = this.qe;
-        return false;
-    }
+    void d(int i, int i2);
 
-    public /* synthetic */ uza(Context context, int i, boolean z, p97 p97Var, f6c f6cVar) {
-        super(context, i, z, p97Var, f6cVar);
-    }
+    int e(int i, int i2, int i3);
+
+    void f();
+
+    void flush();
+
+    Object g();
+
+    Object h();
+
+    void i(int i);
+
+    boolean j();
+
+    void k(long j, int i, long j2);
+
+    Object l();
+
+    void m(int i, int i2, int i3, int i4, int i5);
+
+    void n(int i);
+
+    int o();
+
+    void p(int i);
+
+    int q(int i, int i2);
 }

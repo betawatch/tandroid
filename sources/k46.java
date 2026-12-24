@@ -1,45 +1,24 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class k46 implements sh6 {
-    public final /* synthetic */ l46 a;
+public final class k46 extends m71 {
+    public final /* synthetic */ om3 f;
 
-    public k46(l46 l46Var) {
-        this.a = l46Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k46(Bundle bundle, om3 om3Var) {
+        super(bundle);
+        this.f = om3Var;
     }
 
-    @Override // sh6
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        int i;
-        sh1 sh1Var = this.a.a.c.c2;
-        if (sh1Var != null) {
-            TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = new TLRPC.TL_channelAdminLogEvent();
-            TLRPC.TL_channelAdminLogEventActionExportedInviteEdit tL_channelAdminLogEventActionExportedInviteEdit = new TLRPC.TL_channelAdminLogEventActionExportedInviteEdit();
-            tL_channelAdminLogEventActionExportedInviteEdit.new_invite = tL_chatInviteExported;
-            tL_channelAdminLogEventActionExportedInviteEdit.prev_invite = tL_chatInviteExported;
-            tL_channelAdminLogEvent.action = tL_channelAdminLogEventActionExportedInviteEdit;
-            tL_channelAdminLogEvent.date = (int) (System.currentTimeMillis() / 1000);
-            ci1 ci1Var = sh1Var.a;
-            tL_channelAdminLogEvent.user_id = ztc.h(ci1Var.getAccountInstance().a).n;
-            i = ((e) ci1Var).currentAccount;
-            if (new ug7(i, tL_channelAdminLogEvent, ci1Var.s0, ci1Var.r0, ci1Var.f, ci1Var.X, true).U != ed2.y) {
-                ci1Var.W0();
-                ci1Var.I.f();
-                ci1Var.g1();
-            }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        super.onTransitionAnimationEnd(z, z2);
+        if (!z || z2) {
+            return;
         }
-    }
-
-    @Override // sh6
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-    }
-
-    @Override // sh6
-    public final void c(TLObject tLObject) {
+        this.f.removeSelfFromStack();
     }
 }

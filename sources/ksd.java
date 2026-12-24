@@ -1,75 +1,7 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.view.View;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ksd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ igc b;
-
-    public ksd(igc igcVar, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                Objects.requireNonNull(igcVar);
-                this.b = igcVar;
-                break;
-            default:
-                Objects.requireNonNull(igcVar);
-                this.b = igcVar;
-                break;
-        }
-    }
-
-    public final int a() {
-        switch (this.a) {
-            case 0:
-                return 1;
-            default:
-                return 5;
-        }
-    }
-
-    public final void b() {
-        byte b = this.a;
-        igc igcVar = this.b;
-        switch (b) {
-            case 0:
-                e29 e29Var = (e29) igcVar.b;
-                gfa gfaVar = (gfa) e29Var.b;
-                kmf kmfVar = (kmf) e29Var.c;
-                try {
-                    Bundle bundle = new Bundle();
-                    Parcel R = kmfVar.R();
-                    u6e.b(R, bundle);
-                    kmfVar.V(R, 2);
-                    q7e.b(bundle, null);
-                    Parcel Q = kmfVar.Q(kmfVar.R(), 8);
-                    ew5 T = l58.T(Q.readStrongBinder());
-                    Q.recycle();
-                    e29Var.d = (View) l58.U(T);
-                    gfaVar.removeAllViews();
-                    gfaVar.addView((View) e29Var.d);
-                    break;
-                } catch (RemoteException e) {
-                    hpd.i(e);
-                    return;
-                }
-            default:
-                e29 e29Var2 = (e29) igcVar.b;
-                e29Var2.getClass();
-                try {
-                    kmf kmfVar2 = (kmf) e29Var2.c;
-                    kmfVar2.V(kmfVar2.R(), 3);
-                    break;
-                } catch (RemoteException e2) {
-                    hpd.i(e2);
-                }
-        }
-    }
+public abstract class ksd extends hid implements tsd {
+    public static final /* synthetic */ int b = 0;
 }

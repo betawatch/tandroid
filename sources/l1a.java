@@ -1,105 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Layout;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_iv;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class l1a extends uu9 implements c6c, j4c {
-    public final f6c n;
-    public final yv9 r;
-    public j1a s;
-    public final ArrayList w;
-    public boolean x;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class l1a implements vd, l18 {
+    public final /* synthetic */ y1a a;
 
-    public l1a(Context context, f6c f6cVar) {
-        super(context);
-        this.w = new ArrayList();
-        this.n = f6cVar;
-        f(cm.M(16.0f), cm.M(1.0f), cm.M(16.0f), cm.M(8.0f));
-        yv9 yv9Var = new yv9(context, f6cVar);
-        this.r = yv9Var;
-        yv9Var.setPadding(cm.M(2.0f), cm.M(1.0f), cm.M(2.0f), cm.M(1.0f));
-        yv9Var.setAllowNewlines(false);
-        yv9Var.setInputType(147457);
-        yv9Var.setGravity(8388659);
-        yv9Var.setTextSize(1, Math.max(8, hwa.S0 - 2));
-        yv9Var.setTypeface(cm.q1("fonts/rmedium.ttf"));
-        yv9Var.setTextColorKey(j6c.xi);
-        yv9Var.setAccentHint(true);
-        yv9Var.setHint(on6.M0(2131754005, null));
-        yv9Var.setListener(new it8(this, (byte) 11));
-        yv9Var.setDelegate(new dp9((Object) this, (byte) 9));
-        addView(yv9Var, zdf.e(-1, -2, 51));
-        updateColors();
+    public /* synthetic */ l1a(y1a y1aVar) {
+        this.a = y1aVar;
     }
 
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(j6c.xi));
+    @Override // l18
+    public final bhd N1(View view, bhd bhdVar) {
+        hx5 g = bhdVar.a.g(647);
+        y1a y1aVar = this.a;
+        y1aVar.R = g;
+        y1aVar.f.requestLayout();
+        return bhd.b;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        j1a j1aVar = this.s;
-        k4c textSelectionHelper = j1aVar != null ? ((qx9) j1aVar).a.getTextSelectionHelper() : null;
-        if (textSelectionHelper != null) {
-            ArrayList arrayList = this.w;
-            arrayList.clear();
-            j(arrayList);
-            for (int i = 0; i < arrayList.size(); i++) {
-                u4c u4cVar = (u4c) arrayList.get(i);
-                canvas.save();
-                canvas.translate(u4cVar.getX(), u4cVar.getY());
-                textSelectionHelper.Y(canvas, this, i);
-                canvas.restore();
-            }
+    @Override // vd
+    public final void u(de deVar, int i) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().hangUp(1);
         }
-        super.dispatchDraw(canvas);
-    }
-
-    public final void g() {
-        mm0 mm0Var;
-        j1a j1aVar = this.s;
-        if (j1aVar == null || (mm0Var = this.a) == null) {
-            return;
-        }
-        long j = mm0Var.t;
-        TL_iv.RichText f = i2a.f(this.r.getText());
-        HashMap hashMap = ((qx9) j1aVar).a.y3;
-        if (f == null || (f instanceof TL_iv.textEmpty)) {
-            hashMap.remove(Long.valueOf(j));
-        } else {
-            hashMap.put(Long.valueOf(j), f);
-        }
-    }
-
-    public mm0 getRow() {
-        return this.a;
-    }
-
-    @Override // j4c
-    public final void j(ArrayList arrayList) {
-        yv9 yv9Var = this.r;
-        Layout layout = yv9Var.getLayout();
-        if (layout == null) {
-            return;
-        }
-        arrayList.add(new i1a(layout, yv9Var.getPaddingLeft() + yv9Var.getLeft(), yv9Var.getPaddingTop() + yv9Var.getTop(), (byte) 0));
-    }
-
-    @Override // c6c
-    public final void updateColors() {
-        yv9 yv9Var = this.r;
-        yv9Var.updateColors();
-        int i = j6c.xi;
-        f6c f6cVar = this.n;
-        yv9Var.setTextColor(j6c.u0(i, f6cVar));
-        yv9Var.setHintTextColor(j6c.p1(0.5f, j6c.u0(i, f6cVar)));
+        this.a.dismiss();
+        xw7.e().k(xw7.w2, new Object[0]);
     }
 }

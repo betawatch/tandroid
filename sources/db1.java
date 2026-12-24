@@ -1,40 +1,118 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class db1 extends FragmentContextView {
-    public final /* synthetic */ byte a1 = 1;
-    public final /* synthetic */ e b1;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class db1 implements d46, Serializable {
+    public static final Object NO_RECEIVER = cb1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient d46 reflected;
+    private final String signature;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public db1(lic licVar, Context context, lic licVar2) {
-        super(context, licVar2, null, false, null);
-        this.b1 = licVar;
+    public db1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.a1;
-        e eVar = this.b1;
-        switch (b) {
-            case 0:
-                nb1 nb1Var = (nb1) eVar;
-                nb1Var.L.j(nb1Var.M, i == 0, true);
-                break;
-            default:
-                lic licVar = (lic) eVar;
-                licVar.Y0.j(licVar.J0, i == 0, true);
-                break;
+    @Override // d46
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
+    }
+
+    @Override // d46
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
+    }
+
+    public d46 compute() {
+        d46 d46Var = this.reflected;
+        if (d46Var != null) {
+            return d46Var;
         }
+        d46 computeReflected = computeReflected();
+        this.reflected = computeReflected;
+        return computeReflected;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public db1(nb1 nb1Var, Context context, nb1 nb1Var2, bb1 bb1Var, f6c f6cVar) {
-        super(context, nb1Var2, bb1Var, false, f6cVar);
-        this.b1 = nb1Var;
+    public d46 computeReflected() {
+        pj9.a.getClass();
+        return this;
+    }
+
+    @Override // c46
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
+    }
+
+    public Object getBoundReceiver() {
+        return this.receiver;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public e46 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
+        }
+        if (!this.isTopLevel) {
+            return pj9.a(cls);
+        }
+        pj9.a.getClass();
+        return new t48(cls);
+    }
+
+    @Override // d46
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract d46 getReflected();
+
+    @Override // d46
+    public i46 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override // d46
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override // d46
+    public j46 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override // d46
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override // d46
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override // d46
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

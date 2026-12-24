@@ -1,47 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.graphics.Rect;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class b1d {
-    public static final b1d d = new b1d(0, 0);
-    public static final String e;
-    public static final String f;
-    public static final String g;
-    public final int a;
-    public final int b;
-    public final float c;
+    public boolean d;
+    public boolean e;
+    public int[] f;
+    public int g;
+    public int h;
+    public Rect i;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public final int[] a = new int[4];
+    public int j = -1;
+    public int k = -1;
 
-    static {
-        String str = ovc.a;
-        e = "0";
-        f = "1";
-        g = "3";
+    public static int a(int[] iArr, int i) {
+        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
     }
 
-    public b1d(float f2, int i, int i2) {
-        this.a = i;
-        this.b = i2;
-        this.c = f2;
+    public static int c(int i, int i2) {
+        return (i & 16777215) | ((i2 * 17) << 24);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof b1d) {
-            b1d b1dVar = (b1d) obj;
-            if (this.a == b1dVar.a && this.b == b1dVar.b && this.c == b1dVar.c) {
-                return true;
+    public final void b(jf1 jf1Var, boolean z, Rect rect, int[] iArr) {
+        int i;
+        int i2;
+        int width = rect.width();
+        int height = rect.height();
+        int i3 = !z ? 1 : 0;
+        int i4 = i3 * width;
+        while (true) {
+            int i5 = 0;
+            do {
+                int i6 = 0;
+                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
+                    if (jf1Var.b() < 4) {
+                        i = -1;
+                        i2 = 0;
+                        break;
+                    }
+                    i6 = (i6 << 4) | jf1Var.f(4);
+                }
+                i = i6 & 3;
+                i2 = i6 < 4 ? width : i6 >> 2;
+                int min = Math.min(i2, width - i5);
+                if (min > 0) {
+                    int i8 = i4 + min;
+                    Arrays.fill(iArr, i4, i8, this.a[i]);
+                    i5 += min;
+                    i4 = i8;
+                }
+            } while (i5 < width);
+            i3 += 2;
+            if (i3 >= height) {
+                return;
             }
+            i4 = i3 * width;
+            jf1Var.c();
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.c) + ((((v18.t3 + this.a) * 31) + this.b) * 31);
-    }
-
-    public b1d(int i, int i2) {
-        this(1.0f, i, i2);
     }
 }

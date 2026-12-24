@@ -1,36 +1,36 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-final class zzga extends gyb implements l05 {
+final class zzga extends lsb implements ow4 {
     final /* synthetic */ zzgb zza;
     final /* synthetic */ long zzb;
     private /* synthetic */ Object zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzga(zzgb zzgbVar, long j, v03 v03Var) {
-        super(2, v03Var);
+    public zzga(zzgb zzgbVar, long j, nz2 nz2Var) {
+        super(2, nz2Var);
         this.zza = zzgbVar;
         this.zzb = j;
     }
 
-    @Override // jh0
-    public final v03 create(Object obj, v03 v03Var) {
-        zzga zzgaVar = new zzga(this.zza, this.zzb, v03Var);
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        zzga zzgaVar = new zzga(this.zza, this.zzb, nz2Var);
         zzgaVar.zzc = obj;
         return zzgaVar;
     }
 
-    @Override // l05
+    @Override // ow4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzga) create((zzhk) obj, (v03) obj2)).invokeSuspend(fsc.a);
+        return ((zzga) create((zzhk) obj, (nz2) obj2)).invokeSuspend(emc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:8:0x003e, code lost:
     
         if (com.google.android.recaptcha.internal.zzgb.zzo(r1, r9) != false) goto L10;
      */
-    @Override // jh0
+    @Override // yg0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -40,29 +40,29 @@ final class zzga extends gyb implements l05 {
         zzdr zzdrVar;
         zzdt zzdtVar2;
         zzcg zzcgVar;
-        wjf.b(obj);
+        icf.b(obj);
         zzhk zzhkVar = (zzhk) this.zzc;
         zzgb zzgbVar = this.zza;
         zzdv zze = zzgbVar.zze();
         zzdsVar = zzdv.zzb;
-        boolean a = j36.a(zze, zzdsVar);
-        fsc fscVar = fsc.a;
+        boolean a = ry5.a(zze, zzdsVar);
+        emc emcVar = emc.a;
         if (!a) {
             zzdv zze2 = zzgbVar.zze();
             zzdtVar = zzdv.zzc;
-            if (!j36.a(zze2, zzdtVar)) {
+            if (!ry5.a(zze2, zzdtVar)) {
                 zzdv zze3 = zzgbVar.zze();
                 zzdrVar = zzdv.zzd;
-                if (j36.a(zze3, zzdrVar)) {
+                if (ry5.a(zze3, zzdrVar)) {
                     zzcgVar = zzgbVar.zzd;
                 }
                 zzdtVar2 = zzdv.zzc;
                 zzgbVar.zzf = zzdtVar2;
-                lt2 a2 = cze.a();
+                es2 a2 = uce.a();
                 zzgbVar.zzb = a2;
-                lge.b(zzgb.zzd(zzgbVar).zza(), new zzfz(zzgbVar, a2, zzhkVar, this.zzb, null));
+                y8e.b(zzgb.zzd(zzgbVar).zza(), new zzfz(zzgbVar, a2, zzhkVar, this.zzb, null));
             }
         }
-        return fscVar;
+        return emcVar;
     }
 }

@@ -1,17 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class apa implements eu4 {
-    public final i49 a;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public apa(i49 i49Var) {
-        this.a = i49Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class apa implements ko3 {
+    public final /* synthetic */ tpa a;
+
+    public apa(tpa tpaVar) {
+        this.a = tpaVar;
     }
 
-    @Override // eu4
-    public final Object c(Object obj, v03 v03Var) {
-        Object a = this.a.e.a(v03Var, obj);
-        return a == r13.a ? a : fsc.a;
+    @Override // ko3
+    public final void a(kp6 kp6Var, ArrayList arrayList) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            TLObject tLObject = ((lo3) arrayList.get(i)).a;
+            if ((tLObject instanceof TLRPC.Chat) && !bf2.B((TLRPC.Chat) tLObject)) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        tpa tpaVar = this.a;
+        tpaVar.v2 = arrayList;
+        for (int i2 = 0; i2 < tpaVar.v2.size(); i2++) {
+            lo3 lo3Var = (lo3) tpaVar.v2.get(i2);
+            TLObject tLObject2 = lo3Var.a;
+            if (tLObject2 instanceof TLRPC.User) {
+                pk7.u1(tpaVar.a).l4((TLRPC.User) lo3Var.a, true, false);
+            } else if (tLObject2 instanceof TLRPC.Chat) {
+                pk7.u1(tpaVar.a).d4((TLRPC.Chat) lo3Var.a, true);
+            } else if (tLObject2 instanceof TLRPC.EncryptedChat) {
+                pk7.u1(tpaVar.a).i4((TLRPC.EncryptedChat) lo3Var.a, true);
+            }
+        }
+        tpaVar.D1.f();
     }
 }

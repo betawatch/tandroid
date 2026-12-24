@@ -1,133 +1,63 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.io.File;
-import org.telegram.messenger.NotificationRepeat;
-import org.telegram.messenger.PushListenerController;
-import org.telegram.messenger.Utilities;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import org.telegram.messenger.a;
-import org.telegram.messenger.voip.OpusDred;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cy0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum cy0 {
+    e(new long[]{7}, new int[]{65}, new long[]{60}),
+    f(new long[]{7}, new int[]{xw7.a2}, new long[]{70}),
+    h(new long[]{7}, new int[]{xw7.d4}, new long[]{80}),
+    n(new long[]{3}, new int[]{xw7.B3}, new long[]{50}),
+    r(new long[]{10}, new int[]{xw7.E2}, new long[]{55}),
+    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{xw7.d3, 0, xw7.d3, 0, xw7.d4, 0, xw7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    w(new long[]{14, 65, 14}, new int[]{xw7.E2, 0, xw7.d4}, new long[]{50, 60, 65}),
+    x(new long[]{14, 64, 14}, new int[]{xw7.B3, 0, xw7.E2}, new long[]{65, 60, 40}),
+    y(new long[]{1}, new int[]{65}, new long[]{30}),
+    E(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
 
-    public /* synthetic */ cy0(int i, byte b) {
-        this.a = b;
-        this.b = i;
+    public final long[] a;
+    public final int[] b;
+    public final long[] c;
+    public Object d;
+
+    cy0(long[] jArr, int[] iArr, long[] jArr2) {
+        this.a = jArr;
+        this.b = iArr;
+        this.c = jArr2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        File Q0;
-        hmd hmdVar;
-        byte b = this.a;
-        char c = 1;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                l47.d0(i).H0(false, true, null);
-                break;
-            case 1:
-                ConnectionsManager.lambda$onUpdate$13(i);
-                break;
-            case 2:
-                ConnectionsManager.lambda$onSessionCreated$14(i);
-                break;
-            case 3:
-                ConnectionsManager.lambda$onLogout$16(i);
-                break;
-            case 4:
-                try {
-                    sr7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
-                    break;
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                    return;
-                }
-            case 5:
-                String str = LaunchActivity.G1;
-                a.I = true;
-                a.K = 0L;
-                if (VoIPService.getSharedInstance() == null) {
-                    ep7.s1(i).f4 = false;
-                    break;
-                }
-                break;
-            case 6:
-                v18.f(i).k(29, new Object[0]);
-                break;
-            case 7:
-                int i2 = NotificationRepeat.a;
-                t38.o0.b(new h38(t38.n(i), c == true ? 1 : 0));
-                break;
-            case 8:
-                OpusDred.lambda$prefetch$5(i);
-                break;
-            case 9:
-                OpusDred.lambda$prefetch$6(i);
-                break;
-            case 10:
-                OpusDred.download(i);
-                break;
-            case 11:
-                OpusDred.lambda$prefetch$3(i);
-                break;
-            case 12:
-                PushListenerController.lambda$processRemoteMessage$3(i);
-                break;
-            case 13:
-                PushListenerController.lambda$processRemoteMessage$4(i);
-                break;
-            case 14:
-                long j = i - 864000;
-                try {
-                    Q0 = cm.Q0();
-                } catch (Throwable th) {
-                    pj4.g(th, true);
-                }
-                if (Q0 != null) {
-                    Utilities.clearDir(Q0.getAbsolutePath(), 0, j, false);
-                    SharedPreferences.Editor edit = ep7.e1().edit();
-                    edit.putInt("lastLogsCheckTime", hwa.H);
-                    edit.apply();
-                    break;
-                }
-                break;
-            case 15:
-                l47.d0(i).D(5);
-                break;
-            case 16:
-                boolean z = hwa.a;
-                hwa.C0 = i == 1;
-                hwa.D0 = i == 2;
-                ep7.e1().edit().putBoolean("compactMode", hwa.C0).putBoolean("agentBubbles", hwa.D0).apply();
-                j6c.j(false, false);
-                v18.e().k(v18.E4, new Object[0]);
-                break;
-            case 17:
-                String o = fr1.o(i, "/");
-                amd.y(o, amd.b.keySet());
-                amd.y(o, amd.c.keySet());
-                amd.y(o, amd.d.keySet());
-                break;
-            default:
-                amd.y(i + "/", amd.b.keySet());
-                for (xld xldVar : amd.a.values()) {
-                    if (xldVar.b == i && xldVar.x.isEmpty() && (hmdVar = xldVar.v) != null) {
-                        hmdVar.n();
-                        hmdVar.f = null;
-                        hmdVar.h = 0;
-                        hmdVar.j = 0;
-                        hmdVar.k = false;
-                    }
-                }
-                break;
+    public final void a() {
+        long[] jArr = this.c;
+        if (Build.VERSION.SDK_INT < 26) {
+            Vibrator vibrator = bm.J;
+            if (vibrator == null) {
+                vibrator = (Vibrator) a.b.getSystemService("vibrator");
+                bm.J = vibrator;
+            }
+            vibrator.vibrate(jArr, -1);
+            return;
         }
+        Vibrator vibrator2 = bm.J;
+        if (vibrator2 == null) {
+            vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
+            bm.J = vibrator2;
+        }
+        Vibrator vibrator3 = vibrator2;
+        if (this.d == null) {
+            if (vibrator3 == null) {
+                vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
+                bm.J = vibrator3;
+            }
+            if (vibrator3.hasAmplitudeControl()) {
+                this.d = VibrationEffect.createWaveform(this.a, this.b, -1);
+            } else {
+                this.d = VibrationEffect.createWaveform(jArr, -1);
+            }
+        }
+        vibrator2.vibrate((VibrationEffect) this.d);
     }
 }

@@ -1,152 +1,106 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class e45 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public TL_stars.StarGift d;
-    public TL_stars.TL_StarGiftAuctionUserState e;
-    public TL_stars.TL_starGiftAuctionState f;
-    public TL_stars.TL_starGiftAuctionStateFinished g;
-    public ArrayList h;
-    public int i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class e45 extends ry0 {
+    public static final /* synthetic */ int h1 = 0;
 
-    public e45(int i, TL_stars.StarGift starGift, TL_stars.StarGiftAuctionState starGiftAuctionState, TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState) {
-        this.a = i;
-        this.d = starGift;
-        this.e = tL_StarGiftAuctionUserState;
-        this.b = starGift.id;
-        TLRPC.Document document = starGift.sticker;
-        this.c = document != null ? document.id : 0L;
-        a(starGiftAuctionState);
-    }
-
-    public final boolean a(TL_stars.StarGiftAuctionState starGiftAuctionState) {
-        int i;
-        if (starGiftAuctionState instanceof TL_stars.TL_starGiftAuctionState) {
-            TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = (TL_stars.TL_starGiftAuctionState) starGiftAuctionState;
-            if (f()) {
-                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public e45(Activity activity, e eVar) {
+        super(activity, true);
+        int i = 0;
+        this.u0 = false;
+        this.t0 = false;
+        LinearLayout k = xu2.k(activity, 1);
+        this.N = k;
+        fd9 fd9Var = new fd9(activity);
+        fd9Var.setAutoRepeat(true);
+        fd9Var.f(R.raw.utyan_gigagroup, xw7.E1, xw7.E1, null);
+        fd9Var.d();
+        k.addView(fd9Var, n6f.t(xw7.p2, xw7.p2, 49, 17, 30, 17, 0));
+        TextView textView = new TextView(activity);
+        vu8.w(textView, 1, 24.0f);
+        vu8.y(textView, p0c.d5, null, null, 2131749243);
+        k.addView(textView, n6f.t(-2, -2, 49, 17, 18, 17, 0));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        k.addView(linearLayout, n6f.t(-2, -2, 1, 0, 12, 0, 0));
+        int i2 = 0;
+        while (true) {
+            byte b = 2;
+            if (i2 >= 3) {
+                int i3 = i;
+                d45 d45Var = new d45(activity);
+                View view = new View(activity);
+                d45Var.a = view;
+                int i4 = p0c.xi;
+                float[] fArr = new float[1];
+                fArr[i3] = 4.0f;
+                view.setBackground(g0c.f(i4, fArr));
+                d45Var.addView(view, n6f.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+                TextView textView2 = new TextView(activity);
+                d45Var.b = textView2;
+                textView2.setLines(1);
+                textView2.setSingleLine(true);
+                textView2.setGravity(1);
+                textView2.setEllipsize(TextUtils.TruncateAt.END);
+                textView2.setGravity(17);
+                xu2.s(textView2, p0c.Bi, null, 1, 14.0f);
+                d45Var.addView(textView2, n6f.e(-2, -2, 17));
+                d45Var.setBackground(null);
+                d45Var.setText(wi6.M0(2131749244, null));
+                view.setOnClickListener(new p25(this, activity, eVar, b));
+                k.addView(d45Var, n6f.t(-1, 50, 51, 0, 29, 0, 0));
+                TextView textView3 = new TextView(activity);
+                textView3.setTextSize(1, 14.0f);
+                vu8.y(textView3, p0c.h5, null, null, 2131749249);
+                textView3.setGravity(17);
+                k.addView(textView3, n6f.t(-2, 48, 49, 17, 0, 17, 16));
+                textView3.setOnClickListener(new th3(this, (byte) 29));
+                return;
+            }
+            LinearLayout k2 = xu2.k(activity, i);
+            linearLayout.addView(k2, n6f.t(-2, -2, wi6.a0 ? 5 : 3, 0, 8, 0, 0));
+            ImageView imageView = new ImageView(activity);
+            int i5 = p0c.l5;
+            r1c.s(imageView, i5, null, PorterDuff.Mode.MULTIPLY);
+            imageView.setImageResource(R.drawable.list_circle);
+            TextView textView4 = new TextView(activity);
+            int i6 = i;
+            textView4.setTextSize(1, 15.0f);
+            r1c.X(textView4, i5, null);
+            textView4.setGravity((wi6.a0 ? 5 : 3) | 16);
+            textView4.setMaxWidth(bm.M(260.0f));
+            if (i2 == 0) {
+                textView4.setText(wi6.M0(2131749247, null));
+            } else if (i2 == 1) {
+                textView4.setText(wi6.M0(2131749246, null));
+            } else if (i2 == 2) {
+                textView4.setText(wi6.M0(2131749245, null));
+            }
+            if (wi6.a0) {
+                k2.addView(textView4, n6f.o(-2, -2));
+                k2.addView(imageView, n6f.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
             } else {
-                TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState2 = this.f;
-                i = tL_starGiftAuctionState2 != null ? tL_starGiftAuctionState2.version : 0;
+                k2.addView(imageView, n6f.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
+                k2.addView(textView4, n6f.o(-2, -2));
             }
-            if (tL_starGiftAuctionState.version > i) {
-                this.f = tL_starGiftAuctionState;
-                h();
-                return true;
-            }
-        } else if ((starGiftAuctionState instanceof TL_stars.TL_starGiftAuctionStateFinished) && !f()) {
-            this.g = (TL_stars.TL_starGiftAuctionStateFinished) starGiftAuctionState;
-            return true;
-        }
-        return false;
-    }
-
-    public final long b(int i) {
-        ArrayList<TL_stars.TL_AuctionBidLevel> arrayList;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState == null || (arrayList = tL_starGiftAuctionState.bid_levels) == null) {
-            return e();
-        }
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel = arrayList.get(i2);
             i2++;
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel2 = tL_AuctionBidLevel;
-            if (i <= tL_AuctionBidLevel2.pos) {
-                return tL_AuctionBidLevel2.amount;
-            }
+            i = i6;
         }
-        return e();
     }
 
-    public final int c(int i, long j) {
-        ArrayList<TL_stars.TL_AuctionBidLevel> arrayList;
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState == null || (arrayList = tL_starGiftAuctionState.bid_levels) == null) {
-            return -1;
-        }
-        int size = arrayList.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel = arrayList.get(i3);
-            i3++;
-            TL_stars.TL_AuctionBidLevel tL_AuctionBidLevel2 = tL_AuctionBidLevel;
-            long j2 = tL_AuctionBidLevel2.amount;
-            if (j > j2 || (j == j2 && i <= tL_AuctionBidLevel2.date)) {
-                return tL_AuctionBidLevel2.pos;
-            }
-            i2 = tL_AuctionBidLevel2.pos;
-        }
-        return i2 + 1;
-    }
+    public abstract void A0();
 
-    public final int d() {
-        TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState = this.e;
-        if (tL_StarGiftAuctionUserState.returned) {
-            return 3;
-        }
-        if (tL_StarGiftAuctionUserState.bid_amount == 0) {
-            return 4;
-        }
-        return this.i <= this.d.gifts_per_round ? 1 : 2;
-    }
-
-    public final long e() {
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        if (tL_starGiftAuctionState != null) {
-            long j = this.e.min_bid_amount;
-            if (j > 0) {
-                return Math.max(tL_starGiftAuctionState.min_bid_amount, j);
-            }
-        }
-        long j2 = this.e.min_bid_amount;
-        if (j2 > 0) {
-            return j2;
-        }
-        if (tL_starGiftAuctionState != null) {
-            return tL_starGiftAuctionState.min_bid_amount;
-        }
-        return 0L;
-    }
-
-    public final boolean f() {
-        return this.g != null;
-    }
-
-    public final boolean g(int i) {
-        return this.d.auction_start_date > i;
-    }
-
-    public final void h() {
-        TL_stars.TL_starGiftAuctionState tL_starGiftAuctionState = this.f;
-        int i = -1;
-        if (tL_starGiftAuctionState != null) {
-            if (tL_starGiftAuctionState.top_bidders != null) {
-                long e = ztc.h(this.a).e();
-                for (int i2 = 0; i2 < this.f.top_bidders.size(); i2++) {
-                    if (e == this.f.top_bidders.get(i2).longValue()) {
-                        i = i2 + 1;
-                        break;
-                    }
-                }
-            }
-            TL_stars.TL_StarGiftAuctionUserState tL_StarGiftAuctionUserState = this.e;
-            long j = tL_StarGiftAuctionUserState.bid_amount;
-            if (j > 0 && !tL_StarGiftAuctionUserState.returned) {
-                i = c(tL_StarGiftAuctionUserState.bid_date, j);
-            }
-        }
-        this.i = i;
+    public void z0() {
     }
 }

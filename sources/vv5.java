@@ -1,27 +1,80 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class vv5 {
-    public static final vv5 a;
-    public static final vv5 b;
-    public static final /* synthetic */ vv5[] c;
+import j$.util.Collection;
+import java.util.Arrays;
 
-    static {
-        vv5 vv5Var = new vv5("BACK", 0);
-        a = vv5Var;
-        vv5 vv5Var2 = new vv5("MENU", 1);
-        b = vv5Var2;
-        c = new vv5[]{vv5Var, vv5Var2};
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class vv5 extends fv5 implements Collection, java.util.Collection {
+    public static final /* synthetic */ int d = 0;
+    public transient gk9 b;
+    public transient xv5 c;
+
+    @Override // fv5
+    public final lv5 c() {
+        gk9 gk9Var = this.b;
+        if (gk9Var != null) {
+            return gk9Var;
+        }
+        lv5 c = super.c();
+        this.b = (gk9) c;
+        return c;
     }
 
-    public static vv5 valueOf(String str) {
-        return (vv5) Enum.valueOf(vv5.class, str);
+    @Override // java.util.Collection
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof vv5)) {
+            return false;
+        }
+        vv5 vv5Var = (vv5) obj;
+        mk9 mk9Var = (mk9) this;
+        if (mk9Var.size() != vv5Var.size() || o().size() != vv5Var.o().size()) {
+            return false;
+        }
+        for (i08 i08Var : vv5Var.o()) {
+            if (mk9Var.e.b(i08Var.a) != i08Var.a()) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public static vv5[] values() {
-        return (vv5[]) c.clone();
+    @Override // java.util.Collection
+    public final int hashCode() {
+        return jdf.c(o());
+    }
+
+    @Override // fv5
+    public final int i(int i, Object[] objArr) {
+        xmc it = o().iterator();
+        while (it.hasNext()) {
+            i08 i08Var = (i08) it.next();
+            Arrays.fill(objArr, i, i08Var.a() + i, i08Var.a);
+            i += i08Var.a();
+        }
+        return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final xmc iterator() {
+        return new sv5(o().iterator());
+    }
+
+    public final xv5 o() {
+        xv5 xv5Var = this.c;
+        if (xv5Var == null) {
+            xv5Var = isEmpty() ? nk9.s : new uv5(this, (byte) 0);
+            this.c = xv5Var;
+        }
+        return xv5Var;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return o().toString();
     }
 }

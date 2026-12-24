@@ -1,186 +1,70 @@
 // default package
 
 import android.content.Context;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class g3b extends t7 {
-    public final f3b F0;
-    public boolean G0;
-    public p7 H0;
-    public boolean I0;
-    public boolean J0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class g3b implements cqc {
+    public final /* synthetic */ o6b a;
+    public final /* synthetic */ k25 b;
+    public final /* synthetic */ jk c;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TLRPC.TL_textWithEntities f;
+    public final /* synthetic */ boolean g;
 
-    public g3b(Context context, f3b f3bVar, int i, int i2, boolean z, f6c f6cVar) {
-        super(context, null, i, i2, z, f6cVar);
-        this.I0 = true;
-        this.J0 = true;
-        this.F0 = f3bVar;
-        setDelegate(new d3b(f3bVar));
+    public /* synthetic */ g3b(o6b o6bVar, k25 k25Var, jk jkVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        this.a = o6bVar;
+        this.b = k25Var;
+        this.c = jkVar;
+        this.d = tL_starGiftUnique;
+        this.e = j;
+        this.f = tL_textWithEntities;
+        this.g = z;
     }
 
-    @Override // t7
-    public final void F() {
-        p7 p7Var = this.H0;
-        if (p7Var != null) {
-            p7Var.k(getSearchField());
+    @Override // cqc
+    public final void a(Object obj) {
+        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLRPC.TL_payments_paymentFormStarGift) obj;
+        final o6b o6bVar = this.a;
+        o6bVar.b2.setLoading(false);
+        final k25 k25Var = this.b;
+        if (k25Var != null) {
+            k25Var.A0(false);
         }
-    }
-
-    @Override // t7
-    public final void G(boolean z) {
-        this.F0.a.T(z, true);
-    }
-
-    @Override // t7
-    public final t7 K(p7 p7Var) {
-        this.H0 = p7Var;
-        return this;
-    }
-
-    @Override // t7
-    public final t7 M() {
-        N();
-        return this;
-    }
-
-    @Override // t7
-    public final t7 N() {
-        this.G0 = true;
-        this.F0.a.setSearchItem(this);
-        return this;
-    }
-
-    @Override // t7
-    public final void P(CharSequence charSequence, boolean z) {
-        this.F0.a.setSearchFieldText(charSequence);
-    }
-
-    @Override // t7
-    public final boolean T(boolean z) {
-        z2b z2bVar = this.F0.a;
-        if (!z2bVar.Q) {
-            return z2bVar.T(z, true);
-        }
-        z2bVar.w(z);
-        return false;
-    }
-
-    public final void X() {
-        if (this.I0) {
+        if (tL_payments_paymentFormStarGift == null) {
             return;
         }
-        super.setVisibility(8);
-    }
-
-    public final void Y(boolean z, boolean z2) {
-        boolean z3 = this.I0;
-        f3b f3bVar = this.F0;
-        if (z3 == z) {
-            if (!z && !z2 && getVisibility() != 8) {
-                super.setVisibility(8);
-                f3bVar.f = true;
-                f3bVar.requestLayout();
-                return;
-            } else {
-                if (!z || getVisibility() == 0) {
-                    return;
-                }
-                super.setVisibility(0);
-                return;
+        r5b r5bVar = new r5b(this.c, tL_payments_paymentFormStarGift);
+        Context context = o6bVar.getContext();
+        k0c k0cVar = o6bVar.H0;
+        int i = o6bVar.a;
+        String r1 = o6bVar.r1();
+        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+        final long j = this.e;
+        final TLRPC.TL_textWithEntities tL_textWithEntities = this.f;
+        final boolean z = this.g;
+        t5b t5bVar = new t5b(context, k0cVar, tL_starGiftUnique, r5bVar, i, j, r1, false, new vpc() { // from class: u3b
+            @Override // vpc
+            public final void a(Object obj2, Object obj3) {
+                r5b r5bVar2 = (r5b) obj2;
+                r11 r11Var = (r11) obj3;
+                r11Var.d();
+                o6b o6bVar2 = o6b.this;
+                a9b u = a9b.u(o6bVar2.a, r5bVar2.a);
+                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = r5bVar2.b;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;
+                long j2 = j;
+                u.f(tL_payments_paymentFormStarGift2, tL_starGiftUnique2, j2, tL_textWithEntities, z, new pd8(o6bVar2, r11Var, tL_starGiftUnique2, j2, k25Var, (byte) 1));
             }
+        });
+        t5bVar.p = tL_textWithEntities;
+        t5bVar.q = z;
+        if (l38.g(o6bVar.a, tL_starGiftUnique, j)) {
+            t5bVar.k = new zt0(o6bVar, tL_starGiftUnique, j, tL_textWithEntities, z, k25Var, (byte) 7);
         }
-        this.I0 = z;
-        if (z) {
-            setEnabled(this.J0);
-            super.setVisibility(0);
-        } else {
-            this.J0 = isEnabled();
-            setEnabled(false);
-            if (!z2 || !isLaidOut() || !f3bVar.isLaidOut()) {
-                super.setVisibility(8);
-            }
-        }
-        if (!z2 || !f3bVar.a.M()) {
-            f3bVar.f = true;
-        }
-        f3bVar.requestLayout();
-    }
-
-    public f3b getParentMenu() {
-        return this.F0;
-    }
-
-    @Override // t7
-    public EditTextBoldCursor getSearchField() {
-        return this.F0.a.getSearchField();
-    }
-
-    public p7 getSearchListener() {
-        return this.H0;
-    }
-
-    @Override // t7
-    public i3b getSubMenuOverlay() {
-        return this.F0.a.getMenuOverlay();
-    }
-
-    @Override // t7
-    public me7 getSubMenuOverlayHost() {
-        return this.F0.a;
-    }
-
-    @Override // t7
-    public final boolean j() {
-        f3b f3bVar = this.F0;
-        return !f3bVar.b || f3bVar.a.K();
-    }
-
-    @Override // t7
-    public final void o() {
-        this.F0.a.setSearchFieldText("");
-    }
-
-    @Override // t7
-    public void setSearchFieldCaption(CharSequence charSequence) {
-        this.F0.a.setSearchFieldCaption(charSequence);
-    }
-
-    @Override // t7
-    public void setSearchFieldHint(CharSequence charSequence) {
-        this.F0.a.setSearchFieldHint(charSequence);
-        setContentDescription(charSequence);
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        f3b f3bVar = this.F0;
-        if (f3bVar == null || i == 4) {
-            super.setVisibility(i);
-            return;
-        }
-        boolean z = false;
-        boolean z2 = i == 0;
-        z2b z2bVar = f3bVar.a;
-        if (f3bVar.isLaidOut() && z2bVar.M() && (!f3bVar.b || (z2bVar.K() && z2bVar.getActionModeFactor() > 0.0f))) {
-            z = true;
-        }
-        Y(z2, z);
-    }
-
-    @Override // t7
-    public final boolean v() {
-        return this.G0;
-    }
-
-    @Override // t7
-    public final boolean w() {
-        return this.F0.a.Q;
-    }
-
-    @Override // t7
-    public final boolean x() {
-        return this.F0.a.Q;
+        t5bVar.b();
     }
 }

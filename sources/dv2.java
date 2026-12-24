@@ -1,135 +1,107 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.util.SparseArray;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class dv2 extends i14 {
-    public static final Paint i = new Paint(2);
-    public static final Rect j = new Rect();
-    public ev2 c;
-    public ev2 d;
-    public hn e;
-    public hn f;
-    public ev2 g;
-    public ev2 h;
+public final class dv2 extends f21 {
+    public final d21 G;
 
-    public static void c(Canvas canvas, ev2 ev2Var, Rect rect, float f) {
-        int i2;
-        Bitmap bitmap = (Bitmap) ev2.e.get(ev2Var.c);
-        if (bitmap != null) {
-            Paint paint = ev2Var.d ? fv2.b : i;
-            if (f < 1.0f) {
-                i2 = paint.getAlpha();
-                paint.setAlpha((int) (i2 * f));
+    public dv2(int i, d21 d21Var) {
+        super(i);
+        this.G = d21Var;
+        if (d21Var != d21.a) {
+            if (i >= 1) {
+                return;
+            }
+            ila.j(ho4.n(i, "Buffered channel capacity must be at least 1, but ", " was specified"));
+            throw null;
+        }
+        throw new IllegalArgumentException(("This implementation does not support suspension for senders, use " + pj9.a(f21.class).b() + " instead").toString());
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x00b2, code lost:
+    
+        return r8;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object G(Object obj, boolean z) {
+        d21 d21Var = this.G;
+        d21 d21Var2 = d21.c;
+        emc emcVar = emc.a;
+        if (d21Var == d21Var2) {
+            Object d = super.d(obj);
+            return (!(d instanceof xk1) || (d instanceof wk1)) ? d : emcVar;
+        }
+        Object obj2 = h21.d;
+        zk1 zk1Var = (zk1) cy.a.getObjectVolatile(this, f21.E);
+        while (true) {
+            long andIncrement = f21.b.getAndIncrement(this);
+            long j = 1152921504606846975L & andIncrement;
+            boolean r = r(andIncrement, false);
+            int i = h21.b;
+            long j2 = i;
+            long j3 = j / j2;
+            int i2 = (int) (j % j2);
+            if (zk1Var.d != j3) {
+                zk1 i3 = i(j3, zk1Var);
+                if (i3 != null) {
+                    zk1Var = i3;
+                } else if (r) {
+                    return new wk1(n());
+                }
+            }
+            int D = D(zk1Var, i2, obj, j, obj2, r);
+            if (D == 0) {
+                zk1Var.b();
+                return emcVar;
+            }
+            if (D == 1) {
+                break;
+            }
+            if (D != 2) {
+                if (D == 3) {
+                    cub.b("unexpected");
+                    return null;
+                }
+                if (D == 4) {
+                    if (j < m()) {
+                        zk1Var.b();
+                    }
+                    return new wk1(n());
+                }
+                if (D == 5) {
+                    zk1Var.b();
+                }
             } else {
-                i2 = v18.d4;
+                if (r) {
+                    zk1Var.i();
+                    return new wk1(n());
+                }
+                l2d l2dVar = obj2 instanceof l2d ? (l2d) obj2 : null;
+                if (l2dVar != null) {
+                    l2dVar.a(zk1Var, i2 + i);
+                }
+                f((zk1Var.d * j2) + i2);
             }
-            canvas.drawBitmap(bitmap, (Rect) null, rect, paint);
-            if (f < 1.0f) {
-                paint.setAlpha(i2);
-            }
         }
     }
 
-    @Override // i14
-    public final boolean a() {
-        ev2 ev2Var = this.c;
-        SparseArray sparseArray = ev2.e;
-        return sparseArray.indexOfKey(ev2Var.c) >= 0 && sparseArray.indexOfKey(this.d.c) >= 0;
+    @Override // f21, lfa
+    public final Object a(nz2 nz2Var, Object obj) {
+        if (G(obj, true) instanceof wk1) {
+            throw n();
+        }
+        return emc.a;
     }
 
-    @Override // i14
-    public final void b() {
-        if (a()) {
-            return;
-        }
-        this.c.a();
-        this.d.a();
+    @Override // f21, lfa
+    public final Object d(Object obj) {
+        return G(obj, false);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds;
-        if (!a()) {
-            b();
-            Paint paint = m14.d;
-            paint.setColor(this.b);
-            Rect bounds2 = getBounds();
-            canvas.drawCircle(bounds2.centerX(), bounds2.centerY(), bounds2.width() * 0.4f, paint);
-            return;
-        }
-        if (this.a) {
-            Rect bounds3 = getBounds();
-            int centerX = bounds3.centerX();
-            int centerY = bounds3.centerY();
-            boolean z = this.a;
-            int i2 = z ? m14.c : m14.b;
-            bounds = j;
-            bounds.left = centerX - (i2 / 2);
-            bounds.right = ((z ? m14.c : m14.b) / 2) + centerX;
-            bounds.top = centerY - ((z ? m14.c : m14.b) / 2);
-            bounds.bottom = ((z ? m14.c : m14.b) / 2) + centerY;
-        } else {
-            bounds = getBounds();
-        }
-        Rect rect = bounds;
-        if (canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom, Canvas.EdgeType.AA)) {
-            return;
-        }
-        byte b = 14;
-        if (this.g != null) {
-            hn hnVar = this.e;
-            if (hnVar == null) {
-                hn hnVar2 = new hn(0.0f, new og2(this, b), 0L, 320L, i83.g);
-                this.e = hnVar2;
-                hnVar = hnVar2;
-            }
-            float e = hnVar.e(false, 1.0f);
-            c(canvas, this.g, rect, Math.min(1.0f, e * 1.5f));
-            c(canvas, this.c, rect, 1.0f - e);
-            if (e >= 1.0f) {
-                this.c = this.g;
-                this.g = null;
-            }
-        } else {
-            c(canvas, this.c, rect, 1.0f);
-        }
-        if (this.h == null) {
-            c(canvas, this.d, rect, 1.0f);
-            return;
-        }
-        hn hnVar3 = this.f;
-        if (hnVar3 == null) {
-            hn hnVar4 = new hn(0.0f, new og2(this, b), 0L, 320L, i83.g);
-            this.f = hnVar4;
-            hnVar3 = hnVar4;
-        }
-        float e2 = hnVar3.e(false, 1.0f);
-        c(canvas, this.h, rect, Math.min(1.0f, 1.5f * e2));
-        c(canvas, this.d, rect, 1.0f - e2);
-        if (e2 >= 1.0f) {
-            this.d = this.h;
-            this.h = null;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i2) {
-        i.setAlpha(i2);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // f21
+    public final boolean u() {
+        return this.G == d21.b;
     }
 }

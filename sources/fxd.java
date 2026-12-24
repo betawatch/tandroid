@@ -1,20 +1,14 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class fxd {
-    public static final fxd a;
-    public static final /* synthetic */ fxd[] b;
+public abstract class fxd {
+    public static final vb4 a;
+    public static final vb4[] b;
 
     static {
-        fxd fxdVar = new fxd("DEFAULT", 0);
-        a = fxdVar;
-        b = new fxd[]{fxdVar, new fxd("SIGNED", 1), new fxd("FIXED", 2)};
-    }
-
-    public static fxd[] values() {
-        return (fxd[]) b.clone();
+        vb4 vb4Var = new vb4("moduleinstall", 7L);
+        a = vb4Var;
+        b = new vb4[]{vb4Var};
     }
 }

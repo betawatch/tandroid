@@ -1,30 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum zs7 {
-    c(new int[]{0, 0, 0}, 0),
-    d(new int[]{10, 12, 14}, 1),
-    e(new int[]{9, 11, 13}, 2),
-    f(new int[]{0, 0, 0}, 3),
-    h(new int[]{8, 16, 16}, 4),
-    n(new int[]{0, 0, 0}, 7),
-    r(new int[]{8, 10, 12}, 8),
-    s(new int[]{0, 0, 0}, 5),
-    w(new int[]{0, 0, 0}, 9),
-    x(new int[]{8, 10, 12}, 13);
-
-    public final int[] a;
-    public final byte b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    zs7(int[] iArr, int i) {
-        this.a = iArr;
-        this.b = i;
-    }
-
-    public final int a(jxc jxcVar) {
-        byte b = jxcVar.a;
-        return this.a[b <= 9 ? (char) 0 : b <= 26 ? (char) 1 : (char) 2];
-    }
+public abstract class zs7 {
 }

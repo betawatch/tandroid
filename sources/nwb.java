@@ -1,24 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.text.StaticLayout;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class nwb {
-    public final EditTextBoldCursor a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public StaticLayout d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public float h;
-    public float i;
-    public ValueAnimator j;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class nwb {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final klf f;
 
-    public nwb(EditTextBoldCursor editTextBoldCursor) {
-        this.a = editTextBoldCursor;
+    static {
+        String str;
+        int i = ptb.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
+        }
+        if (str == null) {
+            str = "DefaultDispatcher";
+        }
+        a = str;
+        b = jef.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = ptb.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = jef.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = jef.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(jef.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = klf.d;
     }
 }

@@ -1,38 +1,43 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ri3 implements oyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ri3 implements im3, ax2 {
+    public final /* synthetic */ vi3 a;
 
-    public /* synthetic */ ri3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ ri3(vi3 vi3Var) {
+        this.a = vi3Var;
     }
 
-    @Override // oyc
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((CountDownLatch) obj).countDown();
-                break;
-            case 1:
-                sw6 sw6Var = ((x2c) obj).d;
-                sw6Var.getClass();
-                sw6Var.x();
-                nd3.c();
-                break;
-            case 2:
-                ((sw6) obj).G();
-                break;
-            default:
-                ((pu2) obj).e();
-                break;
+    @Override // im3
+    public final boolean H() {
+        return false;
+    }
+
+    @Override // ax2
+    public final void b(TLRPC.User user) {
+        this.a.r0(user);
+    }
+
+    @Override // im3
+    public final boolean r(om3 om3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, scc sccVar) {
+        if (arrayList.isEmpty()) {
+            return true;
         }
+        long j = ((dn7) arrayList.get(0)).a;
+        if (!qi3.D(j)) {
+            return true;
+        }
+        vi3 vi3Var = this.a;
+        vi3Var.r0(vi3Var.getMessagesController().Z1(Long.valueOf(j)));
+        return true;
+    }
+
+    @Override // im3
+    public final boolean t(om3 om3Var) {
+        return false;
     }
 }

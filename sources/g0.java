@@ -1,22 +1,15 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.view.Window;
-import android.widget.Button;
 import android.widget.FrameLayout;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import java.util.HashMap;
 import java.util.Iterator;
+import org.telegram.messenger.camera.CameraView;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
-import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class g0 extends AnimatorListenerAdapter {
+public final /* synthetic */ class g0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -25,289 +18,215 @@ public final class g0 extends AnimatorListenerAdapter {
         this.b = obj;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) obj;
-                actionBarOverlayLayout.Q = null;
-                actionBarOverlayLayout.w = false;
-                break;
-            case 14:
-                mz mzVar = (mz) obj;
-                AnimatorSet animatorSet = mzVar.y;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    mzVar.y = null;
-                    mzVar.H = (byte) 0;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
+        int i = 0;
         Object obj = this.b;
         switch (b) {
             case 0:
-                h0 h0Var = (h0) obj;
-                h0Var.R = null;
-                h0Var.P = h0Var.Q;
-                h0Var.requestLayout();
+                i0 i0Var = (i0) obj;
+                i0Var.getClass();
+                i0Var.M = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                i0Var.requestLayout();
                 break;
             case 1:
-                s1 s1Var = (s1) obj;
-                ((m79) s1Var).o0.f.c.r = false;
-                FrameLayout frameLayout = s1Var.N;
-                if (frameLayout.getBackground() == null) {
-                    frameLayout.setBackground(s1Var.O);
-                    break;
-                }
+                y7 y7Var = (y7) obj;
+                y7Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                y7Var.invalidate();
                 break;
             case 2:
-                ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) obj;
-                actionBarOverlayLayout.Q = null;
-                actionBarOverlayLayout.w = false;
+                c8 c8Var = (c8) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c8Var.setTextColor(fp2.f(floatValue, -1, -9194260));
+                c8Var.setIconColor(fp2.f(floatValue, -1, -9194260));
                 break;
             case 3:
                 ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) obj;
-                actionBarPopupWindow$ActionBarPopupWindowLayout.n = false;
                 int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
-                for (int i = 0; i < itemsCount; i++) {
-                    View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i);
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                while (i < itemsCount) {
+                    View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
                     if (!(childAt instanceof l8)) {
-                        childAt.setTranslationY(0.0f);
-                        childAt.setAlpha(childAt.isEnabled() ? 1.0f : 0.5f);
+                        float s = bm.s(floatValue2, actionBarPopupWindow$ActionBarPopupWindowLayout.w ? (itemsCount - 1) - i : i, itemsCount, 4.0f);
+                        childAt.setTranslationY((1.0f - s) * bm.M(-6.0f));
+                        childAt.setAlpha(s * (childAt.isEnabled() ? 1.0f : 0.5f));
                     }
+                    i++;
                 }
                 break;
             case 4:
-                ((xy2) obj).run();
-                break;
-            case 5:
                 kb kbVar = (kb) obj;
                 if (!kbVar.e) {
-                    kbVar.j();
+                    float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                    if (kbVar.r) {
+                        floatValue3 = 1.0f - floatValue3;
+                    }
+                    float z = (int) ho4.z(1.0f, floatValue3, kbVar.q, kbVar.p * floatValue3);
+                    if (!(kbVar instanceof ma2)) {
+                        kbVar.a.setTranslationY(z);
+                    }
+                    kbVar.e(-z, floatValue3, kbVar.s);
                     break;
                 }
                 break;
+            case 5:
+                Float f = (Float) valueAnimator.getAnimatedValue();
+                f.getClass();
+                ((cqc) obj).a(f);
+                break;
             case 6:
-                HashMap hashMap = cm.m0;
-                if (hashMap != null) {
-                    hashMap.remove((Window) obj);
+                io ioVar = (io) obj;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ioVar.q = floatValue4;
+                a73 a73Var = ioVar.x;
+                if (a73Var != null) {
+                    floatValue4 = a73Var.getInterpolation(floatValue4);
+                }
+                ioVar.r = floatValue4;
+                ioVar.invalidateSelf();
+                Runnable runnable = ioVar.c0;
+                if (runnable != null) {
+                    runnable.run();
                     break;
                 }
                 break;
             case 7:
-                rn rnVar = (rn) obj;
-                rnVar.d = null;
-                rnVar.b.clear();
+                ((ns) obj).a(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 8:
-                AnimatedPhoneNumberEditText animatedPhoneNumberEditText = (AnimatedPhoneNumberEditText) obj;
-                animatedPhoneNumberEditText.W1 = null;
-                animatedPhoneNumberEditText.U1.clear();
+                zw zwVar = (zw) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zwVar.d.setTextColor(fp2.f(floatValue5, -16777216, -1));
+                zwVar.e.setTextColor(fp2.f(floatValue5, -16777216, -1));
+                zwVar.f.setTextColor(fp2.f(floatValue5, -16777216, -1));
                 break;
             case 9:
-                super.onAnimationEnd(animator);
-                jo joVar = (jo) obj;
-                joVar.b();
-                joVar.o = null;
-                joVar.j = 0.0f;
-                joVar.m = 0.0f;
-                joVar.l = 0.0f;
-                joVar.k = 0.0f;
-                joVar.r = 0.0f;
-                joVar.q = 0.0f;
-                joVar.invalidateSelf();
-                Runnable runnable = joVar.c0;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                joVar.t = null;
-                CharSequence charSequence = joVar.u;
-                if (charSequence != null) {
-                    joVar.t(charSequence, true, joVar.v);
-                    joVar.u = null;
-                    joVar.v = false;
-                    break;
-                } else {
-                    ao aoVar = joVar.J;
-                    if (aoVar != null) {
-                        aoVar.run();
-                        break;
-                    }
-                }
+                vy vyVar = (vy) obj;
+                vyVar.a.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                vyVar.invalidate();
                 break;
             case 10:
-                et etVar = (et) obj;
-                Button button = etVar.n;
-                ub9 ub9Var = etVar.f;
-                if (button == ub9Var) {
-                    etVar.e.setVisibility(4);
-                    break;
-                } else {
-                    ub9Var.setVisibility(4);
-                    break;
-                }
+                ((ez) obj).invalidate();
+                break;
             case 11:
-                super.onAnimationEnd(animator);
-                eu euVar = (eu) obj;
-                if (euVar != null) {
-                    euVar.run();
-                    break;
-                }
+                p30 p30Var = (p30) obj;
+                p30Var.y1.setCustomPaddingRight(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                p30Var.B1.setCustomPaddingRight(((Integer) valueAnimator.getAnimatedValue()).intValue());
                 break;
             case 12:
-                o oVar = (o) obj;
-                Runnable runnable2 = oVar.e0;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    oVar.e0 = null;
-                    break;
-                }
+                bd0 bd0Var = (bd0) obj;
+                float W1 = bm.W1(valueAnimator.getAnimatedFraction(), bd0Var.n);
+                int i2 = (int) (255.0f * W1);
+                bd0Var.f.setAlpha(i2);
+                bd0Var.h.setAlpha(i2);
+                bd0Var.r.setAlpha((int) (66.0f * W1));
+                bd0Var.s.setAlpha((int) (85.0f * W1));
+                bd0Var.w.setAlpha(i2);
+                bd0Var.H = W1;
+                bd0Var.invalidate();
                 break;
             case 13:
-                rx rxVar = (rx) obj;
-                rxVar.x = 1.0f;
-                rxVar.A();
-                rxVar.u();
-                rxVar.r();
-                rxVar.a.e();
+                rd0 rd0Var = (rd0) obj;
+                rd0Var.e = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rd0Var.d();
                 break;
             case 14:
-                mz mzVar = (mz) obj;
-                AnimatorSet animatorSet = mzVar.y;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    mzVar.y = null;
-                    mzVar.H = (byte) 0;
-                    cm.f3(new b1(this, (byte) 28));
-                }
-                v18.e().k(v18.m1, 512);
+                mi0 mi0Var = (mi0) obj;
+                mi0Var.g = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                mi0Var.invalidateSelf();
                 break;
             case 15:
-                jz jzVar = (jz) obj;
-                AnimatorSet animatorSet2 = jzVar.c;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    jzVar.c = null;
-                }
-                v18.e().k(v18.m1, 512);
+                en0 en0Var = (en0) obj;
+                en0Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                en0Var.b.invalidate();
                 break;
             case 16:
-                xf0 xf0Var = (xf0) obj;
-                xf0Var.setVisibility(8);
-                xf0Var.setImageDrawable(null);
-                xf0Var.setAlpha(1.0f);
+                tn0 tn0Var = (tn0) obj;
+                tn0Var.b = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                tn0Var.invalidate();
                 break;
             case 17:
-                id0 id0Var = (id0) ((vc0) obj).l1;
-                id0Var.f = false;
-                id0Var.e.setVisibility(8);
+                dq0 dq0Var = (dq0) obj;
+                dq0Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                dq0Var.a.run();
                 break;
             case 18:
-                ((md0) obj).setVisibility(8);
+                ps0 ps0Var = (ps0) obj;
+                ps0Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ps0Var.r.setTranslationY(bm.Y1(ps0Var.x, -bm.M(42.0f), 0));
+                ps0Var.n.setTranslationY(bm.Y1(ps0Var.x, 0, bm.M(42.0f)));
                 break;
             case 19:
-                pd0 pd0Var = (pd0) obj;
-                pd0Var.c = false;
-                pd0Var.invalidate();
+                ((vs0) obj).n0(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 20:
-                ce0 ce0Var = (ce0) obj;
-                if (ce0Var.f != null) {
-                    ce0Var.e = 1.0f;
-                    ce0Var.k();
-                    if (ce0Var.g) {
-                        ce0Var.g = false;
-                        Runnable runnable3 = ce0Var.j;
-                        if (runnable3 != null) {
-                            runnable3.run();
-                        }
-                    }
-                    ce0Var.d();
-                }
-                ce0Var.f = null;
+                hm hmVar = (hm) obj;
+                ((vc0) hmVar.K1).a.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                hmVar.invalidate();
                 break;
             case 21:
-                super.onAnimationEnd(animator);
-                ih0 ih0Var = (ih0) obj;
-                if (!ih0Var.m1) {
-                    ih0Var.y0 = false;
-                    ih0Var.x0.setVisibility(8);
-                    ih0Var.invalidate();
+                dz0 dz0Var = (dz0) obj;
+                dz0Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                Iterator it = dz0Var.J.iterator();
+                while (it.hasNext()) {
+                    ((Runnable) it.next()).run();
                 }
-                ih0Var.j0 = false;
+                dz0Var.invalidate();
                 break;
             case 22:
-                mo0 mo0Var = (mo0) obj;
-                mo0Var.b = 1.0f;
-                mo0Var.invalidate();
+                kz0 kz0Var = (kz0) obj;
+                kz0Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kz0Var.b.invalidate();
                 break;
             case 23:
-                ((kq0) obj).l0.setVisibility(8);
+                b61 b61Var = (b61) obj;
+                b61Var.j = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b61Var.b();
                 break;
             case 24:
-                super.onAnimationEnd(animator);
-                ((vq0) obj).x = null;
+                v91 v91Var = (v91) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                while (i < v91Var.b.getChildCount()) {
+                    s91 s91Var = (s91) v91Var.b.getChildAt(i);
+                    int i3 = s91.E;
+                    s91Var.b(floatValue6);
+                    i++;
+                }
                 break;
             case 25:
-                zq0 zq0Var = (zq0) obj;
-                zq0Var.setVisibility(8);
-                zq0Var.a = null;
+                ((CameraView) obj).lambda$showTexture$6(valueAnimator);
                 break;
             case 26:
-                ((nx0) obj).s.setVisibility(8);
+                ad1 ad1Var = (ad1) obj;
+                ad1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uc1 uc1Var = ad1Var.f;
+                uc1Var.getEditText().setTranslationX(bm.Y1(ad1Var.o0, ad1Var.getEditTextLeft() + bm.M(-26.0f), bm.M(2.0f)));
+                FrameLayout frameLayout = ad1Var.s;
+                frameLayout.setTranslationX(bm.Y1(ad1Var.o0, -bm.M(8.0f), bm.M(2.0f)));
+                frameLayout.setTranslationY(bm.Y1(ad1Var.o0, -bm.M(8.0f), 0));
+                uc1Var.getEmojiButton().setAlpha(ad1Var.o0);
+                ad1Var.r.setAlpha((float) Math.pow(ad1Var.o0, 16.0d));
+                ad1Var.u(ad1Var.o0);
+                wc1 wc1Var = ad1Var.N;
+                if (wc1Var != null) {
+                    wc1Var.setAlpha((float) Math.pow(ad1Var.o0, 4.0d));
+                }
+                uc1Var.getEditText().invalidate();
+                ad1Var.invalidate();
                 break;
             case 27:
-                ((ty0) obj).I.setVisibility(8);
+                bm1 bm1Var = (bm1) obj;
+                bm1Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bm1Var.g.a.invalidate();
                 break;
             case 28:
-                vz0 vz0Var = (vz0) obj;
-                if (vz0Var.J == animator) {
-                    vz0Var.K = vz0Var.L;
-                    Iterator it = vz0Var.M.iterator();
-                    while (it.hasNext()) {
-                        ((Runnable) it.next()).run();
-                    }
-                    break;
-                }
+                ((u63) obj).a(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             default:
-                d01 d01Var = (d01) obj;
-                vz0 vz0Var2 = d01Var.a;
-                if (vz0Var2 != null) {
-                    vz0Var2.b = true;
-                    vz0Var2.invalidate();
-                }
-                d01Var.c0 = d01Var.b0 ? 1.0f : 0.0f;
-                d01Var.invalidate();
-                if (!d01Var.b0) {
-                    d01Var.V.clear();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 1:
-                ((m79) ((s1) obj)).o0.f.c.r = true;
-                break;
-            case 18:
-                ((md0) obj).setVisibility(0);
-                break;
-            default:
-                super.onAnimationStart(animator);
+                gt1 gt1Var = (gt1) obj;
+                gt1Var.setBubbleOffset(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                gt1Var.invalidate();
                 break;
         }
     }

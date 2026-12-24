@@ -1,51 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class yjc extends yqc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class yjc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TwoStepVerificationActivity b;
 
-    static {
-        yqc.h(new yjc());
+    public /* synthetic */ yjc(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+        this.a = b;
+        this.b = twoStepVerificationActivity;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        zjc zjcVar = (zjc) view;
-        boolean z2 = false;
-        if (zqcVar.s) {
-            zjcVar.f();
-        } else {
-            Object obj = zqcVar.H;
-            if (obj == null) {
-                if (zqcVar.d == -2) {
-                    zjcVar.c();
-                } else {
-                    zjcVar.d((zqcVar.z & 1) != 0, zqcVar.r, zqcVar.e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        EditTextBoldCursor editTextBoldCursor;
+        byte b = this.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        switch (b) {
+            case 0:
+                twoStepVerificationActivity.E0();
+                break;
+            default:
+                if (!twoStepVerificationActivity.isFinishing() && !twoStepVerificationActivity.y && (editTextBoldCursor = twoStepVerificationActivity.r) != null && twoStepVerificationActivity.R >= 0) {
+                    editTextBoldCursor.requestFocus();
+                    bm.I3(twoStepVerificationActivity.r);
+                    break;
                 }
-            } else if (obj instanceof TLRPC.TL_forumTopic) {
-                boolean z3 = zqcVar.J;
-                long j = zqcVar.y;
-                if (z3) {
-                    zjcVar.b(j, (TLRPC.TL_forumTopic) obj, zqcVar.e);
-                } else {
-                    zjcVar.g(j, (TLRPC.TL_forumTopic) obj, zqcVar.e);
-                }
-            }
+                break;
         }
-        zjcVar.P = dfe.a(zqcVar.z, 8) ? cm.M(10.0f) : 0;
-        if (qscVar != null && qscVar.o3 && zjcVar.s) {
-            z2 = true;
-        }
-        zjcVar.setReorder(z2);
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new zjc(i, f6cVar, context);
     }
 }

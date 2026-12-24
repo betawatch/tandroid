@@ -1,69 +1,104 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class vm0 implements Runnable {
-    public boolean a;
-    public int b;
-    public int c;
-    public final /* synthetic */ wm0 d;
+public class vm0 implements im0 {
+    public final k0c a;
+    public um0 b;
+    public um0 c;
+    public um0 d;
+    public um0 e;
+    public float f;
+    public float h;
+    public float n;
+    public float r;
 
-    public vm0(wm0 wm0Var) {
-        this.d = wm0Var;
+    public vm0(k0c k0cVar) {
+        this.a = k0cVar;
+        float O = bm.O(1.0f);
+        float O2 = bm.O(0.33333334f);
+        this.n = O;
+        this.r = O2;
+        float O3 = bm.O(1.0f);
+        float O4 = bm.O(0.6666667f);
+        this.f = O3;
+        this.h = O4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Bitmap bitmap;
-        wm0 wm0Var = this.d;
-        Paint paint = wm0Var.w;
-        if (wm0Var.f == null) {
-            wm0Var.f = new Bitmap[2];
-            wm0Var.i = new Canvas[2];
+    @Override // im0
+    public int H0() {
+        return 0;
+    }
+
+    @Override // im0
+    public int P0() {
+        return a(this.d);
+    }
+
+    @Override // im0
+    public int P1() {
+        return a(this.b);
+    }
+
+    @Override // im0
+    public final float S0() {
+        return -1.0f;
+    }
+
+    @Override // im0
+    public final float T0() {
+        return -1.0f;
+    }
+
+    public final int a(um0 um0Var) {
+        boolean z = false;
+        if (um0Var == null) {
+            return 0;
         }
-        int i = (int) (this.b / 15.0f);
-        int i2 = 0;
-        while (i2 < 2) {
-            int i3 = (int) ((i2 == 0 ? wm0Var.s : this.c) / 15.0f);
-            Bitmap bitmap2 = wm0Var.f[i2];
-            if (bitmap2 != null && ((bitmap2.getHeight() != i3 || wm0Var.f[i2].getWidth() != i) && (bitmap = wm0Var.f[i2]) != null)) {
-                bitmap.recycle();
-                wm0Var.f[i2] = null;
-            }
-            System.currentTimeMillis();
-            Bitmap[] bitmapArr = wm0Var.f;
-            if (bitmapArr[i2] == null) {
-                try {
-                    bitmapArr[i2] = Bitmap.createBitmap(i, i3, Bitmap.Config.ARGB_8888);
-                    wm0Var.i[i2] = new Canvas(wm0Var.f[i2]);
-                    wm0Var.i[i2].scale(i / wm0Var.e[i2].getWidth(), i3 / wm0Var.e[i2].getHeight());
-                } catch (Throwable th) {
-                    pj4.g(th, true);
-                }
-            }
-            Bitmap[] bitmapArr2 = wm0Var.f;
-            if (i2 == 1) {
-                bitmapArr2[i2].eraseColor(j6c.u0(j6c.X5, wm0Var.y));
-            } else {
-                bitmapArr2[i2].eraseColor(0);
-            }
-            paint.setAlpha(v18.d4);
-            Utilities.stackBlurBitmap(wm0Var.e[i2], 15);
-            Canvas canvas = wm0Var.i[i2];
-            if (canvas != null) {
-                canvas.drawBitmap(wm0Var.e[i2], 0.0f, 0.0f, paint);
-            }
-            if (this.a) {
-                return;
-            } else {
-                i2++;
-            }
+        k0c k0cVar = this.a;
+        if ((k0cVar instanceof n83) || (k0cVar == null ? p0c.I.o() : k0cVar.a())) {
+            z = true;
         }
-        cm.f3(new a00(this, (byte) 12));
+        return um0Var.m(k0cVar, z);
+    }
+
+    public float b() {
+        return this.r;
+    }
+
+    public float c() {
+        return this.n;
+    }
+
+    public final void d(int i, int i2) {
+        this.b = new tm0(i2, i, (byte) 0);
+    }
+
+    public final void e(int i, int i2) {
+        this.d = new tm0(i2, i, (byte) 0);
+    }
+
+    public final void f(int i, int i2) {
+        this.c = new tm0(i2, i, (byte) 0);
+    }
+
+    @Override // im0
+    public final int j() {
+        return a(this.e);
+    }
+
+    @Override // im0
+    public int r0() {
+        return a(this.c);
+    }
+
+    @Override // im0
+    public float x1() {
+        return 0.0f;
+    }
+
+    @Override // im0
+    public int y1() {
+        return 0;
     }
 }

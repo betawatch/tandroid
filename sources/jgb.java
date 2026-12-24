@@ -1,97 +1,215 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class jgb implements TextWatcher {
-    public boolean a;
-    public int b = 2;
-    public final /* synthetic */ EditTextBoldCursor c;
-    public final /* synthetic */ l98 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ f71 h;
-    public final /* synthetic */ TextView n;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class jgb extends ai9 {
+    public final Context c;
+    public int d;
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public int h;
+    public int n;
+    public final /* synthetic */ ngb r;
 
-    public jgb(EditTextBoldCursor editTextBoldCursor, l98 l98Var, long j, boolean z, f71 f71Var, TextView textView) {
-        this.c = editTextBoldCursor;
-        this.d = l98Var;
-        this.e = j;
-        this.f = z;
-        this.h = f71Var;
-        this.n = textView;
+    public jgb(ngb ngbVar, Context context) {
+        this.r = ngbVar;
+        this.c = context;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x00ac  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00be  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        long j;
-        if (this.a) {
-            return;
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return false;
+    }
+
+    @Override // gi9
+    public final int b() {
+        return this.h;
+    }
+
+    @Override // gi9
+    public final int d(int i) {
+        ngb ngbVar = this.r;
+        if (ngbVar.M1 == null) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = ngbVar.I1;
+            return (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() != i) ? 0 : 3;
         }
-        try {
-            j = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
-            try {
-                if (j > ep7.s1(ztc.w0).q4.B2.f()) {
-                    this.a = true;
-                    EditTextBoldCursor editTextBoldCursor = this.c;
-                    j = ep7.s1(ztc.w0).q4.B2.f();
-                    editTextBoldCursor.setText(Long.toString(j));
-                    EditTextBoldCursor editTextBoldCursor2 = this.c;
-                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                    l98 l98Var = this.d;
-                    int i = -this.b;
-                    this.b = i;
-                    cm.D3(i, l98Var, null);
+        Object obj = this.e.get(i);
+        if (obj != null) {
+            return !(obj instanceof TLRPC.Document) ? 2 : 0;
+        }
+        return 1;
+    }
+
+    @Override // gi9
+    public final void f() {
+        int i;
+        int i2;
+        int i3;
+        ngb ngbVar = this.r;
+        if (ngbVar.M1 != null) {
+            int measuredWidth = ngbVar.i1.getMeasuredWidth();
+            if (measuredWidth == 0) {
+                measuredWidth = bm.q.x;
+            }
+            int M = measuredWidth / bm.M(72.0f);
+            this.d = M;
+            ngbVar.C1.x1(M);
+            SparseArray sparseArray = this.e;
+            sparseArray.clear();
+            SparseArray sparseArray2 = this.f;
+            sparseArray2.clear();
+            this.h = 0;
+            this.n = 0;
+            for (int i4 = 0; i4 < ngbVar.M1.size(); i4++) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) ngbVar.M1.get(i4);
+                List list = stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered ? ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents : stickerSetCovered.covers;
+                if (list != null) {
+                    list = list.subList(0, Math.min(list.size(), this.d));
                 }
-            } catch (Exception unused) {
-                this.a = true;
-                EditTextBoldCursor editTextBoldCursor3 = this.c;
-                long j2 = this.e;
-                editTextBoldCursor3.setText(j2 <= 0 ? "" : Long.toString(j2));
-                EditTextBoldCursor editTextBoldCursor4 = this.c;
-                editTextBoldCursor4.setSelection(editTextBoldCursor4.getText().length());
-                this.a = false;
-                if (!this.f) {
-                }
-                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-                TextView textView = this.n;
-                if (j != 0) {
+                if (list != null && (!list.isEmpty() || stickerSetCovered.cover != null)) {
+                    this.n++;
+                    sparseArray2.put(this.h, stickerSetCovered);
+                    int i5 = this.h;
+                    this.h = i5 + 1;
+                    sparseArray.put(i5, Integer.valueOf(i4));
+                    int i6 = this.h / this.d;
+                    if (list.isEmpty()) {
+                        sparseArray.put(this.h, stickerSetCovered.cover);
+                        i = 1;
+                    } else {
+                        i = (int) Math.ceil(list.size() / this.d);
+                        for (int i7 = 0; i7 < list.size(); i7++) {
+                            sparseArray.put(this.h + i7, list.get(i7));
+                        }
+                    }
+                    int i8 = 0;
+                    while (true) {
+                        i2 = this.d * i;
+                        i3 = this.h;
+                        if (i8 >= i2) {
+                            break;
+                        }
+                        sparseArray2.put(i3 + i8, stickerSetCovered);
+                        i8++;
+                    }
+                    this.h = i2 + i3;
                 }
             }
-        } catch (Exception unused2) {
-            j = 0;
+        } else {
+            ArrayList arrayList = ngbVar.O1;
+            if (arrayList != null) {
+                this.h = arrayList.size();
+            } else {
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = ngbVar.I1;
+                this.h = tL_messages_stickerSet != null ? tL_messages_stickerSet.documents.size() : 0;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = ngbVar.I1;
+                if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.set.creator && tL_messages_stickerSet2.documents.size() < 120) {
+                    TLRPC.StickerSet stickerSet = ngbVar.I1.set;
+                    if (!stickerSet.masks && !stickerSet.emojis) {
+                        this.h++;
+                    }
+                }
+            }
         }
-        this.a = false;
-        if (!this.f) {
-            this.h.setEnabled(j > 0);
+        super.f();
+    }
+
+    @Override // gi9
+    public final void s(int i) {
+        ArrayList arrayList = this.r.O1;
+        if (arrayList != null) {
+            this.h = arrayList.size();
         }
-        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
-        TextView textView2 = this.n;
-        if (j != 0) {
-            textView2.animate().alpha(0.0f).start();
-            this.n.setText("");
+        super.s(i);
+    }
+
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        View view = cj9Var.a;
+        ngb ngbVar = this.r;
+        ArrayList arrayList = ngbVar.M1;
+        if (arrayList == null) {
+            if (ngbVar.N1 != null) {
+                ((reb) view).setSticker((iia) ngbVar.O1.get(i));
+                return;
+            }
+            if (cj9Var.f != 3) {
+                reb rebVar = (reb) view;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = ngbVar.I1;
+                if (tL_messages_stickerSet != null) {
+                    rebVar.d(tL_messages_stickerSet.documents.get(i), null, ngbVar.I1, null, ngbVar.X1, ngbVar.H1);
+                    rebVar.K.setOnClickListener(new b09(this, rebVar, (byte) 27));
+                    return;
+                }
+                return;
+            }
             return;
         }
-        textView2.animate().alpha(1.0f).start();
-        this.n.setText("≈" + yj0.h().e((long) ((j / 1000.0d) * ep7.s1(ztc.w0).q4.C3.i), "USD"));
+        int i2 = cj9Var.f;
+        SparseArray sparseArray = this.e;
+        if (i2 == 0) {
+            ((reb) view).d((TLRPC.Document) sparseArray.get(i), null, this.f.get(i), null, false, false);
+        } else if (i2 == 1) {
+            ((s54) view).setHeight(bm.M(82.0f));
+        } else if (i2 == 2) {
+            ((cc4) view).c((TLRPC.StickerSetCovered) arrayList.get(((Integer) sparseArray.get(i)).intValue()), false, false, 0, 0, false);
+        }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        ngb ngbVar = this.r;
+        Context context = this.c;
+        if (i == 0) {
+            igb igbVar = new igb(this, context, ngbVar.H0);
+            igbVar.getImageView().k0(7);
+            frameLayout = igbVar;
+        } else if (i == 1) {
+            frameLayout = new s54(context);
+        } else if (i == 2) {
+            frameLayout = new cc4(8, ngbVar.H0, this.c, true, false);
+        } else if (i != 3) {
+            frameLayout = null;
+        } else {
+            k0c k0cVar = ngbVar.H0;
+            hgb hgbVar = new hgb(context);
+            hgbVar.a = k0cVar;
+            View view = new View(context);
+            hgbVar.c = view;
+            int M = bm.M(28.0f);
+            int i2 = p0c.yf;
+            ShapeDrawable Z = p0c.Z(M, p0c.p1(0.12f, p0c.u0(i2, k0cVar)));
+            hgbVar.b = Z;
+            Drawable e = o40.e(context, R.drawable.filled_add_sticker);
+            r1c.x(hgbVar, e, i2, k0cVar, PorterDuff.Mode.MULTIPLY);
+            jp2 jp2Var = new jp2(Z, e);
+            int M2 = bm.M(56.0f);
+            int M3 = bm.M(56.0f);
+            jp2Var.h = M2;
+            jp2Var.n = M3;
+            int M4 = bm.M(24.0f);
+            int M5 = bm.M(24.0f);
+            jp2Var.e = M4;
+            jp2Var.f = M5;
+            view.setBackground(jp2Var);
+            bdf.a(view);
+            hgbVar.addView(view, n6f.e(56, 56, 17));
+            frameLayout = hgbVar;
+        }
+        return new lh9(frameLayout);
     }
 }

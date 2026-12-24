@@ -1,18 +1,44 @@
 // default package
 
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface wd7 {
-    Paint.FontMetricsInt F();
+public final class wd7 extends b02 {
+    public final /* synthetic */ boolean A0;
+    public final /* synthetic */ fe7 B0;
+    public final /* synthetic */ b02 z0;
 
-    void Q(TLRPC.TL_document tL_document, String str, Object obj);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wd7(fe7 fe7Var, Context context, int i, k0c k0cVar, b02 b02Var, boolean z) {
+        super(i, k0cVar, context, false);
+        this.B0 = fe7Var;
+        this.z0 = b02Var;
+        this.A0 = z;
+    }
 
-    void W(int i, int i2, CharSequence charSequence, boolean z);
+    @Override // b02
+    public final boolean b() {
+        return this.z0.b();
+    }
 
-    void X(String str);
+    @Override // b02
+    public final boolean c() {
+        return this.z0.c();
+    }
 
-    void s(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
+    @Override // b02
+    public final boolean d() {
+        return (this.A0 && this.B0.u0 && this.w <= 0) ? false : true;
+    }
+
+    @Override // b02
+    public final int getFillColor() {
+        return this.z0.getFillColor();
+    }
+
+    @Override // b02
+    public final boolean j() {
+        return this.z0.j();
+    }
 }

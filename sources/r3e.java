@@ -1,47 +1,192 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeSet;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class r3e {
-    public static final cv3 a = new cv3("NO_THREAD_ELEMENTS", (byte) 3);
-    public static final nq2 b = new nq2(6);
-    public static final nq2 c = new nq2(7);
-    public static final nq2 d = new nq2(8);
-
-    public static final void a(i13 i13Var, Object obj) {
-        if (obj != a) {
-            if (!(obj instanceof v9c)) {
-                i13Var.fold(null, c).getClass();
-                nhc.g();
-                return;
+    public static final String a(String str) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < str.length(); i++) {
+            char charAt = str.charAt(i);
+            if (Character.isUpperCase(charAt)) {
+                sb.append("_");
             }
-            e13[] e13VarArr = ((v9c) obj).b;
-            int length = e13VarArr.length - 1;
-            if (length < 0) {
-                return;
-            }
-            e13 e13Var = e13VarArr[length];
-            throw null;
+            sb.append(Character.toLowerCase(charAt));
         }
+        return sb.toString();
     }
 
-    public static final Object b(i13 i13Var) {
-        Object fold = i13Var.fold(0, b);
-        fold.getClass();
-        return fold;
+    public static final void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
+            }
+            return;
+        }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            sb.append(' ');
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            u1f u1fVar = u1f.c;
+            sb.append(xmf.a(new u1f(((String) obj).getBytes(i7f.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof u1f) {
+            sb.append(": \"");
+            sb.append(xmf.a((u1f) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof p6f) {
+            sb.append(" {");
+            c((p6f) obj, sb, i + 2);
+            sb.append("\n");
+            while (i2 < i) {
+                sb.append(' ');
+                i2++;
+            }
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj.toString());
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i4 = i + 2;
+        b(sb, i4, "key", entry.getKey());
+        b(sb, i4, "value", entry.getValue());
+        sb.append("\n");
+        while (i2 < i) {
+            sb.append(' ');
+            i2++;
+        }
+        sb.append("}");
     }
 
-    public static final Object c(i13 i13Var, Object obj) {
-        if (obj == null) {
-            obj = b(i13Var);
+    /* JADX WARN: Code restructure failed: missing block: B:103:0x01f7, code lost:
+    
+        if (((java.lang.Double) r4).doubleValue() == 0.0d) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:81:0x01c5, code lost:
+    
+        if (((java.lang.Boolean) r4).booleanValue() == false) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0230, code lost:
+    
+        r6 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x01d4, code lost:
+    
+        if (((java.lang.Integer) r4).intValue() == 0) goto L115;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:99:0x01e5, code lost:
+    
+        if (((java.lang.Float) r4).floatValue() == 0.0f) goto L115;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c(p6f p6fVar, StringBuilder sb, int i) {
+        boolean equals;
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        TreeSet treeSet = new TreeSet();
+        for (Method method : p6fVar.getClass().getDeclaredMethods()) {
+            hashMap2.put(method.getName(), method);
+            if (method.getParameterTypes().length == 0) {
+                hashMap.put(method.getName(), method);
+                if (method.getName().startsWith("get")) {
+                    treeSet.add(method.getName());
+                }
+            }
         }
-        if (obj == 0) {
-            return a;
+        Iterator it = treeSet.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            String substring = str.startsWith("get") ? str.substring(3) : str;
+            boolean z = true;
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List")) {
+                String valueOf = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String l = xu2.l(4, 1, substring);
+                String concat = l.length() != 0 ? valueOf.concat(l) : new String(valueOf);
+                Method method2 = (Method) hashMap.get(str);
+                if (method2 != null && method2.getReturnType().equals(List.class)) {
+                    b(sb, i, a(concat), p6f.e(method2, p6fVar, new Object[0]));
+                }
+            }
+            if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL)) {
+                String valueOf2 = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String l2 = xu2.l(3, 1, substring);
+                String concat2 = l2.length() != 0 ? valueOf2.concat(l2) : new String(valueOf2);
+                Method method3 = (Method) hashMap.get(str);
+                if (method3 != null && method3.getReturnType().equals(Map.class) && !method3.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method3.getModifiers())) {
+                    b(sb, i, a(concat2), p6f.e(method3, p6fVar, new Object[0]));
+                }
+            }
+            if (((Method) hashMap2.get(substring.length() != 0 ? "set".concat(substring) : new String("set"))) != null) {
+                if (substring.endsWith("Bytes")) {
+                    String l3 = xu2.l(5, 0, substring);
+                    if (!hashMap.containsKey(l3.length() != 0 ? "get".concat(l3) : new String("get"))) {
+                    }
+                }
+                String valueOf3 = String.valueOf(substring.substring(0, 1).toLowerCase());
+                String substring2 = substring.substring(1);
+                String concat3 = substring2.length() != 0 ? valueOf3.concat(substring2) : new String(valueOf3);
+                Method method4 = (Method) hashMap.get(substring.length() != 0 ? "get".concat(substring) : new String("get"));
+                Method method5 = (Method) hashMap.get(substring.length() != 0 ? "has".concat(substring) : new String("has"));
+                if (method4 != null) {
+                    Object e = p6f.e(method4, p6fVar, new Object[0]);
+                    if (method5 == null) {
+                        if (!(e instanceof Boolean)) {
+                            if (!(e instanceof Integer)) {
+                                if (!(e instanceof Float)) {
+                                    if (!(e instanceof Double)) {
+                                        equals = e instanceof String ? e.equals("") : e instanceof u1f ? e.equals(u1f.c) : !(e instanceof swe) ? false : false;
+                                    }
+                                }
+                            }
+                        }
+                        if (equals) {
+                            z = false;
+                        }
+                    } else {
+                        z = ((Boolean) p6f.e(method5, p6fVar, new Object[0])).booleanValue();
+                    }
+                    if (z) {
+                        b(sb, i, a(concat3), e);
+                    }
+                }
+            }
         }
-        if (obj instanceof Integer) {
-            return i13Var.fold(new v9c(((Number) obj).intValue(), i13Var), d);
+        sif sifVar = p6fVar.zzb;
+        if (sifVar != null) {
+            for (int i2 = 0; i2 < sifVar.a; i2++) {
+                b(sb, i, String.valueOf(sifVar.b[i2] >>> 3), sifVar.c[i2]);
+            }
         }
-        nhc.g();
-        return null;
     }
 }

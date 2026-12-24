@@ -1,37 +1,28 @@
 // default package
 
-import android.view.ViewGroup;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ab8 extends an9 {
-    @Override // an9
-    public final boolean D(co9 co9Var) {
-        return true;
+public final class ab8 extends ClickableSpan {
+    public final /* synthetic */ jb8 a;
+
+    public ab8(jb8 jb8Var) {
+        this.a = jb8Var;
     }
 
-    @Override // gn9
-    public final int b() {
-        return za8.a().size();
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        jb8 jb8Var = this.a;
+        s11.u(jb8Var.getParentActivity(), jb8Var.E.privacy_policy_url);
     }
 
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        oa8 oa8Var = (oa8) co9Var.a;
-        za8 za8Var = (za8) za8.a().get(i);
-        oa8Var.getClass();
-        oa8Var.setTypeface(za8Var.b());
-        String str = za8Var.c;
-        if (str == null) {
-            str = on6.N0(za8Var.b);
-        }
-        oa8Var.setText(str);
-    }
-
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        oa8 oa8Var = new oa8(viewGroup.getContext());
-        oa8Var.setLayoutParams(new on9(-1, -2));
-        return new lm9(oa8Var);
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(true);
+        textPaint.setTypeface(bm.o());
     }
 }

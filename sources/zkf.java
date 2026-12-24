@@ -1,88 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class zkf implements xmf {
-    public final r3f a;
-    public final mpf b;
-    public final xaf c;
-
-    public zkf(mpf mpfVar, xaf xafVar, r3f r3fVar) {
-        this.b = mpfVar;
-        xafVar.getClass();
-        this.c = xafVar;
-        this.a = r3fVar;
-    }
-
-    @Override // xmf
-    public final boolean a(Object obj) {
-        this.c.getClass();
-        xv2.u(obj);
-        throw null;
-    }
-
-    @Override // xmf
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((odf) obj).zzb.e = false;
-        this.c.getClass();
-        xv2.u(obj);
-        throw null;
-    }
-
-    @Override // xmf
-    public final void c(Object obj, l2f l2fVar) {
-        this.c.getClass();
-        xv2.u(obj);
-        throw null;
-    }
-
-    @Override // xmf
-    public final void d(Object obj, byte[] bArr, int i, int i2, y0e y0eVar) {
-        odf odfVar = (odf) obj;
-        if (odfVar.zzb == qpf.f) {
-            odfVar.zzb = qpf.b();
+public abstract class zkf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = ilf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    vi6.i(nu9.k(i2, "negative size: "));
+                    return;
+                }
+                a = ilf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
         }
-        obj.getClass();
-        throw new ClassCastException();
     }
 
-    @Override // xmf
-    public final void e(odf odfVar, odf odfVar2) {
-        fnf.h(this.b, odfVar, odfVar2);
-    }
-
-    @Override // xmf
-    public final boolean f(odf odfVar, odf odfVar2) {
-        this.b.getClass();
-        return odfVar.zzb.equals(odfVar2.zzb);
-    }
-
-    @Override // xmf
-    public final int g(odf odfVar) {
-        this.b.getClass();
-        return odfVar.zzb.hashCode();
-    }
-
-    @Override // xmf
-    public final Object zza() {
-        return ((kdf) ((odf) this.a).d(5)).e();
-    }
-
-    @Override // xmf
-    public final int zzb(Object obj) {
-        this.b.getClass();
-        qpf qpfVar = ((odf) obj).zzb;
-        int i = qpfVar.d;
-        if (i != -1) {
-            return i;
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : ilf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < qpfVar.a; i3++) {
-            int i4 = qpfVar.b[i3] >>> 3;
-            i2 += m9f.i(3, (t8f) qpfVar.c[i3]) + m9f.s(2, i4) + (m9f.t(8) << 1);
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return ilf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        qpfVar.d = i2;
-        return i2;
+        if (i2 >= 0) {
+            return ilf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        vi6.i(nu9.k(i2, "negative size: "));
+        return null;
     }
 }

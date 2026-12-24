@@ -1,50 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class the extends nhe {
-    public static final the e = new the(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class the implements IInterface {
+    public final IBinder a;
 
-    public the(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public the(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // nhe, ahe
-    public final int f(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
     }
 
-    @Override // ahe
-    public final int g() {
-        return this.d;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        bsf.a(i, this.d);
-        Object obj = this.c[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // ahe
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // ahe
-    public final Object[] l() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

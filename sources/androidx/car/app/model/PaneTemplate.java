@@ -2,9 +2,9 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class PaneTemplate implements r2c {
+public final class PaneTemplate implements ywb {
     private final ActionStrip mActionStrip;
     private final Action mHeaderAction;
     private final Pane mPane;
@@ -54,7 +54,7 @@ public final class PaneTemplate implements r2c {
         return "PaneTemplate";
     }
 
-    public PaneTemplate(ed8 ed8Var) {
+    public PaneTemplate(h88 h88Var) {
         throw null;
     }
 }

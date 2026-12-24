@@ -1,32 +1,31 @@
 // default package
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingRegistrar;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wf3 implements ju2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kg9 b;
+public final class wf3 extends cg3 implements Comparable {
+    public final int e;
+    public final int f;
 
-    public /* synthetic */ wf3(kg9 kg9Var, byte b) {
-        this.a = b;
-        this.b = kg9Var;
+    public wf3(int i, sec secVar, int i2, zf3 zf3Var, int i3) {
+        super(i, secVar, i2);
+        int i4;
+        this.e = j47.c(i3, zf3Var.B0) ? 1 : 0;
+        is4 is4Var = this.d;
+        int i5 = is4Var.A;
+        int i6 = -1;
+        if (i5 != -1 && (i4 = is4Var.B) != -1) {
+            i6 = i5 * i4;
+        }
+        this.f = i6;
     }
 
-    @Override // ju2
-    public final Object x(pp2 pp2Var) {
-        FirebaseMessaging lambda$getComponents$0;
-        byte b = this.a;
-        kg9 kg9Var = this.b;
-        switch (b) {
-            case 0:
-                return new yf3((Context) pp2Var.b(Context.class), ((aq4) pp2Var.b(aq4.class)).d(), pp2Var.H(uq5.class), pp2Var.e(gi3.class), (Executor) pp2Var.i(kg9Var));
-            default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(kg9Var, pp2Var);
-                return lambda$getComponents$0;
-        }
+    @Override // cg3
+    public final int a() {
+        return this.e;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.f, ((wf3) obj).f);
     }
 }

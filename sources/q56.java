@@ -1,28 +1,192 @@
 // default package
 
-import android.content.Context;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.view.KeyEvent;
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class q56 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    public final /* synthetic */ y56 a0;
+public final class q56 implements o44 {
+    public final /* synthetic */ y56 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q56(y56 y56Var, Context context, f6c f6cVar, int i) {
-        super(R.drawable.popup_fixed_alert4, i, f6cVar, context);
-        this.a0 = y56Var;
+    public q56(y56 y56Var) {
+        this.a = y56Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        y56 y56Var = this.a0;
-        if (this == y56Var.H && (i3 = y56Var.p0) > 0) {
-            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
+    @Override // o44
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // o44
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // o44
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // o44
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // o44
+    public final int f() {
+        return 0;
+    }
+
+    @Override // o44
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // o44
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // o44
+    public final boolean l() {
+        ox3 editText = ((hyb) this.a.t0).getEditText();
+        if (editText == null || editText.length() == 0) {
+            return false;
         }
-        super.onMeasure(i, i2);
+        editText.dispatchKeyEvent(new KeyEvent(0, 67));
+        return true;
+    }
+
+    @Override // o44
+    public final void m(String str) {
+        hyb hybVar;
+        ox3 editText;
+        py3[] py3VarArr;
+        e74 e74Var = this.a.t0;
+        if (!(e74Var instanceof hyb) || (editText = (hybVar = (hyb) e74Var).getEditText()) == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            CharSequence m = sy3.m(str, hybVar.getFontMetricsInt(), false, null, 0);
+            if ((m instanceof Spanned) && (py3VarArr = (py3[]) ((Spanned) m).getSpans(0, m.length(), py3.class)) != null) {
+                for (py3 py3Var : py3VarArr) {
+                    py3Var.b = 0.85f;
+                }
+            }
+            editText.setText(editText.getText().insert(selectionEnd, m));
+            int length = selectionEnd + m.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // o44
+    public final void n() {
+        y56 y56Var = this.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, y56Var.s1, y56Var.getContext());
+        String M0 = wi6.M0(2131752024, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = wi6.M0(2131752025, null);
+        alertDialog$Builder.j(wi6.M0(2131752055, null), new c45(this, (byte) 20));
+        alertDialog$Builder.g(wi6.M0(2131752564, null), null);
+        alertDialog$Builder.o();
+    }
+
+    @Override // o44
+    public final float o() {
+        return 0.0f;
+    }
+
+    @Override // o44
+    public final void w(long j, TLRPC.Document document, String str, boolean z) {
+        ox3 editText = ((hyb) this.a.t0).getEditText();
+        if (editText == null) {
+            return;
+        }
+        int selectionEnd = editText.getSelectionEnd();
+        if (selectionEnd < 0) {
+            selectionEnd = 0;
+        }
+        try {
+            SpannableString spannableString = new SpannableString(str);
+            spannableString.setSpan(document != null ? new bn(document, editText.getPaint().getFontMetricsInt()) : new bn(j, editText.getPaint().getFontMetricsInt()), 0, spannableString.length(), 33);
+            editText.setText(editText.getText().insert(selectionEnd, spannableString));
+            int length = selectionEnd + spannableString.length();
+            editText.setSelection(length, length);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // o44
+    public final boolean z() {
+        return false;
+    }
+
+    @Override // o44
+    public final void p() {
+    }
+
+    @Override // o44
+    public final void t() {
+    }
+
+    @Override // o44
+    public final void v() {
+    }
+
+    @Override // o44
+    public final void g(djc djcVar) {
+    }
+
+    @Override // o44
+    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // o44
+    public final void j(int i) {
+    }
+
+    @Override // o44
+    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
+    }
+
+    @Override // o44
+    public final void r(int i) {
+    }
+
+    @Override // o44
+    public final void s(ArrayList arrayList) {
+    }
+
+    @Override // o44
+    public final void y(long j) {
+    }
+
+    @Override // o44
+    public final void e(Object obj, Object obj2) {
+    }
+
+    @Override // o44
+    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // o44
+    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // o44
+    public final void x(View view, TLRPC.Document document, String str, Object obj, bc7 bc7Var, boolean z, int i) {
     }
 }

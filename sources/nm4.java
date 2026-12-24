@@ -1,121 +1,198 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.graphics.Matrix;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.WindowManager;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.installations.FirebaseInstallationsRegistrar;
+import com.google.firebase.pnv.internal.FirebasePhoneNumberVerificationRegistrar;
+import com.google.firebase.sessions.FirebaseSessionsRegistrar;
+import java.io.IOException;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class nm4 extends vm4 {
-    public final /* synthetic */ om4 I;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nm4 implements ct2, sxa, txa, ky4, uy4, kz4, s55, Continuation, s95, q95, r95 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nm4(om4 om4Var, Context context, int i, int i2) {
-        super(context, null, i, i2);
-        this.I = om4Var;
+    public /* synthetic */ nm4(eq eqVar) {
+        this.a = (byte) 23;
     }
 
-    @Override // vm4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        pm4 pm4Var = this.I.d;
-        pm4Var.T1.remove(tL_exportedChatlistInvite);
-        pm4Var.W0();
-        pm4Var.X0(true);
+    public static /* synthetic */ void d(int i, String str) {
+        throw new IllegalArgumentException(str + i);
     }
 
-    @Override // vm4
-    public final void c() {
-        y56 I = y56.I(this.I.d.c, null, this);
-        final byte b = 0;
-        I.b(R.drawable.msg_copy, on6.M0(2131751721, null), new Runnable(this) { // from class: mm4
-            public final /* synthetic */ nm4 b;
+    public static /* synthetic */ void e(Object obj, Object obj2) {
+        throw new vrb("Fragment " + obj + obj2);
+    }
 
-            {
-                this.b = this;
-            }
+    public static /* synthetic */ void g(Object obj, Object obj2, String str) {
+        throw new IllegalStateException(str + obj + obj2);
+    }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                nm4 nm4Var = this.b;
-                switch (b2) {
-                    case 0:
-                        String str = nm4Var.y;
-                        if (str != null && cm.g(str)) {
-                            new d51(nm4Var.I.d.U1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        nm4Var.d();
-                        break;
-                    default:
-                        nm4Var.a();
-                        break;
-                }
-            }
-        }, false);
-        final byte b2 = 1;
-        I.b(R.drawable.msg_qrcode, on6.M0(2131750399, null), new Runnable(this) { // from class: mm4
-            public final /* synthetic */ nm4 b;
+    public static /* synthetic */ void i(Object obj, String str) {
+        throw new IllegalStateException(str + obj);
+    }
 
-            {
-                this.b = this;
-            }
+    public static /* synthetic */ void j(String str) {
+        throw new RuntimeException(str);
+    }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                nm4 nm4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = nm4Var.y;
-                        if (str != null && cm.g(str)) {
-                            new d51(nm4Var.I.d.U1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        nm4Var.d();
-                        break;
-                    default:
-                        nm4Var.a();
-                        break;
-                }
-            }
-        }, false);
-        final byte b3 = 2;
-        I.b(R.drawable.msg_delete, on6.M0(2131751493, null), new Runnable(this) { // from class: mm4
-            public final /* synthetic */ nm4 b;
+    public static /* synthetic */ void l(String str, Object obj, Object obj2, Object obj3, Object obj4) {
+        throw new IllegalStateException(str + obj + obj2 + obj3 + obj4);
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                nm4 nm4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = nm4Var.y;
-                        if (str != null && cm.g(str)) {
-                            new d51(nm4Var.I.d.U1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        nm4Var.d();
-                        break;
-                    default:
-                        nm4Var.a();
-                        break;
-                }
-            }
-        }, true);
-        if (on6.a0) {
-            I.i = (byte) 3;
+    @Override // ct2
+    public final Object K(ko2 ko2Var) {
+        lm4 lambda$getComponents$0;
+        tm4 components$lambda$0;
+        an4 components$lambda$02;
+        dn4 components$lambda$1;
+        switch (this.a) {
+            case 0:
+                lambda$getComponents$0 = FirebaseInstallationsRegistrar.lambda$getComponents$0(ko2Var);
+                return lambda$getComponents$0;
+            case 1:
+            case 3:
+            default:
+                components$lambda$1 = FirebaseSessionsRegistrar.getComponents$lambda$1(ko2Var);
+                return components$lambda$1;
+            case 2:
+                components$lambda$0 = FirebasePhoneNumberVerificationRegistrar.getComponents$lambda$0(ko2Var);
+                return components$lambda$0;
+            case 4:
+                components$lambda$02 = FirebaseSessionsRegistrar.getComponents$lambda$0(ko2Var);
+                return components$lambda$02;
         }
-        I.c0();
+    }
+
+    @Override // r95
+    public final long a(TL_wallet.walletStakingPrepared walletstakingprepared) {
+        switch (this.a) {
+            case 27:
+                return 0L;
+            default:
+                return -(walletstakingprepared.value - 1000000000);
+        }
+    }
+
+    @Override // txa
+    public final void b(Object obj, float f) {
+        tp4 tp4Var = (tp4) obj;
+        switch (this.a) {
+            case 8:
+                WindowManager.LayoutParams layoutParams = tp4Var.f;
+                tp4Var.E = f;
+                layoutParams.x = (int) f;
+                tp4Var.v();
+                break;
+            default:
+                WindowManager.LayoutParams layoutParams2 = tp4Var.f;
+                tp4Var.F = f;
+                layoutParams2.y = (int) f;
+                tp4Var.v();
+                break;
+        }
+    }
+
+    @Override // uy4
+    public final void c(Object obj, sy4 sy4Var, int[] iArr) {
+        hy4.d((hy4) obj, sy4Var);
+    }
+
+    @Override // ky4
+    public final boolean f(xv6 xv6Var) {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // sxa
+    public final float get(Object obj) {
+        tp4 tp4Var = (tp4) obj;
+        switch (this.a) {
+            case 7:
+                return tp4Var.E;
+            default:
+                return tp4Var.F;
+        }
+    }
+
+    @Override // s55
+    public final long h() {
+        return 0L;
+    }
+
+    @Override // kz4
+    public final Object k(Object obj) {
+        mv6 mv6Var = hy4.m0;
+        return 0;
+    }
+
+    @Override // q95
+    public final TL_wallet.WalletStakingAction run() {
+        switch (this.a) {
+            case 26:
+                return new TL_wallet.walletStakingActionWithdrawPending();
+            default:
+                return new TL_wallet.walletStakingActionDeposit();
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        Bundle bundle = (Bundle) task.getResult(IOException.class);
+        if (bundle == null) {
+            vi6.l("SERVICE_NOT_AVAILABLE");
+            return null;
+        }
+        String string = bundle.getString("registration_id");
+        if (string != null) {
+            return string;
+        }
+        String string2 = bundle.getString("unregistered");
+        if (string2 != null) {
+            return string2;
+        }
+        String string3 = bundle.getString("error");
+        if ("RST".equals(string3)) {
+            vi6.l("INSTANCE_ID_RESET");
+            return null;
+        }
+        if (string3 != null) {
+            vi6.l(string3);
+            return null;
+        }
+        Log.w("FirebaseMessaging", "Unexpected response: " + bundle, new Throwable());
+        vi6.l("SERVICE_NOT_AVAILABLE");
+        return null;
+    }
+
+    @Override // s55
+    public final void z(int i, int i2, float f, float f2, Matrix matrix) {
+        matrix.reset();
+        if (i <= 0 || i2 <= 0 || f <= 0.0f || f2 <= 0.0f) {
+            return;
+        }
+        float f3 = i;
+        float f4 = i2;
+        float max = Math.max(f / f3, f2 / f4);
+        matrix.setScale(max, max);
+        matrix.postTranslate((f - (f3 * max)) * 0.5f, m0c.B(f4, max, f2, 0.5f));
+    }
+
+    public /* synthetic */ nm4(byte b) {
+        this.a = b;
+    }
+
+    @Override // s95
+    public final String a(TL_wallet.walletStakingPrepared walletstakingprepared) {
+        long j = walletstakingprepared.value;
+        if (j <= 0 || j > 1500000000) {
+            return "WALLET_STAKING_PREPARED_MISMATCH";
+        }
+        return null;
     }
 }

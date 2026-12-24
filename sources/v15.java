@@ -1,32 +1,26 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class v15 extends sn9 {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v15 implements sv3 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e25 b;
+    public final /* synthetic */ y15 b;
 
-    public /* synthetic */ v15(e25 e25Var, byte b) {
+    public /* synthetic */ v15(y15 y15Var, byte b) {
         this.a = b;
-        this.b = e25Var;
+        this.b = y15Var;
     }
 
-    @Override // sn9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    @Override // sv3
+    public final void a(l1b l1bVar, float f, float f2) {
         byte b = this.a;
-        e25 e25Var = this.b;
+        y15 y15Var = this.b;
         switch (b) {
             case 0:
-                e25Var.invalidate();
+                y15Var.b(f / 1000.0f);
                 break;
             default:
-                t7 t7Var = e25Var.K;
-                if (e25Var.n.M1 && t7Var != null && t7Var.getSearchField() != null) {
-                    cm.w1(t7Var.getSearchContainer());
-                    break;
-                }
+                y15Var.b(Math.max(0.0f, f / 1000.0f));
                 break;
         }
     }

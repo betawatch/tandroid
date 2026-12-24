@@ -1,6 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class yf0 {
+public final class yf0 extends c4 {
+    public static final Parcelable.Creator<yf0> CREATOR = new uhe((byte) 1);
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public xf0 f;
+    public xf0 h;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.l(parcel, 3, this.b);
+        ucf.l(parcel, 4, this.c);
+        ucf.l(parcel, 5, this.d);
+        ucf.l(parcel, 6, this.e);
+        ucf.k(parcel, 7, this.f, i);
+        ucf.k(parcel, 8, this.h, i);
+        ucf.s(parcel, r);
+    }
 }

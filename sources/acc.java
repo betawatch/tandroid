@@ -1,71 +1,97 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class acc implements View.OnClickListener {
-    public final /* synthetic */ di7 a;
-    public final /* synthetic */ zw1 b;
-    public final /* synthetic */ bn9 c;
-    public final /* synthetic */ LinearLayout d;
-    public final /* synthetic */ y56 e;
-    public final /* synthetic */ y56 f;
-    public final /* synthetic */ ecc h;
+public final class acc implements re2 {
+    public final /* synthetic */ TLRPC.TL_forumTopic a;
+    public final /* synthetic */ scc b;
 
-    public acc(ecc eccVar, di7 di7Var, zw1 zw1Var, bn9 bn9Var, LinearLayout linearLayout, y56 y56Var, y56 y56Var2) {
-        this.h = eccVar;
-        this.a = di7Var;
-        this.b = zw1Var;
-        this.c = bn9Var;
-        this.d = linearLayout;
-        this.e = y56Var;
-        this.f = y56Var2;
+    public acc(scc sccVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = sccVar;
+        this.a = tL_forumTopic;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        di7 di7Var = this.a;
-        ArrayList arrayList = di7Var.b;
-        ArrayList arrayList2 = di7Var.c;
-        if (arrayList2.isEmpty()) {
-            return;
+    @Override // re2
+    public final void dismiss() {
+        this.b.finishPreviewFragment();
+    }
+
+    @Override // re2
+    public final void l() {
+        int i;
+        int i2;
+        scc sccVar = this.b;
+        sccVar.finishPreviewFragment();
+        pk7 messagesController = sccVar.getMessagesController();
+        long j = sccVar.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        boolean r2 = messagesController.r2(-j, tL_forumTopic.id, null);
+        sccVar.getNotificationsController().G(-j, tL_forumTopic.id, !r2);
+        if (j41.a(sccVar)) {
+            if (r2) {
+                i = 4;
+                i2 = 0;
+            } else {
+                i = 3;
+                i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            }
+            j41.z(sccVar, i, i2, sccVar.getResourceProvider()).j();
         }
-        int size = arrayList2.size();
-        ecc eccVar = this.h;
-        zw1 zw1Var = this.b;
-        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject == null) {
+    }
+
+    @Override // re2
+    public final void n() {
+        this.b.finishPreviewFragment();
+        bm.h3(new ijb(this, this.a, (byte) 24), 500L);
+    }
+
+    @Override // re2
+    public final void o() {
+        int i;
+        scc sccVar = this.b;
+        i = ((e) sccVar).currentAccount;
+        SharedPreferences sharedPreferences = pk7.u1(i).Z3;
+        StringBuilder sb = new StringBuilder("sound_enabled_");
+        long j = sccVar.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        sb.append(vy7.p(-j, tL_forumTopic.id, false));
+        boolean z = sharedPreferences.getBoolean(sb.toString(), true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + vy7.p(-j, tL_forumTopic.id, false), z2).apply();
+        sccVar.finishPreviewFragment();
+        if (j41.a(sccVar)) {
+            j41.S(z ? 1 : 0, sccVar.getResourceProvider(), sccVar).j();
+        }
+    }
+
+    @Override // re2
+    public final void t(int i) {
+        scc sccVar = this.b;
+        long j = sccVar.a;
+        sccVar.finishPreviewFragment();
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (i != 0) {
+            sccVar.getNotificationsController().H(-j, i, tL_forumTopic.id);
+            if (j41.a(sccVar)) {
+                j41.z(sccVar, 5, i, sccVar.getResourceProvider()).j();
                 return;
             }
-            Bundle bundle = new Bundle();
-            if (tLObject instanceof TLRPC.User) {
-                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-            }
-            zw1Var.presentFragment(new ProfileActivity(bundle, null));
-            eccVar.b(false);
             return;
         }
-        if (hwa.Y0 > 0 && zw1Var.p1.getKeyboardHeight() < cm.M(20.0f)) {
-            w41 t = new d51(p31.a(eccVar.getContext()), eccVar.a).t(cm.V2(on6.M0(2131748170, null)), null);
-            zw1Var.F1 = t;
-            t.j = 4000;
-            t.j();
-            hwa.O(hwa.Y0 - 1);
+        if (sccVar.getMessagesController().r2(-j, tL_forumTopic.id, null)) {
+            sccVar.getNotificationsController().G(-j, tL_forumTopic.id, false);
         }
-        bn9 bn9Var = this.c;
-        bn9Var.requestLayout();
-        this.d.requestLayout();
-        bn9Var.getAdapter().f();
-        this.e.N(this.f);
+        if (j41.a(sccVar)) {
+            j41.z(sccVar, 4, i, sccVar.getResourceProvider()).j();
+        }
+    }
+
+    @Override // re2
+    public final void g() {
     }
 }

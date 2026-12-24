@@ -1,73 +1,51 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.text.TextUtils;
-import org.telegram.ui.m;
-import org.telegram.ui.o;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Proxy;
+import java.nio.BufferUnderflowException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public class uz0 {
-    public boolean A;
-    public boolean B;
-    public boolean C;
-    public boolean D;
-    public String E;
-    public Bitmap F;
-    public boolean G;
-    public String H;
-    public float I;
-    public o J;
-    public tt0 K;
-    public boolean L;
-    public tkd a;
-    public ix0 b;
-    public m c;
-    public Object d;
-    public boolean e;
-    public String f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public float k = Float.MAX_VALUE;
-    public boolean l = true;
-    public Bitmap m;
-    public boolean n;
-    public boolean o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public boolean t;
-    public boolean u;
-    public boolean v;
-    public lq w;
-    public String x;
-    public boolean y;
-    public boolean z;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class uz0 {
+    public static final byte[] a = {-75, 0, 60, 0, 1, 4};
 
-    public final void a() {
-        try {
-            ix0 ix0Var = this.b;
-            if (ix0Var != null) {
-                ix0Var.destroy();
-                this.b = null;
-            }
-            o oVar = this.J;
-            if (oVar != null) {
-                oVar.p();
-            }
-        } catch (Exception e) {
-            pj4.g(e, true);
+    public static Object a(Class cls, InvocationHandler invocationHandler) {
+        if (invocationHandler == null) {
+            return null;
         }
+        return cls.cast(Proxy.newProxyInstance(uz0.class.getClassLoader(), new Class[]{cls}, invocationHandler));
     }
 
-    public String b() {
-        if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? on6.M0(2131742345, null) : this.E;
+    public static void b(ByteBuffer byteBuffer, boolean z) {
+        ArrayList b = s9f.b(byteBuffer.asReadOnlyBuffer());
+        int size = b.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = b.get(i);
+            i++;
+            r08 r08Var = (r08) obj;
+            byte b2 = r08Var.a;
+            ByteBuffer byteBuffer2 = r08Var.b;
+            if (b2 == 5) {
+                try {
+                    uaf.f(b2 == 5);
+                    ByteBuffer asReadOnlyBuffer = byteBuffer2.asReadOnlyBuffer();
+                    if (s9f.a(asReadOnlyBuffer) == 4) {
+                        if (z && asReadOnlyBuffer.remaining() >= 6) {
+                            int position = asReadOnlyBuffer.position();
+                            for (int i2 = 0; i2 < 6; i2++) {
+                                if (asReadOnlyBuffer.get(position + i2) == a[i2]) {
+                                }
+                            }
+                        }
+                        byteBuffer.put(byteBuffer2.position(), (byte) 31);
+                        break;
+                    }
+                } catch (BufferUnderflowException unused) {
+                }
+            }
         }
-        tkd tkdVar = this.a;
-        return tkdVar == null ? "" : tkdVar.g == 6 ? tkdVar.e : muc.r(ep7.s1(tkdVar.a).X1(Long.valueOf(this.a.c)));
     }
 }

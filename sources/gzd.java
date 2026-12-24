@@ -1,31 +1,49 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gzd extends n3 implements Serializable {
-    public final Object b;
-    public final m3 c;
+public final class gzd implements m1e {
+    public final short a;
 
-    public gzd(Object obj, m3 m3Var) {
-        super((byte) 2, false);
-        this.b = obj;
-        this.c = m3Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public gzd(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return m1e.class;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.c;
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof m1e)) {
+            return false;
+        }
+        m1e m1eVar = (m1e) obj;
+        return this.a == m1eVar.zza() && g1e.a.equals(m1eVar.zzb());
     }
 
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (g1e.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + g1e.a + ')';
+    }
+
+    @Override // m1e
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // m1e
+    public final g1e zzb() {
+        return g1e.a;
     }
 }

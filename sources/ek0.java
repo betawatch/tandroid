@@ -1,29 +1,12 @@
 // default package
 
-import java.util.Arrays;
+import android.app.KeyguardManager;
+import android.content.Intent;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ek0 extends bx5 {
-    public final byte[] b;
-
-    public ek0(String str, byte[] bArr) {
-        super(str);
-        this.b = bArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ek0.class != obj.getClass()) {
-            return false;
-        }
-        ek0 ek0Var = (ek0) obj;
-        return this.a.equals(ek0Var.a) && Arrays.equals(this.b, ek0Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + xv2.k(527, 31, this.a);
+public abstract class ek0 {
+    public static Intent a(KeyguardManager keyguardManager, CharSequence charSequence, CharSequence charSequence2) {
+        return keyguardManager.createConfirmDeviceCredentialIntent(charSequence, charSequence2);
     }
 }

@@ -1,29 +1,56 @@
 // default package
 
-import android.content.DialogInterface;
+import android.content.Context;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vn1 implements DialogInterface.OnShowListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zw1 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class vn1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ vn1(zw1 zw1Var, byte b) {
-        this.a = b;
-        this.b = zw1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ vn1(zv1 zv1Var, int i, int i2, CharacterStyle characterStyle, yd2 yd2Var) {
+        this.d = zv1Var;
+        this.b = i;
+        this.c = i2;
+        this.e = characterStyle;
+        this.f = yd2Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        zw1 zw1Var = this.b;
+        Object obj = this.f;
+        byte b2 = this.c;
+        int i = this.b;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
         switch (b) {
             case 0:
-                zw1Var.vc(false);
+                zv1 zv1Var = (zv1) obj3;
+                zv1Var.Ac = i;
+                zv1Var.Bc = b2;
+                zv1Var.Cc = (CharacterStyle) obj2;
+                ((yd2) obj).invalidate();
                 break;
             default:
-                zw1Var.vc(false);
+                v4d v4dVar = (v4d) obj;
+                bm.g3(new ptc((y4d) obj3, new u4d(((Context) obj2).getApplicationContext(), i, b2, v4dVar), v4dVar, (byte) 13));
                 break;
         }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ vn1(y4d y4dVar, Context context, int i, int i2, v4d v4dVar) {
+        this.d = y4dVar;
+        this.e = context;
+        this.b = i;
+        this.c = i2;
+        this.f = v4dVar;
     }
 }

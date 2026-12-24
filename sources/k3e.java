@@ -1,65 +1,20 @@
 // default package
 
-import java.util.Locale;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class k3e {
-    public final s0e a;
-    public boolean b;
-    public long c;
-    public long d;
+    public static final k3e a;
+    public static final /* synthetic */ k3e[] b;
 
-    public k3e(s0e s0eVar) {
-        if (s0eVar != null) {
-            this.a = s0eVar;
-        } else {
-            ild.c("ticker");
-            throw null;
-        }
+    static {
+        k3e k3eVar = new k3e("DEFAULT", 0);
+        a = k3eVar;
+        b = new k3e[]{k3eVar, new k3e("SIGNED", 1), new k3e("FIXED", 2)};
     }
 
-    public final void a() {
-        if (this.b) {
-            wzb.b("This stopwatch is already running.");
-        } else {
-            this.b = true;
-            this.d = this.a.a();
-        }
-    }
-
-    public final String toString() {
-        String str;
-        long a = this.b ? (this.a.a() - this.d) + this.c : this.c;
-        TimeUnit timeUnit = a / 86400000000000L > 0 ? TimeUnit.DAYS : a / 3600000000000L > 0 ? TimeUnit.HOURS : a / 60000000000L > 0 ? TimeUnit.MINUTES : a / 1000000000 > 0 ? TimeUnit.SECONDS : a / 1000000 > 0 ? TimeUnit.MILLISECONDS : a / 1000 > 0 ? TimeUnit.MICROSECONDS : TimeUnit.NANOSECONDS;
-        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(a / r2.convert(1L, timeUnit)));
-        switch (f3e.a[timeUnit.ordinal()]) {
-            case 1:
-                str = "ns";
-                break;
-            case 2:
-                str = "μs";
-                break;
-            case 3:
-                str = "ms";
-                break;
-            case 4:
-                str = "s";
-                break;
-            case 5:
-                str = "min";
-                break;
-            case 6:
-                str = "h";
-                break;
-            case 7:
-                str = "d";
-                break;
-            default:
-                wd5.i();
-                return null;
-        }
-        return ny6.m(format, " ", str);
+    public static k3e[] values() {
+        return (k3e[]) b.clone();
     }
 }

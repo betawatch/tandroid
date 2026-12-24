@@ -10,51 +10,51 @@ import android.util.TypedValue;
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public class AnimatedPhoneNumberEditText extends kr5 {
-    public static final /* synthetic */ int f2 = 0;
-    public final ArrayList T1;
-    public final ArrayList U1;
-    public final TextPaint V1;
-    public ObjectAnimator W1;
-    public float X1;
-    public String Y1;
-    public final tn Z1;
-    public final ArrayList a2;
-    public final ArrayList b2;
-    public Boolean c2;
-    public String d2;
-    public hm7 e2;
+public class AnimatedPhoneNumberEditText extends dn5 {
+    public static final /* synthetic */ int c2 = 0;
+    public final ArrayList Q1;
+    public final ArrayList R1;
+    public final TextPaint S1;
+    public ObjectAnimator T1;
+    public float U1;
+    public String V1;
+    public final sn W1;
+    public final ArrayList X1;
+    public final ArrayList Y1;
+    public Boolean Z1;
+    public String a2;
+    public vh7 b2;
 
     public AnimatedPhoneNumberEditText(Context context) {
         super(context);
-        this.T1 = new ArrayList();
-        this.U1 = new ArrayList();
-        this.V1 = new TextPaint(1);
-        this.Y1 = "";
-        this.Z1 = new tn(this, (byte) 0);
-        this.a2 = new ArrayList();
-        this.b2 = new ArrayList();
+        this.Q1 = new ArrayList();
+        this.R1 = new ArrayList();
+        this.S1 = new TextPaint(1);
+        this.V1 = "";
+        this.W1 = new sn(this, (byte) 0);
+        this.X1 = new ArrayList();
+        this.Y1 = new ArrayList();
     }
 
-    @Override // kr5
+    @Override // dn5
     public final void B(int i) {
-        ArrayList arrayList = this.a2;
+        ArrayList arrayList = this.X1;
         if (i < arrayList.size()) {
-            this.Q1.setAlpha((int) (((Float) arrayList.get(i)).floatValue() * 255.0f));
+            this.N1.setAlpha((int) (((Float) arrayList.get(i)).floatValue() * 255.0f));
         }
     }
 
     public final /* synthetic */ void C(String str, boolean z) {
-        this.a2.clear();
-        ArrayList arrayList = this.b2;
+        this.X1.clear();
+        ArrayList arrayList = this.Y1;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((j7b) obj).d();
+            ((l1b) obj).d();
         }
         if (z) {
             return;
@@ -62,24 +62,24 @@ public class AnimatedPhoneNumberEditText extends kr5 {
         super.setHintText(str);
     }
 
-    @Override // kr5
+    @Override // dn5
     public String getHintText() {
-        return this.d2;
+        return this.a2;
     }
 
     public float getProgress() {
-        return this.X1;
+        return this.U1;
     }
 
-    @Override // kr5
+    @Override // dn5
     public void setHintText(String str) {
         boolean isEmpty;
         float f;
         boolean isEmpty2 = TextUtils.isEmpty(str);
         boolean z = !isEmpty2;
-        Boolean bool = this.c2;
-        ArrayList arrayList = this.a2;
-        ArrayList arrayList2 = this.b2;
+        Boolean bool = this.Z1;
+        ArrayList arrayList = this.X1;
+        ArrayList arrayList2 = this.Y1;
         if (bool == null || bool.booleanValue() != z) {
             arrayList.clear();
             int size = arrayList2.size();
@@ -87,79 +87,79 @@ public class AnimatedPhoneNumberEditText extends kr5 {
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                ((j7b) obj).d();
+                ((l1b) obj).d();
             }
             arrayList2.clear();
-            this.c2 = Boolean.valueOf(z);
+            this.Z1 = Boolean.valueOf(z);
             isEmpty = TextUtils.isEmpty(getText());
         } else {
             isEmpty = false;
         }
-        String str2 = !isEmpty2 ? str : this.d2;
+        String str2 = !isEmpty2 ? str : this.a2;
         if (str2 == null) {
             str2 = "";
         }
-        this.d2 = str;
+        this.a2 = str;
         if (!isEmpty2 || !isEmpty) {
             super.setHintText(str);
         }
         if (isEmpty) {
             int length = str2.length();
-            hm7 hm7Var = new hm7((Object) this, z, (Object) str, (byte) 5);
-            Runnable runnable = this.e2;
+            vh7 vh7Var = new vh7((Object) this, z, (Object) str, (byte) 5);
+            Runnable runnable = this.b2;
             if (runnable != null) {
                 removeCallbacks(runnable);
             }
             for (int i2 = 0; i2 < length; i2++) {
-                float f3 = 0.0f;
+                float f2 = 0.0f;
                 if (isEmpty2) {
                     f = 1.0f;
                 } else {
                     f = 0.0f;
-                    f3 = 1.0f;
+                    f2 = 1.0f;
                 }
-                j7b j7bVar = new j7b(Integer.valueOf(i2), this.Z1);
-                float f4 = f3 * 100.0f;
-                k7b k7bVar = new k7b(f4);
-                k7bVar.b(500.0f);
-                k7bVar.a(1.0f);
-                k7bVar.i = f4;
-                j7bVar.m = k7bVar;
-                j7bVar.b = 100.0f * f;
-                j7bVar.c = true;
-                arrayList2.add(j7bVar);
+                l1b l1bVar = new l1b(Integer.valueOf(i2), this.W1);
+                float f3 = f2 * 100.0f;
+                m1b m1bVar = new m1b(f3);
+                m1bVar.b(500.0f);
+                m1bVar.a(1.0f);
+                m1bVar.i = f3;
+                l1bVar.m = m1bVar;
+                l1bVar.b = 100.0f * f;
+                l1bVar.c = true;
+                arrayList2.add(l1bVar);
                 arrayList.add(Float.valueOf(f));
-                postDelayed(new b1(j7bVar, (byte) 18), i2 * 5);
+                postDelayed(new c1(l1bVar, (byte) 18), i2 * 5);
             }
-            this.e2 = hm7Var;
-            postDelayed(hm7Var, (length * 5) + 150);
+            this.b2 = vh7Var;
+            postDelayed(vh7Var, (length * 5) + 150);
         }
     }
 
     public void setNewText(String str) {
         ArrayList arrayList;
         TextPaint textPaint;
-        ArrayList arrayList2 = this.U1;
-        if (arrayList2 == null || (arrayList = this.T1) == null || Objects.equals(this.Y1, str)) {
+        ArrayList arrayList2 = this.R1;
+        if (arrayList2 == null || (arrayList = this.Q1) == null || Objects.equals(this.V1, str)) {
             return;
         }
-        ObjectAnimator objectAnimator = this.W1;
+        ObjectAnimator objectAnimator = this.T1;
         if (objectAnimator != null) {
             objectAnimator.cancel();
-            this.W1 = null;
+            this.T1 = null;
         }
         arrayList2.clear();
         arrayList2.addAll(arrayList);
         arrayList.clear();
         int i = 0;
-        boolean z = TextUtils.isEmpty(this.Y1) && !TextUtils.isEmpty(str);
-        this.X1 = 0.0f;
+        boolean z = TextUtils.isEmpty(this.V1) && !TextUtils.isEmpty(str);
+        this.U1 = 0.0f;
         while (i < str.length()) {
             int i2 = i + 1;
             String substring = str.substring(i, i2);
-            String substring2 = (arrayList2.isEmpty() || i >= this.Y1.length()) ? null : this.Y1.substring(i, i2);
+            String substring2 = (arrayList2.isEmpty() || i >= this.V1.length()) ? null : this.V1.substring(i, i2);
             if (z || substring2 == null || !substring2.equals(substring)) {
-                TextPaint textPaint2 = this.V1;
+                TextPaint textPaint2 = this.S1;
                 if (z && substring2 == null) {
                     textPaint = textPaint2;
                     arrayList2.add(new StaticLayout("", textPaint, 0, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false));
@@ -175,32 +175,32 @@ public class AnimatedPhoneNumberEditText extends kr5 {
         }
         if (!arrayList2.isEmpty()) {
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", -1.0f, 0.0f);
-            this.W1 = ofFloat;
+            this.T1 = ofFloat;
             ofFloat.setDuration(150L);
-            this.W1.addListener(new g0(this, (byte) 8));
-            this.W1.start();
+            this.T1.addListener(new h0(this, (byte) 8));
+            this.T1.start();
         }
-        this.Y1 = str;
+        this.V1 = str;
         invalidate();
     }
 
     public void setProgress(float f) {
-        if (this.X1 == f) {
+        if (this.U1 == f) {
             return;
         }
-        this.X1 = f;
+        this.U1 = f;
         invalidate();
     }
 
-    @Override // pz3, android.widget.TextView
+    @Override // ex3, android.widget.TextView
     public void setTextColor(int i) {
         super.setTextColor(i);
-        this.V1.setColor(i);
+        this.S1.setColor(i);
     }
 
-    @Override // kr5, org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView
+    @Override // dn5, org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView
     public final void setTextSize(int i, float f) {
         super.setTextSize(i, f);
-        this.V1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
+        this.S1.setTextSize(TypedValue.applyDimension(i, f, getResources().getDisplayMetrics()));
     }
 }

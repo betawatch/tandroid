@@ -1,29 +1,174 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class sp5 extends c4 {
-    public static final Parcelable.Creator<sp5> CREATOR = new k6e(3);
-    public final String a;
-    public final byte[] b;
-    public final int c;
+public final class sp5 extends b57 {
+    public al0 F;
 
-    public sp5(int i, String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
-        this.c = i;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.c(parcel, 3, this.b);
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        hkf.s(parcel, r);
+    @Override // b57
+    public final al0 J() {
+        byte[] bArr;
+        al0 al0Var = this.F;
+        if (al0Var != null) {
+            return al0Var;
+        }
+        vp6 vp6Var = (vp6) this.b;
+        int i = vp6Var.a;
+        int i2 = vp6Var.b;
+        if (i < 40 || i2 < 40) {
+            al0 J = super.J();
+            this.F = J;
+            return J;
+        }
+        byte[] a = vp6Var.a();
+        int i3 = i >> 3;
+        if ((i & 7) != 0) {
+            i3++;
+        }
+        int i4 = i2 >> 3;
+        if ((i2 & 7) != 0) {
+            i4++;
+        }
+        int i5 = i2 - 8;
+        int i6 = i - 8;
+        boolean z = true;
+        int i7 = 0;
+        int[][] iArr = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, i4, i3);
+        int i8 = 0;
+        while (true) {
+            int i9 = 8;
+            if (i8 >= i4) {
+                break;
+            }
+            int i10 = i8 << 3;
+            if (i10 > i5) {
+                i10 = i5;
+            }
+            boolean z2 = z;
+            int i11 = i7;
+            while (i11 < i3) {
+                int i12 = i11 << 3;
+                if (i12 > i6) {
+                    i12 = i6;
+                }
+                int i13 = (i10 * i) + i12;
+                int i14 = xw7.d4;
+                int i15 = 0;
+                int i16 = 0;
+                int i17 = 0;
+                while (true) {
+                    bArr = a;
+                    if (i15 >= i9) {
+                        break;
+                    }
+                    int i18 = i17;
+                    int i19 = 0;
+                    while (i19 < i9) {
+                        int i20 = i19;
+                        int i21 = bArr[i13 + i19] & 255;
+                        i16 += i21;
+                        if (i21 < i14) {
+                            i14 = i21;
+                        }
+                        if (i21 > i18) {
+                            i18 = i21;
+                        }
+                        i19 = i20 + 1;
+                        i9 = 8;
+                    }
+                    if (i18 - i14 > 24) {
+                        while (true) {
+                            i15++;
+                            i13 += i;
+                            if (i15 < 8) {
+                                int i22 = 0;
+                                for (int i23 = 8; i22 < i23; i23 = 8) {
+                                    i16 += bArr[i13 + i22] & 255;
+                                    i22++;
+                                    i14 = i14;
+                                }
+                            }
+                        }
+                    }
+                    i15++;
+                    i13 += i;
+                    i14 = i14;
+                    a = bArr;
+                    i9 = 8;
+                    i17 = i18;
+                }
+                int i24 = i16 >> 6;
+                if (i17 - i14 <= 24) {
+                    i24 = i14 / 2;
+                    if (i8 > 0 && i11 > 0) {
+                        int[] iArr2 = iArr[i8 - 1];
+                        int i25 = i11 - 1;
+                        int i26 = ((iArr2[i11] + (iArr[i8][i25] << 1)) + iArr2[i25]) / 4;
+                        if (i14 < i26) {
+                            i24 = i26;
+                        }
+                    }
+                }
+                iArr[i8][i11] = i24;
+                i11++;
+                a = bArr;
+                i9 = 8;
+            }
+            i8++;
+            z = z2;
+            i7 = 0;
+        }
+        byte[] bArr2 = a;
+        al0 al0Var2 = new al0(i, i2);
+        int i27 = 0;
+        while (i27 < i4) {
+            int i28 = i27 << 3;
+            if (i28 > i5) {
+                i28 = i5;
+            }
+            int min = i27 < 2 ? 2 : Math.min(i27, i4 - 3);
+            int i29 = 0;
+            while (i29 < i3) {
+                int i30 = i29 << 3;
+                if (i30 > i6) {
+                    i30 = i6;
+                }
+                int min2 = i29 < 2 ? 2 : Math.min(i29, i3 - 3);
+                int i31 = -2;
+                int i32 = 0;
+                for (int i33 = 2; i31 <= i33; i33 = 2) {
+                    int[] iArr3 = iArr[min + i31];
+                    i32 = iArr3[min2 - 2] + iArr3[min2 - 1] + iArr3[min2] + iArr3[min2 + 1] + iArr3[min2 + 2] + i32;
+                    i31++;
+                }
+                int i34 = i32 / 25;
+                int i35 = (i28 * i) + i30;
+                int i36 = i;
+                int i37 = 0;
+                while (true) {
+                    if (i37 < 8) {
+                        int i38 = i27;
+                        int i39 = 0;
+                        for (int i40 = 8; i39 < i40; i40 = 8) {
+                            int i41 = i39;
+                            if ((bArr2[i35 + i39] & 255) <= i34) {
+                                al0Var2.c(i30 + i41, i28 + i37);
+                            }
+                            i39 = i41 + 1;
+                        }
+                        i37++;
+                        i35 += i36;
+                        i27 = i38;
+                    }
+                }
+                i29++;
+                i = i36;
+            }
+            i27++;
+        }
+        this.F = al0Var2;
+        return al0Var2;
     }
 }

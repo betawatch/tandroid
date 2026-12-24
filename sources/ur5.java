@@ -1,29 +1,14 @@
 // default package
 
-import java.util.List;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ur5 extends mi0 {
-    public final List d;
-    public final long e;
+public final class ur5 implements wr5 {
+    public IBinder a;
 
-    public ur5(long j, List list) {
-        super(0L, list.size() - 1);
-        this.e = j;
-        this.d = list;
-    }
-
-    @Override // wy6
-    public final long B() {
-        a();
-        return this.e + ((hs5) this.d.get((int) this.c)).e;
-    }
-
-    @Override // wy6
-    public final long n0() {
-        a();
-        hs5 hs5Var = (hs5) this.d.get((int) this.c);
-        return this.e + hs5Var.e + hs5Var.c;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

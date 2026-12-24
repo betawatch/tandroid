@@ -1,49 +1,63 @@
 // default package
 
-import android.util.Log;
-import com.google.firebase.components.ComponentRegistrar;
-import java.lang.reflect.InvocationTargetException;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class iu2 implements vc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class iu2 extends mu2 {
+    public final boolean d;
+    public final int e;
+    public volatile boolean f;
 
-    public /* synthetic */ iu2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public iu2(int i, String str, boolean z) {
+        super(str);
+        this.d = z;
+        this.e = i;
+        this.f = z;
     }
 
-    @Override // vc9
-    public final Object get() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                String str = (String) obj;
-                try {
-                    Class<?> cls = Class.forName(str);
-                    if (ComponentRegistrar.class.isAssignableFrom(cls)) {
-                        return (ComponentRegistrar) cls.getDeclaredConstructor(null).newInstance(null);
-                    }
-                    throw new s36("Class " + str + " is not an instance of com.google.firebase.components.ComponentRegistrar");
-                } catch (ClassNotFoundException unused) {
-                    Log.w("ComponentDiscovery", "Class " + str + " is not an found.");
-                    return null;
-                } catch (IllegalAccessException e) {
-                    throw new s36(ny6.m("Could not instantiate ", str, "."), e);
-                } catch (InstantiationException e2) {
-                    throw new s36(ny6.m("Could not instantiate ", str, "."), e2);
-                } catch (NoSuchMethodException e3) {
-                    throw new s36(y40.i("Could not instantiate ", str), e3);
-                } catch (InvocationTargetException e4) {
-                    throw new s36(y40.i("Could not instantiate ", str), e4);
-                }
-            case 1:
-                return (ComponentRegistrar) obj;
-            default:
-                return new hx5((aq4) obj);
+    @Override // mu2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        boolean z;
+        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
+            return false;
         }
+        this.f = z;
+        editor.putBoolean(e(), z);
+        return true;
+    }
+
+    @Override // mu2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        boolean z = this.f;
+        boolean z2 = this.d;
+        if (z == z2) {
+            return false;
+        }
+        this.f = z2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // mu2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = sharedPreferences.getBoolean(e(), this.d);
+        } catch (ClassCastException e) {
+            zf4.g(e, true);
+            this.f = this.d;
+        }
+    }
+
+    public final boolean f() {
+        return this.f;
+    }
+
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

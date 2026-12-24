@@ -1,39 +1,48 @@
 // default package
 
+import android.graphics.Paint;
 import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ycb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bdb b;
+public final class ycb {
+    public final oo4 a;
+    public tb6 b;
+    public final int c;
+    public final /* synthetic */ zcb d;
 
-    public /* synthetic */ ycb(bdb bdbVar, byte b) {
-        this.a = b;
-        this.b = bdbVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        bdb bdbVar = this.b;
-        switch (b) {
-            case 0:
-                bdbVar.invalidate();
-                cm.f3(new ycb(bdbVar, (byte) 1));
-                break;
-            default:
-                adb adbVar = bdbVar.e;
-                if (adbVar != null) {
-                    bdbVar.getVisibilityFactor();
-                    ProfileActivity profileActivity = ((s49) adbVar).b;
-                    RectF rectF = ProfileActivity.v7;
-                    profileActivity.r.setTranslationX(profileActivity.x2(profileActivity.X6, profileActivity.Z6));
-                    profileActivity.r.setTranslationY(profileActivity.y2(profileActivity.a7));
-                    break;
-                }
-                break;
-        }
+    public ycb(zcb zcbVar, int i) {
+        this.d = zcbVar;
+        this.c = i;
+        oo4 oo4Var = new oo4(zcbVar.getContext());
+        oo4Var.c = true;
+        TextPaint textPaint = new TextPaint(1);
+        oo4Var.e = textPaint;
+        oo4Var.f = new Paint(1);
+        Paint paint = new Paint(1);
+        oo4Var.h = paint;
+        Paint paint2 = new Paint(1);
+        oo4Var.n = paint2;
+        oo4Var.x = bm.M(35.0f);
+        oo4Var.y = bm.M(22.0f);
+        oo4Var.E = bm.M(8.0f);
+        oo4Var.F = bm.M(3.5f);
+        oo4Var.G = new RectF();
+        oo4Var.H = 0.0f;
+        textPaint.setTextSize(bm.M(14.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
+        paint.setStrokeWidth(bm.O(1.5f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        this.a = oo4Var;
+        oo4Var.setPadding(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        zcbVar.h.addView(oo4Var);
+        zcbVar.n.add(this);
     }
 }

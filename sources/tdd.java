@@ -1,22 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class tdd extends d6 {
+    public final /* synthetic */ vdd a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class tdd extends View {
-    public final /* synthetic */ zdd a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tdd(zdd zddVar, Context context) {
-        super(context);
-        this.a = zddVar;
+    public tdd(vdd vddVar) {
+        this.a = vddVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        this.a.s(canvas);
+    @Override // d6
+    public final void b(int i) {
+        vdd vddVar = this.a;
+        fc7 fc7Var = vddVar.n;
+        if (i == -1) {
+            vddVar.finishFragment();
+            return;
+        }
+        if (i != 1) {
+            if (i == 2) {
+                vdd.a0(vddVar.d, fc7Var, vddVar.getParentActivity(), vddVar.r, vddVar.e);
+            }
+        } else if (fc7Var != null) {
+            fc7Var.k.with_my_score = false;
+            vddVar.showDialog(tpa.C0(vddVar.getParentActivity(), fc7Var, null, false, vddVar.h));
+        }
     }
 }

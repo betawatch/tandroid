@@ -1,15 +1,49 @@
 // default package
 
-import android.graphics.Matrix;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface gy6 extends d85 {
-    Matrix a();
+public final /* synthetic */ class gy6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uz6 b;
+    public final /* synthetic */ ArrayList c;
 
-    float[] b(long j);
+    public /* synthetic */ gy6(uz6 uz6Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = uz6Var;
+        this.c = arrayList;
+    }
 
-    int c();
-
-    h4b e(int i, int i2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        uz6 uz6Var = this.b;
+        switch (b) {
+            case 0:
+                uz6Var.getNotificationCenter().k(59, Long.valueOf(fc7.E0(((fc7) arrayList.get(0)).k)), null, Boolean.TRUE, arrayList, null, 0, -1, Boolean.FALSE);
+                break;
+            default:
+                try {
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    kp6 kp6Var = new kp6();
+                    kp6 kp6Var2 = new kp6();
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        try {
+                            en7.c((TLRPC.Message) arrayList.get(i), kp6Var, kp6Var2);
+                        } catch (Exception e) {
+                            uz6Var.getMessagesStorage().p(e, true);
+                        }
+                    }
+                    uz6Var.getMessagesStorage().N0(kp6Var, kp6Var2, arrayList2, arrayList3, 0);
+                    break;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
+        }
+    }
 }

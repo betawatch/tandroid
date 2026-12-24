@@ -1,81 +1,54 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.appcompat.widget.SearchView;
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class fy0 implements View.OnLayoutChangeListener {
+public final /* synthetic */ class fy0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ ry0 b;
 
-    public /* synthetic */ fy0(Object obj, byte b) {
+    public /* synthetic */ fy0(ry0 ry0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = ry0Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object[] objArr = 0;
-        Object obj = this.b;
+        ry0 ry0Var = this.b;
         switch (b) {
             case 0:
-                view.removeOnLayoutChangeListener(this);
-                ty0 ty0Var = (ty0) obj;
-                xr0 xr0Var = ty0Var.r0;
-                ky0 ky0Var = ty0Var.x;
-                ky0Var.setSwipeOffsetY(ky0Var.getHeight());
-                ty0Var.f.setAlpha(1.0f);
-                if (ty0Var.L0 != Float.MAX_VALUE) {
-                    ky0Var.setSwipeOffsetAnimationDisallowed(true);
-                    ky0Var.setOffsetY(ty0Var.L0);
-                    ky0Var.setSwipeOffsetAnimationDisallowed(false);
-                }
-                ty0Var.H.l(true, true);
-                ro roVar = new ro((int[]) null);
-                roVar.d();
-                if (ty0Var.K0 || ty0Var.p()) {
-                    ky0Var.e(ky0Var.getTopActionBarOffsetY() + (-ky0Var.getOffsetY()), false, new rt0(roVar, (byte) 5));
-                } else {
-                    j7b j7bVar = new j7b((Object) ky0Var, (ls4) w42.f0, 0.0f);
-                    k7b k7bVar = new k7b(0.0f);
-                    k7bVar.a(0.75f);
-                    k7bVar.b(500.0f);
-                    j7bVar.m = k7bVar;
-                    j7bVar.a(new ey0(roVar, objArr == true ? 1 : 0));
-                    j7bVar.h();
-                }
-                ky0Var.O = true;
-                if (ty0Var.i0 && xr0Var != null) {
-                    xr0Var.setAlpha(0.0f);
-                    xr0Var.animate().alpha(1.0f).setDuration(220L).start();
+                ry0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                iy0 iy0Var = ry0Var.c;
+                if (iy0Var != null) {
+                    iy0Var.invalidate();
                     break;
                 }
                 break;
             case 1:
-                ((g61) obj).t0();
+                ry0Var.b0();
                 break;
-            default:
-                SearchView searchView = (SearchView) obj;
-                SearchView.SearchAutoComplete searchAutoComplete = searchView.J;
-                View view2 = searchView.R;
-                if (view2.getWidth() > 1) {
-                    Resources resources = searchView.getContext().getResources();
-                    int paddingLeft = searchView.L.getPaddingLeft();
-                    Rect rect = new Rect();
-                    boolean a = z3d.a(searchView);
-                    int dimensionPixelSize = searchView.j0 ? resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_icon_width) + resources.getDimensionPixelSize(R.dimen.abc_dropdownitem_text_padding_left) : 0;
-                    searchAutoComplete.getDropDownBackground().getPadding(rect);
-                    int i9 = rect.left;
-                    searchAutoComplete.setDropDownHorizontalOffset(a ? -i9 : paddingLeft - (i9 + dimensionPixelSize));
-                    searchAutoComplete.setDropDownWidth((((view2.getWidth() + rect.left) + rect.right) + dimensionPixelSize) - paddingLeft);
+            case 2:
+                ry0Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                iy0 iy0Var2 = ry0Var.c;
+                if (iy0Var2 != null) {
+                    iy0Var2.invalidate();
                     break;
                 }
+                break;
+            case 3:
+                ry0Var.b0();
+                break;
+            case 4:
+                ry0Var.b0();
+                break;
+            case 5:
+                ry0Var.b0();
+                break;
+            default:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ry0Var.t0(ry0Var.X.intValue(), intValue, intValue);
                 break;
         }
     }

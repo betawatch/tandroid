@@ -1,124 +1,116 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class u41 extends q31 implements c6c {
-    public final f6c a;
-    public Runnable b;
-    public Runnable c;
-    public w41 d;
-    public final TextView e;
-    public boolean f;
-    public final Drawable h;
-    public final Drawable n;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class u41 implements bb4 {
+    public static final b31 s = new b31();
+    public final za4 a;
+    public final int b;
+    public final is4 c;
+    public final SparseArray d = new SparseArray();
+    public boolean e;
+    public vj2 f;
+    public long h;
+    public v9a n;
+    public is4[] r;
 
-    public u41(f6c f6cVar, Context context, boolean z, boolean z2) {
-        super(context);
-        float f;
-        this.a = f6cVar;
-        int i = j6c.pj;
-        int i2 = f6cVar != null ? f6cVar.i(i) : j6c.v0(null, i, false);
-        if (z) {
-            TextView textView = new TextView(context);
-            this.e = textView;
-            textView.setBackground(j6c.c0((i2 & 16777215) | 419430400, 7, -1));
-            this.h = textView.getBackground();
-            xv2.t(textView, 1, 14.0f);
-            wz8.y(textView, i, f6cVar, null, 2131743407);
-            textView.setGravity(16);
-            float f2 = z2 ? 34.0f : 12.0f;
-            if (on6.a0) {
-                f = 12.0f;
-            } else {
-                f = f2;
-                f2 = 12.0f;
-            }
-            wof.a(textView, f, 8.0f, f2, 8.0f);
-            addView(textView, zdf.i(-2.0f, -2.0f, 16, 8.0f, 0.0f, 8.0f, 0.0f));
-        }
-        if (z2) {
-            ImageView imageView = new ImageView(getContext());
-            imageView.setImageResource(R.drawable.chats_undo);
-            m7c.s(imageView, i, f6cVar, PorterDuff.Mode.MULTIPLY);
-            if (!z) {
-                imageView.setBackground(j6c.c0((i2 & 16777215) | 419430400, 1, -1));
-                this.n = imageView.getBackground();
-            }
-            wof.a(imageView, 0.0f, 12.0f, 0.0f, 12.0f);
-            addView(imageView, zdf.h(56.0f, 48.0f, 16));
-        }
-        setOnClickListener(new j1(this, (byte) 25));
+    public u41(za4 za4Var, int i, is4 is4Var) {
+        this.a = za4Var;
+        this.b = i;
+        this.c = is4Var;
     }
 
-    @Override // v31
-    public final void c() {
-        this.d = null;
-        Runnable runnable = this.c;
-        if (runnable == null || this.f) {
+    public final ck2 a() {
+        v9a v9aVar = this.n;
+        if (v9aVar instanceof ck2) {
+            return (ck2) v9aVar;
+        }
+        if (v9aVar instanceof rt6) {
+            return ((rt6) v9aVar).a;
+        }
+        return null;
+    }
+
+    public final void b(vj2 vj2Var, long j, long j2) {
+        this.f = vj2Var;
+        this.h = j2;
+        boolean z = this.e;
+        za4 za4Var = this.a;
+        if (!z) {
+            za4Var.f(this);
+            if (j != -9223372036854775807L) {
+                za4Var.d(0L, j);
+            }
+            this.e = true;
             return;
         }
-        runnable.run();
-    }
-
-    @Override // v31
-    public final void d(w41 w41Var) {
-        this.d = w41Var;
-    }
-
-    public final void e(String str) {
-        TextView textView = this.e;
-        if (textView != null) {
-            textView.setText(str);
+        if (j == -9223372036854775807L) {
+            j = 0;
+        }
+        za4Var.d(0L, j);
+        int i = 0;
+        while (true) {
+            SparseArray sparseArray = this.d;
+            if (i >= sparseArray.size()) {
+                return;
+            }
+            s41 s41Var = (s41) sparseArray.valueAt(i);
+            if (vj2Var == null) {
+                s41Var.e = s41Var.c;
+            } else {
+                s41Var.f = j2;
+                wec c0 = vj2Var.c0(s41Var.a);
+                s41Var.e = c0;
+                is4 is4Var = s41Var.d;
+                if (is4Var != null) {
+                    c0.g(is4Var);
+                }
+            }
+            i++;
         }
     }
 
-    public final void f() {
-        if (this.d != null) {
-            this.f = true;
-            Runnable runnable = this.b;
-            if (runnable != null) {
-                runnable.run();
-            }
-            w41 w41Var = this.d;
-            if (w41Var != null) {
-                w41Var.b();
-            }
+    @Override // bb4
+    public final void j0() {
+        SparseArray sparseArray = this.d;
+        is4[] is4VarArr = new is4[sparseArray.size()];
+        for (int i = 0; i < sparseArray.size(); i++) {
+            is4 is4Var = ((s41) sparseArray.valueAt(i)).d;
+            is4Var.getClass();
+            is4VarArr[i] = is4Var;
         }
+        this.r = is4VarArr;
     }
 
-    @Override // c6c
-    public final void updateColors() {
-        Drawable drawable;
-        try {
-            int i = j6c.pj;
-            f6c f6cVar = this.a;
-            int i2 = ((f6cVar != null ? f6cVar.i(i) : j6c.v0(null, i, false)) & 16777215) | 419430400;
-            TextView textView = this.e;
-            if (textView != null && (drawable = this.h) != null && textView.getBackground() == drawable) {
-                j6c.F1(drawable, i2, true);
+    @Override // bb4
+    public final wec r0(int i, int i2) {
+        SparseArray sparseArray = this.d;
+        s41 s41Var = (s41) sparseArray.get(i);
+        if (s41Var == null) {
+            uaf.p(this.r == null);
+            s41Var = new s41(i, i2, i2 == this.b ? this.c : null);
+            vj2 vj2Var = this.f;
+            long j = this.h;
+            if (vj2Var == null) {
+                s41Var.e = s41Var.c;
+            } else {
+                s41Var.f = j;
+                wec c0 = vj2Var.c0(i2);
+                s41Var.e = c0;
+                is4 is4Var = s41Var.d;
+                if (is4Var != null) {
+                    c0.g(is4Var);
+                }
             }
-            Drawable drawable2 = this.n;
-            if (drawable2 != null) {
-                j6c.F1(drawable2, i2, true);
-            }
-        } catch (Exception e) {
-            pj4.g(e, true);
+            sparseArray.put(i, s41Var);
         }
+        return s41Var;
     }
 
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public u41(f6c f6cVar, Context context, boolean z) {
-        this(f6cVar, context, z, !z);
+    @Override // bb4
+    public final void u0(v9a v9aVar) {
+        this.n = v9aVar;
     }
 }

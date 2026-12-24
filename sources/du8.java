@@ -1,26 +1,54 @@
 // default package
 
-import android.graphics.Bitmap;
+import java.io.Serializable;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class du8 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
-    public cu8[] f;
-    public cu8[] g;
-    public cu8[] h;
-    public cu8[] i;
-    public Bitmap j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public Bitmap o;
-    public int p;
-    public Bitmap q;
-    public String r;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class du8 implements cu8, Serializable {
+    public final List a;
+
+    public du8(List list) {
+        this.a = list;
+    }
+
+    @Override // cu8
+    public final boolean apply(Object obj) {
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i >= list.size()) {
+                return true;
+            }
+            if (!((cu8) list.get(i)).apply(obj)) {
+                return false;
+            }
+            i++;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof du8) {
+            return this.a.equals(((du8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
+    }
 }

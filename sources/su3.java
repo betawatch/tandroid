@@ -1,22 +1,34 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
+import android.view.View;
+import android.widget.AbsListView;
+import android.widget.AdapterView;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class su3 implements tu3 {
-    public final ScheduledFuture a;
+public abstract class su3 {
+    public static final Method a;
+    public static final Method b;
+    public static final Method c;
+    public static final boolean d;
 
-    public su3(ScheduledFuture scheduledFuture) {
-        this.a = scheduledFuture;
-    }
-
-    @Override // tu3
-    public final void dispose() {
-        this.a.cancel(false);
-    }
-
-    public final String toString() {
-        return "DisposableFutureHandle[" + this.a + ']';
+    static {
+        try {
+            Class cls = Integer.TYPE;
+            Class cls2 = Float.TYPE;
+            Method declaredMethod = AbsListView.class.getDeclaredMethod("positionSelector", cls, View.class, Boolean.TYPE, cls2, cls2);
+            a = declaredMethod;
+            declaredMethod.setAccessible(true);
+            Method declaredMethod2 = AdapterView.class.getDeclaredMethod("setSelectedPositionInt", cls);
+            b = declaredMethod2;
+            declaredMethod2.setAccessible(true);
+            Method declaredMethod3 = AdapterView.class.getDeclaredMethod("setNextSelectedPositionInt", cls);
+            c = declaredMethod3;
+            declaredMethod3.setAccessible(true);
+            d = true;
+        } catch (NoSuchMethodException e) {
+            e.printStackTrace();
+        }
     }
 }

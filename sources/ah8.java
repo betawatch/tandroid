@@ -1,116 +1,151 @@
 // default package
 
-import android.graphics.Path;
-import android.util.Log;
+import java.io.ByteArrayOutputStream;
+import java.nio.ByteBuffer;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ah8 {
-    public char a;
-    public final float[] b;
+public final class ah8 extends edd {
+    public static final byte[] e = {0, 0, -1, -1};
+    public int c;
+    public qd d;
 
-    public ah8(ah8 ah8Var) {
-        this.a = ah8Var.a;
-        float[] fArr = ah8Var.b;
-        this.b = qhf.b(fArr.length, fArr);
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static byte[] a(byte[] bArr) {
+        boolean i0;
+        boolean z;
+        int i;
+        int i2;
+        qd qdVar = new qd(bArr.length + 1, (byte) 3);
+        qdVar.n0(bArr);
+        int[] iArr = new int[1];
+        boolean[] zArr = new boolean[1];
+        do {
+            i0 = qdVar.i0(iArr[0]);
+            int i3 = iArr[0];
+            iArr[0] = i3 + 1;
+            if (i0) {
+                int i4 = i3 / 8;
+                ((ByteBuffer) qdVar.c).put(i4, (byte) (qdVar.f0(i4) & (~(1 << (i3 % 8)))));
+            }
+            int o0 = qdVar.o0(iArr, 2);
+            if (o0 == 0) {
+                int i5 = ((iArr[0] + 7) & (-8)) / 8;
+                int f0 = (qdVar.f0(i5) & 255) + ((qdVar.f0(i5 + 1) & 255) << 8);
+                iArr[0] = ((i5 + 4) + f0) << 3;
+                if (f0 == 0) {
+                    z = true;
+                    i = qdVar.b;
+                    i2 = iArr[0];
+                    if (i <= i2 / 8) {
+                        i0 = true;
+                    }
+                    if (i0 && z) {
+                        zArr[0] = true;
+                    }
+                }
+            } else if (o0 == 1) {
+                wn4 wn4Var = wn4.e;
+                rn4 rn4Var = rn4.e;
+                while (true) {
+                    int p = wn4Var.p(qdVar, iArr);
+                    if (p == 256) {
+                        break;
+                    }
+                    if (p < 0 || p > 255) {
+                        ng3.e(qdVar, iArr, p);
+                        ng3.c(qdVar, iArr, rn4Var);
+                    }
+                }
+            } else {
+                if (o0 != 2) {
+                    throw new e50(String.format("[%s] Bad compression type '11' at the bit index '%d'.", ah8.class.getSimpleName(), Integer.valueOf(iArr[0])));
+                }
+                ir[] irVarArr = new ir[2];
+                ng3.d(qdVar, iArr, irVarArr);
+                ir irVar = irVarArr[0];
+                ir irVar2 = irVarArr[1];
+                while (true) {
+                    int p2 = irVar.p(qdVar, iArr);
+                    if (p2 == 256) {
+                        break;
+                    }
+                    if (p2 < 0 || p2 > 255) {
+                        ng3.e(qdVar, iArr, p2);
+                        ng3.c(qdVar, iArr, irVar2);
+                    }
+                }
+            }
+            z = false;
+            i = qdVar.b;
+            i2 = iArr[0];
+            if (i <= i2 / 8) {
+            }
+            if (i0) {
+                zArr[0] = true;
+            }
+        } while (!i0);
+        if (zArr[0]) {
+            return qdVar.r0(0, vu8.h(i2, 1, 8, -3));
+        }
+        int i6 = i2 % 8;
+        if (i6 == 0 || i6 == 6 || i6 == 7) {
+            qdVar.m0(0);
+        }
+        int i7 = iArr[0];
+        iArr[0] = i7 + 3;
+        return qdVar.r0(0, ((i7 + 2) / 8) + 1);
     }
 
-    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
-        double d;
-        double d2;
-        double radians = Math.toRadians(f7);
-        double cos = Math.cos(radians);
-        double sin = Math.sin(radians);
-        double d3 = f;
-        double d4 = f2;
-        double d5 = f5;
-        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
-        double d7 = f6;
-        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
-        double d9 = f4;
-        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
-        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
-        double d12 = d6 - d10;
-        double d13 = d8 - d11;
-        double d14 = (d6 + d10) / 2.0d;
-        double d15 = (d8 + d11) / 2.0d;
-        double d16 = (d13 * d13) + (d12 * d12);
-        if (d16 == 0.0d) {
-            Log.w("PathParser", " Points are coincident");
-            return;
+    public final byte[] b(byte[] bArr) {
+        int i = this.c;
+        if (i != 32768 && bArr.length >= i) {
+            return bArr;
         }
-        double d17 = (1.0d / d16) - 0.25d;
-        if (d17 < 0.0d) {
-            Log.w("PathParser", "Points are too far apart " + d16);
-            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
-            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
-            return;
-        }
-        double sqrt2 = Math.sqrt(d17);
-        double d18 = sqrt2 * d12;
-        double d19 = sqrt2 * d13;
-        if (z == z2) {
-            d = d14 - d19;
-            d2 = d15 + d18;
-        } else {
-            d = d14 + d19;
-            d2 = d15 - d18;
-        }
-        double atan2 = Math.atan2(d8 - d2, d6 - d);
-        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
-        if (z2 != (atan22 >= 0.0d)) {
-            atan22 = atan22 > 0.0d ? atan22 - 6.283185307179586d : atan22 + 6.283185307179586d;
-        }
-        double d20 = d * d5;
-        double d21 = d2 * d7;
-        double d22 = (d20 * cos) - (d21 * sin);
-        double d23 = (d21 * cos) + (d20 * sin);
-        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
-        double cos2 = Math.cos(radians);
-        double sin2 = Math.sin(radians);
-        double cos3 = Math.cos(atan2);
-        double sin3 = Math.sin(atan2);
-        double d24 = -d5;
-        double d25 = d24 * cos2;
-        double d26 = d7 * sin2;
-        double d27 = (d25 * sin3) - (d26 * cos3);
-        double d28 = d24 * sin2;
-        double d29 = d7 * cos2;
-        double d30 = atan22 / ceil;
-        double d31 = (cos3 * d29) + (sin3 * d28);
-        double d32 = d3;
-        double d33 = d4;
-        int i = 0;
-        double d34 = atan2;
-        while (i < ceil) {
-            double d35 = d34 + d30;
-            double sin4 = Math.sin(d35);
-            double cos4 = Math.cos(d35);
-            int i2 = ceil;
-            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
-            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
-            double d38 = (d25 * sin4) - (d26 * cos4);
-            double d39 = (cos4 * d29) + (sin4 * d28);
-            double d40 = d35 - d34;
-            double tan = Math.tan(d40 / 2.0d);
-            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
-            path.rLineTo(0.0f, 0.0f);
-            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) ((d31 * sqrt3) + d33), (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
-            i++;
-            d33 = d37;
-            cos2 = cos2;
-            d28 = d28;
-            d34 = d35;
-            d31 = d39;
-            d32 = d36;
-            ceil = i2;
-            d27 = d38;
-            d30 = d30;
+        try {
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            Deflater deflater = new Deflater(-1, true);
+            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
+            deflaterOutputStream.write(bArr, 0, bArr.length);
+            deflaterOutputStream.close();
+            deflater.end();
+            return a(byteArrayOutputStream.toByteArray());
+        } catch (Exception e2) {
+            throw new ddd(42, o40.j("Failed to compress the message: ", e2.getMessage()), e2);
         }
     }
 
-    public ah8(char c, float[] fArr) {
-        this.a = c;
-        this.b = fArr;
+    public final byte[] c(byte[] bArr) {
+        qd qdVar = new qd(bArr.length + 4, (byte) 3);
+        qdVar.n0(bArr);
+        qdVar.n0(e);
+        qd qdVar2 = this.d;
+        if (qdVar2 == null) {
+            qdVar2 = new qd(0, (byte) 3);
+            this.d = qdVar2;
+        }
+        int i = qdVar2.b;
+        try {
+            mg3.a(qdVar, qdVar2);
+            qd qdVar3 = this.d;
+            byte[] r0 = qdVar3.r0(i, qdVar3.b);
+            qd qdVar4 = this.d;
+            if (((ByteBuffer) qdVar4.c).capacity() > 0) {
+                int i2 = qdVar4.b;
+                byte[] r02 = qdVar4.r0(i2, i2);
+                ByteBuffer wrap = ByteBuffer.wrap(r02);
+                qdVar4.c = wrap;
+                wrap.position(r02.length);
+                qdVar4.b = r02.length;
+            }
+            return r0;
+        } catch (Exception e2) {
+            throw new ddd(43, o40.j("Failed to decompress the message: ", e2.getMessage()), e2);
+        }
     }
 }

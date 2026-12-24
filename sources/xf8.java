@@ -1,120 +1,79 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xf8 implements RequestDelegate {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class xf8 extends FrameLayout {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bg8 b;
+    public final /* synthetic */ vg8 b;
 
-    public /* synthetic */ xf8(bg8 bg8Var, byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xf8(vg8 vg8Var, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = bg8Var;
+        this.b = vg8Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int x;
         byte b = this.a;
-        final byte b2 = 1;
-        final bg8 bg8Var = this.b;
+        vg8 vg8Var = this.b;
         switch (b) {
             case 0:
-                cm.f3(new Runnable() { // from class: ag8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (b2) {
-                            case 0:
-                                bg8 bg8Var2 = bg8Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) bg8Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new xf8(bg8Var2, (byte) 3), 8);
-                                    break;
-                                } else {
-                                    Utilities.e.b(new yf8(bg8Var2, bg8Var2.b, bg8Var2.d, (byte) 0));
-                                    break;
-                                }
-                                break;
-                            default:
-                                bg8 bg8Var3 = bg8Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                lg8 lg8Var = bg8Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) lg8Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new xf8(bg8Var3, (byte) 4), 8);
-                                    break;
-                                } else {
-                                    if (lg8Var.H == null) {
-                                        lg8Var.H = new TL_account.authorizationForm();
-                                    }
-                                    bg8Var3.a();
-                                    break;
-                                }
-                        }
-                    }
-                });
+                if (vg8Var.g2.getVisibility() == 0 && vg8Var.g2.getLayoutParams().width != (x = (int) (((vg8Var.b2.getX() + vg8Var.b2.getMeasuredWidth()) - vg8Var.g2.getX()) + bm.M(10.0f)))) {
+                    vg8Var.g2.getLayoutParams().width = x;
+                    vg8Var.g2.invalidate();
+                    vg8Var.g2.requestLayout();
+                }
+                super.dispatchDraw(canvas);
                 break;
             case 1:
-                cm.f3(new zf8(bg8Var, tLObject, tL_error));
-                break;
-            case 2:
-                final byte b3 = 0;
-                cm.f3(new Runnable() { // from class: ag8
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        int i;
-                        int i2;
-                        switch (b3) {
-                            case 0:
-                                bg8 bg8Var2 = bg8Var;
-                                TLRPC.TL_error tL_error2 = tL_error;
-                                if (tL_error2 != null && "SRP_ID_INVALID".equals(tL_error2.text)) {
-                                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                                    i = ((e) bg8Var2.e).currentAccount;
-                                    ConnectionsManager.getInstance(i).sendRequest(getpassword, new xf8(bg8Var2, (byte) 3), 8);
-                                    break;
-                                } else {
-                                    Utilities.e.b(new yf8(bg8Var2, bg8Var2.b, bg8Var2.d, (byte) 0));
-                                    break;
-                                }
-                                break;
-                            default:
-                                bg8 bg8Var3 = bg8Var;
-                                TLRPC.TL_error tL_error3 = tL_error;
-                                lg8 lg8Var = bg8Var3.e;
-                                if (tL_error3 != null && "SRP_ID_INVALID".equals(tL_error3.text)) {
-                                    TL_account.getPassword getpassword2 = new TL_account.getPassword();
-                                    i2 = ((e) lg8Var).currentAccount;
-                                    ConnectionsManager.getInstance(i2).sendRequest(getpassword2, new xf8(bg8Var3, (byte) 4), 8);
-                                    break;
-                                } else {
-                                    if (lg8Var.H == null) {
-                                        lg8Var.H = new TL_account.authorizationForm();
-                                    }
-                                    bg8Var3.a();
-                                    break;
-                                }
-                        }
-                    }
-                });
-                break;
-            case 3:
-                cm.f3(new zf8(bg8Var, tL_error, tLObject, b2));
+                super.dispatchDraw(canvas);
+                if (vg8Var.e1 && vg8Var.s0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - vg8Var.s0.c()) - bm.M(6.0f), 0.0f);
+                    float f = vg8Var.u0.f(false, vg8Var.w0 ? 1.0f : 0.0f);
+                    canvas.scale(f, f, vg8Var.s0.c() / 2.0f, bm.M(20.0f));
+                    io ioVar = vg8Var.s0;
+                    ioVar.C = xw7.d4;
+                    ioVar.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
                 break;
             default:
-                cm.f3(new zf8(bg8Var, tL_error, tLObject, (byte) 2));
+                super.dispatchDraw(canvas);
+                if (vg8Var.e1 && vg8Var.r0 != null) {
+                    canvas.save();
+                    canvas.translate((getMeasuredWidth() - vg8Var.r0.c()) - bm.M(6.0f), 0.0f);
+                    float f2 = vg8Var.t0.f(false, vg8Var.v0 ? 1.0f : 0.0f);
+                    canvas.scale(f2, f2, vg8Var.r0.c() / 2.0f, bm.M(20.0f));
+                    io ioVar2 = vg8Var.r0;
+                    ioVar2.C = xw7.d4;
+                    ioVar2.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
                 break;
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        byte b = this.a;
+        vg8 vg8Var = this.b;
+        switch (b) {
+            case 1:
+                return drawable == vg8Var.s0 || super.verifyDrawable(drawable);
+            case 2:
+                return drawable == vg8Var.r0 || super.verifyDrawable(drawable);
+            default:
+                return super.verifyDrawable(drawable);
         }
     }
 }

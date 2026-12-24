@@ -13,43 +13,43 @@ import android.view.View;
 import android.widget.Button;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class ActionMenuItemView extends tr implements ze7, View.OnClickListener, f9 {
-    public boolean H;
-    public boolean I;
-    public final int J;
-    public int K;
-    public final int L;
-    public he7 n;
+public class ActionMenuItemView extends sr implements la7, View.OnClickListener, f9 {
+    public boolean E;
+    public boolean F;
+    public final int G;
+    public int H;
+    public final int I;
+    public t97 n;
     public CharSequence r;
     public Drawable s;
-    public ce7 w;
+    public o97 w;
     public z8 x;
     public a9 y;
 
     public ActionMenuItemView(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, 0);
         Resources resources = context.getResources();
-        this.H = f();
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, wh9.c, 0, 0);
-        this.J = obtainStyledAttributes.getDimensionPixelSize(0, 0);
+        this.E = f();
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, wc9.c, 0, 0);
+        this.G = obtainStyledAttributes.getDimensionPixelSize(0, 0);
         obtainStyledAttributes.recycle();
-        this.L = (int) ((resources.getDisplayMetrics().density * 32.0f) + 0.5f);
+        this.I = (int) ((resources.getDisplayMetrics().density * 32.0f) + 0.5f);
         setOnClickListener(this);
-        this.K = -1;
+        this.H = -1;
         setSaveEnabled(false);
     }
 
-    @Override // ze7
-    public final void a(he7 he7Var) {
-        this.n = he7Var;
-        setIcon(he7Var.getIcon());
-        setTitle(he7Var.getTitleCondensed());
-        setId(he7Var.a);
-        setVisibility(he7Var.isVisible() ? 0 : 8);
-        setEnabled(he7Var.isEnabled());
-        if (he7Var.hasSubMenu() && this.x == null) {
+    @Override // la7
+    public final void a(t97 t97Var) {
+        this.n = t97Var;
+        setIcon(t97Var.getIcon());
+        setTitle(t97Var.getTitleCondensed());
+        setId(t97Var.a);
+        setVisibility(t97Var.isVisible() ? 0 : 8);
+        setEnabled(t97Var.isEnabled());
+        if (t97Var.hasSubMenu() && this.x == null) {
             this.x = new z8(this);
         }
     }
@@ -77,7 +77,7 @@ public class ActionMenuItemView extends tr implements ze7, View.OnClickListener,
     public final void g() {
         boolean z = true;
         boolean z2 = !TextUtils.isEmpty(this.r);
-        if (this.s != null && ((this.n.y & 4) != 4 || (!this.H && !this.I))) {
+        if (this.s != null && ((this.n.y & 4) != 4 || (!this.E && !this.F))) {
             z = false;
         }
         boolean z3 = z2 & z;
@@ -90,9 +90,9 @@ public class ActionMenuItemView extends tr implements ze7, View.OnClickListener,
         }
         CharSequence charSequence2 = this.n.r;
         if (TextUtils.isEmpty(charSequence2)) {
-            rnf.a(this, z3 ? null : this.n.e);
+            xff.a(this, z3 ? null : this.n.e);
         } else {
-            rnf.a(this, charSequence2);
+            xff.a(this, charSequence2);
         }
     }
 
@@ -101,38 +101,38 @@ public class ActionMenuItemView extends tr implements ze7, View.OnClickListener,
         return Button.class.getName();
     }
 
-    @Override // ze7
-    public he7 getItemData() {
+    @Override // la7
+    public t97 getItemData() {
         return this.n;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        ce7 ce7Var = this.w;
-        if (ce7Var != null) {
-            ce7Var.a(this.n);
+        o97 o97Var = this.w;
+        if (o97Var != null) {
+            o97Var.a(this.n);
         }
     }
 
     @Override // android.widget.TextView, android.view.View
     public final void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        this.H = f();
+        this.E = f();
         g();
     }
 
-    @Override // tr, android.widget.TextView, android.view.View
+    @Override // sr, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         boolean isEmpty = TextUtils.isEmpty(getText());
-        if (!isEmpty && (i3 = this.K) >= 0) {
+        if (!isEmpty && (i3 = this.H) >= 0) {
             super.setPadding(i3, getPaddingTop(), getPaddingRight(), getPaddingBottom());
         }
         super.onMeasure(i, i2);
         int mode = View.MeasureSpec.getMode(i);
         int size = View.MeasureSpec.getSize(i);
         int measuredWidth = getMeasuredWidth();
-        int i4 = this.J;
+        int i4 = this.G;
         int min = mode == Integer.MIN_VALUE ? Math.min(size, i4) : i4;
         if (mode != 1073741824 && i4 > 0 && measuredWidth < min) {
             super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), i2);
@@ -158,13 +158,13 @@ public class ActionMenuItemView extends tr implements ze7, View.OnClickListener,
     }
 
     public void setExpandedFormat(boolean z) {
-        if (this.I != z) {
-            this.I = z;
-            he7 he7Var = this.n;
-            if (he7Var != null) {
-                de7 de7Var = he7Var.n;
-                de7Var.k = true;
-                de7Var.p(true);
+        if (this.F != z) {
+            this.F = z;
+            t97 t97Var = this.n;
+            if (t97Var != null) {
+                p97 p97Var = t97Var.n;
+                p97Var.k = true;
+                p97Var.p(true);
             }
         }
     }
@@ -174,7 +174,7 @@ public class ActionMenuItemView extends tr implements ze7, View.OnClickListener,
         if (drawable != null) {
             int intrinsicWidth = drawable.getIntrinsicWidth();
             int intrinsicHeight = drawable.getIntrinsicHeight();
-            int i = this.L;
+            int i = this.I;
             if (intrinsicWidth > i) {
                 intrinsicHeight = (int) (intrinsicHeight * (i / intrinsicWidth));
                 intrinsicWidth = i;
@@ -190,13 +190,13 @@ public class ActionMenuItemView extends tr implements ze7, View.OnClickListener,
         g();
     }
 
-    public void setItemInvoker(ce7 ce7Var) {
-        this.w = ce7Var;
+    public void setItemInvoker(o97 o97Var) {
+        this.w = o97Var;
     }
 
     @Override // android.widget.TextView, android.view.View
     public final void setPadding(int i, int i2, int i3, int i4) {
-        this.K = i;
+        this.H = i;
         super.setPadding(i, i2, i3, i4);
     }
 

@@ -1,97 +1,78 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Handler;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.concurrent.LinkedBlockingDeque;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import org.telegram.utils.twidget.z;
+import org.webrtc.RenderSynchronizer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class pv4 implements b34 {
-    public final Context a;
-    public final ov4 b;
-    public final Object c = new Object();
-    public Handler d;
-    public ThreadPoolExecutor e;
-    public ThreadPoolExecutor f;
-    public a6f g;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class pv4 implements Choreographer.FrameCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public pv4(Context context, ov4 ov4Var) {
-        rif.a(context, "Context cannot be null");
-        this.a = context.getApplicationContext();
-        this.b = ov4Var;
+    public /* synthetic */ pv4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // b34
-    public final void a(a6f a6fVar) {
-        synchronized (this.c) {
-            this.g = a6fVar;
-        }
-        c();
-    }
-
-    public final void b() {
-        synchronized (this.c) {
-            this.g = null;
-            Handler handler = this.d;
-            if (handler != null) {
-                handler.removeCallbacks(null);
-            }
-            this.d = null;
-            ThreadPoolExecutor threadPoolExecutor = this.f;
-            if (threadPoolExecutor != null) {
-                threadPoolExecutor.shutdown();
-            }
-            this.e = null;
-            this.f = null;
-        }
-    }
-
-    public final void c() {
-        synchronized (this.c) {
-            if (this.g == null) {
-                return;
-            }
-            ThreadPoolExecutor threadPoolExecutor = this.e;
-            if (threadPoolExecutor == null) {
-                ThreadPoolExecutor threadPoolExecutor2 = new ThreadPoolExecutor(0, 1, 15L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new hv2("emojiCompat", (byte) 0));
-                threadPoolExecutor2.allowCoreThreadTimeOut(true);
-                this.f = threadPoolExecutor2;
-                this.e = threadPoolExecutor2;
-                threadPoolExecutor = threadPoolExecutor2;
-            }
-            threadPoolExecutor.execute(new cp4(this, (byte) 9));
-        }
-    }
-
-    public final aw4 d() {
-        try {
-            Context context = this.a;
-            Object[] objArr = {this.b};
-            ArrayList arrayList = new ArrayList(1);
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            arrayList.add(obj);
-            zv4 a = nv4.a(context, DesugarCollections.unmodifiableList(arrayList));
-            boolean z = a.c;
-            if (z) {
-                cq4.i(nk4.p(z ? 1 : 0, "fetchFonts failed (", ")"));
-                return null;
-            }
-            aw4[] aw4VarArr = (aw4[]) a.b.get(0);
-            if (aw4VarArr != null && aw4VarArr.length != 0) {
-                return aw4VarArr[0];
-            }
-            cq4.i("fetchFonts failed (empty result)");
-            return null;
-        } catch (PackageManager.NameNotFoundException e) {
-            nhc.k("provider not found", e);
-            return null;
+    @Override // android.view.Choreographer.FrameCallback
+    public final void doFrame(long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                sv4 sv4Var = (sv4) obj;
+                if (sv4Var.G.get()) {
+                    long j2 = sv4Var.b;
+                    if (j2 == 0) {
+                        sv4Var.b = j;
+                    } else {
+                        long j3 = j - j2;
+                        int i = sv4Var.a;
+                        if (j3 >= 1000000000) {
+                            sv4Var.c = i;
+                            sv4Var.f = sv4Var.e.getAndSet(0);
+                            sv4Var.a = 0;
+                            sv4Var.b = j;
+                        } else {
+                            sv4Var.a = i + 1;
+                        }
+                    }
+                    Choreographer.getInstance().postFrameCallback(sv4Var.d);
+                    break;
+                }
+                break;
+            case 1:
+                as6 as6Var = (as6) obj;
+                as6Var.j = false;
+                as6Var.e();
+                break;
+            case 2:
+                ((Runnable) obj).run();
+                break;
+            case 3:
+                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
+                break;
+            default:
+                z zVar = (z) obj;
+                zVar.J = false;
+                long j4 = zVar.v;
+                if (!zVar.A && j4 != 0 && zVar.o.compareAndSet(false, true)) {
+                    boolean z = zVar.L && (zVar.r.getAndSet(false) || zVar.q.get());
+                    boolean z2 = zVar.L && zVar.p.getAndSet(false);
+                    if (z2) {
+                        zVar.c0 = j;
+                    }
+                    zVar.Z = SystemClock.uptimeMillis();
+                    if (!zVar.a0) {
+                        zVar.a0 = true;
+                        zVar.a.postDelayed(zVar.b0, 5000L);
+                    }
+                    zVar.c.j(j4, (j - zVar.m) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
+                    break;
+                }
+                break;
         }
     }
 }

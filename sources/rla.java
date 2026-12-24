@@ -1,71 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Editable;
-import org.telegram.tgnet.TLRPC;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class rla extends cz3 {
-    public final /* synthetic */ hn0 I;
-    public final /* synthetic */ int J;
-    public final /* synthetic */ wla K;
+public final class rla {
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final String b;
+    public final c77 c;
+    public final Bundle d;
+    public final MediaSession.Token e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rla(wla wlaVar, Context context, l4b l4bVar, String str, int i, f6c f6cVar, hn0 hn0Var, int i2) {
-        super(context, l4bVar, str, true, i, f6cVar);
-        this.K = wlaVar;
-        this.I = hn0Var;
-        this.J = i2;
+    static {
+        String str = spc.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+        l = "6";
+        m = "7";
+        n = "8";
+        o = "9";
     }
 
-    @Override // cz3
-    public final void b(Editable editable) {
-        TLRPC.TL_textWithEntities tL_textWithEntities;
-        wla wlaVar = this.K;
-        ug7 ug7Var = wlaVar.g2;
-        TLRPC.MessageAction messageAction = wlaVar.f2;
-        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            ((TLRPC.TL_messageActionStarGift) messageAction).message = tL_textWithEntities;
-        } else if (messageAction instanceof TLRPC.TL_messageActionGiftCode) {
-            TLRPC.TL_messageActionGiftCode tL_messageActionGiftCode = (TLRPC.TL_messageActionGiftCode) messageAction;
-            tL_messageActionGiftCode.flags |= 16;
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            tL_messageActionGiftCode.message = tL_textWithEntities;
-        } else {
-            if (!(messageAction instanceof TLRPC.TL_messageActionGiftPremium)) {
-                return;
+    public rla(int i2, String str, c77 c77Var, Bundle bundle, MediaSession.Token token) {
+        str.getClass();
+        this.a = i2;
+        this.b = str;
+        this.c = c77Var;
+        this.d = bundle;
+        this.e = token;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof rla) {
+            rla rlaVar = (rla) obj;
+            if (this.a == rlaVar.a && TextUtils.equals(this.b, rlaVar.b) && this.c == rlaVar.c && Objects.equals(this.e, rlaVar.e)) {
+                return true;
             }
-            TLRPC.TL_messageActionGiftPremium tL_messageActionGiftPremium = (TLRPC.TL_messageActionGiftPremium) messageAction;
-            tL_messageActionGiftPremium.flags |= 16;
-            tL_textWithEntities = new TLRPC.TL_textWithEntities();
-            tL_messageActionGiftPremium.message = tL_textWithEntities;
         }
-        CharSequence[] charSequenceArr = {wlaVar.n2.getText()};
-        tL_textWithEntities.entities = l47.d0(this.J).Y(charSequenceArr, true, true);
-        tL_textWithEntities.text = charSequenceArr[0].toString();
-        ug7Var.S5();
-        wlaVar.e2.d0(ug7Var, true);
-        wlaVar.o2.O(true);
-        wlaVar.W0(true);
+        return false;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = cm.M(10.0f);
-        int measuredWidth = getMeasuredWidth() - cm.M(10.0f);
-        int measuredHeight = getMeasuredHeight();
-        hn0 hn0Var = this.I;
-        hn0Var.setBounds(M, 0, measuredWidth, measuredHeight);
-        hn0Var.draw(canvas);
-        super.dispatchDraw(canvas);
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
     }
 
-    @Override // cz3, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(cm.M(16.0f), 0, cm.M(12.0f), 0);
-        super.onMeasure(i, i2);
+    public final String toString() {
+        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

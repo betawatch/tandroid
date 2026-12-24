@@ -1,112 +1,150 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ebb extends Drawable {
-    public final Paint a;
-    public final LinearGradient[] b;
-    public final Matrix c;
-    public final hn d;
-    private final Path e;
-    public final qhb f;
-    public int g;
-    public int h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class ebb extends LinearLayout implements tw7 {
+    public final int a;
+    public final owc b;
+    public final dbb c;
+    public final FrameLayout d;
+    public final bwa e;
+    public final long f;
 
-    public ebb() {
-        Paint paint = new Paint(1);
-        Paint paint2 = new Paint(1);
-        this.a = new Paint(1);
-        this.b = new LinearGradient[2];
-        this.c = new Matrix();
-        this.d = new hn(1.0f, new cla(this, (byte) 28), 0L, 420L, i83.h);
-        this.e = new Path();
-        this.f = new qhb(1, 45);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        paint.setColor(117440511);
-        paint.setStrokeWidth(cm.O(1.0f));
-        paint2.setStyle(style);
-        paint2.setColor(301989887);
-        paint2.setStrokeWidth(cm.O(0.6666667f));
+    public ebb(Context context, int i, boolean z, long j, int i2, k0c k0cVar, bwa bwaVar) {
+        super(context);
+        this.e = bwaVar;
+        this.a = i;
+        this.f = j;
+        setOrientation(1);
+        owc owcVar = bwaVar == null ? new owc(context, null) : new ei9(context, k0cVar, bwaVar);
+        this.b = owcVar;
+        dbb dbbVar = new dbb(context, i, z, j, i2, k0cVar);
+        this.c = dbbVar;
+        dbbVar.g = bwaVar == null ? null : (ei9) owcVar;
+        owcVar.setAdapter(dbbVar);
+        View n = owcVar.n(bwaVar == null ? 3 : -2, true);
+        View view = new View(context);
+        r1c.h(p0c.X6, k0cVar, view);
+        if (bwaVar == null) {
+            this.d = null;
+            addView(n, n6f.o(-1, 48));
+            addView(view, new LinearLayout.LayoutParams(n6f.z(-1.0f), n6f.z(1.0f / bm.p)));
+            setBackgroundColor(p0c.u0(p0c.b5, k0cVar));
+        } else {
+            setClipChildren(false);
+            setClipToPadding(false);
+            FrameLayout frameLayout = new FrameLayout(context);
+            this.d = frameLayout;
+            frameLayout.setPadding(bm.M(4.0f), bm.M(4.0f), bm.M(4.0f), bm.M(4.0f));
+            frameLayout.addView(n, n6f.e(-1, 48, 48));
+        }
+        addView(owcVar, n6f.o(-1, -1));
     }
 
-    public final void a(int i, int i2) {
-        if (this.g == i && this.h == i2) {
+    public final void a(boolean z) {
+        owc owcVar = this.b;
+        bwa bwaVar = this.e;
+        dbb dbbVar = this.c;
+        if (bwaVar == null) {
+            dbbVar.i();
+            owcVar.o(z);
             return;
         }
-        LinearGradient[] linearGradientArr = this.b;
-        linearGradientArr[0] = linearGradientArr[1];
-        this.g = i;
-        this.h = i2;
-        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.d.e(true, 0.0f);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        cm.P.set(getBounds());
-        float M = cm.M(24.0f);
+        ArrayList arrayList = dbbVar.i;
+        ArrayList arrayList2 = dbbVar.i;
         int i = 0;
-        float e = this.d.e(false, 1.0f);
-        while (true) {
-            LinearGradient[] linearGradientArr = this.b;
-            if (i >= linearGradientArr.length) {
-                this.e.rewind();
-                Path path = this.e;
-                RectF rectF = cm.P;
-                path.addRoundRect(rectF, M, M, Path.Direction.CW);
-                canvas.save();
-                canvas.clipPath(this.e);
-                qhb qhbVar = this.f;
-                qhbVar.g(rectF);
-                qhbVar.h = 30.0f;
-                qhbVar.d();
-                qhbVar.a(canvas, j6c.p1(0.6f, -1));
-                invalidateSelf();
-                canvas.restore();
-                cm.Q(canvas, rectF, M);
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            i |= 1 << ((ykc) arrayList.get(i2)).A;
+        }
+        View currentView = owcVar.getCurrentView();
+        int i3 = currentView instanceof cbb ? ((cbb) currentView).d : 0;
+        dbbVar.i();
+        int i4 = 0;
+        for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+            i4 |= 1 << ((ykc) arrayList2.get(i5)).A;
+        }
+        if (i == i4) {
+            if (z) {
                 return;
             }
-            if (linearGradientArr[i] != null) {
-                float pow = (float) Math.pow(1.0f - Math.abs(i - e), 0.5d);
-                if (pow > 0.0f) {
-                    Matrix matrix = this.c;
-                    matrix.reset();
-                    RectF rectF2 = cm.P;
-                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
-                    linearGradientArr[i].setLocalMatrix(matrix);
-                    LinearGradient linearGradient = linearGradientArr[i];
-                    Paint paint = this.a;
-                    paint.setShader(linearGradient);
-                    paint.setAlpha((int) (pow * 255.0f));
-                    canvas.drawRoundRect(rectF2, M, M, paint);
-                }
+            owcVar.o(false);
+            return;
+        }
+        owcVar.onTouchEvent(null);
+        int i6 = 0;
+        while (true) {
+            if (i6 >= arrayList2.size()) {
+                i6 = 0;
+                break;
+            } else if (((ykc) arrayList2.get(i6)).A == i3) {
+                break;
+            } else {
+                i6++;
             }
-            i++;
+        }
+        owcVar.setPosition(i6);
+        owcVar.J();
+        owcVar.o(false);
+        bwaVar.s();
+    }
+
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = xw7.F3;
+        long j = this.f;
+        if ((i == i3 && j == 0) || (i == xw7.J3 && j != 0 && ((Long) objArr[0]).longValue() == j)) {
+            a(true);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    public bi9 getCurrentListView() {
+        View currentView = this.b.getCurrentView();
+        if (currentView instanceof cbb) {
+            return ((cbb) currentView).a;
+        }
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public FrameLayout getTabsContainer() {
+        return this.d;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public owc getViewPager() {
+        return this.b;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        a(false);
+        xw7.f(this.a).b(this, this.f == 0 ? xw7.F3 : xw7.J3);
+        super.onAttachedToWindow();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        xw7.f(this.a).n(this, this.f == 0 ? xw7.F3 : xw7.J3);
+        super.onDetachedFromWindow();
+    }
+
+    public void setGlassEngine(x45 x45Var) {
+        if (x45Var != null) {
+            dbb dbbVar = this.c;
+            if (dbbVar.h != x45Var) {
+                dbbVar.h = x45Var;
+                owc owcVar = this.b;
+                x45Var.c(owcVar);
+                for (View view : owcVar.getViewPages()) {
+                    if (view instanceof cbb) {
+                        x45Var.b(((cbb) view).a);
+                    }
+                }
+            }
+        }
     }
 }

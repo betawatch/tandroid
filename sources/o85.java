@@ -1,109 +1,106 @@
 // default package
 
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class o85 {
-    public final RenderNode e;
-    public final RenderNode f;
-    public final RenderNode g;
-    public final RenderNode h;
-    public final RenderNode i;
-    public ColorMatrixColorFilter j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public byte o;
-    public byte p;
-    public float s;
-    public float t;
-    public int u;
-    public int v;
-    public int w;
-    public int x;
-    public final RectF a = new RectF();
-    public final Rect b = new Rect();
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
-    public int q = 1;
-    public final RectF r = new RectF();
+public final /* synthetic */ class o85 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c b;
+    public final /* synthetic */ boolean[] c;
+    public final /* synthetic */ vpc d;
+    public final /* synthetic */ ob5 e;
 
-    public o85(int i) {
-        bx1.l();
-        RenderNode renderNode = new RenderNode("cap-" + i);
-        this.e = renderNode;
-        renderNode.setUseCompositingLayer(true, null);
-        bx1.l();
-        RenderNode renderNode2 = new RenderNode("glass-" + i);
-        this.f = renderNode2;
-        renderNode2.setRenderEffect(kz.o());
-        bx1.l();
-        this.g = new RenderNode("glass-frosted-" + i);
-        bx1.l();
-        RenderNode renderNode3 = new RenderNode("filtered-" + i);
-        this.h = renderNode3;
-        renderNode3.setRenderEffect(RenderEffect.createColorFilterEffect(q85.v));
-        bx1.l();
-        this.i = new RenderNode("frosted-filtered-" + i);
+    public /* synthetic */ o85(c cVar, boolean[] zArr, vpc vpcVar, ob5 ob5Var, byte b) {
+        this.a = b;
+        this.b = cVar;
+        this.c = zArr;
+        this.d = vpcVar;
+        this.e = ob5Var;
     }
 
-    public final RenderNode a(int i) {
-        int F = wz8.F(i);
-        if (F == 0) {
-            return this.e;
-        }
-        if (F == 1) {
-            return this.f;
-        }
-        if (F == 2) {
-            return this.g;
-        }
-        if (F == 3) {
-            return this.i;
-        }
-        nn6.k("Unknown source index: ".concat(nk4.A(i)));
-        return null;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b(int i, int i2, int i3) {
-        if (this.o != i) {
-            this.o = i;
-            float O = cm.O(7.0f);
-            float max = O <= 0.0f ? 0.0f : Math.max(0.0f, ((((O * 0.57735f) + 0.5f) / i) - 0.5f) / 0.57735f);
-            this.s = max;
-            this.e.setRenderEffect(RenderEffect.createBlurEffect(max, max, Shader.TileMode.CLAMP));
-        }
-        if (this.p != i2) {
-            this.p = i2;
-            float O2 = cm.O(36.0f);
-            float max2 = O2 > 0.0f ? Math.max(0.0f, ((((O2 * 0.57735f) + 0.5f) / i2) - 0.5f) / 0.57735f) : 0.0f;
-            this.t = max2;
-            RenderNode renderNode = this.g;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            renderNode.setRenderEffect(RenderEffect.createBlurEffect(max2, max2, tileMode));
-            RenderNode renderNode2 = this.i;
-            float f = this.t;
-            renderNode2.setRenderEffect(RenderEffect.createBlurEffect(f, f, tileMode));
-        }
-        this.q = i3;
-    }
-
-    public final void c(ColorMatrixColorFilter colorMatrixColorFilter) {
-        if (this.j != colorMatrixColorFilter) {
-            this.j = colorMatrixColorFilter;
-            RenderNode renderNode = this.h;
-            if (colorMatrixColorFilter == null) {
-                colorMatrixColorFilter = q85.v;
-            }
-            renderNode.setRenderEffect(RenderEffect.createColorFilterEffect(colorMatrixColorFilter));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ob5 ob5Var = this.e;
+        final vpc vpcVar = this.d;
+        final boolean[] zArr = this.c;
+        c cVar = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine2 = cVar.b;
+                    if (walletEngine2 != null) {
+                        walletEngine2.previewTonConnect(ob5Var, new vpc() { // from class: t85
+                            @Override // vpc
+                            public final void a(Object obj, Object obj2) {
+                                byte b3 = b2;
+                                vpc vpcVar2 = vpcVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b3) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            vpcVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            vpcVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        vpcVar.a(null, "NULL_ENGINE");
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    WalletEngine2 walletEngine22 = cVar.b;
+                    if (walletEngine22 != null) {
+                        final byte b3 = 1;
+                        walletEngine22.previewTonConnect(ob5Var, new vpc() { // from class: t85
+                            @Override // vpc
+                            public final void a(Object obj, Object obj2) {
+                                byte b32 = b3;
+                                vpc vpcVar2 = vpcVar;
+                                boolean[] zArr2 = zArr;
+                                TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
+                                String str = (String) obj2;
+                                switch (b32) {
+                                    case 0:
+                                        if (!zArr2[0]) {
+                                            vpcVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (!zArr2[0]) {
+                                            vpcVar2.a(wallettransaction, str);
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        break;
+                    } else {
+                        vpcVar.a(null, "NULL_ENGINE");
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

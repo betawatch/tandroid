@@ -1,209 +1,139 @@
 // default package
 
-import android.graphics.Color;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class dg1 {
-    public static final boolean[] A;
-    public static final int[] B;
-    public static final int[] C;
-    public static final int[] D;
-    public static final int[] E;
-    public static final int v = c(2, 2, 2, 0);
-    public static final int w;
-    public static final int[] x;
-    public static final int[] y;
-    public static final int[] z;
-    public final ArrayList a = new ArrayList();
-    public final SpannableStringBuilder b = new SpannableStringBuilder();
-    public boolean c;
-    public boolean d;
-    public int e;
-    public boolean f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class dg1 extends ud6 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ Object N;
 
-    static {
-        int c = c(0, 0, 0, 0);
-        w = c;
-        int c2 = c(0, 0, 0, 3);
-        x = new int[]{0, 0, 0, 0, 0, 2, 0};
-        y = new int[]{0, 0, 0, 0, 0, 0, 2};
-        z = new int[]{3, 3, 3, 3, 3, 3, 1};
-        A = new boolean[]{false, false, false, true, true, true, false};
-        B = new int[]{c, c2, c, c, c2, c, c};
-        C = new int[]{0, 1, 2, 3, 4, 3, 4};
-        D = new int[]{0, 0, 0, 0, 0, 3, 3};
-        E = new int[]{c, c, c, c, c, c2, c2};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ dg1(byte b, Context context, Object obj) {
+        super(context, null);
+        this.M = b;
+        this.N = obj;
     }
 
-    public dg1() {
-        d();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0023  */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0028  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x002d  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0025  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(int i, int i2, int i3, int i4) {
-        int i5;
-        nif.j(i, 4);
-        nif.j(i2, 4);
-        nif.j(i3, 4);
-        nif.j(i4, 4);
-        if (i4 != 0 && i4 != 1) {
-            if (i4 == 2) {
-                i5 = v18.K1;
-            } else if (i4 == 3) {
-                i5 = 0;
-            }
-            return Color.argb(i5, i <= 1 ? 255 : 0, i2 <= 1 ? 255 : 0, i3 > 1 ? 255 : 0);
-        }
-        i5 = 255;
-        return Color.argb(i5, i <= 1 ? 255 : 0, i2 <= 1 ? 255 : 0, i3 > 1 ? 255 : 0);
-    }
-
-    public final void a(char c) {
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (c != '\n') {
-            spannableStringBuilder.append(c);
-            return;
-        }
-        SpannableString b = b();
-        ArrayList arrayList = this.a;
-        arrayList.add(b);
-        spannableStringBuilder.clear();
-        if (this.o != -1) {
-            this.o = 0;
-        }
-        if (this.p != -1) {
-            this.p = 0;
-        }
-        if (this.q != -1) {
-            this.q = 0;
-        }
-        if (this.s != -1) {
-            this.s = 0;
-        }
-        while (true) {
-            if (arrayList.size() < this.j && arrayList.size() < 15) {
-                this.u = arrayList.size();
-                return;
-            }
-            arrayList.remove(0);
+    @Override // ud6
+    public final int a() {
+        switch (this.M) {
+            case 4:
+                return ((UndoView) this.N).a;
+            default:
+                return super.a();
         }
     }
 
-    public final SpannableString b() {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.b);
-        int length = spannableStringBuilder.length();
-        if (length > 0) {
-            if (this.o != -1) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, length, 33);
-            }
-            if (this.p != -1) {
-                spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, length, 33);
-            }
-            if (this.q != -1) {
-                spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, length, 33);
-            }
-            if (this.s != -1) {
-                spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, length, 33);
-            }
+    @Override // ud6
+    public final int c() {
+        switch (this.M) {
+            case 3:
+                Integer num = ((wxb) this.N).d;
+                if (num == null) {
+                    break;
+                } else {
+                    break;
+                }
         }
-        return new SpannableString(spannableStringBuilder);
+        return super.c();
     }
 
-    public final void d() {
-        this.a.clear();
-        this.b.clear();
-        this.o = -1;
-        this.p = -1;
-        this.q = -1;
-        this.s = -1;
-        this.u = 0;
-        this.c = false;
-        this.d = false;
-        this.e = 4;
-        this.f = false;
-        this.g = 0;
-        this.h = 0;
-        this.i = 0;
-        this.j = 15;
-        this.k = 0;
-        this.l = 0;
-        this.m = 0;
-        int i = w;
-        this.n = i;
-        this.r = v;
-        this.t = i;
-    }
-
-    public final void e(boolean z2, boolean z3) {
-        int i = this.o;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (i != -1) {
-            if (!z2) {
-                spannableStringBuilder.setSpan(new StyleSpan(2), this.o, spannableStringBuilder.length(), 33);
-                this.o = -1;
-            }
-        } else if (z2) {
-            this.o = spannableStringBuilder.length();
-        }
-        if (this.p == -1) {
-            if (z3) {
-                this.p = spannableStringBuilder.length();
-            }
-        } else {
-            if (z3) {
-                return;
-            }
-            spannableStringBuilder.setSpan(new UnderlineSpan(), this.p, spannableStringBuilder.length(), 33);
-            this.p = -1;
+    @Override // ud6, android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.M;
+        Object obj = this.N;
+        switch (b) {
+            case 2:
+                super.onDraw(canvas);
+                ((dj2) obj).f();
+                break;
+            case 3:
+                wxb wxbVar = (wxb) obj;
+                wxbVar.b();
+                super.onDraw(canvas);
+                wxbVar.a();
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
     }
 
-    public final void f(int i, int i2) {
-        int i3 = this.q;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        if (i3 != -1 && this.r != i) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(this.r), this.q, spannableStringBuilder.length(), 33);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v0, types: [android.widget.TextView, dg1, java.lang.Object, ud6] */
+    /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
+    /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
+    /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
+    @Override // ud6, android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        byte b = this.M;
+        Object obj = this.N;
+        int i = 0;
+        switch (b) {
+            case 0:
+                if (charSequence != 0) {
+                    charSequence = bm.W2(charSequence.toString());
+                    int indexOf = charSequence.toString().indexOf(10);
+                    if (indexOf >= 0) {
+                        charSequence.replace(indexOf, indexOf + 1, " ");
+                        charSequence.setSpan(new fs4(p0c.j7, ((eg1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                    }
+                    vkc[] vkcVarArr = (vkc[]) charSequence.getSpans(0, charSequence.length(), vkc.class);
+                    while (i < vkcVarArr.length) {
+                        charSequence.setSpan(new g41(this, (byte) 1), charSequence.getSpanStart(vkcVarArr[i]), charSequence.getSpanEnd(vkcVarArr[i]), 33);
+                        charSequence.removeSpan(vkcVarArr[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
+                break;
+            case 1:
+                pj1 pj1Var = (pj1) obj;
+                if (charSequence != 0) {
+                    charSequence = bm.W2(charSequence.toString());
+                    int indexOf2 = charSequence.toString().indexOf(10);
+                    if (indexOf2 >= 0) {
+                        charSequence.replace(indexOf2, indexOf2 + 1, " ");
+                        charSequence.setSpan(new fs4(p0c.j7, pj1Var.getResourceProvider()), 0, indexOf2, 33);
+                    }
+                    vkc[] vkcVarArr2 = (vkc[]) charSequence.getSpans(0, charSequence.length(), vkc.class);
+                    EditTextBoldCursor editTextBoldCursor = pj1Var.x;
+                    String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : pj1Var.x.getText().toString();
+                    while (i < vkcVarArr2.length) {
+                        charSequence.setSpan(new r1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(vkcVarArr2[i]), charSequence.getSpanEnd(vkcVarArr2[i]), 33);
+                        charSequence.removeSpan(vkcVarArr2[i]);
+                        i++;
+                    }
+                }
+                super.setText(charSequence, bufferType);
+                break;
+            case 2:
+                super.setText(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            default:
+                super.setText(charSequence, bufferType);
+                break;
         }
-        if (i != v) {
-            this.q = spannableStringBuilder.length();
-            this.r = i;
-        }
-        if (this.s != -1 && this.t != i2) {
-            spannableStringBuilder.setSpan(new BackgroundColorSpan(this.t), this.s, spannableStringBuilder.length(), 33);
-        }
-        if (i2 != w) {
-            this.s = spannableStringBuilder.length();
-            this.t = i2;
-        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dg1(wxb wxbVar, Context context, rd6 rd6Var, k0c k0cVar) {
+        super(context, rd6Var, k0cVar);
+        this.M = (byte) 3;
+        this.N = wxbVar;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dg1(UndoView undoView, Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        this.M = (byte) 4;
+        this.N = undoView;
     }
 }

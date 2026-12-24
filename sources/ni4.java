@@ -1,32 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ni4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ui4 b;
-    public final /* synthetic */ ti4 c;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ni4(ui4 ui4Var, ti4 ti4Var, byte b) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ni4 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kj4 b;
+
+    public /* synthetic */ ni4(kj4 kj4Var, byte b) {
         this.a = b;
-        this.b = ui4Var;
-        this.c = ti4Var;
+        this.b = kj4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ti4 ti4Var = this.c;
-        ui4 ui4Var = this.b;
+        kj4 kj4Var = this.b;
         switch (b) {
             case 0:
-                ui4Var.k(ti4Var, null);
-                ti4Var.f.freeResources();
+                bm.g3(new z24(kj4Var, tLObject, (byte) 28));
                 break;
             default:
-                ti4Var.l = null;
-                ui4Var.H0.remove(ti4Var);
-                ti4Var.k = true;
+                kj4Var.getClass();
+                bm.g3(new n13(kj4Var, tL_error, tLObject, (byte) 29));
                 break;
         }
     }

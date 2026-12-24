@@ -1,36 +1,30 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class eo4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ g62 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class eo4 {
+    public final ArrayList a;
 
-    public eo4(g62 g62Var) {
-        this.b = g62Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        g62 g62Var = this.b;
+    public eo4(byte b) {
         switch (b) {
-            case 0:
-                ((po4) g62Var.d).p0.e();
+            case 1:
+                this.a = new ArrayList();
                 break;
             default:
-                js4 js4Var = g62Var.b;
-                js4Var.setAlpha(1.0f);
-                nn9.w0(js4Var);
-                ((po4) g62Var.d).b.removeView(js4Var);
+                this.a = new ArrayList();
                 break;
         }
     }
 
-    public eo4(g62 g62Var, nn9 nn9Var) {
-        this.b = g62Var;
+    public final void a(StringBuilder sb) {
+        sb.append(((Boolean) ho4.l(1, this.a)).booleanValue() ? "</ol>" : "</ul>");
+    }
+
+    public final void b(StringBuilder sb) {
+        while (!this.a.isEmpty()) {
+            a(sb);
+        }
     }
 }

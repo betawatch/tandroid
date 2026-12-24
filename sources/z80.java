@@ -1,17 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class z80 implements j58 {
-    public static final z80 a = new z80();
-    public static final fi4 b = new fi4("eventsDroppedCount", y40.o(y40.n(nc9.class, new yy(1))));
-    public static final fi4 c = new fi4("reason", y40.o(y40.n(nc9.class, new yy(3))));
+import android.os.Build;
 
-    @Override // g94
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class z80 implements m08 {
+    public static final z80 a = new z80();
+    public static final pe4 b = pe4.c("packageName");
+    public static final pe4 c = pe4.c("versionName");
+    public static final pe4 d = pe4.c("appBuildVersion");
+    public static final pe4 e = pe4.c("deviceManufacturer");
+    public static final pe4 f = pe4.c("currentProcessDetails");
+    public static final pe4 g = pe4.c("appProcessDetails");
+
+    @Override // k64
     public final void a(Object obj, Object obj2) {
-        eq6 eq6Var = (eq6) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.g(b, eq6Var.a);
-        k58Var.a(c, eq6Var.b);
+        sk skVar = (sk) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, skVar.a);
+        n08Var.a(c, skVar.b);
+        n08Var.a(d, skVar.c);
+        n08Var.a(e, Build.MANUFACTURER);
+        n08Var.a(f, skVar.d);
+        n08Var.a(g, skVar.e);
     }
 }

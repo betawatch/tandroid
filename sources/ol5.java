@@ -1,28 +1,52 @@
 // default package
 
-import java.util.ArrayList;
-import org.webrtc.RendererCommon;
+import android.content.Context;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ol5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ rl5 a;
+public final class ol5 extends kua {
+    public final /* synthetic */ rl5 k2;
 
-    public ol5(rl5 rl5Var) {
-        this.a = rl5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ol5(rl5 rl5Var, Context context, cua cuaVar, rl5 rl5Var2, nl5 nl5Var, k0c k0cVar) {
+        super(context, 0L, cuaVar, 0, null, null, null, 8, 0, rl5Var2, nl5Var, 0, k0cVar, null);
+        this.k2 = rl5Var;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        ArrayList arrayList = this.a.p0;
-        for (int i = 0; i < arrayList.size(); i++) {
-            cm.r((Runnable) arrayList.get(i));
-            ((Runnable) arrayList.get(i)).run();
-        }
-        arrayList.clear();
+    @Override // kua
+    public final int getInitialTab() {
+        return 8;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+    @Override // kua
+    public final String getStoriesHashtag() {
+        return this.k2.b;
+    }
+
+    @Override // kua
+    public final String getStoriesHashtagUsername() {
+        return this.k2.c;
+    }
+
+    @Override // kua
+    public final boolean w0() {
+        return true;
+    }
+
+    @Override // kua
+    public final void P0(SparseArray sparseArray) {
+    }
+
+    @Override // kua
+    public final void X0(boolean z) {
+    }
+
+    @Override // kua
+    public final void Z0(float f) {
+    }
+
+    @Override // kua
+    public final void r1(boolean z) {
     }
 }

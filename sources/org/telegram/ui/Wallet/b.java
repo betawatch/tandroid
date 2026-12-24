@@ -11,16 +11,17 @@ import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_wallet_getTransactions;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
 public final class b {
     public boolean i;
     public boolean j;
     public boolean l;
     public final /* synthetic */ c n;
-    public final dlc a = new dlc();
+    public final ifc a = new ifc();
     public final ArrayList b = new ArrayList();
     public final ArrayList c = new ArrayList();
     public final HashSet d = new HashSet();
@@ -50,7 +51,7 @@ public final class b {
         if (TextUtils.isEmpty(optString) || TextUtils.isEmpty(optString2)) {
             return null;
         }
-        return nk4.r(optString, ":", optString2);
+        return ho4.p(optString, ":", optString2);
     }
 
     public final void a() {
@@ -95,7 +96,7 @@ public final class b {
         Iterator it = this.d.iterator();
         while (it.hasNext()) {
             TL_wallet.walletTransaction wallettransaction3 = (TL_wallet.walletTransaction) hashMap.get((String) it.next());
-            if (wallettransaction3 != null && b(wallettransaction3) && c.A0(wallettransaction3, wallettransaction)) {
+            if (wallettransaction3 != null && b(wallettransaction3) && c.D0(wallettransaction3, wallettransaction)) {
                 return wallettransaction3;
             }
         }
@@ -118,7 +119,7 @@ public final class b {
             i++;
             String str3 = (String) obj;
             TL_wallet.walletTransaction wallettransaction3 = (TL_wallet.walletTransaction) hashMap2.get(str3);
-            if (TextUtils.equals(str3, wallettransaction.id) || (wallettransaction3 != null && (wallettransaction3 == wallettransaction2 || c.A0(wallettransaction3, wallettransaction)))) {
+            if (TextUtils.equals(str3, wallettransaction.id) || (wallettransaction3 != null && (wallettransaction3 == wallettransaction2 || c.D0(wallettransaction3, wallettransaction)))) {
                 hashSet.remove(str3);
                 hashMap.remove(str3);
             }
@@ -133,7 +134,7 @@ public final class b {
         int i;
         c cVar = this.n;
         try {
-            if (!c.b(jSONObject.getString("account"), cVar.y())) {
+            if (!c.b(jSONObject.getString("account"), cVar.A())) {
                 return null;
             }
             JSONObject jSONObject4 = jSONObject.getJSONObject("description");
@@ -145,7 +146,7 @@ public final class b {
             if (optJSONObject3 != null && !optJSONObject3.optBoolean("skipped") && (!optJSONObject3.optBoolean("success") || optJSONObject3.optInt("exit_code") != 0)) {
                 return null;
             }
-            String y = cVar.y();
+            String A = cVar.A();
             JSONObject optJSONObject4 = jSONObject.optJSONObject("in_msg");
             ArrayList arrayList = new ArrayList();
             JSONArray optJSONArray = jSONObject.optJSONArray("out_msgs");
@@ -160,7 +161,7 @@ public final class b {
                             z = true;
                         } else if (!optJSONObject5.isNull("value") && Long.parseLong(optJSONObject5.getString("value")) > 0) {
                             i = i2;
-                            if (!c.b(optJSONObject5.getString("destination"), y)) {
+                            if (!c.b(optJSONObject5.getString("destination"), A)) {
                                 arrayList.add(optJSONObject5);
                             }
                         }
@@ -172,7 +173,7 @@ public final class b {
             } else {
                 z = false;
             }
-            boolean z2 = (z || optJSONObject4 == null || optJSONObject4.isNull("source") || optJSONObject4.isNull("value") || !c.b(optJSONObject4.getString("destination"), y) || c.b(optJSONObject4.getString("source"), y) || optJSONObject4.optBoolean("bounced") || Long.parseLong(optJSONObject4.getString("value")) <= 0 || !arrayList.isEmpty()) ? false : true;
+            boolean z2 = (z || optJSONObject4 == null || optJSONObject4.isNull("source") || optJSONObject4.isNull("value") || !c.b(optJSONObject4.getString("destination"), A) || c.b(optJSONObject4.getString("source"), A) || optJSONObject4.optBoolean("bounced") || Long.parseLong(optJSONObject4.getString("value")) <= 0 || !arrayList.isEmpty()) ? false : true;
             boolean z3 = (z2 || z || optBoolean || arrayList.size() != 1) ? false : true;
             if (!z2 && !z3) {
                 return null;
@@ -182,7 +183,7 @@ public final class b {
             }
             JSONObject jSONObject5 = z2 ? optJSONObject4 : (JSONObject) arrayList.get(0);
             long parseLong = Long.parseLong(jSONObject5.getString("value"));
-            if (z2 && parseLong < ep7.s1(cVar.a).q4.z0.f()) {
+            if (z2 && parseLong < pk7.u1(cVar.a).n4.D0.f()) {
                 return null;
             }
             TL_wallet.walletTransaction wallettransaction = new TL_wallet.walletTransaction();
@@ -244,7 +245,7 @@ public final class b {
             }
             jSONObject3 = null;
             TL_wallet.walletTransactionPeerAddress wallettransactionpeeraddress = new TL_wallet.walletTransactionPeerAddress();
-            wallettransactionpeeraddress.address = jSONObject3 == null ? c.i0(string, false) : jSONObject3.optString("user_friendly", string);
+            wallettransactionpeeraddress.address = jSONObject3 == null ? c.l0(string, false) : jSONObject3.optString("user_friendly", string);
             wallettransactionpeeraddress.domain = (jSONObject3 == null || jSONObject3.isNull("domain")) ? null : jSONObject3.optString("domain", null);
             if (!c.b(wallettransactionpeeraddress.address, string)) {
                 return null;
@@ -252,7 +253,7 @@ public final class b {
             wallettransaction.peer = wallettransactionpeeraddress;
             return wallettransaction;
         } catch (Exception e) {
-            c.n("stream transaction parse failed", e);
+            c.p("stream transaction parse failed", e);
             return null;
         }
     }
@@ -275,46 +276,45 @@ public final class b {
         if (this.j) {
             return;
         }
-        TL_wallet.getTransactions gettransactions = new TL_wallet.getTransactions();
-        gettransactions.inbound = true;
-        gettransactions.outbound = true;
-        gettransactions.limit = 10;
-        gettransactions.offset = "";
+        TLMethod_wallet_getTransactions tLMethod_wallet_getTransactions = new TLMethod_wallet_getTransactions();
+        tLMethod_wallet_getTransactions.inbound = true;
+        tLMethod_wallet_getTransactions.outbound = true;
+        tLMethod_wallet_getTransactions.limit = 10;
+        tLMethod_wallet_getTransactions.offset = "";
         this.j = true;
-        this.k = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new tc((byte) 0), new qd5(this, gettransactions, (byte) 1));
+        this.k = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(tLMethod_wallet_getTransactions, new tc((byte) 0), new k95(this, tLMethod_wallet_getTransactions, (byte) 1));
     }
 
     public final void i() {
         if (this.l || this.i) {
             return;
         }
-        TL_wallet.getTransactions gettransactions = new TL_wallet.getTransactions();
-        gettransactions.inbound = true;
-        gettransactions.outbound = true;
-        gettransactions.limit = 10;
-        gettransactions.offset = this.h;
+        TLMethod_wallet_getTransactions tLMethod_wallet_getTransactions = new TLMethod_wallet_getTransactions();
+        tLMethod_wallet_getTransactions.inbound = true;
+        tLMethod_wallet_getTransactions.outbound = true;
+        tLMethod_wallet_getTransactions.limit = 10;
+        tLMethod_wallet_getTransactions.offset = this.h;
         this.l = true;
-        byte b = 0;
-        this.m = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(gettransactions, new tc(b), new qd5(this, gettransactions, b));
+        this.m = ConnectionsManager.getInstance(this.n.a).sendRequestTyped(tLMethod_wallet_getTransactions, new tc((byte) 0), new k95(this, tLMethod_wallet_getTransactions, (byte) 0));
     }
 
     public final void j() {
         c cVar = this.n;
-        v18.f(cVar.a).k(v18.f4, this, cVar);
+        xw7.f(cVar.a).k(xw7.i4, this, cVar);
     }
 
     public final void l() {
         int i;
         TL_wallet.WalletTransactionPeer walletTransactionPeer;
         String str;
-        dlc dlcVar = this.a;
-        HashMap hashMap = dlcVar.b;
-        HashSet hashSet = dlcVar.a;
+        ifc ifcVar = this.a;
+        HashMap hashMap = ifcVar.b;
+        HashSet hashSet = ifcVar.a;
         c cVar = this.n;
         ArrayList arrayList = cVar.p;
-        cVar.w0(arrayList);
+        cVar.z0(arrayList);
         ArrayList arrayList2 = this.b;
-        cVar.w0(arrayList2);
+        cVar.z0(arrayList2);
         int size = arrayList.size();
         while (true) {
             size--;
@@ -329,7 +329,7 @@ public final class b {
                     Object obj = arrayList2.get(i);
                     i++;
                     TL_wallet.walletTransaction wallettransaction2 = (TL_wallet.walletTransaction) obj;
-                    if ((!TextUtils.isEmpty(wallettransaction.id) && TextUtils.equals(wallettransaction.id, wallettransaction2.id)) || (wallettransaction.incoming == wallettransaction2.incoming && (c.q0(wallettransaction.tx_hash, wallettransaction2.tx_hash) || c.q0(wallettransaction.messageHash, wallettransaction2.messageHash)))) {
+                    if ((!TextUtils.isEmpty(wallettransaction.id) && TextUtils.equals(wallettransaction.id, wallettransaction2.id)) || (wallettransaction.incoming == wallettransaction2.incoming && (c.t0(wallettransaction.tx_hash, wallettransaction2.tx_hash) || c.t0(wallettransaction.messageHash, wallettransaction2.messageHash)))) {
                         if (TextUtils.isEmpty(wallettransaction2.gaslessMessageBodyHash)) {
                             wallettransaction2.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
                         }
@@ -337,9 +337,9 @@ public final class b {
                             wallettransaction2.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
                         }
                         arrayList.remove(size);
-                        td5 td5Var = (td5) cVar.u.remove(wallettransaction);
-                        if (td5Var != null) {
-                            td5Var.c();
+                        n95 n95Var = (n95) cVar.u.remove(wallettransaction);
+                        if (n95Var != null) {
+                            n95Var.c();
                         }
                     }
                 }
@@ -359,7 +359,7 @@ public final class b {
         arrayList3.clear();
         arrayList3.addAll(arrayList);
         arrayList3.addAll(arrayList2);
-        List.-EL.sort(arrayList3, new a43((byte) 25));
+        List.-EL.sort(arrayList3, new t23((byte) 25));
         hashSet.clear();
         hashMap.clear();
         int size3 = arrayList3.size();
@@ -372,6 +372,6 @@ public final class b {
             }
         }
         hashMap.clear();
-        dlcVar.b(4, new ArrayList(hashSet));
+        ifcVar.b(4, new ArrayList(hashSet));
     }
 }

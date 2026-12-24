@@ -1,39 +1,17 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.View;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class gw7 extends ag9 {
+    public static final gw7 c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gw7 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hw7 b;
-
-    public /* synthetic */ gw7(hw7 hw7Var, byte b) {
-        this.a = b;
-        this.b = hw7Var;
+    static {
+        gw7 gw7Var = new gw7();
+        c = gw7Var;
+        gw7Var.setStackTrace(ag9.b);
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        hw7 hw7Var = this.b;
-        switch (b) {
-            case 0:
-                hw7Var.d.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hw7Var.n = floatValue;
-                View view = hw7Var.b;
-                view.setAlpha(1.0f - floatValue);
-                view.setScaleX(1.0f - hw7Var.n);
-                view.setScaleY(1.0f - hw7Var.n);
-                hw7Var.c.setColorFilter(new PorterDuffColorFilter(lq2.f(hw7Var.n, -1, -2960428), PorterDuff.Mode.SRC_IN));
-                hw7Var.a.invalidate();
-                break;
-        }
+    public static gw7 a() {
+        return ag9.a ? new gw7() : c;
     }
 }

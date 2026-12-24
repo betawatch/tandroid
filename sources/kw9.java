@@ -1,87 +1,122 @@
 // default package
 
 import android.text.Editable;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class kw9 implements x32 {
-    public final /* synthetic */ d42 a;
-    public final /* synthetic */ tw9 b;
+public final class kw9 implements vq9 {
+    public final /* synthetic */ tw9 a;
+    public final /* synthetic */ qw9 b;
 
-    public kw9(tw9 tw9Var, d42 d42Var) {
-        this.b = tw9Var;
-        this.a = d42Var;
+    public kw9(qw9 qw9Var, tw9 tw9Var) {
+        this.b = qw9Var;
+        this.a = tw9Var;
     }
 
-    @Override // x32
-    public final boolean F() {
+    @Override // vq9
+    public final boolean E0(wq9 wq9Var) {
         return false;
     }
 
-    @Override // x32
-    public final void G0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        d42 d42Var = this.a;
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = d42Var.s1;
-        tw9 tw9Var = this.b;
-        if (i == 7 || i == 8) {
-            HashMap<Object, Object> selectedPhotos = chatAttachAlertPhotoLayout.getSelectedPhotos();
-            ArrayList<Object> selectedPhotosOrder = chatAttachAlertPhotoLayout.getSelectedPhotosOrder();
-            ky9 ky9Var = tw9Var.T;
-            mm0 mm0Var = ky9Var.n4;
-            ky9Var.n4 = null;
-            int i4 = 0;
-            while (true) {
-                if (i4 >= selectedPhotosOrder.size()) {
-                    break;
-                }
-                Object obj = selectedPhotos.get(selectedPhotosOrder.get(i4));
-                if (obj instanceof p07) {
-                    ky9 ky9Var2 = tw9Var.T;
-                    if (mm0Var != null) {
-                        ky9Var2.W1(mm0Var, (p07) obj);
-                    } else {
-                        ky9Var2.h2((p07) obj);
-                    }
-                } else {
-                    i4++;
-                }
-            }
+    @Override // vq9
+    public final void H1(Editable editable) {
+        TL_iv.pageTableCell pagetablecell = this.a.b;
+        if (pagetablecell != null) {
+            pvb.d(pagetablecell, editable);
         }
-        tw9Var.T.n4 = null;
-        d42Var.V(true);
+        qw9 qw9Var = this.b;
+        qw9Var.w.requestLayout();
+        ps9 ps9Var = qw9Var.F;
+        if (ps9Var == null || qw9Var.a == null) {
+            return;
+        }
+        ps9Var.a();
     }
 
-    @Override // x32
-    public final boolean J0() {
+    @Override // vq9
+    public final void J(final wq9 wq9Var, final int i, final int i2) {
+        ps9 ps9Var;
+        final qyb textSelectionHelper;
+        final int l;
+        qw9 qw9Var = this.b;
+        if (qw9Var.H || i == i2 || (ps9Var = qw9Var.F) == null || (textSelectionHelper = ps9Var.a.getTextSelectionHelper()) == null) {
+            return;
+        }
+        if (!(textSelectionHelper.w() && textSelectionHelper.W == qw9Var) && (l = qw9Var.l(this.a.b)) >= 0) {
+            qw9Var.post(new Runnable() { // from class: jw9
+                @Override // java.lang.Runnable
+                public final void run() {
+                    qw9 qw9Var2 = kw9.this.b;
+                    wq9 wq9Var2 = wq9Var;
+                    int length = wq9Var2.length();
+                    int i3 = i2;
+                    if (length < i3 || wq9Var2.getSelectionStart() == wq9Var2.getSelectionEnd() || !textSelectionHelper.i0(qw9Var2, l, i, i3)) {
+                        return;
+                    }
+                    qw9Var2.H = true;
+                    wq9Var2.setSelection(i3);
+                    qw9Var2.H = false;
+                }
+            });
+        }
+    }
+
+    @Override // vq9
+    public final boolean S(wq9 wq9Var) {
         return false;
     }
 
-    @Override // x32
-    public final void u(o1 o1Var) {
-        v18.f(this.b.getCurrentAccount()).d(o1Var);
+    @Override // vq9
+    public final boolean b2(boolean z) {
+        return this.b.u(this.a, z);
     }
 
-    @Override // x32
-    public final void n0() {
+    @Override // vq9
+    public final void d(wq9 wq9Var) {
+        ps9 ps9Var = this.b.F;
+        if (ps9Var != null) {
+            ht9 ht9Var = ps9Var.a;
+            ht9Var.q4(wq9Var);
+            ht9Var.p3.x(wq9Var, true);
+        }
     }
 
-    @Override // x32
-    public final void s0() {
+    @Override // vq9
+    public final void i1(CharSequence charSequence) {
+        ps9 ps9Var = this.b.F;
+        if (ps9Var == null || charSequence == null || charSequence.length() <= 0) {
+            return;
+        }
+        ps9Var.a.C4(charSequence.toString());
     }
 
-    @Override // x32
-    public final void C0(TLRPC.User user) {
+    @Override // vq9
+    public final boolean m() {
+        qw9 qw9Var = this.b;
+        ps9 ps9Var = qw9Var.F;
+        if (ps9Var == null || qw9Var.a == null) {
+            return false;
+        }
+        return ps9Var.a.d5();
     }
 
-    @Override // x32
-    public final void w0(Object obj) {
+    @Override // vq9
+    public final void y(int i, int i2) {
+        wr9 wr9Var;
+        qw9 qw9Var = this.b;
+        ps9 ps9Var = qw9Var.F;
+        if (ps9Var == null || qw9Var.a == null || (wr9Var = ps9Var.a.R3) == null) {
+            return;
+        }
+        wr9Var.f(i, i2);
     }
 
-    @Override // x32
-    public final void x0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    @Override // vq9
+    public final void F0() {
+    }
+
+    @Override // vq9
+    public final void T1(wq9 wq9Var) {
     }
 }

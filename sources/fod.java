@@ -1,74 +1,37 @@
 // default package
 
-import android.view.View;
-import android.view.Window;
-import android.view.WindowInsetsController;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class fod extends opf {
-    public final WindowInsetsController a;
-    public final Window b;
+public final class fod extends c4 {
+    public static final Parcelable.Creator<fod> CREATOR = new psd(16);
+    public final String a;
 
-    public fod(Window window, kf8 kf8Var) {
-        this.a = window.getInsetsController();
-        this.b = window;
+    public fod(String str) {
+        this.a = str;
     }
 
-    @Override // opf
-    public final void a() {
-        this.a.hide(519);
-    }
-
-    @Override // opf
-    public boolean b() {
-        this.a.setSystemBarsAppearance(0, 0);
-        return (this.a.getSystemBarsAppearance() & 16) != 0;
-    }
-
-    @Override // opf
-    public boolean c() {
-        this.a.setSystemBarsAppearance(0, 0);
-        return (this.a.getSystemBarsAppearance() & 8) != 0;
-    }
-
-    @Override // opf
-    public final void d() {
-        i(16);
-        this.a.setSystemBarsAppearance(0, 16);
-    }
-
-    @Override // opf
-    public final void e(boolean z) {
-        if (z) {
-            h(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(8, 8);
-        } else {
-            i(TLObject.FLAG_13);
-            this.a.setSystemBarsAppearance(0, 8);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof fod) {
+            return af1.d(this.a, ((fod) obj).a);
+        }
+        return false;
     }
 
-    @Override // opf
-    public void f() {
-        this.b.getDecorView().setTag(356039078, 2);
-        i(2048);
-        h(TLObject.FLAG_12);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override // opf
-    public final void g() {
-        this.a.show(519);
-    }
-
-    public final void h(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
-    }
-
-    public final void i(int i) {
-        View decorView = this.b.getDecorView();
-        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.s(parcel, r);
     }
 }

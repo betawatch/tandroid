@@ -1,111 +1,231 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.AbstractMap;
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum zif implements aae {
-    b(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(5),
-    c(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(101),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(v18.m1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(v18.n1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(v18.o1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(v18.p1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.q1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(v18.r1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(v18.s1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.t1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(v18.u1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(v18.v1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.w1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(v18.x1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.y1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(v18.z1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.A1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(v18.e3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.f3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.h3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(v18.i3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.j3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(v18.k3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.X4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(v18.Y4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.Z4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(v18.a5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(v18.b5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(400),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(406),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(407),
-    d(9999);
+public final class zif extends lma {
+    public final /* synthetic */ byte b = 0;
+    public final AbstractMap c;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    zif(int i) {
-        this.a = i;
+    public zif(x0g x0gVar, ur2 ur2Var) {
+        super((byte) 1);
+        ur2Var.getClass();
+        this.c = ur2Var;
     }
 
-    @Override // aae
-    public final int zza() {
-        return this.a;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        switch (this.b) {
+            case 0:
+                ((e3) this.c).clear();
+                break;
+            default:
+                Iterator it = iterator();
+                while (true) {
+                    iqf iqfVar = (iqf) it;
+                    if (!iqfVar.hasNext()) {
+                        break;
+                    } else {
+                        iqfVar.next();
+                        iqfVar.remove();
+                    }
+                }
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                try {
+                    return ((ur2) ((e3) abstractMap).d).entrySet().contains(obj);
+                } catch (ClassCastException | NullPointerException unused) {
+                    return false;
+                }
+            default:
+                return ((ur2) abstractMap).containsKey(obj);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        switch (this.b) {
+            case 1:
+                return ((ur2) this.c).keySet().containsAll(collection);
+            default:
+                return super.containsAll(collection);
+        }
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        switch (this.b) {
+            case 1:
+                return this == obj || ((ur2) this.c).keySet().equals(obj);
+            default:
+                return super.equals(obj);
+        }
+    }
+
+    @Override // java.util.AbstractSet, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        switch (this.b) {
+            case 1:
+                return ((ur2) this.c).keySet().hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return ((e3) abstractMap).isEmpty();
+            default:
+                return ((ur2) abstractMap).isEmpty();
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return new d3((e3) abstractMap, (byte) 0);
+            default:
+                return new iqf(this, ((ur2) abstractMap).entrySet().iterator());
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Object obj2;
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                if (contains(obj)) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    entry.getClass();
+                    Object key = entry.getKey();
+                    ur2 ur2Var = ((x0g) ((e3) abstractMap).e).c;
+                    ur2Var.getClass();
+                    try {
+                        obj2 = ur2Var.remove(key);
+                    } catch (ClassCastException | NullPointerException unused) {
+                        obj2 = null;
+                    }
+                    Collection collection = (Collection) obj2;
+                    if (collection != null) {
+                        collection.size();
+                        collection.clear();
+                    }
+                    break;
+                }
+                break;
+            default:
+                Collection collection2 = (Collection) ((ur2) abstractMap).remove(obj);
+                if (collection2 != null) {
+                    int size = collection2.size();
+                    collection2.clear();
+                    if (size > 0) {
+                        break;
+                    }
+                }
+                break;
+        }
+        return true;
+    }
+
+    @Override // lma, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        switch (this.b) {
+            case 0:
+                try {
+                    if (collection != null) {
+                        return xjf.a(this, collection);
+                    }
+                    throw null;
+                } catch (UnsupportedOperationException unused) {
+                    Iterator it = collection.iterator();
+                    boolean z = false;
+                    while (it.hasNext()) {
+                        z |= remove(it.next());
+                    }
+                    return z;
+                }
+            default:
+                return super.removeAll(collection);
+        }
+    }
+
+    @Override // lma, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        int ceil;
+        switch (this.b) {
+            case 0:
+                try {
+                    if (collection != null) {
+                        return super.retainAll(collection);
+                    }
+                    throw null;
+                } catch (UnsupportedOperationException unused) {
+                    int size = collection.size();
+                    if (size >= 3) {
+                        ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    } else {
+                        if (size < 0) {
+                            vi6.i(nu9.k(size, "expectedSize cannot be negative but was: "));
+                            return false;
+                        }
+                        ceil = size + 1;
+                    }
+                    HashSet hashSet = new HashSet(ceil);
+                    for (Object obj : collection) {
+                        if (contains(obj) && (obj instanceof Map.Entry)) {
+                            hashSet.add(((Map.Entry) obj).getKey());
+                        }
+                    }
+                    x0g x0gVar = (x0g) ((e3) this.c).e;
+                    zif zifVar = x0gVar.a;
+                    if (zifVar == null) {
+                        zifVar = new zif(x0gVar, x0gVar.c);
+                        x0gVar.a = zifVar;
+                    }
+                    return zifVar.retainAll(hashSet);
+                }
+            default:
+                return super.retainAll(collection);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.b;
+        AbstractMap abstractMap = this.c;
+        switch (b) {
+            case 0:
+                return ((ur2) ((e3) abstractMap).d).size();
+            default:
+                return ((ur2) abstractMap).size();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zif(e3 e3Var) {
+        super((byte) 1);
+        this.c = e3Var;
     }
 }

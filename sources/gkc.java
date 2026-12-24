@@ -1,27 +1,36 @@
 // default package
 
-import android.os.Build;
-import android.os.Trace;
-import android.util.Log;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gkc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lkc b;
+    public final /* synthetic */ byte[] c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class gkc {
-    public static final /* synthetic */ int a = 0;
+    public /* synthetic */ gkc(lkc lkcVar, byte[] bArr, byte b) {
+        this.a = b;
+        this.b = lkcVar;
+        this.c = bArr;
+    }
 
-    static {
-        if (Build.VERSION.SDK_INT < 29) {
-            try {
-                Trace.class.getField("TRACE_TAG_APP").getLong(null);
-                Class cls = Long.TYPE;
-                Trace.class.getMethod("isTagEnabled", cls);
-                Class cls2 = Integer.TYPE;
-                Trace.class.getMethod("asyncTraceBegin", cls, String.class, cls2);
-                Trace.class.getMethod("asyncTraceEnd", cls, String.class, cls2);
-                Trace.class.getMethod("traceCounter", cls, String.class, cls2);
-            } catch (Exception e) {
-                Log.i("TraceCompat", "Unable to initialize via reflection.", e);
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte[] bArr = this.c;
+        lkc lkcVar = this.b;
+        switch (b) {
+            case 0:
+                lkcVar.m0(bArr);
+                break;
+            default:
+                lkcVar.x0();
+                lkcVar.V = bArr;
+                lkcVar.getMessagesController().y4(0L, "VALIDATE_PASSWORD");
+                lkc lkcVar2 = new lkc(9, lkcVar.U);
+                lkcVar2.K = lkcVar.K;
+                lkcVar2.J = lkcVar.J;
+                lkcVar.presentFragment(lkcVar2, true);
+                break;
         }
     }
 }

@@ -1,16 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class i64 extends zw1 {
-    @Override // zw1, org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        ot1 ot1Var;
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || (ot1Var = this.d0) == null) {
-            return;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class i64 {
+    public final m64 a;
+    public final byte[] b;
+
+    public i64(m64 m64Var, byte[] bArr) {
+        if (m64Var == null) {
+            hed.f("encoding is null");
+            throw null;
         }
-        ot1Var.j2();
-        this.d0.postDelayed(new b24(this, (byte) 5), 100L);
+        if (bArr == null) {
+            hed.f("bytes is null");
+            throw null;
+        }
+        this.a = m64Var;
+        this.b = bArr;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof i64)) {
+            return false;
+        }
+        i64 i64Var = (i64) obj;
+        if (this.a.equals(i64Var.a)) {
+            return Arrays.equals(this.b, i64Var.b);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+    }
+
+    public final String toString() {
+        return "EncodedPayload{encoding=" + this.a + ", bytes=[...]}";
     }
 }

@@ -1,61 +1,72 @@
 // default package
 
-import android.view.View;
+import android.text.TextUtils;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pi2 implements mr7, wd, qm9, rm9 {
+public final /* synthetic */ class pi2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mj2 b;
+    public final /* synthetic */ wi2 b;
 
-    public /* synthetic */ pi2(mj2 mj2Var, byte b) {
+    public /* synthetic */ pi2(wi2 wi2Var, byte b) {
         this.a = b;
-        this.b = mj2Var;
+        this.b = wi2Var;
     }
 
-    @Override // qm9
-    public final boolean J(View view) {
-        return false;
-    }
-
-    @Override // rm9
-    public final boolean d(int i, View view) {
-        mj2 mj2Var = this.b;
-        if (mj2Var.getParentActivity() != null) {
-            gn9 adapter = mj2Var.c.getAdapter();
-            ij2 ij2Var = mj2Var.a;
-            if (adapter == ij2Var) {
-                return mj2Var.p0(ij2Var.E(i), false, view);
-            }
-        }
-        return false;
-    }
-
-    @Override // qm9
-    public final void f(float f, float f2, int i, View view) {
-        this.b.A0(i, view);
-    }
-
-    @Override // wd
-    public final void p(ee eeVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        mj2 mj2Var = this.b;
+        wi2 wi2Var = this.b;
         switch (b) {
+            case 0:
+                wi2Var.K.manage_stories = !r1.manage_stories;
+                wi2Var.c.g3.O(true);
+                wi2Var.a0(true);
+                break;
             case 1:
-                mj2Var.G0();
+                TL_account.TL_businessBotRights tL_businessBotRights = wi2Var.K;
+                tL_businessBotRights.transfer_stars = true;
+                tL_businessBotRights.transfer_and_upgrade_gifts = true;
+                tL_businessBotRights.change_gift_settings = true;
+                tL_businessBotRights.sell_gifts = true;
+                tL_businessBotRights.view_gifts = true;
+                wi2Var.c.g3.O(true);
+                wi2Var.a0(true);
+                break;
+            case 2:
+                TL_account.TL_businessBotRights tL_businessBotRights2 = wi2Var.K;
+                tL_businessBotRights2.edit_username = true;
+                tL_businessBotRights2.edit_profile_photo = true;
+                tL_businessBotRights2.edit_bio = true;
+                tL_businessBotRights2.edit_name = true;
+                wi2Var.c.g3.O(true);
+                wi2Var.a0(true);
+                break;
+            case 3:
+                wi2Var.c.g3.O(true);
+                wi2Var.a0(true);
                 break;
             default:
-                mj2Var.finishFragment();
+                String obj = wi2Var.f.getText().toString();
+                String str = wi2Var.E;
+                if (str == null || !TextUtils.equals(str, obj)) {
+                    wi2Var.y = false;
+                    if (!TextUtils.isEmpty(obj)) {
+                        m6a m6aVar = wi2Var.d;
+                        wi2Var.E = obj;
+                        int i = wi2Var.F;
+                        wi2Var.F = i + 1;
+                        m6aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                        break;
+                    } else {
+                        wi2Var.E = null;
+                        wi2Var.d.b();
+                        wi2Var.c.g3.O(true);
+                        break;
+                    }
+                }
                 break;
         }
-    }
-
-    @Override // mr7
-    public final void run(long j) {
-        this.b.B0(j);
-    }
-
-    @Override // qm9
-    public final void y(View view, float f, float f2) {
     }
 }

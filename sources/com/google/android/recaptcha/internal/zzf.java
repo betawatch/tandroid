@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-final class zzf extends gyb implements l05 {
+final class zzf extends lsb implements ow4 {
     int zza;
     final /* synthetic */ long zzb;
     final /* synthetic */ zzg zzc;
@@ -10,23 +10,23 @@ final class zzf extends gyb implements l05 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzf(long j, zzg zzgVar, String str, v03 v03Var) {
-        super(2, v03Var);
+    public zzf(long j, zzg zzgVar, String str, nz2 nz2Var) {
+        super(2, nz2Var);
         this.zzb = j;
         this.zzc = zzgVar;
         this.zzd = str;
     }
 
-    @Override // jh0
-    public final v03 create(Object obj, v03 v03Var) {
-        zzf zzfVar = new zzf(this.zzb, this.zzc, this.zzd, v03Var);
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        zzf zzfVar = new zzf(this.zzb, this.zzc, this.zzd, nz2Var);
         zzfVar.zze = obj;
         return zzfVar;
     }
 
-    @Override // l05
+    @Override // ow4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzf) create((zzgr) obj, (v03) obj2)).invokeSuspend(fsc.a);
+        return ((zzf) create((zzgr) obj, (nz2) obj2)).invokeSuspend(emc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x002f, code lost:
@@ -37,33 +37,33 @@ final class zzf extends gyb implements l05 {
     
         return r6;
      */
-    @Override // jh0
+    @Override // yg0
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
         Object a;
         int i = this.zza;
-        r13 r13Var = r13.a;
+        j03 j03Var = j03.a;
         try {
             if (i == 0) {
-                wjf.b(obj);
+                icf.b(obj);
                 zzgr zzgrVar = (zzgr) this.zze;
                 long j = this.zzb;
                 zze zzeVar = new zze(zzgrVar, this.zzc, this.zzd, null);
                 this.zza = 1;
-                a = jnf.a(j, zzeVar, this);
+                a = yef.a(j, zzeVar, this);
             } else {
                 if (i != 1) {
                     zzcg zzcgVar = (zzcg) this.zze;
-                    wjf.b(obj);
+                    icf.b(obj);
                     throw zzcgVar;
                 }
-                wjf.b(obj);
+                icf.b(obj);
                 a = obj;
             }
-            Object obj2 = ((du9) a).a;
-            wjf.b(obj2);
+            Object obj2 = ((bp9) a).a;
+            icf.b(obj2);
             return (zzxx) obj2;
         } catch (Exception e) {
             zzcg zza = zzh.zza(e, new zzcg(zzce.zzb, zzcd.zzaa, e.getMessage(), null, 8, null));
@@ -72,7 +72,7 @@ final class zzf extends gyb implements l05 {
             long j2 = this.zzb;
             this.zze = zza;
             this.zza = 2;
-            if (zzgVar.zze(str, j2, e, this) != r13Var) {
+            if (zzgVar.zze(str, j2, e, this) != j03Var) {
                 throw zza;
             }
         }

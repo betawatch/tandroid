@@ -5,7 +5,7 @@ import com.google.android.recaptcha.internal.zzpw;
 import java.io.IOException;
 import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class zzpw<MessageType extends zzpw<MessageType, BuilderType>, BuilderType extends zzpv<MessageType, BuilderType>> implements zzts {
     protected int zza = 0;
@@ -30,7 +30,7 @@ public abstract class zzpw<MessageType extends zzpw<MessageType, BuilderType>, B
             zzqsVar.zzC();
             return new zzqk(bArr);
         } catch (IOException e) {
-            nhc.k(ny6.m("Serializing ", getClass().getName(), " to a ByteString threw an IOException (should never happen)."), e);
+            gic.h(ho4.x("Serializing ", getClass().getName(), " to a ByteString threw an IOException (should never happen)."), e);
             return null;
         }
     }
@@ -45,7 +45,7 @@ public abstract class zzpw<MessageType extends zzpw<MessageType, BuilderType>, B
             zzqsVar.zzC();
             return bArr;
         } catch (IOException e) {
-            nhc.k(ny6.m("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e);
+            gic.h(ho4.x("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e);
             return null;
         }
     }

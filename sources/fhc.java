@@ -1,36 +1,27 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class fhc implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ khc c;
+public final /* synthetic */ class fhc implements g66, f66 {
+    public final /* synthetic */ aic a;
+    public final /* synthetic */ fc7 b;
+    public final /* synthetic */ b31 c;
+    public final /* synthetic */ ir2 d;
 
-    public fhc(khc khcVar, long j, int i) {
-        this.c = khcVar;
-        this.a = j;
-        this.b = i;
+    public /* synthetic */ fhc(aic aicVar, fc7 fc7Var, b31 b31Var, ir2 ir2Var) {
+        this.a = aicVar;
+        this.b = fc7Var;
+        this.c = b31Var;
+        this.d = ir2Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        if (tL_error == null) {
-            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-            khc khcVar = this.c;
-            ep7 messagesController = khcVar.getMessagesController();
-            int i = tL_messages_affectedHistory.pts;
-            int i2 = tL_messages_affectedHistory.pts_count;
-            long j = this.a;
-            messagesController.W3(i, i2, j);
-            int i3 = tL_messages_affectedHistory.offset;
-            if (i3 > 0) {
-                khcVar.c(this.b, i3, j);
-            }
-        }
+    @Override // g66
+    public final void a(String str) {
+        bm.g3(new y7b(this.a, this.b, str, this.c, this.d, (byte) 11));
+    }
+
+    @Override // f66
+    public final void l(Exception exc) {
+        bm.g3(new x3b((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 18));
     }
 }

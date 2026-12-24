@@ -1,154 +1,126 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
+import android.content.res.ColorStateList;
 import android.graphics.Paint;
-import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class xqc extends ujb {
-    public final int a = ztc.w0;
-    public boolean b = false;
-    public final float[] c = new float[3];
-    public final float[] d = {0.0f, 150.0f, 300.0f};
-    public final float[] e = {0.0f, 0.0f, 0.0f};
-    public long f = 0;
-    public boolean g = false;
-    public final DecelerateInterpolator h = new DecelerateInterpolator();
-    public boolean i;
-    public final Paint j;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class xqc extends arc {
+    public kq d;
+    public float e;
+    public kq f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public Paint.Cap l;
+    public Paint.Join m;
+    public float n;
 
-    public xqc(boolean z) {
-        if (z) {
-            this.j = new Paint(1);
-        }
+    @Override // zqc
+    public final boolean a() {
+        return this.f.o() || this.d.o();
     }
 
-    @Override // ujb
-    public final void b(int i) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColor(i);
-        }
-    }
-
-    @Override // ujb
-    public final void c(boolean z) {
-        this.b = z;
-    }
-
-    @Override // ujb
-    public final void d() {
-        this.f = System.currentTimeMillis();
-        this.g = true;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int M;
-        int i;
-        int i2 = getBounds().left;
-        if (this.b) {
-            M = cm.M(8.5f);
-            i = getBounds().top;
-        } else {
-            M = cm.M(9.3f);
-            i = getBounds().top;
-        }
-        int i3 = M + i;
-        Paint paint = this.j;
-        if (paint == null) {
-            paint = j6c.a2;
-            paint.setAlpha(v18.d4);
-        }
-        float M2 = cm.M(3.0f) + i2;
-        float f = i3;
-        float[] fArr = this.c;
-        canvas.drawCircle(M2, f, fArr[0] * cm.p, paint);
-        canvas.drawCircle(cm.M(9.0f) + i2, f, fArr[1] * cm.p, paint);
-        canvas.drawCircle(cm.M(15.0f) + i2, f, fArr[2] * cm.p, paint);
-        f();
-    }
-
-    @Override // ujb
-    public final void e() {
-        for (int i = 0; i < 3; i++) {
-            this.e[i] = 0.0f;
-            this.c[i] = 1.33f;
-        }
-        float[] fArr = this.d;
-        fArr[0] = 0.0f;
-        fArr[1] = 150.0f;
-        fArr[2] = 300.0f;
-        this.g = false;
-    }
-
-    public final void f() {
-        if (this.g) {
-            if (v18.f(this.a).g() && !this.i) {
-                cm.g3(new noc(this, (byte) 1), 100L);
-                return;
-            }
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.f;
-            this.f = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            for (int i = 0; i < 3; i++) {
-                float[] fArr = this.e;
-                float f = fArr[i] + j;
-                fArr[i] = f;
-                float[] fArr2 = this.d;
-                float f2 = f - fArr2[i];
-                float[] fArr3 = this.c;
-                if (f2 > 0.0f) {
-                    DecelerateInterpolator decelerateInterpolator = this.h;
-                    if (f2 <= 320.0f) {
-                        fArr3[i] = decelerateInterpolator.getInterpolation(f2 / 320.0f) + 1.33f;
-                    } else if (f2 <= 640.0f) {
-                        fArr3[i] = (1.0f - decelerateInterpolator.getInterpolation((f2 - 320.0f) / 320.0f)) + 1.33f;
-                    } else if (f2 >= 800.0f) {
-                        fArr[i] = 0.0f;
-                        fArr2[i] = 0.0f;
-                        fArr3[i] = 1.33f;
-                    } else {
-                        fArr3[i] = 1.33f;
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0027  */
+    @Override // zqc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(int[] iArr) {
+        boolean z;
+        kq kqVar;
+        kq kqVar2 = this.f;
+        boolean z2 = true;
+        if (kqVar2.o()) {
+            ColorStateList colorStateList = (ColorStateList) kqVar2.d;
+            int colorForState = colorStateList.getColorForState(iArr, colorStateList.getDefaultColor());
+            if (colorForState != kqVar2.b) {
+                kqVar2.b = colorForState;
+                z = true;
+                kqVar = this.d;
+                if (kqVar.o()) {
+                    ColorStateList colorStateList2 = (ColorStateList) kqVar.d;
+                    int colorForState2 = colorStateList2.getColorForState(iArr, colorStateList2.getDefaultColor());
+                    if (colorForState2 != kqVar.b) {
+                        kqVar.b = colorForState2;
+                        return z | z2;
                     }
-                } else {
-                    fArr3[i] = 1.33f;
                 }
+                z2 = false;
+                return z | z2;
             }
-            a();
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return cm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return cm.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Paint paint = this.j;
-        if (paint != null) {
-            paint.setColorFilter(colorFilter);
+        z = false;
+        kqVar = this.d;
+        if (kqVar.o()) {
         }
+        z2 = false;
+        return z | z2;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
+    public float getFillAlpha() {
+        return this.h;
+    }
+
+    public int getFillColor() {
+        return this.f.b;
+    }
+
+    public float getStrokeAlpha() {
+        return this.g;
+    }
+
+    public int getStrokeColor() {
+        return this.d.b;
+    }
+
+    public float getStrokeWidth() {
+        return this.e;
+    }
+
+    public float getTrimPathEnd() {
+        return this.j;
+    }
+
+    public float getTrimPathOffset() {
+        return this.k;
+    }
+
+    public float getTrimPathStart() {
+        return this.i;
+    }
+
+    public void setFillAlpha(float f) {
+        this.h = f;
+    }
+
+    public void setFillColor(int i) {
+        this.f.b = i;
+    }
+
+    public void setStrokeAlpha(float f) {
+        this.g = f;
+    }
+
+    public void setStrokeColor(int i) {
+        this.d.b = i;
+    }
+
+    public void setStrokeWidth(float f) {
+        this.e = f;
+    }
+
+    public void setTrimPathEnd(float f) {
+        this.j = f;
+    }
+
+    public void setTrimPathOffset(float f) {
+        this.k = f;
+    }
+
+    public void setTrimPathStart(float f) {
+        this.i = f;
     }
 }

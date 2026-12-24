@@ -1,13 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface sj6 {
-    void E0(int i, int i2);
+import android.content.Context;
+import java.util.ArrayList;
 
-    void K0(int i, int i2);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class sj6 extends dk6 {
+    public boolean e0;
+    public final /* synthetic */ ck6 f0;
 
-    void O(int i, int i2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sj6(ck6 ck6Var, Context context, int i, long j, k0c k0cVar, boolean z, boolean z2) {
+        super(context, i, j, false, k0cVar, false, z, z2);
+        this.f0 = ck6Var;
+        this.e0 = true;
+    }
 
-    void x(int i, int i2);
+    @Override // dk6
+    public final void J() {
+        this.f0.C0(null);
+    }
+
+    @Override // dk6
+    public final void N(ArrayList arrayList) {
+        int i;
+        ck6 ck6Var = this.f0;
+        fc7 fc7Var = ck6Var.J0;
+        if (fc7Var != null && fc7Var.M3()) {
+            if (arrayList != null) {
+                i = 0;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    xj6 xj6Var = (xj6) arrayList.get(i2);
+                    if (xj6Var != null && !moc.D(xj6Var.c)) {
+                        i++;
+                    }
+                }
+            } else {
+                i = 0;
+            }
+            if (this.e0 && i == 1) {
+                ck6Var.q0 = ((xj6) arrayList.get(0)).a;
+            }
+            this.e0 = false;
+            ck6Var.W.setVisibility(i != 1 ? 8 : 0);
+        }
+        super.N(arrayList);
+    }
 }

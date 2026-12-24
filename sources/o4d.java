@@ -1,47 +1,206 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.ViewTreeObserver;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.Scroller;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class o4d implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ q4d c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class o4d extends qi9 {
+    public za a;
+    public za c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public float g;
+    public float h;
+    public final /* synthetic */ s4d j;
+    public final z62 b = new z62(this);
+    public final hsc i = new hsc(this, (byte) 26);
 
-    public o4d(q4d q4dVar, float f, float f2) {
-        this.c = q4dVar;
-        this.a = f;
-        this.b = f2;
+    public o4d(s4d s4dVar) {
+        this.j = s4dVar;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        q4d q4dVar = this.c;
-        if (q4dVar.T) {
-            q4dVar.Q = false;
-            q4dVar.requestLayout();
-            return false;
+    public static int d(cc6 cc6Var, int i) {
+        View m = cc6Var.m(i);
+        return m != null ? new int[]{0, ni9.y(m) - cc6Var.E()}[1] : i < cc6Var.K0() ? -1073741824 : 1073741823;
+    }
+
+    @Override // qi9
+    public final boolean a(int i, int i2) {
+        int minFlingVelocity;
+        int i3;
+        boolean z = this.f;
+        if (z) {
+            if (z) {
+                this.d = true;
+            }
+            ni9 layoutManager = this.a.getLayoutManager();
+            if (layoutManager != null && this.a.getAdapter() != null && ((Math.abs(i2) > (minFlingVelocity = this.a.getMinFlingVelocity()) || Math.abs(i) > minFlingVelocity) && (layoutManager instanceof cc6))) {
+                kza kzaVar = new kza(this, this.a.getContext());
+                if (this.c != null && this.f && Math.abs(i2) >= bm.M(600.0f)) {
+                    s4d s4dVar = this.j;
+                    if (s4dVar.u0()) {
+                        int i4 = i2 > 0 ? 1 : -1;
+                        pmc s0 = s4dVar.s0();
+                        if (this.c.canScrollVertically(i4) && (i4 >= 0 || s0 == null || !s0.canScrollVertically(-1))) {
+                            int[] h = h(layoutManager);
+                            if (i4 > 0) {
+                                int length = h.length;
+                                for (int i5 = 0; i5 < length; i5++) {
+                                    i3 = h[i5];
+                                    if (d((cc6) layoutManager, i3) > bm.M(2.0f)) {
+                                        break;
+                                    }
+                                }
+                            } else {
+                                for (int length2 = h.length - 1; length2 >= 0; length2--) {
+                                    if (d((cc6) layoutManager, h[length2]) < (-bm.M(2.0f))) {
+                                        i3 = h[length2];
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                i3 = -1;
+                if (i3 != -1) {
+                    kzaVar.a = i3;
+                    layoutManager.v0(kzaVar);
+                    return true;
+                }
+            }
         }
-        ValueAnimator valueAnimator = q4dVar.h0;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(q4dVar.N, 0.0f);
-        q4dVar.h0 = ofFloat;
-        ofFloat.addUpdateListener(q4dVar.i0);
-        q4dVar.h0.setDuration(300L);
-        q4dVar.h0.start();
-        float measuredWidth = this.a - ((q4dVar.getMeasuredWidth() - (q4dVar.getMeasuredWidth() * 0.23f)) / 2.0f);
-        float measuredHeight = this.b - ((q4dVar.getMeasuredHeight() - (q4dVar.getMeasuredHeight() * 0.23f)) / 2.0f);
-        q4dVar.getViewTreeObserver().removeOnPreDrawListener(this);
-        q4dVar.setTranslationX(measuredWidth);
-        q4dVar.setTranslationY(measuredHeight);
-        q4dVar.setScaleX(0.23f);
-        q4dVar.setScaleY(0.23f);
-        q4dVar.animate().setListener(null).cancel();
-        q4dVar.animate().setListener(new ckb(this, (byte) 27)).scaleX(1.0f).scaleY(1.0f).translationX(0.0f).translationY(0.0f).alpha(1.0f).setDuration(300L).setStartDelay(0L).setInterpolator(i83.f).start();
         return false;
+    }
+
+    public final void b(za zaVar) {
+        za zaVar2 = this.c;
+        if (zaVar2 != null) {
+            zaVar2.removeCallbacks(this.i);
+        }
+        this.c = zaVar;
+        za zaVar3 = this.a;
+        if (zaVar3 != zaVar) {
+            z62 z62Var = this.b;
+            if (zaVar3 != null) {
+                zaVar3.w0(z62Var);
+                this.a.setOnFlingListener(null);
+            }
+            this.a = zaVar;
+            if (zaVar != null) {
+                if (zaVar.getOnFlingListener() != null) {
+                    cub.b("An instance of OnFlingListener already set.");
+                    return;
+                }
+                this.a.l(z62Var);
+                this.a.setOnFlingListener(this);
+                new Scroller(this.a.getContext(), new DecelerateInterpolator());
+                g();
+            }
+        }
+    }
+
+    public final void c() {
+        this.e = false;
+        this.f = false;
+        this.d = false;
+        za zaVar = this.c;
+        if (zaVar != null) {
+            zaVar.removeCallbacks(this.i);
+        }
+    }
+
+    public final View e(ni9 ni9Var) {
+        za zaVar;
+        s4d s4dVar;
+        pmc s0;
+        int abs;
+        View view = null;
+        if (!this.e && (zaVar = this.c) != null && zaVar.getScrollState() == 0 && (((s0 = (s4dVar = this.j).s0()) == null || s0.getScrollState() == 0) && this.d)) {
+            this.d = false;
+            if (s4dVar.u0()) {
+                int[] h = h(ni9Var);
+                int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                for (int i2 : h) {
+                    View m = ni9Var.m(i2);
+                    if (m != null && (abs = Math.abs(new int[]{0, ni9.y(m) - ni9Var.E()}[1])) < i) {
+                        view = m;
+                        i = abs;
+                    }
+                }
+            }
+        }
+        return view;
+    }
+
+    public final void f(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            c();
+            this.e = true;
+            this.g = motionEvent.getX();
+            this.h = motionEvent.getY();
+            return;
+        }
+        if (actionMasked == 3) {
+            c();
+            return;
+        }
+        if (actionMasked == 2 || actionMasked == 1) {
+            float abs = Math.abs(motionEvent.getX() - this.g);
+            float abs2 = Math.abs(motionEvent.getY() - this.h);
+            boolean z = abs2 > ((float) ViewConfiguration.get(this.c.getContext()).getScaledTouchSlop()) && abs2 > abs * 1.5f;
+            this.f = z;
+            if (!z) {
+                this.d = false;
+            }
+            if (actionMasked == 1) {
+                this.e = false;
+            }
+        }
+    }
+
+    public final void g() {
+        ni9 layoutManager;
+        View e;
+        za zaVar = this.a;
+        if (zaVar == null || (layoutManager = zaVar.getLayoutManager()) == null || (e = e(layoutManager)) == null) {
+            return;
+        }
+        int[] iArr = {0, ni9.y(e) - layoutManager.E()};
+        int i = iArr[0];
+        if (i == 0 && iArr[1] == 0) {
+            return;
+        }
+        this.a.C0(i, iArr[1], null);
+    }
+
+    public final int[] h(ni9 ni9Var) {
+        za zaVar;
+        int A = ni9Var.A() - 1;
+        s4d s4dVar = this.j;
+        int i = -1;
+        if (s4dVar.d0 && s4dVar.c0 != null && (zaVar = this.c) != null && zaVar.g3 != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 < this.c.g3.E.size()) {
+                    ykc G = this.c.g3.G(i2);
+                    if (G != null && G.c == s4dVar.c0) {
+                        i = i2;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    break;
+                }
+            }
+        }
+        return (i <= 0 || i >= A) ? new int[]{0, A} : new int[]{0, i, A};
     }
 }

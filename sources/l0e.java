@@ -1,26 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class l0e {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public static String a(int i, byte[] bArr) {
-        int length = bArr.length;
-        char[] cArr = new char[(length << 1) + (i > 0 ? length / i : 0)];
-        int i2 = 0;
-        for (int i3 = 0; i3 < length; i3++) {
-            if (i > 0 && i3 % i == 0 && i2 > 0) {
-                cArr[i2] = '-';
-                i2++;
-            }
-            int i4 = i2 + 1;
-            byte b = bArr[i3];
-            char[] cArr2 = a;
-            cArr[i2] = cArr2[(b & 240) >>> 4];
-            i2 += 2;
-            cArr[i4] = cArr2[b & 15];
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class l0e extends c4 {
+    public static final Parcelable.Creator<l0e> CREATOR = new nzd(24);
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final qud e;
+    public final String f;
+    public final Bundle h;
+
+    public l0e(String str, String str2, String str3, String str4, qud qudVar, String str5, Bundle bundle) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = qudVar;
+        this.f = str5;
+        if (bundle != null) {
+            this.h = bundle;
+        } else {
+            bundle = Bundle.EMPTY;
+            this.h = bundle;
         }
-        return new String(cArr);
+        ClassLoader classLoader = l0e.class.getClassLoader();
+        if (classLoader != null) {
+            bundle.setClassLoader(classLoader);
+        } else {
+            StringBuilder sb = new StringBuilder(29);
+            sb.append((CharSequence) "expected a non-null reference", 0, 29);
+            throw new is2(sb.toString());
+        }
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ActionImpl { { actionType: '");
+        sb.append(this.a);
+        sb.append("' } { objectName: '");
+        sb.append(this.b);
+        sb.append("' } { objectUrl: '");
+        sb.append(this.c);
+        sb.append("' } ");
+        String str = this.d;
+        if (str != null) {
+            vu8.A("{ objectSameAs: '", str, "' } ", sb);
+        }
+        qud qudVar = this.e;
+        if (qudVar != null) {
+            sb.append("{ metadata: '");
+            sb.append(qudVar.toString());
+            sb.append("' } ");
+        }
+        String str2 = this.f;
+        if (str2 != null) {
+            vu8.A("{ actionStatus: '", str2, "' } ", sb);
+        }
+        Bundle bundle = this.h;
+        if (!bundle.isEmpty()) {
+            sb.append("{ ");
+            sb.append(bundle);
+            sb.append(" } ");
+        }
+        sb.append("}");
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 1, this.a);
+        ucf.l(parcel, 2, this.b);
+        ucf.l(parcel, 3, this.c);
+        ucf.l(parcel, 4, this.d);
+        ucf.k(parcel, 5, this.e, i);
+        ucf.l(parcel, 6, this.f);
+        ucf.b(parcel, 7, this.h);
+        ucf.s(parcel, r);
     }
 }

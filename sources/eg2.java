@@ -1,50 +1,57 @@
 // default package
 
-import android.text.TextPaint;
-import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class eg2 extends hb2 {
-    @Override // hb2, ib2, hn1
-    public ImageReceiver getAvatarImage() {
-        return null;
+public final /* synthetic */ class eg2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg2 b;
+
+    public /* synthetic */ eg2(vg2 vg2Var, byte b) {
+        this.a = b;
+        this.b = vg2Var;
     }
 
-    @Override // hb2, ib2, hn1, tv5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // hb2, ib2, hn1
-    public mg7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // hn1
-    public ed2 getItemType() {
-        return ed2.I;
-    }
-
-    @Override // hb2, ib2, hn1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // hb2, ib2, hn1, tv5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // hn1
-    public TextPaint getTextLayoutPaint() {
-        int i;
-        ug7 messageObject = getMessageObject();
-        return (this.i0 && messageObject != null && ((i = messageObject.D) == 34 || i == 35)) ? (TextPaint) T("paintChatActionText3") : super.getTextLayoutPaint();
-    }
-
-    @Override // hb2
-    public final y61 l0() {
-        return new r58(this, getCurrentAccount(), getResourcesProvider());
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vg2 vg2Var = this.b;
+        switch (b) {
+            case 0:
+                vg2Var.m1.f();
+                break;
+            case 1:
+                vg2Var.A0(true);
+                break;
+            case 2:
+                zv1 zv1Var = vg2Var.q1;
+                e e0 = pdb.e0(zv1Var.getMessagesController().M0(Long.valueOf(-zv1Var.a())), true);
+                kh0 kh0Var = new kh0();
+                kh0Var.a = true;
+                e0.setResourceProvider(zv1Var.getResourceProvider());
+                kh0Var.c = new vc((byte) 23);
+                kh0Var.d = new eg2(vg2Var, (byte) 3);
+                kh0Var.b = new eg2(vg2Var, (byte) 4);
+                kh0Var.e = true;
+                vg2Var.M1 = e0;
+                zv1Var.showAsSheet(e0, kh0Var);
+                break;
+            case 3:
+                vg2Var.E0();
+                break;
+            case 4:
+                vg2Var.M1 = null;
+                break;
+            case 5:
+                vg2Var.E0();
+                break;
+            case 6:
+                vg2Var.M1 = null;
+                break;
+            default:
+                vg2Var.J1.c(vg2Var.v1);
+                break;
+        }
     }
 }

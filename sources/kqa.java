@@ -1,37 +1,32 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.SessionsActivity;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class kqa extends jz0 {
-    public TLRPC.TL_authorization k1;
-    public SessionsActivity l1;
-    public ei9 m1;
+public final /* synthetic */ class kqa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mqa b;
 
-    @Override // jz0, android.app.Dialog
-    public final void show() {
-        super.show();
-        this.m1.d();
+    public /* synthetic */ kqa(mqa mqaVar, byte b) {
+        this.a = b;
+        this.b = mqaVar;
     }
 
-    public final void x0(String str) {
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-        alertDialog$Builder.e(new CharSequence[]{on6.M0(2131751726, null)}, new ji((Object) this, (Object) str, (byte) 11));
-        alertDialog$Builder.o();
-    }
-
-    public final void y0() {
-        TL_account.changeAuthorizationSettings changeauthorizationsettings = new TL_account.changeAuthorizationSettings();
-        TLRPC.TL_authorization tL_authorization = this.k1;
-        changeauthorizationsettings.encrypted_requests_disabled = tL_authorization.encrypted_requests_disabled;
-        changeauthorizationsettings.call_requests_disabled = tL_authorization.call_requests_disabled;
-        changeauthorizationsettings.flags = 3;
-        changeauthorizationsettings.hash = tL_authorization.hash;
-        ConnectionsManager.getInstance(this.a).sendRequest(changeauthorizationsettings, new hi2((byte) 0));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        mqa mqaVar = this.b;
+        switch (b) {
+            case 0:
+                mqaVar.post(new kqa(mqaVar, b2));
+                break;
+            default:
+                mqaVar.c0.N0 = true;
+                mqaVar.I.clear();
+                mqaVar.J.clear();
+                mqaVar.K.clear();
+                mqaVar.invalidate();
+                break;
+        }
     }
 }

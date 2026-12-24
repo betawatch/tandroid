@@ -1,110 +1,755 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.nio.charset.CharsetEncoder;
-import java.nio.charset.StandardCharsets;
-import java.nio.charset.UnsupportedCharsetException;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.TextureView;
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.CookieManager;
+import android.webkit.WebChromeClient;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import j$.util.Objects;
+import org.telegram.messenger.BringAppForegroundService;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ly3 {
-    public static final ArrayList c = new ArrayList();
-    public final CharsetEncoder[] a;
-    public final int b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ly3 extends ry0 {
+    public static ly3 N1;
+    public final String A1;
+    public int B1;
+    public boolean C1;
+    public boolean D1;
+    public boolean E1;
+    public int F1;
+    public final int G1;
+    public final gy3 H1;
+    public zo8 I1;
+    public View J1;
+    public int K1;
+    public int L1;
+    public final zd3 M1;
+    public final hy3 h1;
+    public final tcd i1;
+    public View j1;
+    public final FrameLayout k1;
+    public WebChromeClient.CustomViewCallback l1;
+    public final View m1;
+    public final RadialProgressView n1;
+    public final Activity o1;
+    public final LinearLayout p1;
+    public final TextView q1;
+    public final kd r1;
+    public final ImageView s1;
+    public boolean t1;
+    public final int[] u1;
+    public fy3 v1;
+    public final int w1;
+    public final int x1;
+    public final String y1;
+    public final boolean z1;
 
-    static {
-        String[] strArr = {"IBM437", "ISO-8859-2", "ISO-8859-3", "ISO-8859-4", "ISO-8859-5", "ISO-8859-6", "ISO-8859-7", "ISO-8859-8", "ISO-8859-9", "ISO-8859-10", "ISO-8859-11", "ISO-8859-13", "ISO-8859-14", "ISO-8859-15", "ISO-8859-16", "windows-1250", "windows-1251", "windows-1252", "windows-1256", "Shift_JIS"};
-        for (int i = 0; i < 20; i++) {
-            String str = strArr[i];
-            if (((rm1) rm1.d.get(str)) != null) {
-                try {
-                    c.add(Charset.forName(str).newEncoder());
-                } catch (UnsupportedCharsetException unused) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ly3(Activity activity, String str, String str2, String str3, String str4, int i, int i2, int i3) {
+        super(activity, false);
+        float f;
+        byte b;
+        byte b2 = 0;
+        final byte b3 = 2;
+        this.u1 = new int[2];
+        this.B1 = -2;
+        this.H1 = new gy3(this);
+        this.M1 = new zd3(this);
+        byte b4 = 1;
+        this.U = true;
+        this.t0 = false;
+        this.u0 = false;
+        this.G1 = i3;
+        if (vu8.B(activity)) {
+            this.o1 = activity;
+        }
+        this.A1 = str4;
+        boolean z = str2 != null && str2.length() > 0;
+        this.z1 = z;
+        this.y1 = str3;
+        this.w1 = i;
+        this.x1 = i2;
+        if (i == 0 || i2 == 0) {
+            Point point = bm.q;
+            this.w1 = point.x;
+            this.x1 = point.y / 2;
+        }
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.k1 = frameLayout;
+        frameLayout.setKeepScreenOn(true);
+        frameLayout.setBackgroundColor(-16777216);
+        frameLayout.setFitsSystemWindows(true);
+        frameLayout.setOnTouchListener(new s52((byte) 5));
+        this.c.addView(frameLayout, n6f.c(-1.0f, -1));
+        frameLayout.setVisibility(4);
+        kd kdVar = new kd((byte) 17, (Context) activity, (Object) this);
+        this.r1 = kdVar;
+        kdVar.setOnTouchListener(new s52((byte) 6));
+        this.N = kdVar;
+        hy3 hy3Var = new hy3(this, activity, activity, b2);
+        this.h1 = hy3Var;
+        hy3Var.getSettings().setJavaScriptEnabled(true);
+        hy3Var.getSettings().setDomStorageEnabled(true);
+        hy3Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        hy3Var.getSettings().setMixedContentMode(0);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(hy3Var, true);
+        hy3Var.setWebChromeClient(new ov(this, b4));
+        hy3Var.setWebViewClient(new pv(this, b4));
+        kdVar.addView(hy3Var, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 84));
+        tcd tcdVar = new tcd(activity, true, new iy3(this));
+        this.i1 = tcdVar;
+        tcdVar.setVisibility(4);
+        kdVar.addView(tcdVar, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 74));
+        View view = new View(activity);
+        this.m1 = view;
+        view.setBackgroundColor(-16777216);
+        view.setVisibility(4);
+        kdVar.addView(view, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (z ? 22 : 0) + 84));
+        RadialProgressView radialProgressView = new RadialProgressView(activity, null);
+        this.n1 = radialProgressView;
+        radialProgressView.setVisibility(4);
+        kdVar.addView(radialProgressView, n6f.d(-2, -2.0f, 17, 0.0f, 0.0f, 0.0f, ((z ? 22 : 0) + 84) / 2));
+        if (z) {
+            TextView textView = new TextView(activity);
+            f = 18.0f;
+            textView.setTextSize(1, 16.0f);
+            r1c.X(textView, p0c.d5, null);
+            textView.setText(str2);
+            textView.setSingleLine(true);
+            textView.setTypeface(bm.o());
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            textView.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
+            kdVar.addView(textView, n6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 77.0f));
+        } else {
+            f = 18.0f;
+        }
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 14.0f);
+        r1c.X(textView2, p0c.j5, null);
+        textView2.setText(str);
+        textView2.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView2.setEllipsize(truncateAt);
+        textView2.setPadding(bm.M(f), 0, bm.M(f), 0);
+        kdVar.addView(textView2, n6f.d(-1, -2.0f, 83, 0.0f, 0.0f, 0.0f, 57.0f));
+        View view2 = new View(activity);
+        r1c.h(p0c.E5, null, view2);
+        kdVar.addView(view2, new FrameLayout.LayoutParams(-1, 1, 83));
+        ((FrameLayout.LayoutParams) view2.getLayoutParams()).bottomMargin = bm.M(48.0f);
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        r1c.h(p0c.b5, null, frameLayout2);
+        kdVar.addView(frameLayout2, n6f.e(-1, 48, 83));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(0);
+        linearLayout.setWeightSum(1.0f);
+        frameLayout2.addView(linearLayout, n6f.e(-2, -1, 53));
+        TextView textView3 = new TextView(activity);
+        textView3.setTextSize(1, 14.0f);
+        int i4 = p0c.i5;
+        r1c.X(textView3, i4, null);
+        textView3.setGravity(17);
+        textView3.setSingleLine(true);
+        textView3.setEllipsize(truncateAt);
+        int i5 = p0c.C5;
+        tx9 d0 = p0c.d0(p0c.v0(null, i5, false), 0, -1);
+        n1c M = r1c.M(i5);
+        textView3.setBackground(d0);
+        r1c.j(textView3, d0, null, M, null);
+        textView3.setPadding(bm.M(f), 0, bm.M(f), 0);
+        textView3.setText(wi6.M0(2131751997, null).toUpperCase());
+        textView3.setTypeface(bm.o());
+        frameLayout2.addView(textView3, n6f.r(-2, -1, 51));
+        final byte b5 = 0;
+        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: ey3
+            public final /* synthetic */ ly3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b6 = b5;
+                ly3 ly3Var = this.b;
+                switch (b6) {
+                    case 0:
+                        ly3Var.dismiss();
+                        break;
+                    case 1:
+                        hy3 hy3Var2 = ly3Var.h1;
+                        zo8 a = xe3.c().a();
+                        if (a == null) {
+                            if (ly3Var.n1.getVisibility() != 0) {
+                                ly3Var.F0(hy3Var2, ly3Var.w1, ly3Var.x1);
+                                if (ly3Var.t1) {
+                                    hy3Var2.evaluateJavascript("hideControls();", null);
+                                }
+                                ly3Var.b.setTranslationY(0.0f);
+                                ly3Var.E();
+                                break;
+                            }
+                        } else {
+                            a.b();
+                            Objects.requireNonNull(view3);
+                            bm.h3(new gd(view3, (byte) 2), 300L);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        try {
+                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", ly3Var.y1));
+                        } catch (Exception e) {
+                            zf4.g(e, true);
+                        }
+                        Activity activity2 = ly3Var.o1;
+                        if (activity2 instanceof LaunchActivity) {
+                            ((LaunchActivity) activity2).I0(new xu3((byte) 5));
+                        }
+                        ly3Var.dismiss();
+                        break;
+                    default:
+                        s11.u(ly3Var.o1, ly3Var.y1);
+                        ly3Var.dismiss();
+                        break;
                 }
+            }
+        });
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        this.p1 = linearLayout2;
+        linearLayout2.setVisibility(4);
+        frameLayout2.addView(linearLayout2, n6f.e(-2, -1, 17));
+        ImageView imageView = new ImageView(activity);
+        this.s1 = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.ic_goinline);
+        imageView.setContentDescription(wi6.M0(2131754803, null));
+        imageView.setEnabled(false);
+        imageView.setAlpha(0.5f);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        r1c.s(imageView, i4, null, mode);
+        tx9 d02 = p0c.d0(p0c.v0(null, i5, false), 0, -1);
+        n1c M2 = r1c.M(i5);
+        imageView.setBackground(d02);
+        r1c.j(imageView, d02, null, M2, null);
+        linearLayout2.addView(imageView, n6f.d(48, 48.0f, 51, 0.0f, 0.0f, 4.0f, 0.0f));
+        final byte b6 = 1;
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: ey3
+            public final /* synthetic */ ly3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b62 = b6;
+                ly3 ly3Var = this.b;
+                switch (b62) {
+                    case 0:
+                        ly3Var.dismiss();
+                        break;
+                    case 1:
+                        hy3 hy3Var2 = ly3Var.h1;
+                        zo8 a = xe3.c().a();
+                        if (a == null) {
+                            if (ly3Var.n1.getVisibility() != 0) {
+                                ly3Var.F0(hy3Var2, ly3Var.w1, ly3Var.x1);
+                                if (ly3Var.t1) {
+                                    hy3Var2.evaluateJavascript("hideControls();", null);
+                                }
+                                ly3Var.b.setTranslationY(0.0f);
+                                ly3Var.E();
+                                break;
+                            }
+                        } else {
+                            a.b();
+                            Objects.requireNonNull(view3);
+                            bm.h3(new gd(view3, (byte) 2), 300L);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        try {
+                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", ly3Var.y1));
+                        } catch (Exception e) {
+                            zf4.g(e, true);
+                        }
+                        Activity activity2 = ly3Var.o1;
+                        if (activity2 instanceof LaunchActivity) {
+                            ((LaunchActivity) activity2).I0(new xu3((byte) 5));
+                        }
+                        ly3Var.dismiss();
+                        break;
+                    default:
+                        s11.u(ly3Var.o1, ly3Var.y1);
+                        ly3Var.dismiss();
+                        break;
+                }
+            }
+        });
+        View.OnClickListener onClickListener = new View.OnClickListener(this) { // from class: ey3
+            public final /* synthetic */ ly3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b62 = b3;
+                ly3 ly3Var = this.b;
+                switch (b62) {
+                    case 0:
+                        ly3Var.dismiss();
+                        break;
+                    case 1:
+                        hy3 hy3Var2 = ly3Var.h1;
+                        zo8 a = xe3.c().a();
+                        if (a == null) {
+                            if (ly3Var.n1.getVisibility() != 0) {
+                                ly3Var.F0(hy3Var2, ly3Var.w1, ly3Var.x1);
+                                if (ly3Var.t1) {
+                                    hy3Var2.evaluateJavascript("hideControls();", null);
+                                }
+                                ly3Var.b.setTranslationY(0.0f);
+                                ly3Var.E();
+                                break;
+                            }
+                        } else {
+                            a.b();
+                            Objects.requireNonNull(view3);
+                            bm.h3(new gd(view3, (byte) 2), 300L);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        try {
+                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", ly3Var.y1));
+                        } catch (Exception e) {
+                            zf4.g(e, true);
+                        }
+                        Activity activity2 = ly3Var.o1;
+                        if (activity2 instanceof LaunchActivity) {
+                            ((LaunchActivity) activity2).I0(new xu3((byte) 5));
+                        }
+                        ly3Var.dismiss();
+                        break;
+                    default:
+                        s11.u(ly3Var.o1, ly3Var.y1);
+                        ly3Var.dismiss();
+                        break;
+                }
+            }
+        };
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageResource(R.drawable.msg_copy);
+        imageView2.setContentDescription(wi6.M0(2131751718, null));
+        r1c.s(imageView2, i4, null, mode);
+        tx9 d03 = p0c.d0(p0c.v0(null, i5, false), 0, -1);
+        n1c M3 = r1c.M(i5);
+        imageView2.setBackground(d03);
+        r1c.j(imageView2, d03, null, M3, null);
+        linearLayout2.addView(imageView2, n6f.e(48, 48, 51));
+        imageView2.setOnClickListener(onClickListener);
+        TextView textView4 = new TextView(activity);
+        this.q1 = textView4;
+        textView4.setTextSize(1, 14.0f);
+        r1c.X(textView4, i4, null);
+        textView4.setGravity(17);
+        textView4.setSingleLine(true);
+        textView4.setEllipsize(truncateAt);
+        tx9 d04 = p0c.d0(p0c.v0(null, i5, false), 0, -1);
+        n1c M4 = r1c.M(i5);
+        textView4.setBackground(d04);
+        r1c.j(textView4, d04, null, M4, null);
+        textView4.setPadding(bm.M(f), 0, bm.M(f), 0);
+        textView4.setText(wi6.M0(2131751723, null).toUpperCase());
+        textView4.setTypeface(bm.o());
+        linearLayout.addView(textView4, n6f.e(-2, -1, 51));
+        textView4.setOnClickListener(onClickListener);
+        TextView textView5 = new TextView(activity);
+        textView5.setTextSize(1, 14.0f);
+        r1c.X(textView5, i4, null);
+        textView5.setGravity(17);
+        textView5.setSingleLine(true);
+        textView5.setEllipsize(truncateAt);
+        tx9 d05 = p0c.d0(p0c.v0(null, i5, false), 0, -1);
+        n1c M5 = r1c.M(i5);
+        textView5.setBackground(d05);
+        r1c.j(textView5, d05, null, M5, null);
+        textView5.setPadding(bm.M(f), 0, bm.M(f), 0);
+        textView5.setText(wi6.M0(2131747391, null).toUpperCase());
+        textView5.setTypeface(bm.o());
+        linearLayout.addView(textView5, n6f.e(-2, -1, 51));
+        final byte b7 = 3;
+        textView5.setOnClickListener(new View.OnClickListener(this) { // from class: ey3
+            public final /* synthetic */ ly3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view3) {
+                byte b62 = b7;
+                ly3 ly3Var = this.b;
+                switch (b62) {
+                    case 0:
+                        ly3Var.dismiss();
+                        break;
+                    case 1:
+                        hy3 hy3Var2 = ly3Var.h1;
+                        zo8 a = xe3.c().a();
+                        if (a == null) {
+                            if (ly3Var.n1.getVisibility() != 0) {
+                                ly3Var.F0(hy3Var2, ly3Var.w1, ly3Var.x1);
+                                if (ly3Var.t1) {
+                                    hy3Var2.evaluateJavascript("hideControls();", null);
+                                }
+                                ly3Var.b.setTranslationY(0.0f);
+                                ly3Var.E();
+                                break;
+                            }
+                        } else {
+                            a.b();
+                            Objects.requireNonNull(view3);
+                            bm.h3(new gd(view3, (byte) 2), 300L);
+                            break;
+                        }
+                        break;
+                    case 2:
+                        try {
+                            ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", ly3Var.y1));
+                        } catch (Exception e) {
+                            zf4.g(e, true);
+                        }
+                        Activity activity2 = ly3Var.o1;
+                        if (activity2 instanceof LaunchActivity) {
+                            ((LaunchActivity) activity2).I0(new xu3((byte) 5));
+                        }
+                        ly3Var.dismiss();
+                        break;
+                    default:
+                        s11.u(ly3Var.o1, ly3Var.y1);
+                        ly3Var.dismiss();
+                        break;
+                }
+            }
+        });
+        boolean z2 = tcd.a(str4) || tcd.a(str3);
+        tcdVar.setVisibility(z2 ? 0 : 4);
+        if (z2) {
+            pcd pcdVar = tcdVar.g0;
+            pcdVar.setVisibility(4);
+            b = 0;
+            pcdVar.d(false, false);
+            tcdVar.j(true, false);
+        } else {
+            b = 0;
+        }
+        this.x0 = new jy3(this, z2);
+        this.v1 = new fy3(b, a.b, this);
+        String e = tcd.e(str4);
+        if (e != null || !z2) {
+            radialProgressView.setVisibility(b);
+            hy3Var.setVisibility(b);
+            linearLayout2.setVisibility(b);
+            if (e != null) {
+                view.setVisibility(b);
+            }
+            textView4.setVisibility(4);
+            hy3Var.setKeepScreenOn(true);
+            tcdVar.setVisibility(4);
+            tcdVar.getControlsView().setVisibility(4);
+            tcdVar.getTextureView().setVisibility(4);
+            if (tcdVar.getTextureImageView() != null) {
+                tcdVar.getTextureImageView().setVisibility(4);
+            }
+            if (e != null && "disabled".equals(pk7.u1(this.a).n4.X0.f)) {
+                imageView.setVisibility(8);
+            }
+        }
+        boolean canDetectOrientation = this.v1.canDetectOrientation();
+        fy3 fy3Var = this.v1;
+        if (canDetectOrientation) {
+            fy3Var.enable();
+        } else {
+            fy3Var.disable();
+            this.v1 = null;
+        }
+        N1 = this;
+    }
+
+    public static void E0(e eVar, fc7 fc7Var, kn8 kn8Var, String str, String str2, String str3, String str4, int i, int i2, int i3, boolean z) {
+        TLRPC.MessageMedia messageMedia;
+        ly3 ly3Var = N1;
+        if (ly3Var != null) {
+            ly3Var.A0();
+        }
+        if (((fc7Var == null || (messageMedia = fc7Var.k.media) == null || messageMedia.webpage == null) ? null : tcd.e(str4)) != null) {
+            PhotoViewer.s0().U1(null, eVar, null);
+            PhotoViewer.s0().n1(fc7Var, null, null, null, null, null, null, 0, kn8Var, null, 0L, 0L, 0L, true, null, Integer.valueOf(i3));
+        } else {
+            ly3 ly3Var2 = new ly3(eVar.getParentActivity(), str, str2, str3, str4, i, i2, i3);
+            ly3Var2.g0 = z;
+            ly3Var2.h = z;
+            ly3Var2.show();
+        }
+    }
+
+    @Override // ry0
+    public final boolean A() {
+        tcd tcdVar = this.i1;
+        return (tcdVar.getVisibility() == 0 && tcdVar.U) ? false : true;
+    }
+
+    public final void A0() {
+        hy3 hy3Var = this.h1;
+        if (hy3Var != null && hy3Var.getVisibility() == 0) {
+            this.r1.removeView(hy3Var);
+            hy3Var.stopLoading();
+            hy3Var.loadUrl("about:blank");
+            hy3Var.destroy();
+        }
+        zo8 zo8Var = this.I1;
+        if (zo8Var != null) {
+            this.I1 = null;
+            zo8Var.b();
+        }
+        tcd tcdVar = this.i1;
+        if (tcdVar != null) {
+            tcdVar.b();
+        }
+        N1 = null;
+        E();
+    }
+
+    @Override // ry0
+    public final boolean B() {
+        return this.k1.getVisibility() != 0;
+    }
+
+    public final void B0() {
+        ImageView imageView;
+        if (this.h1 == null || !D0()) {
+            return;
+        }
+        if (this.J1 != this.h1) {
+            tcd tcdVar = this.i1;
+            if (!tcdVar.V || (imageView = tcdVar.e0) == null) {
+                return;
+            }
+            imageView.callOnClick();
+            return;
+        }
+        if (a.x) {
+            try {
+                this.o1.startService(new Intent(a.b, (Class<?>) BringAppForegroundService.class));
+            } catch (Throwable th) {
+                zf4.g(th, true);
+            }
+        }
+        if (this.t1) {
+            this.h1.evaluateJavascript("showControls();", null);
+        }
+        ViewGroup viewGroup = (ViewGroup) this.h1.getParent();
+        if (viewGroup != null) {
+            viewGroup.removeView(this.h1);
+        }
+        this.r1.addView(this.h1, 0, n6f.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, (this.z1 ? 22 : 0) + 84));
+        this.d0 = true;
+        show();
+        z0();
+    }
+
+    public final yg9 C0(boolean z, float f) {
+        zo8 zo8Var;
+        tp4 tp4Var;
+        RectF rectF = new RectF();
+        if (z || (zo8Var = this.I1) == null || (tp4Var = zo8Var.e) == null) {
+            tp4.k(rectF, 1000, Math.round(1000.0f / f));
+        } else {
+            tp4Var.g(rectF);
+        }
+        yg9 yg9Var = new yg9();
+        yg9Var.a = rectF.left;
+        yg9Var.b = rectF.top;
+        yg9Var.c = rectF.width();
+        yg9Var.d = rectF.height();
+        return yg9Var;
+    }
+
+    public final boolean D0() {
+        zo8 zo8Var = this.I1;
+        return zo8Var != null && zo8Var.g();
+    }
+
+    @Override // ry0
+    public final void E() {
+        super.E();
+        fy3 fy3Var = this.v1;
+        if (fy3Var != null) {
+            fy3Var.disable();
+            this.v1 = null;
+        }
+    }
+
+    public final void F0(View view, int i, int i2) {
+        zo8 a = xe3.c().a();
+        if (a != null) {
+            a.b();
+        }
+        this.J1 = view;
+        this.K1 = i;
+        this.L1 = i2;
+        zo8 k = xe3.c().k(this.M1);
+        this.I1 = k;
+        k.i(this.o1, null, true);
+    }
+
+    public final void G0() {
+        tcd tcdVar = this.i1;
+        View aspectRatioView = tcdVar.getAspectRatioView();
+        int[] iArr = this.u1;
+        aspectRatioView.getLocationInWindow(iArr);
+        iArr[0] = iArr[0] - M();
+        if (!tcdVar.f() && !this.E1) {
+            TextureView textureView = tcdVar.getTextureView();
+            textureView.setTranslationX(iArr[0]);
+            textureView.setTranslationY(iArr[1]);
+            ImageView textureImageView = tcdVar.getTextureImageView();
+            if (textureImageView != null) {
+                textureImageView.setTranslationX(iArr[0]);
+                textureImageView.setTranslationY(iArr[1]);
+            }
+        }
+        View controlsView = tcdVar.getControlsView();
+        if (controlsView.getParent() == this.c) {
+            controlsView.setTranslationY(iArr[1]);
+        } else {
+            controlsView.setTranslationY(0.0f);
+        }
+    }
+
+    @Override // ry0
+    public final void W(Configuration configuration) {
+        tcd tcdVar = this.i1;
+        if (tcdVar.getVisibility() == 0 && tcdVar.x && !tcdVar.f()) {
+            int i = configuration.orientation;
+            boolean z = tcdVar.U;
+            if (i == 2) {
+                if (z || z) {
+                    return;
+                }
+                tcdVar.U = true;
+                tcdVar.m();
+                tcdVar.l(false);
+                return;
+            }
+            if (z && z) {
+                tcdVar.U = false;
+                tcdVar.m();
+                tcdVar.l(false);
             }
         }
     }
 
-    public ly3(String str, Charset charset) {
-        int i;
-        boolean z;
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(StandardCharsets.ISO_8859_1.newEncoder());
-        int i2 = 0;
-        boolean z2 = charset != null && charset.name().startsWith("UTF");
-        int i3 = 0;
-        while (true) {
-            i = -1;
-            if (i3 >= str.length()) {
-                break;
+    @Override // ry0
+    public final void X() {
+        int i = this.F1;
+        if (i != 0) {
+            int i2 = i - 1;
+            this.F1 = i2;
+            if (i2 != 0) {
+                this.c.invalidate();
+                return;
             }
-            int size = arrayList.size();
-            int i4 = 0;
-            while (i4 < size) {
-                Object obj = arrayList.get(i4);
-                i4++;
-                CharsetEncoder charsetEncoder = (CharsetEncoder) obj;
-                char charAt = str.charAt(i3);
-                if (charAt == 65535 || charsetEncoder.canEncode(charAt)) {
-                    z = true;
-                    break;
+            tcd tcdVar = this.i1;
+            TextureView textureView = tcdVar.d;
+            ImageView imageView = tcdVar.e;
+            if (imageView != null) {
+                try {
+                    int width = textureView.getWidth();
+                    int height = textureView.getHeight();
+                    Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                    Bitmap a = wd1.a(width, height);
+                    tcdVar.h = a;
+                    tcdVar.n.getBitmap(a);
+                } catch (Throwable th) {
+                    Bitmap bitmap = tcdVar.h;
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        tcdVar.h = null;
+                    }
+                    zf4.g(th, true);
                 }
-            }
-            z = false;
-            if (!z) {
-                ArrayList arrayList2 = c;
-                int size2 = arrayList2.size();
-                int i5 = 0;
-                while (true) {
-                    if (i5 >= size2) {
-                        break;
-                    }
-                    Object obj2 = arrayList2.get(i5);
-                    i5++;
-                    CharsetEncoder charsetEncoder2 = (CharsetEncoder) obj2;
-                    if (charsetEncoder2.canEncode(str.charAt(i3))) {
-                        arrayList.add(charsetEncoder2);
-                        z = true;
-                        break;
-                    }
-                }
-            }
-            if (!z) {
-                z2 = true;
-            }
-            i3++;
-        }
-        if (arrayList.size() != 1 || z2) {
-            this.a = new CharsetEncoder[arrayList.size() + 2];
-            int size3 = arrayList.size();
-            int i6 = 0;
-            int i7 = 0;
-            while (i7 < size3) {
-                Object obj3 = arrayList.get(i7);
-                i7++;
-                this.a[i6] = (CharsetEncoder) obj3;
-                i6++;
-            }
-            this.a[i6] = StandardCharsets.UTF_8.newEncoder();
-            this.a[i6 + 1] = StandardCharsets.UTF_16BE.newEncoder();
-        } else {
-            this.a = new CharsetEncoder[]{(CharsetEncoder) arrayList.get(0)};
-        }
-        if (charset != null) {
-            while (true) {
-                CharsetEncoder[] charsetEncoderArr = this.a;
-                if (i2 < charsetEncoderArr.length) {
-                    if (charsetEncoderArr[i2] != null && charset.name().equals(this.a[i2].charset().name())) {
-                        i = i2;
-                        break;
-                    }
-                    i2++;
+                if (tcdVar.h != null) {
+                    imageView.setVisibility(0);
+                    imageView.setImageBitmap(tcdVar.h);
                 } else {
-                    break;
+                    imageView.setImageDrawable(null);
                 }
             }
+            z0();
         }
-        this.b = i;
+    }
+
+    @Override // ry0
+    public final void a0(float f) {
+        G0();
+    }
+
+    @Override // ry0
+    public final boolean d0(View view) {
+        if (view != this.i1.getControlsView()) {
+            return false;
+        }
+        G0();
+        return false;
+    }
+
+    @Override // ry0
+    public final boolean e0(View view) {
+        tcd tcdVar = this.i1;
+        if (view == tcdVar.getControlsView()) {
+            ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+            layoutParams.width = tcdVar.getMeasuredWidth();
+            layoutParams.height = tcdVar.getAspectRatioView().getMeasuredHeight() + (tcdVar.U ? 0 : bm.M(10.0f));
+        }
+        return false;
+    }
+
+    public final void z0() {
+        zo8 zo8Var = this.I1;
+        if (zo8Var != null) {
+            this.I1 = null;
+            zo8Var.a(new hn0((byte) 10));
+            zo8Var.h();
+        }
     }
 }

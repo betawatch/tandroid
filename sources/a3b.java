@@ -1,27 +1,71 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class a3b {
-    public static final a3b a;
-    public static final a3b b;
-    public static final /* synthetic */ a3b[] c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class a3b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o6b b;
+    public final /* synthetic */ long c;
 
-    static {
-        a3b a3bVar = new a3b("ICON", 0);
-        a = a3bVar;
-        a3b a3bVar2 = new a3b("TEXT", 1);
-        b = a3bVar2;
-        c = new a3b[]{a3bVar, a3bVar2};
+    public /* synthetic */ a3b(o6b o6bVar, long j, byte b) {
+        this.a = b;
+        this.b = o6bVar;
+        this.c = j;
     }
 
-    public static a3b valueOf(String str) {
-        return (a3b) Enum.valueOf(a3b.class, str);
-    }
-
-    public static a3b[] values() {
-        return (a3b[]) c.clone();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        o6b o6bVar = this.b;
+        switch (b) {
+            case 0:
+                o6bVar.Y1(j);
+                break;
+            case 1:
+                o6bVar.Y1(j);
+                break;
+            case 2:
+                y2b y2bVar = o6bVar.v3;
+                o6bVar.D2(1, true, null);
+                if (j > 0) {
+                    bm.r(y2bVar);
+                    bm.g3(y2bVar);
+                    break;
+                }
+                break;
+            case 3:
+                o6bVar.Y1(j);
+                break;
+            case 4:
+                uab uabVar = new uab(o6bVar.getContext(), o6bVar.H0, this.c, 10, null, new qma(o6bVar, new boolean[]{false}, (byte) 25), 0L);
+                uabVar.setOnDismissListener(new h4b(o6bVar, (byte) 0));
+                uabVar.show();
+                break;
+            case 5:
+                o6bVar.Y1(j);
+                break;
+            case 6:
+                o6bVar.U1(j);
+                break;
+            case 7:
+                o6bVar.Y1(j);
+                break;
+            case 8:
+                o6bVar.U1(j);
+                break;
+            case 9:
+                o6bVar.Y1(j);
+                break;
+            case 10:
+                o6bVar.U1(j);
+                break;
+            case 11:
+                o6bVar.Y1(j);
+                break;
+            default:
+                o6bVar.U1(j);
+                break;
+        }
     }
 }

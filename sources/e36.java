@@ -1,36 +1,36 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class e36 {
-    public static final Charset a;
-    public static final byte[] b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e36 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j36 b;
+    public final /* synthetic */ TLRPC.TL_chatInviteJoinResultWebView c;
+    public final /* synthetic */ long d;
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new io2(bArr, 0, 0, false).e(0);
-        } catch (r36 e) {
-            throw new IllegalArgumentException(e);
-        }
+    public /* synthetic */ e36(j36 j36Var, TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView, long j, byte b) {
+        this.a = b;
+        this.b = j36Var;
+        this.c = tL_chatInviteJoinResultWebView;
+        this.d = j;
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView = this.c;
+        j36 j36Var = this.b;
+        switch (b) {
+            case 0:
+                pk7.u1(j36Var.a).m4(tL_chatInviteJoinResultWebView.users, false);
+                ir0.b(j36Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
+                break;
+            default:
+                pk7.u1(j36Var.a).m4(tL_chatInviteJoinResultWebView.users, false);
+                ir0.b(j36Var.a).c(this.d, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id, false);
+                break;
         }
-        ild.c(str);
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
     }
 }

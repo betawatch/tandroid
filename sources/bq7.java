@@ -1,0 +1,34 @@
+// default package
+
+import android.content.Context;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class bq7 extends sda {
+    public final /* synthetic */ byte n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bq7(Context context, k0c k0cVar, byte b) {
+        super(context, k0cVar);
+        this.n = b;
+    }
+
+    @Override // sda
+    public final int getHeaderHeight() {
+        switch (this.n) {
+            case 0:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return bm.M(54.0f);
+    }
+}

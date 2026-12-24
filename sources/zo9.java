@@ -1,25 +1,37 @@
 // default package
 
-import android.os.Bundle;
-import android.util.Log;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class zo9 {
-    public final /* synthetic */ ap9 a;
+public abstract class zo9 extends yg0 implements yw4 {
+    public final byte a;
 
-    public zo9(ap9 ap9Var) {
-        this.a = ap9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zo9(int i, nz2 nz2Var) {
+        super(nz2Var);
+        if (nz2Var == null || nz2Var.getContext() == t54.a) {
+            this.a = i;
+        } else {
+            vi6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
+            throw null;
+        }
     }
 
-    public static void a(String str, Bundle bundle) {
-        Log.d("MediaRouteProviderProxy", "Error: " + str + ", data: " + bundle);
+    @Override // yw4
+    public final int getArity() {
+        return this.a;
     }
 
-    public final void b(Bundle bundle) {
-        String string = bundle.getString("groupableTitle");
-        ap9 ap9Var = this.a;
-        ap9Var.g = string;
-        ap9Var.h = bundle.getString("transferableTitle");
+    @Override // nz2
+    public final a03 getContext() {
+        return t54.a;
+    }
+
+    @Override // yg0
+    public final String toString() {
+        if (getCompletion() != null) {
+            return super.toString();
+        }
+        pj9.a.getClass();
+        return qj9.a(this);
     }
 }

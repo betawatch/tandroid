@@ -1,101 +1,145 @@
 // default package
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Iterator;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class isa extends lsa {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ g06 c;
-    public final /* synthetic */ g06 d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class isa implements v5a {
+    public final /* synthetic */ kua a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ isa(g06 g06Var, g06 g06Var2, byte b) {
-        super((byte) 1);
-        this.b = b;
-        this.c = g06Var;
-        this.d = g06Var2;
+    public isa(kua kuaVar) {
+        this.a = kuaVar;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.b;
-        g06 g06Var = this.d;
-        g06 g06Var2 = this.c;
-        switch (b) {
-            case 0:
-                if (g06Var2.contains(obj) && g06Var.contains(obj)) {
-                    break;
-                }
-                break;
-            default:
-                if (g06Var2.contains(obj) && !((e4b) g06Var).d.equals(obj)) {
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean containsAll(Collection collection) {
-        switch (this.b) {
-            case 0:
-                return this.c.containsAll(collection) && this.d.containsAll(collection);
-            default:
-                return super.containsAll(collection);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean isEmpty() {
-        byte b = this.b;
-        g06 g06Var = this.c;
-        g06 g06Var2 = this.d;
-        switch (b) {
-            case 0:
-                return Collections.disjoint(g06Var2, g06Var);
-            default:
-                return ((e4b) g06Var2).containsAll(g06Var);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        switch (this.b) {
-            case 0:
-                return new g66(this);
-            default:
-                return new g66(this, (byte) 0);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.b;
-        g06 g06Var = this.d;
-        g06 g06Var2 = this.c;
-        int i = 0;
-        switch (b) {
-            case 0:
-                Iterator it = g06Var2.iterator();
-                while (it.hasNext()) {
-                    if (g06Var.contains(it.next())) {
-                        i++;
+    @Override // v5a
+    public final boolean H0(int i, View view) {
+        TLRPC.UserFull userFull;
+        TLRPC.ProfileTab profileTab;
+        kua kuaVar = this.a;
+        e eVar = kuaVar.h1;
+        if (eVar != null) {
+            boolean p0 = kuaVar.p0();
+            if (kua.Z(i, p0) != null) {
+                if (p0) {
+                    if (bf2.w(5, eVar.getMessagesController().M0(Long.valueOf(kuaVar.T0.id)))) {
+                        profileTab = kuaVar.T0.main_tab;
+                        if (profileTab != null || (i != kua.a0(profileTab) && kuaVar.F1 != i)) {
+                            g16 K = g16.K(eVar, view);
+                            K.Z(p0c.Z(bm.M(24.0f), p0c.u0(p0c.X5, kuaVar.r1)));
+                            K.b(R.drawable.tabs_reorder, wi6.M0(2131746214, null), new p94(this, p0, i, (byte) 4), false);
+                            K.c0();
+                            return true;
+                        }
                     }
-                }
-                break;
-            default:
-                Iterator it2 = g06Var2.iterator();
-                while (it2.hasNext()) {
-                    if (!((e4b) g06Var).d.equals(it2.next())) {
-                        i++;
+                } else if (kuaVar.Z0 == eVar.getUserConfig().e() && (userFull = kuaVar.U0) != null) {
+                    profileTab = userFull.main_tab;
+                    if (profileTab != null) {
                     }
+                    g16 K2 = g16.K(eVar, view);
+                    K2.Z(p0c.Z(bm.M(24.0f), p0c.u0(p0c.X5, kuaVar.r1)));
+                    K2.b(R.drawable.tabs_reorder, wi6.M0(2131746214, null), new p94(this, p0, i, (byte) 4), false);
+                    K2.c0();
+                    return true;
                 }
-                break;
+            }
         }
-        return i;
+        return false;
+    }
+
+    @Override // v5a
+    public final void a(float f) {
+        kua kuaVar = this.a;
+        t7 t7Var = kuaVar.b0;
+        gta[] gtaVarArr = kuaVar.V;
+        if (f != 1.0f || gtaVarArr[1].getVisibility() == 0) {
+            if (kuaVar.X0) {
+                gtaVarArr[0].setTranslationX((-f) * r4.getMeasuredWidth());
+                gtaVarArr[1].setTranslationX(gtaVarArr[0].getMeasuredWidth() - (gtaVarArr[0].getMeasuredWidth() * f));
+            } else {
+                gtaVarArr[0].setTranslationX(r4.getMeasuredWidth() * f);
+                gtaVarArr[1].setTranslationX((gtaVarArr[0].getMeasuredWidth() * f) - gtaVarArr[0].getMeasuredWidth());
+            }
+            kuaVar.Z0(kuaVar.getTabProgress());
+            float V = kuaVar.V(f);
+            kuaVar.d0 = V;
+            kuaVar.f0.setVisibility((V == 0.0f || !kuaVar.q() || kuaVar.n0()) ? 4 : 0);
+            if (t7Var == null || kuaVar.q()) {
+                kuaVar.c0 = kuaVar.W(f);
+                kuaVar.Q1();
+            } else {
+                kuaVar.setSearchItemVisibility(kuaVar.y0() ? 8 : 4);
+                kuaVar.c0 = 0.0f;
+            }
+            kuaVar.L1(false);
+            if (f == 1.0f) {
+                gta gtaVar = gtaVarArr[0];
+                gtaVarArr[0] = gtaVarArr[1];
+                gtaVarArr[1] = gtaVar;
+                gtaVar.setVisibility(8);
+                if (t7Var != null && kuaVar.l0 == 2) {
+                    kuaVar.setSearchItemVisibility(kuaVar.y0() ? 8 : 4);
+                }
+                kuaVar.l0 = (byte) 0;
+                kuaVar.v1();
+            }
+        }
+    }
+
+    @Override // v5a
+    public final void c(int i, boolean z) {
+        kua kuaVar = this.a;
+        kuaVar.O0 = true;
+        gta[] gtaVarArr = kuaVar.V;
+        if (gtaVarArr[0].y == i) {
+            return;
+        }
+        pra praVar = kuaVar.M;
+        if (praVar != null && i == 8) {
+            praVar.b.h(1.0f, 0);
+        }
+        gta gtaVar = gtaVarArr[1];
+        gtaVar.y = i;
+        gtaVar.setVisibility(0);
+        kuaVar.j0();
+        kuaVar.D1(true);
+        kuaVar.X0 = z;
+        kuaVar.Y0();
+        kuaVar.m(!kuaVar.v0(i));
+        kuaVar.L1(true);
+    }
+
+    @Override // v5a
+    public final void e() {
+        int a;
+        kua kuaVar = this.a;
+        kuaVar.O0 = true;
+        kuaVar.w();
+        gta[] gtaVarArr = kuaVar.V;
+        int i = gtaVarArr[0].y;
+        if (i != 0) {
+            if (i != 1 && i != 2) {
+                if (i == 3) {
+                    a = bm.M(100.0f);
+                } else if (i != 4) {
+                    a = i != 5 ? bm.M(58.0f) : bm.M(60.0f);
+                }
+            }
+            a = bm.M(56.0f);
+        } else {
+            a = oua.a(1);
+        }
+        gta gtaVar = gtaVarArr[0];
+        int i2 = gtaVar.y;
+        rra rraVar = gtaVar.s;
+        if ((i2 == 0 ? (rraVar.K0() / kuaVar.c1[0]) * a : rraVar.K0() * a) < gtaVarArr[0].h.getMeasuredHeight() * 1.2f) {
+            gtaVarArr[0].h.E0(0);
+            return;
+        }
+        q37 q37Var = gtaVarArr[0].x;
+        q37Var.b = 1;
+        q37Var.d(0, 0, false, false);
     }
 }

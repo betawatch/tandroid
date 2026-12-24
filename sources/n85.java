@@ -1,16 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class n85 extends Exception {
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public n85(String str) {
-        this(str, hp9.e);
-        xu4 xu4Var = uz5.b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class n85 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vpc b;
+    public final /* synthetic */ Exception c;
+
+    public /* synthetic */ n85(vpc vpcVar, Exception exc, byte b) {
+        this.a = b;
+        this.b = vpcVar;
+        this.c = exc;
     }
 
-    public n85(String str, hp9 hp9Var) {
-        super(str);
-        uz5.q(hp9Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        vpc vpcVar = this.b;
+        switch (b) {
+            case 0:
+                vpcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 1:
+                vpcVar.a(null, exc.getMessage() != null ? exc.getMessage() : "NULL_ERROR");
+                break;
+            case 2:
+                vpcVar.a(null, exc.getMessage());
+                break;
+            default:
+                vpcVar.a(null, exc.getMessage());
+                break;
+        }
     }
 }

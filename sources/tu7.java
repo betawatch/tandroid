@@ -1,46 +1,35 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tu7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zu7 b;
+public final class tu7 {
+    public final long a;
+    public final TLRPC.TL_sponsoredMessage b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
+    public String i;
+    public boolean j;
+    public boolean k;
 
-    public /* synthetic */ tu7(zu7 zu7Var, byte b) {
-        this.a = b;
-        this.b = zu7Var;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        zu7 zu7Var = this.b;
-        switch (b) {
-            case 0:
-                yu7 yu7Var = zu7Var.k2;
-                HashSet hashSet = zu7Var.X1;
-                if (hashSet.size() != 0 && yu7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : zu7Var.c2.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    yu7Var.a(arrayList);
-                    zu7Var.dismiss();
-                    break;
-                }
-                break;
-            default:
-                zu7Var.X1.clear();
-                zu7Var.S1.d.b(true);
-                zu7Var.W0(true, false);
-                break;
-        }
+    public tu7(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
+        long j = fud.b;
+        fud.b = 1 + j;
+        this.a = j;
+        this.b = tL_sponsoredMessage;
+        String str = tL_sponsoredMessage.title;
+        this.c = str == null ? "" : str;
+        String str2 = tL_sponsoredMessage.message;
+        this.d = str2 == null ? "" : str2;
+        String str3 = tL_sponsoredMessage.button_text;
+        this.e = str3 != null ? str3 : "";
+        this.f = tL_sponsoredMessage.url;
+        this.g = tL_sponsoredMessage.sponsor_info;
+        this.h = tL_sponsoredMessage.additional_info;
     }
 }

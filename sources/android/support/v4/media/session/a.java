@@ -9,7 +9,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class a {
     public final MediaController a;
@@ -40,13 +40,13 @@ public class a {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            x67 x67Var = (x67) obj;
-            y07 y07Var = new y07(x67Var);
-            this.d.put(x67Var, y07Var);
-            x67Var.c = y07Var;
+            i27 i27Var = (i27) obj;
+            gw6 gw6Var = new gw6(i27Var);
+            this.d.put(i27Var, gw6Var);
+            i27Var.c = gw6Var;
             try {
-                mediaSessionCompat$Token.a().F(y07Var);
-                x67Var.e(13, null, null);
+                mediaSessionCompat$Token.a().F(gw6Var);
+                i27Var.e(13, null, null);
             } catch (RemoteException e) {
                 Log.e("MediaControllerCompat", "Dead object in registerCallback.", e);
             }
@@ -54,21 +54,21 @@ public class a {
         arrayList.clear();
     }
 
-    public final void b(x67 x67Var) {
-        this.a.unregisterCallback(x67Var.a);
+    public final void b(i27 i27Var) {
+        this.a.unregisterCallback(i27Var.a);
         synchronized (this.b) {
             if (this.e.a() != null) {
                 try {
-                    y07 y07Var = (y07) this.d.remove(x67Var);
-                    if (y07Var != null) {
-                        x67Var.c = null;
-                        this.e.a().C(y07Var);
+                    gw6 gw6Var = (gw6) this.d.remove(i27Var);
+                    if (gw6Var != null) {
+                        i27Var.c = null;
+                        this.e.a().C(gw6Var);
                     }
                 } catch (RemoteException e) {
                     Log.e("MediaControllerCompat", "Dead object in unregisterCallback.", e);
                 }
             } else {
-                this.c.remove(x67Var);
+                this.c.remove(i27Var);
             }
         }
     }

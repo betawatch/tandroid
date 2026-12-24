@@ -1,58 +1,48 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_bots_toggleUserEmojiStatusPermission;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ux0 implements k4b {
+public final /* synthetic */ class ux0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ wx0 b;
 
-    public /* synthetic */ ux0(Object obj, byte b) {
+    public /* synthetic */ ux0(wx0 wx0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = wx0Var;
     }
 
-    @Override // k4b
-    public final void Q(int i, boolean z) {
-        jt6 jt6Var;
-        rd8 rd8Var;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        wx0 wx0Var = this.b;
         switch (b) {
             case 0:
-                ky0 ky0Var = ((ty0) obj).x;
-                if (i > cm.M(20.0f)) {
-                    ky0Var.d(ky0Var.getTopActionBarOffsetY() + (-ky0Var.getOffsetY()));
-                    break;
-                }
+                TLMethod_bots_toggleUserEmojiStatusPermission tLMethod_bots_toggleUserEmojiStatusPermission = new TLMethod_bots_toggleUserEmojiStatusPermission();
+                by0 by0Var = wx0Var.d;
+                tLMethod_bots_toggleUserEmojiStatusPermission.bot = pk7.u1(by0Var.I).q1(by0Var.J);
+                tLMethod_bots_toggleUserEmojiStatusPermission.enabled = false;
+                ConnectionsManager.getInstance(by0Var.I).sendRequest(tLMethod_bots_toggleUserEmojiStatusPermission, new vx0(wx0Var, (byte) 1));
                 break;
             case 1:
-                ut6 ut6Var = (ut6) obj;
-                if (i > cm.M(20.0f) && ut6Var.A1()) {
-                    cm.w1(ut6Var.fragmentView);
-                }
-                if (i <= cm.M(20.0f) && (jt6Var = ut6Var.X) != null) {
-                    jt6Var.run();
-                    ut6Var.X = null;
-                    break;
-                }
-                break;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= cm.M(20.0f) && (rd8Var = passcodeActivity.X) != null) {
-                    rd8Var.run();
-                    passcodeActivity.X = null;
-                    break;
-                }
+                by0 by0Var2 = wx0Var.d;
+                as0.d(by0Var2.getContext(), by0Var2.I, by0Var2.J).k(false, null);
                 break;
             default:
-                bgd bgdVar = (bgd) obj;
-                if (i <= cm.M(20.0f)) {
-                    i = 0;
+                by0 by0Var3 = wx0Var.d;
+                e T = LaunchActivity.T();
+                if (T != null && T.getParentLayout() != null) {
+                    tr5 parentLayout = T.getParentLayout();
+                    T.presentFragment(ProfileActivity.d3(by0Var3.J));
+                    bm.j3(parentLayout, "botPermissionLocation");
+                    by0Var3.m(true);
+                    break;
                 }
-                bgdVar.n = i;
-                bgdVar.onInsets(bgdVar.r, bgdVar.s, bgdVar.w, bgdVar.x);
                 break;
         }
     }

@@ -1,111 +1,144 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_feed;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class dg4 extends yqc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class dg4 implements Runnable {
+    public final /* synthetic */ gg4 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ String e;
+    public final /* synthetic */ boolean f;
 
-    static {
-        yqc.h(new dg4());
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ dg4(gg4 gg4Var, long j, int i, int i2, String str, int i3) {
+        this.a = gg4Var;
+        this.b = j;
+        this.c = i;
+        this.d = i2;
+        this.e = str;
+        this.f = i3;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        Drawable drawable;
-        fg4 fg4Var = (fg4) view;
-        eg4 eg4Var = (eg4) zqcVar.H;
-        int i = fg4.V;
-        ArrayList arrayList = fg4Var.d;
-        ArrayList arrayList2 = fg4Var.U;
-        if (arrayList2 != null) {
-            ArrayList arrayList3 = eg4Var.a;
-            if (arrayList2.equals(arrayList3)) {
-                for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                    dh4 dh4Var = (dh4) arrayList.get(i2);
-                    int i3 = ((TL_feed.InterestCategory) arrayList3.get(i2)).id;
-                    dh4Var.a(eg4Var.b.contains(Integer.valueOf(i3)), true);
-                    dh4Var.setOnClickListener(new v0(eg4Var, i3, (byte) 7));
-                }
-                return;
-            }
+    /* JADX WARN: Removed duplicated region for block: B:33:0x013c  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0141  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        SQLitePreparedStatement sQLitePreparedStatement;
+        SQLitePreparedStatement sQLitePreparedStatement2;
+        File parentFile;
+        boolean z = this.f;
+        gg4 gg4Var = this.a;
+        ConcurrentHashMap concurrentHashMap = gg4Var.f;
+        boolean z2 = l21.a;
+        StringBuilder sb = new StringBuilder("put file path id=");
+        long j = this.b;
+        sb.append(j);
+        sb.append(" dc=");
+        int i = this.c;
+        sb.append(i);
+        sb.append(" type=");
+        byte b = this.d;
+        sb.append((int) b);
+        sb.append(" path=");
+        String str = this.e;
+        sb.append(str);
+        zf4.b(sb.toString());
+        gg4Var.c();
+        SQLiteDatabase sQLiteDatabase = gg4Var.c;
+        if (sQLiteDatabase == null) {
+            return;
         }
-        fg4Var.U = new ArrayList(eg4Var.a);
-        fg4Var.b();
-        ArrayList arrayList4 = eg4Var.a;
-        int size = arrayList4.size();
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList4.get(i4);
-            i4++;
-            TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
-            dh4 dh4Var2 = new dh4(fg4Var, fg4Var.getContext());
-            dh4Var2.setTextSize(13.0f);
-            dh4Var2.setTypeface(cm.o());
-            dh4Var2.setIncludeFontPadding(false);
-            dh4Var2.setGravity(17);
-            dh4Var2.setText(interestCategory.title);
-            dh4Var2.setPadding(cm.M(8.0f), 0, cm.M(11.0f), 0);
-            if (interestCategory.emoji_document_id != 0) {
-                pm pmVar = new pm(cm.M(19.0f), dh4Var2);
-                dh4Var2.a = pmVar;
-                pmVar.y = Integer.valueOf(fg4Var.b);
-                dh4Var2.a.j(interestCategory.emoji_document_id, false);
-                drawable = dh4Var2.a;
+        SQLitePreparedStatement sQLitePreparedStatement3 = null;
+        r10 = null;
+        SQLitePreparedStatement sQLitePreparedStatement4 = null;
+        SQLitePreparedStatement sQLitePreparedStatement5 = null;
+        sQLitePreparedStatement3 = null;
+        try {
+            if (str != null) {
+                SQLitePreparedStatement executeFast = sQLiteDatabase.executeFast("DELETE FROM paths WHERE path = ?");
+                try {
+                    executeFast.bindString(1, str);
+                    executeFast.step();
+                    sQLitePreparedStatement4 = gg4Var.c.executeFast("REPLACE INTO paths VALUES(?, ?, ?, ?, ?)");
+                    sQLitePreparedStatement4.requery();
+                    sQLitePreparedStatement4.bindLong(1, j);
+                    sQLitePreparedStatement4.bindInteger(2, i);
+                    sQLitePreparedStatement4.bindInteger(3, b);
+                    sQLitePreparedStatement4.bindString(4, str);
+                    sQLitePreparedStatement4.bindInteger(5, z ? 1 : 0);
+                    sQLitePreparedStatement4.step();
+                    sQLitePreparedStatement4.dispose();
+                    concurrentHashMap.put(j + "_" + i + "_" + ((int) b), str);
+                    File parentFile2 = new File(str).getParentFile();
+                    if (parentFile2 != null) {
+                        gg4.j.remove(parentFile2.getAbsolutePath());
+                    }
+                    sQLitePreparedStatement2 = sQLitePreparedStatement4;
+                    sQLitePreparedStatement5 = executeFast;
+                } catch (SQLiteException e) {
+                    e = e;
+                    sQLitePreparedStatement = sQLitePreparedStatement4;
+                    sQLitePreparedStatement3 = executeFast;
+                    try {
+                        zf4.g(e, true);
+                        if (sQLitePreparedStatement3 != null) {
+                            sQLitePreparedStatement3.dispose();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th) {
+                        th = th;
+                        if (sQLitePreparedStatement3 != null) {
+                            sQLitePreparedStatement3.dispose();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        throw th;
+                    }
+                } catch (Throwable th2) {
+                    th = th2;
+                    sQLitePreparedStatement = sQLitePreparedStatement4;
+                    sQLitePreparedStatement3 = executeFast;
+                    if (sQLitePreparedStatement3 != null) {
+                    }
+                    if (sQLitePreparedStatement != null) {
+                    }
+                    throw th;
+                }
             } else {
-                String str = interestCategory.emoji;
-                if (str != null) {
-                    drawable = m14.g(str);
-                    if (drawable == null) {
-                        drawable = m14.g(interestCategory.emoji.replace("️", ""));
-                    }
-                    if (drawable == null) {
-                        dh4Var2.setText(interestCategory.emoji + " " + interestCategory.title);
-                    }
-                } else {
-                    drawable = null;
+                sQLiteDatabase.executeFast("DELETE FROM paths WHERE document_id = " + j + " AND dc_id = " + i + " AND type = " + ((int) b)).stepThis().dispose();
+                String str2 = (String) concurrentHashMap.put(j + "_" + i + "_" + ((int) b), "~null~");
+                if (str2 != null && str2 != "~null~" && (parentFile = new File(str2).getParentFile()) != null) {
+                    gg4.j.remove(parentFile.getAbsolutePath());
                 }
+                sQLitePreparedStatement2 = null;
             }
-            if (drawable != null) {
-                drawable.setBounds(0, 0, cm.M(19.0f), cm.M(19.0f));
-                dh4Var2.setCompoundDrawablesRelative(drawable, null, null, null);
-                dh4Var2.setCompoundDrawablePadding(cm.M(5.0f));
+            if (sQLitePreparedStatement5 != null) {
+                sQLitePreparedStatement5.dispose();
             }
-            dh4Var2.a(eg4Var.b.contains(Integer.valueOf(interestCategory.id)), false);
-            nkf.a(dh4Var2);
-            dh4Var2.setContentDescription(interestCategory.title);
-            dh4Var2.setOnClickListener(new tj3(eg4Var, interestCategory, (byte) 11));
-            arrayList.add(dh4Var2);
-            fg4Var.addView(dh4Var2);
+            if (sQLitePreparedStatement2 != null) {
+                sQLitePreparedStatement2.dispose();
+            }
+        } catch (SQLiteException e2) {
+            e = e2;
+            sQLitePreparedStatement = null;
+        } catch (Throwable th3) {
+            th = th3;
+            sQLitePreparedStatement = null;
         }
-    }
-
-    @Override // yqc
-    public final boolean c(zqc zqcVar, zqc zqcVar2) {
-        eg4 eg4Var = (eg4) zqcVar.H;
-        eg4 eg4Var2 = (eg4) zqcVar2.H;
-        return eg4Var.a.equals(eg4Var2.a) && eg4Var.b.equals(eg4Var2.b);
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        fg4 fg4Var = new fg4(i, f6cVar, context);
-        fg4Var.c.setText(on6.M0(2131747909, null));
-        return fg4Var;
-    }
-
-    @Override // yqc
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        return true;
-    }
-
-    @Override // yqc
-    public final boolean f() {
-        return false;
     }
 }

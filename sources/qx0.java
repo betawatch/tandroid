@@ -1,45 +1,62 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qx0 implements ValueAnimator.AnimatorUpdateListener {
+public final class qx0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ty0 b;
+    public final /* synthetic */ int b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ qx0(ty0 ty0Var, int i, int i2, byte b) {
+    public /* synthetic */ qx0(Object obj, int i, int i2, byte b) {
         this.a = b;
-        this.b = ty0Var;
-        this.c = i;
-        this.d = i2;
+        this.d = obj;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        ty0 ty0Var = this.b;
+        Object obj = this.d;
+        int i = this.c;
+        int i2 = this.b;
         switch (b) {
             case 0:
-                Paint paint = ty0Var.U;
-                paint.setColor(lq2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
-                ty0Var.F();
-                ty0Var.f.invalidate();
-                bx bxVar = ty0Var.c1;
-                if (bxVar != null) {
-                    bxVar.b(cm.B(paint.getColor()) <= 0.721f, false);
-                    ty0Var.c1.setBackgroundColor(paint.getColor());
+                by0 by0Var = (by0) obj;
+                by0Var.T = fp2.f(1.0f, i2, i);
+                by0Var.i();
+                break;
+            case 1:
+                og5 og5Var = (og5) obj;
+                og5Var.M = i2;
+                og5Var.N = i;
+                og5Var.G.setColorFilter(new PorterDuffColorFilter(og5Var.M, PorterDuff.Mode.MULTIPLY));
+                og5Var.F.setColor(og5Var.M);
+                og5Var.r.setColor(og5Var.N);
+                og5Var.K.d(fp2.p(og5Var.N, 38));
+                break;
+            case 2:
+                jh5 jh5Var = (jh5) obj;
+                jh5Var.B0 = i2;
+                jh5Var.C0 = i2;
+                jh5Var.D0 = i;
+                jh5Var.T.setColor(i);
+                if (jh5Var.S > 0.0f) {
+                    jh5Var.invalidate();
+                    break;
                 }
-                ty0Var.K();
                 break;
             default:
-                ty0Var.W = lq2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                ty0Var.h();
+                if (i2 != i) {
+                    ((xnb) obj).Q(i2, i);
+                    break;
+                }
                 break;
         }
     }

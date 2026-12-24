@@ -13,25 +13,25 @@ import com.google.android.gms.common.api.Status;
 import java.lang.reflect.Modifier;
 import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class SignInHubActivity extends dx4 {
-    public static boolean X = false;
-    public boolean S = false;
-    public SignInConfiguration T;
-    public boolean U;
-    public int V;
-    public Intent W;
+public class SignInHubActivity extends ht4 {
+    public static boolean U = false;
+    public boolean P = false;
+    public SignInConfiguration Q;
+    public boolean R;
+    public int S;
+    public Intent T;
 
     @Override // android.app.Activity, android.view.Window.Callback
     public final boolean dispatchPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
         return true;
     }
 
-    @Override // dx4, fu2, android.app.Activity
+    @Override // ht4, ys2, android.app.Activity
     public final void onActivityResult(int i, int i2, Intent intent) {
         GoogleSignInAccount googleSignInAccount;
-        if (this.S) {
+        if (this.P) {
             return;
         }
         setResult(0);
@@ -41,16 +41,16 @@ public class SignInHubActivity extends dx4 {
         if (intent != null) {
             SignInAccount signInAccount = (SignInAccount) intent.getParcelableExtra("signInAccount");
             if (signInAccount != null && (googleSignInAccount = signInAccount.b) != null) {
-                sud o1 = sud.o1(this);
-                GoogleSignInOptions googleSignInOptions = this.T.b;
-                synchronized (o1) {
-                    ((tmb) o1.b).c(googleSignInAccount, googleSignInOptions);
+                mnd l1 = mnd.l1(this);
+                GoogleSignInOptions googleSignInOptions = this.Q.b;
+                synchronized (l1) {
+                    ((vgb) l1.b).c(googleSignInAccount, googleSignInOptions);
                 }
                 intent.removeExtra("signInAccount");
                 intent.putExtra("googleSignInAccount", googleSignInAccount);
-                this.U = true;
-                this.V = i2;
-                this.W = intent;
+                this.R = true;
+                this.S = i2;
+                this.T = intent;
                 w();
                 return;
             }
@@ -66,7 +66,7 @@ public class SignInHubActivity extends dx4 {
         x(8);
     }
 
-    @Override // dx4, fu2, eu2, android.app.Activity
+    @Override // ht4, ys2, xs2, android.app.Activity
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         Intent intent = getIntent();
@@ -100,15 +100,15 @@ public class SignInHubActivity extends dx4 {
             finish();
             return;
         }
-        this.T = signInConfiguration;
+        this.Q = signInConfiguration;
         if (bundle != null) {
             boolean z = bundle.getBoolean("signingInGoogleApiClients");
-            this.U = z;
+            this.R = z;
             if (z) {
-                this.V = bundle.getInt("signInResultCode");
+                this.S = bundle.getInt("signInResultCode");
                 Intent intent2 = (Intent) bundle.getParcelable("signInResultData");
                 if (intent2 != null) {
-                    this.W = intent2;
+                    this.T = intent2;
                     w();
                     return;
                 } else {
@@ -120,95 +120,95 @@ public class SignInHubActivity extends dx4 {
             }
             return;
         }
-        if (X) {
+        if (U) {
             setResult(0);
             x(12502);
             return;
         }
-        X = true;
+        U = true;
         Intent intent3 = new Intent(action);
         if (action.equals("com.google.android.gms.auth.GOOGLE_SIGN_IN")) {
             intent3.setPackage("com.google.android.gms");
         } else {
             intent3.setPackage(getPackageName());
         }
-        intent3.putExtra("config", this.T);
+        intent3.putExtra("config", this.Q);
         try {
             startActivityForResult(intent3, 40962);
         } catch (ActivityNotFoundException unused) {
-            this.S = true;
+            this.P = true;
             Log.w("AuthSignInClient", "Could not launch sign in Intent. Google Play Service is probably being updated...");
             x(17);
         }
     }
 
-    @Override // dx4, android.app.Activity
+    @Override // ht4, android.app.Activity
     public final void onDestroy() {
         super.onDestroy();
-        X = false;
+        U = false;
     }
 
-    @Override // fu2, eu2, android.app.Activity
+    @Override // ys2, xs2, android.app.Activity
     public final void onSaveInstanceState(Bundle bundle) {
         super.onSaveInstanceState(bundle);
-        bundle.putBoolean("signingInGoogleApiClients", this.U);
-        if (this.U) {
-            bundle.putInt("signInResultCode", this.V);
-            bundle.putParcelable("signInResultData", this.W);
+        bundle.putBoolean("signingInGoogleApiClients", this.R);
+        if (this.R) {
+            bundle.putInt("signInResultCode", this.S);
+            bundle.putParcelable("signInResultData", this.T);
         }
     }
 
     public final void w() {
-        sm6 sm6Var = (sm6) new d99(f(), sm6.d).t(sm6.class);
-        zzb zzbVar = new zzb((Object) this, (byte) 10);
-        boolean z = sm6Var.c;
-        z5b z5bVar = sm6Var.b;
+        ai6 ai6Var = (ai6) new wh8(f(), ai6.d).p0(ai6.class);
+        rdd rddVar = new rdd((Object) this, (byte) 4);
+        boolean z = ai6Var.c;
+        b0b b0bVar = ai6Var.b;
         if (z) {
-            wzb.b("Called while creating a loader");
+            cub.b("Called while creating a loader");
             return;
         }
         if (Looper.getMainLooper() != Looper.myLooper()) {
-            wzb.b("initLoader must be called on the main thread");
+            cub.b("initLoader must be called on the main thread");
             return;
         }
-        z5bVar.getClass();
-        rm6 rm6Var = (rm6) n3e.a(z5bVar, 0);
-        if (rm6Var == null) {
+        b0bVar.getClass();
+        zh6 zh6Var = (zh6) kwd.a(b0bVar, 0);
+        if (zh6Var == null) {
             try {
-                sm6Var.c = true;
-                Set set = ya5.a;
+                ai6Var.c = true;
+                Set set = s65.a;
                 synchronized (set) {
                 }
-                fud fudVar = new fud(this, set);
-                if (fud.class.isMemberClass() && !Modifier.isStatic(fud.class.getModifiers())) {
-                    throw new IllegalArgumentException("Object returned from onCreateLoader must not be a non-static inner member class: " + fudVar);
+                zmd zmdVar = new zmd(this, set);
+                if (zmd.class.isMemberClass() && !Modifier.isStatic(zmd.class.getModifiers())) {
+                    throw new IllegalArgumentException("Object returned from onCreateLoader must not be a non-static inner member class: " + zmdVar);
                 }
-                rm6 rm6Var2 = new rm6(fudVar);
-                z5bVar.c(0, rm6Var2);
-                sm6Var.c = false;
-                n51 n51Var = new n51(rm6Var2.l, zzbVar);
-                rm6Var2.d(this, n51Var);
-                n51 n51Var2 = rm6Var2.n;
-                if (n51Var2 != null) {
-                    rm6Var2.h(n51Var2);
+                zh6 zh6Var2 = new zh6(zmdVar);
+                b0bVar.c(0, zh6Var2);
+                ai6Var.c = false;
+                t41 t41Var = new t41(zh6Var2.l, rddVar);
+                zh6Var2.d(this, t41Var);
+                t41 t41Var2 = zh6Var2.n;
+                if (t41Var2 != null) {
+                    zh6Var2.h(t41Var2);
                 }
-                rm6Var2.m = this;
-                rm6Var2.n = n51Var;
+                zh6Var2.m = this;
+                zh6Var2.n = t41Var;
             } catch (Throwable th) {
-                sm6Var.c = false;
+                ai6Var.c = false;
                 throw th;
             }
         } else {
-            n51 n51Var3 = new n51(rm6Var.l, zzbVar);
-            rm6Var.d(this, n51Var3);
-            n51 n51Var4 = rm6Var.n;
-            if (n51Var4 != null) {
-                rm6Var.h(n51Var4);
+            t41 t41Var3 = new t41(zh6Var.l, rddVar);
+            zh6Var.d(this, t41Var3);
+            t41 t41Var4 = zh6Var.n;
+            if (t41Var4 != null) {
+                zh6Var.h(t41Var4);
             }
-            rm6Var.m = this;
-            rm6Var.n = n51Var3;
+            zh6Var.m = this;
+            zh6Var.n = t41Var3;
         }
-        X = false;
+        U = false;
     }
 
     public final void x(int i) {
@@ -217,6 +217,6 @@ public class SignInHubActivity extends dx4 {
         intent.putExtra("googleSignInStatus", status);
         setResult(0, intent);
         finish();
-        X = false;
+        U = false;
     }
 }

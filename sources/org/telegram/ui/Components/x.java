@@ -1,20 +1,42 @@
 package org.telegram.ui.Components;
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class x extends sn9 {
-    public final /* synthetic */ ThemeEditorView.EditorAlert a;
+public final class x extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ ThemeEditorView.EditorAlert b;
 
-    public x(ThemeEditorView.EditorAlert editorAlert) {
-        this.a = editorAlert;
+    public x(ThemeEditorView.EditorAlert editorAlert, boolean z) {
+        this.b = editorAlert;
+        this.a = z;
     }
 
-    @Override // sn9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int i3 = ThemeEditorView.EditorAlert.F1;
-        this.a.B0();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        AnimatorSet[] animatorSetArr = this.b.s1;
+        AnimatorSet animatorSet = animatorSetArr[0];
+        if (animatorSet == null || !animatorSet.equals(animator)) {
+            return;
+        }
+        animatorSetArr[0] = null;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        ThemeEditorView.EditorAlert editorAlert = this.b;
+        AnimatorSet[] animatorSetArr = editorAlert.s1;
+        AnimatorSet animatorSet = animatorSetArr[0];
+        if (animatorSet == null || !animatorSet.equals(animator)) {
+            return;
+        }
+        if (!this.a) {
+            editorAlert.r1[0].setVisibility(4);
+        }
+        animatorSetArr[0] = null;
     }
 }

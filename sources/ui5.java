@@ -1,48 +1,70 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ui5 implements al5 {
-    public final /* synthetic */ rk5 a;
+public final class ui5 extends xxa {
+    public float O0;
+    public final /* synthetic */ int P0;
+    public final /* synthetic */ xi5 Q0;
 
-    public ui5(rk5 rk5Var) {
-        this.a = rk5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ui5(xi5 xi5Var, Context context, int i) {
+        super(context);
+        this.Q0 = xi5Var;
+        this.P0 = i;
     }
 
-    public final void a(GroupCallMessage groupCallMessage) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
+    @Override // android.view.View
+    public final float getAlpha() {
+        return this.O0;
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        this.O0 = f;
+        xi5 xi5Var = this.Q0;
+        xxa[] xxaVarArr = xi5Var.d;
+        if (this.P0 != 4) {
+            super.setAlpha((1.0f - xxaVarArr[4].getFullAlpha()) * f);
             return;
         }
-        boolean z = Q instanceof ProfileActivity;
-        rk5 rk5Var = this.a;
-        if (z && ((ProfileActivity) Q).a() == groupCallMessage.fromId) {
-            rk5Var.dismiss();
-            return;
+        float fullAlpha = xxaVarArr[4].getFullAlpha();
+        if (xi5Var.c()) {
+            float f2 = xi5Var.f0;
+            if (f2 > 0.0f) {
+                super.setAlpha(1.0f - f2);
+                return;
+            }
         }
-        int A0 = rk5Var.A0();
-        Bundle bundle = new Bundle();
-        long j = groupCallMessage.fromId;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
+        if (fullAlpha > 0.0f) {
+            super.setAlpha(Math.max(f, fullAlpha));
         } else {
-            bundle.putLong("chat_id", -j);
+            super.setAlpha(f);
         }
-        boolean z2 = true;
-        if (groupCallMessage.fromId == ztc.h(rk5Var.m1.a).e()) {
-            bundle.putBoolean("my_profile", true);
+    }
+
+    @Override // xxa
+    public final void setFullAlpha(float f) {
+        super.setFullAlpha(f);
+        int i = 0;
+        while (true) {
+            xxa[] xxaVarArr = this.Q0.d;
+            if (i >= xxaVarArr.length) {
+                return;
+            }
+            xxa xxaVar = xxaVarArr[i];
+            xxaVar.setAlpha(xxaVar.getAlpha());
+            i++;
         }
-        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
-        if (A0 > 0 && A0 != Integer.MAX_VALUE) {
-            z2 = false;
+    }
+
+    @Override // android.view.View
+    public final void setTranslationY(float f) {
+        if (this.P0 == 4 && getFullAlpha() > 0.0f) {
+            f = 0.0f;
         }
-        Q.presentFragment(profileActivity, false, z2);
-        rk5Var.dismiss();
+        super.setTranslationY(f);
     }
 }

@@ -1,86 +1,58 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class x25 {
-    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
-    public int a = -1;
-    public int b = -1;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class x25 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public final RectF c;
+    public final boolean d;
 
-    public final boolean a(String str) {
-        Matcher matcher = c.matcher(str);
-        if (!matcher.find()) {
-            return false;
-        }
-        try {
-            String group = matcher.group(1);
-            String str2 = ovc.a;
-            int parseInt = Integer.parseInt(group, 16);
-            int parseInt2 = Integer.parseInt(matcher.group(2), 16);
-            if (parseInt <= 0 && parseInt2 <= 0) {
-                return false;
-            }
-            this.a = parseInt;
-            this.b = parseInt2;
-            return true;
-        } catch (NumberFormatException unused) {
-            return false;
-        }
+    public x25(int i, boolean z) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.c = new RectF();
+        this.d = z;
+        textPaint.setTypeface(bm.r1("fonts/rmono.ttf"));
+        textPaint.setTextSize(bm.M(13.0f));
+        textPaint.setColor(i);
+        paint.setColor(p0c.p1(0.08f, i));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
-    
-        if (r0.apply(r6) == false) goto L25;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(es7 es7Var) {
-        cs7 cs7Var;
-        es7Var.getClass();
-        sz5 p = uz5.p();
-        cs7[] cs7VarArr = es7Var.a;
-        int length = cs7VarArr.length;
-        int i = 0;
-        while (true) {
-            cs7 cs7Var2 = null;
-            if (i >= length) {
-                break;
-            }
-            cs7 cs7Var3 = cs7VarArr[i];
-            if (tq2.class.isAssignableFrom(cs7Var3.getClass())) {
-                cs7 cs7Var4 = (cs7) tq2.class.cast(cs7Var3);
-                if (((tq2) cs7Var4).c.equals("iTunSMPB")) {
-                    cs7Var2 = cs7Var4;
-                }
-            }
-            if (cs7Var2 != null) {
-                p.c(cs7Var2);
-            }
-            i++;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        TextPaint textPaint = this.a;
+        float measureText = textPaint.measureText(charSequence, i, i2);
+        float f2 = (i3 + i5) / 2.0f;
+        RectF rectF = this.c;
+        rectF.set(f, f2 - bm.M(9.5f), f + measureText + bm.M(8.0f), bm.M(9.5f) + f2);
+        canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), this.b);
+        if (this.d) {
+            int color = textPaint.getColor();
+            int p1 = p0c.p1(0.0f, color);
+            float M = f + bm.M(4.0f);
+            textPaint.setShader(new LinearGradient(M, 0.0f, M + measureText, 0.0f, new int[]{color, p1, p1, color}, new float[]{0.17f, 0.41f, 0.59f, 0.87f}, Shader.TileMode.CLAMP));
         }
-        xu4 listIterator = p.g().listIterator(0);
-        while (listIterator.hasNext()) {
-            if (a(((tq2) listIterator.next()).d)) {
-                return;
-            }
+        Paint.FontMetrics fontMetrics = textPaint.getFontMetrics();
+        canvas.drawText(charSequence, i, i2, f + bm.M(4.0f), xu2.A(fontMetrics.ascent, fontMetrics.descent, 2.0f, f2), textPaint);
+        textPaint.setShader(null);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt != null) {
+            paint.getFontMetricsInt(fontMetricsInt);
         }
-        t10 t10Var = new t10((byte) 5);
-        sz5 p2 = uz5.p();
-        for (cs7 cs7Var5 : es7Var.a) {
-            if (f36.class.isAssignableFrom(cs7Var5.getClass())) {
-                cs7Var = (cs7) f36.class.cast(cs7Var5);
-            }
-            cs7Var = null;
-            if (cs7Var != null) {
-                p2.c(cs7Var);
-            }
-        }
-        xu4 listIterator2 = p2.g().listIterator(0);
-        while (listIterator2.hasNext() && !a(((f36) listIterator2.next()).d)) {
-        }
+        return bm.M(11.0f) + ((int) Math.ceil(this.a.measureText(charSequence, i, i2)));
     }
 }

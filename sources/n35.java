@@ -1,9 +1,21 @@
 // default package
 
-import android.view.GestureDetector;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class n35 extends GestureDetector.SimpleOnGestureListener {
-    public abstract boolean a();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class n35 extends xfa {
+    public final /* synthetic */ a45 q2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n35(a45 a45Var, Context context, int i, t25 t25Var, long j, g35 g35Var) {
+        super(context, i, null, t25Var, j, g35Var, false, false);
+        this.q2 = a45Var;
+    }
+
+    @Override // xfa
+    public final j41 V0() {
+        a45 a45Var = this.q2;
+        return new j41(a45Var.c, a45Var.H0);
+    }
 }

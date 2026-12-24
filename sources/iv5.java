@@ -1,6 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class iv5 {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class iv5 extends dv5 {
+    @Override // ev5
+    public final ev5 a(Object obj) {
+        c(obj);
+        return this;
+    }
+
+    public final gk9 f() {
+        this.c = true;
+        return lv5.o(this.b, this.a);
+    }
 }

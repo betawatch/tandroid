@@ -1,43 +1,58 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum oec extends lfc {
-    public oec() {
-        super("CommentEndBang", 49);
+public final class oec {
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+    public final long e;
+    public final long f;
+    public final is4 g;
+    public final boolean h;
+    public final nv5 i;
+    public final nv5 j;
+    public final int k;
+    public final int l;
+    public final boolean m;
+    public final qec[] n;
+
+    public oec(nec necVar) {
+        this.a = necVar.a;
+        this.b = necVar.b;
+        this.c = necVar.c;
+        this.d = necVar.d;
+        this.e = necVar.e;
+        this.f = necVar.f;
+        is4 is4Var = necVar.g;
+        is4Var.getClass();
+        this.g = is4Var;
+        this.h = necVar.h;
+        this.n = necVar.i;
+        this.k = necVar.j;
+        this.i = necVar.k;
+        this.j = necVar.l;
+        this.m = necVar.m;
+        this.l = necVar.n;
     }
 
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        lcc lccVar = vccVar.n;
-        char d = qm1Var.d();
-        kec kecVar = lfc.n0;
-        if (d == 0) {
-            vccVar.m(this);
-            StringBuilder sb = lccVar.e;
-            sb.append("--!");
-            sb.append((char) 65533);
-            vccVar.c = kecVar;
-            return;
-        }
-        if (d == '-') {
-            lccVar.e.append("--!");
-            vccVar.c = lfc.o0;
-            return;
-        }
-        gdc gdcVar = lfc.a;
-        if (d == '>') {
-            vccVar.i();
-            vccVar.c = gdcVar;
-        } else if (d == 65535) {
-            vccVar.l(this);
-            vccVar.i();
-            vccVar.c = gdcVar;
-        } else {
-            StringBuilder sb2 = lccVar.e;
-            sb2.append("--!");
-            sb2.append(d);
-            vccVar.c = kecVar;
-        }
+    public final nec a() {
+        nec necVar = new nec();
+        necVar.a = this.a;
+        necVar.b = this.b;
+        necVar.c = this.c;
+        necVar.d = this.d;
+        necVar.e = this.e;
+        necVar.f = this.f;
+        necVar.g = this.g;
+        necVar.h = this.h;
+        necVar.i = this.n;
+        necVar.j = this.k;
+        necVar.k = this.i;
+        necVar.l = this.j;
+        necVar.m = this.m;
+        necVar.n = this.l;
+        return necVar;
     }
 }

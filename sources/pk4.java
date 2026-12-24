@@ -1,96 +1,91 @@
 // default package
 
-import java.io.File;
+import android.content.Context;
 import java.util.ArrayList;
-import java.util.Map;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class pk4 extends va6 implements xz4 {
-    public static final pk4 c;
-    public static final pk4 d;
-    public static final pk4 e;
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class pk4 extends fqa {
+    public final /* synthetic */ byte m0;
+    public final /* synthetic */ ai9 n0;
 
-    static {
-        int i = 1;
-        c = new pk4(i, (byte) 0);
-        d = new pk4(i, (byte) 1);
-        e = new pk4(i, (byte) 2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pk4(qk4 qk4Var, Context context) {
+        super(1, null, context);
+        this.m0 = (byte) 0;
+        this.n0 = qk4Var;
+    }
+
+    @Override // fqa
+    public final boolean d(fc7 fc7Var) {
+        long playlistTopicId;
+        long playlistTopicId2;
+        byte b = this.m0;
+        ai9 ai9Var = this.n0;
+        switch (b) {
+            case 0:
+                vk4 vk4Var = ((qk4) ai9Var).w;
+                if (fc7.b5(fc7Var.k) || fc7Var.q4()) {
+                    boolean Q = MediaController.y().Q(fc7Var);
+                    MediaController.y().q0(Q ? vk4Var.f : null, false);
+                    return Q;
+                }
+                if (!fc7Var.S3()) {
+                    return false;
+                }
+                String str = vk4Var.R;
+                long j = vk4Var.F;
+                long j2 = vk4Var.I;
+                yv6 yv6Var = new yv6(str, j, j2, j2, vk4Var.E);
+                yv6Var.g = vk4Var.O;
+                yv6Var.h = vk4Var.w;
+                yv6Var.f = vk4Var.P;
+                yv6Var.i = vk4Var.K;
+                return MediaController.y().m0(vk4Var.f, fc7Var, 0L, true, yv6Var, 0L);
+            case 1:
+                hta htaVar = (hta) ai9Var;
+                if (fc7.b5(fc7Var.k) || fc7Var.q4()) {
+                    boolean Q2 = MediaController.y().Q(fc7Var);
+                    MediaController.y().q0(Q2 ? htaVar.d : null, false);
+                    if (fc7Var.q4()) {
+                        MediaController.y().i0(false);
+                    }
+                    return Q2;
+                }
+                if (!fc7Var.S3()) {
+                    return false;
+                }
+                MediaController y = MediaController.y();
+                ArrayList arrayList = htaVar.d;
+                kua kuaVar = htaVar.w;
+                long j3 = kuaVar.S0;
+                playlistTopicId = kuaVar.getPlaylistTopicId();
+                return y.m0(arrayList, fc7Var, j3, true, null, playlistTopicId);
+            default:
+                xta xtaVar = (xta) ai9Var;
+                byte b2 = xtaVar.d;
+                kua kuaVar2 = xtaVar.f;
+                if (fc7.b5(fc7Var.k) || fc7Var.q4()) {
+                    boolean Q3 = MediaController.y().Q(fc7Var);
+                    MediaController.y().q0(Q3 ? kuaVar2.f1[b2].a : null, false);
+                    return Q3;
+                }
+                if (!fc7Var.S3()) {
+                    return false;
+                }
+                MediaController y2 = MediaController.y();
+                ArrayList arrayList2 = kuaVar2.f1[b2].a;
+                long j4 = kuaVar2.S0;
+                playlistTopicId2 = kuaVar2.getPlaylistTopicId();
+                return y2.m0(arrayList2, fc7Var, j4, true, null, playlistTopicId2);
+        }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pk4(int i, byte b) {
-        super(i);
-        this.b = b;
-    }
-
-    @Override // xz4
-    public final Object invoke(Object obj) {
-        String valueOf;
-        int i;
-        switch (this.b) {
-            case 0:
-                File file = (File) obj;
-                file.getClass();
-                String absolutePath = file.getCanonicalFile().getAbsolutePath();
-                absolutePath.getClass();
-                return new a4b(absolutePath);
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                entry.getClass();
-                Object value = entry.getValue();
-                if (value instanceof byte[]) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append((CharSequence) "[");
-                    int i2 = 0;
-                    for (byte b : (byte[]) value) {
-                        i2++;
-                        if (i2 > 1) {
-                            sb.append((CharSequence) ", ");
-                        }
-                        sb.append((CharSequence) String.valueOf((int) b));
-                    }
-                    sb.append((CharSequence) "]");
-                    valueOf = sb.toString();
-                } else {
-                    valueOf = String.valueOf(entry.getValue());
-                }
-                return ny6.o(((nz8) entry.getKey()).a, " = ", valueOf, new StringBuilder("  "));
-            default:
-                ArrayList arrayList = ((lqd) obj).a;
-                ArrayList arrayList2 = new ArrayList(jp2.c(arrayList, 10));
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    hqd hqdVar = (hqd) obj2;
-                    int i4 = hqdVar.c;
-                    if (i4 == 0) {
-                        i = 0;
-                    } else if (i4 != 1) {
-                        i = 2;
-                        if (i4 != 2) {
-                            i = 3;
-                            if (i4 != 3) {
-                                i = 4;
-                                if (i4 != 4) {
-                                    hpd.f(hqdVar.c, "Unknown capability status: ");
-                                    return null;
-                                }
-                            } else {
-                                continue;
-                            }
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        i = 1;
-                    }
-                    arrayList2.add(new hxc(hqdVar.a, i, hqdVar.b));
-                }
-                return arrayList2;
-        }
+    public /* synthetic */ pk4(ai9 ai9Var, Context context, k0c k0cVar, byte b) {
+        super(0, k0cVar, context);
+        this.m0 = b;
+        this.n0 = ai9Var;
     }
 }

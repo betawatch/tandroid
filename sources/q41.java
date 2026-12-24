@@ -1,57 +1,57 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+import android.os.Bundle;
+import android.os.IBinder;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class q41 extends r31 {
-    public final ei9 a;
-    public final ko b;
-    public final ko c;
+public final class q41 {
+    public static final int b = x61.a;
+    public final l41 a;
 
-    public q41(Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        int i = j6c.qj;
-        getThemedColor(i);
-        setBackground(getThemedColor(j6c.oj));
-        ei9 ei9Var = new ei9(context);
-        this.a = ei9Var;
-        ei9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(ei9Var, zdf.h(56.0f, 48.0f, 8388627));
-        getThemedColor(i);
-        getThemedColor(j6c.pj);
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        addView(linearLayout, zdf.i(-1.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        ko koVar = new ko(context, true, true, true);
-        this.b = koVar;
-        koVar.setPadding(cm.M(4.0f), 0, cm.M(4.0f), 0);
-        m7c.U(koVar, i, f6cVar);
-        koVar.setTextSize(cm.M(14.0f));
-        koVar.setTypeface(cm.o());
-        koVar.setEllipsizeByGradient(true);
-        linearLayout.addView(koVar, zdf.o(-1, 20));
-        ko koVar2 = new ko(context, true, true, true);
-        this.c = koVar2;
-        koVar2.setPadding(cm.M(4.0f), 0, cm.M(4.0f), 0);
-        m7c.U(koVar2, i, f6cVar);
-        koVar2.setTypeface(Typeface.SANS_SERIF);
-        koVar2.setTextSize(cm.M(13.0f));
-        koVar2.setEllipsizeByGradient(true);
-        linearLayout.addView(koVar2, zdf.o(-1, 18));
+    public q41(byte[] bArr) {
+        iv5 p = lv5.p();
+        int length = bArr.length;
+        int i = b;
+        int g = spc.g(length, i);
+        for (int i2 = 0; i2 < g; i2++) {
+            Bundle bundle = new Bundle();
+            int i3 = i2 * i;
+            bundle.putByteArray("bytes", Arrays.copyOfRange(bArr, i3, Math.min(i3 + i, bArr.length)));
+            p.c(bundle);
+        }
+        this.a = new l41(p.f());
     }
 
-    @Override // a41
-    public CharSequence getAccessibilityText() {
-        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
-    }
-
-    @Override // a41
-    public final void onShow() {
-        super.onShow();
-        this.a.d();
+    public static byte[] a(Bundle bundle) {
+        IBinder binder = bundle.getBinder(r41.g);
+        if (binder != null) {
+            try {
+                lv5 a = l41.a(binder);
+                if (a.isEmpty()) {
+                    return spc.b;
+                }
+                byte[] byteArray = ((Bundle) s4f.b(a)).getByteArray("bytes");
+                if (byteArray != null) {
+                    int size = a.size() - 1;
+                    int i = b;
+                    int i2 = size * i;
+                    byte[] bArr = new byte[byteArray.length + i2];
+                    System.arraycopy(byteArray, 0, bArr, i2, byteArray.length);
+                    for (int i3 = 0; i3 < size; i3++) {
+                        byte[] byteArray2 = ((Bundle) a.get(i3)).getByteArray("bytes");
+                        if (byteArray2 != null && byteArray2.length == i) {
+                            System.arraycopy(byteArray2, 0, bArr, i3 * i, i);
+                        }
+                    }
+                    return bArr;
+                }
+            } catch (RuntimeException e) {
+                rtd.g("BundleableByteArray", "Failed to read byte array from bundle list retriever", e);
+                return null;
+            }
+        }
+        return null;
     }
 }

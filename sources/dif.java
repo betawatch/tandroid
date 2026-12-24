@@ -1,35 +1,38 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class dif extends swd {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ TaskCompletionSource d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dif(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+public abstract class dif {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = eif.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    vi6.i(nu9.k(i2, "negative size: "));
+                    return;
+                }
+                a = eif.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    @Override // swd
-    public final void U(Bundle bundle) {
-        byte b = this.c;
-        TaskCompletionSource taskCompletionSource = this.d;
-        switch (b) {
-            case 0:
-                taskCompletionSource.setResult(bundle);
-                break;
-            case 1:
-                taskCompletionSource.setResult(bundle);
-                break;
-            default:
-                taskCompletionSource.setResult(bundle);
-                break;
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : eif.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return eif.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return eif.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        vi6.i(nu9.k(i2, "negative size: "));
+        return null;
     }
 }

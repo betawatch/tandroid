@@ -3,16 +3,12 @@
 import android.text.StaticLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class yr extends xr {
-    @Override // xr, zr
-    public void a(StaticLayout.Builder builder, TextView textView) {
-        builder.setTextDirection(textView.getTextDirectionHeuristic());
-    }
+public abstract class yr {
+    public abstract void a(StaticLayout.Builder builder, TextView textView);
 
-    @Override // zr
     public boolean b(TextView textView) {
-        return textView.isHorizontallyScrollable();
+        return ((Boolean) zr.e(textView, Boolean.FALSE, "getHorizontallyScrolling")).booleanValue();
     }
 }

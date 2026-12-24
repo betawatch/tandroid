@@ -1,26 +1,169 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class mf7 extends cn {
-    public final /* synthetic */ of7 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class mf7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pk7 b;
+    public final /* synthetic */ long c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mf7(of7 of7Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = of7Var;
+    public /* synthetic */ mf7(pk7 pk7Var, long j, byte b) {
+        this.a = b;
+        this.b = pk7Var;
+        this.c = j;
     }
 
-    @Override // cn, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        of7 of7Var = this.a;
-        int i6 = of7Var.H;
-        int i7 = i5 + i3;
-        int i8 = this.measuredSize;
-        of7Var.c.set((int) f, wz8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x00cd, code lost:
+    
+        if (r6 == null) goto L40;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x00e0  */
+    /* JADX WARN: Removed duplicated region for block: B:56:? A[SYNTHETIC] */
+    /* JADX WARN: Type inference failed for: r6v0, types: [pk7, zg0] */
+    /* JADX WARN: Type inference failed for: r6v10 */
+    /* JADX WARN: Type inference failed for: r6v11 */
+    /* JADX WARN: Type inference failed for: r6v2 */
+    /* JADX WARN: Type inference failed for: r6v5, types: [org.telegram.SQLite.SQLiteCursor] */
+    /* JADX WARN: Type inference failed for: r6v8 */
+    /* JADX WARN: Type inference failed for: r6v9 */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Throwable th;
+        SQLiteCursor sQLiteCursor;
+        byte b = this.a;
+        long j = this.c;
+        ?? r6 = this.b;
+        switch (b) {
+            case 0:
+                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
+                return;
+            case 1:
+                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
+                return;
+            case 2:
+                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
+                return;
+            case 3:
+                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
+                return;
+            case 4:
+                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
+                return;
+            case 5:
+                xw7.f(r6.currentAccount).k(xw7.M5, Long.valueOf(j));
+                return;
+            case 6:
+                r6.g3(0, j, true);
+                return;
+            case 7:
+                long j2 = -j;
+                r6.R0.delete(j2);
+                r6.s0.delete(j2);
+                r6.t0.e(j2);
+                r6.u0.delete(j2);
+                r6.v0.e(j2);
+                return;
+            case 8:
+                r6.getNotificationCenter().k(82, Long.valueOf(j));
+                return;
+            case 9:
+                long j3 = this.c;
+                pk7 pk7Var = this.b;
+                SQLiteCursor sQLiteCursor2 = null;
+                r1 = null;
+                r1 = null;
+                r1 = null;
+                TLRPC.messages_SavedReactionTags messages_savedreactiontags = null;
+                try {
+                    try {
+                        sQLiteCursor = pk7Var.getMessagesStorage().b.queryFinalized("SELECT data FROM saved_reaction_tags WHERE topic_id = ?", Long.valueOf(j3));
+                        try {
+                            boolean next = sQLiteCursor.next();
+                            r6 = sQLiteCursor;
+                            if (next) {
+                                NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
+                                r6 = sQLiteCursor;
+                                if (byteBufferValue != null) {
+                                    messages_savedreactiontags = TLRPC.messages_SavedReactionTags.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
+                                    r6 = sQLiteCursor;
+                                }
+                            }
+                        } catch (Exception e) {
+                            e = e;
+                            zf4.g(e, true);
+                            r6 = sQLiteCursor;
+                            break;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        sQLiteCursor2 = r6;
+                        if (sQLiteCursor2 != null) {
+                            throw th;
+                        }
+                        sQLiteCursor2.dispose();
+                        throw th;
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    sQLiteCursor = null;
+                } catch (Throwable th3) {
+                    th = th3;
+                    if (sQLiteCursor2 != null) {
+                    }
+                }
+                r6.dispose();
+                bm.g3(new kx6((Object) pk7Var, (Object) messages_savedreactiontags, j3, (byte) 3));
+                return;
+            case 10:
+                r6.n.remove(Long.valueOf(j));
+                return;
+            case 11:
+                r6.getNotificationCenter().k(28, Long.valueOf(j));
+                return;
+            case 12:
+                r6.getNotificationCenter().k(256, Long.valueOf(j));
+                return;
+            case 13:
+                r6.g3(0, j, true);
+                return;
+            case 14:
+                r6.g3(0, j, true);
+                return;
+            case 15:
+                r6.getNotificationCenter().k(xw7.f5, Long.valueOf(j), 0L);
+                return;
+            case 16:
+                bm.g3(new mf7(r6, j, (byte) 5));
+                return;
+            case 17:
+                r6.g3(0, j, true);
+                return;
+            case 18:
+                bm.g3(new mf7(r6, j, (byte) 23));
+                return;
+            case 19:
+                r6.g3(0, j, true);
+                return;
+            case 20:
+                r6.g3(0, j, true);
+                return;
+            case 21:
+                r6.g3(0, j, true);
+                return;
+            case 22:
+                r6.g3(0, j, true);
+                return;
+            default:
+                r6.getNotificationsController().N(j);
+                return;
+        }
     }
 }

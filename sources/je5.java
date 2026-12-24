@@ -1,30 +1,24 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class je5 extends BiometricPrompt$AuthenticationCallback {
-    public final /* synthetic */ le5 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class je5 extends View {
+    public final /* synthetic */ jg5 a;
 
-    public je5(le5 le5Var) {
-        this.a = le5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public je5(jg5 jg5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = jg5Var;
     }
 
-    public final void onAuthenticationError(int i, CharSequence charSequence) {
-        le5 le5Var = this.a;
-        if (!le5Var.f() || le5Var.f) {
-            return;
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.a.E0();
         }
-        if (i == 10 || i == 5) {
-            le5Var.c("AUTH_CANCELED");
-        } else {
-            le5Var.a();
-        }
-    }
-
-    public final void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {
-        this.a.c(null);
     }
 }

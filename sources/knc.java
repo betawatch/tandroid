@@ -1,45 +1,68 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class knc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boc b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class knc extends NestedScrollView {
+    public boolean W;
+    public final /* synthetic */ lnc a0;
 
-    public /* synthetic */ knc(boc bocVar, long j, byte b) {
-        this.a = b;
-        this.b = bocVar;
-        this.c = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public knc(lnc lncVar, Context context) {
+        super(context);
+        this.a0 = lncVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        boc bocVar = this.b;
-        switch (b) {
-            case 0:
-                v18.f(bocVar.currentAccount).k(v18.Q1, Long.valueOf(j));
-                break;
-            default:
-                ArrayList arrayList = (ArrayList) bocVar.n.X.f(j);
-                if (arrayList != null) {
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ug7 ug7Var = (ug7) arrayList.get(i);
-                        if (ug7Var == null || ug7Var.k == null) {
-                            arrayList2.add(null);
-                        } else {
-                            arrayList2.add(bocVar.getMessagesStorage().e0(ug7Var.f1(), ug7.B0(ug7Var.k)));
-                        }
-                    }
-                    cm.f3(new e47((Object) bocVar, (Object) arrayList2, (Object) arrayList, (byte) 5));
-                    break;
-                }
-                break;
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a0.A0();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x002b, code lost:
+    
+        if (r8 < (bm.M(90.0f) + (r0 / 2))) goto L6;
+     */
+    @Override // androidx.core.widget.NestedScrollView, android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i2);
+        LinearLayout linearLayout = this.a0.l1;
+        measureChildWithMargins(linearLayout, i, 0, i2, 0);
+        int measuredHeight = linearLayout.getMeasuredHeight();
+        int i3 = (size / 5) << 1;
+        if (measuredHeight - (size - i3) >= bm.M(90.0f)) {
         }
+        i3 = size - measuredHeight;
+        if (i3 < 0) {
+            i3 = 0;
+        }
+        if (getPaddingTop() != i3) {
+            this.W = true;
+            setPadding(0, i3, 0, 0);
+            this.W = false;
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        super.onScrollChanged(i, i2, i3, i4);
+        this.a0.A0();
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.W) {
+            return;
+        }
+        super.requestLayout();
     }
 }

@@ -1,27 +1,57 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ba3 {
-    public final ew4 a;
-    public final uz5 b;
-    public final hga c;
-    public final String d;
-    public final ArrayList e;
-    public final ArrayList f;
-    public final ArrayList g;
-    public final ArrayList h;
+public final class ba3 extends InputStream {
+    public final x93 a;
+    public final da3 b;
+    public boolean d = false;
+    public boolean e = false;
+    public final byte[] c = new byte[1];
 
-    public ba3(ew4 ew4Var, ArrayList arrayList, hga hgaVar, String str, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5) {
-        this.a = ew4Var;
-        this.b = uz5.q(arrayList);
-        this.c = hgaVar;
-        this.d = str;
-        this.e = arrayList2;
-        this.f = arrayList3;
-        this.g = arrayList4;
-        this.h = arrayList5;
+    public ba3(x93 x93Var, da3 da3Var) {
+        this.a = x93Var;
+        this.b = da3Var;
+    }
+
+    @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        if (this.e) {
+            return;
+        }
+        this.a.close();
+        this.e = true;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        uaf.p(!this.e);
+        boolean z = this.d;
+        x93 x93Var = this.a;
+        if (!z) {
+            x93Var.open(this.b);
+            this.d = true;
+        }
+        int read = x93Var.read(bArr, i, i2);
+        if (read == -1) {
+            return -1;
+        }
+        return read;
+    }
+
+    @Override // java.io.InputStream
+    public final int read(byte[] bArr) {
+        return read(bArr, 0, bArr.length);
+    }
+
+    @Override // java.io.InputStream
+    public final int read() {
+        byte[] bArr = this.c;
+        if (read(bArr, 0, bArr.length) == -1) {
+            return -1;
+        }
+        return bArr[0] & 255;
     }
 }

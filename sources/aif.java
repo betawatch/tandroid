@@ -1,24 +1,25 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class aif extends c4 {
-    public static final Parcelable.Creator<aif> CREATOR = new s7f((byte) 5);
-    public int a;
-    public boolean b;
+public abstract class aif {
+    public static boolean a() {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) a.b.getSystemService("appops");
+            Class cls = Integer.TYPE;
+            return ((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke(appOpsManager, 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0;
+        } catch (Exception e) {
+            zf4.g(e, true);
+            return true;
+        }
+    }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        int i2 = this.a;
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        boolean z = this.b;
-        hkf.q(parcel, 3, 4);
-        parcel.writeInt(z ? 1 : 0);
-        hkf.s(parcel, r);
+    public static boolean b() {
+        return !TextUtils.isEmpty(bm.n1("ro.miui.ui.version.name"));
     }
 }

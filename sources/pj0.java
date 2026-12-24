@@ -1,13 +1,24 @@
 // default package
 
-import java.math.BigInteger;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class pj0 {
-    public static final /* synthetic */ int a = 0;
+public final class pj0 {
+    public int a;
+    public int b;
+    public String c;
 
-    static {
-        new BigInteger("16a09e667f3bcc908b2fb1366ea957d3e3adec17512775099da2f590b0667322a", 16);
+    public static h1 a() {
+        h1 h1Var = new h1();
+        h1Var.b = 0;
+        h1Var.c = "";
+        return h1Var;
+    }
+
+    public final String toString() {
+        int i = this.a;
+        int i2 = d0e.a;
+        w1e w1eVar = lud.c;
+        Integer valueOf = Integer.valueOf(i);
+        return ho4.q("Response Code: ", (!w1eVar.containsKey(valueOf) ? lud.b : (lud) w1eVar.get(valueOf)).toString(), ", Debug Message: ", this.c);
     }
 }

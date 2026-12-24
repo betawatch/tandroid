@@ -1,119 +1,299 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.content.res.Resources;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class as2 extends LinearLayout implements c6c {
-    public final f6c a;
-    public final qh7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final boolean h;
-    public boolean n;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class as2 extends Drawable {
+    public final /* synthetic */ byte a;
+    public Object b;
 
-    public as2(f6c f6cVar, Context context, boolean z) {
-        super(context);
-        this.a = f6cVar;
-        this.h = z;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        qh7 qh7Var = new qh7((byte) 1);
-        this.b = qh7Var;
-        frameLayout.setBackground(qh7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, zdf.e(24, 24, 17));
-        LinearLayout k = le9.k(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = wz8.m(k, textView, zdf.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = m;
-        m.setGravity(17);
-        m.setMinWidth(cm.M(20.66f));
-        m.setPadding(cm.M(6.33f), 0, cm.M(6.33f), 0);
-        m.setTextSize(1, 16.0f);
-        if (on6.a0) {
-            addView(m, zdf.j(13.33f, 0.0f));
-            addView(k, zdf.q(0, -2, 1.0f, 23, 20, 0, z ? 12 : 16, 0));
-            addView(frameLayout, zdf.t(28, 28, 21, 0, 0, z ? 9 : 14, 0));
-        } else {
-            addView(frameLayout, zdf.t(28, 28, 19, z ? 9 : 14, 0, 0, 0));
-            addView(k, zdf.q(0, -2, 1.0f, 23, z ? 12 : 16, 0, 20, 0));
-            addView(m, zdf.j(0.0f, 13.33f));
-        }
-        updateColors();
-        setUnreadMode(true);
-    }
-
-    public final void a(int i, int i2, int i3, CharSequence charSequence, CharSequence charSequence2, boolean z) {
-        this.c.setVisibility(i3 != 0 ? 0 : 8);
-        this.e.setTranslationX(i3 == 0 ? cm.M(2.0f) : 0.0f);
-        this.b.b(i, i2);
-        this.d.setImageResource(i3);
-        setTitle(charSequence);
-        setValue(charSequence2);
-        setUnreadMode(z);
-    }
-
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(j6c.A6));
-        hashSet.add(Integer.valueOf(j6c.O8));
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(this.h ? 44.0f : 50.0f), TLObject.FLAG_30));
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.e.setText(charSequence);
-    }
-
-    public void setUnreadMode(boolean z) {
-        if (this.n != z) {
-            this.n = z;
-            float f = z ? 13.0f : 16.0f;
-            TextView textView = this.f;
-            textView.setTextSize(1, f);
-            textView.setTypeface(z ? cm.o() : null);
-            int i = z ? j6c.Q8 : j6c.h6;
-            f6c f6cVar = this.a;
-            m7c.X(textView, i, f6cVar);
-            textView.setBackground(z ? j6c.Y(cm.M(10.33f), j6c.u0(j6c.O8, f6cVar)) : null);
+    public as2(View view) {
+        this.a = (byte) 0;
+        this.b = new Paint(1);
+        if (view != null) {
+            view.addOnAttachStateChangeListener(new id(this, (byte) 7));
+            if (view.isAttachedToWindow()) {
+                view.post(new pe2(this, (byte) 10));
+            }
         }
     }
 
-    public void setValue(CharSequence charSequence) {
-        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
-        TextView textView = this.f;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
+    @Override // android.graphics.drawable.Drawable
+    public void applyTheme(Resources.Theme theme) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.applyTheme(theme);
+                    break;
+                }
+                break;
+            default:
+                super.applyTheme(theme);
+                break;
+        }
     }
 
-    @Override // c6c
-    public final void updateColors() {
-        int i = j6c.A6;
-        f6c f6cVar = this.a;
-        this.e.setTextColor(j6c.u0(i, f6cVar));
-        int u0 = j6c.u0(this.n ? j6c.Q8 : j6c.h6, f6cVar);
-        TextView textView = this.f;
-        textView.setTextColor(u0);
-        textView.setBackground(this.n ? j6c.Y(cm.M(10.33f), j6c.u0(j6c.O8, f6cVar)) : null);
-        this.b.b = f6cVar != null ? f6cVar.a() : j6c.I.o();
+    @Override // android.graphics.drawable.Drawable
+    public final void clearColorFilter() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    super.clearColorFilter();
+                    break;
+                } else {
+                    drawable.clearColorFilter();
+                    break;
+                }
+            default:
+                super.clearColorFilter();
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Drawable getCurrent() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.getCurrent();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumHeight() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.getMinimumHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getMinimumWidth() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.getMinimumWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean getPadding(Rect rect) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.getPadding(rect);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int[] getState() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.getState();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final Region getTransparentRegion() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.getTransparentRegion();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void jumpToCurrentState() {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.jumpToCurrentState();
+                    break;
+                }
+                break;
+            default:
+                super.jumpToCurrentState();
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public boolean onLevelChange(int i) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.onLevelChange(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setAlpha(int i) {
+        ((Paint) this.b).setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setChangingConfigurations(int i) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    super.setChangingConfigurations(i);
+                    break;
+                } else {
+                    drawable.setChangingConfigurations(i);
+                    break;
+                }
+            default:
+                super.setChangingConfigurations(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    super.setColorFilter(i, mode);
+                    break;
+                } else {
+                    drawable.setColorFilter(i, mode);
+                    break;
+                }
+            default:
+                super.setColorFilter(i, mode);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setFilterBitmap(boolean z) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.setFilterBitmap(z);
+                    break;
+                }
+                break;
+            default:
+                super.setFilterBitmap(z);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspot(float f, float f2) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.setHotspot(f, f2);
+                    break;
+                }
+                break;
+            default:
+                super.setHotspot(f, f2);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setHotspotBounds(int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable != null) {
+                    drawable.setHotspotBounds(i, i2, i3, i4);
+                    break;
+                }
+                break;
+            default:
+                super.setHotspotBounds(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final boolean setState(int[] iArr) {
+        switch (this.a) {
+            case 1:
+                Drawable drawable = (Drawable) this.b;
+                if (drawable == null) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return super.setState(iArr);
+    }
+
+    public void a() {
+    }
+
+    public void b() {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setColorFilter(ColorFilter colorFilter) {
+        ((Paint) this.b).setColorFilter(colorFilter);
+    }
+
+    public /* synthetic */ as2() {
+        this.a = (byte) 1;
     }
 }

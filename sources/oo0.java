@@ -1,35 +1,30 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oo0 implements Runnable {
+public final /* synthetic */ class oo0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ SpannableStringBuilder b;
+    public final /* synthetic */ cqc b;
+    public final /* synthetic */ cqc c;
 
-    public /* synthetic */ oo0(SpannableStringBuilder spannableStringBuilder, byte b) {
+    public /* synthetic */ oo0(cqc cqcVar, cqc cqcVar2, byte b) {
         this.a = b;
-        this.b = spannableStringBuilder;
+        this.b = cqcVar;
+        this.c = cqcVar2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SpannableStringBuilder spannableStringBuilder = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                d51 Y = d51.Y();
-                if (Y != null) {
-                    Y.Q(R.raw.forward, 30, spannableStringBuilder).j();
-                    break;
-                }
+                bm.g3(new lz6(tL_error, this.b, this.c));
                 break;
             default:
-                w41 I = r78.h().I(R.raw.contact_check, on6.M0(2131749470, null), spannableStringBuilder);
-                I.u = true;
-                I.j();
+                bm.g3(new og7(tL_error, this.b, tLObject, this.c, (byte) 9));
                 break;
         }
     }

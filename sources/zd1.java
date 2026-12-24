@@ -1,48 +1,63 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import androidx.car.app.g;
+import androidx.car.app.media.OpenMicrophoneResponse;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zd1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ htb b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class zd1 {
+    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
+    public static final String AUDIO_CONTENT_MIME = "audio/l16";
+    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
+    private static final int RECORDSTATE_RECORDING = 1;
+    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
+    private static final int RECORDSTATE_STOPPED = 0;
+    private final g mCarContext;
+    private OpenMicrophoneResponse mOpenMicrophoneResponse;
+    private int mRecordingState = 0;
+    private final Object mRecordingStateLock = new Object();
 
-    public /* synthetic */ zd1(htb htbVar, byte b) {
-        this.a = b;
-        this.b = htbVar;
+    public static zd1 create(g gVar) {
+        throw null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        htb htbVar = this.b;
-        switch (b) {
-            case 0:
-                htbVar.n();
-                break;
-            case 1:
-                htbVar.N0 = false;
-                htbVar.O0 = TLObject.FLAG_31;
-                htbVar.invalidate();
-                htbVar.V0.setVisibility(0);
-                htbVar.W0.setVisibility(0);
-                break;
-            default:
-                qtb qtbVar = htbVar.V1;
-                gtb gtbVar = qtbVar.b1;
-                if (gtbVar != null) {
-                    gtbVar.S = false;
-                    gtbVar.b();
-                    gtb gtbVar2 = qtbVar.b1;
-                    gtbVar2.m(0L);
-                    fbc fbcVar = gtbVar2.J;
-                    if (fbcVar != null) {
-                        fbcVar.setProgress(0L);
-                        break;
-                    }
-                }
-                break;
+    public int read(byte[] bArr, int i, int i2) {
+        synchronized (this.mRecordingStateLock) {
+            int i3 = this.mRecordingState;
+            if (i3 == 0) {
+                throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
+            }
+            if (i3 != 2) {
+                return readInternal(bArr, i, i2);
+            }
+            return -1;
         }
     }
+
+    public abstract int readInternal(byte[] bArr, int i, int i2);
+
+    public void startRecording() {
+        synchronized (this.mRecordingStateLock) {
+            if (this.mRecordingState == 0) {
+                throw null;
+            }
+            throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
+        }
+    }
+
+    public void stopRecording() {
+        synchronized (this.mRecordingStateLock) {
+            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
+            if (openMicrophoneResponse != null) {
+                if (this.mRecordingState != 2) {
+                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
+                }
+                this.mOpenMicrophoneResponse = null;
+            }
+            stopRecordingInternal();
+            this.mRecordingState = 0;
+        }
+    }
+
+    public abstract void stopRecordingInternal();
 }

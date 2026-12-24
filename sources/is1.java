@@ -1,36 +1,224 @@
 // default package
 
-import android.app.Activity;
-import android.view.KeyEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class is1 extends FrameLayout {
-    public final /* synthetic */ zw1 a;
+public final class is1 implements dz2 {
+    public final /* synthetic */ zv1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public is1(zw1 zw1Var, Activity activity) {
-        super(activity);
-        this.a = zw1Var;
+    public is1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
-            this.a.S5(true);
-        }
-        return super.dispatchKeyEvent(keyEvent);
+    @Override // dz2
+    public final boolean B() {
+        return false;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int min = Math.min(View.MeasureSpec.getSize(i2), cm.M(300.0f));
-        if (min == 0) {
-            min = cm.M(300.0f);
+    @Override // dz2
+    public final boolean C(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // dz2
+    public final String E(boolean z) {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean H() {
+        return false;
+    }
+
+    @Override // dz2
+    public final g16 I(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean M() {
+        return false;
+    }
+
+    @Override // dz2
+    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+        if (inputStickerSet != null) {
+            zv1 zv1Var = this.a;
+            if (zv1Var.getParentActivity() != null) {
+                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
+                tL_inputStickerSetID.id = inputStickerSet.id;
+                ngb ngbVar = new ngb(zv1Var.getParentActivity(), zv1Var, tL_inputStickerSetID, null, zv1Var.b0, zv1Var.Ia);
+                boolean V7 = zv1Var.V7();
+                ngbVar.g0 = V7;
+                ngbVar.h = V7;
+                ngbVar.Y1 = z;
+                zv1Var.showDialog(ngbVar);
+            }
         }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_31));
+    }
+
+    @Override // dz2
+    public final boolean R(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // dz2
+    public final Boolean T(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean U() {
+        return true;
+    }
+
+    @Override // dz2
+    public final long a() {
+        return this.a.m6;
+    }
+
+    @Override // dz2
+    public final boolean b() {
+        return this.a.L4();
+    }
+
+    @Override // dz2
+    public final boolean c() {
+        return this.a.h4 == 1;
+    }
+
+    @Override // dz2
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // dz2
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // dz2
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // dz2
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // dz2
+    public final boolean k(int i) {
+        return true;
+    }
+
+    @Override // dz2
+    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+        this.a.b0.e(document, str, obj, null, true, z, i, i2);
+    }
+
+    @Override // dz2
+    public final boolean o() {
+        return false;
+    }
+
+    @Override // dz2
+    public final boolean u() {
+        return true;
+    }
+
+    @Override // dz2
+    public final fc7 y() {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean z() {
+        return false;
+    }
+
+    @Override // dz2
+    public final void N() {
+    }
+
+    @Override // dz2
+    public final void P() {
+    }
+
+    @Override // dz2
+    public final void q() {
+    }
+
+    @Override // dz2
+    public final void r() {
+    }
+
+    @Override // dz2
+    public final void A(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void D(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void G(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void K(iia iiaVar) {
+    }
+
+    @Override // dz2
+    public final void S(String str) {
+    }
+
+    @Override // dz2
+    public final void m(String str) {
+    }
+
+    @Override // dz2
+    public final void n(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void p(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void s(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void w(String str) {
+    }
+
+    @Override // dz2
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override // dz2
+    public final void t(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override // dz2
+    public final void i(CharSequence charSequence, String str, nx1 nx1Var) {
+    }
+
+    @Override // dz2
+    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

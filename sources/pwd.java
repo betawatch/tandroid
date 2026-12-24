@@ -1,37 +1,34 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.util.Log;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class pwd extends oa5 {
-    @Override // di0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final /* synthetic */ class pwd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dxd b;
+
+    public /* synthetic */ pwd(dxd dxdVar, byte b) {
+        this.a = b;
+        this.b = dxdVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dxd dxdVar = this.b;
+        switch (b) {
+            case 0:
+                ql6 ql6Var = dxd.i;
+                Log.i(ql6Var.a, ql6Var.d("transfer with type = %d has timed out", Integer.valueOf(dxdVar.e)));
+                dxdVar.b(101);
+                break;
+            default:
+                oq9 oq9Var = new oq9((Object) dxdVar, (byte) 21);
+                fla flaVar = dxdVar.f;
+                raf.h(flaVar);
+                flaVar.a(oq9Var);
+                break;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
-        return queryLocalInterface instanceof rvd ? (rvd) queryLocalInterface : new rvd(iBinder);
-    }
-
-    @Override // di0
-    public final int i() {
-        return 12600000;
-    }
-
-    @Override // di0
-    public final String l() {
-        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
-    }
-
-    @Override // di0
-    public final String n() {
-        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
-    }
-
-    @Override // di0
-    public final boolean x() {
-        return true;
     }
 }

@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class pbe {
-    public static void a(int i, int i2, int i3) {
-        if (i < 0 || i2 > i3) {
-            nn6.h(i3, xv2.p("fromIndex: ", i, ", toIndex: ", i2, ", size: "));
-        } else {
-            if (i <= i2) {
-                return;
-            }
-            nn6.k(y40.h(i, i2, "fromIndex: ", " > toIndex: "));
+public final class pbe implements m08 {
+    public static final pbe a = new pbe();
+
+    static {
+        m0c.y(m0c.n(lqd.class, new ipd(1)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

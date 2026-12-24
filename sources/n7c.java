@@ -1,9 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface n7c {
-    void a(float f);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum n7c extends t9c {
+    public n7c() {
+        super("ScriptDataEndTagName", 18);
+    }
 
-    void b();
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        t9c.b(d7cVar, rl1Var, t9c.f);
+    }
 }

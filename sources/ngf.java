@@ -1,12 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class ngf {
-    public static void a() {
-        for (int i = 0; i < 4; i++) {
-            ep7.s1(i).d4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
-            cm.f3(new cy0(i, (byte) 6));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ngf implements m08 {
+    public static final ngf a = new ngf();
+
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

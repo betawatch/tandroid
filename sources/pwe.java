@@ -1,134 +1,26 @@
 // default package
 
-import java.math.RoundingMode;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class pwe {
-    public final String a;
-    public final char[] b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
-
-    /* JADX WARN: Removed duplicated region for block: B:15:0x0060 A[LOOP:0: B:13:0x005c->B:15:0x0060, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public pwe(String str, char[] cArr, byte[] bArr, boolean z) {
-        int numberOfLeadingZeros;
-        int i;
-        this.a = str;
-        cArr.getClass();
-        this.b = cArr;
-        try {
-            int length = cArr.length;
-            RoundingMode roundingMode = RoundingMode.UNNECESSARY;
-            if (length <= 0) {
-                throw new IllegalArgumentException("x (0) must be > 0");
+public abstract class pwe {
+    public static final Object a(long j, nz2 nz2Var) {
+        if (j > 0) {
+            gc1 gc1Var = new gc1(1, l4f.a(nz2Var));
+            gc1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(gc1Var.e).b(j, gc1Var);
             }
-            switch (txe.a[roundingMode.ordinal()]) {
-                case 1:
-                    if (((length - 1) & length) != 0) {
-                        throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-                    }
-                case 2:
-                case 3:
-                    numberOfLeadingZeros = 31 - Integer.numberOfLeadingZeros(length);
-                    this.d = numberOfLeadingZeros;
-                    int numberOfTrailingZeros = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                    int i2 = 1 << (3 - numberOfTrailingZeros);
-                    this.e = i2;
-                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros;
-                    this.c = length - 1;
-                    this.g = bArr;
-                    boolean[] zArr = new boolean[i2];
-                    for (i = 0; i < this.f; i++) {
-                        int i3 = this.d;
-                        RoundingMode roundingMode2 = RoundingMode.CEILING;
-                        zArr[ktf.a(i << 3, i3)] = true;
-                    }
-                    this.h = z;
-                    return;
-                case 4:
-                case 5:
-                    numberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(length - 1);
-                    this.d = numberOfLeadingZeros;
-                    int numberOfTrailingZeros2 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                    int i22 = 1 << (3 - numberOfTrailingZeros2);
-                    this.e = i22;
-                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros2;
-                    this.c = length - 1;
-                    this.g = bArr;
-                    boolean[] zArr2 = new boolean[i22];
-                    while (i < this.f) {
-                    }
-                    this.h = z;
-                    return;
-                case 6:
-                case 7:
-                case 8:
-                    int numberOfLeadingZeros2 = Integer.numberOfLeadingZeros(length);
-                    numberOfLeadingZeros = (31 - numberOfLeadingZeros2) + ((((-1257966797) >>> numberOfLeadingZeros2) - length) >>> 31);
-                    this.d = numberOfLeadingZeros;
-                    int numberOfTrailingZeros22 = Integer.numberOfTrailingZeros(numberOfLeadingZeros);
-                    int i222 = 1 << (3 - numberOfTrailingZeros22);
-                    this.e = i222;
-                    this.f = numberOfLeadingZeros >> numberOfTrailingZeros22;
-                    this.c = length - 1;
-                    this.g = bArr;
-                    boolean[] zArr22 = new boolean[i222];
-                    while (i < this.f) {
-                    }
-                    this.h = z;
-                    return;
-                default:
-                    throw new AssertionError();
+            Object q = gc1Var.q();
+            if (q == j03.a) {
+                return q;
             }
-        } catch (ArithmeticException e) {
-            throw new IllegalArgumentException(le9.l(cArr.length, "Illegal alphabet length "), e);
         }
+        return emc.a;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pwe)) {
-            return false;
-        }
-        pwe pweVar = (pwe) obj;
-        return this.h == pweVar.h && Arrays.equals(this.b, pweVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.b) + (true != this.h ? 1237 : 1231);
-    }
-
-    public final String toString() {
-        return this.a;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public pwe(String str, char[] cArr) {
-        this(str, cArr, r1, false);
-        byte[] bArr = new byte[128];
-        Arrays.fill(bArr, (byte) -1);
-        for (int i = 0; i < cArr.length; i++) {
-            char c = cArr[i];
-            if (!(c < 128)) {
-                nn6.k(jrf.a("Non-ASCII character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            if (!(bArr[c] == -1)) {
-                nn6.k(jrf.a("Duplicate character: %s", Character.valueOf(c)));
-                throw null;
-            }
-            bArr[c] = (byte) i;
-        }
+    public static final og3 b(a03 a03Var) {
+        yz2 yz2Var = a03Var.get(bm2.b);
+        og3 og3Var = yz2Var instanceof og3 ? (og3) yz2Var : null;
+        return og3Var == null ? rd3.a : og3Var;
     }
 }

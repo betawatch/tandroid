@@ -4,13 +4,13 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class TabTemplate implements r2c {
+public class TabTemplate implements ywb {
     private final String mActiveTabContentId;
     private final Action mHeaderAction;
     private final boolean mIsLoading;
-    private final e0c mTabCallbackDelegate;
+    private final jub mTabCallbackDelegate;
     private final TabContents mTabContents;
     private final List<Tab> mTabs;
 
@@ -46,10 +46,10 @@ public class TabTemplate implements r2c {
         return action;
     }
 
-    public e0c getTabCallbackDelegate() {
-        e0c e0cVar = this.mTabCallbackDelegate;
-        Objects.requireNonNull(e0cVar);
-        return e0cVar;
+    public jub getTabCallbackDelegate() {
+        jub jubVar = this.mTabCallbackDelegate;
+        Objects.requireNonNull(jubVar);
+        return jubVar;
     }
 
     public TabContents getTabContents() {
@@ -75,7 +75,7 @@ public class TabTemplate implements r2c {
         return "TabTemplate";
     }
 
-    public TabTemplate(g0c g0cVar) {
+    public TabTemplate(lub lubVar) {
         throw null;
     }
 }

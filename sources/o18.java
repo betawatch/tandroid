@@ -1,27 +1,27 @@
 // default package
 
-import android.view.View;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class o18 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ n18 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ v18 c;
+public final class o18 {
+    public static final o18 a = new o18();
 
-    public o18(v18 v18Var, n18 n18Var, int i) {
-        this.c = v18Var;
-        this.a = n18Var;
-        this.b = i;
+    public final OnBackInvokedCallback a(yv4 yv4Var) {
+        yv4Var.getClass();
+        return new up(yv4Var, (byte) 1);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.c.a(this.a, this.b);
+    public final void b(Object obj, int i, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.c.n(this.a, this.b);
+    public final void c(Object obj, Object obj2) {
+        obj.getClass();
+        obj2.getClass();
+        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
     }
 }

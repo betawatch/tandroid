@@ -1,46 +1,34 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.text.SpannableStringBuilder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class rk3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yk3 b;
+public final class rk3 extends h99 {
+    public final /* synthetic */ byte f0 = 0;
+    public final /* synthetic */ Object g0;
 
-    public /* synthetic */ rk3(yk3 yk3Var, byte b) {
-        this.a = b;
-        this.b = yk3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rk3(scc sccVar, SpannableStringBuilder spannableStringBuilder, SpannableStringBuilder spannableStringBuilder2) {
+        super(spannableStringBuilder, spannableStringBuilder2);
+        this.g0 = sccVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        yk3 yk3Var = this.b;
+    @Override // h99
+    public final float d() {
+        byte b = this.f0;
+        Object obj = this.g0;
         switch (b) {
             case 0:
-                yk3Var.Y3 = 1.0f;
-                yk3Var.b4 = null;
-                yk3Var.c4 = null;
-                yk3Var.d4 = null;
-                yk3Var.invalidate();
-                break;
-            case 1:
-                yk3Var.Z3 = 1.0f;
-                yk3Var.invalidate();
-                break;
+                return ((nm3) obj).a.getViewOffset();
             default:
-                int i = (yk3Var.V2 ? 1 : 0) + (yk3Var.T2 ? 2 : 0) + (yk3Var.U2 ? 4 : 0);
-                int i2 = yk3Var.y4;
-                if (i2 != i) {
-                    yk3Var.D(i2, i);
-                } else {
-                    yk3Var.C4 = false;
-                    yk3Var.A4 = i2;
-                }
-                yk3Var.invalidate();
-                break;
+                return ((scc) obj).O.m3;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rk3(String str, String str2, nm3 nm3Var) {
+        super(str, str2);
+        this.g0 = nm3Var;
     }
 }

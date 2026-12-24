@@ -1,138 +1,132 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Paint;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Point;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class sx0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ty0 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class sx0 extends o32 {
+    public final /* synthetic */ byte d0;
+    public final /* synthetic */ Object e0;
 
-    public /* synthetic */ sx0(ty0 ty0Var, byte b) {
-        this.a = b;
-        this.b = ty0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sx0(byte b, Context context, Object obj) {
+        super(context);
+        this.d0 = b;
+        this.e0 = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        ty0 ty0Var = this.b;
+    /* JADX WARN: Removed duplicated region for block: B:13:0x004b  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x0096  */
+    @Override // android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        float f;
+        int size;
+        byte b = this.d0;
+        Object obj = this.e0;
         switch (b) {
             case 0:
-                ty0Var.q();
-                break;
-            case 1:
-                if (!ty0Var.h0 && ty0Var.O != 0) {
-                    TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
-                    tL_messages_prolongWebView.bot = ep7.s1(ty0Var.L).o1(ty0Var.M);
-                    tL_messages_prolongWebView.peer = ep7.s1(ty0Var.L).j1(ty0Var.N);
-                    tL_messages_prolongWebView.query_id = ty0Var.O;
-                    tL_messages_prolongWebView.silent = false;
-                    if (ty0Var.P != 0) {
-                        noa.B(ty0Var.L);
-                        int i = ty0Var.P;
-                        TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
-                        tL_inputReplyToMessage.reply_to_msg_id = i;
-                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
-                        if (ty0Var.Q != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = ep7.s1(ty0Var.L).j1(ty0Var.Q);
-                            tL_messages_prolongWebView.reply_to.flags |= 32;
+                by0 by0Var = (by0) obj;
+                xx0 xx0Var = by0Var.n0;
+                int size2 = View.MeasureSpec.getSize(i2);
+                if (!bm.S1()) {
+                    Point point = bm.q;
+                    if (point.x > point.y) {
+                        i3 = (int) (size2 / 3.5f);
+                        if (i3 < 0) {
+                            i3 = 0;
                         }
-                        tL_messages_prolongWebView.flags |= 1;
-                    } else if (ty0Var.Q != 0) {
-                        TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
-                        tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = ep7.s1(ty0Var.L).j1(ty0Var.Q);
-                        tL_messages_prolongWebView.flags |= 1;
-                    }
-                    ConnectionsManager.getInstance(ty0Var.L).sendRequest(tL_messages_prolongWebView, new px0(ty0Var, b2));
-                    break;
-                }
-                break;
-            case 2:
-                ty0Var.I();
-                break;
-            case 3:
-                ty0Var.x.requestLayout();
-                break;
-            case 4:
-                if (!ty0Var.H.A()) {
-                    ty0Var.v();
-                    break;
-                }
-                break;
-            case 5:
-                ty0Var.C0 = true;
-                ty0Var.m(true);
-                break;
-            case 6:
-                ty0Var.w();
-                break;
-            case 7:
-                ky0 ky0Var = ty0Var.x;
-                float swipeOffsetY = ky0Var.getSwipeOffsetY();
-                Paint paint = ty0Var.T;
-                if (swipeOffsetY > 0.0f) {
-                    paint.setAlpha((int) ((1.0f - dff.a(ky0Var.getSwipeOffsetY() / ky0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
-                } else {
-                    paint.setAlpha(64);
-                }
-                ty0Var.f.invalidate();
-                ty0Var.H.l(false, false);
-                if (ty0Var.d != null) {
-                    float f = (1.0f - (Math.min(ky0Var.getTopActionBarOffsetY(), ky0Var.getTranslationY() - ky0Var.getTopActionBarOffsetY()) / ky0Var.getTopActionBarOffsetY()) > 0.5f ? 1 : 0) * 100.0f;
-                    j7b j7bVar = ty0Var.d;
-                    k7b k7bVar = j7bVar.m;
-                    if (((float) k7bVar.i) != f) {
-                        k7bVar.i = f;
-                        j7bVar.h();
+                        f = i3;
+                        if (getOffsetY() != f && !by0Var.e0 && by0Var.V0) {
+                            by0Var.H = true;
+                            setOffsetY(f);
+                            by0Var.H = false;
+                            by0Var.V0 = false;
+                        }
+                        if (!by0Var.f0 && bm.S1() && !bm.E && !bm.R1()) {
+                            Point point2 = bm.q;
+                            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point2.x, point2.y) * 0.8f), TLObject.FLAG_30);
+                        }
+                        size = View.MeasureSpec.getSize(i2);
+                        if (!by0Var.f0) {
+                            size = (size - bm.m) - a.getCurrentActionBarHeight();
+                        }
+                        if (xx0Var != null && xx0Var.getTotalHeight() > 0) {
+                            size -= xx0Var.getTotalHeight();
+                        }
+                        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(24.0f) + size, TLObject.FLAG_30));
+                        break;
                     }
                 }
-                if (ty0Var.i0) {
-                    int i2 = ty0Var.n.bottom;
-                } else {
-                    ky0Var.getSwipeOffsetY();
+                i3 = (size2 / 5) << 1;
+                if (i3 < 0) {
                 }
-                System.currentTimeMillis();
-                break;
-            case 8:
-                ty0Var.H.l(true, false);
-                break;
-            case 9:
-                Activity activity = ty0Var.p0;
-                if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).t0(zw1.ka(ty0Var.M));
+                f = i3;
+                if (getOffsetY() != f) {
+                    by0Var.H = true;
+                    setOffsetY(f);
+                    by0Var.H = false;
+                    by0Var.V0 = false;
                 }
-                ty0Var.m(true);
+                if (!by0Var.f0) {
+                    Point point22 = bm.q;
+                    i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point22.x, point22.y) * 0.8f), TLObject.FLAG_30);
+                }
+                size = View.MeasureSpec.getSize(i2);
+                if (!by0Var.f0) {
+                }
+                if (xx0Var != null) {
+                    size -= xx0Var.getTotalHeight();
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(24.0f) + size, TLObject.FLAG_30));
+            default:
+                p32 p32Var = (p32) obj;
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - p32Var.d.N0()) - bm.M(84.0f)) + p32Var.b0, TLObject.FLAG_30));
                 break;
-            case 10:
-                ly0 ly0Var = ty0Var.H;
-                ly0Var.getClass();
-                ly0Var.T = System.currentTimeMillis();
-                ly0Var.v("settings_button_pressed", null);
-                break;
-            case 11:
-                l47.d0(ty0Var.L).z0(ty0Var.M, l47.i2 ? 1 : 0, null);
-                break;
-            case 12:
-                l21.u(ty0Var.getContext(), on6.M0(2131752868, null));
-                break;
-            case 13:
-                or9.y0(ty0Var.L, ty0Var.getContext(), new d51(p31.a(ty0Var.getContext()), ty0Var.J), ty0Var.M);
-                break;
-            case 14:
-                ty0.l(ty0Var.L, ty0Var.M, new sx0(ty0Var, (byte) 15));
-                break;
-            case 15:
-                ty0Var.m(false);
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.d0) {
+            case 0:
+                if (!((by0) this.e0).H) {
+                    super.requestLayout();
+                    break;
+                }
                 break;
             default:
-                ty0Var.m(false);
+                super.requestLayout();
+                break;
+        }
+    }
+
+    @Override // o32, android.view.View
+    public final void setTranslationY(float f) {
+        switch (this.d0) {
+            case 0:
+                super.setTranslationY(f);
+                by0 by0Var = (by0) this.e0;
+                fr0 fr0Var = by0Var.o0;
+                if (fr0Var != null) {
+                    fr0Var.setTranslationY(bm.M(24.0f) + f);
+                }
+                FrameLayout frameLayout = by0Var.r0;
+                if (frameLayout != null) {
+                    frameLayout.setTranslationY(by0Var.x.getTranslationY() + bm.Y1(by0Var.h0, a.getCurrentActionBarHeight() - bm.M(24.0f), bm.M(70.0f) + by0Var.n.top));
+                    break;
+                }
+                break;
+            default:
+                super.setTranslationY(f);
                 break;
         }
     }

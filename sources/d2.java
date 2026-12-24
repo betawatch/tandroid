@@ -1,9 +1,36 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class d2 implements Iterable, Closeable {
-    public abstract void k();
+public abstract class d2 implements yz2 {
+    public final zz2 a;
+
+    public d2(zz2 zz2Var) {
+        this.a = zz2Var;
+    }
+
+    @Override // a03
+    public final Object fold(Object obj, ow4 ow4Var) {
+        return ow4Var.invoke(obj, this);
+    }
+
+    @Override // a03
+    public yz2 get(zz2 zz2Var) {
+        return yre.a(this, zz2Var);
+    }
+
+    @Override // yz2
+    public final zz2 getKey() {
+        return this.a;
+    }
+
+    @Override // a03
+    public a03 minusKey(zz2 zz2Var) {
+        return yre.b(this, zz2Var);
+    }
+
+    @Override // a03
+    public final a03 plus(a03 a03Var) {
+        return yre.c(this, a03Var);
+    }
 }

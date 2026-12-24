@@ -1,67 +1,57 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jh6 implements ck, wd, n4b {
+public final /* synthetic */ class jh6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ th6 b;
+    public final /* synthetic */ Surface b;
+    public final /* synthetic */ SurfaceTexture c;
 
-    public /* synthetic */ jh6(th6 th6Var, byte b) {
+    public /* synthetic */ jh6(Surface surface, SurfaceTexture surfaceTexture, byte b) {
         this.a = b;
-        this.b = th6Var;
+        this.b = surface;
+        this.c = surfaceTexture;
     }
 
-    @Override // ck
-    public final void B(int i, int i2, boolean z) {
-        this.b.h0(i);
-    }
-
-    @Override // n4b
-    public final void n(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        th6 th6Var = this.b;
+        SurfaceTexture surfaceTexture = this.c;
+        Surface surface = this.b;
         switch (b) {
+            case 0:
+                if (surface != null) {
+                    surface.release();
+                }
+                surfaceTexture.release();
+                break;
+            case 1:
+                if (surface != null) {
+                    surface.release();
+                }
+                if (surfaceTexture != null) {
+                    surfaceTexture.release();
+                    break;
+                }
+                break;
             case 2:
-                if (i >= th6Var.S.size()) {
-                    th6Var.x.setText("");
-                    break;
-                } else {
-                    th6Var.x.setText(on6.s(th6Var.getConnectionsManager().getCurrentTime() + ((Integer) r0.get(i)).intValue(), false));
-                    break;
+                if (surface != null) {
+                    surface.release();
                 }
+                surfaceTexture.release();
+                break;
+            case 3:
+                bm.g3(new jh6(surface, surfaceTexture, (byte) 4));
+                break;
             default:
-                th6Var.J.clearFocus();
-                th6Var.R = true;
-                ArrayList arrayList = th6Var.U;
-                int size = arrayList.size();
-                oh6 oh6Var = th6Var.J;
-                if (i < size) {
-                    oh6Var.setText(((Integer) arrayList.get(i)).toString());
-                } else {
-                    oh6Var.setText("");
+                if (surface != null) {
+                    surface.release();
                 }
-                th6Var.R = false;
+                surfaceTexture.release();
                 break;
         }
-    }
-
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        th6 th6Var = this.b;
-        th6Var.W.a(th6Var.e);
-        th6Var.finishFragment();
-    }
-
-    @Override // n4b
-    public final void q() {
-        byte b = this.a;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
     }
 }

@@ -1,22 +1,66 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class pya extends tva {
-    public final /* synthetic */ e T2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class pya extends oya {
+    public Activity U;
+    public final Rect V;
+    public int W;
+    public boolean a0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pya(Context context, String str, String str2, f6c f6cVar, e eVar) {
-        super(context, null, str, false, str2, false, f6cVar);
-        this.T2 = eVar;
+    public pya(Context context, Activity activity) {
+        super(context, null);
+        this.V = new Rect();
+        setActivity(activity);
     }
 
-    @Override // tva
-    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        cm.g3(new e59(this.T2, cu6Var, i, (byte) 12), 100L);
+    @Override // oya
+    public int J() {
+        View rootView = getRootView();
+        Rect rect = this.V;
+        getWindowVisibleDisplayFrame(rect);
+        if (this.a0) {
+            return ((rootView.getHeight() - (rect.top != 0 ? bm.m : 0)) - bm.s1(rootView)) - (rect.bottom - rect.top);
+        }
+        int height = (this.U.getWindow().getDecorView().getHeight() - bm.s1(rootView)) - rootView.getBottom();
+        if (height <= Math.max(bm.M(10.0f), bm.m)) {
+            return 0;
+        }
+        return height;
+    }
+
+    @Override // oya
+    public void K() {
+        if (this.n == null && this.r.isEmpty()) {
+            return;
+        }
+        this.W = J();
+        Point point = bm.q;
+        post(new n68((byte) 14, (Object) this, point.x > point.y));
+    }
+
+    @Override // oya
+    public int getKeyboardHeight() {
+        return this.W;
+    }
+
+    @Override // oya, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        K();
+    }
+
+    public void setActivity(Activity activity) {
+        this.U = activity;
+    }
+
+    public void setWithoutWindow(boolean z) {
+        this.a0 = z;
     }
 }

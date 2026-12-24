@@ -1,23 +1,39 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class zx4 implements Parcelable {
-    public static final Parcelable.Creator<zx4> CREATOR = new g51((byte) 18);
-    public String a;
-    public int b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class zx4 extends gy4 {
+    public final /* synthetic */ hy4 y;
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zx4(hy4 hy4Var) {
+        super(hy4Var);
+        this.y = hy4Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeInt(this.b);
+    @Override // gy4
+    public final void F(boolean z) {
+        hy4 hy4Var = this.y;
+        t7 t7Var = hy4Var.H;
+        if (t7Var != null) {
+            t7Var.setShowSearchProgress(z);
+        }
+        hy4Var.s.e(z, true);
+    }
+
+    @Override // gi9
+    public final void f() {
+        super.f();
+        boolean isEmpty = TextUtils.isEmpty(this.f);
+        teb tebVar = this.y.s;
+        if (isEmpty) {
+            tebVar.setStickerType(11);
+            tebVar.d.setText(wi6.M0(2131745350, null));
+        } else {
+            tebVar.setStickerType(1);
+            tebVar.d.setText(wi6.a0(null, null, 2131747763, this.f));
+        }
     }
 }

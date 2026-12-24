@@ -1,72 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class td9 extends c4 {
-    public static final Parcelable.Creator<td9> CREATOR = new evd(24);
-    public final String a;
-    public final String b;
-    public final q0f c;
-    public final v60 d;
-    public final u60 e;
-    public final w60 f;
-    public final s60 h;
-    public final String n;
+public abstract class td9 {
+    public static final String a;
 
-    public td9(String str, String str2, byte[] bArr, v60 v60Var, u60 u60Var, w60 w60Var, s60 s60Var, String str3) {
-        q0f o = bArr == null ? null : q0f.o(bArr.length, bArr);
-        boolean z = false;
-        mif.a("Must provide a response object.", (v60Var != null && u60Var == null && w60Var == null) || (v60Var == null && u60Var != null && w60Var == null) || (v60Var == null && u60Var == null && w60Var != null));
-        if (w60Var != null || (str != null && o != null)) {
-            z = true;
+    static {
+        String str = spc.a;
+        a = "0";
+    }
+
+    public static td9 a(Bundle bundle) {
+        String str = a;
+        int i = bundle.getInt(str, -1);
+        if (i == 0) {
+            String str2 = sm5.d;
+            uaf.f(bundle.getInt(str, -1) == 0);
+            return bundle.getBoolean(sm5.d, false) ? new sm5(bundle.getBoolean(sm5.e, false)) : new sm5();
         }
-        mif.a("Must provide id and rawId if not an error response.", z);
-        this.a = str;
-        this.b = str2;
-        this.c = o;
-        this.d = v60Var;
-        this.e = u60Var;
-        this.f = w60Var;
-        this.h = s60Var;
-        this.n = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof td9)) {
-            return false;
+        if (i == 1) {
+            String str3 = bh8.c;
+            uaf.f(bundle.getInt(str, -1) == 1);
+            float f = bundle.getFloat(bh8.c, -1.0f);
+            return f == -1.0f ? new bh8() : new bh8(f);
         }
-        td9 td9Var = (td9) obj;
-        return ghf.a(this.a, td9Var.a) && ghf.a(this.b, td9Var.b) && ghf.a(this.c, td9Var.c) && ghf.a(this.d, td9Var.d) && ghf.a(this.e, td9Var.e) && ghf.a(this.f, td9Var.f) && ghf.a(this.h, td9Var.h) && ghf.a(this.n, td9Var.n);
+        if (i == 2) {
+            String str4 = w6b.d;
+            uaf.f(bundle.getInt(str, -1) == 2);
+            int i2 = bundle.getInt(w6b.d, 5);
+            float f2 = bundle.getFloat(w6b.e, -1.0f);
+            return f2 == -1.0f ? new w6b(i2) : new w6b(i2, f2);
+        }
+        if (i != 3) {
+            vi6.i(nu9.k(i, "Unknown RatingType: "));
+            return null;
+        }
+        String str5 = f4c.d;
+        uaf.f(bundle.getInt(str, -1) == 3);
+        return bundle.getBoolean(f4c.d, false) ? new f4c(bundle.getBoolean(f4c.e, false)) : new f4c();
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.e, this.d, this.f, this.h, this.n});
-    }
+    public abstract boolean b();
 
-    public final String toString() {
-        q0f q0fVar = this.c;
-        String b = oee.b(q0fVar == null ? null : q0fVar.p());
-        String valueOf = String.valueOf(this.d);
-        String valueOf2 = String.valueOf(this.e);
-        String valueOf3 = String.valueOf(this.f);
-        String valueOf4 = String.valueOf(this.h);
-        StringBuilder j = cyb.j("PublicKeyCredential{\n id='", this.a, "', \n type='", this.b, "', \n rawId=");
-        ny6.v(j, b, ", \n registerResponse=", valueOf, ", \n signResponse=");
-        ny6.v(j, valueOf2, ", \n errorResponse=", valueOf3, ", \n extensionsClientOutputs=");
-        j.append(valueOf4);
-        j.append(", \n authenticatorAttachment='");
-        j.append(this.n);
-        j.append("'}");
-        return j.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        o8f.a.b();
-        throw null;
-    }
+    public abstract Bundle c();
 }

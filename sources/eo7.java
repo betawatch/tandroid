@@ -1,37 +1,59 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class eo7 extends e91 {
-    public final /* synthetic */ ep7 e;
+public final class eo7 {
+    public static final Object b = new Object();
+    public static eo7 c;
+    public gt2 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eo7(ep7 ep7Var) {
-        super(3600000);
-        this.e = ep7Var;
+    public static eo7 c() {
+        eo7 eo7Var;
+        synchronized (b) {
+            raf.j("MlKitContext has not been initialized", c != null);
+            eo7Var = c;
+            raf.h(eo7Var);
+        }
+        return eo7Var;
     }
 
-    @Override // e91
-    public final void e(int i, Object obj, rvc rvcVar) {
-        sr7.a0(i).a.b(new k43(i, rvcVar, (byte) 29));
+    public static eo7 d(Context context, Executor executor) {
+        eo7 eo7Var;
+        synchronized (b) {
+            raf.j("MlKitContext is already initialized", c == null);
+            eo7 eo7Var2 = new eo7();
+            c = eo7Var2;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            ArrayList E = new vj2((Object) context, (Object) new cq6(MlKitComponentDiscoveryService.class, (byte) 18), (byte) 17).E();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            i32 i32Var = dt2.q;
+            arrayList.addAll(E);
+            arrayList2.add(os2.c(context, Context.class, new Class[0]));
+            arrayList2.add(os2.c(eo7Var2, eo7.class, new Class[0]));
+            gt2 gt2Var = new gt2(executor, arrayList, arrayList2, i32Var);
+            eo7Var2.a = gt2Var;
+            gt2Var.m(true);
+            eo7Var = c;
+        }
+        return eo7Var;
     }
 
-    @Override // e91
-    public final void f(int i, Object obj, long j, d91 d91Var) {
-        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
-        getwebbrowsersettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new tc((byte) 0), new k25((Object) d91Var, (byte) 21));
+    public final Object a(Class cls) {
+        raf.j("MlKitContext has been deleted", c == this);
+        raf.h(this.a);
+        return this.a.b(cls);
     }
 
-    @Override // e91
-    public final void g(int i, Object obj, Object obj2) {
-        sr7.a0(i).a.b(new do7(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 0));
-    }
-
-    @Override // e91
-    public final boolean j(Object obj) {
-        return false;
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

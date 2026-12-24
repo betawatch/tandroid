@@ -1,25 +1,78 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaController;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.media.MediaMetadata;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class z07 {
-    public final MediaController a;
-    public final Object b = new Object();
-    public final ArrayList c = new ArrayList();
-    public final HashMap d = new HashMap();
-    public final n97 e;
+public final class z07 implements Parcelable {
+    public static final Parcelable.Creator<z07> CREATOR;
+    public static final pt c;
+    public static final String[] d;
+    public final Bundle a;
+    public MediaMetadata b;
 
-    public z07(Context context, n97 n97Var) {
-        this.e = n97Var;
-        MediaController mediaController = new MediaController(context, n97Var.b);
-        this.a = mediaController;
-        if (n97Var.a() == null) {
-            mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, new n53(this));
-        }
+    static {
+        pt ptVar = new pt(0);
+        c = ptVar;
+        ptVar.put("android.media.metadata.TITLE", 1);
+        ptVar.put("android.media.metadata.ARTIST", 1);
+        ptVar.put("android.media.metadata.DURATION", 0);
+        ptVar.put("android.media.metadata.ALBUM", 1);
+        ptVar.put("android.media.metadata.AUTHOR", 1);
+        ptVar.put("android.media.metadata.WRITER", 1);
+        ptVar.put("android.media.metadata.COMPOSER", 1);
+        ptVar.put("android.media.metadata.COMPILATION", 1);
+        ptVar.put("android.media.metadata.DATE", 1);
+        ptVar.put("android.media.metadata.YEAR", 0);
+        ptVar.put("android.media.metadata.GENRE", 1);
+        ptVar.put("android.media.metadata.TRACK_NUMBER", 0);
+        ptVar.put("android.media.metadata.NUM_TRACKS", 0);
+        ptVar.put("android.media.metadata.DISC_NUMBER", 0);
+        ptVar.put("android.media.metadata.ALBUM_ARTIST", 1);
+        ptVar.put("android.media.metadata.ART", 2);
+        ptVar.put("android.media.metadata.ART_URI", 1);
+        ptVar.put("android.media.metadata.ALBUM_ART", 2);
+        ptVar.put("android.media.metadata.ALBUM_ART_URI", 1);
+        ptVar.put("android.media.metadata.USER_RATING", 3);
+        ptVar.put("android.media.metadata.RATING", 3);
+        ptVar.put("android.media.metadata.DISPLAY_TITLE", 1);
+        ptVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
+        ptVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
+        ptVar.put("android.media.metadata.DISPLAY_ICON", 2);
+        ptVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
+        ptVar.put("android.media.metadata.MEDIA_ID", 1);
+        ptVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
+        ptVar.put("android.media.metadata.MEDIA_URI", 1);
+        ptVar.put("android.media.metadata.ADVERTISEMENT", 0);
+        ptVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
+        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
+        CREATOR = new m41((byte) 28);
+    }
+
+    public z07(Bundle bundle) {
+        Bundle bundle2 = new Bundle(bundle);
+        this.a = bundle2;
+        ClassLoader classLoader = a57.class.getClassLoader();
+        classLoader.getClass();
+        bundle2.setClassLoader(classLoader);
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
+    }
+
+    public z07(Parcel parcel) {
+        Bundle readBundle = parcel.readBundle(a57.class.getClassLoader());
+        readBundle.getClass();
+        this.a = readBundle;
     }
 }

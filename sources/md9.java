@@ -1,13 +1,12 @@
 // default package
 
-import android.graphics.Canvas;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class md9 {
+    public static final s3 a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class md9 extends cfa {
-    @Override // cfa, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        invalidate();
+    static {
+        Integer num = t16.a;
+        a = (num == null || num.intValue() >= 34) ? new yp8() : new rb4();
     }
 }

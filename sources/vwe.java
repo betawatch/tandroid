@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class vwe extends mxe {
-    public final char[] e;
+public final class vwe implements m08 {
+    public static final vwe a = new vwe();
 
-    public vwe(pwe pweVar) {
-        super(pweVar, (Character) null);
-        this.e = new char[512];
-        if (pweVar.b.length != 16) {
-            ce8.d();
-            throw null;
-        }
-        for (int i = 0; i < 256; i++) {
-            char[] cArr = this.e;
-            char[] cArr2 = pweVar.b;
-            cArr[i] = cArr2[i >>> 4];
-            cArr[i | 256] = cArr2[i & 15];
-        }
+    static {
+        m0c.y(m0c.q(q3e.class, new i2e(1)));
     }
 
-    @Override // mxe
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        irf.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

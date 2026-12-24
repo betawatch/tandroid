@@ -1,31 +1,20 @@
 // default package
 
-import android.view.Menu;
+import android.graphics.Paint;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i4c implements za6, ya6 {
-    public final /* synthetic */ iz3 a;
-    public final /* synthetic */ Menu b;
-
-    public /* synthetic */ i4c(iz3 iz3Var, Menu menu) {
-        this.a = iz3Var;
-        this.b = menu;
-    }
-
-    @Override // za6
-    public final void a(String str) {
-        iz3 iz3Var = this.a;
-        iz3Var.b = str;
-        iz3Var.b(this.b);
-    }
-
-    @Override // ya6
-    public final void j(Exception exc) {
-        pj4.d("mlkit: failed to detect language in selection");
-        pj4.g(exc, true);
-        iz3 iz3Var = this.a;
-        iz3Var.b = null;
-        iz3Var.b(this.b);
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class i4c {
+    public int a;
+    public float b;
+    public String[] c;
+    public float d;
+    public float e;
+    public float[] f;
+    public float g;
+    public final RectF h = new RectF();
+    public Paint i;
+    public Paint j;
+    public float k;
 }

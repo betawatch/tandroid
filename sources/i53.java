@@ -1,37 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class i53 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ o53 b;
+    public final /* synthetic */ l53 b;
+    public final /* synthetic */ Throwable c;
 
-    public /* synthetic */ i53(o53 o53Var, byte b) {
+    public /* synthetic */ i53(l53 l53Var, Throwable th, byte b) {
         this.a = b;
-        this.b = o53Var;
+        this.b = l53Var;
+        this.c = th;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        o53 o53Var = this.b;
+        Throwable th = this.c;
+        l53 l53Var = this.b;
         switch (b) {
             case 0:
-                e63 e63Var = o53Var.f;
-                if (e63Var != null) {
-                    e63Var.b(new s43("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                w43 w43Var = l53Var.f;
+                if (w43Var != null) {
+                    w43Var.b(new h43(new i1((byte) 26), th.getMessage()));
                     return;
                 } else {
-                    j36.e("callback");
+                    ry5.e("callback");
                     throw null;
                 }
             default:
-                e63 e63Var2 = o53Var.f;
-                if (e63Var2 != null) {
-                    e63Var2.b(new s43("No provider data returned.", (byte) 2));
+                w43 w43Var2 = l53Var.f;
+                if (w43Var2 != null) {
+                    w43Var2.b(new k33(th.getMessage(), (byte) 2));
                     return;
                 } else {
-                    j36.e("callback");
+                    ry5.e("callback");
                     throw null;
                 }
         }

@@ -1,30 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class s65 extends yqc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class s65 {
+    public static final Set a = Collections.newSetFromMap(new WeakHashMap());
 
-    static {
-        yqc.h(new s65());
+    public boolean a(zmd zmdVar) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        yja yjaVar = (yja) view;
-        TLRPC.Chat chat = (TLRPC.Chat) zqcVar.H;
-        yjaVar.h(chat.participants_count, chat);
-        yjaVar.setDivider(z);
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        yja yjaVar = new yja(context, false, false, f6cVar, false);
-        yjaVar.setCellBackgroundVisible(false);
-        return yjaVar;
+    public void b() {
+        throw new UnsupportedOperationException();
     }
 }

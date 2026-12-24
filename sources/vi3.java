@@ -1,20 +1,297 @@
 // default package
 
-import java.util.List;
+import android.animation.AnimatorSet;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class vi3 {
-    public final byte a;
-    public final ew4 b;
-    public final List c;
-    public final long d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class vi3 extends e {
+    public static final si3 y = new si3((byte) 0);
+    public om3 a;
+    public ContactsActivity b;
+    public t7 c;
+    public Paint d;
+    public ScrollSlidingTextTabStrip e;
+    public ui3[] f;
+    public AnimatorSet h;
+    public boolean n;
+    public boolean r;
+    public boolean s;
+    public int w;
+    public boolean x;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vi3(int i, long j, ew4 ew4Var, List list) {
-        this.a = i;
-        this.b = ew4Var;
-        this.c = list;
-        this.d = j;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(p0c.n8));
+        hashSet.add(Integer.valueOf(p0c.u8));
+        hashSet.add(Integer.valueOf(p0c.p8));
+        hashSet.add(Integer.valueOf(p0c.m8));
+        hashSet.add(Integer.valueOf(p0c.X5));
+        om3 om3Var = this.a;
+        if (om3Var != null) {
+            om3Var.addThemeColorKeys(hashSet);
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.addThemeColorKeys(hashSet);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        float f;
+        ContactsActivity contactsActivity = this.b;
+        om3 om3Var = this.a;
+        ui3[] ui3VarArr = this.f;
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setTitle(wi6.M0(2131753673, null));
+        tr5 tr5Var = this.parentLayout;
+        if (tr5Var != null && ((ActionBarLayout) tr5Var).T0) {
+            this.actionBar.setOccupyStatusBar(false);
+        }
+        float f2 = 44.0f;
+        this.actionBar.setExtraHeight(bm.M(44.0f));
+        this.actionBar.setAllowOverlayTitle(false);
+        this.actionBar.setAddToContainer(false);
+        this.actionBar.setClipContent(true);
+        this.actionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 12));
+        this.hasOwnBackground = true;
+        t7 a = this.actionBar.w().a(0, R.drawable.outline_header_search);
+        a.N();
+        a.I = new y20(this, (byte) 9);
+        this.c = a;
+        a.setSearchFieldHint(wi6.M0(2131745426, null));
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip = new ScrollSlidingTextTabStrip(context, null);
+        this.e = scrollSlidingTextTabStrip;
+        scrollSlidingTextTabStrip.setUseSameWidth(true);
+        this.actionBar.addView(this.e, n6f.e(-1, 44, 83));
+        this.e.setDelegate(new mnd((Object) this, (byte) 28));
+        this.w = ViewConfiguration.get(context).getScaledMaximumFlingVelocity();
+        ti3 ti3Var = new ti3(this, context);
+        this.fragmentView = ti3Var;
+        ti3Var.setWillNotDraw(false);
+        om3Var.setParentFragment(this);
+        contactsActivity.setParentFragment(this);
+        int i = 0;
+        while (i < ui3VarArr.length) {
+            ui3 ui3Var = new ui3(this, context);
+            ui3VarArr[i] = ui3Var;
+            ti3Var.addView(ui3Var, n6f.c(-1.0f, -1));
+            if (i == 0) {
+                ui3 ui3Var2 = ui3VarArr[i];
+                ui3Var2.a = om3Var;
+                f = f2;
+                ui3Var2.d = om3Var.f0[0].a;
+                om3Var.i3();
+                ul3 ul3Var = om3Var.D0;
+                ui3Var2.e = ul3Var != null ? ul3Var.b0 : null;
+            } else {
+                f = f2;
+                if (i == 1) {
+                    ui3 ui3Var3 = ui3VarArr[i];
+                    ui3Var3.a = contactsActivity;
+                    ui3Var3.d = contactsActivity.d;
+                    ui3Var3.setVisibility(8);
+                }
+            }
+            ui3VarArr[i].d.setScrollingTouchSlop(1);
+            ui3 ui3Var4 = ui3VarArr[i];
+            ui3Var4.b = (FrameLayout) ui3Var4.a.getFragmentView();
+            ui3 ui3Var5 = ui3VarArr[i];
+            ui3Var5.c = ui3Var5.a.getActionBar() != null ? ui3VarArr[i].a.getActionBar() : ui3VarArr[i].a.getSimpleActionBar();
+            ui3 ui3Var6 = ui3VarArr[i];
+            ui3Var6.addView(ui3Var6.b, n6f.c(-1.0f, -1));
+            bm.F2(ui3VarArr[i].c);
+            ui3 ui3Var7 = ui3VarArr[i];
+            ui3Var7.addView(ui3Var7.c, n6f.c(-2.0f, -1));
+            ui3VarArr[i].c.setVisibility(8);
+            int i2 = 0;
+            while (i2 < 2) {
+                bi9 bi9Var = i2 == 0 ? ui3VarArr[i].d : ui3VarArr[i].e;
+                if (bi9Var != null) {
+                    bi9Var.setClipToPadding(false);
+                    bi9Var.setOnScrollListener(new lk1(this, bi9Var.getOnScrollListener(), (byte) 3));
+                }
+                i2++;
+            }
+            i++;
+            f2 = f;
+        }
+        float f3 = f2;
+        ti3Var.addView(this.actionBar, n6f.c(-2.0f, -1));
+        ScrollSlidingTextTabStrip scrollSlidingTextTabStrip2 = this.e;
+        if (scrollSlidingTextTabStrip2 != null) {
+            scrollSlidingTextTabStrip2.a(0, wi6.M0(2131753676, null), null);
+            this.e.a(1, wi6.M0(2131753675, null), null);
+            this.e.setVisibility(0);
+            this.actionBar.setExtraHeight(bm.M(f3));
+            int currentTabId = this.e.getCurrentTabId();
+            if (currentTabId >= 0) {
+                ui3VarArr[0].f = currentTabId;
+            }
+            this.e.c();
+        }
+        s0(false);
+        this.x = this.e.getCurrentTabId() == this.e.getFirstTabId();
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new t1c(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (s1c) null, p0c.C8));
+        arrayList.add(new t1c(this.e.getTabsContainer(), 262148, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (s1c) null, p0c.D8));
+        arrayList.add(new t1c(this.e.getTabsContainer(), 65568, new Class[]{TextView.class}, (Paint) null, (Drawable[]) null, (s1c) null, p0c.E8));
+        arrayList.add(new t1c((View) null, 0, (Class[]) null, (Paint) null, new Drawable[]{this.e.getSelectorDrawable()}, (s1c) null, p0c.F8));
+        arrayList.addAll(this.a.getThemeDescriptions());
+        arrayList.addAll(this.b.getThemeDescriptions());
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return this.x;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        om3 om3Var = this.a;
+        if (om3Var != null) {
+            om3Var.onFragmentDestroy();
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onFragmentDestroy();
+        }
+        super.onFragmentDestroy();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        om3 om3Var = this.a;
+        if (om3Var != null) {
+            om3Var.onPause();
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onPause();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        om3 om3Var = this.a;
+        if (om3Var != null) {
+            om3Var.onResume();
+        }
+        ContactsActivity contactsActivity = this.b;
+        if (contactsActivity != null) {
+            contactsActivity.onResume();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            om3 om3Var = this.a;
+            if (om3Var != null && om3Var.fragmentView != null) {
+                om3Var.onThemeColorsChanged();
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+        try {
+            ContactsActivity contactsActivity = this.b;
+            if (contactsActivity == null || contactsActivity.fragmentView == null) {
+                return;
+            }
+            contactsActivity.onThemeColorsChanged();
+        } catch (Exception e2) {
+            zf4.g(e2, true);
+        }
+    }
+
+    public final void p0(TLRPC.User user) {
+        if (pk7.L2(user)) {
+            dk.t0(wi6.M0(2131751061, null), this);
+        } else {
+            pk7.u1(this.currentAccount).u(user.id);
+            dk.t0(wi6.M0(2131743238, null), this);
+        }
+        finishFragment();
+    }
+
+    public final void q0(float f) {
+        ui3[] ui3VarArr = this.f;
+        this.actionBar.setTranslationY(f);
+        for (int i = 0; i < ui3VarArr.length; i++) {
+            int i2 = (int) f;
+            ui3VarArr[i].d.setPinnedSectionOffsetY(i2);
+            r6a r6aVar = ui3VarArr[i].e;
+            if (r6aVar != null) {
+                r6aVar.setPinnedSectionOffsetY(i2);
+            }
+        }
+        this.fragmentView.invalidate();
+    }
+
+    public final void r0(TLRPC.User user) {
+        if (user != null) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            String M0 = wi6.M0(2131753678, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = M0;
+            deVar.U = bm.W2(wi6.a0("AreYouSureBlockContact2", null, 2131754104, yx2.m(0, user.first_name, user.last_name)));
+            alertDialog$Builder.j(wi6.M0(2131753679, null), new g92((Object) this, (Object) user, (byte) 23));
+            alertDialog$Builder.g(wi6.M0(2131752564, null), null);
+            showDialog(deVar);
+            TextView textView = (TextView) deVar.d(-1);
+            if (textView != null) {
+                r1c.X(textView, p0c.k7, null);
+            }
+        }
+    }
+
+    public final void s0(boolean z) {
+        ui3[] ui3VarArr = this.f;
+        for (int i = 0; i < ui3VarArr.length; i++) {
+            ui3VarArr[i].d.I0();
+            r6a r6aVar = ui3VarArr[i].e;
+            if (r6aVar != null) {
+                r6aVar.I0();
+            }
+        }
+        int i2 = 0;
+        while (i2 < 2) {
+            bi9 bi9Var = i2 == 0 ? ui3VarArr[z ? 1 : 0].d : ui3VarArr[z ? 1 : 0].e;
+            if (bi9Var != null) {
+                bi9Var.getAdapter();
+                bi9Var.setPinnedHeaderShadowDrawable(null);
+                if (this.actionBar.getTranslationY() != 0.0f) {
+                    ((cc6) bi9Var.getLayoutManager()).g1(0, (int) this.actionBar.getTranslationY());
+                }
+            }
+            i2++;
+        }
     }
 }

@@ -1,66 +1,30 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.CharacterCodingException;
-import java.nio.charset.CharsetDecoder;
-import java.nio.charset.StandardCharsets;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vw5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xw5 b;
+    public final /* synthetic */ rb8 c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class vw5 extends clf {
-    public static final Pattern c = Pattern.compile("(.+?)='(.*?)';", 32);
-    public final CharsetDecoder a = StandardCharsets.UTF_8.newDecoder();
-    public final CharsetDecoder b = StandardCharsets.ISO_8859_1.newDecoder();
+    public /* synthetic */ vw5(xw5 xw5Var, rb8 rb8Var, byte b) {
+        this.a = b;
+        this.b = xw5Var;
+        this.c = rb8Var;
+    }
 
-    @Override // clf
-    public final es7 b(gs7 gs7Var, ByteBuffer byteBuffer) {
-        String str;
-        CharsetDecoder charsetDecoder = this.b;
-        CharsetDecoder charsetDecoder2 = this.a;
-        String str2 = null;
-        try {
-            str = charsetDecoder2.decode(byteBuffer).toString();
-        } catch (CharacterCodingException unused) {
-            try {
-                String charBuffer = charsetDecoder.decode(byteBuffer).toString();
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = charBuffer;
-            } catch (CharacterCodingException unused2) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                str = null;
-            } catch (Throwable th) {
-                charsetDecoder.reset();
-                byteBuffer.rewind();
-                throw th;
-            }
-        } finally {
-            charsetDecoder2.reset();
-            byteBuffer.rewind();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rb8 rb8Var = this.c;
+        xw5 xw5Var = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new vw5(xw5Var, rb8Var, (byte) 1));
+                break;
+            default:
+                xw5Var.i = rb8Var.a;
+                break;
         }
-        byte[] bArr = new byte[byteBuffer.limit()];
-        byteBuffer.get(bArr);
-        if (str == null) {
-            return new es7(new xw5(bArr, null, null));
-        }
-        Matcher matcher = c.matcher(str);
-        String str3 = null;
-        for (int i = 0; matcher.find(i); i = matcher.end()) {
-            String group = matcher.group(1);
-            String group2 = matcher.group(2);
-            if (group != null) {
-                String c2 = vde.c(group);
-                c2.getClass();
-                if (c2.equals("streamurl")) {
-                    str3 = group2;
-                } else if (c2.equals("streamtitle")) {
-                    str2 = group2;
-                }
-            }
-        }
-        return new es7(new xw5(bArr, str2, str3));
     }
 }

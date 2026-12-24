@@ -1,18 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.io.Closeable;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class i66 extends u2 {
-    public static final i66 e = new i66(new Object[0]);
-    public final Object[] d;
-
-    public i66(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
-    }
-
-    @Override // u2
-    public final Object a(int i) {
-        return this.d[i];
-    }
+public interface i66 extends Closeable, la6, b48 {
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @c28(ca6.ON_DESTROY)
+    void close();
 }

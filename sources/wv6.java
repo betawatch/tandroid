@@ -1,52 +1,40 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class wv6 implements sh6 {
-    public final /* synthetic */ fw6 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wv6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xv6 b;
 
-    public wv6(fw6 fw6Var) {
-        this.a = fw6Var;
+    public /* synthetic */ wv6(xv6 xv6Var, byte b) {
+        this.a = b;
+        this.b = xv6Var;
     }
 
-    @Override // sh6
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.a.q0(tL_chatInviteExported);
-    }
-
-    @Override // sh6
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        fw6 fw6Var = this.a;
-        ArrayList arrayList = fw6Var.m0;
-        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
-            fw6Var.m0(tL_chatInviteExported2);
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
-                    if (!tL_chatInviteExported2.revoked) {
-                        arrayList.set(i, tL_chatInviteExported2);
-                        fw6Var.v0(true);
-                        return;
-                    } else {
-                        xv6 s0 = fw6Var.s0();
-                        arrayList.remove(i);
-                        fw6Var.n0.add(0, tL_chatInviteExported2);
-                        fw6Var.u0(s0);
-                        return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        xv6 xv6Var = this.b;
+        switch (b) {
+            case 0:
+                xv6Var.d();
+                bm.g3(new wv6(xv6Var, (byte) 1));
+                break;
+            default:
+                xv6Var.X = false;
+                xv6Var.Y = false;
+                xv6Var.Z = null;
+                ArrayList arrayList = xv6Var.a0;
+                xv6Var.a0 = null;
+                if (arrayList != null) {
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        ((Runnable) arrayList.get(i)).run();
                     }
+                    break;
                 }
-            }
-        }
-    }
-
-    @Override // sh6
-    public final void c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
-            cm.g3(new ps6((Object) this, (Object) tLObject, (byte) 9), 200L);
+                break;
         }
     }
 }

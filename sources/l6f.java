@@ -1,19 +1,98 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class l6f implements j58 {
-    public static final l6f a = new l6f();
+import java.io.IOException;
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class l6f implements Cloneable {
+    public final p6f a;
+    public p6f b;
+    public boolean c = false;
+
+    public l6f(p6f p6fVar) {
+        this.a = p6fVar;
+        this.b = (p6f) p6fVar.d(4);
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(p6f p6fVar, p6f p6fVar2) {
+        hff hffVar = hff.c;
+        hffVar.getClass();
+        hffVar.a(p6fVar.getClass()).d(p6fVar, p6fVar2);
+    }
+
+    public final void a(p6f p6fVar) {
+        if (this.c) {
+            d();
+            this.c = false;
         }
-        throw null;
+        b(this.b, p6fVar);
+    }
+
+    public final void c(byte[] bArr, int i, t3f t3fVar) {
+        if (this.c) {
+            d();
+            this.c = false;
+        }
+        try {
+            hff hffVar = hff.c;
+            p6f p6fVar = this.b;
+            hffVar.getClass();
+            zff a = hffVar.a(p6fVar.getClass());
+            p6f p6fVar2 = this.b;
+            ytd ytdVar = new ytd();
+            t3fVar.getClass();
+            a.c(p6fVar2, bArr, 0, i, ytdVar);
+        } catch (h8f e) {
+            throw e;
+        } catch (IOException e2) {
+            gic.h("Reading from byte array should not throw IOException.", e2);
+        } catch (IndexOutOfBoundsException unused) {
+            throw h8f.a();
+        }
+    }
+
+    public final /* synthetic */ Object clone() {
+        l6f l6fVar = (l6f) this.a.d(5);
+        l6fVar.a(e());
+        return l6fVar;
+    }
+
+    public final void d() {
+        p6f p6fVar = (p6f) this.b.d(4);
+        b(p6fVar, this.b);
+        this.b = p6fVar;
+    }
+
+    public final p6f e() {
+        boolean z = this.c;
+        p6f p6fVar = this.b;
+        if (z) {
+            return p6fVar;
+        }
+        hff hffVar = hff.c;
+        hffVar.getClass();
+        hffVar.a(p6fVar.getClass()).b(p6fVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final p6f f() {
+        p6f e = e();
+        boolean z = true;
+        byte byteValue = ((Byte) e.d(1)).byteValue();
+        if (byteValue != 1) {
+            if (byteValue == 0) {
+                z = false;
+            } else {
+                hff hffVar = hff.c;
+                hffVar.getClass();
+                z = hffVar.a(e.getClass()).a(e);
+                e.d(2);
+            }
+        }
+        if (z) {
+            return e;
+        }
+        throw new is2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 }

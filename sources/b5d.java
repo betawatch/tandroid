@@ -1,105 +1,56 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.KeyEvent;
-import org.telegram.messenger.voip.OrientationHelper;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoIPServiceState;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class b5d extends o7d {
-    private final Path s;
-    public final RectF w;
-    public vp x;
-    public final /* synthetic */ i5d y;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class b5d extends jo {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ f5d w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b5d(Activity activity, boolean z, i5d i5dVar) {
-        super(activity);
-        this.y = i5dVar;
-        this.c = new ro((int[]) null);
-        this.a = activity;
-        setSystemUiVisibility(1792);
-        cm.h2(activity);
-        OrientationHelper.cameraRotationDisabled = true;
-        if (!z) {
-            this.e = true;
-        }
-        this.s = new Path();
-        this.w = new RectF();
+    public /* synthetic */ b5d(f5d f5dVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = f5dVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        i5d i5dVar = this.y;
-        if (!i5dVar.H0 || getAlpha() == 0.0f) {
-            super.dispatchDraw(canvas);
-            return;
-        }
-        float scaleX = i5dVar.g0.getScaleX() * i5dVar.g0.getWidth();
-        float scaleY = i5dVar.g0.getScaleY() * i5dVar.g0.getHeight();
-        float x = i5dVar.g0.getX() + ((i5dVar.g0.getWidth() - scaleX) / 2.0f);
-        float y = i5dVar.g0.getY() + ((i5dVar.g0.getHeight() - scaleY) / 2.0f);
-        canvas.save();
-        this.s.rewind();
-        RectF rectF = this.w;
-        rectF.set(x, y, scaleX + x, scaleY + y);
-        float M = cm.M(4.0f);
-        this.s.addRoundRect(rectF, M, M, Path.Direction.CW);
-        this.s.close();
-        canvas.clipPath(this.s);
-        super.dispatchDraw(canvas);
-        canvas.restore();
+    public final /* synthetic */ void e(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        VoIPServiceState sharedState;
-        i5d i5dVar = this.y;
-        if (i5dVar.J0 || i5dVar.H0) {
-            return false;
-        }
-        int keyCode = keyEvent.getKeyCode();
-        if (keyCode == 4 && keyEvent.getAction() == 1) {
-            i5dVar.g();
-            return true;
-        }
-        if ((keyCode != 25 && keyCode != 24) || i5dVar.s0 != 15 || (sharedState = VoIPService.getSharedState()) == null) {
-            return super.dispatchKeyEvent(keyEvent);
-        }
-        sharedState.stopRinging();
-        return true;
+    public final /* synthetic */ void f(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        if (this.y.o1) {
-            return;
+    @Override // jo, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        byte b2 = 25;
+        f5d f5dVar = this.w;
+        byte b3 = 0;
+        switch (b) {
+            case 0:
+                float c = getDrawable().c();
+                float a = f5dVar.a();
+                float min = (((c > 0.0f ? Math.min(1.0f, f5dVar.W / c) : 1.0f) - a) * f5dVar.V) + a;
+                f5dVar.b = min;
+                int save = canvas.save();
+                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
+                float f = (1.0f - f5dVar.V) * f5dVar.h0.f(false, f5dVar.f0);
+                io drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                f5dVar.c(f, new ztb(drawable, b2), new dtc(this, canvas, (byte) 29));
+                canvas.restoreToCount(save);
+                break;
+            default:
+                float f2 = (1.0f - f5dVar.V) * f5dVar.h0.f(false, f5dVar.f0);
+                io drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                f5dVar.c(f2, new ztb(drawable2, b2), new c5d(this, canvas, b3));
+                break;
         }
-        super.draw(canvas);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (Build.VERSION.SDK_INT < 33 || this.x != null) {
-            return;
-        }
-        this.x = t4.k(this, new t4d(this.y, (byte) 14));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        vp vpVar;
-        if (Build.VERSION.SDK_INT >= 33 && (vpVar = this.x) != null) {
-            t4.m(this, vpVar);
-            this.x = null;
-        }
-        super.onDetachedFromWindow();
     }
 }

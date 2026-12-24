@@ -1,58 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class hpc {
-    public final byte[] a = new byte[10];
-    public boolean b;
-    public int c;
-    public long d;
-    public int e;
-    public int f;
-    public int g;
+import android.view.KeyEvent;
+import android.widget.EditText;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-    public final void a(rkc rkcVar, qkc qkcVar) {
-        if (this.c > 0) {
-            rkcVar.a(this.d, this.e, this.f, this.g, qkcVar);
-            this.c = 0;
-        }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hpc implements TextView.OnEditorActionListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ hpc(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final void b(rkc rkcVar, long j, int i, int i2, int i3, qkc qkcVar) {
-        nif.p("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
-        if (this.b) {
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            if (i4 == 0) {
-                this.d = j;
-                this.e = i;
-                this.f = 0;
-            }
-            this.f += i2;
-            this.g = i3;
-            if (i5 >= 16) {
-                a(rkcVar, qkcVar);
-            }
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ipc ipcVar = (ipc) obj;
+                if (keyEvent != null && ((keyEvent.getAction() == 1 && keyEvent.getKeyCode() == 84) || (keyEvent.getAction() == 0 && keyEvent.getKeyCode() == 66))) {
+                    bm.x1(ipcVar.L);
+                }
+                return false;
+            case 1:
+                m7d m7dVar = (m7d) obj;
+                if (i != 3) {
+                    return false;
+                }
+                bm.x1(m7dVar.b);
+                return true;
+            case 2:
+                e8d e8dVar = (e8d) obj;
+                if (i == 6) {
+                    l61 l61Var = e8dVar.e0;
+                    if (l61Var.e0) {
+                        l61Var.performClick();
+                        return true;
+                    }
+                }
+                return false;
+            case 3:
+                u8d u8dVar = (u8d) obj;
+                if (i != 6) {
+                    return false;
+                }
+                u8dVar.p0();
+                return true;
+            default:
+                h9d h9dVar = (h9d) obj;
+                EditText editText = h9dVar.a;
+                boolean z = keyEvent != null && (keyEvent.getKeyCode() == 66 || keyEvent.getKeyCode() == 160);
+                if (i != 5 && !z) {
+                    return false;
+                }
+                if (keyEvent != null && (keyEvent.getAction() != 1 || keyEvent.isCanceled())) {
+                    return true;
+                }
+                String lowerCase = editText.getText().toString().trim().toLowerCase();
+                if (!lowerCase.isEmpty() && h9dVar.b()) {
+                    h9dVar.setError(false);
+                    h9dVar.a();
+                    Runnable runnable = h9dVar.r;
+                    if (runnable == null) {
+                        return true;
+                    }
+                    editText.post(runnable);
+                    return true;
+                }
+                String str = null;
+                if (!lowerCase.isEmpty()) {
+                    String[] mnemonicWordlist = WalletEngine2.getMnemonicWordlist();
+                    int length = mnemonicWordlist.length;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < length) {
+                            String str2 = mnemonicWordlist[i2];
+                            if (str2.startsWith(lowerCase)) {
+                                str = str2;
+                            } else {
+                                i2++;
+                            }
+                        }
+                    }
+                }
+                if (str == null) {
+                    h9dVar.setError(true);
+                    return true;
+                }
+                editText.setText(str);
+                editText.setSelection(str.length());
+                h9dVar.setError(false);
+                h9dVar.a();
+                Runnable runnable2 = h9dVar.r;
+                if (runnable2 == null) {
+                    return true;
+                }
+                editText.post(runnable2);
+                return true;
         }
-    }
-
-    public final void c(qe4 qe4Var) {
-        if (this.b) {
-            return;
-        }
-        byte[] bArr = this.a;
-        qe4Var.e(0, 10, bArr);
-        qe4Var.t();
-        if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
-            byte b = bArr[7];
-            if ((b & 254) == 186) {
-                r1 = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
-            }
-        }
-        if (r1 == 0) {
-            return;
-        }
-        this.b = true;
     }
 }

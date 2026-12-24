@@ -1,80 +1,40 @@
 // default package
 
-import java.util.ListIterator;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class tsf extends xsc implements ListIterator {
-    public final int b;
-    public int c;
-    public final fxf d;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tsf(fxf fxfVar, int i) {
-        super((byte) 3);
-        int size = fxfVar.size();
-        if (i < 0 || i > size) {
-            au3.e(lsf.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = fxfVar;
+public final /* synthetic */ class tsf {
+    public static /* synthetic */ void a() {
+        throw new zzsw("Protocol message tag had invalid wire type.");
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    public static /* synthetic */ void b(int i, int i2) {
+        throw new IllegalArgumentException("Length too large: " + i + i2);
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    public static /* synthetic */ void c(int i, int i2, Object obj) {
+        StringBuilder sb = new StringBuilder(i);
+        sb.append(obj);
+        sb.append(i2);
+        throw new IllegalArgumentException(sb.toString());
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
+    public static /* synthetic */ void d(int i, Object obj) {
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj.toString()));
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
+    public static /* synthetic */ void e(long j) {
+        throw new IllegalArgumentException("UTF-8 length does not fit in int: " + j);
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            wd5.o();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+    public static /* synthetic */ void f(String str) {
+        throw new zzsx(str);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            wd5.o();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    /* JADX WARN: Multi-variable type inference failed */
+    public static /* synthetic */ void g(int i, int i2) {
+        throw new ArrayIndexOutOfBoundsException("Failed writing " + ((char) i) + ((Object) " at index ") + i2);
     }
 }

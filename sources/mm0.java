@@ -1,61 +1,71 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class mm0 {
-    public static long u = 1;
-    public final long a;
-    public TL_iv.PageBlock b;
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public nc7 g;
-    public ArrayList h;
-    public boolean i;
-    public final ArrayList j;
-    public final ArrayList k;
-    public int l;
-    public int m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public boolean r;
-    public boolean s;
-    public long t;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class mm0 extends r7e {
+    public final Paint a = new Paint(1);
+    public final Paint b;
+    public final /* synthetic */ qm0 c;
 
-    public mm0(TL_iv.PageBlock pageBlock, int i, int i2, long j) {
-        this.j = new ArrayList();
-        this.k = new ArrayList();
-        this.b = pageBlock;
-        this.c = i;
-        this.d = i2;
-        this.a = j;
+    public mm0(qm0 qm0Var) {
+        this.c = qm0Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(0);
     }
 
-    public final boolean a() {
-        return this.c > 0 && this.e;
-    }
-
-    public final boolean b() {
-        return this.c > 0;
-    }
-
-    public final boolean c() {
-        return this.d > 0;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public mm0(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, r4);
-        long j = u;
-        u = 1 + j;
+    @Override // r7e
+    public final void b(Canvas canvas, p55 p55Var) {
+        qm0 qm0Var = this.c;
+        pm0 pm0Var = qm0Var.S;
+        int i = qm0Var.c;
+        if (i != 0) {
+            int p1 = p0c.p1(i / 255.0f, qm0Var.y);
+            if (Color.alpha(qm0Var.x) > 0 && i == 255) {
+                float f = qm0Var.X;
+                if (f > 0.0f) {
+                    float f2 = qm0Var.V;
+                    float f3 = qm0Var.W;
+                    int p12 = p0c.p1(f, qm0Var.x);
+                    Paint paint = this.b;
+                    paint.setShadowLayer(f2, 0.0f, f3, p12);
+                    pm0Var.d(canvas, paint, qm0Var.U);
+                }
+            }
+            Rect rect = pm0Var.m;
+            float f4 = rect.left;
+            float f5 = qm0Var.d;
+            float f6 = f4 + f5;
+            float f7 = rect.top;
+            float f8 = qm0Var.e;
+            float f9 = f7 + f8;
+            float f10 = rect.right;
+            float f11 = f10 + f5;
+            float f12 = rect.bottom;
+            float f13 = f12 + f8;
+            boolean z = i != 255;
+            if (z) {
+                canvas.saveLayerAlpha(f4, f7, f10, f12, i);
+            }
+            canvas.save();
+            canvas.clipPath(pm0Var.k);
+            canvas.translate(rect.left, rect.top);
+            canvas.translate(-f6, -f9);
+            p55Var.f(f6, f9, f11, f13, canvas);
+            canvas.restore();
+            if (Color.alpha(p1) > 0) {
+                Paint paint2 = this.a;
+                paint2.setColor(p1);
+                pm0Var.c(canvas, paint2);
+            }
+            if (z) {
+                canvas.restore();
+            }
+        }
     }
 }

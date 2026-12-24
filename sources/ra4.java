@@ -1,29 +1,42 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
+import java.util.Collections;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ra4 implements mwb, ce9 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
+public final class ra4 {
+    public static volatile ra4 a;
+    public static final ra4 b;
 
-    public ra4(Executor executor) {
-        this.c = executor;
+    static {
+        ra4 ra4Var = new ra4();
+        Map map = Collections.EMPTY_MAP;
+        b = ra4Var;
     }
 
-    public final void a(cq4 cq4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(sa3.class)) {
-                this.a.put(sa3.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(sa3.class)).put(cq4Var, executor);
+    public static ra4 a() {
+        ra4 ra4Var;
+        q79 q79Var = q79.c;
+        ra4 ra4Var2 = a;
+        if (ra4Var2 != null) {
+            return ra4Var2;
         }
+        synchronized (ra4.class) {
+            ra4Var = a;
+            if (ra4Var == null) {
+                Class cls = qa4.a;
+                ra4 ra4Var3 = null;
+                if (cls != null) {
+                    try {
+                        ra4Var3 = (ra4) cls.getDeclaredMethod("getEmptyRegistry", null).invoke(null, null);
+                    } catch (Exception unused) {
+                    }
+                }
+                ra4Var = ra4Var3 != null ? ra4Var3 : b;
+                a = ra4Var;
+            }
+        }
+        return ra4Var;
     }
 }

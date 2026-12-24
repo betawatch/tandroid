@@ -1,16 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class hu1 implements lr7 {
-    public final /* synthetic */ zw1 a;
+import android.view.View;
 
-    public hu1(zw1 zw1Var) {
-        this.a = zw1Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class hu1 extends so {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ gu1 c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hu1(gu1 gu1Var, byte b) {
+        super("p2", (byte) 0);
+        this.b = b;
+        switch (b) {
+            case 1:
+                this.c = gu1Var;
+                super("progress", (byte) 0);
+                break;
+            case 2:
+                this.c = gu1Var;
+                super("alpha", (byte) 0);
+                break;
+            default:
+                this.c = gu1Var;
+                break;
+        }
     }
 
-    @Override // lr7
-    public final void a(int i) {
-        this.a.p8(i);
+    @Override // so
+    public final void c(Object obj, float f) {
+        byte b = this.b;
+        gu1 gu1Var = this.c;
+        switch (b) {
+            case 0:
+                ((bc7) obj).e = f;
+                View view = gu1Var.c.R.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                ((bc7) obj).g = f;
+                View view2 = gu1Var.c.R.fragmentView;
+                if (view2 != null) {
+                    view2.invalidate();
+                    break;
+                }
+                break;
+            default:
+                ((bc7) obj).f = f;
+                View view3 = gu1Var.c.R.fragmentView;
+                if (view3 != null) {
+                    view3.invalidate();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        switch (this.b) {
+            case 0:
+                return Float.valueOf(((bc7) obj).e);
+            case 1:
+                return Float.valueOf(((bc7) obj).g);
+            default:
+                return Float.valueOf(((bc7) obj).f);
+        }
     }
 }

@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import com.google.android.recaptcha.internal.zzsh;
 import com.google.android.recaptcha.internal.zzsn;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class zzsh<MessageType extends zzsn<MessageType, BuilderType>, BuilderType extends zzsh<MessageType, BuilderType>> extends zzpv<MessageType, BuilderType> {
     protected zzsn zza;
@@ -12,7 +12,7 @@ public class zzsh<MessageType extends zzsn<MessageType, BuilderType>, BuilderTyp
     public zzsh(MessageType messagetype) {
         this.zzb = messagetype;
         if (messagetype.zzL()) {
-            nn6.k("Default instance must be immutable.");
+            vi6.i("Default instance must be immutable.");
             throw null;
         }
         this.zza = messagetype.zzv();

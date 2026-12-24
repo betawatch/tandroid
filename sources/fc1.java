@@ -1,33 +1,39 @@
 // default package
 
-import org.telegram.messenger.camera.CameraController;
-import org.telegram.messenger.camera.CameraSession;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fc1 implements Runnable {
+public final /* synthetic */ class fc1 implements qw4 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraController b;
-    public final /* synthetic */ CameraSession c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ fc1(CameraController cameraController, CameraSession cameraSession, byte b) {
-        this.a = b;
-        this.b = cameraController;
-        this.c = cameraSession;
+    public /* synthetic */ fc1(or7 or7Var, nr7 nr7Var) {
+        this.a = (byte) 1;
+        this.b = or7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qw4
+    public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        CameraSession cameraSession = this.c;
-        CameraController cameraController = this.b;
+        emc emcVar = emc.a;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                cameraController.lambda$stopPreview$8(cameraSession);
+                ((a2) obj4).invoke((Throwable) obj);
+                break;
+            case 1:
+                or7 or7Var = (or7) obj4;
+                or7.h.set(or7Var, null);
+                or7Var.f(null);
                 break;
             default:
-                cameraController.lambda$startPreview$7(cameraSession);
+                ((hfa) obj4).b();
                 break;
         }
+        return emcVar;
+    }
+
+    public /* synthetic */ fc1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

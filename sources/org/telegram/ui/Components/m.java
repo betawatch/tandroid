@@ -5,9 +5,9 @@ import android.graphics.RectF;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class m extends rd4 {
+public final class m extends ia4 {
     public final int[] o;
     public final /* synthetic */ ChatActivityEnterView.RecordCircle p;
 
@@ -18,79 +18,79 @@ public final class m extends rd4 {
         this.o = new int[2];
     }
 
-    @Override // rd4
+    @Override // ia4
     public final int g(float f, float f2) {
         Rect rect;
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
-        if (!chatActivityEnterView.m5 || chatActivityEnterView.F2 == null) {
+        if (!chatActivityEnterView.j5 || chatActivityEnterView.C2 == null) {
             return -1;
         }
-        if (chatActivityEnterView.K4.contains((int) f, (int) f2)) {
+        if (chatActivityEnterView.H4.contains((int) f, (int) f2)) {
             return 1;
         }
-        if (chatActivityEnterView.J4.contains(f, f2)) {
+        if (chatActivityEnterView.G4.contains(f, f2)) {
             return 2;
         }
-        ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.c2;
-        if (slideTextView == null || (rect = slideTextView.L) == null) {
+        ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.Z1;
+        if (slideTextView == null || (rect = slideTextView.I) == null) {
             return -1;
         }
-        RectF rectF = cm.P;
+        RectF rectF = bm.P;
         rectF.set(rect);
-        ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView.c2;
+        ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView.Z1;
         int[] iArr = this.o;
         slideTextView2.getLocationOnScreen(iArr);
         rectF.offset(iArr[0], iArr[1]);
-        chatActivityEnterView.F2.getLocationOnScreen(iArr);
+        chatActivityEnterView.C2.getLocationOnScreen(iArr);
         rectF.offset(-iArr[0], -iArr[1]);
         return rectF.contains(f, f2) ? 3 : -1;
     }
 
-    @Override // rd4
+    @Override // ia4
     public final void h(ArrayList arrayList) {
-        if (ChatActivityEnterView.this.m5) {
+        if (ChatActivityEnterView.this.j5) {
             arrayList.add(1);
             arrayList.add(3);
         }
     }
 
-    @Override // rd4
+    @Override // ia4
     public final boolean k(int i, int i2) {
         return true;
     }
 
-    @Override // rd4
+    @Override // ia4
     public final void l(int i, v4 v4Var) {
         Rect rect;
         ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
         if (i == 1) {
-            v4Var.h(chatActivityEnterView.K4);
-            v4Var.o(on6.M0(2131745238, "Send"));
+            v4Var.h(chatActivityEnterView.H4);
+            v4Var.o(wi6.M0(2131745224, "Send"));
             return;
         }
         if (i == 2) {
-            Rect rect2 = chatActivityEnterView.L4;
-            RectF rectF = chatActivityEnterView.J4;
+            Rect rect2 = chatActivityEnterView.I4;
+            RectF rectF = chatActivityEnterView.G4;
             rect2.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            v4Var.h(chatActivityEnterView.L4);
-            v4Var.o(on6.M0(2131744365, null));
+            v4Var.h(chatActivityEnterView.I4);
+            v4Var.o(wi6.M0(2131744322, null));
             return;
         }
-        if (i != 3 || chatActivityEnterView.F2 == null) {
+        if (i != 3 || chatActivityEnterView.C2 == null) {
             return;
         }
-        ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.c2;
-        if (slideTextView != null && (rect = slideTextView.L) != null) {
-            Rect rect3 = cm.Q;
+        ChatActivityEnterView.SlideTextView slideTextView = chatActivityEnterView.Z1;
+        if (slideTextView != null && (rect = slideTextView.I) != null) {
+            Rect rect3 = bm.Q;
             rect3.set(rect);
-            ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView.c2;
+            ChatActivityEnterView.SlideTextView slideTextView2 = chatActivityEnterView.Z1;
             int[] iArr = this.o;
             slideTextView2.getLocationOnScreen(iArr);
             rect3.offset(iArr[0], iArr[1]);
-            chatActivityEnterView.F2.getLocationOnScreen(iArr);
+            chatActivityEnterView.C2.getLocationOnScreen(iArr);
             rect3.offset(-iArr[0], -iArr[1]);
             v4Var.h(rect3);
         }
-        v4Var.o(on6.M0(2131752564, "Cancel"));
+        v4Var.o(wi6.M0(2131752564, "Cancel"));
     }
 }

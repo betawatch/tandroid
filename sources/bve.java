@@ -1,19 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class bve implements j58 {
+public final class bve implements m08 {
     public static final bve a = new bve();
+    public static final pe4 b = new pe4("maxMs", o40.o(m0c.p(m1e.class, new gzd(1))));
+    public static final pe4 c = new pe4("minMs", o40.o(m0c.p(m1e.class, new gzd(2))));
+    public static final pe4 d = new pe4("avgMs", o40.o(m0c.p(m1e.class, new gzd(3))));
+    public static final pe4 e = new pe4("firstQuartileMs", o40.o(m0c.p(m1e.class, new gzd(4))));
+    public static final pe4 f = new pe4("medianMs", o40.o(m0c.p(m1e.class, new gzd(5))));
+    public static final pe4 g = new pe4("thirdQuartileMs", o40.o(m0c.p(m1e.class, new gzd(6))));
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // k64
+    public final void a(Object obj, Object obj2) {
+        fmf fmfVar = (fmf) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, fmfVar.a);
+        n08Var.a(c, fmfVar.b);
+        n08Var.a(d, fmfVar.c);
+        n08Var.a(e, fmfVar.d);
+        n08Var.a(f, fmfVar.e);
+        n08Var.a(g, fmfVar.f);
     }
 }

@@ -1,118 +1,108 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.text.Editable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ph2 implements x32 {
-    public final /* synthetic */ d42 a;
-    public final /* synthetic */ TL_stories.TL_premium_boostsStatus b;
-    public final /* synthetic */ f6c c;
-    public final /* synthetic */ ha5 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ gj1 f;
-    public final /* synthetic */ ck1 h;
+public final /* synthetic */ class ph2 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public ph2(d42 d42Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, f6c f6cVar, ha5 ha5Var, long j, gj1 gj1Var, ck1 ck1Var) {
-        this.a = d42Var;
-        this.b = tL_premium_boostsStatus;
-        this.c = f6cVar;
-        this.d = ha5Var;
-        this.e = j;
-        this.f = gj1Var;
-        this.h = ck1Var;
+    public /* synthetic */ ph2(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // x32
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // x32
-    public final void G0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        d42 d42Var = this.a;
-        try {
-            HashMap<Object, Object> selectedPhotos = d42Var.s1.getSelectedPhotos();
-            if (selectedPhotos.isEmpty()) {
-                return;
-            }
-            p07 p07Var = (p07) selectedPhotos.values().iterator().next();
-            String str = p07Var.h;
-            if (str == null) {
-                str = p07Var.I;
-            }
-            if (str != null) {
-                File file = new File(kj4.A(4), Utilities.b.nextInt() + ".jpg");
-                Point e1 = cm.e1();
-                Bitmap H = py5.H(str, null, (float) e1.x, (float) e1.y, true);
-                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                oh2 oh2Var = new oh2(new mhd(file, file, ""), H, false, (byte) 0);
-                oh2Var.a2 = this.b;
-                oh2Var.a.a = this.c;
-                oh2Var.u1 = this.d;
-                oh2Var.K1 = false;
-                oh2Var.J1 = false;
-                oh2Var.s1 = 0.2f;
-                oh2Var.p1(this.e);
-                oh2Var.N1 = new nh2(d42Var, this.f, (byte) 0);
-                vh0 vh0Var = new vh0();
-                vh0Var.a = true;
-                vh0Var.e = true;
-                this.h.showAsSheet(oh2Var, vh0Var);
-                d42Var.dismiss();
-            }
-        } catch (Throwable th) {
-            pj4.g(th, true);
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x007a, code lost:
+    
+        if (r6 <= 0) goto L32;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x010d, code lost:
+    
+        if (r9 <= 0) goto L75;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        TLRPC.UserStatus userStatus;
+        TLRPC.UserStatus userStatus2;
+        TLRPC.UserStatus userStatus3;
+        TLRPC.UserStatus userStatus4;
+        byte b = this.a;
+        int i2 = this.b;
+        Object obj3 = this.c;
+        switch (b) {
+            case 0:
+                ji2 ji2Var = (ji2) obj3;
+                TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) ((TLObject) obj);
+                TLRPC.ChannelParticipant channelParticipant2 = (TLRPC.ChannelParticipant) ((TLObject) obj2);
+                long F1 = fc7.F1(channelParticipant.peer);
+                long F12 = fc7.F1(channelParticipant2.peer);
+                int i3 = -100;
+                if (F1 > 0) {
+                    TLRPC.User Z1 = ji2Var.getMessagesController().Z1(Long.valueOf(fc7.F1(channelParticipant.peer)));
+                    i = (Z1 == null || (userStatus2 = Z1.status) == null) ? 0 : Z1.self ? i2 + 50000 : userStatus2.expires;
+                } else {
+                    i = -100;
+                }
+                if (F12 > 0) {
+                    TLRPC.User Z12 = ji2Var.getMessagesController().Z1(Long.valueOf(fc7.F1(channelParticipant2.peer)));
+                    i3 = (Z12 == null || (userStatus = Z12.status) == null) ? 0 : Z12.self ? i2 + 50000 : userStatus.expires;
+                }
+                if (i <= 0 || i3 <= 0) {
+                    if (i < 0) {
+                        if (i3 < 0) {
+                            if (i <= i3) {
+                                if (i >= i3) {
+                                }
+                            }
+                            break;
+                        }
+                        break;
+                    }
+                    if (i != 0 || i3 == 0) {
+                        if ((i3 >= 0 || i <= 0) && (i3 != 0 || i == 0)) {
+                        }
+                    }
+                } else if (i <= i3) {
+                    if (i >= i3) {
+                    }
+                }
+                break;
+            default:
+                pk5 pk5Var = (pk5) obj3;
+                TLRPC.User Z13 = pk7.u1(pk5Var.a).Z1(Long.valueOf(fc7.F1(((TLRPC.ChannelParticipant) ((TLObject) obj)).peer)));
+                TLRPC.User Z14 = pk7.u1(pk5Var.a).Z1(Long.valueOf(fc7.F1(((TLRPC.ChannelParticipant) ((TLObject) obj2)).peer)));
+                int i4 = (Z13 == null || (userStatus4 = Z13.status) == null) ? 0 : Z13.self ? i2 + 50000 : userStatus4.expires;
+                int i5 = (Z14 == null || (userStatus3 = Z14.status) == null) ? 0 : Z14.self ? i2 + 50000 : userStatus3.expires;
+                if (i4 <= 0 || i5 <= 0) {
+                    if (i4 < 0) {
+                        if (i5 < 0) {
+                            if (i4 <= i5) {
+                                if (i4 >= i5) {
+                                }
+                            }
+                            break;
+                        }
+                        break;
+                    }
+                    if (i4 != 0 || i5 == 0) {
+                        if ((i5 >= 0 || i4 <= 0) && (i5 != 0 || i4 == 0)) {
+                        }
+                    }
+                } else if (i4 <= i5) {
+                    if (i4 >= i5) {
+                    }
+                }
+                break;
         }
-    }
-
-    @Override // x32
-    public final boolean J0() {
-        System.currentTimeMillis();
-        return true;
-    }
-
-    @Override // x32
-    public final void u(o1 o1Var) {
-        o1Var.run();
-    }
-
-    @Override // x32
-    public final void w0(Object obj) {
-        oh2 oh2Var = new oh2(obj, null, true, (byte) 1);
-        oh2Var.a2 = this.b;
-        oh2Var.a.a = this.c;
-        oh2Var.u1 = this.d;
-        oh2Var.p1(this.e);
-        oh2Var.N1 = new nh2(this.a, this.f, (byte) 1);
-        vh0 vh0Var = new vh0();
-        vh0Var.a = true;
-        vh0Var.e = true;
-        this.h.showAsSheet(oh2Var, vh0Var);
-    }
-
-    @Override // x32
-    public final void n0() {
-    }
-
-    @Override // x32
-    public final void s0() {
-    }
-
-    @Override // x32
-    public final void C0(TLRPC.User user) {
-    }
-
-    @Override // x32
-    public final void x0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+        return 1;
     }
 }

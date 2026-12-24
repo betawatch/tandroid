@@ -2,7 +2,7 @@ package org.webrtc;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
 public class ContextUtils {
     private static final String TAG = "ContextUtils";
@@ -17,7 +17,7 @@ public class ContextUtils {
         if (context != null) {
             applicationContext = context;
         } else {
-            nn6.k("Application context cannot be null for ContextUtils.initialize.");
+            vi6.i("Application context cannot be null for ContextUtils.initialize.");
         }
     }
 }

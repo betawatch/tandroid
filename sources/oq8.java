@@ -1,26 +1,69 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PhotoViewer;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public interface oq8 {
+    void A(int i, pq8 pq8Var, pq8 pq8Var2);
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class oq8 extends lmb {
-    public final /* synthetic */ pq8 p2;
+    void B(x07 x07Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oq8(pq8 pq8Var, Context context, Object obj, TLObject tLObject, f6c f6cVar) {
-        super(context, obj, tLObject, f6cVar);
-        this.p2 = pq8Var;
-    }
+    void C(x07 x07Var);
 
-    @Override // lmb, jz0, android.app.Dialog, android.content.DialogInterface, uh0
-    public final void dismiss() {
-        super.dismiss();
-        PhotoViewer photoViewer = this.p2.b;
-        if (photoViewer.X3 == this) {
-            photoViewer.X3 = null;
-        }
-    }
+    void D(y4c y4cVar, int i);
+
+    void E(a94 a94Var);
+
+    void F(a94 a94Var);
+
+    void G(gk9 gk9Var);
+
+    void H(int i, boolean z);
+
+    void J(bq8 bq8Var);
+
+    void K(mq8 mq8Var);
+
+    void L(pn7 pn7Var);
+
+    void M(int i, int i2);
+
+    void P(boolean z);
+
+    void b(buc bucVar);
+
+    void c(int i);
+
+    void d(nq8 nq8Var);
+
+    void e(boolean z);
+
+    void f(int i);
+
+    void g(int i);
+
+    void h(boolean z);
+
+    void i(int i);
+
+    void l(z00 z00Var);
+
+    void m(bfc bfcVar);
+
+    void o(boolean z);
+
+    void onRenderedFirstFrame();
+
+    void p(int i, boolean z);
+
+    void q(float f);
+
+    void r(int i, p07 p07Var);
+
+    void t(int i);
+
+    void v(boolean z);
+
+    void x(d73 d73Var);
+
+    void z(dfc dfcVar);
 }

@@ -1,140 +1,215 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class cj9 extends FrameLayout {
-    public final js4 a;
-    public final TextView b;
-    public final de0 c;
-    public final ImageView d;
-    public final xf0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final ug7 s;
-    public int w;
-    public lx2 x;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class cj9 {
+    public static final List u = Collections.EMPTY_LIST;
+    public final View a;
+    public WeakReference b;
+    public int l;
+    public RecyclerView t;
+    public int c = -1;
+    public int d = -1;
+    public long e = -1;
+    public int f = -1;
+    public int g = -1;
+    public int h = -1;
+    public int i = -1;
+    public cj9 j = null;
+    public cj9 k = null;
+    public ArrayList m = null;
+    public List n = null;
+    public int o = 0;
+    public yj2 p = null;
+    public boolean q = false;
+    public int r = 0;
+    public int s = -1;
 
-    public cj9(Context context, int i, ug7 ug7Var) {
-        super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = ug7Var;
-        js4 js4Var = new js4(context, null);
-        this.a = js4Var;
-        js4Var.e(j6c.A8, j6c.c6, -1);
-        js4Var.setViewType(13);
-        js4Var.setIsSingleCell(false);
-        addView(js4Var, zdf.c(-1.0f, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        m7c.X(textView, j6c.y8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, zdf.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        de0 de0Var = new de0(context, false);
-        this.c = de0Var;
-        de0Var.setStyle(11);
-        de0Var.setAvatarsTextSize(cm.M(22.0f));
-        addView(de0Var, zdf.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, zdf.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
-        m7c.x(this, mutate, j6c.z8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        xf0 xf0Var = new xf0(context);
-        this.e = xf0Var;
-        addView(xf0Var, zdf.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        de0Var.setAlpha(0.0f);
-        setBackground(j6c.K0(false));
-    }
-
-    public final void a() {
-        int i = this.f;
-        ep7 s1 = ep7.s1(i);
-        TLRPC.TL_messages_getMessageReactionsList tL_messages_getMessageReactionsList = new TLRPC.TL_messages_getMessageReactionsList();
-        ug7 ug7Var = this.s;
-        tL_messages_getMessageReactionsList.peer = s1.j1(ug7.B0(ug7Var.k));
-        tL_messages_getMessageReactionsList.id = ug7Var.f1();
-        tL_messages_getMessageReactionsList.limit = 3;
-        tL_messages_getMessageReactionsList.reaction = null;
-        tL_messages_getMessageReactionsList.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReactionsList, new ic5(this, (byte) 25), 64);
-    }
-
-    public List<bj9> getSeenUsers() {
-        return this.n;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = this.f;
-        ep7 s1 = ep7.s1(i);
-        ug7 ug7Var = this.s;
-        TLRPC.Chat M0 = s1.M0(Long.valueOf(ug7Var.x0()));
-        TLRPC.ChatFull N0 = s1.N0(ug7Var.x0());
-        if (M0 == null || !ug7Var.T3() || !ug7Var.u4() || ug7Var.d3() || ug7Var.s4() || ug7Var.r4() || ug7Var.k.media_unread || ug7Var.K4() || ConnectionsManager.getInstance(i).getCurrentTime() - ug7Var.k.date >= 604800 || ((!dg2.n0(M0) && dg2.T(M0)) || N0 == null || N0.participants_count > ep7.s1(i).q4.X0.f() || (ug7Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
-            a();
-            return;
+    public cj9(View view) {
+        if (view != null) {
+            this.a = view;
+        } else {
+            vi6.i("itemView may not be null");
+            throw null;
         }
-        TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
-        tL_messages_getMessageReadParticipants.msg_id = ug7Var.f1();
-        tL_messages_getMessageReadParticipants.peer = ep7.s1(i).j1(ug7.B0(ug7Var.k));
-        TLRPC.Peer peer = ug7Var.k.from_id;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new vk7((Object) this, peer != null ? peer.user_id : 0L, (Object) M0, (byte) 14), 64);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
-        }
-        js4 js4Var = this.a;
-        if (js4Var.getVisibility() != 0) {
-            super.onMeasure(i, i2);
-            return;
-        }
-        this.h = true;
-        js4Var.setVisibility(8);
-        super.onMeasure(i, i2);
-        js4Var.getLayoutParams().width = getMeasuredWidth();
-        js4Var.setVisibility(0);
-        this.h = false;
-        super.onMeasure(i, i2);
+    public final void a(int i) {
+        this.l |= i;
     }
 
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
+    public final int b() {
+        RecyclerView recyclerView = this.t;
+        if (recyclerView == null) {
+            return -1;
         }
-        super.requestLayout();
+        return recyclerView.Q(this);
     }
 
-    public void setSeenCallback(lx2 lx2Var) {
-        this.x = lx2Var;
+    public final int c() {
+        int i = this.g;
+        return i == -1 ? this.c : i;
+    }
+
+    public final List d() {
+        ArrayList arrayList;
+        return ((this.l & 1024) != 0 || (arrayList = this.m) == null || arrayList.size() == 0) ? u : this.n;
+    }
+
+    public final boolean e(int i) {
+        return (this.l & i) != 0;
+    }
+
+    public final boolean f() {
+        View view = this.a;
+        return (view.getParent() == null || view.getParent() == this.t) ? false : true;
+    }
+
+    public final boolean g() {
+        return (this.l & 1) != 0;
+    }
+
+    public final boolean h() {
+        return (this.l & 4) != 0;
+    }
+
+    public final boolean i() {
+        if ((this.l & 16) != 0) {
+            return false;
+        }
+        WeakHashMap weakHashMap = cvc.a;
+        return !this.a.hasTransientState();
+    }
+
+    public final boolean j() {
+        return (this.l & 8) != 0;
+    }
+
+    public final boolean k() {
+        return this.p != null;
+    }
+
+    public final boolean l() {
+        return (this.l & 256) != 0;
+    }
+
+    public final boolean m() {
+        return (this.l & 2) != 0;
+    }
+
+    public final void n(int i, boolean z) {
+        if (this.d == -1) {
+            this.d = this.c;
+        }
+        int i2 = this.g;
+        if (i2 == -1) {
+            i2 = this.c;
+            this.g = i2;
+        }
+        if (z) {
+            this.g = i2 + i;
+        }
+        this.c += i;
+        View view = this.a;
+        if (view.getLayoutParams() != null) {
+            ((oi9) view.getLayoutParams()).c = true;
+        }
+    }
+
+    public final void o() {
+        this.l = 0;
+        int i = this.c;
+        if (i != -1) {
+            this.h = i;
+        }
+        this.c = -1;
+        this.d = -1;
+        this.e = -1L;
+        this.g = -1;
+        this.o = 0;
+        this.j = null;
+        this.k = null;
+        ArrayList arrayList = this.m;
+        if (arrayList != null) {
+            arrayList.clear();
+        }
+        this.l &= -1025;
+        this.r = 0;
+        this.s = -1;
+        RecyclerView.p(this);
+    }
+
+    public final void p(int i, int i2) {
+        this.l = (this.l & (~i2)) | (i & i2);
+    }
+
+    public final void q(boolean z) {
+        int i = this.o;
+        int i2 = z ? i - 1 : i + 1;
+        this.o = i2;
+        if (i2 < 0) {
+            this.o = 0;
+            boolean z2 = l21.a;
+            gic.f(this, "isRecyclable decremented below 0: unmatched pair of setIsRecyable() calls for ");
+        } else if (z) {
+            if (i2 == 0) {
+                this.l &= -17;
+            }
+        } else if (i2 == 1) {
+            this.l |= 16;
+        }
+    }
+
+    public final boolean r() {
+        return (this.l & 128) != 0;
+    }
+
+    public final boolean s() {
+        return (this.l & 32) != 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("ViewHolder{" + Integer.toHexString(hashCode()) + " position=" + this.c + " id=" + this.e + ", oldPos=" + this.d + ", pLpos:" + this.g);
+        if (k()) {
+            sb.append(" scrap ");
+            sb.append(this.q ? "[changeScrap]" : "[attachedScrap]");
+        }
+        if (h()) {
+            sb.append(" invalid");
+        }
+        if (!g()) {
+            sb.append(" unbound");
+        }
+        if ((this.l & 2) != 0) {
+            sb.append(" update");
+        }
+        if (j()) {
+            sb.append(" removed");
+        }
+        if (r()) {
+            sb.append(" ignored");
+        }
+        if (l()) {
+            sb.append(" tmpDetached");
+        }
+        if (!i()) {
+            sb.append(" not recyclable(" + this.o + ")");
+        }
+        if ((this.l & 512) != 0 || h()) {
+            sb.append(" undefined adapter position");
+        }
+        if (this.a.getParent() == null) {
+            sb.append(" no parent");
+        }
+        sb.append("}");
+        return sb.toString();
     }
 }

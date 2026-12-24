@@ -1,15 +1,22 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ij5 extends q39 {
-    public final /* synthetic */ rk5 I;
+public final class ij5 implements Comparator {
+    public static String a(TLObject tLObject) {
+        if (!(tLObject instanceof TLRPC.User)) {
+            return tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : "";
+        }
+        TLRPC.User user = (TLRPC.User) tLObject;
+        return yx2.m(0, user.first_name, user.last_name);
+    }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ij5(rk5 rk5Var, LaunchActivity launchActivity, boolean z) {
-        super(launchActivity, z);
-        this.I = rk5Var;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return a((TLObject) obj).compareTo(a((TLObject) obj2));
     }
 }

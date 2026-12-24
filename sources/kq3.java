@@ -1,130 +1,259 @@
 // default package
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLiteException;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kq3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ar3 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ String d;
-    public final /* synthetic */ String e;
+    public final /* synthetic */ byte a = 3;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ kq3(ar3 ar3Var, int i, String str, String str2) {
-        this.a = (byte) 1;
-        this.b = ar3Var;
-        this.c = i;
-        this.d = str;
-        this.e = str2;
+    public /* synthetic */ kq3(mq3 mq3Var, boolean z, float[] fArr, long j, int i) {
+        this.e = mq3Var;
+        this.d = z;
+        this.f = fArr;
+        this.c = j;
+        this.b = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:55:0x014a  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x0150  */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00d9  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00de  */
+    /* JADX WARN: Removed duplicated region for block: B:29:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00e5  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ea  */
     @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        int i;
-        String str;
-        int i2;
+        TL_stories.StoryItem storyItem;
+        SQLiteDatabase sQLiteDatabase;
+        StringBuilder sb;
+        SQLiteCursor queryFinalized;
+        Throwable th;
         byte b = this.a;
-        String str2 = this.e;
+        r3 = null;
+        r3 = null;
+        r3 = null;
+        r3 = null;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        gib a = null;
+        long j = this.c;
+        int i = this.b;
+        boolean z = this.d;
+        Object obj = this.f;
+        Object obj2 = this.e;
         switch (b) {
             case 0:
-                ar3 ar3Var = this.b;
-                ar3Var.f = null;
-                byte b2 = ar3Var.Z;
-                String str3 = this.d;
-                int i3 = this.c;
-                if (b2 != 2) {
-                    String lowerCase = str3.trim().toLowerCase();
-                    if (lowerCase.length() != 0) {
-                        i = i3;
-                        str = str3;
-                        sr7.a0(ar3Var.w0).a.b(new kq3(ar3Var, lowerCase, i, str, (byte) 2));
-                        if (ar3Var.l0 == 15) {
-                            kq3 kq3Var = new kq3(ar3Var, i, str, str2);
-                            ar3Var.h = kq3Var;
-                            cm.f3(kq3Var);
-                            break;
-                        } else {
-                            ar3Var.H0 -= 2;
-                            break;
-                        }
-                    } else {
-                        ar3Var.h0 = 0;
-                        cm.f3(new tj7((Object) ar3Var, ar3Var.h0, (Object) new ArrayList(), (Object) new ArrayList(), (Object) new ArrayList(), (byte) 12));
-                    }
-                }
-                i = i3;
-                str = str3;
-                if (ar3Var.l0 == 15) {
-                }
+                mq3 mq3Var = (mq3) obj2;
+                float[] fArr = (float[]) obj;
+                ExecutorService executorService = DictationLid.a;
+                mq3Var.a(z ? fArr : null, j, i);
+                return;
             case 1:
-                ar3 ar3Var2 = this.b;
-                byte b3 = ar3Var2.Z;
-                int i4 = ar3Var2.l0;
-                ar3Var2.h = null;
-                int i5 = ar3Var2.h0;
-                int i6 = this.c;
-                if (i6 == i5) {
-                    if (b3 == 2 || i4 == 6 || i4 == 5 || ar3Var2.Y.a() != 0) {
-                        i2 = i6;
-                        ar3Var2.H0 -= 2;
-                    } else {
-                        tq3 tq3Var = ar3Var2.n0;
-                        long j = 0;
-                        boolean z = i4 != 4;
-                        boolean z2 = (i4 == 4 || i4 == 11) ? false : true;
-                        boolean z3 = i4 == 2 || i4 == 1;
-                        boolean z4 = i4 == 0;
-                        ko3 ko3Var = ar3Var2.Y;
-                        if (ko3Var != null) {
-                            j = ko3Var.a();
+                LaunchActivity launchActivity = (LaunchActivity) obj2;
+                TLObject tLObject = (TLObject) obj;
+                String str = LaunchActivity.G1;
+                if (tLObject instanceof TL_stories.TL_stories_stories) {
+                    TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= tL_stories_stories.stories.size()) {
+                            storyItem = null;
+                        } else if (tL_stories_stories.stories.get(i2).id == i) {
+                            storyItem = tL_stories_stories.stories.get(i2);
+                        } else {
+                            i2++;
                         }
-                        tq3Var.h(this.d, true, z, true, z2, z3, 0L, z4, 0, i6, j, null);
-                        i2 = i6;
                     }
-                    if (b3 != 0 && i4 != 15) {
-                        ar3Var2.W(str2);
-                        ar3Var2.V(i2, str2);
-                        ar3Var2.U(i2, str2);
-                        break;
-                    } else {
-                        ar3Var2.H0--;
-                        break;
+                    if (storyItem != null) {
+                        storyItem.dialogId = j;
+                        e R = LaunchActivity.R();
+                        if (R != null) {
+                            if (R instanceof om3) {
+                                try {
+                                    a = gib.a(((om3) R).F0.h);
+                                } catch (Exception unused) {
+                                }
+                            }
+                            gib gibVar = a;
+                            R.getOrCreateStoryViewer().z();
+                            ArrayList arrayList = new ArrayList();
+                            arrayList.add(Long.valueOf(j));
+                            if (z) {
+                                R.getOrCreateStoryViewer().w1 = true;
+                            }
+                            R.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, gibVar, false);
+                            return;
+                        }
+                        return;
                     }
                 }
-                break;
+                j41.Y().Q(R.raw.error, 36, wi6.M0(2131744084, null)).k(false);
+                return;
+            case 2:
+                en7 en7Var = (en7) obj2;
+                String str2 = (String) obj;
+                if (z) {
+                    try {
+                        sQLiteDatabase = en7Var.b;
+                        sb = new StringBuilder();
+                        Locale locale = Locale.US;
+                    } catch (SQLiteException e) {
+                        e = e;
+                        queryFinalized = null;
+                        e.printStackTrace();
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized == null) {
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                        queryFinalized = null;
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized != null) {
+                        }
+                        throw th;
+                    }
+                    try {
+                        sb.append("SELECT " + str2 + " FROM dialogs WHERE did = ");
+                        sb.append(j);
+                        queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
+                        try {
+                            try {
+                                r1 = queryFinalized.next() ? Math.max(0, queryFinalized.intValue(0)) : 0;
+                                queryFinalized.dispose();
+                            } catch (SQLiteException e2) {
+                                e = e2;
+                                e.printStackTrace();
+                                if (sQLitePreparedStatement != null) {
+                                    sQLitePreparedStatement.dispose();
+                                }
+                                if (queryFinalized == null) {
+                                    queryFinalized.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        } catch (Throwable th3) {
+                            th = th3;
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            if (queryFinalized != null) {
+                                queryFinalized.dispose();
+                            }
+                            throw th;
+                        }
+                    } catch (SQLiteException e3) {
+                        e = e3;
+                        queryFinalized = null;
+                        e.printStackTrace();
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized == null) {
+                        }
+                    } catch (Throwable th4) {
+                        th = th4;
+                        queryFinalized = null;
+                        if (sQLitePreparedStatement != null) {
+                        }
+                        if (queryFinalized != null) {
+                        }
+                        throw th;
+                    }
+                }
+                int i3 = r1 + i;
+                SQLiteDatabase sQLiteDatabase2 = en7Var.getMessagesStorage().b;
+                Locale locale2 = Locale.US;
+                SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("UPDATE dialogs SET " + str2 + " = ? WHERE did = ?");
+                try {
+                    executeFast.bindInteger(1, i3);
+                    executeFast.bindLong(2, j);
+                    executeFast.step();
+                    executeFast.dispose();
+                    return;
+                } catch (SQLiteException e4) {
+                    e = e4;
+                    sQLitePreparedStatement = executeFast;
+                    queryFinalized = null;
+                    e.printStackTrace();
+                    if (sQLitePreparedStatement != null) {
+                    }
+                    if (queryFinalized == null) {
+                    }
+                } catch (Throwable th5) {
+                    th = th5;
+                    sQLitePreparedStatement = executeFast;
+                    queryFinalized = null;
+                    if (sQLitePreparedStatement != null) {
+                    }
+                    if (queryFinalized != null) {
+                    }
+                    throw th;
+                }
+            case 3:
+                ((en7) obj2).H1(this.c, (List) obj, this.d, true, this.b);
+                return;
             default:
-                ar3 ar3Var3 = this.b;
-                ar3Var3.getClass();
-                ArrayList arrayList = new ArrayList();
-                ArrayList arrayList2 = new ArrayList();
-                ArrayList arrayList3 = new ArrayList();
-                sr7 a0 = sr7.a0(ar3Var3.w0);
-                int i7 = ar3Var3.l0;
-                ArrayList arrayList4 = ar3Var3.u0;
-                String str4 = this.d;
-                a0.P0(i7, str4, arrayList, arrayList2, arrayList3, arrayList4, -1);
-                cm.f3(new tj7((Object) ar3Var3, this.c, (Object) arrayList, (Object) arrayList2, (Object) arrayList3, (byte) 12));
-                jp4.I1(str4, ar3Var3.C0);
-                ar3Var3.D0 = false;
-                if (str4.length() >= 3 && (on6.M0(2131754135, null).toLowerCase().startsWith(str4) || "archive".startsWith(str2))) {
-                    ar3Var3.D0 = true;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                cqc cqcVar = (cqc) obj;
+                if (tL_error != null && z && "HIDDEN_CHANNELS_LIMIT".equals(tL_error.text)) {
+                    kv7.e(i).g.remove(Long.valueOf(j));
                 }
-                cm.f3(new qq3(ar3Var3, (byte) 0));
-                break;
+                cqcVar.a(tL_error);
+                return;
         }
     }
 
-    public /* synthetic */ kq3(ar3 ar3Var, String str, int i, String str2, byte b) {
-        this.a = b;
-        this.b = ar3Var;
-        this.d = str;
-        this.c = i;
-        this.e = str2;
+    public /* synthetic */ kq3(en7 en7Var, long j, List list, boolean z, int i) {
+        this.e = en7Var;
+        this.c = j;
+        this.f = list;
+        this.d = z;
+        this.b = i;
+    }
+
+    public /* synthetic */ kq3(en7 en7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = en7Var;
+        this.d = z;
+        this.f = str;
+        this.c = j;
+        this.b = i;
+    }
+
+    public /* synthetic */ kq3(TLRPC.TL_error tL_error, boolean z, int i, long j, cqc cqcVar) {
+        this.e = tL_error;
+        this.d = z;
+        this.b = i;
+        this.c = j;
+        this.f = cqcVar;
+    }
+
+    public /* synthetic */ kq3(LaunchActivity launchActivity, TLObject tLObject, int i, long j, boolean z) {
+        this.e = launchActivity;
+        this.f = tLObject;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 }

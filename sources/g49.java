@@ -1,37 +1,39 @@
 // default package
 
-import android.os.Handler;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class g49 implements ef6 {
-    public static final g49 r = new g49();
-    public int a;
-    public int b;
-    public Handler e;
-    public boolean c = true;
-    public boolean d = true;
-    public final gf6 f = new gf6(this);
-    public final pr8 h = new pr8(this, 19);
-    public final kf8 n = new kf8(this, 7);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class g49 implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b59 b;
 
-    public final void a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == 1) {
-            if (this.c) {
-                this.f.e(ue6.ON_RESUME);
-                this.c = false;
-            } else {
-                Handler handler = this.e;
-                handler.getClass();
-                handler.removeCallbacks(this.h);
-            }
-        }
+    public /* synthetic */ g49(b59 b59Var, byte b) {
+        this.a = b;
+        this.b = b59Var;
     }
 
-    @Override // ef6
-    public final gf6 m() {
-        return this.f;
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        b59 b59Var = this.b;
+        switch (b) {
+            case 0:
+                b59Var.f(true);
+                nwc nwcVar = b59Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                nwcVar.f(i, b59Var.e.f(i) + 1);
+                e eVar = b59Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).x3(true);
+                }
+                b59Var.r();
+                break;
+            default:
+                b59Var.e.b(new g49(b59Var, (byte) 0), (String) obj);
+                break;
+        }
     }
 }

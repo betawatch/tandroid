@@ -1,309 +1,140 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.graphics.Shader;
-import android.os.Build;
-import android.view.View;
-import java.util.ArrayList;
+import android.util.SparseIntArray;
+import java.util.Calendar;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_updateEmojiStatus;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class xn0 {
-    public final tn0 a;
-    public final View b;
-    public final ColorMatrix c;
-    public final boolean d;
-    public boolean e;
-    public float f;
-    public Paint g;
-    public Paint h;
-    public final byte i;
-    public final Integer j;
-    private final Path k;
-    public int l;
-    public int m;
-    public Bitmap n;
-    public BitmapShader o;
-    public final Matrix p;
-    public final RectF q;
-    public boolean r;
-    public Paint[] s;
-    public ValueAnimator t;
-    public final int[] u;
-    public final int[] v;
+public final /* synthetic */ class xn0 implements sz7, ne9, vd {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public xn0(tn0 tn0Var, View view, int i, boolean z) {
-        this.g = new Paint(3);
-        this.h = new Paint(3);
-        this.k = new Path();
-        this.p = new Matrix();
-        this.q = new RectF();
-        byte b = 0;
-        this.r = false;
-        this.u = new int[2];
-        this.v = new int[2];
-        this.a = tn0Var;
-        this.b = view;
-        this.i = i;
-        this.d = z;
-        ColorMatrix colorMatrix = new ColorMatrix();
-        this.c = colorMatrix;
-        if (i == 0) {
-            cm.i(colorMatrix, 0.45f);
-        } else if (i == 5) {
-            Paint paint = this.h;
-            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            paint.setXfermode(new PorterDuffXfermode(mode));
-            this.g.setXfermode(new PorterDuffXfermode(mode));
-            cm.i(colorMatrix, 0.3f);
-        } else if (i == 2) {
-            Paint paint2 = this.h;
-            PorterDuff.Mode mode2 = PorterDuff.Mode.SRC_IN;
-            paint2.setXfermode(new PorterDuffXfermode(mode2));
-            this.g.setXfermode(new PorterDuffXfermode(mode2));
-            cm.h(colorMatrix, 0.4f);
-            cm.i(colorMatrix, 0.3f);
-        } else if (i == 1) {
-            cm.i(colorMatrix, 0.35f);
-            cm.h(colorMatrix, 0.7f);
-            cm.o2(colorMatrix, 1.5f);
-        } else if (i == 3) {
-            cm.i(colorMatrix, 0.5f);
-        } else if (i == 4) {
-            this.j = -10329502;
-            cm.i(colorMatrix, 0.6f);
-            cm.h(colorMatrix, 0.3f);
-            cm.o2(colorMatrix, 1.2f);
-        } else if (i == 6) {
-            cm.i(colorMatrix, 0.4f);
-            cm.o2(colorMatrix, 0.35f);
-        } else if (i == 7) {
-            cm.i(colorMatrix, 0.5f);
-            cm.o2(colorMatrix, 0.95f);
-        } else if (i == 8) {
-            cm.h(colorMatrix, -0.15f);
-            cm.i(colorMatrix, 0.47f);
-        } else if (i == 9) {
-            Paint paint3 = this.h;
-            PorterDuff.Mode mode3 = PorterDuff.Mode.SRC_IN;
-            paint3.setXfermode(new PorterDuffXfermode(mode3));
-            this.g.setXfermode(new PorterDuffXfermode(mode3));
-            cm.h(colorMatrix, 0.4f);
-            cm.i(colorMatrix, 0.45f);
-        } else if (i == 10) {
-            colorMatrix.setSaturation(1.6f);
-            cm.o2(colorMatrix, this.r ? 0.97f : 0.92f);
-            cm.h(colorMatrix, this.r ? 0.12f : -0.06f);
-        }
-        this.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        this.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        if (view.isAttachedToWindow() && tn0Var != null) {
-            tn0Var.d.add(this);
-        }
-        view.addOnAttachStateChangeListener(new vn0(this, tn0Var, b));
+    public /* synthetic */ xn0(int i, boolean[] zArr, TLRPC.Document document, int i2, boolean[] zArr2, cqc cqcVar) {
+        this.a = i;
+        this.c = zArr;
+        this.d = document;
+        this.b = i2;
+        this.e = zArr2;
+        this.f = cqcVar;
     }
 
-    public final void a(Canvas canvas) {
-        b(canvas, true);
-    }
-
-    public final void b(Canvas canvas, boolean z) {
-        tn0 tn0Var = this.a;
-        if (!tn0Var.c() || Build.VERSION.SDK_INT < 31) {
-            Paint c = c(1.0f);
-            if (c != null) {
-                canvas.drawPaint(c);
+    @Override // sz7
+    public final void e(uz7 uz7Var, int i) {
+        ej ejVar = (ej) this.c;
+        do0 do0Var = (do0) this.d;
+        eo0 eo0Var = (eo0) this.e;
+        uz7 uz7Var2 = (uz7) this.f;
+        try {
+            ejVar.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        if (uz7Var.getTag() != null && uz7Var.getTag().equals("DAY")) {
+            if (uz7Var.getValue() == uz7Var.getMinValue()) {
+                Calendar calendar = Calendar.getInstance();
+                calendar.setTimeInMillis(System.currentTimeMillis());
+                int i2 = calendar.get(11);
+                int i3 = (calendar.get(12) / 5) + 1;
+                if (i3 > 11) {
+                    if (i2 == 23) {
+                        uz7Var.setMinValue(uz7Var.getMinValue() + 1);
+                        do0Var.setMinValue(0);
+                    } else {
+                        do0Var.setMinValue(i2 + 1);
+                    }
+                    eo0Var.setMinValue(0);
+                } else {
+                    do0Var.setMinValue(i2);
+                    eo0Var.setMinValue(i3);
+                }
+            } else if (uz7Var.getValue() == uz7Var.getMaxValue()) {
+                do0Var.setMaxValue(this.a);
+                eo0Var.setMaxValue(Math.min(this.b / 5, 11));
+            } else {
+                do0Var.setMinValue(0);
+                eo0Var.setMinValue(0);
+                do0Var.setMaxValue(23);
+                eo0Var.setMaxValue(11);
+            }
+        }
+        if (uz7Var.getTag() != null && uz7Var.getTag().equals("HOUR") && uz7Var2.getValue() == uz7Var2.getMinValue()) {
+            if (uz7Var.getValue() != uz7Var.getMinValue()) {
+                eo0Var.setMinValue(0);
+                eo0Var.setMaxValue(11);
                 return;
             }
-            return;
-        }
-        boolean isHardwareAccelerated = canvas.isHardwareAccelerated();
-        Integer num = this.j;
-        if (!isHardwareAccelerated) {
-            canvas.drawColor(num != null ? num.intValue() : tn0Var.i);
-            return;
-        }
-        RenderNode renderNode = (RenderNode) tn0Var.l;
-        if (!renderNode.hasDisplayList()) {
-            RenderNode renderNode2 = (RenderNode) tn0Var.k;
-            renderNode.setPosition(0, 0, renderNode2.getWidth(), renderNode2.getHeight());
-            RecordingCanvas beginRecording = renderNode.beginRecording();
-            beginRecording.drawColor(num != null ? num.intValue() : tn0Var.i);
-            beginRecording.drawRenderNode(renderNode2);
-            renderNode.endRecording();
-        }
-        if (!renderNode.hasDisplayList()) {
-            canvas.drawColor(num != null ? num.intValue() : tn0Var.i);
-            return;
-        }
-        canvas.drawColor(num != null ? num.intValue() : tn0Var.i);
-        f(renderNode.getWidth(), renderNode.getHeight(), true);
-        if (renderNode.hasDisplayList()) {
-            Matrix matrix = this.p;
-            matrix.postTranslate(-0.0f, -0.0f);
-            this.h.setAlpha(v18.d4);
-            canvas.saveLayer(null, this.h);
-            canvas.concat(matrix);
-            if (z) {
-                if (this.l != renderNode.getWidth() || this.m != renderNode.getHeight()) {
-                    this.k.rewind();
-                    RectF rectF = cm.P;
-                    int width = renderNode.getWidth();
-                    this.l = width;
-                    int height = renderNode.getHeight();
-                    this.m = height;
-                    rectF.set(0.0f, 0.0f, width, height);
-                    this.k.addRoundRect(rectF, cm.M(12.0f), cm.M(12.0f), Path.Direction.CW);
-                }
-                canvas.clipPath(this.k);
-            }
-            canvas.drawRenderNode(renderNode);
-            canvas.restore();
-        }
-    }
-
-    public final Paint c(float f) {
-        Bitmap b;
-        Bitmap bitmap;
-        tn0 tn0Var = this.a;
-        if (tn0Var == null || (b = tn0Var.b()) == null) {
-            return null;
-        }
-        BitmapShader bitmapShader = this.o;
-        if (bitmapShader == null || this.n != b) {
-            if (this.d && bitmapShader != null && (bitmap = this.n) != null && !bitmap.isRecycled() && !b.isRecycled()) {
-                Paint paint = this.h;
-                this.h = this.g;
-                this.g = paint;
-                this.e = true;
-                ValueAnimator valueAnimator = this.t;
-                if (valueAnimator != null) {
-                    valueAnimator.cancel();
-                    this.t = null;
-                }
-                this.f = 1.0f;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-                this.t = ofFloat;
-                ofFloat.addUpdateListener(new f0(this, (byte) 15));
-                this.t.start();
-            }
-            this.n = b;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            BitmapShader bitmapShader2 = new BitmapShader(b, tileMode, tileMode);
-            this.o = bitmapShader2;
-            this.h.setShader(bitmapShader2);
-        }
-        f(b.getWidth(), b.getHeight(), false);
-        Matrix matrix = this.p;
-        matrix.postTranslate(-0.0f, -0.0f);
-        this.o.setLocalMatrix(matrix);
-        this.h.setAlpha((int) (f * 255.0f));
-        return this.h;
-    }
-
-    public final Paint[] d() {
-        Paint c = c(1.0f);
-        boolean z = this.e;
-        Paint paint = z ? this.g : null;
-        if (c != null && z) {
-            c.setAlpha((int) nk4.h(1.0f, this.f, 255.0f, 1.0f));
-        }
-        if (paint != null) {
-            paint.setAlpha(v18.d4);
-        }
-        Paint[] paintArr = this.s;
-        if (paintArr == null) {
-            paintArr = new Paint[2];
-            this.s = paintArr;
-        }
-        paintArr[0] = paint;
-        paintArr[1] = c;
-        return paintArr;
-    }
-
-    public final void e(float f, float f2, float f3, float f4) {
-        RectF rectF = cm.P;
-        rectF.set(f, f2, f3, f4);
-        RectF rectF2 = this.q;
-        if (rectF2.top == rectF.top && rectF2.bottom == rectF.bottom && rectF2.left == rectF.left && rectF2.right == rectF.right) {
-            return;
-        }
-        rectF2.set(rectF);
-        Bitmap b = this.a.b();
-        if (b == null) {
-            return;
-        }
-        if (this.o == null || this.n != b) {
-            this.n = b;
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            BitmapShader bitmapShader = new BitmapShader(b, tileMode, tileMode);
-            this.o = bitmapShader;
-            this.h.setShader(bitmapShader);
-        }
-        float width = rectF2.width() / this.n.getWidth();
-        float height = rectF2.height() / this.n.getHeight();
-        Matrix matrix = this.p;
-        matrix.reset();
-        matrix.postTranslate(rectF2.left, rectF2.top);
-        matrix.preScale(width, height);
-        this.o.setLocalMatrix(matrix);
-    }
-
-    public final void f(int i, int i2, boolean z) {
-        View view;
-        Matrix matrix = this.p;
-        matrix.reset();
-        tn0 tn0Var = this.a;
-        View view2 = tn0Var != null ? z ? tn0Var.j : tn0Var.b : null;
-        if (tn0Var != null) {
-            ArrayList arrayList = tn0Var.c;
-            View view3 = this.b;
-            do {
-                matrix.preScale(1.0f / view3.getScaleX(), 1.0f / view3.getScaleY(), view3.getPivotX(), view3.getPivotY());
-                matrix.preRotate(-view3.getRotation(), view3.getPivotX(), view3.getPivotY());
-                matrix.preTranslate(-view3.getX(), -view3.getY());
-                if (!(view3.getParent() instanceof View) || (view3 = (View) view3.getParent()) == null) {
-                    break;
-                }
-            } while (!arrayList.contains(view3));
-            if (view2 != view3) {
-                int indexOf = arrayList.indexOf(view3) + 1;
-                if (indexOf == 0 && (view = (View) arrayList.get(indexOf)) != null) {
-                    view3.getLocationOnScreen(this.u);
-                    view.getLocationOnScreen(this.v);
-                    matrix.preTranslate(r7[0] - r6[0], r7[1] - r6[1]);
-                }
-                while (indexOf >= 0 && indexOf < arrayList.size()) {
-                    View view4 = (View) arrayList.get(indexOf);
-                    if (view4 != null) {
-                        matrix.preScale(view4.getScaleX(), view4.getScaleY(), view4.getPivotX(), view4.getPivotY());
-                        matrix.preRotate(view4.getRotation(), view4.getPivotX(), view4.getPivotY());
-                        matrix.preTranslate(view4.getX(), view4.getY());
-                        indexOf++;
-                    }
-                }
+            Calendar calendar2 = Calendar.getInstance();
+            calendar2.setTimeInMillis(System.currentTimeMillis());
+            int i4 = (calendar2.get(12) / 5) + 1;
+            if (i4 > 11) {
+                eo0Var.setMinValue(0);
+            } else {
+                eo0Var.setMinValue(i4);
             }
         }
-        if (view2 != null) {
-            matrix.preScale(view2.getWidth() / i, view2.getHeight() / i2);
+    }
+
+    @Override // ne9
+    public final void i(pe9 pe9Var, int i) {
+        SparseIntArray sparseIntArray = (SparseIntArray) this.c;
+        yvc yvcVar = (yvc) this.d;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.e;
+        int[] iArr = (int[]) this.f;
+        int i2 = this.b + i;
+        int i3 = this.a;
+        sparseIntArray.put(i3, i2);
+        if (yvcVar.getCurrentItem() == i3) {
+            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().f(iArr[0], i2, true);
         }
     }
 
-    public xn0(tn0 tn0Var, View view) {
-        this(tn0Var, view, 6, false);
+    @Override // vd
+    public final void u(de deVar, int i) {
+        boolean[] zArr = (boolean[]) this.c;
+        TLRPC.Document document = (TLRPC.Document) this.d;
+        boolean[] zArr2 = (boolean[]) this.e;
+        cqc cqcVar = (cqc) this.f;
+        int i2 = this.a;
+        if (!znc.h(i2).p()) {
+            new lv8((e) new sna(null), 12, false).show();
+            return;
+        }
+        zArr[0] = true;
+        TLMethod_account_updateEmojiStatus tLMethod_account_updateEmojiStatus = new TLMethod_account_updateEmojiStatus();
+        TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+        tL_emojiStatus.document_id = document.id;
+        int i3 = this.b;
+        if (i3 > 0) {
+            tL_emojiStatus.flags |= 1;
+            tL_emojiStatus.until = ConnectionsManager.getInstance(i2).getCurrentTime() + i3;
+        }
+        tLMethod_account_updateEmojiStatus.emoji_status = tL_emojiStatus;
+        ConnectionsManager.getInstance(i2).sendRequest(tLMethod_account_updateEmojiStatus, new fi(zArr2, cqcVar, i2, tLMethod_account_updateEmojiStatus, (byte) 8));
+    }
+
+    public /* synthetic */ xn0(ej ejVar, do0 do0Var, eo0 eo0Var, int i, int i2, uz7 uz7Var) {
+        this.c = ejVar;
+        this.d = do0Var;
+        this.e = eo0Var;
+        this.a = i;
+        this.b = i2;
+        this.f = uz7Var;
+    }
+
+    public /* synthetic */ xn0(SparseIntArray sparseIntArray, int i, int i2, yvc yvcVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
+        this.c = sparseIntArray;
+        this.a = i;
+        this.b = i2;
+        this.d = yvcVar;
+        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        this.f = iArr;
     }
 }

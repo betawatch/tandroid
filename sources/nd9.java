@@ -1,93 +1,48 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class nd9 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ od9 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class nd9 extends r61 {
+    public final long d;
 
-    public /* synthetic */ nd9(od9 od9Var, byte b) {
-        this.a = b;
-        this.b = od9Var;
+    public nd9(InputStream inputStream, long j, long j2) {
+        super(inputStream, j);
+        this.d = j + j2;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        od9 od9Var = this.b;
-        switch (b) {
-            case 0:
-                od9Var.g0(true);
-                break;
-            case 1:
-                if (!od9Var.O) {
-                    EditTextBoldCursor editTextBoldCursor = od9Var.a[1];
-                    int selectionStart = editTextBoldCursor.getSelectionStart();
-                    String obj = editTextBoldCursor.getText().toString();
-                    StringBuilder sb = new StringBuilder(obj.length());
-                    int i = 0;
-                    while (i < obj.length()) {
-                        int i2 = i + 1;
-                        String substring = obj.substring(i, i2);
-                        if ("0123456789".contains(substring)) {
-                            sb.append(substring);
-                        }
-                        i = i2;
-                    }
-                    od9Var.O = true;
-                    int intValue = Utilities.z(sb.toString()).intValue();
-                    if (intValue < 0 || intValue > 65535 || !obj.equals(sb.toString())) {
-                        if (intValue < 0) {
-                            editTextBoldCursor.setText("0");
-                        } else if (intValue > 65535) {
-                            editTextBoldCursor.setText("65535");
-                        } else {
-                            editTextBoldCursor.setText(sb.toString());
-                        }
-                    } else if (selectionStart >= 0) {
-                        editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
-                    }
-                    od9Var.O = false;
-                    od9Var.g0(true);
-                    break;
-                }
-                break;
-            default:
-                od9Var.g0(true);
-                break;
+    public final long f() {
+        return this.d - this.b;
+    }
+
+    @Override // r61, java.io.FilterInputStream, java.io.InputStream
+    public final int read(byte[] bArr, int i, int i2) {
+        long j = this.b;
+        long j2 = i2 + j;
+        long j3 = this.d;
+        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
+            return super.read(bArr, i, i2);
         }
+        return -1;
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
+    @Override // r61, java.io.FilterInputStream, java.io.InputStream
+    public final long skip(long j) {
+        long j2 = this.b;
+        long j3 = j2 + j;
+        long j4 = this.d;
+        if (j3 > j4) {
+            j = (int) (j4 - j2);
+        }
+        return super.skip(j);
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void e(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void f(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // r61, java.io.FilterInputStream, java.io.InputStream
+    public final int read() {
+        if (this.b == this.d) {
+            return -1;
+        }
+        return super.read();
     }
 }

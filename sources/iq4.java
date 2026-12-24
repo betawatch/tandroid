@@ -1,491 +1,446 @@
 // default package
 
-import android.net.TrafficStats;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
 import android.text.TextUtils;
-import android.util.Base64;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.security.KeyFactory;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.security.PublicKey;
-import java.security.spec.InvalidKeySpecException;
-import java.security.spec.X509EncodedKeySpec;
+import android.util.Property;
+import android.util.Size;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.SubMenu;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import android.widget.RelativeLayout;
+import android.widget.Space;
+import android.widget.TextView;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.Iterator;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.regex.Pattern;
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.util.LinkedList;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class iq4 implements jq4 {
-    public static final Object l = new Object();
-    public final aq4 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class iq4 {
+    public static final up4 p = new up4();
+    public static final List q;
+    public static final List r;
+    public final View a;
     public final gq4 b;
-    public final bb4 c;
-    public final cwc d;
-    public final ee6 e;
-    public final Object f;
-    public final ExecutorService g;
-    public final npa h;
-    public String i;
-    public final HashSet j;
-    public final ArrayList k;
+    public Menu e;
+    public final int i;
+    public Runnable j;
+    public gh0 k;
+    public final k0c n;
+    public final sm0 o;
+    public final Rect c = new Rect();
+    public final Rect d = new Rect();
+    public ArrayList f = new ArrayList();
+    public MenuItem.OnMenuItemClickListener g = p;
+    public boolean h = true;
+    public final vp4 l = new vp4(this);
+    public final t23 m = new t23((byte) 18);
 
     static {
-        new AtomicInteger(1);
+        Integer valueOf = Integer.valueOf(R.id.menu_regular);
+        Integer valueOf2 = Integer.valueOf(R.id.menu_bold);
+        Integer valueOf3 = Integer.valueOf(R.id.menu_italic);
+        Integer valueOf4 = Integer.valueOf(R.id.menu_strike);
+        Integer valueOf5 = Integer.valueOf(R.id.menu_mono);
+        Integer valueOf6 = Integer.valueOf(R.id.menu_underline);
+        Integer valueOf7 = Integer.valueOf(R.id.menu_spoiler);
+        Integer valueOf8 = Integer.valueOf(R.id.menu_link);
+        Integer valueOf9 = Integer.valueOf(R.id.menu_quote);
+        q = Arrays.asList(valueOf, valueOf2, valueOf3, valueOf4, valueOf5, valueOf6, valueOf7, valueOf8, valueOf9, Integer.valueOf(R.id.menu_date));
+        r = Arrays.asList(valueOf2, valueOf3, valueOf4, valueOf8, valueOf5, valueOf6, valueOf7, valueOf9);
     }
 
-    public iq4(aq4 aq4Var, vc9 vc9Var, ExecutorService executorService, npa npaVar) {
-        aq4Var.a();
-        gq4 gq4Var = new gq4(aq4Var.a, vc9Var);
-        bb4 bb4Var = new bb4(aq4Var);
-        bt7 bt7Var = bt7.H;
-        if (bt7Var == null) {
-            bt7Var = new bt7();
-            bt7.H = bt7Var;
-        }
-        cwc cwcVar = cwc.c;
-        if (cwcVar == null) {
-            cwcVar = new cwc(bt7Var);
-            cwc.c = cwcVar;
-        }
-        ee6 ee6Var = new ee6(new iu2(aq4Var, (byte) 2));
-        this.f = new Object();
-        this.j = new HashSet();
-        this.k = new ArrayList();
-        this.a = aq4Var;
-        this.b = gq4Var;
-        this.c = bb4Var;
-        this.d = cwcVar;
-        this.e = ee6Var;
-        this.g = executorService;
-        this.h = npaVar;
+    public iq4(Context context, View view, int i, k0c k0cVar, sm0 sm0Var) {
+        this.a = view;
+        this.i = i;
+        this.o = sm0Var;
+        this.n = k0cVar;
+        this.b = new gq4(this, context, view);
     }
 
-    public final void a(eib eibVar) {
-        synchronized (this.f) {
-            this.k.add(eibVar);
-        }
+    public static AnimatorSet a(RelativeLayout relativeLayout, int i, AnimatorListenerAdapter animatorListenerAdapter) {
+        AnimatorSet animatorSet = new AnimatorSet();
+        animatorSet.playTogether(ObjectAnimator.ofFloat(relativeLayout, (Property<RelativeLayout, Float>) View.ALPHA, 1.0f, 0.0f).setDuration(100L));
+        animatorSet.setStartDelay(i);
+        animatorSet.addListener(animatorListenerAdapter);
+        return animatorSet;
     }
 
-    public final synchronized void b(cc0 cc0Var, cc0 cc0Var2) {
-        boolean z = cc0Var2.b == 4;
-        String str = cc0Var2.a;
-        if (z && !TextUtils.isEmpty(str)) {
-            if (TextUtils.equals(cc0Var.a, str)) {
-                r2 = !(cc0Var.b == 4);
-            } else {
-                r2 = true;
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0046  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void e(View view, MenuItem menuItem, boolean z) {
+        boolean z2;
+        ViewGroup viewGroup = (ViewGroup) view;
+        TextView textView = (TextView) viewGroup.getChildAt(0);
+        textView.setEllipsize(null);
+        if (TextUtils.isEmpty(menuItem.getTitle())) {
+            textView.setVisibility(8);
+        } else {
+            textView.setVisibility(0);
+            textView.setText(menuItem.getTitle());
+        }
+        textView.setPaddingRelative(0, 0, 0, 0);
+        if (z) {
+            if (r.contains(Integer.valueOf(menuItem.getItemId()))) {
+                z2 = true;
+                viewGroup.getChildAt(2).setVisibility(z2 ? 0 : 8);
             }
         }
-        if (r2) {
-            Iterator it = this.j.iterator();
-            while (it.hasNext()) {
-                FirebaseMessaging firebaseMessaging = ((mq4) it.next()).a;
-                if (firebaseMessaging.d() != null) {
-                    if (Log.isLoggable("FirebaseMessaging", 3)) {
-                        Log.d("FirebaseMessaging", "FID Change detected! Triggering re-sync");
-                    }
-                    firebaseMessaging.h();
-                }
-            }
-        }
+        z2 = false;
+        viewGroup.getChildAt(2).setVisibility(z2 ? 0 : 8);
     }
 
-    public final void c() {
-        cc0 y;
-        byte b;
-        synchronized (l) {
-            aq4 aq4Var = this.a;
-            aq4Var.a();
-            yk2 g = yk2.g(aq4Var.a);
-            try {
-                y = this.c.y();
-                int i = y.b;
-                b = 2;
-                boolean z = true;
-                if (i != 2 && i != 1) {
-                    z = false;
-                }
-                if (z) {
-                    String i2 = i(y);
-                    bb4 bb4Var = this.c;
-                    bc0 a = y.a();
-                    a.a = i2;
-                    a.b = 3;
-                    y = a.a();
-                    bb4Var.w(y);
-                }
-            } finally {
-                if (g != null) {
-                    g.a0();
-                }
-            }
-        }
-        l(y);
-        this.h.execute(new hq4(this, b));
-    }
-
-    public final cc0 d(cc0 cc0Var) {
-        HttpURLConnection httpURLConnection;
-        int responseCode;
-        String str;
-        mc0 mc0Var;
-        aq4 aq4Var = this.a;
-        aq4Var.a();
-        String str2 = aq4Var.c.a;
-        String str3 = cc0Var.a;
-        aq4Var.a();
-        String str4 = aq4Var.c.h;
-        String str5 = cc0Var.d;
-        gq4 gq4Var = this.b;
-        xf1 xf1Var = gq4Var.c;
-        if (!xf1Var.c()) {
-            throw new kq4("Firebase Installations Service is unavailable. Please try again later.");
-        }
-        URL a = gq4.a("projects/" + str4 + "/installations/" + str3 + "/authTokens:generate");
-        for (int i = 0; i <= 1; i++) {
-            TrafficStats.setThreadStatsTag(32771);
-            HttpURLConnection c = gq4Var.c(a, str2);
-            try {
-                try {
-                    c.setRequestMethod("POST");
-                    c.addRequestProperty("Authorization", "FIS_v2 " + str5);
-                    c.setDoOutput(true);
-                    gq4.h(c);
-                    responseCode = c.getResponseCode();
-                    xf1Var.e(responseCode);
-                } catch (Throwable th) {
-                    th = th;
-                    httpURLConnection = c;
-                }
-            } catch (IOException | AssertionError unused) {
-                httpURLConnection = c;
-            }
-            if (responseCode >= 200 && responseCode < 300) {
-                mc0Var = gq4.f(c);
-                c.disconnect();
-                TrafficStats.clearThreadStatsTag();
-                str = null;
-            } else {
-                gq4.b(c, null, str2, str4);
-                httpURLConnection = c;
-                try {
-                    try {
-                    } catch (IOException | AssertionError unused2) {
-                        continue;
-                    }
-                    if (responseCode == 401 || responseCode == 404) {
-                        if (((byte) (0 | 1)) != 1) {
-                            throw new IllegalStateException("Missing required properties: tokenExpirationTimestamp");
-                        }
-                        str = null;
-                        mc0 mc0Var2 = new mc0(null, 0L, 3);
-                        httpURLConnection.disconnect();
-                        TrafficStats.clearThreadStatsTag();
-                        mc0Var = mc0Var2;
-                    } else {
-                        if (responseCode == 429) {
-                            throw new kq4("Firebase servers have received too many requests from this client in a short period of time. Please try again later.");
-                        }
-                        if (responseCode < 500 || responseCode >= 600) {
-                            Log.e("Firebase-Installations", "Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.");
-                            if (((byte) (0 | 1)) != 1) {
-                                throw new IllegalStateException("Missing required properties: tokenExpirationTimestamp");
+    /* JADX WARN: Removed duplicated region for block: B:10:0x00a4  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x00bc  */
+    /* JADX WARN: Removed duplicated region for block: B:20:0x00d4  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0106  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x015f  */
+    /* JADX WARN: Removed duplicated region for block: B:34:0x0135  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00d7  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00bf  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x00b8  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00b0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final LinearLayout b(Context context, MenuItem menuItem, boolean z, boolean z2, boolean z3) {
+        int u0;
+        int i;
+        int i2;
+        int i3;
+        ImageView imageView;
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
+        linearLayout.setOrientation(0);
+        linearLayout.setMinimumWidth(bm.M(48.0f));
+        linearLayout.setMinimumHeight(bm.M(z ? 42.0f : 48.0f));
+        linearLayout.setPaddingRelative(bm.M(16.0f), 0, bm.M(16.0f), 0);
+        TextView textView = new TextView(context);
+        textView.setGravity(17);
+        textView.setSingleLine(true);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 14.0f);
+        textView.setFocusable(false);
+        textView.setImportantForAccessibility(2);
+        textView.setFocusableInTouchMode(false);
+        int i4 = p0c.c6;
+        k0c k0cVar = this.n;
+        int u02 = p0c.u0(i4, k0cVar);
+        int i5 = this.i;
+        if (i5 == 0) {
+            i = p0c.d5;
+            u0 = p0c.u0(i, k0cVar);
+            r1c.X(textView, i, k0cVar);
+        } else {
+            if (i5 == 2) {
+                textView.setTextColor(-328966);
+                i2 = -328966;
+                u02 = 553648127;
+                i = -1;
+                if (!z2) {
+                    i3 = 12;
+                } else {
+                    if (!z3) {
+                        linearLayout.setBackground(p0c.d0(u02, 2, -1));
+                        textView.setPaddingRelative(bm.M(11.0f), 0, 0, 0);
+                        linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, bm.M(z ? 42.0f : 48.0f)));
+                        linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
+                        ImageView k = ho4.k(context, R.drawable.msg_mini_lock3);
+                        k.setScaleType(ImageView.ScaleType.CENTER);
+                        if (i5 != 2) {
+                            if (i < 0) {
+                                i = p0c.A6;
                             }
-                            mc0 mc0Var3 = new mc0(null, 0L, 2);
-                            httpURLConnection.disconnect();
-                            TrafficStats.clearThreadStatsTag();
-                            mc0Var = mc0Var3;
-                            str = null;
+                            n1c K = r1c.K(0.4f, i);
+                            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+                            int i6 = K.a;
+                            float f = K.d;
+                            int P = r1c.P(i6, -1, 2, f, k0cVar);
+                            PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(P, mode);
+                            k.setColorFilter(porterDuffColorFilter);
+                            imageView = k;
+                            r1c.N(imageView, 5, i6, -1, 2, f, k0cVar, P, porterDuffColorFilter).h = mode;
                         } else {
-                            httpURLConnection.disconnect();
-                            TrafficStats.clearThreadStatsTag();
+                            imageView = k;
+                            imageView.setColorFilter(new PorterDuffColorFilter(p0c.p1(0.4f, i2), PorterDuff.Mode.SRC_IN));
                         }
+                        imageView.setVisibility(8);
+                        linearLayout.addView(imageView, n6f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+                        if (menuItem != null) {
+                            e(linearLayout, menuItem, this.j != null);
+                        }
+                        return linearLayout;
                     }
-                } catch (Throwable th2) {
-                    th = th2;
-                    httpURLConnection.disconnect();
-                    TrafficStats.clearThreadStatsTag();
-                    throw th;
+                    i3 = 0;
                 }
+                int i7 = !z3 ? 12 : 0;
+                linearLayout.setBackground(p0c.Y(u02, i3, i7, i7, !z2 ? 12 : 0));
+                textView.setPaddingRelative(bm.M(11.0f), 0, 0, 0);
+                linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, bm.M(z ? 42.0f : 48.0f)));
+                linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
+                ImageView k2 = ho4.k(context, R.drawable.msg_mini_lock3);
+                k2.setScaleType(ImageView.ScaleType.CENTER);
+                if (i5 != 2) {
+                }
+                imageView.setVisibility(8);
+                linearLayout.addView(imageView, n6f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+                if (menuItem != null) {
+                }
+                return linearLayout;
             }
-            int F = wz8.F(mc0Var.c);
-            if (F != 0) {
-                if (F == 1) {
-                    bc0 a2 = cc0Var.a();
-                    a2.g = "BAD CONFIG";
-                    a2.b = 5;
-                    return a2.a();
-                }
-                if (F != 2) {
-                    throw new kq4("Firebase Installations Service is unavailable. Please try again later.");
-                }
-                m(str);
-                bc0 a3 = cc0Var.a();
-                a3.b = 2;
-                return a3.a();
-            }
-            String str6 = mc0Var.a;
-            long j = mc0Var.b;
-            this.d.a.getClass();
-            long currentTimeMillis = System.currentTimeMillis() / 1000;
-            bc0 a4 = cc0Var.a();
-            a4.c = str6;
-            a4.e = j;
-            byte b = (byte) (a4.h | 1);
-            a4.f = currentTimeMillis;
-            a4.h = (byte) (b | 2);
-            return a4.a();
-        }
-        throw new kq4("Firebase Installations Service is unavailable. Please try again later.");
-    }
-
-    public final Task e() {
-        String str;
-        h();
-        synchronized (this) {
-            str = this.i;
-        }
-        if (str != null) {
-            return Tasks.forResult(str);
-        }
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        a(new x35(taskCompletionSource));
-        Task task = taskCompletionSource.getTask();
-        this.g.execute(new hq4(this, (byte) 0));
-        return task;
-    }
-
-    public final Task f() {
-        h();
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        a(new o35(this.d, taskCompletionSource));
-        Task task = taskCompletionSource.getTask();
-        this.g.execute(new hq4(this, (byte) 1));
-        return task;
-    }
-
-    public final void g(cc0 cc0Var) {
-        synchronized (l) {
-            aq4 aq4Var = this.a;
-            aq4Var.a();
-            yk2 g = yk2.g(aq4Var.a);
-            try {
-                this.c.w(cc0Var);
-            } finally {
-                if (g != null) {
-                    g.a0();
-                }
+            if (i5 == 1) {
+                i = p0c.A6;
+                u0 = p0c.u0(i, k0cVar);
+                r1c.X(textView, i, k0cVar);
+            } else {
+                u0 = p0c.u0(p0c.A6, k0cVar);
+                i = -1;
             }
         }
+        i2 = u0;
+        if (!z2) {
+        }
+        if (!z3) {
+        }
+        linearLayout.setBackground(p0c.Y(u02, i3, i7, i7, !z2 ? 12 : 0));
+        textView.setPaddingRelative(bm.M(11.0f), 0, 0, 0);
+        linearLayout.addView(textView, new LinearLayout.LayoutParams(-2, bm.M(z ? 42.0f : 48.0f)));
+        linearLayout.addView(new Space(context), new LinearLayout.LayoutParams(-1, 1, 1.0f));
+        ImageView k22 = ho4.k(context, R.drawable.msg_mini_lock3);
+        k22.setScaleType(ImageView.ScaleType.CENTER);
+        if (i5 != 2) {
+        }
+        imageView.setVisibility(8);
+        linearLayout.addView(imageView, n6f.q(-2, -1, 0.0f, 0, 12, 0, 0, 0));
+        if (menuItem != null) {
+        }
+        return linearLayout;
     }
 
-    public final void h() {
-        aq4 aq4Var = this.a;
-        aq4Var.a();
-        mif.g(aq4Var.c.b, "Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
-        aq4Var.a();
-        mif.g(aq4Var.c.h, "Please set your Project ID. A valid Firebase Project ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.");
-        aq4Var.a();
-        mif.g(aq4Var.c.a, "Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.");
-        aq4Var.a();
-        String str = aq4Var.c.b;
-        Pattern pattern = cwc.b;
-        mif.a("Please set your Application ID. A valid Firebase App ID is required to communicate with Firebase server APIs: It identifies your application with Firebase.Please refer to https://firebase.google.com/support/privacy/init-options.", str.contains(":"));
-        aq4Var.a();
-        mif.a("Please set a valid API key. A Firebase API key is required to communicate with Firebase server APIs: It authenticates your project with Google.Please refer to https://firebase.google.com/support/privacy/init-options.", cwc.b.matcher(aq4Var.c.a).matches());
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x0018, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x006a, code lost:
     
-        if ("[DEFAULT]".equals(r1) != false) goto L6;
+        if (r26.h != false) goto L19;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final String i(cc0 cc0Var) {
-        PublicKey publicKey;
-        aq4 aq4Var = this.a;
-        aq4Var.a();
-        String str = aq4Var.b;
-        if (!str.equals("CHIME_ANDROID_SDK")) {
-            aq4Var.a();
-        }
-        if (cc0Var.b == 1) {
-            v66 v66Var = ((hx5) this.e.get()).a;
-            String str2 = null;
-            String str3 = (String) v66Var.b(hx5.d, null);
-            if (str3 != null) {
-                str2 = str3;
-            } else {
-                String str4 = (String) v66Var.b(hx5.c, null);
-                if (str4 != null) {
-                    try {
-                        publicKey = KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(Base64.decode(str4, 8)));
-                    } catch (IllegalArgumentException | NoSuchAlgorithmException | InvalidKeySpecException e) {
-                        Log.w("ContentValues", "Invalid key stored " + e);
-                        publicKey = null;
-                    }
-                    if (publicKey != null) {
-                        try {
-                            byte[] digest = MessageDigest.getInstance("SHA1").digest(publicKey.getEncoded());
-                            digest[0] = (byte) (((digest[0] & 15) + v18.w1) & v18.d4);
-                            str2 = Base64.encodeToString(digest, 0, 8, 11);
-                        } catch (NoSuchAlgorithmException unused) {
-                            Log.w("ContentValues", "Unexpected error, device missing required algorithms");
-                        }
+    public final void c() {
+        List list;
+        boolean z;
+        int i;
+        List list2;
+        boolean z2;
+        ArrayList d = d(this.e);
+        Collections.sort(d, this.m);
+        ArrayList arrayList = this.f;
+        gq4 gq4Var = this.b;
+        if (arrayList != null && d.size() == this.f.size()) {
+            int size = d.size();
+            int i2 = 0;
+            while (true) {
+                if (i2 < size) {
+                    MenuItem menuItem = (MenuItem) d.get(i2);
+                    MenuItem menuItem2 = (MenuItem) this.f.get(i2);
+                    if (menuItem.getItemId() != menuItem2.getItemId() || !TextUtils.equals(menuItem.getTitle(), menuItem2.getTitle()) || !Objects.equals(menuItem.getIcon(), menuItem2.getIcon()) || menuItem.getGroupId() != menuItem2.getGroupId()) {
+                        break;
+                    } else {
+                        i2++;
                     }
                 }
             }
-            return TextUtils.isEmpty(str2) ? jsf.A1() : str2;
         }
-        return jsf.A1();
-    }
-
-    public final cc0 j(cc0 cc0Var) {
-        int responseCode;
-        sb0 e;
-        String str = cc0Var.a;
-        String str2 = null;
-        if (str != null && str.length() == 11) {
-            hx5 hx5Var = (hx5) this.e.get();
-            hx5Var.getClass();
-            String[] strArr = hx5.e;
-            int length = strArr.length;
-            int i = 0;
-            while (true) {
-                if (i >= length) {
+        boolean z3 = gq4Var.F;
+        Rect rect = gq4Var.A;
+        iq4 iq4Var = gq4Var.Q;
+        boolean z4 = true;
+        if (!z3) {
+            gq4Var.G = false;
+            gq4Var.F = true;
+            gq4Var.x.cancel();
+            gq4Var.w.start();
+            gq4Var.D.setEmpty();
+        }
+        MenuItem.OnMenuItemClickListener onMenuItemClickListener = this.g;
+        Size size2 = gq4Var.H;
+        gq4Var.K = onMenuItemClickListener;
+        gq4Var.b();
+        gq4Var.I = null;
+        gq4Var.J = null;
+        gq4Var.N = false;
+        gq4Var.n();
+        d1c d1cVar = gq4Var.g;
+        d1cVar.removeAllViews();
+        d1cVar.setPaddingRelative(0, 0, 0, 0);
+        eq4 eq4Var = gq4Var.h;
+        ArrayAdapter arrayAdapter = (ArrayAdapter) eq4Var.getAdapter();
+        arrayAdapter.clear();
+        eq4Var.setAdapter((ListAdapter) arrayAdapter);
+        gq4Var.f.removeAllViews();
+        gq4Var.b.getWindowVisibleDisplayFrame(rect);
+        int min = Math.min(bm.M(400.0f), rect.width() - (bm.M(16.0f) << 1));
+        LinkedList linkedList = new LinkedList(d);
+        Iterator it = linkedList.iterator();
+        int i3 = min;
+        boolean z5 = true;
+        while (true) {
+            boolean hasNext = it.hasNext();
+            List list3 = r;
+            if (!hasNext) {
+                list = list3;
+                z = z4;
+                break;
+            }
+            MenuItem menuItem3 = (MenuItem) it.next();
+            boolean hasNext2 = it.hasNext();
+            boolean z6 = !hasNext2;
+            z = z4;
+            if (menuItem3 == null || iq4Var.j == null || !list3.contains(Integer.valueOf(menuItem3.getItemId()))) {
+                int i4 = i3;
+                list = list3;
+                LinearLayout b = iq4Var.b(gq4Var.a, menuItem3, false, z5, z6);
+                b.setGravity(17);
+                int i5 = min;
+                b.setPaddingRelative((int) ((z5 ? 1.5d : 1.0d) * b.getPaddingStart()), b.getPaddingTop(), (int) (b.getPaddingEnd() * (hasNext2 ? 1.0d : 1.5d)), b.getPaddingBottom());
+                b.measure(0, 0);
+                min = i5;
+                int min2 = Math.min(b.getMeasuredWidth(), min);
+                boolean z7 = min2 <= i4 - size2.getWidth() ? z : false;
+                boolean z8 = (hasNext2 || min2 > i4) ? false : z;
+                if (!z7 && !z8) {
                     break;
                 }
-                String str3 = (String) hx5Var.a.b(new nz8(ny6.n("|T|", hx5Var.b, "|", strArr[i])), null);
-                if (str3 == null || str3.isEmpty()) {
-                    i++;
-                } else if (str3.startsWith("{")) {
-                    try {
-                        str2 = new JSONObject(str3).getString("token");
-                    } catch (JSONException unused) {
-                    }
-                } else {
-                    str2 = str3;
-                }
-            }
-        }
-        aq4 aq4Var = this.a;
-        aq4Var.a();
-        String str4 = aq4Var.c.a;
-        aq4Var.a();
-        String str5 = aq4Var.c.h;
-        aq4Var.a();
-        String str6 = aq4Var.c.b;
-        gq4 gq4Var = this.b;
-        xf1 xf1Var = gq4Var.c;
-        if (!xf1Var.c()) {
-            throw new kq4("Firebase Installations Service is unavailable. Please try again later.");
-        }
-        URL a = gq4.a("projects/" + str5 + "/installations");
-        for (int i2 = 0; i2 <= 1; i2++) {
-            TrafficStats.setThreadStatsTag(32769);
-            HttpURLConnection c = gq4Var.c(a, str4);
-            try {
-                try {
-                    c.setRequestMethod("POST");
-                    c.setDoOutput(true);
-                    if (str2 != null) {
-                        c.addRequestProperty("x-goog-fis-android-iid-migration-auth", str2);
-                    }
-                    gq4.g(c, str, str6);
-                    responseCode = c.getResponseCode();
-                    xf1Var.e(responseCode);
-                } finally {
-                    c.disconnect();
-                    TrafficStats.clearThreadStatsTag();
-                }
-            } catch (IOException | AssertionError unused2) {
-            }
-            if (responseCode >= 200 && responseCode < 300) {
-                e = gq4.e(c);
+                b.setTag(menuItem3);
+                b.setOnClickListener(gq4Var.L);
+                d1cVar.addView(b);
+                ViewGroup.LayoutParams layoutParams = b.getLayoutParams();
+                layoutParams.width = min2;
+                b.setLayoutParams(layoutParams);
+                i3 = i4 - min2;
+                it.remove();
+                z4 = z;
+                z5 = false;
             } else {
-                gq4.b(c, str6, str4, str5);
-                if (responseCode == 429) {
-                    throw new kq4("Firebase servers have received too many requests from this client in a short period of time. Please try again later.");
-                }
-                if (responseCode < 500 || responseCode >= 600) {
-                    Log.e("Firebase-Installations", "Firebase Installations can not communicate with Firebase server APIs due to invalid configuration. Please update your Firebase initialization process and set valid Firebase options (API key, Project ID, Application ID) when initializing Firebase.");
-                    sb0 sb0Var = new sb0(null, null, null, null, 2);
-                    c.disconnect();
-                    TrafficStats.clearThreadStatsTag();
-                    e = sb0Var;
+                z4 = z;
+            }
+        }
+        if (linkedList.isEmpty()) {
+            i = 0;
+        } else {
+            i = 0;
+            d1cVar.setPaddingRelative(0, 0, size2.getWidth(), 0);
+        }
+        d1cVar.measure(i, i);
+        gq4Var.J = new Size(d1cVar.getMeasuredWidth(), d1cVar.getMeasuredHeight());
+        if (!linkedList.isEmpty()) {
+            ArrayAdapter arrayAdapter2 = (ArrayAdapter) eq4Var.getAdapter();
+            arrayAdapter2.clear();
+            if (iq4Var.j != null) {
+                Collections.sort(linkedList, new t23((byte) 19));
+            }
+            int size3 = linkedList.size();
+            boolean P3 = pk7.u1(znc.t0).P3();
+            int i6 = 0;
+            while (i6 < size3) {
+                MenuItem menuItem4 = (MenuItem) linkedList.get(i6);
+                if (iq4Var.j == null) {
+                    z2 = z;
+                    list2 = list;
                 } else {
-                    c.disconnect();
-                    TrafficStats.clearThreadStatsTag();
+                    list2 = list;
+                    z2 = list2.contains(Integer.valueOf(menuItem4.getItemId())) ? !P3 : z;
                 }
-            }
-            int F = wz8.F(e.e);
-            if (F != 0) {
-                if (F != 1) {
-                    throw new kq4("Firebase Installations Service is unavailable. Please try again later.");
+                if (z2) {
+                    arrayAdapter2.add(menuItem4);
                 }
-                bc0 a2 = cc0Var.a();
-                a2.g = "BAD CONFIG";
-                a2.b = 5;
-                return a2.a();
+                i6++;
+                list = list2;
             }
-            String str7 = e.b;
-            String str8 = e.c;
-            this.d.a.getClass();
-            long currentTimeMillis = System.currentTimeMillis() / 1000;
-            mc0 mc0Var = e.d;
-            String str9 = mc0Var.a;
-            long j = mc0Var.b;
-            bc0 a3 = cc0Var.a();
-            a3.a = str7;
-            a3.b = 4;
-            a3.c = str9;
-            a3.d = str8;
-            a3.e = j;
-            byte b = (byte) (a3.h | 1);
-            a3.f = currentTimeMillis;
-            a3.h = (byte) (b | 2);
-            return a3.a();
+            eq4Var.setAdapter((ListAdapter) arrayAdapter2);
+            if (gq4Var.M) {
+                eq4Var.setY(0.0f);
+            } else {
+                eq4Var.setY(size2.getHeight());
+            }
+            int count = eq4Var.getAdapter().getCount();
+            int i7 = 0;
+            for (int i8 = 0; i8 < count; i8++) {
+                MenuItem menuItem5 = (MenuItem) eq4Var.getAdapter().getItem(i8);
+                fq4 fq4Var = gq4Var.q;
+                LinearLayout linearLayout = fq4Var.a;
+                e(linearLayout, menuItem5, fq4Var.e.Q.j != null ? z : false);
+                linearLayout.measure(0, 0);
+                i7 = Math.max(linearLayout.getMeasuredWidth(), i7);
+            }
+            Size size4 = new Size(Math.max(i7, size2.getWidth()), gq4Var.a(4));
+            gq4Var.I = size4;
+            gq4.m(eq4Var, size4);
         }
-        throw new kq4("Firebase Installations Service is unavailable. Please try again later.");
+        gq4Var.p();
+        this.f = d;
+        boolean e = gq4Var.e();
+        Point point = gq4Var.B;
+        PopupWindow popupWindow = gq4Var.c;
+        Rect rect2 = this.d;
+        Rect rect3 = this.c;
+        if (e) {
+            if (!rect2.equals(rect3) && gq4Var.e() && popupWindow.isShowing()) {
+                gq4Var.b();
+                gq4Var.i(rect3);
+                gq4Var.h();
+                popupWindow.update(point.x, point.y, popupWindow.getWidth(), popupWindow.getHeight());
+            }
+        } else if (!gq4Var.e()) {
+            gq4Var.G = false;
+            gq4Var.F = false;
+            gq4Var.w.cancel();
+            gq4Var.x.cancel();
+            gq4Var.b();
+            gq4Var.i(rect3);
+            gq4Var.h();
+            popupWindow.showAtLocation(gq4Var.b, 0, point.x, point.y);
+            gq4Var.v.start();
+        }
+        this.h = false;
+        rect2.set(rect3);
     }
 
-    public final void k(Exception exc) {
-        synchronized (this.f) {
-            Iterator it = this.k.iterator();
-            while (it.hasNext()) {
-                if (((eib) it.next()).a(exc)) {
-                    it.remove();
+    public final ArrayList d(Menu menu) {
+        gh0 gh0Var;
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; menu != null && i < menu.size(); i++) {
+            MenuItem item = menu.getItem(i);
+            if (item.isVisible() && item.isEnabled()) {
+                SubMenu subMenu = item.getSubMenu();
+                if (subMenu != null) {
+                    arrayList.addAll(d(subMenu));
+                } else if ((item.getItemId() != R.id.menu_quote || (gh0Var = this.k) == null || ((Boolean) gh0Var.run()).booleanValue()) && item.getItemId() != 16908353 && item.getItemId() != 16909808 && (item.getItemId() != R.id.menu_regular || this.j == null)) {
+                    arrayList.add(item);
                 }
             }
         }
-    }
-
-    public final void l(cc0 cc0Var) {
-        synchronized (this.f) {
-            Iterator it = this.k.iterator();
-            while (it.hasNext()) {
-                if (((eib) it.next()).b(cc0Var)) {
-                    it.remove();
-                }
-            }
-        }
-    }
-
-    public final synchronized void m(String str) {
-        this.i = str;
+        return arrayList;
     }
 }

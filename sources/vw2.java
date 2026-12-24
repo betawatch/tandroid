@@ -1,50 +1,81 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.ConnectionsManager;
+import java.nio.charset.Charset;
+import org.webrtc.JniCommon;
+import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vw2 implements Runnable {
+public final /* synthetic */ class vw2 implements vd, NativeLifecycleLock.NativeDisposer, xfc, gf6 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
 
-    public /* synthetic */ vw2(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
+    @Override // xfc
+    public final Object apply(Object obj) {
+        fb3.b.getClass();
+        return s23.a.t((q23) obj).getBytes(Charset.forName("UTF-8"));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        int i2 = this.b;
-        switch (b) {
-            case 0:
-                ConnectionsManager.lambda$onConnectionStateChanged$15(i2, i);
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        JniCommon.nativeReleaseRef(j);
+    }
+
+    @Override // gf6
+    public final void invoke(Object obj) {
+        pk pkVar = (pk) obj;
+        switch (this.a) {
+            case 17:
+                pkVar.getClass();
                 break;
-            case 1:
-                ConnectionsManager.lambda$onRequestNewServerIpAndPort$18(i2, i);
+            case 18:
+                pkVar.getClass();
                 break;
-            case 2:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+            case 19:
+                pkVar.getClass();
                 break;
-            case 3:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+            case 20:
+                pkVar.getClass();
                 break;
-            case 4:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+            case 21:
+                pkVar.getClass();
                 break;
-            case 5:
-                ConcurrentHashMap concurrentHashMap = MediaController.N1;
-                v18.f(i2).k(v18.o2, Integer.valueOf(i));
+            case 22:
+                pkVar.getClass();
+                break;
+            case 23:
+                pkVar.getClass();
+                break;
+            case 24:
+                pkVar.getClass();
+                break;
+            case 25:
+                pkVar.getClass();
+                break;
+            case 26:
+                pkVar.getClass();
+                break;
+            case 27:
+                pkVar.getClass();
+                break;
+            case 28:
+                pkVar.getClass();
                 break;
             default:
-                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                pkVar.getClass();
                 break;
         }
+    }
+
+    @Override // vd
+    public final void u(de deVar, int i) {
+        deVar.dismiss();
+    }
+
+    public /* synthetic */ vw2(byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ vw2(ok okVar, String str, long j, long j2) {
+        this.a = (byte) 23;
     }
 }

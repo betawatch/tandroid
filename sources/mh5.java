@@ -1,51 +1,40 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mh5 implements RequestDelegate {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class mh5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ qh5 b;
 
-    public /* synthetic */ mh5(on6 on6Var, boolean z, int i) {
-        this.a = (byte) 1;
-        this.d = on6Var;
-        this.b = z;
-        this.c = i;
+    public /* synthetic */ mh5(qh5 qh5Var, byte b) {
+        this.a = b;
+        this.b = qh5Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        Object obj = this.d;
+        qh5 qh5Var = this.b;
         switch (b) {
             case 0:
-                cm.f3(new ou1(obj, (Object) tLObject, this.c, this.b, (byte) 5));
-                break;
-            case 1:
-                on6 on6Var = (on6) obj;
-                if (tLObject instanceof Vector) {
-                    cm.f3(new ou1((Object) on6Var, tLObject, this.b, this.c, (byte) 7));
+                qh5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qh5Var.i();
+                oh5 oh5Var = qh5Var.a;
+                if (oh5Var.getParent() != null) {
+                    qh5Var.n.updateViewLayout(oh5Var, qh5Var.s);
                     break;
                 }
                 break;
             default:
-                ((VoIPService) obj).lambda$startGroupCall$32(this.c, this.b, tLObject, tL_error);
+                qh5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oh5 oh5Var2 = qh5Var.a;
+                if (oh5Var2.getParent() != null) {
+                    qh5Var.n.updateViewLayout(oh5Var2, qh5Var.s);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ mh5(r18 r18Var, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = r18Var;
-        this.c = i;
-        this.b = z;
     }
 }

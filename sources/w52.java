@@ -1,86 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.location.Location;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class w52 extends rkb {
-    public final /* synthetic */ byte O = 1;
-    public final /* synthetic */ Object P;
+public final /* synthetic */ class w52 implements dw2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ c62 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w52(lic licVar, Context context, js4 js4Var) {
-        super(context, js4Var, 0, null);
-        this.P = licVar;
+    public /* synthetic */ w52(c62 c62Var, byte b) {
+        this.a = b;
+        this.b = c62Var;
     }
 
-    @Override // rkb
-    public final void e(boolean z, boolean z2) {
-        switch (this.O) {
-            case 2:
-                super.e(z, z2);
-                lic licVar = (lic) this.P;
-                ogc ogcVar = licVar.n;
-                if (!z2) {
-                    ((TextView) ogcVar.d).animate().cancel();
-                    ((TextView) licVar.n.d).setAlpha(z ? 0.0f : 1.0f);
-                    break;
-                } else {
-                    ((TextView) ogcVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
-                    break;
-                }
-            default:
-                super.e(z, z2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final float getTranslationY() {
-        switch (this.O) {
+    @Override // dw2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        c62 c62Var = this.b;
+        switch (b) {
             case 0:
-                return super.getTranslationY() - ((j62) this.P).e0;
-            default:
-                return super.getTranslationY();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.O) {
-            case 1:
-                uka ukaVar = ((qka) this.P).d;
-                super.onMeasure(i, wz8.f(ukaVar.e, ukaVar.n - ukaVar.r.getPaddingTop(), TLObject.FLAG_30));
+                c62Var.h0((d75) obj);
                 break;
             default:
-                super.onMeasure(i, i2);
+                c62Var.p0((Location) obj);
                 break;
         }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.O) {
-            case 0:
-                super.setTranslationY(f + ((j62) this.P).e0);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w52(int i, y93 y93Var, qka qkaVar, Context context) {
-        super(context, null, i, y93Var);
-        this.P = qkaVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w52(j62 j62Var, Context context, js4 js4Var, f6c f6cVar) {
-        super(context, js4Var, 1, f6cVar);
-        this.P = j62Var;
     }
 }

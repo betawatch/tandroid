@@ -1,105 +1,103 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Typeface;
-import android.os.SystemClock;
-import android.provider.Settings;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y6a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r7a b;
+public abstract class y6a extends FrameLayout implements h0c {
+    public final View a;
+    public final ImageView b;
+    public final f7 c;
+    public final cu0 d;
+    public final k0c e;
 
-    public /* synthetic */ y6a(r7a r7aVar, byte b) {
-        this.a = b;
-        this.b = r7aVar;
+    public y6a(Context context, float f, k0c k0cVar) {
+        super(context);
+        this.e = k0cVar;
+        View view = new View(context);
+        this.a = view;
+        view.setBackgroundDrawable(p0c.Z(bm.M(18.0f), p0c.u0(p0c.I5, k0cVar)));
+        addView(view, n6f.i(-1.0f, 36.0f, 8388659, f, 11.0f, f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        imageView.setImageResource(R.drawable.smiles_inputsearch);
+        r1c.s(imageView, p0c.K5, k0cVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, n6f.i(36.0f, 36.0f, 8388659, f + 2.0f, 11.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.b = imageView2;
+        imageView2.setScaleType(scaleType);
+        f7 f7Var = new f7(this, (byte) 4);
+        this.c = f7Var;
+        imageView2.setImageDrawable(f7Var);
+        f7Var.f = bm.M(7.0f);
+        imageView2.setScaleX(0.1f);
+        imageView2.setScaleY(0.1f);
+        imageView2.setAlpha(0.0f);
+        addView(imageView2, n6f.i(36.0f, 36.0f, 8388661, f, 11.0f, f, 0.0f));
+        imageView2.setOnClickListener(new aw8(this, (byte) 20));
+        cu0 cu0Var = new cu0(this, context);
+        this.d = cu0Var;
+        cu0Var.setTextSize(1, 16.0f);
+        r1c.D(cu0Var, p0c.J5, k0cVar);
+        r1c.X(cu0Var, p0c.L5, k0cVar);
+        cu0Var.setBackgroundDrawable(null);
+        cu0Var.setPadding(0, 0, 0, 0);
+        cu0Var.setMaxLines(1);
+        cu0Var.setLines(1);
+        cu0Var.setSingleLine(true);
+        cu0Var.setGravity(n6f.y() | 16);
+        cu0Var.setImeOptions(268435459);
+        r1c.l(cu0Var, 30, p0c.vi, k0cVar);
+        cu0Var.setCursorSize(bm.M(20.0f));
+        cu0Var.setCursorWidth(1.5f);
+        float f2 = f + 2.0f;
+        addView(cu0Var, n6f.i(-1.0f, 40.0f, 8388659, f2 + 38.0f, 9.0f, f2 + 30.0f, 0.0f));
+        cu0Var.addTextChangedListener(new fn6(this, (byte) 10));
+        cu0Var.setOnEditorActionListener(new t6(this, (byte) 23));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Bitmap bitmap;
-        byte b = this.a;
-        r7a r7aVar = this.b;
-        switch (b) {
-            case 0:
-                r7aVar.e();
-                break;
-            case 1:
-                LaunchActivity launchActivity = r7aVar.a;
-                Typeface typeface = cm.a;
-                if (Settings.canDrawOverlays(launchActivity) && !v7a.e()) {
-                    v7a.f(launchActivity);
-                    break;
-                }
-                break;
-            case 2:
-                TextView textView = r7aVar.x;
-                if (!r7aVar.x0 && !r7aVar.M0) {
-                    if (dg2.w(14, r7aVar.d)) {
-                        textView.setText(cm.V2(on6.M0(2131747773, null)));
-                    } else {
-                        TLRPC.Chat chat = r7aVar.d;
-                        textView.setText(on6.a0(null, null, 2131747772, chat != null ? chat.title : ""));
-                    }
-                    r7aVar.w.setVisibility(8);
-                    textView.setAlpha(0.0f);
-                    textView.setVisibility(0);
-                    wz8.t(textView.animate(), 1.0f, 150L);
-                    break;
-                }
-                break;
-            case 3:
-                if (!r7aVar.M0) {
-                    cm.g3(r7aVar.Q0, 2000L);
-                    if (r7aVar.x0 && !r7aVar.W && !r7aVar.L0 && r7aVar.v0 && fk6.e(512) && (bitmap = r7aVar.n.getBitmap(4, 4)) != null) {
-                        int b2 = r7a.b(0, bitmap);
-                        int b3 = r7a.b(2, bitmap);
-                        bitmap.recycle();
-                        int i = r7aVar.C0;
-                        int i2 = r7aVar.D0;
-                        if (i != b2 || i2 != b3) {
-                            if (i == 0) {
-                                i = b2 & 16777215;
-                            }
-                            r7aVar.E0 = i;
-                            if (i2 == 0) {
-                                i2 = b3 & 16777215;
-                            }
-                            r7aVar.F0 = i2;
-                            r7aVar.G0 = b2;
-                            r7aVar.H0 = b3;
-                            r7aVar.I0 = SystemClock.uptimeMillis();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 4:
-                r7aVar.q();
-                break;
-            case 5:
-                r7aVar.dismiss();
-                break;
-            case 6:
-                r7aVar.d0 = false;
-                r7aVar.k(!r7aVar.q0, true);
-                break;
-            case 7:
-                if (!r7aVar.N.L) {
-                    r7aVar.k(false, true);
-                    break;
-                } else {
-                    r7aVar.j();
-                    break;
-                }
-            default:
-                r7a r7aVar2 = r7a.T0;
-                r7aVar.u();
-                break;
+    public abstract void a(String str);
+
+    public cm2 getProgressDrawable() {
+        return this.c;
+    }
+
+    public View getSearchBackground() {
+        return this.a;
+    }
+
+    public EditTextBoldCursor getSearchEditText() {
+        return this.d;
+    }
+
+    public void setHint(String str) {
+        this.d.setHint(str);
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        View view = this.a;
+        if (view != null) {
+            try {
+                p0c.A1(p0c.u0(p0c.I5, this.e), view.getBackground());
+                view.invalidate();
+            } catch (Exception e) {
+                zf4.g(e, true);
+                return;
+            }
         }
+        invalidate();
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

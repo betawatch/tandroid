@@ -1,28 +1,27 @@
 // default package
 
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qs0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vs0 b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class qs0 implements LocationListener {
-    public final /* synthetic */ LocationManager a;
-    public final /* synthetic */ LocationListener[] b;
-    public final /* synthetic */ yvc c;
-    public final /* synthetic */ ss0 d;
-
-    public qs0(ss0 ss0Var, LocationManager locationManager, LocationListener[] locationListenerArr, yvc yvcVar) {
-        this.d = ss0Var;
-        this.a = locationManager;
-        this.b = locationListenerArr;
-        this.c = yvcVar;
+    public /* synthetic */ qs0(vs0 vs0Var, byte b) {
+        this.a = b;
+        this.b = vs0Var;
     }
 
-    @Override // android.location.LocationListener
-    public final void onLocationChanged(Location location) {
-        this.a.removeUpdates(this.b[0]);
-        this.d.getClass();
-        this.c.a(ss0.g(location));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vs0 vs0Var = this.b;
+        switch (b) {
+            case 0:
+                vs0Var.l0();
+                break;
+            default:
+                vs0Var.getSendMessagesHelper().q0(nia.b("/start", vs0Var.a, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                break;
+        }
     }
 }

@@ -1,28 +1,42 @@
 // default package
 
-import org.telegram.messenger.video.VideoAds;
+import android.view.View;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class pxc implements Runnable {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pxc implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoAds b;
+    public final /* synthetic */ hyc b;
+    public final /* synthetic */ VoIPService c;
 
-    public /* synthetic */ pxc(VideoAds videoAds, byte b) {
+    public /* synthetic */ pxc(hyc hycVar, VoIPService voIPService, byte b) {
         this.a = b;
-        this.b = videoAds;
+        this.b = hycVar;
+        this.c = voIPService;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        VideoAds videoAds = this.b;
+        VoIPService voIPService = this.c;
+        hyc hycVar = this.b;
         switch (b) {
             case 0:
-                videoAds.showPremium();
+                bm.g3(new rxc(hycVar, (byte) 8));
+                int i = hycVar.M;
+                if (i > 0) {
+                    voIPService.sendCallRating(i);
+                    break;
+                }
                 break;
             default:
-                videoAds.show();
+                bm.g3(new rxc(hycVar, (byte) 10));
+                int i2 = hycVar.M;
+                if (i2 > 0) {
+                    voIPService.sendCallRating(i2);
+                    break;
+                }
                 break;
         }
     }

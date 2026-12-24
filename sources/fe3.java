@@ -1,120 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fe3 implements yj6 {
-    public final /* synthetic */ byte a;
+public final class fe3 extends q1f implements Map {
+    public final Map b;
 
-    public /* synthetic */ fe3(pk pkVar) {
-        this.a = (byte) 13;
+    public fe3(Map map) {
+        this.b = map;
     }
 
-    @Override // yj6
-    public final void invoke(Object obj) {
-        qk qkVar = (qk) obj;
-        switch (this.a) {
-            case 0:
-                qkVar.getClass();
-                break;
-            case 1:
-                qkVar.getClass();
-                break;
-            case 2:
-                qkVar.getClass();
-                break;
-            case 3:
-                qkVar.getClass();
-                break;
-            case 4:
-                qkVar.getClass();
-                break;
-            case 5:
-                qkVar.getClass();
-                break;
-            case 6:
-                qkVar.getClass();
-                break;
-            case 7:
-                qkVar.getClass();
-                break;
-            case 8:
-                qkVar.getClass();
-                break;
-            case 9:
-                qkVar.getClass();
-                break;
-            case 10:
-                qkVar.getClass();
-                break;
-            case 11:
-                qkVar.getClass();
-                break;
-            case 12:
-                qkVar.getClass();
-                break;
-            case 13:
-                qkVar.getClass();
-                break;
-            case 14:
-                qkVar.getClass();
-                break;
-            case 15:
-                qkVar.getClass();
-                break;
-            case 16:
-                qkVar.getClass();
-                break;
-            case 17:
-                qkVar.getClass();
-                break;
-            case 18:
-                qkVar.getClass();
-                break;
-            case 19:
-                qkVar.getClass();
-                break;
-            case 20:
-                qkVar.getClass();
-                break;
-            case 21:
-                qkVar.getClass();
-                break;
-            case 22:
-                qkVar.getClass();
-                break;
-            case 23:
-                qkVar.getClass();
-                break;
-            case 24:
-                qkVar.getClass();
-                break;
-            case 25:
-                qkVar.getClass();
-                break;
-            case 26:
-                qkVar.getClass();
-                break;
-            case 27:
-                qkVar.getClass();
-                break;
-            case 28:
-                qkVar.getClass();
-                break;
-            default:
-                qkVar.getClass();
-                break;
+    @Override // java.util.Map
+    public final void clear() {
+        this.b.clear();
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return obj != null && this.b.containsKey(obj);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        os6 os6Var = new os6(entrySet().iterator());
+        if (obj == null) {
+            while (os6Var.hasNext()) {
+                if (os6Var.next() == null) {
+                    return true;
+                }
+            }
+            return false;
         }
+        while (os6Var.hasNext()) {
+            if (obj.equals(os6Var.next())) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public /* synthetic */ fe3(pk pkVar, int i, byte b) {
-        this.a = b;
+    @Override // q1f
+    public final Object d() {
+        return this.b;
     }
 
-    public /* synthetic */ fe3(pk pkVar, Object obj, Object obj2, byte b) {
-        this.a = b;
+    @Override // java.util.Map
+    public final Set entrySet() {
+        return jdf.b(this.b.entrySet(), new ee3((byte) 0));
     }
 
-    public /* synthetic */ fe3(pk pkVar, String str, long j, long j2) {
-        this.a = (byte) 10;
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return obj != null && o7f.b(this, obj);
+    }
+
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return (List) this.b.get(obj);
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return jdf.c(entrySet());
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        Map map = this.b;
+        return map.isEmpty() || (map.size() == 1 && map.containsKey(null));
+    }
+
+    @Override // java.util.Map
+    public final Set keySet() {
+        return jdf.b(this.b.keySet(), new ee3((byte) 1));
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override // java.util.Map
+    public final Collection values() {
+        return this.b.values();
     }
 }

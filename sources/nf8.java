@@ -1,11 +1,54 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class nf8 {
-    public TLRPC.TL_secureValue a;
-    public boolean b;
-    public boolean c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class nf8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg8 b;
+
+    public /* synthetic */ nf8(vg8 vg8Var, byte b) {
+        this.a = b;
+        this.b = vg8Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        rf8 rf8Var;
+        Runnable runnable;
+        byte b = this.a;
+        vg8 vg8Var = this.b;
+        switch (b) {
+            case 0:
+                vg8Var.U2 = 0.0f;
+                vg8Var.S2.setAlpha(1.0f);
+                vg8Var.S2.setVisibility(8);
+                vg8Var.S2.k();
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                vg8Var.o2.e();
+                vg8Var.i2 = vg8Var.P1;
+                pf8 pf8Var = vg8Var.C1;
+                if (pf8Var != null && (runnable = pf8Var.x) != null) {
+                    runnable.run();
+                    pf8Var.x = null;
+                }
+                if (vg8Var.l1 && !vg8Var.W1) {
+                    qob qobVar = ((hob) vg8Var.r1).d;
+                    if (qobVar.y) {
+                        qobVar.y = false;
+                        qobVar.U();
+                    }
+                }
+                if (!vg8Var.W1 && (rf8Var = vg8Var.E2) != null) {
+                    rf8Var.setVisibility(8);
+                }
+                vg8Var.w2 = true;
+                vg8Var.invalidate();
+                break;
+        }
+    }
 }

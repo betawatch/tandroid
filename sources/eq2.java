@@ -1,128 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class eq2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public float d;
-    public float e;
-    public final Drawable f;
-    public final float[] h;
-    public final /* synthetic */ jq2 n;
+public final class eq2 extends kn8 {
+    public final /* synthetic */ gq2 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eq2(jq2 jq2Var, Context context) {
-        super(context);
-        this.n = jq2Var;
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.h = new float[3];
-        setPadding(cm.M(14.0f), cm.M(3.0f), cm.M(14.0f), cm.M(3.0f));
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL_AND_STROKE);
-        paint.setStrokeWidth(cm.M(3.0f));
-        this.f = context.getDrawable(R.drawable.knob_shadow);
+    public eq2(gq2 gq2Var) {
+        this.a = gq2Var;
     }
 
-    public final void a(MotionEvent motionEvent) {
-        float f;
-        this.d = (motionEvent.getX() - getPaddingLeft()) / ((getWidth() - getPaddingLeft()) - getPaddingRight());
-        float y = (motionEvent.getY() - getPaddingTop()) / ((getHeight() - getPaddingTop()) - getPaddingBottom());
-        this.e = y;
-        float[] fArr = this.h;
-        fArr[0] = y * 360.0f;
-        float f2 = this.d;
-        if (f2 <= 0.22f) {
-            f = 1.0f - (f2 / 0.22f);
-        } else {
-            if (f2 < 0.78f) {
-                fArr[1] = 1.0f;
-                fArr[2] = 1.0f;
-                int HSVToColor = Color.HSVToColor(fArr);
-                jq2 jq2Var = this.n;
-                jq2Var.o1 = HSVToColor;
-                jq2Var.y0(HSVToColor, 0);
-                invalidate();
+    @Override // kn8, qn8
+    public final void F() {
+        this.a.x.getImageReceiver().t0(true, true);
+    }
+
+    @Override // kn8, qn8
+    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        TLRPC.FileLocation fileLocation2;
+        TLRPC.ChatPhoto chatPhoto;
+        if (fileLocation != null) {
+            gq2 gq2Var = this.a;
+            TLRPC.Chat M0 = gq2Var.getMessagesController().M0(Long.valueOf(gq2Var.c));
+            if (M0 == null || (chatPhoto = M0.photo) == null || (fileLocation2 = chatPhoto.photo_big) == null) {
+                fileLocation2 = null;
             }
-            f = (f2 - 0.78f) / 0.22000003f;
+            if (fileLocation2 != null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id) {
+                int[] iArr = new int[2];
+                gq2Var.x.getLocationInWindow(iArr);
+                rn8 rn8Var = new rn8();
+                rn8Var.b = iArr[0];
+                rn8Var.c = iArr[1];
+                mf0 mf0Var = gq2Var.x;
+                rn8Var.d = mf0Var;
+                ImageReceiver imageReceiver = mf0Var.getImageReceiver();
+                rn8Var.a = imageReceiver;
+                rn8Var.f = -gq2Var.c;
+                rn8Var.e = imageReceiver.o();
+                rn8Var.g = -1L;
+                rn8Var.h = gq2Var.x.getImageReceiver().y();
+                rn8Var.k = 1.0f;
+                rn8Var.p = true;
+                return rn8Var;
+            }
         }
-        fArr[1] = cm.U1(1.0f, 0.0f, f);
-        float f3 = this.d;
-        fArr[2] = f3 > 0.22f ? cm.U1(1.0f, 0.0f, (f3 - 0.78f) / 0.22000003f) : 1.0f;
-        int HSVToColor2 = Color.HSVToColor(fArr);
-        jq2 jq2Var2 = this.n;
-        jq2Var2.o1 = HSVToColor2;
-        jq2Var2.y0(HSVToColor2, 0);
-        invalidate();
+        return null;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = cm.P;
-        rectF.set(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
-        canvas.drawRoundRect(rectF, cm.M(8.0f), cm.M(8.0f), this.a);
-        canvas.drawRoundRect(rectF, cm.M(8.0f), cm.M(8.0f), this.b);
-        float M = cm.M(13.0f);
-        Paint paint = this.c;
-        float strokeWidth = M - (paint.getStrokeWidth() / 2.0f);
-        float M2 = cm.M(16.0f);
-        int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
-        int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
-        float f = width;
-        float a = dff.a(this.d * f, M2, f - M2) + getPaddingLeft();
-        float f2 = height;
-        float a2 = dff.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
-        Rect rect = cm.Q;
-        Drawable drawable = this.f;
-        drawable.getPadding(rect);
-        int i = (int) ((a - M) - rect.left);
-        int i2 = (int) ((a2 - M) - rect.top);
-        float f3 = rect.bottom;
-        drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
-        drawable.draw(canvas);
-        canvas.drawCircle(a, a2, M, paint);
-        ia8.H1(a, a2, strokeWidth, lq2.o(this.n.o1, v18.d4), canvas);
+    @Override // kn8, qn8
+    public final void g(String str, String str2, boolean z) {
+        this.a.G.p(str, str2, z);
     }
 
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.a.setShader(new LinearGradient(0.0f, getPaddingTop(), 0.0f, i2 - getPaddingBottom(), new int[]{-65536, -256, -16711936, -16711681, -16776961, -65281, -65536}, (float[]) null, Shader.TileMode.CLAMP));
-        this.b.setShader(new LinearGradient(getPaddingLeft(), 0.0f, i - getPaddingRight(), 0.0f, new int[]{-1, 0, 0, -16777216}, new float[]{0.06f, 0.22f, 0.78f, 0.94f}, Shader.TileMode.MIRROR));
+    @Override // kn8, qn8
+    public final boolean s() {
+        return false;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-            a(motionEvent);
-        } else if (actionMasked == 1) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-            a(motionEvent);
-        } else if (actionMasked == 2) {
-            a(motionEvent);
-        } else if (actionMasked == 3) {
-            getParent().requestDisallowInterceptTouchEvent(false);
-        }
-        return true;
+    @Override // kn8, qn8
+    public final int x() {
+        return 1;
     }
 }

@@ -1,13 +1,17 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class z0g {
-    public static final /* synthetic */ int a = 0;
+public final class z0g {
+    public final Integer a;
+    public final long b = System.currentTimeMillis();
+    public final Boolean c;
+    public long d;
+    public final byte e;
 
-    static {
-        Logger.getLogger(z0g.class.getName());
+    public z0g(cp8 cp8Var) {
+        this.e = cp8Var.a;
+        this.a = (Integer) cp8Var.b;
+        this.c = (Boolean) cp8Var.c;
     }
 }

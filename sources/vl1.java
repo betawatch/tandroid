@@ -1,31 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class vl1 extends wl1 {
-    public final Throwable a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class vl1 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public int d;
+    public int e = xw7.d4;
 
-    public vl1(Throwable th) {
-        this.a = th;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof vl1) {
-            return j36.a(this.a, ((vl1) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
-    }
-
-    @Override // wl1
-    public final String toString() {
-        return "Closed(" + this.a + ')';
+    public vl1(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

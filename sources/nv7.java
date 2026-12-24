@@ -1,27 +1,47 @@
 // default package
 
-import android.os.FileObserver;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class nv7 extends FileObserver {
-    public static final Object b = new Object();
-    public static final LinkedHashMap c = new LinkedHashMap();
-    public final CopyOnWriteArrayList a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nv7 implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rv7 b;
 
-    public nv7(String str) {
-        super(str, 128);
-        this.a = new CopyOnWriteArrayList();
+    public /* synthetic */ nv7(rv7 rv7Var, byte b) {
+        this.a = b;
+        this.b = rv7Var;
     }
 
-    @Override // android.os.FileObserver
-    public final void onEvent(int i, String str) {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            ((xz4) it.next()).invoke(str);
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        rv7 rv7Var = this.b;
+        switch (b) {
+            case 0:
+                rv7Var.f0((HashSet) obj);
+                break;
+            case 1:
+                rv7Var.l0((String) obj);
+                break;
+            case 2:
+                int parseInt = Integer.parseInt((String) obj);
+                HashSet hashSet = rv7Var.s;
+                if (!hashSet.remove(Integer.valueOf(parseInt))) {
+                    hashSet.add(Integer.valueOf(parseInt));
+                }
+                rv7Var.d0();
+                break;
+            case 3:
+                rv7Var.g0((String) obj);
+                break;
+            case 4:
+                rv7Var.h0((String) obj);
+                break;
+            default:
+                rv7Var.f = true;
+                rv7Var.I = ((Integer) obj).intValue();
+                break;
         }
     }
 }

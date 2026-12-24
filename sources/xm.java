@@ -1,40 +1,39 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import android.view.View;
-import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class xm implements zm {
-    public final WeakReference a;
-    public final boolean b;
-    public Layout c;
-    public cn d;
-    public Rect e;
-    public rm f;
-    public i14 h;
-    public boolean n;
-    public float r;
-    public float s;
-    public boolean w;
+public final class xm {
+    public ArrayList a;
+    public HashMap b;
+    public ArrayList c;
 
-    public xm(View view, boolean z) {
-        this.a = new WeakReference(view);
-        this.b = z;
+    public final void a() {
+        ArrayList arrayList = this.a;
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((wm) arrayList.get(i)).d.spanDrawn = false;
+        }
     }
 
-    @Override // zm
-    public final void invalidate() {
-        View view = (View) this.a.get();
-        if (view == null) {
+    public final void b(int i) {
+        wm wmVar = (wm) this.a.remove(i);
+        HashMap hashMap = this.b;
+        zm zmVar = (zm) hashMap.get(wmVar.c);
+        if (zmVar == null) {
+            nm4.j("!!!");
             return;
         }
-        if (!this.b || view.getParent() == null) {
-            view.invalidate();
-        } else {
-            ((View) view.getParent()).invalidate();
+        ArrayList arrayList = zmVar.b;
+        arrayList.remove(wmVar);
+        if (arrayList.isEmpty()) {
+            hashMap.remove(wmVar.c);
+            this.c.remove(zmVar);
+        }
+        qm qmVar = wmVar.f;
+        if (qmVar != null) {
+            qmVar.n(wmVar);
         }
     }
 }

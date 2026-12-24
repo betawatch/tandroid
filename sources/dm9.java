@@ -1,89 +1,45 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class dm9 extends an9 {
-    public boolean c;
-    public boolean d;
-    public ArrayList e;
-    public ArrayList f;
+public final /* synthetic */ class dm9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ k0c d;
+    public final /* synthetic */ ay9 e;
 
-    public final void E() {
-        this.c = false;
-        if (!this.d && this.e.isEmpty() && this.f.isEmpty()) {
-            return;
-        }
-        ((iv1) this).J(false);
+    public /* synthetic */ dm9(e eVar, Context context, k0c k0cVar, ay9 ay9Var, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = context;
+        this.d = k0cVar;
+        this.e = ay9Var;
     }
 
-    @Override // gn9
-    public void f() {
-        if (this.c) {
-            this.d = true;
-        } else {
-            super.f();
-        }
-    }
-
-    @Override // gn9
-    public void g(int i) {
-        if (this.c) {
-            return;
-        }
-        super.g(i);
-    }
-
-    @Override // gn9
-    public void i(int i) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.i(i);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(1);
-        }
-    }
-
-    @Override // gn9
-    public void m(int i, int i2) {
-        if (this.c) {
-            return;
-        }
-        super.m(i, i2);
-    }
-
-    @Override // gn9
-    public void p(int i, int i2) {
-        ArrayList arrayList = this.e;
-        if (!this.c) {
-            super.p(i, i2);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(Integer.valueOf(i2));
-        }
-    }
-
-    @Override // gn9
-    public void q(int i, int i2) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.q(i, i2);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(Integer.valueOf(i2));
-        }
-    }
-
-    @Override // gn9
-    public void s(int i) {
-        ArrayList arrayList = this.f;
-        if (!this.c) {
-            super.s(i);
-        } else {
-            arrayList.add(Integer.valueOf(i));
-            arrayList.add(1);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ay9 ay9Var = this.e;
+        k0c k0cVar = this.d;
+        Context context = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                j41.b0(eVar).c(bm.R2(wi6.M0(2131754480, null), -1, 2, new gh1(context, (byte) 11), k0cVar)).j();
+                bm.g3(ay9Var);
+                break;
+            case 1:
+                j41.b0(eVar).c(bm.R2(wi6.M0(2131754480, null), -1, 2, new gh1(context, (byte) 9), k0cVar)).j();
+                bm.g3(ay9Var);
+                break;
+            default:
+                j41.b0(eVar).c(bm.R2(wi6.M0(2131754480, null), -1, 2, new gh1(context, (byte) 14), k0cVar)).j();
+                bm.g3(ay9Var);
+                break;
         }
     }
 }

@@ -1,26 +1,16 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
+import android.text.Spannable;
+import java.lang.ref.WeakReference;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
 public final class vm2 {
-    public static final /* synthetic */ int e = 0;
-    public final oac a;
-    public final List b;
-    public final ma5 c;
-    public final String d;
+    public final WeakReference a;
+    public final HashMap b = new HashMap();
 
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
-    }
-
-    public vm2(oac oacVar, List list, ma5 ma5Var, String str) {
-        this.a = oacVar;
-        this.b = list;
-        this.c = ma5Var;
-        this.d = str;
+    public vm2(Spannable spannable) {
+        this.a = new WeakReference(spannable);
     }
 }

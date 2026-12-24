@@ -1,64 +1,33 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Set;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class qqd extends oa5 {
-    @Override // di0
-    public final IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        int i = zqd.b;
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
-        return queryLocalInterface instanceof brd ? (brd) queryLocalInterface : new xqd(iBinder);
+public final class qqd extends c4 {
+    public static final Parcelable.Creator<qqd> CREATOR = new ynd(20);
+    public final String a;
+    public final String b;
+    public final int c;
+    public final int d;
+
+    public qqd(int i, int i2, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // di0
-    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        if (fileDescriptor == null || strArr == null) {
-            return;
-        }
-        super.e(str, fileDescriptor, printWriter, strArr);
-    }
-
-    @Override // di0
-    public final lf4[] f() {
-        return c4e.b;
-    }
-
-    @Override // di0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // di0
-    public final void j(au5 au5Var, Set set) {
-        if (set != null) {
-            super.j(au5Var, set);
-        }
-    }
-
-    @Override // di0
-    public final String l() {
-        return "com.google.firebase.pnv.internal.IFpnvService";
-    }
-
-    @Override // di0
-    public final String n() {
-        return "com.google.android.gms.firebase.fpnv.service.START";
-    }
-
-    @Override // di0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // di0
-    public final boolean x() {
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.l(parcel, 3, this.b);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        ucf.s(parcel, r);
     }
 }

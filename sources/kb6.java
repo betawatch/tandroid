@@ -1,20 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class kb6 {
-    public final /* synthetic */ byte a;
-    public double b;
-    public double c;
-    public double d;
-    public double e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public class kb6 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final int e;
+    public boolean f;
 
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                return "RectD{left=" + this.b + ", top=" + this.c + ", right=" + this.d + ", bottom=" + this.e + '}';
-            default:
-                return super.toString();
-        }
+    public kb6(int i, int i2, int i3, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = i3;
+    }
+
+    public static kb6 a(int i, int i2) {
+        return new kb6(i, i2, -1, null, null);
+    }
+
+    public static kb6 b(int i, int i2, String str) {
+        return new kb6(i, -1, i2, null, str);
     }
 }

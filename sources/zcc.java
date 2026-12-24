@@ -1,52 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public enum zcc extends lfc {
-    public zcc() {
-        super("RCDATAEndTagName", 12);
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zcc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ldc b;
+
+    public /* synthetic */ zcc(ldc ldcVar, byte b) {
+        this.a = b;
+        this.b = ldcVar;
     }
 
-    public static void e(vcc vccVar, qm1 qm1Var) {
-        vccVar.h("</".concat(vccVar.h.toString()));
-        qm1Var.q();
-        vccVar.c = lfc.c;
-    }
-
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        if (qm1Var.o()) {
-            String e = qm1Var.e();
-            vccVar.i.y(e);
-            vccVar.h.append(e);
-            return;
-        }
-        char d = qm1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            if (vccVar.n()) {
-                vccVar.c = lfc.a0;
-                return;
-            } else {
-                e(vccVar, qm1Var);
-                return;
-            }
-        }
-        if (d == '/') {
-            if (vccVar.n()) {
-                vccVar.c = lfc.i0;
-                return;
-            } else {
-                e(vccVar, qm1Var);
-                return;
-            }
-        }
-        if (d != '>') {
-            e(vccVar, qm1Var);
-        } else if (!vccVar.n()) {
-            e(vccVar, qm1Var);
-        } else {
-            vccVar.k();
-            vccVar.c = lfc.a;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ldc ldcVar = this.b;
+        switch (b) {
+            case 0:
+                ldcVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ldcVar.a0 = floatValue;
+                f1c f1cVar = ldcVar.S;
+                f1cVar.setVisibility(floatValue > 0.0f ? 0 : 8);
+                f1cVar.setAlpha(floatValue);
+                f1cVar.setTranslationY((1.0f - floatValue) * (-bm.M(8.0f)));
+                ldcVar.b(floatValue);
+                int M = bm.M(100.0f) + bm.m + ((int) (bm.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) ldcVar.r.getLayoutParams()).topMargin = M;
+                View view = ldcVar.F;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
+                }
+                ldcVar.h.requestLayout();
+                break;
+            default:
+                ldcVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
     }
 }

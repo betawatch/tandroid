@@ -1,50 +1,77 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.os.AsyncTask;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class euc extends yqc {
-    public static final /* synthetic */ int b = 0;
+public final class euc extends AsyncTask {
+    public int a = 0;
+    public final Paint b = new Paint(3);
+    public final /* synthetic */ huc c;
 
-    static {
-        yqc.h(new euc());
+    public euc(huc hucVar) {
+        this.c = hucVar;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        fuc fucVar = (fuc) view;
-        int i = zqcVar.k;
-        CharSequence charSequence = zqcVar.m;
-        CharSequence charSequence2 = zqcVar.n;
-        boolean z2 = zqcVar.r;
-        boolean z3 = zqcVar.s;
-        int i2 = zqcVar.A;
-        TextView textView = fucVar.e;
-        fucVar.h = z2;
-        fucVar.n = z3;
-        fucVar.b.setImageResource(i);
-        ImageView imageView = fucVar.f;
-        if (i2 != 0) {
-            imageView.setVisibility(0);
-            imageView.setImageResource(i2);
-        } else {
-            imageView.setVisibility(8);
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        Bitmap frameAtTime;
+        huc hucVar = this.c;
+        this.a = ((Integer[]) objArr)[0].intValue();
+        Bitmap bitmap = null;
+        if (!isCancelled()) {
+            try {
+                frameAtTime = hucVar.Q.getFrameAtTime(hucVar.U * this.a * 1000, 2);
+            } catch (Exception e) {
+                e = e;
+            }
+            try {
+                if (!isCancelled()) {
+                    if (frameAtTime == null) {
+                        return frameAtTime;
+                    }
+                    Bitmap createBitmap = Bitmap.createBitmap(hucVar.V, hucVar.W, frameAtTime.getConfig());
+                    Canvas canvas = new Canvas(createBitmap);
+                    float max = Math.max(hucVar.V / frameAtTime.getWidth(), hucVar.W / frameAtTime.getHeight());
+                    int width = (int) (frameAtTime.getWidth() * max);
+                    int height = (int) (frameAtTime.getHeight() * max);
+                    Rect rect = new Rect(0, 0, frameAtTime.getWidth(), frameAtTime.getHeight());
+                    int i = hucVar.V;
+                    int i2 = hucVar.W;
+                    canvas.drawBitmap(frameAtTime, rect, new Rect((i - width) / 2, (i2 - height) / 2, (i + width) / 2, (i2 + height) / 2), this.b);
+                    frameAtTime.recycle();
+                    return createBitmap;
+                }
+            } catch (Exception e2) {
+                e = e2;
+                bitmap = frameAtTime;
+                zf4.g(e, true);
+                return bitmap;
+            }
         }
-        fucVar.d.setText(charSequence);
-        textView.setText(charSequence2);
-        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
-        int M = cm.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
-        fucVar.c.setPadding(0, M, 0, M);
-        fucVar.updateColors();
+        return null;
     }
 
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new fuc(context, f6cVar);
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        Bitmap bitmap = (Bitmap) obj;
+        if (isCancelled()) {
+            return;
+        }
+        huc hucVar = this.c;
+        ArrayList arrayList = hucVar.S;
+        fuc fucVar = new fuc();
+        fucVar.a = bitmap;
+        arrayList.add(fucVar);
+        hucVar.invalidate();
+        int i = this.a;
+        if (i < hucVar.a0) {
+            hucVar.i(i + 1);
+        }
     }
 }

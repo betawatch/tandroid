@@ -1,37 +1,49 @@
 // default package
 
-import android.text.InputFilter;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_getInlineBotResults;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class v44 extends f6f {
-    public final u44 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class v44 {
+    public final ArrayList a = new ArrayList();
+    public final /* synthetic */ n54 b;
 
-    public v44(TextView textView) {
-        this.a = new u44(textView);
+    public v44(n54 n54Var) {
+        this.b = n54Var;
     }
 
-    @Override // f6f
-    public final InputFilter[] a(InputFilter[] inputFilterArr) {
-        return !(c34.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
-    }
-
-    @Override // f6f
-    public final void b(boolean z) {
-        if (c34.j != null) {
-            this.a.b(z);
+    public final void a(String str, boolean z) {
+        n54 n54Var = this.b;
+        int i = n54Var.d1;
+        String x = ho4.x("gif_search_", str, "_");
+        if (z && n54Var.m0.containsKey(x)) {
+            return;
         }
-    }
-
-    @Override // f6f
-    public final void c(boolean z) {
-        boolean z2 = c34.j != null;
-        u44 u44Var = this.a;
-        if (z2) {
-            u44Var.c(z);
-        } else {
-            u44Var.c = z;
+        String str2 = str;
+        bk1 bk1Var = new bk1((Object) this, (Object) str2, z, (Object) x, (byte) 5);
+        ArrayList arrayList = this.a;
+        if (z) {
+            arrayList.add(x);
+            en7.a0(i).N(x, bk1Var);
+            return;
+        }
+        pk7 u1 = pk7.u1(i);
+        TLObject e2 = u1.e2(u1.r3);
+        if (e2 instanceof TLRPC.User) {
+            arrayList.add(x);
+            TLMethod_messages_getInlineBotResults tLMethod_messages_getInlineBotResults = new TLMethod_messages_getInlineBotResults();
+            if (str2 == null) {
+                str2 = "";
+            }
+            tLMethod_messages_getInlineBotResults.query = str2;
+            tLMethod_messages_getInlineBotResults.bot = u1.s1((TLRPC.User) e2);
+            tLMethod_messages_getInlineBotResults.offset = "";
+            tLMethod_messages_getInlineBotResults.peer = new TLRPC.TL_inputPeerEmpty();
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_getInlineBotResults, bk1Var, 2);
         }
     }
 }

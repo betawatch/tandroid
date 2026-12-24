@@ -1,24 +1,34 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ra9 {
-    public Canvas a;
-    public Bitmap b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
+public final class ra9 extends ViewOutlineProvider {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sa9 b;
 
-    public final void a() {
-        this.c = true;
-        if (this.e) {
-            return;
+    public /* synthetic */ ra9(sa9 sa9Var, byte b) {
+        this.a = b;
+        this.b = sa9Var;
+    }
+
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        byte b = this.a;
+        sa9 sa9Var = this.b;
+        switch (b) {
+            case 0:
+                float translationY = view.getTranslationY() + view.getTop();
+                float translationX = view.getTranslationX() + view.getLeft();
+                outline.setRoundRect(Math.round(sa9Var.n - translationX), Math.round(sa9Var.r - translationY), Math.round(sa9Var.s - translationX), Math.round(sa9Var.w - translationY), sa9Var.x);
+                break;
+            default:
+                int height = view.getHeight();
+                outline.setRoundRect(sa9Var.b0, sa9Var.c0, view.getWidth() - sa9Var.b0, view.getHeight() - sa9Var.d0, ((height - r3) - sa9Var.d0) / 2.0f);
+                break;
         }
-        this.d = true;
-        this.b.recycle();
     }
 }

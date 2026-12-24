@@ -1,91 +1,79 @@
 // default package
 
-import android.R;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class bo2 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+public final class bo2 extends po4 {
+    public static int W;
+    public final /* synthetic */ byte V;
 
-    public /* synthetic */ bo2(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.b = editTextBoldCursor;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bo2(Context context, k0c k0cVar, byte b) {
+        super(context, k0cVar);
+        this.V = b;
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        ClipboardManager clipboardManager;
-        ClipData primaryClip;
-        int i;
-        switch (this.a) {
-            case 0:
-                co2 co2Var = (co2) this.b;
-                if (menuItem.getItemId() == 16908322) {
-                    on2 on2Var = co2Var.getParent() instanceof on2 ? (on2) co2Var.getParent() : null;
-                    if (on2Var != null && (clipboardManager = (ClipboardManager) co2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
-                        String charSequence = primaryClip.getItemAt(0).getText().toString();
-                        try {
-                            i = Integer.parseInt(charSequence);
-                        } catch (Exception unused) {
-                            i = -1;
-                        }
-                        if (i > 0) {
-                            on2Var.c(charSequence, true);
-                        }
-                    }
-                    co2Var.m();
+    public static int g(View view) {
+        int i = 0;
+        if (view.getParent() instanceof ViewGroup) {
+            ViewGroup viewGroup = (ViewGroup) view.getParent();
+            int i2 = 0;
+            while (i < viewGroup.getChildCount()) {
+                View childAt = viewGroup.getChildAt(i);
+                if ((childAt instanceof l6d) && childAt.getMeasuredHeight() > 0) {
+                    i2 = Math.max(i2, childAt.getMeasuredHeight());
                 }
-                return true;
+                i++;
+            }
+            i = i2;
+        }
+        return i > 0 ? i : W;
+    }
+
+    @Override // po4
+    public final int getColumnsCount() {
+        switch (this.V) {
+            case 1:
+            case 3:
+                return 3;
+            case 2:
             default:
-                return false;
+                return super.getColumnsCount();
         }
     }
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                menu.add(0, R.id.paste, 0, R.string.paste);
-                break;
-        }
-        return true;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        switch (this.a) {
-            case 0:
-                break;
+    @Override // po4
+    public final int getViewType() {
+        switch (this.V) {
+            case 3:
+                return 2;
             default:
-                if (((yv9) this.b).length() == 0) {
-                    for (int size = menu.size() - 1; size >= 0; size--) {
-                        int itemId = menu.getItem(size).getItemId();
-                        if (itemId != 16908322 && itemId != 16908337) {
-                            menu.removeItem(itemId);
-                        }
-                    }
+                return super.getViewType();
+        }
+    }
+
+    @Override // po4, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.V) {
+            case 0:
+                int g = g(this);
+                if (g > 0) {
+                    setMeasuredDimension(View.MeasureSpec.getSize(i), g);
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
                     break;
                 }
+            case 1:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(104.0f));
                 break;
         }
-        return true;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
     }
 }

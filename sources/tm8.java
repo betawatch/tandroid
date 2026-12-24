@@ -1,36 +1,106 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Rect;
-import android.view.View;
-import androidx.core.widget.NestedScrollView;
+import android.content.Context;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class tm8 extends NestedScrollView {
-    public View c0;
-    public final /* synthetic */ an8 d0;
+public final class tm8 extends fn8 {
+    public final /* synthetic */ byte p0;
+    public final /* synthetic */ tw7 q0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tm8(an8 an8Var, Activity activity) {
-        super(activity);
-        this.d0 = an8Var;
+    public /* synthetic */ tm8(tw7 tw7Var, Context context, in8 in8Var, FrameLayout frameLayout, byte b) {
+        super(context, in8Var, frameLayout);
+        this.p0 = b;
+        this.q0 = tw7Var;
     }
 
-    @Override // androidx.core.widget.NestedScrollView
-    public final int c(Rect rect) {
-        if (this.c0 == null || this.d0.m1.getTop() != getPaddingTop()) {
-            return 0;
+    @Override // fn8
+    public final boolean D() {
+        switch (this.p0) {
+            case 0:
+                return !((PhotoViewer) this.q0).s;
+            default:
+                return super.D();
         }
-        int c = super.c(rect);
-        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.c0.getTop() - getScrollY()) + rect.top) + c);
-        return currentActionBarHeight > 0 ? wz8.C(10.0f, currentActionBarHeight, c) : c;
     }
 
-    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
-        this.c0 = view2;
-        super.requestChildFocus(view, view2);
+    @Override // fn8
+    public final void E() {
+        switch (this.p0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.K && getScrollY() <= 0) {
+                    bm.h3(secretMediaViewer.q1, 3000L);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // fn8
+    public final void F() {
+        switch (this.p0) {
+            case 1:
+                bm.r(((SecretMediaViewer) this.q0).q1);
+                break;
+        }
+    }
+
+    @Override // fn8
+    public final void G() {
+        switch (this.p0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.J0 == null) {
+                    secretMediaViewer.l(((float) getScrollY()) < ((float) getMeasuredHeight()) / 3.0f && secretMediaViewer.j0, true);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.p0) {
+            case 0:
+                super.invalidate();
+                PhotoViewer photoViewer = (PhotoViewer) this.q0;
+                ul8[] ul8VarArr = photoViewer.X0;
+                ImageView[] imageViewArr = photoViewer.y3;
+                if (photoViewer.K) {
+                    int scrollY = getScrollY();
+                    float translationY = photoViewer.R1.getTranslationY();
+                    boolean z = scrollY == 0 && translationY == 0.0f;
+                    boolean z2 = scrollY == 0 && translationY == 0.0f;
+                    if (!z) {
+                        int b = ul8VarArr[0].b() + ul8VarArr[0].j;
+                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + (D() ? bm.m : 0))) - bm.M(12.0f);
+                        boolean z3 = top > bm.M(32.0f) + ((int) imageViewArr[0].getY());
+                        z = top > b;
+                        z2 = z3;
+                    }
+                    if (photoViewer.z3) {
+                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
+                            imageViewArr[0].setTag(2);
+                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new t58(this, (byte) 15)).start();
+                        } else if (imageViewArr[0].getTag() == null && !z2) {
+                            imageViewArr[0].setTag(3);
+                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
+                        }
+                    }
+                    ul8VarArr[0].e(2, z ? 1.0f : 0.0f, true);
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
     }
 }

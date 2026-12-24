@@ -1,55 +1,28 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class lfd implements yq3, wd {
-    public final /* synthetic */ nfd a;
+public abstract class lfd {
+    public static final ExecutorService a = Executors.newFixedThreadPool(4, new g40((byte) 12));
+    public static File b;
 
-    public /* synthetic */ lfd(nfd nfdVar) {
-        this.a = nfdVar;
-    }
-
-    @Override // yq3
-    public final void a(cu6 cu6Var, ArrayList arrayList) {
-        nfd nfdVar = this.a;
-        ArrayList arrayList2 = nfdVar.s;
-        if (nfdVar.r) {
-            return;
-        }
-        arrayList2.clear();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            zq3 zq3Var = (zq3) obj;
-            TLObject tLObject = zq3Var.a;
-            if ((tLObject instanceof TLRPC.User) && nfd.l0((TLRPC.User) tLObject)) {
-                arrayList2.add((TLRPC.User) zq3Var.a);
+    public static String a(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[TLObject.FLAG_14];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read == -1) {
+                return new String(byteArrayOutputStream.toByteArray(), StandardCharsets.UTF_8);
             }
-        }
-        za zaVar = nfdVar.a;
-        if (zaVar != null) {
-            zaVar.k3.O(true);
-        }
-    }
-
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        nfd nfdVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            nfdVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            pj4.g(e, true);
+            byteArrayOutputStream.write(bArr, 0, read);
         }
     }
 }

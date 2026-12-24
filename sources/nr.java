@@ -1,16 +1,23 @@
 // default package
 
-import android.os.LocaleList;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class nr {
-    public static LocaleList a(String str) {
-        return LocaleList.forLanguageTags(str);
+    public static int a(TextView textView) {
+        return textView.getAutoSizeStepGranularity();
     }
 
-    public static void b(TextView textView, LocaleList localeList) {
-        textView.setTextLocales(localeList);
+    public static void b(TextView textView, int i, int i2, int i3, int i4) {
+        textView.setAutoSizeTextTypeUniformWithConfiguration(i, i2, i3, i4);
+    }
+
+    public static void c(TextView textView, int[] iArr, int i) {
+        textView.setAutoSizeTextTypeUniformWithPresetSizes(iArr, i);
+    }
+
+    public static boolean d(TextView textView, String str) {
+        return textView.setFontVariationSettings(str);
     }
 }

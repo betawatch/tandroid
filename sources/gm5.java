@@ -1,23 +1,15 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class gm5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ hm5 a;
-
-    public gm5(hm5 hm5Var) {
-        this.a = hm5Var;
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        cm.f3(new ff5(this.a, (byte) 9));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        cm.f3(new ff5(this.a, (byte) 9));
+public final class gm5 extends ViewOutlineProvider {
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        float M = bm.M(12.0f);
+        outline.setRoundRect(0, 0, view.getWidth(), (int) (view.getHeight() + M), M);
     }
 }

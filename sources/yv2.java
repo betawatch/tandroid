@@ -1,46 +1,55 @@
 // default package
 
-import java.util.function.IntSupplier;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class yv2 extends xv2 implements aaa {
+    public final long i;
+    public final long j;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class yv2 extends rv2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
-
-    public final void u() {
-        this.h = 25;
+    public yv2(long j, long j2, int i, int i2, boolean z, boolean z2, long j3) {
+        super(j, j2, i, i2, z, z2);
+        this.i = j3;
+        this.j = j == -1 ? -1L : j;
     }
 
-    public final zv2 v(fw2 fw2Var) {
-        IntSupplier b7aVar;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            b7aVar = intSupplier;
-        } else {
-            int i = this.d;
-            r(i >= this.f && i <= this.g, Integer.valueOf(i));
-            b7aVar = new b7a(this.d);
+    @Override // aaa
+    public final long a(long j) {
+        return ((Math.max(0L, j - this.b) << 3) * 1000000) / this.e;
+    }
+
+    @Override // aaa
+    public final long b() {
+        return this.j;
+    }
+
+    @Override // aaa
+    public final long c() {
+        return this.b;
+    }
+
+    @Override // xv2, v9a
+    public final u9a f(long j) {
+        long j2 = this.i;
+        if (j2 != -9223372036854775807L && j >= j2) {
+            long j3 = this.j;
+            if (j3 != -1) {
+                long j4 = this.c;
+                long j5 = this.b;
+                x9a x9aVar = new x9a(Math.max(0L, j2 - (((Math.max(0L, (j4 + j5) - j5) << 3) * 1000000) / this.e)), Math.max(j5, j3 - j4));
+                return new u9a(x9aVar, x9aVar);
+            }
         }
-        zv2 zv2Var = new zv2(s(), b7aVar, this.f, this.g, this.h, this.a);
-        q(fw2Var, zv2Var);
-        return zv2Var;
+        return super.f(j);
     }
 
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
+    @Override // aaa
+    public final int g() {
+        return this.e;
     }
 
-    public final void x(int i, int i2) {
-        if (i > i2) {
-            nn6.k(y40.h(i, i2, "range ", ".."));
-        } else {
-            this.f = i;
-            this.g = i2;
-        }
+    @Override // xv2, v9a
+    public final long h() {
+        long j = this.i;
+        return j != -9223372036854775807L ? j : this.f;
     }
 }

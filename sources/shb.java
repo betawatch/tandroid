@@ -1,34 +1,22 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class shb extends AnimatorListenerAdapter {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ thb e;
+public final class shb {
+    public int a;
+    public String b;
+    public TLRPC.Photo c;
+    public TLRPC.Document d;
 
-    public shb(thb thbVar, int i, int i2, int i3, int i4) {
-        this.e = thbVar;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int f = lq2.f(1.0f, this.a, this.b);
-        thb thbVar = this.e;
-        thbVar.r = f;
-        thbVar.s = lq2.f(1.0f, this.c, this.d);
-        thbVar.H = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{thbVar.r, thbVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        thbVar.invalidate();
+    public static shb a(TL_stories.TL_storyAlbum tL_storyAlbum) {
+        shb shbVar = new shb();
+        shbVar.a = tL_storyAlbum.album_id;
+        shbVar.b = tL_storyAlbum.title;
+        shbVar.c = tL_storyAlbum.icon_photo;
+        shbVar.d = tL_storyAlbum.icon_video;
+        return shbVar;
     }
 }

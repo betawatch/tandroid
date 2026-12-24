@@ -1,60 +1,192 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uh6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bi6 b;
-    public final /* synthetic */ String c;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.os.SystemClock;
+import android.os.Trace;
+import java.io.IOException;
 
-    public /* synthetic */ uh6(bi6 bi6Var, String str, byte b) {
-        this.a = b;
-        this.b = bi6Var;
-        this.c = str;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class uh6 extends Handler implements Runnable {
+    public final int a;
+    public final vh6 b;
+    public final long c;
+    public sh6 d;
+    public IOException e;
+    public int f;
+    public Thread h;
+    public boolean n;
+    public volatile boolean r;
+    public final /* synthetic */ b57 s;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uh6(b57 b57Var, Looper looper, vh6 vh6Var, sh6 sh6Var, int i, long j) {
+        super(looper);
+        this.s = b57Var;
+        this.b = vh6Var;
+        this.d = sh6Var;
+        this.a = i;
+        this.c = j;
+    }
+
+    public final void a(boolean z) {
+        this.r = z;
+        this.e = null;
+        if (hasMessages(1)) {
+            this.n = true;
+            removeMessages(1);
+            if (!z) {
+                sendEmptyMessage(2);
+            }
+        } else {
+            synchronized (this) {
+                this.n = true;
+                this.b.c();
+                Thread thread = this.h;
+                if (thread != null) {
+                    thread.interrupt();
+                }
+            }
+        }
+        if (z) {
+            this.s.c = null;
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            sh6 sh6Var = this.d;
+            sh6Var.getClass();
+            sh6Var.d(this.b, elapsedRealtime, elapsedRealtime - this.c, true);
+            this.d = null;
+        }
+    }
+
+    public final void b() {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.c;
+        sh6 sh6Var = this.d;
+        sh6Var.getClass();
+        sh6Var.u(this.b, elapsedRealtime, j, this.f);
+        this.e = null;
+        b57 b57Var = this.s;
+        ok9 ok9Var = (ok9) b57Var.b;
+        uh6 uh6Var = (uh6) b57Var.c;
+        uh6Var.getClass();
+        ok9Var.execute(uh6Var);
+    }
+
+    @Override // android.os.Handler
+    public final void handleMessage(Message message) {
+        if (this.r) {
+            return;
+        }
+        int i = message.what;
+        if (i == 1) {
+            b();
+            return;
+        }
+        if (i == 4) {
+            throw ((Error) message.obj);
+        }
+        this.s.c = null;
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.c;
+        sh6 sh6Var = this.d;
+        sh6Var.getClass();
+        if (this.n) {
+            sh6Var.d(this.b, elapsedRealtime, j, false);
+            return;
+        }
+        int i2 = message.what;
+        if (i2 == 2) {
+            try {
+                sh6Var.m(this.b, elapsedRealtime, j);
+                return;
+            } catch (RuntimeException e) {
+                rtd.d("LoadTask", "Unexpected exception handling load completed", e);
+                this.s.d = new xh6(e);
+                return;
+            }
+        }
+        if (i2 == 3) {
+            IOException iOException = (IOException) message.obj;
+            this.e = iOException;
+            int i3 = this.f + 1;
+            this.f = i3;
+            th6 K = sh6Var.K(this.b, elapsedRealtime, j, iOException, i3);
+            byte b = K.a;
+            if (b == 3) {
+                this.s.d = this.e;
+                return;
+            }
+            if (b != 2) {
+                if (b == 1) {
+                    this.f = 1;
+                }
+                long j2 = K.b;
+                if (j2 == -9223372036854775807L) {
+                    j2 = Math.min((this.f - 1) * 1000, 5000);
+                }
+                b57 b57Var = this.s;
+                uaf.p(((uh6) b57Var.c) == null);
+                b57Var.c = this;
+                if (j2 > 0) {
+                    sendEmptyMessageDelayed(1, j2);
+                } else {
+                    b();
+                }
+            }
+        }
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        bi6 bi6Var = this.b;
-        switch (b) {
-            case 0:
-                if ("disable".equalsIgnoreCase(str)) {
-                    bi6Var.y("disablePasscodeRow");
+        boolean z;
+        try {
+            synchronized (this) {
+                z = this.n;
+                this.h = Thread.currentThread();
+            }
+            if (!z) {
+                Trace.beginSection("load:".concat(this.b.getClass().getSimpleName()));
+                try {
+                    this.b.a();
+                    Trace.endSection();
+                } catch (Throwable th) {
+                    Trace.endSection();
+                    throw th;
                 }
-                if ("change".equalsIgnoreCase(str)) {
-                    bi6Var.y("changePasscodeRow");
-                }
-                if ("auto-lock".equalsIgnoreCase(str)) {
-                    bi6Var.y("autoLockRow");
-                }
-                if ("fingerprint".equalsIgnoreCase(str)) {
-                    bi6Var.y("fingerprintRow");
-                    break;
-                }
-                break;
-            case 1:
-                if (bi6Var.a()) {
-                    bi6Var.x(str);
-                    break;
-                }
-                break;
-            case 2:
-                if ("disable".equalsIgnoreCase(str)) {
-                    bi6Var.y("turnPasswordOffRow");
-                }
-                if ("change".equalsIgnoreCase(str)) {
-                    bi6Var.y("changePasswordRow");
-                }
-                if ("change-email".equalsIgnoreCase(str)) {
-                    bi6Var.y("emailRow");
-                    break;
-                }
-                break;
-            default:
-                bi6Var.x(str);
-                break;
+            }
+            synchronized (this) {
+                this.h = null;
+                Thread.interrupted();
+            }
+            if (this.r) {
+                return;
+            }
+            sendEmptyMessage(2);
+        } catch (IOException e) {
+            if (this.r) {
+                return;
+            }
+            obtainMessage(3, e).sendToTarget();
+        } catch (Error e2) {
+            if (!this.r) {
+                rtd.d("LoadTask", "Unexpected error loading stream", e2);
+                obtainMessage(4, e2).sendToTarget();
+            }
+            throw e2;
+        } catch (Exception e3) {
+            if (this.r) {
+                return;
+            }
+            rtd.d("LoadTask", "Unexpected exception loading stream", e3);
+            obtainMessage(3, new xh6(e3)).sendToTarget();
+        } catch (OutOfMemoryError e4) {
+            if (this.r) {
+                return;
+            }
+            rtd.d("LoadTask", "OutOfMemory error loading stream", e4);
+            obtainMessage(3, new xh6(e4)).sendToTarget();
         }
     }
 }

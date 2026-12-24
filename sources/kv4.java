@@ -1,115 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class kv4 {
+    public final long a;
+    public final boolean b;
+    public final int c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class kv4 extends Drawable {
-    public final Drawable a;
-    private final Path b;
-    public boolean c = true;
-    public final Paint d;
-    public final Paint e;
-
-    public kv4(Context context, int i, int i2) {
-        this.a = context.getResources().getDrawable(i);
-        if (i2 < 0) {
-            this.b = null;
-            this.d = null;
-            this.e = null;
-            return;
-        }
-        this.b = new Path();
-        Paint paint = new Paint(1);
-        this.d = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-16777216);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setPathEffect(new CornerPathEffect(cm.M(1.0f)));
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        Paint paint2 = new Paint(1);
-        this.e = paint2;
-        paint2.setStyle(Paint.Style.FILL);
-        int[] iArr = j6c.l8;
-        paint2.setColor(j6c.v0(null, iArr[i2 % iArr.length], false));
-        paint2.setPathEffect(new CornerPathEffect(cm.M(1.0f)));
-    }
-
-    public final int a(float f) {
-        return cm.X1(f, getBounds().left, getBounds().right);
-    }
-
-    public final int b(float f) {
-        return cm.X1(f, getBounds().top, getBounds().bottom);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Path path = this.b;
-        Drawable drawable = this.a;
-        if (path == null) {
-            drawable.setBounds(getBounds());
-            drawable.draw(canvas);
-            return;
-        }
-        canvas.saveLayerAlpha(getBounds().left, getBounds().top, getBounds().right, getBounds().bottom, v18.d4);
-        drawable.setBounds(getBounds());
-        drawable.draw(canvas);
-        boolean z = this.c;
-        Paint paint = this.d;
-        if (z) {
-            this.b.rewind();
-            this.b.moveTo(a(0.4871f), b(0.6025f));
-            this.b.lineTo(a(0.8974f), b(0.6025f));
-            this.b.lineTo(a(1.0f), b(0.7564f));
-            this.b.lineTo(a(0.8974f), b(0.9102f));
-            this.b.lineTo(a(0.4871f), b(0.9102f));
-            this.b.close();
-            this.c = false;
-            paint.setStrokeWidth(cm.M(3.0f));
-        }
-        canvas.drawPath(this.b, paint);
-        canvas.drawPath(this.b, this.e);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.a.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.c = true;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
+    public kv4(int i, long j, boolean z) {
+        this.a = j;
+        this.b = z;
+        this.c = i;
     }
 }

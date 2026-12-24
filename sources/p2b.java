@@ -1,19 +1,30 @@
 // default package
 
-import android.telephony.SubscriptionManager;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class p2b extends SubscriptionManager.OnSubscriptionsChangedListener {
-    public boolean a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class p2b extends jmc {
+    public final /* synthetic */ u2b Q;
 
-    @Override // android.telephony.SubscriptionManager.OnSubscriptionsChangedListener
-    public final void onSubscriptionsChanged() {
-        if (this.a) {
-            this.a = false;
-        } else {
-            Utilities.d.b(new us6((byte) 29));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p2b(u2b u2bVar, bi9 bi9Var, Context context, int i, ys8 ys8Var, k0c k0cVar) {
+        super(bi9Var, context, i, 0, true, ys8Var, k0cVar);
+        this.Q = u2bVar;
+    }
+
+    @Override // jmc, gi9
+    public final void t(cj9 cj9Var, int i) {
+        super.t(cj9Var, i);
+        View view = cj9Var.a;
+        if (view instanceof s2b) {
+            s2b s2bVar = (s2b) view;
+            q2b q2bVar = s2bVar.w;
+            boolean W0 = this.Q.W0(q2bVar);
+            s2bVar.c.f(W0, false);
+            s2bVar.r.a(W0, false);
+            s2bVar.setOnClickListener(new b09(this, q2bVar, (byte) 19));
         }
     }
 }

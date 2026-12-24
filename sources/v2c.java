@@ -1,42 +1,31 @@
 // default package
 
-import android.widget.FrameLayout;
-import android.widget.ScrollView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class v2c extends FrameLayout {
-    public mi6 a;
-    public u2c b;
-    public TLRPC.TL_help_termsOfService c;
-    public ScrollView d;
-    public int e;
+public final class v2c implements c3c {
+    public boolean a;
+    public final /* synthetic */ zv1 b;
 
-    public final void a() {
-        u2c u2cVar = this.b;
-        int i = this.e;
-        od6 od6Var = (od6) u2cVar;
-        od6Var.getClass();
-        ztc.h(i).d0 = null;
-        byte b = 0;
-        ztc.h(i).u(false);
-        LaunchActivity launchActivity = od6Var.a;
-        ArrayList arrayList = launchActivity.h0;
-        if (!arrayList.isEmpty()) {
-            ((e) y40.g(1, arrayList)).onResume();
-        }
-        launchActivity.E0.animate().alpha(0.0f).setDuration(150L).setInterpolator(cm.G).withEndAction(new nd6(od6Var, b)).start();
-        TLRPC.TL_help_acceptTermsOfService tL_help_acceptTermsOfService = new TLRPC.TL_help_acceptTermsOfService();
-        tL_help_acceptTermsOfService.id = this.c.id;
-        ConnectionsManager.getInstance(this.e).sendRequest(tL_help_acceptTermsOfService, new hi2(b));
+    public v2c(zv1 zv1Var, boolean z) {
+        this.b = zv1Var;
+        this.a = z;
     }
 
-    public void setDelegate(u2c u2cVar) {
-        this.b = u2cVar;
+    @Override // c3c
+    public final boolean a() {
+        return this.a;
+    }
+
+    @Override // c3c
+    public final boolean i() {
+        return true;
+    }
+
+    @Override // c3c
+    public final void n(boolean z) {
+        boolean z2 = !this.a;
+        this.a = z2;
+        xv1 xv1Var = this.b.Ia;
+        xv1Var.q(xv1Var.f, xv1Var.g, z, Boolean.valueOf(z2), false);
     }
 }

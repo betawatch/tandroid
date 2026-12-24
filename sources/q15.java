@@ -1,61 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class q15 {
-    public static final a43 k = new a43((byte) 21);
-    public final int a;
-    public final int b;
-    public final boolean c;
-    public final long d;
-    public final String e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final long j;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
 
-    public q15(int i, int i2, int i3, int i4, int i5, int i6, long j, long j2, String str, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = j;
-        this.e = str;
-        this.f = i3;
-        this.g = i4;
-        this.h = i5;
-        this.i = i6;
-        this.j = j2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class q15 extends FrameLayout {
+    public final /* synthetic */ byte a = 0;
+    public float b;
+    public final KeyEvent.Callback c;
+
+    public q15(Context context, LinearLayout linearLayout) {
+        super(context);
+        this.b = 1.0f;
+        this.c = linearLayout;
+        addView(linearLayout);
     }
 
-    public static int a(q15 q15Var, q15 q15Var2) {
-        long j = q15Var.d;
-        long j2 = q15Var2.d;
-        if (j != j2) {
-            return j > j2 ? -1 : 1;
+    public final void a(float f) {
+        this.b = f;
+        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
+        requestLayout();
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                float f = this.b;
+                if (f >= 1.0f) {
+                    return super.drawChild(canvas, view, j);
+                }
+                float max = Math.max(0.01f, f);
+                canvas.save();
+                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        boolean z = q15Var.c;
-        return z != q15Var2.c ? z ? 1 : -1 : Integer.compare(q15Var2.a, q15Var.a);
     }
 
-    public final long b() {
-        return (this.c ? 4294967296L : 0L) | (this.a & 4294967295L);
-    }
-
-    public final boolean c(q15 q15Var) {
-        if (this.a != q15Var.a || this.c != q15Var.c || this.b != q15Var.b || this.d != q15Var.d || this.f != q15Var.f || this.g != q15Var.g || this.h != q15Var.h || this.i != q15Var.i || this.j != q15Var.j) {
-            return false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                super.onAttachedToWindow();
+                b41.a(((ydb) this.c).c, new dz(this, (byte) 22));
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
         }
-        String str = q15Var.e;
-        String str2 = this.e;
-        return str2 == null ? str == null : str2.equals(str);
     }
 
-    public final boolean d(q15 q15Var) {
-        return this.a == q15Var.a && this.c == q15Var.c;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                super.onDetachedFromWindow();
+                b41.h(((ydb) this.c).c);
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
     }
 
-    public final String toString() {
-        return (this.c ? "v" : "p") + this.a + "@" + this.d;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                int round = Math.round(bm.M(4.0f) * this.b);
+                LinearLayout linearLayout = (LinearLayout) this.c;
+                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                ((LinearLayout) this.c).measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
+                setMeasuredDimension(Math.round((bm.M(4.0f) + r3.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q15(ydb ydbVar, Context context, float f) {
+        super(context);
+        this.c = ydbVar;
+        this.b = f;
     }
 }

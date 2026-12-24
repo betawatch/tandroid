@@ -1,49 +1,95 @@
 // default package
 
 import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ti7 extends bf2 {
-    public int qe;
-    public int re;
-    public int se;
-    public final /* synthetic */ ui7 te;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ti7 implements RequestDelegate {
+    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ long f;
+    public final /* synthetic */ boolean g;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ti7(ui7 ui7Var, Context context, int i, f6c f6cVar) {
-        super(context, i, true, null, f6cVar);
-        this.te = ui7Var;
-        this.qe = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.re = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        this.se = -1;
+    public /* synthetic */ ti7(pk7 pk7Var, long j, int i, int i2, long j2, boolean z, ko1 ko1Var) {
+        this.b = pk7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = j2;
+        this.g = z;
+        this.h = ko1Var;
     }
 
-    @Override // bf2
-    public final a7b b3() {
-        return a7b.d(1, this, this.te.I);
-    }
-
-    @Override // android.view.View
-    public final boolean isPressed() {
-        return false;
-    }
-
-    @Override // bf2, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (!this.Hb.x0 || i2 == 0 || this.qe == Integer.MAX_VALUE || i4 == 0 || this.re == Integer.MAX_VALUE) {
-            return;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 4;
+        Object obj = this.h;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                pk7 pk7Var = (pk7) obj2;
+                TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
+                long j = this.c;
+                if (j != 0) {
+                    pk7Var.getMessagesStorage().u1(j);
+                }
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    int i = tL_messages_affectedHistory.offset;
+                    long j2 = this.f;
+                    if (i > 0) {
+                        pk7Var.W(j2, 0, this.d, this.e, this.g, inputPeer, 0L);
+                    }
+                    pk7Var.Z3(tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+                    en7 messagesStorage = pk7Var.getMessagesStorage();
+                    messagesStorage.a.b(new gm7(messagesStorage, j2, b2));
+                    break;
+                }
+                break;
+            case 1:
+                pk7 pk7Var2 = (pk7) obj2;
+                ko1 ko1Var = (ko1) obj;
+                if (tL_error != null) {
+                    bm.g3(new hb7(ko1Var, (byte) 4));
+                    break;
+                } else {
+                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory2 = (TLRPC.TL_messages_affectedHistory) tLObject;
+                    pk7Var2.Z3(tL_messages_affectedHistory2.pts, -1, tL_messages_affectedHistory2.pts_count);
+                    pk7Var2.getMessagesStorage().a.b(new cj7(pk7Var2, this.c, this.d, this.e, this.f, tL_messages_affectedHistory2, this.g, ko1Var));
+                    break;
+                }
+            default:
+                VoIPGroupNotification.lambda$request$1(this.d, this.c, this.f, this.e, this.g, (Context) obj2, (String) obj, tLObject, tL_error);
+                break;
         }
-        if (this.se == (getMessageObject() == null ? 0 : getMessageObject().f1())) {
-            if (!this.te.D0) {
-                setTranslationY(-(i2 - this.qe));
-                animate().translationY(0.0f).setDuration(320L).setInterpolator(i83.h).start();
-            }
-            this.qe = getTop();
-            this.re = getBottom();
-            this.se = getMessageObject() != null ? getMessageObject().f1() : 0;
-        }
+    }
+
+    public /* synthetic */ ti7(pk7 pk7Var, long j, long j2, int i, int i2, boolean z, TLRPC.InputPeer inputPeer) {
+        this.b = pk7Var;
+        this.c = j;
+        this.f = j2;
+        this.d = i;
+        this.e = i2;
+        this.g = z;
+        this.h = inputPeer;
+    }
+
+    public /* synthetic */ ti7(Context context, int i, long j, String str, long j2, int i2, boolean z) {
+        this.d = i;
+        this.c = j;
+        this.f = j2;
+        this.e = i2;
+        this.g = z;
+        this.b = context;
+        this.h = str;
     }
 }

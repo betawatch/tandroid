@@ -1,209 +1,108 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class c8d extends FrameLayout {
-    public final e4d a;
-    public b8d b;
-    public int c;
-    public final TextView d;
-    public final TextView e;
-    public int f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class c8d {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final long g;
+    public final /* synthetic */ d8d h;
 
-    public c8d(Activity activity, e4d e4dVar) {
-        super(activity);
-        this.a = e4dVar;
-        setWillNotDraw(true);
-        b8d b8dVar = new b8d(activity, e4dVar);
-        this.b = b8dVar;
-        addView(b8dVar, zdf.a(53.5f, 53.5f, 1));
-        TextView textView = new TextView(activity);
-        this.d = textView;
-        textView.setGravity(1);
-        textView.setTextSize(1, 11.0f);
-        textView.setTextColor(-1);
-        textView.setImportantForAccessibility(2);
-        addView(textView, zdf.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        TextView textView2 = new TextView(activity);
-        this.e = textView2;
-        textView2.setGravity(1);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setTextColor(-1);
-        textView2.setImportantForAccessibility(2);
-        addView(textView2, zdf.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
-        textView.setVisibility(8);
-        textView2.setVisibility(8);
-    }
-
-    public final void a(int i) {
-        this.b.a = new bi9(R.raw.bt_to_speaker, i, i, true, null);
-        this.b.b = new bi9(R.raw.bt_to_speaker, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-    }
-
-    public final void b(int i, int i2, int i3, boolean z) {
-        b8d b8dVar = new b8d(getContext(), this.a);
-        if (i == R.raw.camera_flip2) {
-            bi9 bi9Var = new bi9(i, i2, i2, true, null);
-            b8dVar.c = bi9Var;
-            bi9Var.N(b8dVar);
-        } else {
-            b8dVar.a = new bi9(i, i2, i2, true, null);
-            bi9 bi9Var2 = new bi9(i, i2, i2, true, null);
-            b8dVar.b = bi9Var2;
-            bi9Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    public c8d(d8d d8dVar, c8d c8dVar, float f, boolean z) {
+        float z2;
+        this.h = d8dVar;
+        this.f = z;
+        this.b = f;
+        this.a = c8dVar != null ? c8dVar.a : f;
+        this.g = (c8dVar == null || z) ? SystemClock.uptimeMillis() : c8dVar.g;
+        float f2 = 0.0f;
+        float a = (c8dVar == null || !z) ? 0.0f : c8dVar.a();
+        if (c8dVar != null) {
+            float f3 = c8dVar.c;
+            f2 = ho4.z(1.0f, f3, a, f3);
         }
-        b8dVar.a(i3, z, false);
-        b8dVar.setAlpha(0.0f);
-        b8dVar.setOnBtnClickedListener(this.b.y);
-        addView(b8dVar, zdf.a(53.5f, 53.5f, 1));
-        b8d b8dVar2 = this.b;
-        this.b = b8dVar;
-        b8dVar.animate().alpha(1.0f).setDuration(250L).start();
-        b8dVar2.animate().alpha(0.0f).setDuration(250L).setListener(new sf8((Object) this, (Object) b8dVar2, (byte) 26)).start();
+        this.c = f2;
+        if (c8dVar == null) {
+            z2 = d8dVar.P;
+        } else {
+            float f4 = c8dVar.d;
+            z2 = ho4.z(1.0f, f4, a, f4);
+        }
+        this.d = z2;
+        this.e = c8dVar == null ? (-bm.O(44.0f)) * 0.1f : c8dVar.e * (1.0f - a);
     }
 
-    public final void c(int i) {
-        this.b.a = new bi9(R.raw.speaker_to_bt, i, i, true, null);
-        this.b.b = new bi9(R.raw.speaker_to_bt, i, i, true, null);
-        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    public final float a() {
+        if (this.h.J >= 1.0f) {
+            return 1.0f;
+        }
+        return d8d.T.getInterpolation(Math.min(1.0f, (SystemClock.uptimeMillis() - this.g) / 320.0f));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0134  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0149  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x017e  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(int i, boolean z, boolean z2) {
-        boolean z3;
-        String M0;
-        TextView textView;
-        int visibility;
-        TextView textView2;
-        if (this.c == i && z == this.b.w) {
-            if (getVisibility() != 0) {
-                setVisibility(0);
-                return;
-            }
+    public final void b(Canvas canvas, Paint paint, String str, float f, int i) {
+        float a = a();
+        boolean z = this.f;
+        float f2 = z ? 0.0f : 1.0f;
+        float f3 = this.c;
+        float z2 = ho4.z(f2, f3, a, f3);
+        if (z2 <= 0.0f) {
             return;
         }
-        if (getVisibility() != 0) {
-            setVisibility(0);
-        }
-        int M = cm.M(53.5f);
-        int F = wz8.F(i);
-        if (F != 0) {
-            if (F == 1) {
-                int i2 = this.c;
-                if (i2 == 5 || i2 == 4) {
-                    b(R.raw.camera_flip2, M, i, z);
-                    z3 = true;
-                } else if (i2 != 2) {
-                    this.b.c = new bi9(R.raw.camera_flip2, M, M, true, null);
-                    b8d b8dVar = this.b;
-                    b8dVar.c.N(b8dVar);
-                }
-            } else if (F != 2) {
-                if (F == 3) {
-                    int i3 = this.c;
-                    if (i3 == 5) {
-                        b8d b8dVar2 = this.b;
-                        z3 = z == b8dVar2.w;
-                        bi9 bi9Var = z ? b8dVar2.b : b8dVar2.a;
-                        bi9Var.N(b8dVar2);
-                        bi9Var.v0 = new x7d(this, M, (byte) 1);
-                        bi9Var.start();
-                    } else if (i3 == 2) {
-                        b(R.raw.bt_to_speaker, M, i, z);
-                        z3 = true;
-                    } else if (i3 != 4) {
-                        a(M);
-                    }
-                } else if (F == 4) {
-                    int i4 = this.c;
-                    if (i4 == 4) {
-                        b8d b8dVar3 = this.b;
-                        z3 = z == b8dVar3.w;
-                        bi9 bi9Var2 = z ? b8dVar3.b : b8dVar3.a;
-                        bi9Var2.N(b8dVar3);
-                        bi9Var2.v0 = new x7d(this, M, (byte) 0);
-                        bi9Var2.start();
-                    } else if (i4 == 2) {
-                        b(R.raw.speaker_to_bt, M, i, z);
-                        z3 = true;
-                    } else if (i4 != 5) {
-                        c(M);
-                    }
-                }
-            } else if (this.c != 3) {
-                this.b.a = new bi9(R.raw.video_stop, M, M, true, null);
-                this.b.b = new bi9(R.raw.video_stop, M, M, true, null);
-                this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-                b8d b8dVar4 = this.b;
-                b8dVar4.b.N(b8dVar4);
-            }
-            if (!z3) {
-                this.b.a(i, z, (this.c == 0 || z2) ? false : true);
-            }
-            int F2 = wz8.F(i);
-            M0 = F2 == 0 ? F2 != 1 ? F2 != 2 ? F2 != 3 ? F2 != 4 ? "" : on6.M0(2131742757, null) : on6.M0(2131743021, null) : z ? on6.M0(2131742756, null) : on6.M0(2131742755, null) : on6.M0(2131742924, null) : z ? on6.M0(2131742748, null) : on6.M0(2131742811, null);
-            setContentDescription(M0);
-            textView = this.d;
-            visibility = textView.getVisibility();
-            textView2 = this.e;
-            if (visibility != 8 && textView2.getVisibility() == 8) {
-                textView.setVisibility(0);
-                textView.setText(M0);
-                textView2.setText(M0);
-            } else if (textView2.getText().equals(M0) || !textView.getText().equals(M0)) {
-                textView.animate().alpha(0.0f).translationY(-cm.M(4.0f)).setDuration(140L).setListener(new sf8(this, M0, (byte) 25)).start();
-                textView2.setText(M0);
-                textView2.setVisibility(0);
-                textView2.setAlpha(0.0f);
-                textView2.setTranslationY(cm.M(5.0f));
-                textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new n7d(this, (byte) 2)).start();
-            }
-            this.c = i;
-        }
-        if (this.c != 1) {
-            this.b.a = new bi9(R.raw.call_mute, M, M, true, null);
-            this.b.b = new bi9(R.raw.call_mute, M, M, true, null);
-            this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
-            b8d b8dVar5 = this.b;
-            b8dVar5.b.N(b8dVar5);
-        }
-        z3 = false;
-        if (!z3) {
-        }
-        int F22 = wz8.F(i);
-        if (F22 == 0) {
-        }
-        setContentDescription(M0);
-        textView = this.d;
-        visibility = textView.getVisibility();
-        textView2 = this.e;
-        if (visibility != 8) {
-        }
-        if (textView2.getText().equals(M0)) {
-        }
-        textView.animate().alpha(0.0f).translationY(-cm.M(4.0f)).setDuration(140L).setListener(new sf8(this, M0, (byte) 25)).start();
-        textView2.setText(M0);
-        textView2.setVisibility(0);
-        textView2.setAlpha(0.0f);
-        textView2.setTranslationY(cm.M(5.0f));
-        textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new n7d(this, (byte) 2)).start();
-        this.c = i;
+        int alpha = paint.getAlpha();
+        float measureText = paint.measureText(str);
+        canvas.save();
+        float d = d() + f;
+        float f4 = i;
+        float f5 = this.e;
+        canvas.translate(d, ho4.z(z ? bm.O(44.0f) * 0.1f : 0.0f, f5, a, f4 + f5));
+        float f6 = z ? this.h.P : 1.0f;
+        float f7 = this.d;
+        float z3 = ho4.z(f6, f7, a, f7);
+        canvas.scale(z3, z3, measureText / 2.0f, (paint.descent() + paint.ascent()) / 2.0f);
+        paint.setAlpha(Math.round(alpha * z2));
+        canvas.drawText(str, 0.0f, 0.0f, paint);
+        paint.setAlpha(alpha);
+        canvas.restore();
     }
 
-    public void setOnBtnClickedListener(a8d a8dVar) {
-        this.b.setOnBtnClickedListener(a8dVar);
+    public final c8d c() {
+        d8d d8dVar = this.h;
+        return d8dVar.J >= 1.0f ? new c8d(d8dVar, d()) : new c8d(d8dVar, d(), this);
+    }
+
+    public final float d() {
+        float f = this.b;
+        float f2 = this.a;
+        return (d8d.T.getInterpolation(this.h.J) * (f - f2)) + f2;
+    }
+
+    public c8d(d8d d8dVar, float f) {
+        this.h = d8dVar;
+        this.f = false;
+        this.b = f;
+        this.a = f;
+        this.c = 1.0f;
+        this.d = 1.0f;
+        this.e = 0.0f;
+        this.g = SystemClock.uptimeMillis();
+    }
+
+    public c8d(d8d d8dVar, float f, c8d c8dVar) {
+        this.h = d8dVar;
+        this.f = c8dVar.f;
+        this.b = f;
+        this.a = f;
+        this.c = c8dVar.c;
+        this.d = c8dVar.d;
+        this.e = c8dVar.e;
+        this.g = c8dVar.g;
     }
 }

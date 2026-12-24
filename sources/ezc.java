@@ -1,48 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ezc extends c4 {
-    public final int a;
-    public final int b;
-    public final int c;
-    public static final jq6 d = new jq6("VideoInfo", null);
-    public static final Parcelable.Creator<ezc> CREATOR = new rfe((byte) 9);
+public final /* synthetic */ class ezc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.GroupCallParticipant c;
 
-    public ezc(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    public /* synthetic */ ezc(VoIPService voIPService, TLRPC.GroupCallParticipant groupCallParticipant, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = groupCallParticipant;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.GroupCallParticipant groupCallParticipant = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCall$29(groupCallParticipant);
+                break;
+            default:
+                voIPService.lambda$startConferenceGroupCall$40(groupCallParticipant);
+                break;
         }
-        if (!(obj instanceof ezc)) {
-            return false;
-        }
-        ezc ezcVar = (ezc) obj;
-        return this.b == ezcVar.b && this.a == ezcVar.a && this.c == ezcVar.c;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Integer.valueOf(this.c)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        hkf.q(parcel, 3, 4);
-        parcel.writeInt(this.b);
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        hkf.s(parcel, r);
     }
 }

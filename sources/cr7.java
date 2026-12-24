@@ -1,257 +1,380 @@
 // default package
 
+import android.content.ContentUris;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.provider.MediaStore;
 import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.TLRPC;
+import android.util.Size;
+import android.view.MotionEvent;
+import android.view.View;
+import java.io.File;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cr7 implements Runnable {
-    public final /* synthetic */ sr7 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ cu6 e;
-    public final /* synthetic */ cu6 f;
-    public final /* synthetic */ ArrayList h;
-    public final /* synthetic */ ArrayList n;
-    public final /* synthetic */ CountDownLatch r;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class cr7 extends View implements h0c {
+    public float E;
+    public final gn F;
+    public final gn G;
+    public final k0c a;
+    public final ImageReceiver b;
+    public final Paint c;
+    public final Paint d;
+    public final io e;
+    public boolean f;
+    public boolean h;
+    public View.OnClickListener n;
+    public final b61 r;
+    public int s;
+    public String w;
+    public float x;
+    public float y;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ cr7(sr7 sr7Var, int i, ArrayList arrayList, int i2, cu6 cu6Var, cu6 cu6Var2, ArrayList arrayList2, ArrayList arrayList3, CountDownLatch countDownLatch) {
-        this.a = sr7Var;
-        this.b = i;
-        this.c = arrayList;
-        this.d = i2;
-        this.e = cu6Var;
-        this.f = cu6Var2;
-        this.h = arrayList2;
-        this.n = arrayList3;
-        this.r = countDownLatch;
+    public cr7(Context context, k0c k0cVar) {
+        super(context);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        io ioVar = new io(false, false, false);
+        this.e = ioVar;
+        this.r = new b61(this);
+        this.s = -1;
+        a73 a73Var = a73.h;
+        this.F = new gn(this, 0L, 320L, a73Var);
+        this.G = new gn(this, 0L, 320L, a73Var);
+        ioVar.setCallback(this);
+        ioVar.u(-1);
+        ioVar.b = 17;
+        ioVar.w(bm.M(16.0f));
+        ioVar.x(bm.r1("fonts/num.otf"));
+        ioVar.N = bm.q.x;
+        ioVar.n(0.65f, 480L, a73Var);
+        ioVar.B = 0.35f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
+        this.a = k0cVar;
+        paint2.setColor(p0c.u0(p0c.xi, k0cVar));
+        imageReceiver.o0(bm.M(6.0f));
+        bdf.a(this);
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(4:(8:4|5|6|(4:8|9|(3:11|12|(3:18|19|20)(3:14|15|16))(1:21)|17)(1:37)|22|23|28|29)|24|25|(1:27)) */
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x0218, code lost:
-    
-        r0 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x021b, code lost:
-    
-        r9.dispose();
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0211  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x021b  */
-    /* JADX WARN: Type inference failed for: r12v10, types: [org.telegram.tgnet.InputSerializedData, org.telegram.tgnet.NativeByteBuffer] */
-    /* JADX WARN: Type inference failed for: r13v6, types: [java.lang.Object, org.telegram.tgnet.TLRPC$Message] */
-    /* JADX WARN: Type inference failed for: r2v13, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r2v23, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r2v24 */
-    /* JADX WARN: Type inference failed for: r2v25 */
-    /* JADX WARN: Type inference failed for: r2v26 */
-    /* JADX WARN: Type inference failed for: r2v3, types: [org.telegram.SQLite.SQLiteCursor] */
-    /* JADX WARN: Type inference failed for: r2v4 */
-    /* JADX WARN: Type inference failed for: r2v5 */
-    /* JADX WARN: Type inference failed for: r3v0, types: [cu6] */
-    /* JADX WARN: Type inference failed for: r7v1 */
-    /* JADX WARN: Type inference failed for: r7v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r7v20 */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        SQLiteCursor sQLiteCursor;
-        boolean z;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        ?? r7;
-        ?? queryFinalized;
-        ArrayList arrayList3;
-        boolean z2;
-        cu6 cu6Var;
-        boolean z3;
-        ArrayList arrayList4;
-        TLRPC.TL_dialog tL_dialog;
-        sr7 sr7Var = this.a;
-        int i = this.b;
-        ?? r3 = this.f;
-        ArrayList arrayList5 = this.h;
-        ArrayList arrayList6 = this.n;
-        CountDownLatch countDownLatch = this.r;
-        try {
-            try {
-                arrayList = new ArrayList();
-                arrayList2 = new ArrayList();
-                SQLiteDatabase sQLiteDatabase = sr7Var.b;
-                Locale locale = Locale.US;
-                r7 = 0;
-                queryFinalized = sQLiteDatabase.queryFinalized("SELECT did FROM shortcut_widget WHERE id = " + i + " ORDER BY ord ASC", new Object[0]);
-            } catch (Exception e) {
-                e = e;
-                sQLiteCursor = null;
-            }
-            while (true) {
-                try {
-                    try {
-                        boolean next = queryFinalized.next();
-                        arrayList3 = this.c;
-                        if (!next) {
-                            break;
-                        }
-                        try {
-                            long longValue = queryFinalized.longValue(0);
-                            if (longValue != -1) {
-                                arrayList3.add(Long.valueOf(longValue));
-                                if (gl3.D(longValue)) {
-                                    arrayList.add(Long.valueOf(longValue));
-                                } else {
-                                    arrayList2.add(Long.valueOf(-longValue));
-                                }
-                            }
-                        } catch (Exception e2) {
-                            e = e2;
-                            sQLiteCursor = queryFinalized;
-                            z = true;
-                        }
-                        e = e2;
-                        sQLiteCursor = queryFinalized;
-                        z = true;
-                    } catch (Exception e3) {
-                        e = e3;
-                        sQLiteCursor = queryFinalized;
-                        z = true;
-                        sr7Var.p(e, z);
-                        if (sQLiteCursor != null) {
-                        }
-                        countDownLatch.countDown();
-                    }
-                    countDownLatch.countDown();
-                } catch (Throwable th) {
-                    th = th;
-                    sQLiteCursor = queryFinalized;
-                    if (sQLiteCursor != null) {
-                    }
-                    countDownLatch.countDown();
-                    throw th;
-                }
-                sr7Var.p(e, z);
-                if (sQLiteCursor != null) {
-                    sQLiteCursor.dispose();
-                }
-            }
-            queryFinalized.dispose();
-            if (arrayList3.isEmpty() && this.d) {
-                try {
-                    queryFinalized = sr7Var.getMessagesStorage().b.queryFinalized("SELECT did FROM chat_hints WHERE type = 0 ORDER BY rating DESC LIMIT 4", new Object[0]);
-                    while (queryFinalized.next()) {
-                        long longValue2 = queryFinalized.longValue(0);
-                        arrayList3.add(Long.valueOf(longValue2));
-                        if (gl3.D(longValue2)) {
-                            arrayList.add(Long.valueOf(longValue2));
-                        } else {
-                            arrayList2.add(Long.valueOf(-longValue2));
-                        }
-                    }
-                    queryFinalized.dispose();
-                } catch (Exception e4) {
-                    e = e4;
-                    z = true;
-                    sQLiteCursor = null;
-                }
-            }
-            boolean isEmpty = arrayList3.isEmpty();
-            SQLiteDatabase sQLiteDatabase2 = sr7Var.b;
-            if (isEmpty) {
-                z2 = true;
-                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT d.did, d.last_mid, d.unread_count, d.date, m.data, m.read_state, m.mid, m.send_state, m.date FROM dialogs as d LEFT JOIN messages_v2 as m ON d.last_mid = m.mid AND d.did = m.uid WHERE d.folder_id = 0 ORDER BY d.pinned DESC, d.date DESC LIMIT 0,10", new Object[0]);
-            } else {
-                Locale locale2 = Locale.US;
-                z2 = false;
-                queryFinalized = sQLiteDatabase2.queryFinalized("SELECT d.did, d.last_mid, d.unread_count, d.date, m.data, m.read_state, m.mid, m.send_state, m.date FROM dialogs as d LEFT JOIN messages_v2 as m ON d.last_mid = m.mid AND d.did = m.uid WHERE d.did IN(" + TextUtils.join(",", arrayList3) + ")", new Object[0]);
-            }
-            while (true) {
-                boolean next2 = queryFinalized.next();
-                cu6Var = this.e;
-                z3 = z2;
-                if (!next2) {
-                    break;
-                }
-                long longValue3 = queryFinalized.longValue(r7);
-                if (gl3.C(longValue3)) {
-                    arrayList4 = arrayList3;
-                } else {
-                    if (z3) {
-                        arrayList3.add(Long.valueOf(longValue3));
-                    }
-                    TLRPC.TL_dialog tL_dialog2 = new TLRPC.TL_dialog();
-                    tL_dialog2.id = longValue3;
-                    tL_dialog2.top_message = queryFinalized.intValue(1);
-                    tL_dialog2.unread_count = queryFinalized.intValue(2);
-                    tL_dialog2.last_message_date = queryFinalized.intValue(3);
-                    arrayList4 = arrayList3;
-                    cu6Var.k(tL_dialog2.id, tL_dialog2);
-                    ?? byteBufferValue = queryFinalized.byteBufferValue(4);
-                    if (byteBufferValue != 0) {
-                        ?? TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r7), r7);
-                        TLdeserialize.readAttachPath(byteBufferValue, sr7Var.getUserConfig().n);
-                        byteBufferValue.reuse();
-                        ug7.T5(queryFinalized.intValue(5), TLdeserialize);
-                        TLdeserialize.id = queryFinalized.intValue(6);
-                        TLdeserialize.send_state = queryFinalized.intValue(7);
-                        int intValue = queryFinalized.intValue(8);
-                        if (intValue != 0) {
-                            tL_dialog = tL_dialog2;
-                            tL_dialog.last_message_date = intValue;
-                        } else {
-                            tL_dialog = tL_dialog2;
-                        }
-                        long j = tL_dialog.id;
-                        TLdeserialize.dialog_id = j;
-                        r3.k(j, TLdeserialize);
-                        sr7.d(TLdeserialize, arrayList, arrayList2, null);
-                    }
-                }
-                arrayList3 = arrayList4;
-                z2 = z3;
-                r7 = 0;
-            }
-            ArrayList arrayList7 = arrayList3;
-            queryFinalized.dispose();
-            if (!z3 && arrayList7.size() > cu6Var.m()) {
-                int size = arrayList7.size();
-                for (int i2 = 0; i2 < size; i2++) {
-                    Long l = (Long) arrayList7.get(i2);
-                    long longValue4 = l.longValue();
-                    if (cu6Var.f(((Long) arrayList7.get(i2)).longValue()) == null) {
-                        TLRPC.TL_dialog tL_dialog3 = new TLRPC.TL_dialog();
-                        tL_dialog3.id = longValue4;
-                        cu6Var.k(longValue4, tL_dialog3);
-                        if (gl3.y(longValue4)) {
-                            long j2 = -longValue4;
-                            if (arrayList2.contains(Long.valueOf(j2))) {
-                                arrayList2.add(Long.valueOf(j2));
-                            }
-                        } else if (arrayList.contains(l)) {
-                            arrayList.add(l);
-                        }
-                    }
-                }
-            }
-            if (!arrayList2.isEmpty()) {
-                sr7Var.R(TextUtils.join(",", arrayList2), arrayList5);
-            }
-            if (!arrayList.isEmpty()) {
-                sr7Var.m0(arrayList, arrayList6, false);
-            }
-            countDownLatch.countDown();
-        } catch (Throwable th2) {
-            th = th2;
-            sQLiteCursor = null;
+    public final void a(int i, int i2, final hkb hkbVar) {
+        String str;
+        if (this.s != i) {
+            this.w = null;
+            this.b.f();
+            this.s = i;
         }
+        final byte b = 1;
+        final byte b2 = 0;
+        this.e.t(Integer.toString(i2 + 1), false, true);
+        File file = hkbVar.O0;
+        if (file != null) {
+            if (TextUtils.equals(this.w, file.getPath())) {
+                return;
+            }
+            this.w = hkbVar.O0.getPath();
+            Utilities.g.b(new Runnable(this) { // from class: zq7
+                public final /* synthetic */ cr7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b3 = b2;
+                    hkb hkbVar2 = hkbVar;
+                    final cr7 cr7Var = this.b;
+                    final byte b4 = 0;
+                    final byte b5 = 1;
+                    switch (b3) {
+                        case 0:
+                            BitmapFactory.Options options = new BitmapFactory.Options();
+                            options.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(hkbVar2.O0.getPath(), options);
+                            hkb.B(options, bm.M(94.0f));
+                            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options.inDither = true;
+                            options.inJustDecodeBounds = false;
+                            final Bitmap decodeFile = BitmapFactory.decodeFile(hkbVar2.O0.getPath(), options);
+                            bm.g3(new Runnable() { // from class: ar7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b5;
+                                    Bitmap bitmap = decodeFile;
+                                    cr7 cr7Var2 = cr7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            cr7Var2.b.d0(bitmap);
+                                            break;
+                                        default:
+                                            cr7Var2.b.d0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        default:
+                            BitmapFactory.Options options2 = new BitmapFactory.Options();
+                            options2.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(hkbVar2.L.getPath(), options2);
+                            hkb.B(options2, bm.M(94.0f));
+                            options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options2.inDither = true;
+                            options2.inJustDecodeBounds = false;
+                            final Bitmap decodeFile2 = BitmapFactory.decodeFile(hkbVar2.L.getPath(), options2);
+                            bm.g3(new Runnable() { // from class: ar7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b4;
+                                    Bitmap bitmap = decodeFile2;
+                                    cr7 cr7Var2 = cr7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            cr7Var2.b.d0(bitmap);
+                                            break;
+                                        default:
+                                            cr7Var2.b.d0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        if (!hkbVar.K) {
+            File file2 = hkbVar.L;
+            if (file2 == null || TextUtils.equals(this.w, file2.getPath())) {
+                return;
+            }
+            this.w = hkbVar.L.getPath();
+            Utilities.g.b(new Runnable(this) { // from class: zq7
+                public final /* synthetic */ cr7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b3 = b;
+                    hkb hkbVar2 = hkbVar;
+                    final cr7 cr7Var = this.b;
+                    final byte b4 = 0;
+                    final byte b5 = 1;
+                    switch (b3) {
+                        case 0:
+                            BitmapFactory.Options options = new BitmapFactory.Options();
+                            options.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(hkbVar2.O0.getPath(), options);
+                            hkb.B(options, bm.M(94.0f));
+                            options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options.inDither = true;
+                            options.inJustDecodeBounds = false;
+                            final Bitmap decodeFile = BitmapFactory.decodeFile(hkbVar2.O0.getPath(), options);
+                            bm.g3(new Runnable() { // from class: ar7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b5;
+                                    Bitmap bitmap = decodeFile;
+                                    cr7 cr7Var2 = cr7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            cr7Var2.b.d0(bitmap);
+                                            break;
+                                        default:
+                                            cr7Var2.b.d0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                        default:
+                            BitmapFactory.Options options2 = new BitmapFactory.Options();
+                            options2.inJustDecodeBounds = true;
+                            BitmapFactory.decodeFile(hkbVar2.L.getPath(), options2);
+                            hkb.B(options2, bm.M(94.0f));
+                            options2.inPreferredConfig = Bitmap.Config.ARGB_8888;
+                            options2.inDither = true;
+                            options2.inJustDecodeBounds = false;
+                            final Bitmap decodeFile2 = BitmapFactory.decodeFile(hkbVar2.L.getPath(), options2);
+                            bm.g3(new Runnable() { // from class: ar7
+                                @Override // java.lang.Runnable
+                                public final void run() {
+                                    byte b6 = b4;
+                                    Bitmap bitmap = decodeFile2;
+                                    cr7 cr7Var2 = cr7Var;
+                                    switch (b6) {
+                                        case 0:
+                                            cr7Var2.b.d0(bitmap);
+                                            break;
+                                        default:
+                                            cr7Var2.b.d0(bitmap);
+                                            break;
+                                    }
+                                }
+                            });
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        Bitmap bitmap = hkbVar.M0;
+        if (bitmap == null) {
+            bitmap = null;
+        }
+        if (bitmap == null && (str = hkbVar.N) != null && str.startsWith("vthumb://")) {
+            if (TextUtils.equals(this.w, hkbVar.N)) {
+                return;
+            }
+            String str2 = hkbVar.N;
+            this.w = str2;
+            long parseLong = Long.parseLong(str2.substring(9));
+            if (bitmap == null && Build.VERSION.SDK_INT >= 29) {
+                try {
+                    bitmap = getContext().getContentResolver().loadThumbnail(hkbVar.K ? ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, parseLong) : ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, parseLong), new Size(bm.M(94.0f), bm.M(112.0f)), null);
+                } catch (Exception unused) {
+                }
+            }
+        }
+        this.b.d0(bitmap);
+    }
+
+    public final void b(boolean z, boolean z2) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        if (!z2) {
+            this.F.a(z);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float M = bm.M(2.0f);
+        float M2 = bm.M(4.0f);
+        float M3 = bm.M(94.0f);
+        float M4 = bm.M(112.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.g0(M, M2, M3, M4);
+        imageReceiver.g(canvas);
+        float M5 = bm.M(1.5f);
+        Paint paint = this.c;
+        paint.setStrokeWidth(M5);
+        float e = this.F.e(this.f);
+        if (e > 0.0f) {
+            RectF rectF = bm.P;
+            rectF.set(bm.M(2.0f), bm.M(4.0f), bm.M(96.0f), bm.M(116.0f));
+            paint.setAlpha((int) (e * 255.0f));
+            canvas.drawRoundRect(rectF, bm.M(6.0f), bm.M(6.0f), paint);
+        }
+        this.x = (getWidth() - bm.M(17.163f)) - bm.M(3.0f);
+        this.y = bm.M(3.0f) + bm.M(17.833f);
+        this.E = bm.M(12.833f);
+        float e2 = this.G.e(this.h);
+        float a = this.r.a(0.075f);
+        canvas.save();
+        canvas.scale(a, a, this.x, this.y);
+        if (e2 > 0.0f) {
+            Paint paint2 = this.d;
+            paint2.setAlpha((int) (e2 * 255.0f));
+            canvas.drawCircle(this.x, this.y, this.E, paint2);
+        }
+        paint.setAlpha(xw7.d4);
+        canvas.drawCircle(this.x, this.y, this.E - bm.M(1.0f), paint);
+        if (e2 > 0.0f) {
+            float f = this.x;
+            float f2 = this.E;
+            float f3 = this.y;
+            io ioVar = this.e;
+            ioVar.o(f - f2, f3, f + f2, f3);
+            ioVar.C = (int) (e2 * 255.0f);
+            ioVar.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.b.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.b.J();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(98.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(120.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        View.OnClickListener onClickListener;
+        boolean z = motionEvent.getX() >= this.x - ((float) bm.M(14.0f)) && motionEvent.getX() <= this.x + ((float) bm.M(14.0f)) && motionEvent.getY() >= this.y - ((float) bm.M(14.0f)) && motionEvent.getY() <= this.y + ((float) bm.M(14.0f));
+        int action = motionEvent.getAction();
+        b61 b61Var = this.r;
+        if (action == 0) {
+            b61Var.c(z);
+        } else if (motionEvent.getAction() == 1) {
+            if (b61Var.i && z && (onClickListener = this.n) != null) {
+                onClickListener.onClick(this);
+            }
+            b61Var.c(false);
+        } else if (motionEvent.getAction() == 3) {
+            b61Var.c(false);
+        }
+        return b61Var.i || super.onTouchEvent(motionEvent);
+    }
+
+    public void setOnCheckboxClick(View.OnClickListener onClickListener) {
+        this.n = onClickListener;
+    }
+
+    public void setPosition(int i) {
+        this.e.t(i < 0 ? "" : Integer.toString(i + 1), true, true);
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        try {
+            this.d.setColor(p0c.u0(p0c.xi, this.a));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.e || super.verifyDrawable(drawable);
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

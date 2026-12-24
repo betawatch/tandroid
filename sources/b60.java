@@ -1,22 +1,11 @@
 // default package
 
-import android.os.Handler;
-import java.util.concurrent.Executor;
+import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b60 implements Executor {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Handler b;
-
-    public /* synthetic */ b60(Handler handler, byte b) {
-        this.a = b;
-        this.b = handler;
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        this.b.post(runnable);
+public abstract class b60 {
+    public static BiometricPrompt$AuthenticationCallback a(d60 d60Var) {
+        return new a60(d60Var);
     }
 }

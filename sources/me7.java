@@ -1,60 +1,85 @@
 // default package
 
-import android.graphics.RectF;
+import android.content.Context;
 import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_stats_loadAsyncGraph;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface me7 {
-    boolean a();
+public final class me7 extends zcb {
+    public final /* synthetic */ ne7 w;
 
-    void b(i3b i3bVar, t7 t7Var);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public me7(ne7 ne7Var, Context context, int i, wg0 wg0Var, k0c k0cVar) {
+        super(context, i, wg0Var, k0cVar);
+        this.w = ne7Var;
+    }
 
-    boolean c(t7 t7Var, RectF rectF);
+    @Override // zcb
+    public final void c() {
+        int i;
+        int i2;
+        int i3;
+        pe7 pe7Var = this.w.d;
+        if (this.r.c <= 0) {
+            performClick();
+            xg0 xg0Var = this.b;
+            if (xg0Var.u0.H) {
+                long selectedDate = xg0Var.getSelectedDate();
+                bdb bdbVar = this.r;
+                if (this.s == 4) {
+                    bdbVar.e = new y1b(bdbVar.d, selectedDate);
+                    g(false);
+                    return;
+                }
+                if (bdbVar.g == null) {
+                    return;
+                }
+                f();
+                String str = this.r.g + "_" + selectedDate;
+                xl1 xl1Var = (xl1) pe7Var.w.i(str);
+                if (xl1Var != null) {
+                    this.r.e = xl1Var;
+                    g(false);
+                    return;
+                }
+                TLMethod_stats_loadAsyncGraph tLMethod_stats_loadAsyncGraph = new TLMethod_stats_loadAsyncGraph();
+                tLMethod_stats_loadAsyncGraph.token = this.r.g;
+                if (selectedDate != 0) {
+                    tLMethod_stats_loadAsyncGraph.x = selectedDate;
+                    tLMethod_stats_loadAsyncGraph.flags |= 1;
+                }
+                odb odbVar = new odb();
+                pe7Var.x = odbVar;
+                pe7Var.f.getClass();
+                odbVar.a = RecyclerView.U(this);
+                xg0Var.u0.d(true, false);
+                i = ((e) pe7Var).currentAccount;
+                int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tLMethod_stats_loadAsyncGraph, new jd5(this, str, odbVar, (byte) 18), null, null, 0, pe7Var.a.stats_dc, 1, true);
+                i2 = ((e) pe7Var).currentAccount;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                i3 = ((e) pe7Var).classGuid;
+                connectionsManager.bindRequestToGuid(sendRequest, i3);
+            }
+        }
+    }
 
-    boolean e();
-
-    boolean f(t7 t7Var);
-
-    boolean g();
-
-    int getButtonsGlassBackgroundColor();
-
-    zm0 getButtonsGlassColorProvider();
-
-    int getMenuAnchorTint();
-
-    int getMenuDimAlpha();
-
-    int getMenuExtraBelow();
-
-    zm0 getMenuGlassColorProvider();
-
-    View getMenuHostView();
-
-    int getMenuMaxHeight();
-
-    f6c getMenuResourcesProvider();
-
-    int getMenuRise();
-
-    int getMenuShiftX();
-
-    int getMenuShiftY();
-
-    View getMenuView();
-
-    i3b getOpenMenuOverlay();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(t7 t7Var);
-
-    hn0 k(i3b i3bVar);
-
-    boolean l();
-
-    void setMenuGlassFrostedProgress(float f);
+    @Override // zcb
+    public final void f() {
+        pe7 pe7Var = this.w.d;
+        odb odbVar = pe7Var.x;
+        if (odbVar != null) {
+            odbVar.b = true;
+        }
+        int childCount = pe7Var.f.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = pe7Var.f.getChildAt(i);
+            if (childAt instanceof zcb) {
+                ((zcb) childAt).b.u0.d(false, true);
+            }
+        }
+    }
 }

@@ -1,42 +1,19 @@
 // default package
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
-
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class hyd extends nwd {
-    public final Object i;
-    public String j;
-    public g1f k;
+public final class hyd implements m08 {
+    public static final hyd a = new hyd();
 
-    public hyd(e29 e29Var, String str, g1f g1fVar) {
-        super(e29Var, str, g1fVar);
-        this.i = new Object();
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    @Override // nwd
-    public final Object d(String str) {
-        g1f g1fVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    g1f g = g1f.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                g1fVar = this.k;
-            }
-            return g1fVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

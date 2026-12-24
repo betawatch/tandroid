@@ -1,63 +1,20 @@
 // default package
 
-import android.view.View;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class q96 {
+    public static final /* synthetic */ q96[] a = {new q96("SYNCHRONIZED", 0), new q96("PUBLICATION", 1), new q96("NONE", 2)};
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q96 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ra6 b;
+    /* JADX INFO: Fake field, exist only in values array */
+    q96 EF5;
 
-    public /* synthetic */ q96(ra6 ra6Var, byte b) {
-        this.a = b;
-        this.b = ra6Var;
+    public static q96 valueOf(String str) {
+        return (q96) Enum.valueOf(q96.class, str);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        byte b2 = 0;
-        byte b3 = 1;
-        ra6 ra6Var = this.b;
-        switch (b) {
-            case 0:
-                if (!ra6Var.x0) {
-                    ra6Var.y0(0);
-                    break;
-                } else {
-                    ra6Var.n0(null, true);
-                    break;
-                }
-            case 1:
-                int i = ra6Var.K0;
-                ra6Var.y0(1);
-                ra6Var.postDelayed(new u96(ra6Var, b3), 350L);
-                ea6 ea6Var = new ea6(ra6Var, ra6Var.getContext(), ra6Var.u1);
-                ra6Var.E1 = ea6Var;
-                ea6Var.x1 = new x96(ra6Var);
-                ea6Var.E0(new f42(ra6Var, (byte) 4));
-                ea6Var.setOnDismissListener(new z96(ra6Var, ea6Var, i, b2));
-                ea6Var.show();
-                ra6Var.k0(true);
-                break;
-            case 2:
-                ra6Var.a0();
-                o8 o8Var = ra6Var.v1;
-                if (o8Var != null && o8Var.isShowing()) {
-                    ra6Var.v1.d(true);
-                    break;
-                }
-                break;
-            case 3:
-                ra6Var.h0();
-                break;
-            default:
-                ra6Var.y0(2);
-                if (!(ra6Var.w0 instanceof b4c)) {
-                    ra6Var.Z(true);
-                    break;
-                }
-                break;
-        }
+    public static q96[] values() {
+        return (q96[]) a.clone();
     }
 }

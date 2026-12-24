@@ -1,52 +1,61 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ld7 implements Runnable {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ cu6 e;
-    public final /* synthetic */ ep7 f;
-    public final /* synthetic */ pd7 h;
+public final class ld7 {
+    public SpannableStringBuilder a;
+    public int b;
+    public Drawable c;
+    public float d;
+    public final int e;
+    public final int f;
+    public int g = -1;
+    public int h = -1;
+    public float i = 4.66f;
 
-    public ld7(pd7 pd7Var, TLRPC.Chat chat, String str, long j, ArrayList arrayList, cu6 cu6Var, ep7 ep7Var) {
-        this.h = pd7Var;
-        this.a = chat;
-        this.b = str;
-        this.c = j;
-        this.d = arrayList;
-        this.e = cu6Var;
-        this.f = ep7Var;
+    public ld7(int i, int i2) {
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        pd7 pd7Var = this.h;
-        if (pd7Var.I != this) {
-            return;
+    public final CharSequence a(Context context, k0c k0cVar) {
+        SpannableStringBuilder spannableStringBuilder = this.a;
+        int i = this.f;
+        if (spannableStringBuilder != null && this.c != null && bm.p == this.d) {
+            if (this.b != p0c.u0(i, k0cVar)) {
+                Drawable drawable = this.c;
+                int u0 = p0c.u0(i, k0cVar);
+                this.b = u0;
+                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            }
+            return this.a;
         }
-        TLRPC.TL_channels_getParticipants tL_channels_getParticipants = new TLRPC.TL_channels_getParticipants();
-        tL_channels_getParticipants.channel = ep7.i1(this.a);
-        tL_channels_getParticipants.limit = 20;
-        tL_channels_getParticipants.offset = 0;
-        TLRPC.TL_channelParticipantsMentions tL_channelParticipantsMentions = new TLRPC.TL_channelParticipantsMentions();
-        int i = tL_channelParticipantsMentions.flags;
-        tL_channelParticipantsMentions.flags = i | 1;
-        tL_channelParticipantsMentions.q = this.b;
-        long j = this.c;
-        if (j != 0) {
-            tL_channelParticipantsMentions.flags = i | 3;
-            tL_channelParticipantsMentions.top_msg_id = (int) j;
+        if (context == null) {
+            return null;
         }
-        tL_channels_getParticipants.filter = tL_channelParticipantsMentions;
-        int i2 = pd7Var.m0 + 1;
-        pd7Var.m0 = i2;
-        pd7Var.n0 = ConnectionsManager.getInstance(pd7Var.f).sendRequest(tL_channels_getParticipants, new bw0((Object) this, i2, (Object) this.d, (Object) this.e, (Object) this.f, (byte) 8));
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("v ");
+        this.d = bm.p;
+        Drawable mutate = context.getResources().getDrawable(this.e).mutate();
+        this.c = mutate;
+        int u02 = p0c.u0(i, k0cVar);
+        this.b = u02;
+        mutate.setColorFilter(new PorterDuffColorFilter(u02, PorterDuff.Mode.SRC_IN));
+        int i2 = this.g;
+        int intrinsicWidth = i2 <= 0 ? this.c.getIntrinsicWidth() : bm.M(i2);
+        int i3 = this.h;
+        int intrinsicHeight = i3 <= 0 ? this.c.getIntrinsicHeight() : bm.M(i3);
+        int M = bm.M(this.i);
+        this.c.setBounds(0, M, intrinsicWidth, intrinsicHeight + M);
+        spannableStringBuilder2.setSpan(new ImageSpan(this.c, 2), 0, 1, 33);
+        spannableStringBuilder2.setSpan(new gi3(bm.M(2.0f)), 1, 2, 33);
+        this.a = spannableStringBuilder2;
+        return spannableStringBuilder2;
     }
 }

@@ -1,40 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
+import android.text.TextUtils;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class cmc extends bn9 {
-    public final /* synthetic */ rmc j3;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class cmc {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final int d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cmc(rmc rmcVar, Context context) {
-        super(context, null);
-        this.j3 = rmcVar;
-    }
-
-    @Override // bn9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            rmc rmcVar = this.j3;
-            if (y < rmcVar.B0(true) - getTop()) {
-                rmcVar.dismiss();
-                return true;
-            }
+    public cmc(String str) {
+        this.a = str;
+        JSONObject jSONObject = new JSONObject(str);
+        this.b = jSONObject.optString("productId");
+        String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
+        this.c = optString;
+        this.d = jSONObject.has("statusCode") ? jSONObject.optInt("statusCode") : 0;
+        if (TextUtils.isEmpty(optString)) {
+            vi6.i("Product type cannot be empty.");
+            throw null;
         }
-        return super.dispatchTouchEvent(motionEvent);
+        jSONObject.optString("serializedDocid");
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        return true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof cmc) {
+            return TextUtils.equals(this.a, ((cmc) obj).a);
+        }
+        return false;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
+        sb.append(this.b);
+        sb.append("', productType='");
+        sb.append(this.c);
+        sb.append("', statusCode=");
+        return nu9.l(sb, this.d, "}");
     }
 }

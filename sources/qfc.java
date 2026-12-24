@@ -1,34 +1,36 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.io.File;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class qfc extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ufc b;
+public final class qfc implements tw7 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ xw7 b;
+    public final /* synthetic */ fc7 c;
 
-    public /* synthetic */ qfc(ufc ufcVar, byte b) {
-        this.a = b;
-        this.b = ufcVar;
+    public qfc(String str, xw7 xw7Var, fc7 fc7Var, rd2 rd2Var) {
+        this.a = str;
+        this.b = xw7Var;
+        this.c = fc7Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ufc ufcVar = this.b;
-        switch (b) {
-            case 0:
-                ufcVar.w = 0;
-                ufcVar.n.setVisibility(8);
-                break;
-            case 1:
-                ufcVar.w = 0;
-                break;
-            default:
-                ufcVar.J.setVisibility(8);
-                break;
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.a.equals(objArr[0])) {
+            xw7 xw7Var = this.b;
+            int i3 = xw7.a2;
+            xw7Var.n(this, i3);
+            xw7Var.n(this, xw7.b2);
+            fc7 fc7Var = this.c;
+            if (i == i3 && objArr.length > 1) {
+                Object obj = objArr[1];
+                if (obj instanceof File) {
+                    tfc.D(fc7Var, ((File) obj).getAbsolutePath());
+                    return;
+                }
+            }
+            tfc.r(fc7Var);
         }
     }
 }

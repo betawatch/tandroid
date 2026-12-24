@@ -1,21 +1,21 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
-import j$.util.Objects;
+import android.util.Base64;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class e7e extends ClassLoader {
-    @Override // java.lang.ClassLoader
-    public final Class loadClass(String str, boolean z) {
-        if (!Objects.equals(str, "com.google.android.gms.iid.MessengerCompat")) {
-            return super.loadClass(str, z);
+public abstract class e7e {
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
         }
-        if (!Log.isLoggable("CloudMessengerCompat", 3) && (Build.VERSION.SDK_INT != 23 || !Log.isLoggable("CloudMessengerCompat", 3))) {
-            return ide.class;
+        return Base64.decode(str, 11);
+    }
+
+    public static String b(byte[] bArr) {
+        if (bArr == null) {
+            return null;
         }
-        Log.d("CloudMessengerCompat", "Using renamed FirebaseIidMessengerCompat class");
-        return ide.class;
+        return Base64.encodeToString(bArr, 11);
     }
 }

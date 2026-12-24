@@ -1,28 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.lang.ref.WeakReference;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class f72 extends vg6 {
-    public final /* synthetic */ f52 r;
+public final class f72 implements vy4 {
+    public final WeakReference a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f72(f52 f52Var, Context context) {
-        super(context);
-        this.r = f52Var;
+    public f72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
+        this.a = new WeakReference(chatAttachAlertPhotoLayout);
     }
 
-    @Override // vg6
-    public final int k(int i, View view) {
-        int k = super.k(i, view);
-        k72 k72Var = (k72) this.r.V;
-        return k - (k72Var.j0.getPaddingTop() - (k72Var.L0 - k72Var.K0));
-    }
-
-    @Override // vg6
-    public final int m(int i) {
-        return super.m(i) << 2;
+    @Override // vy4
+    public final void a(sy4 sy4Var, int[] iArr) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.a.get();
+        if (chatAttachAlertPhotoLayout == null) {
+            wy4.a().c(this);
+            return;
+        }
+        boolean z = ChatAttachAlertPhotoLayout.Q1;
+        if (chatAttachAlertPhotoLayout.S != null) {
+            if (sy4Var == chatAttachAlertPhotoLayout.o1 && chatAttachAlertPhotoLayout.p1 == null) {
+                return;
+            }
+            chatAttachAlertPhotoLayout.p1 = sy4Var;
+            bm.r(chatAttachAlertPhotoLayout.q1);
+            chatAttachAlertPhotoLayout.h0();
+        }
     }
 }

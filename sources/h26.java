@@ -1,78 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.ui.Components.s;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class h26 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    private final Path d;
-    private final Path e;
-    public final /* synthetic */ s f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class h26 extends t26 {
+    public final boolean d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h26(s sVar, Context context) {
-        super(context);
-        this.f = sVar;
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new Path();
-        this.e = new Path();
+    public h26() {
+        super(true);
+        boolean z = true;
+        y(null);
+        Unsafe unsafe = cy.a;
+        long j = t26.a;
+        hj2 hj2Var = (hj2) unsafe.getObjectVolatile(this, j);
+        ij2 ij2Var = hj2Var instanceof ij2 ? (ij2) hj2Var : null;
+        if (ij2Var != null) {
+            t26 j2 = ij2Var.j();
+            while (!j2.s()) {
+                hj2 hj2Var2 = (hj2) cy.a.getObjectVolatile(j2, j);
+                ij2 ij2Var2 = hj2Var2 instanceof ij2 ? (ij2) hj2Var2 : null;
+                if (ij2Var2 != null) {
+                    j2 = ij2Var2.j();
+                }
+            }
+            this.d = z;
+        }
+        z = false;
+        this.d = z;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        s sVar = this.f;
-        int[] iArr = sVar.t2;
-        fs4 fs4Var = sVar.M;
-        if (sVar.C2 > 0.001f) {
-            fs4Var.getLocationInWindow(iArr);
-            int i = iArr[0];
-            int i2 = iArr[1];
-            getLocationInWindow(iArr);
-            float width = (fs4Var.getWidth() / 2.0f) + (i - iArr[0]);
-            float height = (fs4Var.getHeight() + (i2 - iArr[1])) - cm.M(3.0f);
-            float M = cm.M(44.0f);
-            float M2 = ((cm.M(160.0f) - M) * sVar.C2) + M;
-            float f = M / 2.0f;
-            RectF rectF = this.c;
-            rectF.set(width - f, height - M2, width + f, height);
-            Paint paint = this.b;
-            paint.setColor(-218959120);
-            paint.setShadowLayer(cm.M(8.0f), 0.0f, cm.M(2.0f), 687865856);
-            canvas.drawRoundRect(rectF, f, f, paint);
-            this.d.rewind();
-            Path path = this.d;
-            Path.Direction direction = Path.Direction.CW;
-            path.addRoundRect(rectF, f, f, direction);
-            this.e.rewind();
-            this.e.addRect(rectF.left - 1.0f, rectF.bottom - (rectF.height() * sVar.B2), rectF.right + 1.0f, rectF.bottom + 1.0f, direction);
-            this.d.op(this.e, Path.Op.INTERSECT);
-            LinearGradient linearGradient = new LinearGradient(0.0f, rectF.top, 0.0f, rectF.bottom, -167772169, -167775545, Shader.TileMode.CLAMP);
-            Paint paint2 = this.a;
-            paint2.setShader(linearGradient);
-            canvas.drawPath(this.d, paint2);
-            Drawable drawable = fs4Var.getDrawable();
-            if (drawable != null) {
-                int intrinsicWidth = drawable.getIntrinsicWidth();
-                int intrinsicHeight = drawable.getIntrinsicHeight();
-                canvas.save();
-                le9.n(intrinsicHeight, 2.0f, height - f, width - (intrinsicWidth / 2.0f), canvas);
-                drawable.draw(canvas);
-                canvas.restore();
-            }
-        }
+    @Override // t26
+    public final boolean s() {
+        return this.d;
+    }
+
+    @Override // t26
+    public final boolean t() {
+        return true;
     }
 }

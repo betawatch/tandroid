@@ -1,56 +1,178 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PointF;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.vision.face.internal.client.FaceParcel;
+import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class pud extends fi0 {
-    public final /* synthetic */ byte q;
+public final class pud extends l37 {
+    public final /* synthetic */ byte r = 1;
+    public final c4 s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pud(esd esdVar, byte b) {
-        super(j60.a, esdVar);
-        this.q = b;
+    public pud(Context context, whe wheVar) {
+        super(context, "FaceNativeHandle", "face");
+        this.s = wheVar;
+        m();
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, gi0
-    public final /* bridge */ /* synthetic */ void a(eu9 eu9Var) {
-        a(eu9Var);
-    }
-
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ eu9 d(Status status) {
-        byte b = this.q;
-        return status;
-    }
-
-    @Override // fi0
-    public final void n(oa5 oa5Var) {
-        switch (this.q) {
+    @Override // l37
+    public final Object i(xv3 xv3Var, Context context) {
+        IInterface dbfVar;
+        lqf lqfVar;
+        byte b = this.r;
+        c4 c4Var = this.s;
+        Object obj = null;
+        switch (b) {
             case 0:
-                jud judVar = (jud) oa5Var;
-                tud tudVar = (tud) judVar.k();
-                mud mudVar = new mud(this, (byte) 0);
-                GoogleSignInOptions googleSignInOptions = judVar.F;
-                Parcel e = tudVar.e();
-                int i = gud.a;
-                e.writeStrongBinder(mudVar);
-                gud.c(e, googleSignInOptions);
-                tudVar.f(e, v18.m1);
+                if (xv3.a(context, "com.google.android.gms.vision.dynamite.face") > xv3.d(context, "com.google.android.gms.vision.dynamite", false)) {
+                    IBinder b2 = xv3Var.b("com.google.android.gms.vision.face.NativeFaceDetectorV2Creator");
+                    int i = nff.a;
+                    if (b2 != null) {
+                        IInterface queryLocalInterface = b2.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
+                        dbfVar = queryLocalInterface instanceof u0f ? (u0f) queryLocalInterface : new dbf(b2, "com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator", (byte) 11);
+                    }
+                    dbfVar = null;
+                } else {
+                    IBinder b3 = xv3Var.b("com.google.android.gms.vision.face.ChimeraNativeFaceDetectorCreator");
+                    int i2 = nff.a;
+                    if (b3 != null) {
+                        IInterface queryLocalInterface2 = b3.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
+                        dbfVar = queryLocalInterface2 instanceof u0f ? (u0f) queryLocalInterface2 : new dbf(b3, "com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator", (byte) 11);
+                    }
+                    dbfVar = null;
+                }
+                if (dbfVar != null) {
+                    o08 o08Var = new o08(context);
+                    whe wheVar = (whe) c4Var;
+                    raf.h(wheVar);
+                    dbf dbfVar2 = (dbf) dbfVar;
+                    Parcel a = dbfVar2.a();
+                    int i3 = i6e.a;
+                    a.writeStrongBinder(o08Var);
+                    i6e.a(a, wheVar);
+                    Parcel S = dbfVar2.S(a, 1);
+                    IBinder readStrongBinder = S.readStrongBinder();
+                    if (readStrongBinder != null) {
+                        IInterface queryLocalInterface3 = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetector");
+                        obj = queryLocalInterface3 instanceof w5f ? (w5f) queryLocalInterface3 : new w5f(readStrongBinder, "com.google.android.gms.vision.face.internal.client.INativeFaceDetector", (byte) 11);
+                    }
+                    S.recycle();
+                    break;
+                }
                 break;
             default:
-                jud judVar2 = (jud) oa5Var;
-                tud tudVar2 = (tud) judVar2.k();
-                mud mudVar2 = new mud(this, (byte) 1);
-                GoogleSignInOptions googleSignInOptions2 = judVar2.F;
-                Parcel e2 = tudVar2.e();
-                int i2 = gud.a;
-                e2.writeStrongBinder(mudVar2);
-                gud.c(e2, googleSignInOptions2);
-                tudVar2.f(e2, v18.n1);
+                IBinder b4 = xv3Var.b("com.google.android.gms.vision.barcode.ChimeraNativeBarcodeDetectorCreator");
+                if (b4 == null) {
+                    lqfVar = null;
+                } else {
+                    IInterface queryLocalInterface4 = b4.queryLocalInterface("com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator");
+                    lqfVar = queryLocalInterface4 instanceof lqf ? (lqf) queryLocalInterface4 : new lqf(b4, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator", (byte) 11);
+                }
+                if (lqfVar != null) {
+                    o08 o08Var2 = new o08(context);
+                    bbf bbfVar = (bbf) c4Var;
+                    raf.h(bbfVar);
+                    Parcel a2 = lqfVar.a();
+                    int i4 = i6e.a;
+                    a2.writeStrongBinder(o08Var2);
+                    i6e.a(a2, bbfVar);
+                    Parcel S2 = lqfVar.S(a2, 1);
+                    IBinder readStrongBinder2 = S2.readStrongBinder();
+                    if (readStrongBinder2 != null) {
+                        IInterface queryLocalInterface5 = readStrongBinder2.queryLocalInterface("com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector");
+                        obj = queryLocalInterface5 instanceof bof ? (bof) queryLocalInterface5 : new bof(readStrongBinder2, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector", (byte) 11);
+                    }
+                    S2.recycle();
+                    break;
+                }
                 break;
         }
+        return obj;
+    }
+
+    @Override // l37
+    public final void j() {
+        switch (this.r) {
+            case 0:
+                w5f w5fVar = (w5f) m();
+                raf.h(w5fVar);
+                w5fVar.U(w5fVar.a());
+                break;
+            default:
+                if (k()) {
+                    bof bofVar = (bof) m();
+                    raf.h(bofVar);
+                    bofVar.U(bofVar.a());
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final db4[] n(ByteBuffer byteBuffer, xvf xvfVar) {
+        d66[] d66VarArr;
+        gxf[] gxfVarArr;
+        if (!k()) {
+            return new db4[0];
+        }
+        try {
+            o08 o08Var = new o08(byteBuffer);
+            w5f w5fVar = (w5f) m();
+            raf.h(w5fVar);
+            Parcel a = w5fVar.a();
+            int i = i6e.a;
+            a.writeStrongBinder(o08Var);
+            i6e.a(a, xvfVar);
+            Parcel S = w5fVar.S(a, 1);
+            FaceParcel[] faceParcelArr = (FaceParcel[]) S.createTypedArray(FaceParcel.CREATOR);
+            S.recycle();
+            db4[] db4VarArr = new db4[faceParcelArr.length];
+            for (int i2 = 0; i2 < faceParcelArr.length; i2++) {
+                FaceParcel faceParcel = faceParcelArr[i2];
+                int i3 = faceParcel.b;
+                new PointF(faceParcel.c, faceParcel.d);
+                LandmarkParcel[] landmarkParcelArr = faceParcel.s;
+                if (landmarkParcelArr == null) {
+                    d66VarArr = new d66[0];
+                } else {
+                    d66[] d66VarArr2 = new d66[landmarkParcelArr.length];
+                    for (int i4 = 0; i4 < landmarkParcelArr.length; i4++) {
+                        LandmarkParcel landmarkParcel = landmarkParcelArr[i4];
+                        d66VarArr2[i4] = new d66(new PointF(landmarkParcel.b, landmarkParcel.c), landmarkParcel.d);
+                    }
+                    d66VarArr = d66VarArr2;
+                }
+                znd[] zndVarArr = faceParcel.E;
+                if (zndVarArr == null) {
+                    gxfVarArr = new gxf[0];
+                } else {
+                    gxf[] gxfVarArr2 = new gxf[zndVarArr.length];
+                    for (int i5 = 0; i5 < zndVarArr.length; i5++) {
+                        PointF[] pointFArr = zndVarArr[i5].a;
+                        gxfVarArr2[i5] = new gxf((byte) 15);
+                    }
+                    gxfVarArr = gxfVarArr2;
+                }
+                db4VarArr[i2] = new db4(i3, d66VarArr, gxfVarArr);
+            }
+            return db4VarArr;
+        } catch (RemoteException e) {
+            Log.e("FaceNativeHandle", "Could not call native face detector", e);
+            return new db4[0];
+        }
+    }
+
+    public pud(Context context, bbf bbfVar) {
+        super(context, "BarcodeNativeHandle", "barcode");
+        this.s = bbfVar;
+        m();
     }
 }

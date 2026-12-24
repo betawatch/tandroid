@@ -1,30 +1,77 @@
 package org.telegram.ui.Components;
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class g0 extends EditTextBoldCursor {
-    public final /* synthetic */ i0 Q1;
+public final class g0 implements TextWatcher {
+    public final /* synthetic */ h0 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g0(i0 i0Var, Context context) {
-        super(context);
-        this.Q1 = i0Var;
+    public g0(h0 h0Var) {
+        this.a = h0Var;
     }
 
-    @Override // pz3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        MotionEvent obtain = MotionEvent.obtain(motionEvent);
-        float rawX = obtain.getRawX();
-        float rawY = obtain.getRawY();
-        ThemeEditorView.EditorAlert editorAlert = this.Q1.c;
-        int i = ThemeEditorView.EditorAlert.F1;
-        obtain.setLocation(rawX, rawY - editorAlert.b.getTranslationY());
-        editorAlert.l1.dispatchTouchEvent(obtain);
-        obtain.recycle();
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z = this.a.b.length() > 0;
+        if (z != (this.a.a.getAlpha() != 0.0f)) {
+            this.a.a.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).scaleX(z ? 1.0f : 0.1f).scaleY(z ? 1.0f : 0.1f).start();
+        }
+        String obj = this.a.b.getText().toString();
+        int length = obj.length();
+        ThemeEditorView.EditorAlert editorAlert = this.a.c;
+        if (length != 0) {
+            a64 a64Var = editorAlert.k1;
+            if (a64Var != null) {
+                a64Var.setText(wi6.M0(2131747764, null));
+            }
+        } else {
+            gi9 adapter = editorAlert.i1.getAdapter();
+            ThemeEditorView.EditorAlert editorAlert2 = this.a.c;
+            if (adapter != editorAlert2.n1) {
+                int z0 = editorAlert2.z0();
+                this.a.c.k1.setText(wi6.M0(2131747827, null));
+                this.a.c.k1.c();
+                ThemeEditorView.EditorAlert editorAlert3 = this.a.c;
+                editorAlert3.i1.setAdapter(editorAlert3.n1);
+                this.a.c.n1.f();
+                if (z0 > 0) {
+                    this.a.c.m1.g1(0, -z0);
+                }
+            }
+        }
+        d0 d0Var = this.a.c.o1;
+        if (d0Var == null || obj.equals(d0Var.n)) {
+            return;
+        }
+        d0Var.n = obj;
+        if (d0Var.h != null) {
+            Utilities.g.a(d0Var.h);
+            d0Var.h = null;
+        }
+        if (obj.length() != 0) {
+            int i = d0Var.d + 1;
+            d0Var.d = i;
+            d0Var.h = new b29(d0Var, obj, i, (byte) 27);
+            Utilities.g.c(d0Var.h, 300L);
+            return;
+        }
+        d0Var.e.clear();
+        ThemeEditorView.EditorAlert editorAlert4 = d0Var.r;
+        int i2 = ThemeEditorView.EditorAlert.C1;
+        editorAlert4.v1 = editorAlert4.z0();
+        d0Var.d = -1;
+        d0Var.f();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,41 +1,68 @@
 // default package
 
-import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class tc1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraView.CameraGLThread b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class tc1 extends jm0 {
+    public final /* synthetic */ byte s;
 
-    public /* synthetic */ tc1(CameraView.CameraGLThread cameraGLThread, byte b) {
-        this.a = b;
-        this.b = cameraGLThread;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tc1(int i, k0c k0cVar) {
+        super(i, k0cVar);
+        this.s = (byte) 2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CameraView.CameraGLThread cameraGLThread = this.b;
-        switch (b) {
-            case 0:
-                cameraGLThread.lambda$onDraw$4();
-                break;
-            case 1:
-                cameraGLThread.lambda$onDraw$5();
-                break;
+    @Override // jm0, im0
+    public final int P0() {
+        switch (this.s) {
             case 2:
-                cameraGLThread.lambda$new$0();
-                break;
-            case 3:
-                cameraGLThread.lambda$new$1();
-                break;
-            case 4:
-                cameraGLThread.lambda$new$2();
-                break;
+                if (c()) {
+                    return 301989887;
+                }
+                return TLObject.FLAG_29;
             default:
-                cameraGLThread.lambda$new$3();
-                break;
+                return super.P0();
         }
+    }
+
+    @Override // jm0, im0
+    public final int P1() {
+        switch (this.s) {
+            case 2:
+                if (c()) {
+                    return 83886079;
+                }
+                return TLObject.FLAG_29;
+            default:
+                return super.P1();
+        }
+    }
+
+    @Override // jm0
+    public final boolean c() {
+        switch (this.s) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return super.c();
+        }
+    }
+
+    @Override // jm0, im0
+    public final int r0() {
+        switch (this.s) {
+            case 2:
+                return c() ? 117440511 : 285212672;
+            default:
+                return super.r0();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tc1(k0c k0cVar, int i, float f, byte b) {
+        super(f, i, k0cVar);
+        this.s = b;
     }
 }

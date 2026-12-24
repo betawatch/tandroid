@@ -1,87 +1,80 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class vlf {
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final long a(String str, long j, long j2, long j3) {
-        String str2;
-        Long l;
-        boolean z;
-        int i = lzb.a;
-        try {
-            str2 = System.getProperty(str);
-        } catch (SecurityException unused) {
-            str2 = null;
+public final class vlf extends xmc implements ListIterator {
+    public final int b;
+    public int c;
+    public final hqf d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vlf(hqf hqfVar, int i) {
+        super((byte) 3);
+        int size = hqfVar.size();
+        if (i < 0 || i > size) {
+            xu3.e(zkf.c(i, size, "index"));
+            throw null;
         }
-        if (str2 == null) {
-            return j;
-        }
-        str2.getClass();
-        int length = str2.length();
-        if (length != 0) {
-            int i2 = 0;
-            char charAt = str2.charAt(0);
-            long j4 = -9223372036854775807L;
-            if (j36.b(charAt, 48) < 0) {
-                z = true;
-                if (length != 1) {
-                    if (charAt == '+') {
-                        z = false;
-                        i2 = 1;
-                    } else if (charAt == '-') {
-                        j4 = Long.MIN_VALUE;
-                        i2 = 1;
-                    }
-                }
-            } else {
-                z = false;
-            }
-            long j5 = 0;
-            long j6 = -256204778801521550L;
-            while (i2 < length) {
-                int digit = Character.digit((int) str2.charAt(i2), 10);
-                if (digit >= 0) {
-                    if (j5 < j6) {
-                        if (j6 == -256204778801521550L) {
-                            j6 = j4 / 10;
-                            if (j5 < j6) {
-                            }
-                        }
-                    }
-                    long j7 = j5 * 10;
-                    int i3 = length;
-                    int i4 = i2;
-                    long j8 = digit;
-                    if (j7 >= j4 + j8) {
-                        j5 = j7 - j8;
-                        i2 = i4 + 1;
-                        length = i3;
-                    }
-                }
-            }
-            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
-            if (l != null) {
-                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
-            }
-            long longValue = l.longValue();
-            if (j2 <= longValue && longValue <= j3) {
-                return longValue;
-            }
-            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
-        }
-        l = null;
-        if (l != null) {
-        }
+        this.b = size;
+        this.c = i;
+        this.d = hqfVar;
     }
 
-    public static int b(int i, int i2, String str) {
-        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ad5.n();
+            return null;
+        }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ad5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

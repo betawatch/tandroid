@@ -1,14 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class iy4 extends RuntimeException {
-    public final ax4 a;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.RandomAccess;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iy4(ax4 ax4Var, String str) {
-        super(str);
-        ax4Var.getClass();
-        this.a = ax4Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class iy4 extends AbstractList implements List, RandomAccess {
+    public final Object[] a;
+    public final sx4[] b;
+    public final en4 c;
+
+    public iy4(List list, sx4[] sx4VarArr, en4 en4Var) {
+        this.a = list.toArray();
+        this.b = sx4VarArr;
+        this.c = en4Var;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        Object[] objArr = this.a;
+        if (i < objArr.length) {
+            return objArr[i];
+        }
+        return this.c.I(this.b[i - objArr.length]);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        int binarySearch;
+        int i = 0;
+        while (true) {
+            Object[] objArr = this.a;
+            if (i >= objArr.length) {
+                if (!(obj instanceof xv6)) {
+                    return -1;
+                }
+                sx4 L = this.c.L((xv6) obj);
+                sx4[] sx4VarArr = this.b;
+                if (L != null && (binarySearch = Arrays.binarySearch(sx4VarArr, L, sx4.k)) >= 0 && sx4VarArr[binarySearch] == L) {
+                    return objArr.length + binarySearch;
+                }
+                if (L == null) {
+                    return -1;
+                }
+                for (int i2 = 0; i2 < sx4VarArr.length; i2++) {
+                    if (sx4VarArr[i2].a == L.a) {
+                        return objArr.length + i2;
+                    }
+                }
+                return -1;
+            }
+            if (objArr[i] == obj) {
+                return i;
+            }
+            i++;
+        }
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int lastIndexOf(Object obj) {
+        return indexOf(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.length + this.b.length;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
+        sb.append(this.a.length);
+        sb.append(" + ");
+        return nu9.l(sb, this.b.length, "]");
     }
 }

@@ -1,25 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class e56 extends d76 {
-    public static final /* synthetic */ long f = ey.a.objectFieldOffset(e56.class.getDeclaredField("_invoked$volatile"));
-    private volatile /* synthetic */ int _invoked$volatile = 0;
-    public final xz4 e;
+import android.view.KeyEvent;
+import org.telegram.tgnet.TLRPC;
 
-    public e56(xz4 xz4Var) {
-        this.e = xz4Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e56 implements m8, ypc {
+    public final /* synthetic */ y56 a;
+
+    public /* synthetic */ e56(y56 y56Var) {
+        this.a = y56Var;
     }
 
-    @Override // d76
-    public final boolean k() {
-        return true;
+    @Override // ypc
+    public final void g(Object obj, TLRPC.Document document, Boolean bool) {
+        o56 Y = this.a.Y(obj, document, true);
+        if (bool.booleanValue()) {
+            Y.setScale(1.5f);
+        }
     }
 
-    @Override // d76
-    public final void l(Throwable th) {
-        if (ey.a.compareAndSwapInt(this, f, 0, 1)) {
-            this.e.invoke(th);
+    @Override // m8
+    public final void m(KeyEvent keyEvent) {
+        y56 y56Var;
+        o8 o8Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (y56Var = this.a).t1) != null && o8Var.isShowing()) {
+            y56Var.t1.d(true);
         }
     }
 }

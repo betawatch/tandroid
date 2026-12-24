@@ -1,50 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class fh2 extends hk9 {
-    public float q1;
-    public long r1;
+public final class fh2 implements ResultCallback {
+    public final /* synthetic */ w1c a;
+    public final /* synthetic */ km1 b;
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        long min = Math.min(16L, System.currentTimeMillis() - this.r1);
-        this.r1 = System.currentTimeMillis();
-        RectF rectF = cm.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        canvas.saveLayerAlpha(rectF, (int) (this.q1 * 255.0f), 31);
-        super.draw(canvas);
-        canvas.restore();
-        if (!isEnabled()) {
-            float f = this.q1;
-            if (f != 0.0f) {
-                this.q1 = fr1.v(min, 150.0f, f, 0.0f);
-                invalidate();
-                if (this.q1 == 0.0f) {
-                    setVisibility(8);
-                    return;
-                }
-                return;
-            }
-        }
-        if (isEnabled()) {
-            float f2 = this.q1;
-            if (f2 != 1.0f) {
-                this.q1 = ny6.A(min, 150.0f, f2, 1.0f);
-                invalidate();
-            }
-        }
+    public fh2(w1c w1cVar, km1 km1Var) {
+        this.a = w1cVar;
+        this.b = km1Var;
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        super.setVisibility(i);
-        if (i != 8 || this.q1 == 0.0f) {
-            return;
-        }
-        this.q1 = 0.0f;
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onComplete(Object obj) {
+        km1 km1Var;
+        e24 e24Var;
+        Iterator it = ((List) obj).iterator();
+        do {
+            boolean hasNext = it.hasNext();
+            km1Var = this.b;
+            if (!hasNext) {
+                km1Var.onComplete(null);
+                return;
+            }
+            e24Var = (e24) it.next();
+        } while (!this.a.equals(e24Var.c));
+        e24Var.k();
+        km1Var.onComplete(e24Var);
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(TLRPC.TL_error tL_error) {
+        this.b.onComplete(null);
+    }
+
+    @Override // org.telegram.tgnet.ResultCallback
+    public final void onError(Throwable th) {
     }
 }

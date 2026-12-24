@@ -1,71 +1,100 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.messenger.beta.R;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nc2 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xc2 b;
+public final class nc2 extends ai9 {
+    public final Context c;
+    public ArrayList d = new ArrayList();
+    public ArrayList e = new ArrayList();
+    public mc2 f;
+    public final /* synthetic */ oc2 h;
 
-    public /* synthetic */ nc2(xc2 xc2Var, byte b) {
-        this.a = b;
-        this.b = xc2Var;
+    public nc2(oc2 oc2Var, Context context) {
+        this.h = oc2Var;
+        this.c = context;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        xc2 xc2Var = this.b;
-        switch (b) {
-            case 0:
-                TLRPC.Chat currentChannel = ((nb) view.getParent()).getCurrentChannel();
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xc2Var.getParentActivity());
-                String M0 = on6.M0(R.string.AppName, null);
-                ee eeVar = alertDialog$Builder.a;
-                eeVar.V = M0;
-                byte b2 = 2;
-                if (xc2Var.e0) {
-                    eeVar.X = cm.V2(on6.a0("RevokeLinkAlertChannel", null, 2131745624, xc2Var.getMessagesController().S2 + "/" + dg2.K(currentChannel, false), currentChannel.title));
-                } else {
-                    eeVar.X = cm.V2(on6.a0("RevokeLinkAlert", null, 2131745625, xc2Var.getMessagesController().S2 + "/" + dg2.K(currentChannel, false), currentChannel.title));
-                }
-                alertDialog$Builder.g(on6.M0(2131752564, null), null);
-                alertDialog$Builder.j(on6.M0(2131745627, null), new oa2(xc2Var, currentChannel, b2));
-                xc2Var.showDialog(eeVar);
-                break;
-            case 1:
-                if (!xc2Var.Z) {
-                    xc2Var.Z = true;
-                    xc2Var.o0();
-                    break;
-                }
-                break;
-            case 2:
-                if (xc2Var.Z) {
-                    if (!xc2Var.g0) {
-                        xc2Var.m0();
-                        break;
-                    } else {
-                        xc2Var.Z = false;
-                        xc2Var.o0();
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                fw6 fw6Var = new fw6(xc2Var.d0, 0, 0L);
-                fw6Var.t0(xc2Var.c0, xc2Var.p0);
-                xc2Var.presentFragment(fw6Var);
-                break;
-            default:
-                boolean z = !xc2Var.f0;
-                xc2Var.f0 = z;
-                ((f3c) view).setChecked(z);
-                break;
+    @Override // gi9
+    public final void A(cj9 cj9Var) {
+        View view = cj9Var.a;
+        if (view instanceof xq6) {
+            ((xq6) view).a();
         }
+    }
+
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return cj9Var.f != 1;
+    }
+
+    public final void E(ArrayList arrayList, ArrayList arrayList2) {
+        oc2 oc2Var = this.h;
+        if (oc2Var.O) {
+            this.d = arrayList;
+            this.e = arrayList2;
+            if (oc2Var.b.getAdapter() == oc2Var.e) {
+                oc2Var.d.c();
+            }
+            super.f();
+        }
+    }
+
+    public final void F(String str) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        if (TextUtils.isEmpty(str)) {
+            this.d.clear();
+            this.e.clear();
+            super.f();
+        } else {
+            wr3 wr3Var = Utilities.g;
+            mc2 mc2Var = new mc2(this, str, (byte) 0);
+            this.f = mc2Var;
+            wr3Var.c(mc2Var, 300L);
+        }
+    }
+
+    @Override // gi9
+    public final int b() {
+        return this.d.size();
+    }
+
+    @Override // gi9
+    public final int d(int i) {
+        return 0;
+    }
+
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        TLRPC.Chat chat = (TLRPC.Chat) this.d.get(i);
+        String K = bf2.K(chat, false);
+        CharSequence charSequence = (CharSequence) this.e.get(i);
+        CharSequence charSequence2 = null;
+        if (charSequence != null && !TextUtils.isEmpty(K)) {
+            if (charSequence.toString().startsWith("@" + K)) {
+                charSequence2 = charSequence;
+                charSequence = null;
+            }
+        }
+        xq6 xq6Var = (xq6) cj9Var.a;
+        xq6Var.setTag(Integer.valueOf(i));
+        xq6Var.c(chat, charSequence, charSequence2, false);
+    }
+
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        xq6 xq6Var = new xq6(6, 2, null, this.c, false);
+        r1c.h(p0c.X5, null, xq6Var);
+        return new lh9(xq6Var);
     }
 }

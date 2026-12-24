@@ -1,42 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class xzf extends v4g {
-    private static final xzf zzb;
-    private int zzd;
-    private hwf zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
-    private int zzi;
-    private long zzj;
-    private d5g zzk = r6g.d;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        xzf xzfVar = new xzf();
-        zzb = xzfVar;
-        v4g.e(xzf.class, xzfVar);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class xzf extends vvf {
+    public final transient kqd h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public xzf(kqd kqdVar, Object[] objArr) {
+        super((byte) 2);
+        this.h = kqdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    @Override // v4g
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // dsd
+    public final int c(Object[] objArr) {
+        hqf hqfVar = this.f;
+        if (hqfVar == null) {
+            hqfVar = new lzf(this);
+            this.f = hqfVar;
         }
-        if (i2 == 2) {
-            return new s6g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0001\u0000\u0001ဉ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005᠌\u0004\u0006ဂ\u0005\u0007\u001b", new Object[]{"zzd", "zze", "zzf", jsf.x, "zzg", ipf.x, "zzh", bt7.n, "zzi", en2.n, "zzj", "zzk", hwf.class});
+        return hqfVar.c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
         }
-        if (i2 == 3) {
-            return new xzf();
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        hqf hqfVar = this.f;
+        if (hqfVar == null) {
+            hqfVar = new lzf(this);
+            this.f = hqfVar;
         }
-        if (i2 == 4) {
-            return new vyf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return hqfVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

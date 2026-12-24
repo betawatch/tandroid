@@ -1,21 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class tve implements j58 {
-    public static final tve a = new tve();
-    public static final fi4 b = new fi4("imageFormat", y40.o(cyb.o(mae.class, new e9e(1))));
-    public static final fi4 c = new fi4("originalImageSize", y40.o(cyb.o(mae.class, new e9e(2))));
-    public static final fi4 d = new fi4("compressedImageSize", y40.o(cyb.o(mae.class, new e9e(3))));
-    public static final fi4 e = new fi4("isOdmlImage", y40.o(cyb.o(mae.class, new e9e(4))));
+public enum tve implements d7f {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6),
+    r(7),
+    s(8),
+    w(9),
+    x(10),
+    y(11),
+    E(12),
+    F(13);
 
-    @Override // g94
-    public final void a(Object obj, Object obj2) {
-        ugf ugfVar = (ugf) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, ugfVar.a);
-        k58Var.a(c, ugfVar.b);
-        k58Var.a(d, null);
-        k58Var.a(e, null);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    tve(int i) {
+        this.a = i;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + tve.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

@@ -1,72 +1,55 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class cp5 {
-    public static final byte[] e = {0, 0, 1};
-    public byte[] a;
-    public int b;
-    public int c;
-    public boolean d;
+public final class cp5 extends y1 {
+    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
+    public final Pattern b;
+    public final bp5 a = new bp5();
+    public boolean c = false;
+    public qd d = new qd((byte) 1);
 
-    public final void a(int i, int i2, byte[] bArr) {
-        if (this.d) {
-            int i3 = i2 - i;
-            byte[] bArr2 = this.a;
-            int length = bArr2.length;
-            int i4 = this.b + i3;
-            if (length < i4) {
-                bArr2 = Arrays.copyOf(bArr2, i4 << 1);
-                this.a = bArr2;
-            }
-            System.arraycopy(bArr, i, bArr2, this.b, i3);
-            this.b += i3;
-        }
+    public cp5(Pattern pattern) {
+        this.b = pattern;
     }
 
-    public final int b() {
-        int i;
-        int i2;
-        if (this.d || (i2 = (i = this.c) + 4) > this.b) {
-            this.d = true;
-            return 0;
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        qd qdVar = this.d;
+        StringBuilder sb = (StringBuilder) qdVar.c;
+        if (qdVar.b != 0) {
+            sb.append('\n');
         }
-        byte[] bArr = this.a;
-        int i3 = (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
-        this.c = i2;
-        return i3;
+        sb.append(charSequence);
+        qdVar.b++;
+        Pattern pattern = this.b;
+        if (pattern == null || !pattern.matcher(charSequence).find()) {
+            return;
+        }
+        this.c = true;
     }
 
-    public final String c() {
-        int i;
-        int i2;
-        int i3;
-        if (this.d || (i = this.c) >= (i2 = this.b)) {
-            this.d = true;
+    @Override // y1
+    public final void d() {
+        this.a.g = ((StringBuilder) this.d.c).toString();
+        this.d = null;
+    }
+
+    @Override // y1
+    public final ql0 e() {
+        return this.a;
+    }
+
+    @Override // y1
+    public final an2 h(ps3 ps3Var) {
+        if (this.c) {
             return null;
         }
-        byte[] bArr = this.a;
-        int i4 = bArr[i] & 255;
-        if (i4 != 254) {
-            i3 = 1;
-        } else {
-            if (i + 4 > i2) {
-                this.d = true;
-                return null;
-            }
-            i4 = (bArr[i + 1] & 255) | ((bArr[i + 2] & 255) << 8) | ((bArr[i + 3] & 255) << 16);
-            i3 = 4;
-        }
-        int i5 = (i3 + i4 + 3) & (-4);
-        if (i + i5 > i2) {
-            this.d = true;
+        if (ps3Var.h && this.b == null) {
             return null;
         }
-        String str = new String(bArr, i + i3, i4, StandardCharsets.UTF_8);
-        this.c += i5;
-        return str;
+        return an2.a(ps3Var.b);
     }
 }

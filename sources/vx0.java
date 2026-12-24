@@ -1,40 +1,34 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vx0 implements yvc {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vx0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ty0 b;
+    public final /* synthetic */ wx0 b;
 
-    public /* synthetic */ vx0(ty0 ty0Var, byte b) {
+    public /* synthetic */ vx0(wx0 wx0Var, byte b) {
         this.a = b;
-        this.b = ty0Var;
+        this.b = wx0Var;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ty0 ty0Var = this.b;
+        wx0 wx0Var = this.b;
         switch (b) {
             case 0:
-                Boolean bool = (Boolean) obj;
-                ly0 ly0Var = ty0Var.H;
-                if (ly0Var != null) {
-                    if (!bool.booleanValue()) {
-                        ly0Var.T = System.currentTimeMillis();
-                        ly0Var.v("secondary_button_pressed", null);
-                        break;
-                    } else {
-                        ly0Var.T = System.currentTimeMillis();
-                        ly0Var.v("main_button_pressed", null);
-                        break;
-                    }
+                by0 by0Var = wx0Var.d;
+                if (tLObject instanceof TLRPC.TL_updates) {
+                    pk7.u1(by0Var.I).b4((TLRPC.TL_updates) tLObject, false);
                 }
+                bm.g3(new ax0(by0Var, (byte) 16));
                 break;
             default:
-                cm.f3(new n40(ty0Var, (TLRPC.UserFull) obj, (byte) 22));
+                bm.g3(new tw0(wx0Var, tLObject, tL_error, (byte) 1));
                 break;
         }
     }

@@ -1,34 +1,56 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class b74 {
-    public final TLRPC.StickerSetCovered a;
-    public final TLRPC.TL_messages_stickerSet b;
-    public final TLRPC.StickerSet c;
-    public final ArrayList d;
-    public final TLRPC.Document e;
+public final class b74 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e74 b;
 
-    public b74(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, ArrayList arrayList) {
-        TLRPC.Document document = null;
-        this.a = null;
-        this.b = tL_messages_stickerSet;
-        this.c = tL_messages_stickerSet.set;
-        this.d = arrayList;
-        if (arrayList != null && !arrayList.isEmpty()) {
-            document = (TLRPC.Document) arrayList.get(0);
-        }
-        this.e = document;
+    public /* synthetic */ b74(e74 e74Var, byte b) {
+        this.a = b;
+        this.b = e74Var;
     }
 
-    public b74(TLRPC.StickerSetCovered stickerSetCovered, ArrayList arrayList) {
-        this.a = stickerSetCovered;
-        this.b = null;
-        this.c = stickerSetCovered.set;
-        this.d = arrayList;
-        this.e = arrayList.isEmpty() ? null : (TLRPC.Document) arrayList.get(0);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        e74 e74Var = this.b;
+        switch (b) {
+            case 0:
+                if (animator == e74Var.c0) {
+                    e74Var.c0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (animator == e74Var.d0) {
+                    e74Var.d0 = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (animator == e74Var.R) {
+                    e74Var.R = null;
+                    e74Var.Q = 0.0f;
+                    break;
+                }
+                break;
+            case 3:
+                if (animator == e74Var.S) {
+                    e74Var.S = null;
+                    break;
+                }
+                break;
+            default:
+                if (!e74Var.n0) {
+                    bm.F2(e74Var.J);
+                    e74Var.J = null;
+                    break;
+                }
+                break;
+        }
     }
 }

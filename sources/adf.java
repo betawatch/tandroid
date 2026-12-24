@@ -1,31 +1,19 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class adf extends oa5 {
-    @Override // di0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final class adf implements m08 {
+    public static final adf a = new adf();
+
+    static {
+        m0c.y(m0c.p(m1e.class, new gzd(1)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-        return queryLocalInterface instanceof kvf ? (kvf) queryLocalInterface : new kvf(iBinder);
-    }
-
-    @Override // di0
-    public final int i() {
-        return 11925000;
-    }
-
-    @Override // di0
-    public final String l() {
-        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
-    }
-
-    @Override // di0
-    public final String n() {
-        return "com.google.android.gms.clearcut.service.START";
+        throw null;
     }
 }

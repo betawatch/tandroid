@@ -1,184 +1,40 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class sjc {
+    public static sjc d;
+    public long a;
+    public long b;
+    public boolean c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class sjc extends qsc {
-    public final /* synthetic */ ekc A3;
-    public final re3 r3;
-    public final hn s3;
-    public final hn t3;
-    public final RectF u3;
-    public final Paint v3;
-    public final hn w3;
-    public Drawable x3;
-    public int y3;
-    public final Paint z3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sjc(ekc ekcVar, Activity activity, int i, rjc rjcVar, ljc ljcVar, ljc ljcVar2, f6c f6cVar) {
-        super(activity, i, 0, false, rjcVar, ljcVar, ljcVar2, f6cVar);
-        this.A3 = ekcVar;
-        this.r3 = new re3((byte) 12);
-        i83 i83Var = i83.h;
-        this.s3 = new hn(320L, this, i83Var);
-        this.t3 = new hn(320L, this, i83Var);
-        this.u3 = new RectF();
-        this.v3 = new Paint(1);
-        this.w3 = new hn(420L, this, i83Var);
-        this.z3 = new Paint(1);
-    }
-
-    @Override // bn9
-    public final Integer c1(int i) {
-        return 0;
-    }
-
-    @Override // qsc, bn9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        float f2;
-        float f3;
-        int i;
-        boolean z;
-        float d = this.s3.d(canScrollHorizontally(-1));
-        float d2 = this.t3.d(canScrollHorizontally(1));
-        int i2 = (d > 0.0f ? 1 : (d == 0.0f ? 0 : -1));
-        boolean z2 = i2 > 0 || d2 > 0.0f;
-        if (z2) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v18.d4, 31);
+    public final void a(double d2, double d3, long j) {
+        double d4 = (0.01720197f * ((j - 946728000000L) / 8.64E7f)) + 6.24006f;
+        double sin = (Math.sin(r3 * 3.0f) * 5.236000106378924E-6d) + (Math.sin(2.0f * r3) * 3.4906598739326E-4d) + (Math.sin(d4) * 0.03341960161924362d) + d4 + 1.796593063d + 3.141592653589793d;
+        double sin2 = (Math.sin(2.0d * sin) * (-0.0069d)) + (Math.sin(d4) * 0.0053d) + Math.round((r2 - 9.0E-4f) - r6) + 9.0E-4f + ((-d3) / 360.0d);
+        double asin = Math.asin(Math.sin(sin) * 0.3979486262630266d);
+        double d5 = d2 * 0.01745329238474369d;
+        double sin3 = ((-0.10452846616578243d) - (Math.sin(asin) * Math.sin(d5))) / (Math.cos(asin) * Math.cos(d5));
+        if (sin3 >= 1.0d) {
+            this.c = true;
+            this.a = -1L;
+            this.b = -1L;
         } else {
-            canvas2 = canvas;
-        }
-        float width = getWidth();
-        float f4 = 0.0f;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt instanceof zjc) {
-                zjc zjcVar = (zjc) childAt;
-                if (zjcVar.s) {
-                    if (width > zjcVar.getX()) {
-                        width = zjcVar.getX();
-                        RecyclerView.U(zjcVar);
-                    }
-                    if (f4 < zjcVar.getX() + zjcVar.getWidth()) {
-                        f4 = zjcVar.getX() + zjcVar.getWidth();
-                        RecyclerView.U(zjcVar);
-                    }
-                }
+            if (sin3 <= -1.0d) {
+                this.c = false;
+                this.a = -1L;
+                this.b = -1L;
+                return;
             }
-        }
-        f6c f6cVar = this.r2;
-        if (f4 > width) {
-            int p1 = j6c.p1(0.06f, j6c.u0(j6c.A6, f6cVar));
-            Paint paint = this.z3;
-            paint.setColor(p1);
-            RectF rectF = cm.P;
-            f2 = 14.0f;
-            f = 1.0f;
-            rectF.set(width + cm.M(1.0f), (getHeight() - cm.M(28.0f)) / 2.0f, f4 - cm.M(1.0f), (cm.M(28.0f) + getHeight()) / 2.0f);
-            canvas2.drawRoundRect(rectF, cm.M(14.0f), cm.M(14.0f), paint);
-            if (this.x3 == null) {
-                this.x3 = getContext().getResources().getDrawable(R.drawable.msg_limit_pin).mutate();
-            }
-            int u0 = j6c.u0(j6c.V8, f6cVar);
-            if (this.y3 != u0) {
-                Drawable drawable = this.x3;
-                this.y3 = u0;
-                drawable.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-            }
-            this.x3.setBounds((int) (cm.M(-17.0f) + f4), (int) (rectF.top + cm.M(10.0f)), (int) (f4 + cm.M(-7.0f)), (int) (rectF.top + cm.M(20.0f)));
-            this.x3.draw(canvas2);
-        } else {
-            f = 1.0f;
-            f2 = 14.0f;
-        }
-        super.dispatchDraw(canvas);
-        ekc ekcVar = this.A3;
-        long j = ekcVar.O;
-        long j2 = ekcVar.i0;
-        hn hnVar = this.w3;
-        if (j != j2) {
-            ekcVar.P = j;
-            hnVar.e(true, 0.0f);
-        }
-        ekcVar.O = ekcVar.i0;
-        zjc zjcVar2 = null;
-        zjc zjcVar3 = null;
-        int i4 = 0;
-        while (i4 < getChildCount()) {
-            View childAt2 = getChildAt(i4);
-            if (childAt2 instanceof zjc) {
-                zjc zjcVar4 = (zjc) childAt2;
-                if (!zjcVar4.y) {
-                    i = i2;
-                    if (zjcVar4.getTopicId() == ekcVar.i0) {
-                        zjcVar2 = zjcVar4;
-                    }
-                    z = z2;
-                    if (zjcVar4.getTopicId() == ekcVar.P) {
-                        zjcVar3 = zjcVar4;
-                    }
-                    i4++;
-                    i2 = i;
-                    z2 = z;
-                }
-            }
-            i = i2;
-            z = z2;
-            i4++;
-            i2 = i;
-            z2 = z;
-        }
-        int i5 = i2;
-        boolean z3 = z2;
-        if (zjcVar2 != null) {
-            float x = zjcVar2.getX() + cm.M(f);
-            float y = zjcVar2.getY() + cm.M(4.0f);
-            float x2 = (zjcVar2.getX() + zjcVar2.getWidth()) - cm.M(f);
-            float y2 = (zjcVar2.getY() + getHeight()) - cm.M(4.0f);
-            RectF rectF2 = this.u3;
-            rectF2.set(x, y, x2, y2);
-            if (zjcVar3 != null) {
-                RectF rectF3 = cm.P;
-                rectF3.set(zjcVar3.getX() + cm.M(f), zjcVar3.getY() + cm.M(4.0f), (zjcVar3.getX() + zjcVar3.getWidth()) - cm.M(f), (zjcVar3.getY() + getHeight()) - cm.M(4.0f));
-                cm.Y1(hnVar.e(false, f), rectF3, rectF2, rectF2);
-            }
-            int o = lq2.o(j6c.u0(j6c.xi, f6cVar), 31);
-            Paint paint2 = this.v3;
-            paint2.setColor(o);
-            canvas2.drawRoundRect(rectF2, cm.M(f2), cm.M(f2), paint2);
-        }
-        if (z3) {
-            canvas2.save();
-            re3 re3Var = this.r3;
-            if (i5 > 0) {
-                RectF rectF4 = cm.P;
-                f3 = 0.0f;
-                rectF4.set(0.0f, 0.0f, cm.M(12.0f), getHeight());
-                re3Var.n(canvas2, rectF4, 0, d);
+            double acos = (float) (Math.acos(sin3) / 6.283185307179586d);
+            this.a = Math.round((sin2 + acos) * 8.64E7d) + 946728000000L;
+            long round = Math.round((sin2 - acos) * 8.64E7d) + 946728000000L;
+            this.b = round;
+            if (round >= j || this.a <= j) {
+                this.c = true;
             } else {
-                f3 = 0.0f;
+                this.c = false;
             }
-            if (d2 > f3) {
-                RectF rectF5 = cm.P;
-                rectF5.set(getWidth() - cm.M(12.0f), f3, getWidth(), getHeight());
-                re3Var.n(canvas2, rectF5, 2, d2);
-            }
-            canvas2.restore();
-            canvas2.restore();
         }
     }
 }

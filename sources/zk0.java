@@ -1,60 +1,90 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.os.Build;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class zk0 implements yy6 {
-    public Context a;
+public final class zk0 implements Cloneable {
+    public static final int[] c = new int[0];
+    public int b = 0;
+    public int[] a = c;
 
-    public zk0(Context context) {
-        this.a = context.getApplicationContext();
-    }
-
-    public final v93 a() {
-        Context context = this.a;
-        if (context == null) {
-            throw new IllegalStateException(Context.class.getCanonicalName() + " must be set");
+    public final void a(boolean z) {
+        c(this.b + 1);
+        if (z) {
+            int[] iArr = this.a;
+            int i = this.b;
+            int i2 = i / 32;
+            iArr[i2] = iArr[i2] | (1 << (i & 31));
         }
-        v93 v93Var = new v93();
-        v93Var.a = gv3.a(fzd.a);
-        v9 v9Var = new v9(context);
-        v93Var.b = v9Var;
-        v93Var.c = gv3.a(new bb4(v9Var, new y53(v9Var, (byte) 0), (byte) 15));
-        v9 v9Var2 = v93Var.b;
-        v93Var.d = new pf9((Object) v9Var2, (byte) 7);
-        uc9 a = gv3.a(new lu4((Object) v93Var.d, (Object) gv3.a(new y53(v9Var2, (byte) 1)), (byte) 29));
-        v93Var.e = a;
-        ipf ipfVar = new ipf((byte) 26);
-        v9 v9Var3 = v93Var.b;
-        e29 e29Var = new e29(v9Var3, a, ipfVar, false, (byte) 8);
-        uc9 uc9Var = v93Var.a;
-        uc9 uc9Var2 = v93Var.c;
-        v93Var.f = gv3.a(new e29(new pp2(uc9Var, uc9Var2, e29Var, a, a, (byte) 4), new igc(v9Var3, uc9Var2, a, e29Var, uc9Var, a, a), new zpa(uc9Var, a, e29Var, a, (byte) 21), false, (byte) 16));
-        return v93Var;
+        this.b++;
     }
 
-    @Override // yy6
-    public final zy6 b(fq fqVar) {
-        Context context;
-        int i = Build.VERSION.SDK_INT;
-        if (i < 31 && ((context = this.a) == null || i < 28 || !context.getPackageManager().hasSystemFeature("com.amazon.hardware.tv_screen"))) {
-            return new uq5().b(fqVar);
+    public final void b(int i, int i2) {
+        if (i2 < 0 || i2 > 32) {
+            vi6.i("Num bits must be between 0 and 32");
+            return;
         }
-        int h = ns7.h(((ew4) fqVar.c).t);
-        v0e.f("DMCodecAdapterFactory", "Creating an asynchronous MediaCodec adapter for track type ".concat(ovc.M(h)));
-        ty tyVar = new ty(new sy(h, (byte) 0), new sy(h, (byte) 1));
-        tyVar.b = true;
-        return tyVar.b(fqVar);
+        int i3 = this.b;
+        c(i3 + i2);
+        for (int i4 = i2 - 1; i4 >= 0; i4--) {
+            if (((1 << i4) & i) != 0) {
+                int[] iArr = this.a;
+                int i5 = i3 / 32;
+                iArr[i5] = iArr[i5] | (1 << (i3 & 31));
+            }
+            i3++;
+        }
+        this.b = i3;
     }
 
-    public final PackageInfo c(int i, String str) {
-        return this.a.getPackageManager().getPackageInfo(str, i);
+    public final void c(int i) {
+        if (i > (this.a.length << 5)) {
+            int[] iArr = new int[(((int) Math.ceil(i / 0.75f)) + 31) / 32];
+            int[] iArr2 = this.a;
+            System.arraycopy(iArr2, 0, iArr, 0, iArr2.length);
+            this.a = iArr;
+        }
     }
 
-    public /* synthetic */ zk0(Context context, boolean z) {
-        this.a = context;
+    public final Object clone() {
+        int[] iArr = (int[]) this.a.clone();
+        int i = this.b;
+        zk0 zk0Var = new zk0();
+        zk0Var.a = iArr;
+        zk0Var.b = i;
+        return zk0Var;
+    }
+
+    public final boolean d(int i) {
+        return (this.a[i / 32] & (1 << (i & 31))) != 0;
+    }
+
+    public final int e() {
+        return (this.b + 7) / 8;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof zk0)) {
+            return false;
+        }
+        zk0 zk0Var = (zk0) obj;
+        return this.b == zk0Var.b && Arrays.equals(this.a, zk0Var.a);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a) + (this.b * 31);
+    }
+
+    public final String toString() {
+        int i = this.b;
+        StringBuilder sb = new StringBuilder((i / 8) + i + 1);
+        for (int i2 = 0; i2 < this.b; i2++) {
+            if ((i2 & 7) == 0) {
+                sb.append(' ');
+            }
+            sb.append(d(i2) ? 'X' : '.');
+        }
+        return sb.toString();
     }
 }

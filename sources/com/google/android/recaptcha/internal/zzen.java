@@ -2,51 +2,51 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-final class zzen extends gyb implements l05 {
+final class zzen extends lsb implements ow4 {
     int zza;
     final /* synthetic */ zzeq zzb;
     final /* synthetic */ RecaptchaAction zzc;
     final /* synthetic */ long zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzen(zzeq zzeqVar, RecaptchaAction recaptchaAction, long j, v03 v03Var) {
-        super(2, v03Var);
+    public zzen(zzeq zzeqVar, RecaptchaAction recaptchaAction, long j, nz2 nz2Var) {
+        super(2, nz2Var);
         this.zzb = zzeqVar;
         this.zzc = recaptchaAction;
         this.zzd = j;
     }
 
-    @Override // jh0
-    public final v03 create(Object obj, v03 v03Var) {
-        return new zzen(this.zzb, this.zzc, this.zzd, v03Var);
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        return new zzen(this.zzb, this.zzc, this.zzd, nz2Var);
     }
 
-    @Override // l05
+    @Override // ow4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzen) create((q13) obj, (v03) obj2)).invokeSuspend(fsc.a);
+        return ((zzen) create((i03) obj, (nz2) obj2)).invokeSuspend(emc.a);
     }
 
-    @Override // jh0
+    @Override // yg0
     public final Object invokeSuspend(Object obj) {
         Object zze;
         int i = this.zza;
-        wjf.b(obj);
+        icf.b(obj);
         if (i != 0) {
-            zze = ((du9) obj).a;
+            zze = ((bp9) obj).a;
         } else {
             zzeq zzeqVar = this.zzb;
             RecaptchaAction recaptchaAction = this.zzc;
             long j = this.zzd;
             this.zza = 1;
             zze = zzeqVar.zze(recaptchaAction, j, this);
-            r13 r13Var = r13.a;
-            if (zze == r13Var) {
-                return r13Var;
+            j03 j03Var = j03.a;
+            if (zze == j03Var) {
+                return j03Var;
             }
         }
-        wjf.b(zze);
+        icf.b(zze);
         return zze;
     }
 }

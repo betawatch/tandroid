@@ -1,42 +1,115 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class wi8 extends yqc {
-    public static final /* synthetic */ int b = 0;
+public final class wi8 extends View {
+    public Paint a;
+    public Paint b;
+    public int c;
+    public int d;
+    public float e;
+    public boolean f;
+    public int h;
+    public byte n;
+    public vi8 r;
 
-    static {
-        yqc.h(new wi8());
-    }
-
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        xi8 xi8Var = (xi8) view;
-        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) zqcVar.H;
-        p75 p75Var = xi8Var.h;
-        l75 l75Var = xi8Var.e;
-        xi8Var.a = savedStarGift.gift.id;
-        xi8Var.setPadding(0, 0, 0, 0);
-        xi8Var.c(savedStarGift.gift.getDocument(), savedStarGift.gift);
-        xi8Var.b = (TL_stars.starGiftAttributeBackdrop) afb.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributeBackdrop.class);
-        xi8Var.c = (TL_stars.starGiftAttributePattern) afb.i(savedStarGift.gift.attributes, TL_stars.starGiftAttributePattern.class);
-        l75Var.e(xi8Var.b);
-        l75Var.f(xi8Var.c);
-        if (p75Var != null) {
-            p75Var.setBackdrop(xi8Var.b);
-            String concat = "#".concat(on6.E(savedStarGift.gift.num, ','));
-            p75Var.b = concat;
-            p75Var.a.h(9, concat, false);
+    public final void a(int i, boolean z) {
+        vi8 vi8Var;
+        int i2 = this.h;
+        if (i < i2) {
+            i = i2;
+        } else {
+            byte b = this.n;
+            if (i > b) {
+                i = b;
+            }
         }
-        xi8Var.b(zqcVar.e, false);
+        this.e = (i - i2) / (this.n - i2);
+        invalidate();
+        if (!z || (vi8Var = this.r) == null) {
+            return;
+        }
+        vi8Var.h(((Integer) getTag()).intValue(), getProgress());
     }
 
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new xi8(f6cVar, context, true);
+    public int getProgress() {
+        return (int) ((this.e * (this.n - r0)) + this.h);
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        Paint paint = this.b;
+        int measuredHeight = getMeasuredHeight();
+        int i = this.c;
+        int i2 = (measuredHeight - i) / 2;
+        int measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+        float f2 = i / 2;
+        canvas.drawRect(f2, (getMeasuredHeight() / 2) - bm.M(1.0f), getMeasuredWidth() - r9, bm.M(1.0f) + (getMeasuredHeight() / 2), this.a);
+        if (this.h == 0) {
+            canvas.drawRect(f2, (getMeasuredHeight() / 2) - bm.M(1.0f), measuredWidth, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            f = f2;
+        } else {
+            f = f2;
+            if (this.e > 0.5f) {
+                canvas.drawRect((getMeasuredWidth() / 2) - bm.M(1.0f), (getMeasuredHeight() - i) / 2, getMeasuredWidth() / 2, (getMeasuredHeight() + i) / 2, paint);
+                paint = paint;
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() / 2) - bm.M(1.0f), measuredWidth, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            } else {
+                canvas.drawRect(getMeasuredWidth() / 2, (getMeasuredHeight() - i) / 2, bm.M(1.0f) + (getMeasuredWidth() / 2), (getMeasuredHeight() + i) / 2, paint);
+                paint = paint;
+                canvas.drawRect(measuredWidth, (getMeasuredHeight() / 2) - bm.M(1.0f), getMeasuredWidth() / 2, bm.M(1.0f) + (getMeasuredHeight() / 2), paint);
+            }
+        }
+        canvas.drawCircle(measuredWidth + r9, r9 + i2, f, paint);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int i = this.c;
+        if (motionEvent != null) {
+            float x = motionEvent.getX();
+            float y = motionEvent.getY();
+            float measuredWidth = (int) ((getMeasuredWidth() - i) * this.e);
+            if (motionEvent.getAction() == 0) {
+                float measuredHeight = (getMeasuredHeight() - i) / 2;
+                if (measuredWidth - measuredHeight <= x && x <= i + measuredWidth + measuredHeight && y >= 0.0f && y <= getMeasuredHeight()) {
+                    this.f = true;
+                    this.d = (int) (x - measuredWidth);
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                if (this.f) {
+                    this.f = false;
+                    invalidate();
+                    return true;
+                }
+            } else if (motionEvent.getAction() == 2 && this.f) {
+                float f = (int) (x - this.d);
+                this.e = (f >= 0.0f ? f > ((float) (getMeasuredWidth() - i)) ? getMeasuredWidth() - i : f : 0.0f) / (getMeasuredWidth() - i);
+                vi8 vi8Var = this.r;
+                if (vi8Var != null) {
+                    vi8Var.h(((Integer) getTag()).intValue(), getProgress());
+                }
+                invalidate();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void setDelegate(vi8 vi8Var) {
+        this.r = vi8Var;
+    }
+
+    public void setProgress(int i) {
+        a(i, true);
     }
 }

@@ -1,36 +1,21 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class is3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ns3 b;
-    public final /* synthetic */ String c;
+public final class is3 extends j26 {
+    public final hs3 e;
 
-    public /* synthetic */ is3(ns3 ns3Var, String str, byte b) {
-        this.a = b;
-        this.b = ns3Var;
-        this.c = str;
+    public is3(hs3 hs3Var) {
+        this.e = hs3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.c;
-        ns3 ns3Var = this.b;
-        switch (b) {
-            case 0:
-                ns3Var.D(str);
-                break;
-            default:
-                ns3Var.O = str;
-                jr3 jr3Var = new jr3(rmc.A0(rmc.F0(str, null, null, false)), 0L, null, false);
-                jr3Var.e = str;
-                jr3Var.f = R.drawable.outline_ai_translate2;
-                ns3Var.b(jr3Var);
-                break;
-        }
+    @Override // j26
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // j26
+    public final void l(Throwable th) {
+        this.e.dispose();
     }
 }

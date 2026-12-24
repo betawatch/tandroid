@@ -1,105 +1,150 @@
 // default package
 
-import android.graphics.Point;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Outline;
+import android.graphics.Paint;
 import android.graphics.Rect;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.Gravity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class l0a extends k0a {
-    public final TL_iv.pageBlockPhoto w0;
-    public final TLRPC.Photo x0;
-    public final TLRPC.PhotoSize y0;
-    public final TLRPC.TL_photoStrippedSize z0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class l0a extends Drawable {
+    public final Bitmap a;
+    public final BitmapShader d;
+    public float f;
+    public final int j;
+    public final int k;
+    public final byte b = 119;
+    public final Paint c = new Paint(3);
+    public final Matrix e = new Matrix();
+    public final Rect g = new Rect();
+    public final RectF h = new RectF();
+    public boolean i = true;
 
-    public l0a(d1a d1aVar, Rect rect, int i, TL_iv.pageBlockPhoto pageblockphoto, boolean z) {
-        super(d1aVar, rect, i, z);
-        int i2;
-        int i3;
-        this.w0 = pageblockphoto;
-        TLRPC.Photo u = d1aVar.u(pageblockphoto.photo_id);
-        this.x0 = u;
-        TLRPC.PhotoSize photoSize = null;
-        if (u != null) {
-            photoSize = kj4.x(u.sizes, cm.a1(false), false, null, false);
-            this.y0 = photoSize;
-            this.z0 = kj4.S(u.sizes);
+    public l0a(Resources resources, Bitmap bitmap) {
+        int i = resources != null ? resources.getDisplayMetrics().densityDpi : xw7.p2;
+        this.a = bitmap;
+        if (bitmap == null) {
+            this.k = -1;
+            this.j = -1;
+            this.d = null;
         } else {
-            this.y0 = null;
-            this.z0 = null;
+            this.j = bitmap.getScaledWidth(i);
+            this.k = bitmap.getScaledHeight(i);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            this.d = new BitmapShader(bitmap, tileMode, tileMode);
         }
-        if (photoSize != null) {
-            i2 = photoSize.w;
-            i3 = photoSize.h;
-        } else {
-            i2 = 100;
-            i3 = 100;
-        }
-        int i4 = this.c;
-        int max = (int) ((i4 / Math.max(1, i2)) * i3);
-        Point point = cm.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i4 = (int) ((max2 / Math.max(1, i3)) * i2);
-            max = max2;
-        }
-        this.h0 = i4;
-        this.i0 = max;
-        n0();
     }
 
-    @Override // k0a
-    public final void k0(boolean z) {
-        TLRPC.PhotoSize photoSize;
-        TLRPC.Photo photo = this.x0;
-        if (photo == null || (photoSize = this.y0) == null) {
+    public final void a() {
+        if (this.i) {
+            Gravity.apply(this.b, this.j, this.k, getBounds(), this.g, 0);
+            Rect rect = this.g;
+            RectF rectF = this.h;
+            rectF.set(rect);
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader != null) {
+                float f = rectF.left;
+                float f2 = rectF.top;
+                Matrix matrix = this.e;
+                matrix.setTranslate(f, f2);
+                float width = rectF.width();
+                Bitmap bitmap = this.a;
+                matrix.preScale(width / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
+                bitmapShader.setLocalMatrix(matrix);
+                this.c.setShader(bitmapShader);
+            }
+            this.i = false;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
             return;
         }
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.z0;
-        qy5 i = tL_photoStrippedSize != null ? qy5.i(tL_photoStrippedSize, photo) : null;
-        qy5 i2 = qy5.i(photoSize, photo);
-        ImageReceiver imageReceiver = this.d0;
-        imageReceiver.R = i2;
-        d1a d1aVar = this.a;
-        if (z) {
-            imageReceiver.X(null, null, qy5.i(photoSize, photo), null, i, "b1", null, photoSize.size, null, d1aVar.b, 1);
-        } else {
-            imageReceiver.X(null, null, null, null, i, "b1", null, photoSize.size, null, d1aVar.b, 1);
+        a();
+        Paint paint = this.c;
+        if (paint.getShader() == null) {
+            canvas.drawBitmap(bitmap, (Rect) null, this.g, paint);
+            return;
+        }
+        RectF rectF = this.h;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, paint);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c.getAlpha();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        return this.c.getColorFilter();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.k;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.j;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Bitmap bitmap;
+        return (this.b != 119 || (bitmap = this.a) == null || bitmap.hasAlpha() || this.c.getAlpha() < 255 || this.f > 0.05f) ? -3 : -1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void getOutline(Outline outline) {
+        a();
+        outline.setRoundRect(this.g, this.f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.i = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Paint paint = this.c;
+        if (i != paint.getAlpha()) {
+            paint.setAlpha(i);
+            invalidateSelf();
         }
     }
 
-    @Override // k0a
-    public final boolean m0() {
-        TLRPC.PhotoSize photoSize = this.y0;
-        if (photoSize != null) {
-            d1a d1aVar = this.a;
-            kj4.H(d1aVar.a);
-            File L = kj4.L(photoSize, null, true, true);
-            kj4.H(d1aVar.a);
-            File L2 = kj4.L(photoSize, null, false, true);
-            if (!L.exists() && (L2 == null || !L2.exists())) {
-                return false;
-            }
-        }
-        return true;
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        invalidateSelf();
     }
 
-    @Override // k0a
-    public final TL_iv.PageBlock o0() {
-        return this.w0;
+    @Override // android.graphics.drawable.Drawable
+    public final void setDither(boolean z) {
+        this.c.setDither(z);
+        invalidateSelf();
     }
 
-    @Override // k0a
-    public final String p0() {
-        return kj4.s(null, this.y0);
-    }
-
-    @Override // k0a
-    public final boolean s0() {
-        TL_iv.pageBlockPhoto pageblockphoto = this.w0;
-        return pageblockphoto != null && pageblockphoto.spoiler;
+    @Override // android.graphics.drawable.Drawable
+    public final void setFilterBitmap(boolean z) {
+        this.c.setFilterBitmap(z);
+        invalidateSelf();
     }
 }

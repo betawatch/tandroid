@@ -1,50 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class qzc {
-    public float a;
-    public float b;
-    public long c;
-    public long d;
-    public short e;
-    public i83 f;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public final boolean a(long j) {
-        long j2 = this.e;
-        return j2 > 0 && j - this.c < this.d + j2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qzc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ qzc(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    public final void b(float f) {
-        this.b = f;
-        this.a = f;
-        this.e = (short) 0;
-    }
-
-    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    public final void c(long j, float f, long j2, long j3, i83 i83Var) {
-        this.a = d(j);
-        this.b = f;
-        this.c = j;
-        this.d = j2;
-        this.e = (int) j3;
-        this.f = i83Var;
-    }
-
-    public final float d(long j) {
-        long j2 = this.e;
-        if (j2 <= 0) {
-            return this.b;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
+                break;
+            case 1:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
+                break;
+            case 2:
+                bm.g3(new wzc((u9d) obj2, tLObject, (t9d) obj, tL_error));
+                break;
+            default:
+                bm.g3(new c5d((iad) obj2, (int[]) obj, (byte) 10));
+                break;
         }
-        long j3 = (j - this.c) - this.d;
-        if (j3 <= 0) {
-            return this.a;
-        }
-        if (j3 >= j2) {
-            this.e = (short) 0;
-            return this.b;
-        }
-        float f = this.a;
-        return (this.f.getInterpolation(j3 / j2) * (this.b - f)) + f;
     }
 }

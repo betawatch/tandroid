@@ -1,52 +1,12 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class sm2 {
+    public final String a;
+    public lx8 b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class sm2 extends c4 {
-    public static final Parcelable.Creator<sm2> CREATOR = new k97((byte) 28);
-    public final int a;
-    public final String b;
-
-    public sm2(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof sm2)) {
-            return false;
-        }
-        sm2 sm2Var = (sm2) obj;
-        return sm2Var.a == this.a && ghf.a(sm2Var.b, this.b);
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        String str = this.b;
-        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(":");
-        sb.append(str);
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        hkf.l(parcel, 2, this.b);
-        hkf.s(parcel, r);
+    public sm2(String str) {
+        this.a = str;
     }
 }

@@ -1,27 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class el2 implements nm6 {
-    public final long a = im6.h.getAndIncrement();
-    public final ob3 b;
-    public final byte c;
-    public final ew4 d;
-    public final int e;
-    public final Object f;
-    public final long h;
-    public final long n;
-    public final sjb r;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public el2(ib3 ib3Var, ob3 ob3Var, int i, ew4 ew4Var, int i2, Object obj, long j, long j2, String str) {
-        this.r = new sjb(ib3Var);
-        this.b = ob3Var;
-        this.c = i;
-        this.d = ew4Var;
-        this.e = i2;
-        this.f = obj;
-        this.h = j;
-        this.n = j2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class el2 extends c4 {
+    public static final Parcelable.Creator<el2> CREATOR = new m41((byte) 8);
+    public final boolean a;
+
+    public el2(boolean z) {
+        this.a = z;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

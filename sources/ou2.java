@@ -1,92 +1,70 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import java.util.ArrayList;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ou2 extends Drawable {
-    public final Drawable a;
-    public final Drawable b;
-    public int d;
-    public int e;
-    public final ArrayList c = new ArrayList();
-    public boolean f = false;
-    public final hn g = new hn(new og2(this, 13), 420, i83.h);
-    public int h = v18.d4;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class ou2 extends mu2 {
+    public final float d;
+    public final int e;
+    public volatile float f;
 
-    public ou2(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
+    public ou2(String str, int i, float f) {
+        super(str);
+        this.d = f;
+        this.e = i;
+        this.f = f;
     }
 
-    public final void a(int i, int i2) {
-        this.d = i;
-        this.e = i2;
-    }
-
-    public final void b(boolean z) {
-        if (this.f == z) {
-            return;
+    @Override // mu2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
+            return false;
         }
-        this.f = z;
-        ArrayList arrayList = this.c;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((View) obj).invalidate();
+        float f = (float) ((TLRPC.TL_jsonNumber) jSONValue).value;
+        if (Float.isNaN(f) || Float.isInfinite(f)) {
+            return false;
         }
-        invalidateSelf();
+        float max = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, f));
+        if (max == this.f) {
+            return false;
+        }
+        this.f = max;
+        editor.putFloat(e(), max);
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float d = this.g.d(this.f);
-        int i = this.h;
-        Drawable drawable = this.a;
-        drawable.setAlpha(i);
-        drawable.setBounds(getBounds());
-        drawable.draw(canvas);
-        if (d > 0.0f) {
-            Drawable drawable2 = this.b;
-            drawable2.setAlpha((int) (this.h * d));
-            drawable2.setBounds(getBounds().left + this.d, getBounds().top + this.e, drawable2.getIntrinsicWidth() + getBounds().left + this.d, drawable2.getIntrinsicHeight() + getBounds().top + this.e);
-            float U1 = cm.U1(0.5f, 1.0f, d);
-            canvas.save();
-            canvas.scale(U1, U1, drawable2.getBounds().centerX(), drawable2.getBounds().centerY());
-            drawable2.draw(canvas);
-            canvas.restore();
+    @Override // mu2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2) {
+            return false;
+        }
+        float f = this.f;
+        float f2 = this.d;
+        if (f == f2) {
+            return false;
+        }
+        this.f = f2;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // mu2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = Math.max(-3.4028235E38f, Math.min(Float.MAX_VALUE, sharedPreferences.getFloat(e(), this.d)));
+        } catch (ClassCastException e) {
+            zf4.g(e, true);
+            this.f = this.d;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
+    public final float f() {
+        return this.f;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        this.b.setColorFilter(colorFilter);
+    public final String toString() {
+        return this.a + "=" + this.f;
     }
 }

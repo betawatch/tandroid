@@ -1,29 +1,72 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class dz7 extends wn4 {
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onInterceptTouchEvent(motionEvent);
+public final class dz7 extends na {
+    public int c;
+    public int d;
+    public String e;
+    public String f;
+    public iz7 g;
+    public int h;
+    public boolean i;
+
+    public static dz7 b(int i, String str, boolean z) {
+        dz7 dz7Var = new dz7(1, true);
+        dz7Var.c = i;
+        dz7Var.e = str;
+        dz7Var.i = z;
+        return dz7Var;
     }
 
-    @Override // wn4, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int paddingRight = getPaddingRight() + getPaddingLeft() + (cm.M(11.5f) << 1);
-        int i3 = 0;
-        int i4 = 0;
-        while (i3 < getTabsCount()) {
-            i4 = le9.w(24.0f, ((i3 < 0 || i3 >= getTabsCount()) ? null : (sn4) this.h.get(i3)).a(false), i4);
-            i3++;
+    public static dz7 c(int i, String str, String str2) {
+        dz7 dz7Var = new dz7(5, true);
+        dz7Var.c = i;
+        dz7Var.e = str;
+        dz7Var.f = str2;
+        return dz7Var;
+    }
+
+    public static dz7 d(int i, String str) {
+        dz7 dz7Var = new dz7(4, true);
+        dz7Var.c = i;
+        dz7Var.e = str;
+        return dz7Var;
+    }
+
+    @Override // na
+    public final boolean a(na naVar) {
+        if (this == naVar) {
+            return true;
         }
-        int round = getTabsCount() > 0 ? Math.round((i4 * 0.25f) / getTabsCount()) : 0;
-        setExtraTabWidth(round);
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((getTabsCount() * round) + i4 + paddingRight, TLObject.FLAG_30), i2);
+        if (dz7.class != naVar.getClass()) {
+            return false;
+        }
+        dz7 dz7Var = (dz7) naVar;
+        return this.c == dz7Var.c && this.d == dz7Var.d && this.h == dz7Var.h && this.i == dz7Var.i && Objects.equals(this.e, dz7Var.e) && Objects.equals(this.f, dz7Var.f) && this.g == dz7Var.g;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || dz7.class != obj.getClass()) {
+            return false;
+        }
+        dz7 dz7Var = (dz7) obj;
+        if (this.c != dz7Var.c || this.h != dz7Var.h) {
+            return false;
+        }
+        if (this.a != 8) {
+            if (this.d != dz7Var.d || !Objects.equals(this.e, dz7Var.e)) {
+                return false;
+            }
+            if (this.a != 6 && !Objects.equals(this.f, dz7Var.f)) {
+                return false;
+            }
+        }
+        return this.g == dz7Var.g;
     }
 }

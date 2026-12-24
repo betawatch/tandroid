@@ -1,39 +1,65 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractSequentialList;
-import java.util.List;
-import java.util.ListIterator;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ek6 extends AbstractSequentialList implements Serializable {
-    public final List a;
-    public final h05 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class ek6 extends yh0 {
+    public final Context x;
+    public final k0c y;
 
-    public ek6(List list, h05 h05Var) {
-        list.getClass();
-        this.a = list;
-        this.b = h05Var;
+    public ek6(k0c k0cVar, Context context, boolean z, boolean z2) {
+        super(z, z2);
+        this.x = context;
+        this.y = k0cVar;
+        new po4(context, null).setIsSingleCell(true);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return true;
     }
 
-    @Override // java.util.AbstractSequentialList, java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new ck6(this, this.a.listIterator(i), (byte) 1);
+    public final TLRPC.TL_messageMediaVenue H(int i) {
+        int i2;
+        ArrayList arrayList = this.f;
+        if (arrayList.isEmpty() || i - 1 < 0 || i2 >= arrayList.size()) {
+            return null;
+        }
+        return (TLRPC.TL_messageMediaVenue) arrayList.get(i2);
     }
 
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
+    @Override // gi9
+    public final int b() {
+        ArrayList arrayList = this.f;
+        return arrayList.isEmpty() ? this.w ? 3 : 0 : arrayList.size() + 1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    @Override // gi9
+    public final int d(int i) {
+        return (i != 0 || this.f.isEmpty()) ? 0 : 1;
+    }
+
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        int i2 = cj9Var.f;
+        View view = cj9Var.a;
+        if (i2 == 0) {
+            TLRPC.TL_messageMediaVenue H = H(i);
+            ((gk6) view).a(H, H != null ? 2 : i, i != b() - 1, false);
+        } else if (i2 == 1) {
+            ((ec5) view).setText(wi6.M0(2131748421, null));
+        }
+    }
+
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        k0c k0cVar = this.y;
+        Context context = this.x;
+        return new lh9(i == 0 ? new gk6(context, k0cVar) : new ec5(context, k0cVar));
     }
 }

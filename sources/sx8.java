@@ -1,30 +1,37 @@
 // default package
 
-import android.view.View;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class sx8 implements View.OnClickListener {
+public final /* synthetic */ class sx8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y56 b;
+    public final /* synthetic */ PrivacyControlActivity b;
 
-    public /* synthetic */ sx8(y56 y56Var, byte b) {
+    public /* synthetic */ sx8(PrivacyControlActivity privacyControlActivity, byte b) {
         this.a = b;
-        this.b = y56Var;
+        this.b = privacyControlActivity;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        y56 y56Var = this.b;
+        PrivacyControlActivity privacyControlActivity = this.b;
         switch (b) {
             case 0:
-                w41.e();
-                y56Var.s();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            case 1:
+                privacyControlActivity.H0();
+                break;
+            case 2:
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
                 break;
             default:
-                w41.e();
-                y56Var.s();
+                privacyControlActivity.getClass();
+                privacyControlActivity.presentFragment(new PremiumPreviewFragment(0, "settings"));
                 break;
         }
     }

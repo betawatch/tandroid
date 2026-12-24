@@ -1,13 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class njf {
-    public static x26 a(int i, int i2) {
-        if (i2 > Integer.MIN_VALUE) {
-            return new x26(i, i2 - 1, 1);
+    public static final void a(StringBuilder sb, Iterator it, nvd nvdVar) {
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            sb.append(nvd.a(entry.getKey()));
+            sb.append(" : ");
+            sb.append(nvd.a(entry.getValue()));
+            while (it.hasNext()) {
+                sb.append(",\n  ");
+                Map.Entry entry2 = (Map.Entry) it.next();
+                sb.append(nvd.a(entry2.getKey()));
+                sb.append(" : ");
+                sb.append(nvd.a(entry2.getValue()));
+            }
         }
-        x26 x26Var = x26.d;
-        return x26.d;
     }
 }

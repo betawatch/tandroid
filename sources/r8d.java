@@ -1,14 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class r8d {
-    public String a;
-    public long b;
-    public long c = -1;
+public final /* synthetic */ class r8d implements cqc {
+    public final /* synthetic */ u8d a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
 
-    public r8d(String str, long j) {
-        this.a = str;
-        this.b = j;
+    public /* synthetic */ r8d(u8d u8dVar, boolean z, long j) {
+        this.a = u8dVar;
+        this.b = z;
+        this.c = j;
+    }
+
+    @Override // cqc
+    public final void a(Object obj) {
+        this.a.k0(this.c, (String) obj, this.b);
     }
 }

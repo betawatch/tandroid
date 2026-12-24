@@ -1,34 +1,43 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.SessionsActivity;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class yra extends UndoView {
-    public final /* synthetic */ SessionsActivity n0;
+public final class yra extends si9 {
+    public final /* synthetic */ qra a;
+    public final /* synthetic */ rra b;
+    public final /* synthetic */ kua c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yra(SessionsActivity sessionsActivity, Context context) {
-        super(context);
-        this.n0 = sessionsActivity;
+    public yra(kua kuaVar, qra qraVar, rra rraVar) {
+        this.c = kuaVar;
+        this.a = qraVar;
+        this.b = rraVar;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void d(int i, boolean z) {
-        int i2;
-        if (!z && getCurrentInfoObject() != null) {
-            TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) getCurrentInfoObject();
-            TL_account.resetAuthorization resetauthorization = new TL_account.resetAuthorization();
-            resetauthorization.hash = tL_authorization.hash;
-            i2 = ((e) this.n0).currentAccount;
-            ConnectionsManager.getInstance(i2).sendRequest(resetauthorization, new ym7(this, tL_authorization, (byte) 22));
+    @Override // si9
+    public final void a(RecyclerView recyclerView, int i) {
+        this.c.R0 = i != 0;
+    }
+
+    @Override // si9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        kua kuaVar = this.c;
+        zta[] ztaVarArr = kuaVar.f1;
+        rra rraVar = this.b;
+        qra qraVar = this.a;
+        kuaVar.A(qraVar, (bi9) recyclerView, rraVar);
+        if (i2 != 0 && ((i4 = kuaVar.V[0].y) == 0 || i4 == 5)) {
+            ztaVarArr[0].a.isEmpty();
         }
-        super.d(i, z);
+        if (i2 != 0 && ((i3 = qraVar.y) == 0 || kua.m0(i3))) {
+            kua.s1(qraVar, ztaVarArr, true);
+        }
+        qraVar.h.S0(true);
+        if (qraVar.E != null) {
+            qraVar.invalidate();
+        }
     }
 }

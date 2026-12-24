@@ -1,31 +1,79 @@
 // default package
 
-import android.view.View;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface pm2 {
-    boolean D();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class pm2 extends CharacterStyle {
+    public final int a;
 
-    void N();
+    public pm2(int i) {
+        this.a = i;
+    }
 
-    void R();
-
-    boolean b0(float f, float f2);
-
-    boolean d0(View view, float f, float f2);
-
-    long getLongPressDuration();
-
-    void h(View view, float f, float f2);
-
-    void j0(View view, float f, float f2);
-
-    void m(float f, float f2);
-
-    void r(View view, float f, float f2);
-
-    boolean r0();
-
-    void v(float f, float f2);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = nx8.b;
+        int i2 = this.a & xw7.d4;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
+        }
+        switch (i2) {
+            case 1:
+                i = p0c.rl;
+                break;
+            case 2:
+                i = p0c.sl;
+                break;
+            case 3:
+                i = p0c.tl;
+                break;
+            case 4:
+                i = p0c.ul;
+                break;
+            case 5:
+                i = p0c.vl;
+                break;
+            case 6:
+                i = p0c.wl;
+                break;
+            case 7:
+                i = p0c.xl;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        if (i >= 0) {
+            textPaint.setColor(p0c.v0(null, i, false));
+        }
+    }
 }

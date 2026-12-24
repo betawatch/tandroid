@@ -1,80 +1,130 @@
 // default package
 
-import java.util.ListIterator;
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class rpd extends xsc implements ListIterator {
-    public final int b;
-    public int c;
-    public final tpd d;
+public final class rpd extends AbstractSet {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ur2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rpd(tpd tpdVar, int i) {
-        super((byte) 1);
-        int size = tpdVar.size();
-        if (i < 0 || i > size) {
-            au3.e(tpf.c(i, size, "index"));
-            throw null;
+    public /* synthetic */ rpd(ur2 ur2Var, byte b) {
+        this.a = b;
+        this.b = ur2Var;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        byte b = this.a;
+        ur2 ur2Var = this.b;
+        switch (b) {
+            case 0:
+                ur2Var.clear();
+                break;
+            default:
+                ur2Var.clear();
+                break;
         }
-        this.b = size;
-        this.c = i;
-        this.d = tpdVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            wd5.o();
-            return null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        ur2 ur2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = ur2Var.m();
+                if (m != null) {
+                    return m.entrySet().contains(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int s = ur2Var.s(entry.getKey());
+                    if (s != -1) {
+                        Object[] objArr = ur2Var.e;
+                        objArr.getClass();
+                        if (ukf.a(objArr[s], entry.getValue())) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return ur2Var.containsKey(obj);
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            wd5.o();
-            return null;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        byte b = this.a;
+        ur2 ur2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = ur2Var.m();
+                return m != null ? m.entrySet().iterator() : new yod(ur2Var, (byte) 1);
+            default:
+                Map m2 = ur2Var.m();
+                return m2 != null ? m2.keySet().iterator() : new yod(ur2Var, (byte) 0);
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        byte b = this.a;
+        ur2 ur2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = ur2Var.m();
+                if (m == null) {
+                    if (obj instanceof Map.Entry) {
+                        Map.Entry entry = (Map.Entry) obj;
+                        if (!ur2Var.p()) {
+                            int q = ur2Var.q();
+                            Object key = entry.getKey();
+                            Object value = entry.getValue();
+                            Object obj2 = ur2Var.b;
+                            obj2.getClass();
+                            int[] iArr = ur2Var.c;
+                            iArr.getClass();
+                            Object[] objArr = ur2Var.d;
+                            objArr.getClass();
+                            Object[] objArr2 = ur2Var.e;
+                            objArr2.getClass();
+                            int a = uif.a(key, value, q, obj2, iArr, objArr, objArr2);
+                            if (a != -1) {
+                                ur2Var.o(a, q);
+                                ur2Var.h--;
+                                ur2Var.f += 32;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                Map m2 = ur2Var.m();
+                if (m2 == null) {
+                    if (ur2Var.v(obj) == ur2.x) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+        }
+        return false;
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.a;
+        ur2 ur2Var = this.b;
+        switch (b) {
+        }
+        return ur2Var.size();
     }
 }

@@ -1,42 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class jac implements o9a {
-    public final o9a a;
-    public final long b;
+public final class jac extends x1 {
+    public static final Parcelable.Creator<jac> CREATOR = new w1((byte) 3);
+    public int c;
+    public boolean d;
 
-    public jac(o9a o9aVar, long j) {
-        this.a = o9aVar;
-        this.b = j;
+    public jac(Parcel parcel, ClassLoader classLoader) {
+        super(parcel, classLoader);
+        this.c = parcel.readInt();
+        this.d = parcel.readInt() != 0;
     }
 
-    @Override // o9a
-    public final int a() {
-        return this.a.a();
-    }
-
-    @Override // o9a
-    public final int b(bb4 bb4Var, xd3 xd3Var, int i) {
-        int b = this.a.b(bb4Var, xd3Var, i);
-        if (b == -4) {
-            xd3Var.e += this.b;
-        }
-        return b;
-    }
-
-    @Override // o9a
-    public final void g() {
-        this.a.g();
-    }
-
-    @Override // o9a
-    public final boolean k() {
-        return this.a.k();
-    }
-
-    @Override // o9a
-    public final int p(long j) {
-        return this.a.p(j - this.b);
+    @Override // x1, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.c);
+        parcel.writeInt(this.d ? 1 : 0);
     }
 }

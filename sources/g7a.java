@@ -1,28 +1,33 @@
 // default package
 
-import android.view.Surface;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class g7a implements c8a {
-    public final /* synthetic */ r7a a;
+public final class g7a extends hxe {
+    public final /* synthetic */ k7a a;
 
-    public g7a(r7a r7aVar) {
-        this.a = r7aVar;
+    public g7a(k7a k7aVar) {
+        this.a = k7aVar;
     }
 
-    @Override // c8a
-    public final void a(int i, int i2) {
-        cm.f3(new iu(this, i / i2, (byte) 5));
+    @Override // hxe
+    public final boolean a(int i, int i2) {
+        k7a k7aVar = this.a;
+        return ((h7a) k7aVar.n.get(i)).equals(k7aVar.r.get(i2));
     }
 
-    @Override // c8a
-    public final boolean b() {
-        return true;
+    @Override // hxe
+    public final boolean b(int i, int i2) {
+        k7a k7aVar = this.a;
+        return ((h7a) k7aVar.n.get(i)).a.h == ((h7a) k7aVar.r.get(i2)).a.h;
     }
 
-    @Override // c8a
-    public final Surface getSurface() {
-        return this.a.u0;
+    @Override // hxe
+    public final int c() {
+        return this.a.r.size();
+    }
+
+    @Override // hxe
+    public final int d() {
+        return this.a.n.size();
     }
 }

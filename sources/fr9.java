@@ -1,45 +1,146 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
+import android.os.Trace;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fr9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ f6c d;
-    public final /* synthetic */ ay9 e;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ fr9(e eVar, Context context, f6c f6cVar, ay9 ay9Var, byte b) {
+    public /* synthetic */ fr9(Object obj, long j, byte b) {
         this.a = b;
-        this.b = eVar;
-        this.c = context;
-        this.d = f6cVar;
-        this.e = ay9Var;
+        this.c = obj;
+        this.b = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ay9 ay9Var = this.e;
-        f6c f6cVar = this.d;
-        Context context = this.c;
-        e eVar = this.b;
+        int i = 0;
+        long j = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                d51.b0(eVar).c(cm.Q2(on6.M0(2131754480, null), -1, 2, new di1(context, (byte) 11), f6cVar)).j();
-                cm.f3(ay9Var);
-                break;
+                sr9 sr9Var = (sr9) obj;
+                dk.I(sr9Var.getParentActivity(), j, new hm8(sr9Var, (byte) 10), sr9Var.getResourceProvider());
+                return;
             case 1:
-                d51.b0(eVar).c(cm.Q2(on6.M0(2131754480, null), -1, 2, new di1(context, (byte) 9), f6cVar)).j();
-                cm.f3(ay9Var);
-                break;
+                pda pdaVar = (pda) obj;
+                HashSet hashSet = pdaVar.V1;
+                hashSet.remove(Long.valueOf(j));
+                pdaVar.P1.b(true, hashSet, new kda(pdaVar, (byte) 4), null);
+                pdaVar.e1(true, false);
+                return;
+            case 2:
+                ((y0) obj).a(Long.valueOf(j));
+                return;
+            case 3:
+                j41.b0((fbb) obj).I(R.raw.stars_topup, wi6.M0(2131750133, null), wi6.H(',', "Gift2Converted", (int) j)).k(true);
+                return;
+            case 4:
+                j41.b0((pdb) obj).I(R.raw.stars_topup, wi6.M0(2131750133, null), wi6.H(',', "Gift2ConvertedChannel", (int) j)).k(true);
+                return;
+            case 5:
+                e e0 = pdb.e0(pk7.u1(((yhb) obj).a).M0(Long.valueOf(-j)), true);
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    xnb xnbVar = xnb.H2;
+                    if (xnbVar == null || !xnbVar.d) {
+                        R.presentFragment(e0);
+                        return;
+                    }
+                    kh0 kh0Var = new kh0();
+                    kh0Var.a = true;
+                    R.showAsSheet(e0, kh0Var);
+                    return;
+                }
+                return;
+            case 6:
+                en7 en7Var = ((jib) obj).b;
+                SQLiteDatabase sQLiteDatabase = en7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j).stepThis().dispose();
+                    return;
+                } catch (Throwable th) {
+                    en7Var.p(th, true);
+                    return;
+                }
+            case 7:
+                vlb vlbVar = (vlb) obj;
+                Context context = vlbVar.getContext();
+                bmb bmbVar = vlbVar.a0;
+                e eVar = bmbVar.f1;
+                int i2 = bmb.T1;
+                dk.P(context, eVar, bmbVar.H0, new f12((Object) vlbVar, j, (byte) 13));
+                return;
+            case 8:
+                xnb xnbVar2 = (xnb) obj;
+                tnb tnbVar = xnbVar2.G;
+                if (tnbVar != null) {
+                    tnbVar.f(true);
+                    xnbVar2.G = null;
+                }
+                pnb pnbVar = xnbVar2.y;
+                tnb a = pnbVar != null ? pnbVar.a(j) : null;
+                xnbVar2.G = a;
+                if (a != null) {
+                    xnbVar2.K = a.a;
+                    xnbVar2.r.c();
+                    knb knbVar = xnbVar2.i0;
+                    boolean z = xnbVar2.K;
+                    if (!z && z) {
+                        i = -14737633;
+                    }
+                    knbVar.setBackgroundColor(i);
+                    xnbVar2.I.set(xnbVar2.G.c);
+                    tnb tnbVar2 = xnbVar2.G;
+                    xnbVar2.H = tnbVar2.b;
+                    tnbVar2.e();
+                    if (hqa.o() > 1) {
+                        nf6.e(360928);
+                    }
+                }
+                xnbVar2.y = null;
+                Activity activity = xnbVar2.b;
+                if (activity instanceof LaunchActivity) {
+                    ((LaunchActivity) activity).y0.post(new gmb(xnbVar2, (byte) 6));
+                    return;
+                } else {
+                    xnbVar2.p(true);
+                    return;
+                }
+            case 9:
+                f5c f5cVar = ((m5c) obj).a;
+                if (f5cVar != null) {
+                    f5cVar.p(j, false);
+                    return;
+                }
+                return;
+            case 10:
+                ((VideoPlayerHolderBase) obj).lambda$seekTo$11(j);
+                return;
             default:
-                d51.b0(eVar).c(cm.Q2(on6.M0(2131754480, null), -1, 2, new di1(context, (byte) 14), f6cVar)).j();
-                cm.f3(ay9Var);
-                break;
+                z zVar = (z) obj;
+                Trace.beginSection("WidgetSandbox:Destroy");
+                try {
+                    zVar.c.d(j);
+                    return;
+                } finally {
+                    Trace.endSection();
+                }
         }
     }
 }

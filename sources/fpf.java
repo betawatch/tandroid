@@ -1,83 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Point;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.io.FileOutputStream;
-import org.telegram.messenger.a;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class fpf {
-    public static volatile File a;
+public final class fpf extends c4 {
+    public static final Parcelable.Creator<fpf> CREATOR = new ejf((byte) 10);
+    public final String a;
+    public final float b;
+    public final String c;
+    public final int d;
 
-    public static File a(String str) {
-        File file = a;
-        if (file == null) {
-            file = new File(a.b.getCacheDir(), "wallpaper/image");
-            a = file;
-        }
-        if (!file.exists()) {
-            file.mkdirs();
-        }
-        return new File(file, str);
+    public fpf(float f, int i, String str, String str2) {
+        this.a = str;
+        this.b = f;
+        this.c = str2;
+        this.d = i;
     }
 
-    public static Bitmap b(String str) {
-        File a2 = a(str);
-        Bitmap bitmap = null;
-        if (!a2.exists()) {
-            return null;
-        }
-        try {
-            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
-        } catch (Throwable th) {
-            pj4.g(th, true);
-        }
-        if (bitmap == null) {
-            a2.delete();
-        }
-        return bitmap;
-    }
-
-    public static String c(long j) {
-        StringBuilder o = wz8.o(j, "photo_", "_w");
-        ConcurrentHashMap concurrentHashMap = xgd.a;
-        Point point = cm.q;
-        o.append(Math.min(1440, Math.min(point.x, point.y)));
-        return o.toString();
-    }
-
-    public static void d(String str, Bitmap bitmap) {
-        if (bitmap == null || bitmap.isRecycled()) {
-            return;
-        }
-        File a2 = a(str);
-        File parentFile = a2.getParentFile();
-        StringBuilder l = y40.l(str, ".");
-        l.append(Thread.currentThread().getId());
-        l.append(".tmp");
-        File file = new File(parentFile, l.toString());
-        try {
-            FileOutputStream fileOutputStream = new FileOutputStream(file);
-            try {
-                if (bitmap.hasAlpha() ? bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream) : bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream)) {
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    if (file.renameTo(a2)) {
-                    }
-                } else {
-                    fileOutputStream.close();
-                }
-            } finally {
-            }
-        } finally {
-            try {
-            } finally {
-            }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 1, this.a);
+        ucf.q(parcel, 2, 4);
+        parcel.writeFloat(this.b);
+        ucf.l(parcel, 3, this.c);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        ucf.s(parcel, r);
     }
 }

@@ -1,138 +1,304 @@
 // default package
 
-import android.content.Context;
-import android.database.Cursor;
-import android.net.Uri;
-import android.os.Build;
-import android.provider.MediaStore;
 import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.util.SparseBooleanArray;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.TreeSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
 public final class hc7 {
-    public final Context a;
-    public final String b;
+    public final Boolean a;
+    public final byte b;
+    public final long c;
+    public final ArrayList e;
+    public final SparseBooleanArray g;
+    public final boolean i;
+    public final boolean j;
+    public final /* synthetic */ jc7 k;
+    public final LongSparseArray d = new LongSparseArray();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public hc7(Context context) {
-        this.b = Build.VERSION.SDK_INT > 28 ? "date_modified" : "datetaken";
-        this.a = context;
-    }
-
-    public final long[] a(Uri uri, boolean z) {
-        Cursor query = this.a.getContentResolver().query(uri, new String[]{"_id"}, "_data IS NOT NULL AND _data != ''", null, null);
-        try {
-            if (query == null) {
-                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
-            }
-            int count = query.getCount();
-            long[] jArr = new long[count];
-            int i = 0;
-            while (query.moveToNext() && i < count) {
-                int i2 = i + 1;
-                jArr[i] = (z ? 4294967296L : 0L) | (query.getInt(0) & 4294967295L);
-                i = i2;
-            }
-            if (i != count) {
-                jArr = Arrays.copyOf(jArr, i);
-            }
-            query.close();
-            return jArr;
-        } catch (Throwable th) {
-            if (query == null) {
-                throw th;
-            }
-            try {
-                query.close();
-                throw th;
-            } catch (Throwable th2) {
-                th.addSuppressed(th2);
-                throw th;
-            }
-        }
-    }
-
-    public final re3 b(String str, String[] strArr) {
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        HashMap hashMap = new HashMap();
-        c(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, str, strArr, arrayList, hashMap);
-        c(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, str, strArr, arrayList2, hashMap);
-        return new re3(arrayList.toArray(new q15[0]), arrayList2.toArray(new q15[0]), (Object) hashMap, (byte) 9);
-    }
-
-    public final void c(Uri uri, boolean z, String str, String[] strArr, ArrayList arrayList, HashMap hashMap) {
-        int i;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0147  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x0155  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public hc7(jc7 jc7Var, Boolean bool, int i, ArrayList arrayList, long j, SparseBooleanArray sparseBooleanArray) {
+        LongSparseArray longSparseArray;
         int i2;
-        int i3;
-        String str2 = this.b;
-        int i4 = 8;
-        int i5 = 7;
-        int i6 = 6;
-        int i7 = 4;
-        int i8 = 2;
-        int i9 = 5;
-        Cursor query = this.a.getContentResolver().query(uri, z ? new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "duration", "width", "height", "_size"} : new String[]{"_id", "bucket_id", "bucket_display_name", "_data", str2, "orientation", "width", "height", "_size"}, str, strArr, str2.concat(" DESC"));
-        try {
-            if (query == null) {
-                throw new IllegalStateException("MediaStore returned no cursor for " + uri);
+        long j2;
+        TLRPC.MessageFwdHeader messageFwdHeader;
+        fc7 fc7Var;
+        this.k = jc7Var;
+        this.g = new SparseBooleanArray();
+        this.a = bool;
+        this.b = i;
+        this.c = j;
+        this.e = arrayList;
+        if (sparseBooleanArray != null) {
+            this.g = sparseBooleanArray;
+        }
+        int i3 = 0;
+        while (i3 < arrayList.size()) {
+            fc7 fc7Var2 = (fc7) arrayList.get(i3);
+            if (i == 0 && sparseBooleanArray == null) {
+                this.g.put(fc7Var2.i1(), true);
             }
-            arrayList.ensureCapacity(arrayList.size() + query.getCount());
-            while (query.moveToNext()) {
-                String string = query.getString(3);
-                if (!TextUtils.isEmpty(string)) {
-                    int i10 = query.getInt(1);
-                    if (hashMap.containsKey(Integer.valueOf(i10))) {
-                        i = i8;
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            if (i != 1) {
+                tL_message.date = ConnectionsManager.getInstance(fc7Var2.K1).getCurrentTime();
+            } else {
+                tL_message.date = fc7Var2.k.date;
+            }
+            TLRPC.Message message = fc7Var2.k;
+            int i4 = fc7Var2.K1;
+            tL_message.id = message.id;
+            int i5 = i3;
+            tL_message.grouped_id = message.grouped_id;
+            tL_message.peer_id = message.peer_id;
+            tL_message.from_id = message.from_id;
+            tL_message.message = message.message;
+            tL_message.rich_message = message.rich_message;
+            tL_message.media = message.media;
+            tL_message.action = message.action;
+            tL_message.edit_date = 0;
+            ArrayList<TLRPC.MessageEntity> arrayList2 = message.entities;
+            if (arrayList2 != null) {
+                tL_message.entities.addAll(arrayList2);
+            }
+            boolean booleanValue = bool == null ? fc7Var2.k.out : bool.booleanValue();
+            tL_message.out = booleanValue;
+            if (booleanValue) {
+                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                tL_message.from_id = tL_peerUser;
+                tL_peerUser.user_id = znc.h(i4).e();
+            }
+            tL_message.unread = false;
+            TLRPC.Message message2 = fc7Var2.k;
+            tL_message.via_bot_id = message2.via_bot_id;
+            tL_message.reply_markup = message2.reply_markup;
+            tL_message.post = message2.post;
+            tL_message.legacy = message2.legacy;
+            tL_message.restriction_reason = message2.restriction_reason;
+            TLRPC.Message message3 = message2.replyMessage;
+            tL_message.replyMessage = message3;
+            if (message3 == null && (fc7Var = fc7Var2.C) != null) {
+                tL_message.replyMessage = fc7Var.k;
+            }
+            tL_message.reply_to = message2.reply_to;
+            tL_message.invert_media = message2.invert_media;
+            if (i == 0) {
+                long e = znc.h(i4).e();
+                j2 = 0;
+                if (jc7Var.i) {
+                    i2 = i4;
+                } else {
+                    TLRPC.Message message4 = fc7Var2.k;
+                    messageFwdHeader = message4.fwd_from;
+                    if (messageFwdHeader != null) {
+                        if (fc7Var2.d3()) {
+                            jc7Var.m = true;
+                        } else {
+                            jc7Var.h = true;
+                        }
+                        i2 = i4;
                     } else {
-                        i = i8;
-                        hashMap.put(Integer.valueOf(i10), query.getString(i));
+                        i2 = i4;
+                        long j3 = message4.from_id.user_id;
+                        if (j3 == 0 || message4.dialog_id != e || j3 != e) {
+                            messageFwdHeader = new TLRPC.TL_messageFwdHeader();
+                            messageFwdHeader.from_id = fc7Var2.k.from_id;
+                            if (fc7Var2.d3()) {
+                                jc7Var.m = true;
+                            } else {
+                                jc7Var.h = true;
+                            }
+                        }
                     }
-                    int i11 = query.getInt(0);
-                    int i12 = i7;
-                    long j = query.getLong(i12);
-                    if (z) {
-                        i3 = 0;
-                        i2 = i9;
-                    } else {
-                        i2 = i9;
-                        i3 = query.getInt(i2);
+                    if (messageFwdHeader != null) {
+                        tL_message.fwd_from = messageFwdHeader;
+                        tL_message.flags |= 4;
                     }
-                    int i13 = i6;
-                    int i14 = i5;
-                    int i15 = i4;
-                    arrayList.add(new q15(i11, i10, i3, z ? (int) (query.getLong(i2) / 1000) : 0, query.getInt(i13), query.getInt(i14), j, query.getLong(i15), string, z));
-                    i7 = i12;
-                    i8 = i;
-                    i9 = i2;
-                    i6 = i13;
-                    i5 = i14;
-                    i4 = i15;
+                    if (fc7Var2.l5()) {
+                        tL_message.id = fc7Var2.T0();
+                        TLRPC.MessageFwdHeader messageFwdHeader2 = tL_message.fwd_from;
+                        if (messageFwdHeader2 != null && messageFwdHeader2.from_id != null) {
+                            messageFwdHeader2.from_id = (TLRPC.Peer) TLObject.deepCopy(fc7Var2.k.peer_id, new o67((byte) 22));
+                            long n = qi3.n(fc7Var2.k.from_id);
+                            if (n > 0) {
+                                tL_message.via_bot_id = n;
+                            }
+                        }
+                    }
+                }
+                messageFwdHeader = null;
+                if (messageFwdHeader != null) {
+                }
+                if (fc7Var2.l5()) {
+                }
+            } else {
+                i2 = i4;
+                j2 = 0;
+            }
+            gc7 gc7Var = new gc7(jc7Var, i2, tL_message, i);
+            gc7Var.u1 = i == 0;
+            gc7Var.t1 = true;
+            if (!this.i) {
+                ArrayList<TLRPC.MessageEntity> arrayList3 = gc7Var.k.entities;
+                int size = arrayList3.size();
+                int i6 = 0;
+                while (true) {
+                    if (i6 >= size) {
+                        break;
+                    }
+                    TLRPC.MessageEntity messageEntity = arrayList3.get(i6);
+                    i6++;
+                    if (messageEntity instanceof TLRPC.TL_messageEntitySpoiler) {
+                        this.i = true;
+                        break;
+                    }
                 }
             }
-            query.close();
-        } finally {
+            gc7Var.k.dialog_id = j;
+            if (gc7Var.g1() != j2) {
+                ac7 ac7Var = (ac7) this.d.get(gc7Var.g1(), null);
+                if (ac7Var == null) {
+                    ac7Var = new ac7();
+                    this.d.put(gc7Var.g1(), ac7Var);
+                }
+                ac7Var.d.add(gc7Var);
+            }
+            this.f.add(0, gc7Var);
+            if (fc7Var2.c4()) {
+                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) fc7Var2.k.media;
+                ic7 ic7Var = new ic7();
+                ic7Var.poll = tL_messageMediaPoll.poll;
+                ic7Var.provider = tL_messageMediaPoll.provider;
+                TLRPC.TL_pollResults tL_pollResults = new TLRPC.TL_pollResults();
+                ic7Var.results = tL_pollResults;
+                int i7 = tL_messageMediaPoll.results.total_voters;
+                tL_pollResults.total_voters = i7;
+                ic7Var.a = i7;
+                gc7Var.k.media = ic7Var;
+                if (fc7Var2.D()) {
+                    int size2 = tL_messageMediaPoll.results.results.size();
+                    for (int i8 = 0; i8 < size2; i8++) {
+                        TLRPC.PollAnswerVoters pollAnswerVoters = tL_messageMediaPoll.results.results.get(i8);
+                        if (pollAnswerVoters.chosen) {
+                            TLRPC.PollAnswerVoters pollAnswerVoters2 = new TLRPC.PollAnswerVoters();
+                            pollAnswerVoters2.chosen = pollAnswerVoters.chosen;
+                            pollAnswerVoters2.correct = pollAnswerVoters.correct;
+                            pollAnswerVoters2.flags = pollAnswerVoters.flags;
+                            pollAnswerVoters2.option = pollAnswerVoters.option;
+                            pollAnswerVoters2.voters = pollAnswerVoters.voters;
+                            this.h.add(pollAnswerVoters2);
+                            ic7Var.results.results.add(pollAnswerVoters2);
+                        } else {
+                            ic7Var.results.results.add(pollAnswerVoters);
+                        }
+                    }
+                }
+            }
+            i3 = i5 + 1;
         }
+        fc7 fc7Var3 = null;
+        int i9 = 0;
+        while (true) {
+            int size3 = this.d.size();
+            longSparseArray = this.d;
+            if (i9 >= size3) {
+                break;
+            }
+            ((ac7) longSparseArray.valueAt(i9)).a();
+            i9++;
+        }
+        if (longSparseArray == null || longSparseArray.size() <= 0) {
+            if (arrayList.size() == 1) {
+                int i10 = ((fc7) arrayList.get(0)).D;
+                if (i10 == 0 || i10 == 19) {
+                    this.j = !TextUtils.isEmpty(r1.v);
+                    return;
+                } else {
+                    this.j = !TextUtils.isEmpty(r1.z);
+                    return;
+                }
+            }
+            return;
+        }
+        ac7 ac7Var2 = (ac7) this.d.valueAt(0);
+        ArrayList arrayList4 = ac7Var2.d;
+        if (!arrayList4.isEmpty() && ac7Var2.f.isEmpty()) {
+            ac7Var2.a();
+        }
+        fc7 fc7Var4 = null;
+        int i11 = 0;
+        while (true) {
+            if (i11 >= arrayList4.size()) {
+                fc7Var3 = fc7Var4;
+                break;
+            }
+            fc7 fc7Var5 = (fc7) arrayList4.get(i11);
+            if (!TextUtils.isEmpty(fc7Var5.z)) {
+                if (fc7Var4 != null) {
+                    break;
+                } else {
+                    fc7Var4 = fc7Var5;
+                }
+            }
+            i11++;
+        }
+        this.j = fc7Var3 != null;
     }
 
-    public final yh4 d() {
-        if (Build.VERSION.SDK_INT < 30) {
+    public final hc7 a(ArrayList arrayList) {
+        ArrayList arrayList2 = this.e;
+        if (arrayList2 == null || arrayList2.size() > 1 || arrayList == null) {
             return null;
         }
-        Context context = this.a;
-        TreeSet treeSet = new TreeSet(MediaStore.getExternalVolumeNames(context));
-        if (treeSet.size() != 1) {
+        boolean z = false;
+        for (int i = 0; i < arrayList2.size(); i++) {
+            fc7 fc7Var = (fc7) arrayList2.get(i);
+            if (fc7Var != null) {
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= arrayList.size()) {
+                        break;
+                    }
+                    fc7 fc7Var2 = (fc7) arrayList.get(i2);
+                    if (fc7Var2 != null && fc7Var.i1() == fc7Var2.i1() && fc7.E0(fc7Var.k) == fc7.E0(fc7Var2.k)) {
+                        arrayList2.set(i, fc7Var2);
+                        z = true;
+                        break;
+                    }
+                    i2++;
+                }
+            }
+        }
+        if (!z) {
             return null;
         }
-        String str = (String) treeSet.iterator().next();
-        String str2 = str + ":" + MediaStore.getVersion(context, str);
-        long generation = MediaStore.getGeneration(context, str);
-        yh4 yh4Var = new yh4();
-        yh4Var.a = str2;
-        yh4Var.b = generation;
-        return yh4Var;
+        return new hc7(this.k, this.a, this.b, arrayList2, this.c, null);
+    }
+
+    public final void b(ArrayList arrayList) {
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i >= arrayList2.size()) {
+                return;
+            }
+            fc7 fc7Var = (fc7) arrayList2.get(i);
+            if (this.g.get(fc7Var.i1(), false)) {
+                arrayList.add(fc7Var);
+            }
+            i++;
+        }
     }
 }

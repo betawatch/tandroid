@@ -1,31 +1,18 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class hf1 extends c4 {
-    public static final Parcelable.Creator<hf1> CREATOR = new roe((byte) 10);
-    public ArrayList a;
-    public boolean b;
-    public boolean c;
-    public int d;
+public final class hf1 {
+    public static final wa c = new wa((byte) 18);
+    public final c73 a;
+    public final int b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.h(parcel, 1, this.a);
-        boolean z = this.b;
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.c;
-        hkf.q(parcel, 3, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        int i2 = this.d;
-        hkf.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        hkf.s(parcel, r);
+    public hf1(SpannableStringBuilder spannableStringBuilder, Layout.Alignment alignment, float f, int i, float f2, int i2, boolean z, int i3, int i4) {
+        this.a = new c73(spannableStringBuilder, alignment, null, null, f, 0, i, f2, i2, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, z, z ? i3 : -16777216, TLObject.FLAG_31, 0.0f, 0);
+        this.b = i4;
     }
 }

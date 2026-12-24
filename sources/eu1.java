@@ -1,39 +1,22 @@
 // default package
 
-import android.animation.LayoutTransition;
-import android.view.View;
-import android.view.ViewGroup;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class eu1 implements LayoutTransition.TransitionListener {
-    public od a;
-    public int b;
-    public final /* synthetic */ s6 c;
-    public final /* synthetic */ zw1 d;
+public final class eu1 extends lr0 {
+    public final /* synthetic */ iu1 O;
 
-    public eu1(zw1 zw1Var, s6 s6Var) {
-        this.d = zw1Var;
-        this.c = s6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eu1(iu1 iu1Var, Context context, int i, k0c k0cVar) {
+        super(i, k0cVar, context);
+        this.O = iu1Var;
     }
 
-    @Override // android.animation.LayoutTransition.TransitionListener
-    public final void endTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        int i2 = this.b - 1;
-        this.b = i2;
-        if (i2 != 0 || this.a == null) {
-            return;
-        }
-        this.c.getViewTreeObserver().removeOnPreDrawListener(this.a);
-        this.a = null;
-    }
-
-    @Override // android.animation.LayoutTransition.TransitionListener
-    public final void startTransition(LayoutTransition layoutTransition, ViewGroup viewGroup, View view, int i) {
-        if (this.b == 0 && this.a == null) {
-            this.a = new od(this, (byte) 2);
-            this.c.getViewTreeObserver().addOnPreDrawListener(this.a);
-        }
-        this.b++;
+    @Override // lr0
+    public final int getSideMenuWidth() {
+        zv1 zv1Var = this.O.R;
+        int i = zv1.Sd;
+        return zv1Var.m7();
     }
 }

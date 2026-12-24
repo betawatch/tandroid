@@ -1,80 +1,70 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class dba extends b63 {
-    public long b;
-    public long[] c;
-    public long[] d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class dba extends FrameLayout {
+    private final Path a;
+    public final Paint b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ k0c e;
+    public final /* synthetic */ Integer f;
+    public final /* synthetic */ jca h;
 
-    public static Serializable h(int i, jd8 jd8Var) {
-        if (i == 0) {
-            return Double.valueOf(Double.longBitsToDouble(jd8Var.u()));
-        }
-        if (i == 1) {
-            return Boolean.valueOf(jd8Var.A() == 1);
-        }
-        if (i == 2) {
-            return j(jd8Var);
-        }
-        if (i != 3) {
-            if (i == 8) {
-                return i(jd8Var);
-            }
-            if (i != 10) {
-                if (i != 11) {
-                    return null;
-                }
-                Date date = new Date((long) Double.longBitsToDouble(jd8Var.u()));
-                jd8Var.O(2);
-                return date;
-            }
-            int E = jd8Var.E();
-            ArrayList arrayList = new ArrayList(E);
-            for (int i2 = 0; i2 < E; i2++) {
-                Serializable h = h(jd8Var.A(), jd8Var);
-                if (h != null) {
-                    arrayList.add(h);
-                }
-            }
-            return arrayList;
-        }
-        HashMap hashMap = new HashMap();
-        while (true) {
-            String j = j(jd8Var);
-            int A = jd8Var.A();
-            if (A == 9) {
-                return hashMap;
-            }
-            Serializable h2 = h(A, jd8Var);
-            if (h2 != null) {
-                hashMap.put(j, h2);
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dba(jca jcaVar, Context context, boolean z, boolean z2, k0c k0cVar, Integer num) {
+        super(context);
+        this.h = jcaVar;
+        this.c = z;
+        this.d = z2;
+        this.e = k0cVar;
+        this.f = num;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
-    public static HashMap i(jd8 jd8Var) {
-        int E = jd8Var.E();
-        HashMap hashMap = new HashMap(E);
-        for (int i = 0; i < E; i++) {
-            String j = j(jd8Var);
-            Serializable h = h(jd8Var.A(), jd8Var);
-            if (h != null) {
-                hashMap.put(j, h);
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF;
+        jca jcaVar = this.h;
+        if (!jcaVar.R0) {
+            super.dispatchDraw(canvas);
+            return;
         }
-        return hashMap;
-    }
-
-    public static String j(jd8 jd8Var) {
-        int H = jd8Var.H();
-        int i = jd8Var.b;
-        jd8Var.O(H);
-        return new String(jd8Var.a, i, H);
+        if (!this.c) {
+            super.dispatchDraw(canvas);
+            return;
+        }
+        canvas.save();
+        boolean z = this.d;
+        Paint paint = this.b;
+        if (z) {
+            p0c.m(paint);
+        }
+        paint.setColor(p0c.u0(p0c.A8, this.e));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        float width = (this.f == null ? getWidth() / 2.0f : r1.intValue()) + bm.M(20.0f);
+        float width2 = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
+        if (jcaVar.l()) {
+            rectF = bm.P;
+            rectF.set((width - (jcaVar.b1 * width)) + getPaddingLeft(), ho4.z(1.0f, jcaVar.c1, height, getPaddingTop()), ((width2 - width) * jcaVar.b1) + getPaddingLeft() + width, getPaddingTop() + height);
+        } else {
+            rectF = bm.P;
+            rectF.set((width - (jcaVar.b1 * width)) + getPaddingLeft(), getPaddingTop(), ((width2 - width) * jcaVar.b1) + getPaddingLeft() + width, (height * jcaVar.c1) + getPaddingTop());
+        }
+        this.a.rewind();
+        this.a.addRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

@@ -1,50 +1,45 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class dj5 extends TextView {
-    public final RectF a;
-    public final Paint b;
+public final /* synthetic */ class dj5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pj5 b;
 
-    public dj5(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(-16711936);
+    public /* synthetic */ dj5(pj5 pj5Var, byte b) {
+        this.a = b;
+        this.b = pj5Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        canvas.drawRoundRect(rectF, cm.M(8.0f), cm.M(8.0f), this.b);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        paint.setColor(-16711936);
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        canvas.drawRoundRect(rectF, cm.M(8.0f), cm.M(8.0f), paint);
-        super.onDraw(canvas);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        pj5 pj5Var = this.b;
+        switch (b) {
+            case 0:
+                pj5Var.Y = null;
+                pj5Var.a0.b();
+                pj5Var.h.b();
+                pj5Var.m0();
+                pj5Var.x0();
+                pj5Var.y0();
+                break;
+            case 1:
+                pj5Var.f.r.clearFocus();
+                pj5Var.f.r.requestFocus();
+                bm.I3(pj5Var.f.r);
+                break;
+            case 2:
+                pj5Var.t0();
+                break;
+            case 3:
+                pj5Var.s0(pj5Var.p0());
+                break;
+            default:
+                pj5Var.s0(pj5Var.p0());
+                break;
+        }
     }
 }

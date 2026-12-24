@@ -1,37 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.concurrent.Callable;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum kgf implements aae {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+public final /* synthetic */ class kgf implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pua b;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    kgf(int i) {
-        this.a = i;
+    public /* synthetic */ kgf(pua puaVar, byte b) {
+        this.a = b;
+        this.b = puaVar;
     }
 
-    @Override // aae
-    public final int zza() {
-        return this.a;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        switch (this.a) {
+        }
+        return this.b.a();
     }
 }

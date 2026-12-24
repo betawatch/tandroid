@@ -1,24 +1,22 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class fnb implements mo4 {
+    public final /* synthetic */ xnb a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class fnb implements RequestDelegate {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ md6 b;
-    public final /* synthetic */ vnb c;
-
-    public fnb(vnb vnbVar, long j, md6 md6Var) {
-        this.c = vnbVar;
-        this.a = j;
-        this.b = md6Var;
+    public fnb(xnb xnbVar) {
+        this.a = xnbVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        cm.f3(new zg9(this, tLObject, this.a, this.b, (byte) 11));
+    @Override // mo4
+    public final void setInvert(float f) {
+        xnb xnbVar = this.a;
+        bm.n3(xnbVar.n, f > 0.5f);
+        bm.q3(xnbVar.n, f > 0.5f);
+    }
+
+    @Override // mo4
+    public final void invalidate() {
     }
 }

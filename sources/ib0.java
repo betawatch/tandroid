@@ -1,46 +1,25 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ib0 extends x53 {
-    public final Context a;
-    public final cn2 b;
-    public final cn2 c;
-    public final String d;
+public final class ib0 {
+    public final String a;
+    public final long b;
+    public final long c;
 
-    public ib0(Context context, cn2 cn2Var, cn2 cn2Var2, String str) {
-        if (context == null) {
-            ild.c("Null applicationContext");
-            throw null;
-        }
-        this.a = context;
-        if (cn2Var == null) {
-            ild.c("Null wallClock");
-            throw null;
-        }
-        this.b = cn2Var;
-        if (cn2Var2 == null) {
-            ild.c("Null monotonicClock");
-            throw null;
-        }
-        this.c = cn2Var2;
-        if (str != null) {
-            this.d = str;
-        } else {
-            ild.c("Null backendName");
-            throw null;
-        }
+    public ib0(long j, long j2, String str) {
+        this.a = str;
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof x53) {
-            ib0 ib0Var = (ib0) ((x53) obj);
-            if (this.a.equals(ib0Var.a) && this.b.equals(ib0Var.b) && this.c.equals(ib0Var.c) && this.d.equals(ib0Var.d)) {
+        if (obj instanceof ib0) {
+            ib0 ib0Var = (ib0) obj;
+            if (this.a.equals(ib0Var.a) && this.b == ib0Var.b && this.c == ib0Var.c) {
                 return true;
             }
         }
@@ -48,17 +27,18 @@ public final class ib0 extends x53 {
     }
 
     public final int hashCode() {
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        long j = this.b;
+        long j2 = this.c;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
         sb.append(this.a);
-        sb.append(", wallClock=");
+        sb.append(", tokenExpirationTimestamp=");
         sb.append(this.b);
-        sb.append(", monotonicClock=");
-        sb.append(this.c);
-        sb.append(", backendName=");
-        return y40.k(sb, this.d, "}");
+        sb.append(", tokenCreationTimestamp=");
+        return j47.p(sb, this.c, "}");
     }
 }

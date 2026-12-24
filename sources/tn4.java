@@ -1,55 +1,58 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class tn4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class tn4 {
+    public long a;
+    public long b;
+    public long c;
+    public long d;
+    public long e;
+    public long f;
+    public final boolean[] g = new boolean[15];
+    public int h;
 
-    public tn4(thb thbVar, float f, int i) {
-        this.a = (byte) 1;
-        this.d = thbVar;
-        this.b = f;
-        this.c = i;
+    public final boolean a() {
+        return this.d > 15 && this.h == 0;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
-        int i = this.c;
-        View view = this.d;
-        switch (b) {
-            case 0:
-                un4 un4Var = (un4) view;
-                un4Var.b(i == 5 ? 0.0f : -f, i + 1);
-                un4Var.H = 0.0f;
-                un4Var.invalidate();
-                break;
-            case 1:
-                thb thbVar = (thb) view;
-                thbVar.g0 = f;
-                if (thbVar.getValue() != i) {
-                    thbVar.e(thbVar.getValue());
+    public final void b(long j) {
+        long j2 = this.d;
+        if (j2 == 0) {
+            this.a = j;
+        } else if (j2 == 1) {
+            long j3 = j - this.a;
+            this.b = j3;
+            this.f = j3;
+            this.e = 1L;
+        } else {
+            long j4 = j - this.c;
+            int i = (int) (j2 % 15);
+            long abs = Math.abs(j4 - this.b);
+            boolean[] zArr = this.g;
+            if (abs <= 1000000) {
+                this.e++;
+                this.f += j4;
+                if (zArr[i]) {
+                    zArr[i] = false;
+                    this.h--;
                 }
-                thbVar.invalidate();
-                break;
-            default:
-                ((pid) view).c(i, f, false);
-                break;
+            } else if (!zArr[i]) {
+                zArr[i] = true;
+                this.h++;
+            }
         }
+        this.d++;
+        this.c = j;
     }
 
-    public /* synthetic */ tn4(View view, int i, float f, byte b) {
-        this.a = b;
-        this.d = view;
-        this.c = i;
-        this.b = f;
+    public final void c() {
+        this.d = 0L;
+        this.e = 0L;
+        this.f = 0L;
+        this.h = 0;
+        Arrays.fill(this.g, false);
     }
 }

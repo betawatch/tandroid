@@ -1,128 +1,72 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.messenger.Utilities;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class v89 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w89 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class v89 extends c4 {
+    public static final Parcelable.Creator<v89> CREATOR = new ynd(24);
+    public final String a;
+    public final String b;
+    public final ste c;
+    public final k60 d;
+    public final j60 e;
+    public final l60 f;
+    public final h60 h;
+    public final String n;
 
-    public /* synthetic */ v89(w89 w89Var, byte b) {
-        this.a = b;
-        this.b = w89Var;
+    public v89(String str, String str2, byte[] bArr, k60 k60Var, j60 j60Var, l60 l60Var, h60 h60Var, String str3) {
+        ste o = bArr == null ? null : ste.o(bArr.length, bArr);
+        boolean z = false;
+        raf.a("Must provide a response object.", (k60Var != null && j60Var == null && l60Var == null) || (k60Var == null && j60Var != null && l60Var == null) || (k60Var == null && j60Var == null && l60Var != null));
+        if (l60Var != null || (str != null && o != null)) {
+            z = true;
+        }
+        raf.a("Must provide id and rawId if not an error response.", z);
+        this.a = str;
+        this.b = str2;
+        this.c = o;
+        this.d = k60Var;
+        this.e = j60Var;
+        this.f = l60Var;
+        this.h = h60Var;
+        this.n = str3;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0075, code lost:
-    
-        if (r2.getHeight() == r4.b.getHeight()) goto L41;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b;
-        ra9[] ra9VarArr;
-        byte b2 = this.a;
-        w89 w89Var = this.b;
-        switch (b2) {
-            case 0:
-                synchronized (w89Var.b) {
-                    ra9[] ra9VarArr2 = w89Var.c;
-                    ra9 ra9Var = ra9VarArr2[0];
-                    ra9[] ra9VarArr3 = w89Var.d;
-                    b = 2;
-                    ra9VarArr = new ra9[]{ra9Var, ra9VarArr3[0], ra9VarArr2[1], ra9VarArr3[1], ra9VarArr2[2], ra9VarArr3[2]};
-                }
-                boolean z = false;
-                for (int i = 0; i < 6; i += 2) {
-                    ra9 ra9Var2 = ra9VarArr[i];
-                    ra9 ra9Var3 = ra9VarArr[i + 1];
-                    if (ra9Var2 != null && !ra9Var2.c && ra9Var2.f) {
-                        ra9Var2.e = true;
-                        if (ra9Var3 != null) {
-                            Bitmap bitmap = ra9Var3.b;
-                            if (!ra9Var3.d) {
-                                if (bitmap.getWidth() == ra9Var2.b.getWidth()) {
-                                    break;
-                                }
-                            }
-                        }
-                        if (ra9Var3 != null) {
-                            ra9Var3.a();
-                        }
-                        ra9Var3 = new ra9();
-                        Bitmap createBitmap = Bitmap.createBitmap(ra9Var2.b.getWidth(), ra9Var2.b.getHeight(), Bitmap.Config.ARGB_8888);
-                        ra9Var3.b = createBitmap;
-                        ra9Var3.a = new Canvas(createBitmap);
-                        synchronized (w89Var.b) {
-                            ra9[] ra9VarArr4 = w89Var.d;
-                            int i2 = 0;
-                            while (true) {
-                                ra9[] ra9VarArr5 = w89Var.c;
-                                if (i2 >= ra9VarArr5.length) {
-                                    i2 = 0;
-                                } else if (ra9VarArr5[i2] != ra9Var2) {
-                                    i2++;
-                                }
-                            }
-                            ra9VarArr4[i2] = ra9Var3;
-                        }
-                        Bitmap bitmap2 = ra9Var2.b;
-                        Utilities.stackBlurBitmap(bitmap2, Math.max(10, bitmap2.getWidth() / v18.J2));
-                        synchronized (w89Var.b) {
-                            if (!ra9Var3.d) {
-                                ra9Var3.f = false;
-                                ra9Var3.b.eraseColor(0);
-                            }
-                            ra9Var3.a.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
-                            ra9Var3.f = true;
-                            Bitmap bitmap3 = ra9Var3.b;
-                            int i3 = 0;
-                            while (true) {
-                                ra9[] ra9VarArr6 = w89Var.c;
-                                if (i3 >= ra9VarArr6.length) {
-                                    i3 = 0;
-                                } else if (ra9VarArr6[i3] != ra9Var2) {
-                                    i3++;
-                                }
-                            }
-                            w89Var.a(i3, bitmap3);
-                        }
-                        if (!ra9Var2.d) {
-                            ra9Var2.f = false;
-                            ra9Var2.b.eraseColor(0);
-                        }
-                        ra9Var2.e = false;
-                        if (!ra9Var2.d && ra9Var2.c) {
-                            ra9Var2.d = true;
-                            ra9Var2.b.recycle();
-                        }
-                        z = true;
-                    }
-                }
-                if (z && w89Var.e && w89Var.h != null) {
-                    w89Var.postInvalidateOnAnimation();
-                }
-                if (w89Var.e && (w89Var.J || w89Var.L)) {
-                    cm.f3(new v89(w89Var, b));
-                    return;
-                } else {
-                    w89Var.e = false;
-                    return;
-                }
-            case 1:
-                w89Var.L = true;
-                w89Var.postInvalidateOnAnimation();
-                return;
-            default:
-                w89Var.b();
-                sa9.a.postRunnable(w89Var.s);
-                return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof v89)) {
+            return false;
         }
+        v89 v89Var = (v89) obj;
+        return o9f.a(this.a, v89Var.a) && o9f.a(this.b, v89Var.b) && o9f.a(this.c, v89Var.c) && o9f.a(this.d, v89Var.d) && o9f.a(this.e, v89Var.e) && o9f.a(this.f, v89Var.f) && o9f.a(this.h, v89Var.h) && o9f.a(this.n, v89Var.n);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.e, this.d, this.f, this.h, this.n});
+    }
+
+    public final String toString() {
+        ste steVar = this.c;
+        String b = e7e.b(steVar == null ? null : steVar.p());
+        String valueOf = String.valueOf(this.d);
+        String valueOf2 = String.valueOf(this.e);
+        String valueOf3 = String.valueOf(this.f);
+        String valueOf4 = String.valueOf(this.h);
+        StringBuilder l = m0c.l("PublicKeyCredential{\n id='", this.a, "', \n type='", this.b, "', \n rawId=");
+        j47.u(l, b, ", \n registerResponse=", valueOf, ", \n signResponse=");
+        j47.u(l, valueOf2, ", \n errorResponse=", valueOf3, ", \n extensionsClientOutputs=");
+        l.append(valueOf4);
+        l.append(", \n authenticatorAttachment='");
+        l.append(this.n);
+        l.append("'}");
+        return l.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        p1f.a.b();
+        throw null;
     }
 }

@@ -1,6 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class r16 {
+public final class r16 extends xmc {
+    public final Object b;
+    public boolean c;
+
+    public r16(Object obj) {
+        super((byte) 0);
+        this.b = obj;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return !this.c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.c) {
+            ad5.n();
+            return null;
+        }
+        this.c = true;
+        return this.b;
+    }
 }

@@ -1,82 +1,20 @@
 // default package
 
-import java.util.ArrayDeque;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class j66 implements Iterator {
-    public Iterator a;
-    public Iterator b;
-    public Iterator c;
-    public ArrayDeque d;
+public final class j66 {
+    public final vgf a;
+    public final hpe b;
+    public final m84 c;
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        Iterator it;
-        while (true) {
-            Iterator it2 = this.b;
-            it2.getClass();
-            if (it2.hasNext()) {
-                return true;
-            }
-            while (true) {
-                Iterator it3 = this.c;
-                if (it3 != null && it3.hasNext()) {
-                    it = this.c;
-                    break;
-                }
-                ArrayDeque arrayDeque = this.d;
-                if (arrayDeque == null || arrayDeque.isEmpty()) {
-                    break;
-                }
-                this.c = (Iterator) this.d.removeFirst();
-            }
-            it = null;
-            this.c = it;
-            if (it == null) {
-                return false;
-            }
-            Iterator it4 = (Iterator) it.next();
-            this.b = it4;
-            if (it4 instanceof j66) {
-                j66 j66Var = (j66) it4;
-                this.b = j66Var.b;
-                ArrayDeque arrayDeque2 = this.d;
-                if (arrayDeque2 == null) {
-                    arrayDeque2 = new ArrayDeque();
-                    this.d = arrayDeque2;
-                }
-                arrayDeque2.addFirst(this.c);
-                if (j66Var.d != null) {
-                    while (!j66Var.d.isEmpty()) {
-                        this.d.addFirst((Iterator) j66Var.d.removeLast());
-                    }
-                }
-                this.c = j66Var.c;
-            }
+    public j66(hpe hpeVar, m84 m84Var) {
+        vgf b;
+        this.b = hpeVar;
+        this.c = m84Var;
+        hpeVar.getClass();
+        synchronized (gif.class) {
+            b = gif.b(new jff("language-id"));
         }
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            wd5.o();
-            return null;
-        }
-        Iterator it = this.b;
-        this.a = it;
-        return it.next();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        Iterator it = this.a;
-        if (it == null) {
-            wzb.b("no calls to next() since the last call to remove()");
-        } else {
-            it.remove();
-            this.a = null;
-        }
+        this.a = b;
     }
 }

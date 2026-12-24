@@ -1,115 +1,13 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Point;
-import android.view.KeyEvent;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ro2 extends gn9 {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ KeyEvent.Callback f;
+public interface ro2 {
+    void a(boolean z);
 
-    public /* synthetic */ ro2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
-        this.c = b;
-        this.f = callback;
-        this.d = context;
-        this.e = obj;
-    }
+    void b();
 
-    @Override // gn9
-    public final int b() {
-        switch (this.c) {
-            case 0:
-                return po2.a().size();
-            default:
-                return ((ui7) this.f).Q.size();
-        }
-    }
+    void c(int i, int i2, boolean z);
 
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        byte b = this.c;
-        KeyEvent.Callback callback = this.f;
-        int i2 = 0;
-        switch (b) {
-            case 0:
-                so2 so2Var = (so2) co9Var.a;
-                po2 po2Var = (po2) po2.a().get(i);
-                boolean z = i == so2Var.s;
-                so2Var.setDrawable(new qo2(po2Var, false));
-                so2Var.b(po2Var.equals(((to2) callback).b), z);
-                so2Var.s = i;
-                break;
-            default:
-                ui7 ui7Var = (ui7) callback;
-                ArrayList arrayList = ui7Var.Q;
-                ug7 ug7Var = (ug7) arrayList.get((b() - 1) - i);
-                bf2 bf2Var = (bf2) co9Var.a;
-                pg7 j = ui7Var.j(ug7Var);
-                bf2Var.setInvalidatesParent(j != null);
-                bf2Var.D3(ug7Var, j, false, false, false, false);
-                if (!ui7Var.S.i() && arrayList.size() >= 10) {
-                    i2 = arrayList.size() % 10;
-                }
-                if (i == i2 && !ug7Var.u5()) {
-                    ui7Var.T = bf2Var;
-                    Point point = cm.q;
-                    bf2Var.F3(point.x, point.y);
-                    ui7Var.U = ug7Var.f1();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        byte b = this.c;
-        Context context = this.d;
-        switch (b) {
-            case 0:
-                so2 so2Var = new so2((Activity) context);
-                so2Var.setLayoutParams(new on9(cm.M(46.0f), cm.M(56.0f)));
-                so2Var.setBackground(j6c.c0(553648127, 1, -1));
-                return new lm9(so2Var);
-            default:
-                ui7 ui7Var = (ui7) this.f;
-                ti7 ti7Var = new ti7(ui7Var, context, ui7Var.c, (f6c) this.e);
-                ti7Var.setDelegate(new en2((byte) 23));
-                return new lm9(ti7Var);
-        }
-    }
-
-    @Override // gn9
-    public final void y(co9 co9Var) {
-        switch (this.c) {
-            case 0:
-                so2 so2Var = (so2) co9Var.a;
-                ((hs4) this.e).a(so2Var);
-                int i = so2Var.s;
-                if (i >= 0 && i < po2.a().size()) {
-                    po2 po2Var = (po2) po2.a().get(so2Var.s);
-                    so2Var.setDrawable(new qo2(po2Var, false));
-                    so2Var.b(po2Var.equals(((to2) this.f).b), false);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // gn9
-    public final void z(co9 co9Var) {
-        switch (this.c) {
-            case 0:
-                hs4 hs4Var = (hs4) this.e;
-                hs4Var.d.remove((so2) co9Var.a);
-                break;
-        }
-    }
+    int d(int i);
 }

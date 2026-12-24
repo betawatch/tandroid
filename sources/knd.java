@@ -1,74 +1,49 @@
 // default package
 
-import android.os.Build;
-import android.view.WindowInsets;
-import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class knd extends WindowInsetsAnimation$Callback {
-    public final and a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+public final class knd extends ind {
+    public static final knd w = new knd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient boolean s;
 
-    public knd(and andVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = andVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public knd(int i, Object[] objArr) {
+        super((byte) 1);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public final nnd a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        nnd nndVar = (nnd) hashMap.get(windowInsetsAnimation);
-        if (nndVar == null) {
-            nndVar = new nnd(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                nndVar.a = new lnd(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, nndVar);
-        }
-        return nndVar;
+    @Override // java.util.List
+    public final Object get(int i) {
+        iif.a(i, this.s ? 1 : 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
+    @Override // ind, oid
+    public final int l(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        boolean z = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
+        return z ? 1 : 0;
     }
 
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
+    @Override // oid
+    public final int m() {
+        return this.s ? 1 : 0;
     }
 
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
-        }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            nnd a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
-        }
-        cod h = cod.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
+    @Override // oid
+    public final Object[] o() {
+        return this.r;
     }
 
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        hsa e = this.a.e(a(windowInsetsAnimation), new hsa(bounds));
-        e.getClass();
-        nh3.d();
-        return nh3.a(((u16) e.b).d(), ((u16) e.c).d());
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s ? 1 : 0;
     }
 }

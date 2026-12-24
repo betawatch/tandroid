@@ -1,10 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.TextUtils;
+import android.view.View;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class h8d {
-    public int a;
-    public int b;
-    public long c;
-    public float d;
+public final /* synthetic */ class h8d implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m8d b;
+
+    public /* synthetic */ h8d(m8d m8dVar, byte b) {
+        this.a = b;
+        this.b = m8dVar;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        m8d m8dVar = this.b;
+        switch (b) {
+            case 0:
+                if (m8dVar.y != null) {
+                    bm.x1(m8dVar.O);
+                    m8dVar.m0(m8dVar.y, null);
+                    break;
+                }
+                break;
+            case 1:
+                if (m8dVar.y != null) {
+                    bm.x1(m8dVar.O);
+                    m8dVar.m0(m8dVar.y, null);
+                    break;
+                }
+                break;
+            case 2:
+                ClipboardManager clipboardManager = (ClipboardManager) m8dVar.getParentActivity().getSystemService("clipboard");
+                if (clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                    ClipData primaryClip = clipboardManager.getPrimaryClip();
+                    if (primaryClip != null && primaryClip.getItemCount() != 0) {
+                        CharSequence coerceToText = primaryClip.getItemAt(0).coerceToText(m8dVar.getParentActivity());
+                        if (!TextUtils.isEmpty(coerceToText)) {
+                            m8dVar.O.setText(coerceToText.toString().trim());
+                            n7 n7Var = m8dVar.O;
+                            n7Var.setSelection(n7Var.length());
+                            break;
+                        } else {
+                            m8dVar.T = false;
+                            m8dVar.q0(true);
+                            break;
+                        }
+                    } else {
+                        m8dVar.T = false;
+                        m8dVar.q0(true);
+                        break;
+                    }
+                } else {
+                    m8dVar.T = false;
+                    m8dVar.q0(true);
+                    break;
+                }
+                break;
+            default:
+                m8dVar.i0();
+                break;
+        }
+    }
 }

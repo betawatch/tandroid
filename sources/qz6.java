@@ -1,66 +1,8 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import android.os.SystemClock;
-import android.view.Surface;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class qz6 implements Handler.Callback {
-    public final Handler a;
-    public final /* synthetic */ rz6 b;
-
-    public qz6(rz6 rz6Var, zy6 zy6Var) {
-        this.b = rz6Var;
-        Handler r = ovc.r(this);
-        this.a = r;
-        zy6Var.q(this, r);
-    }
-
-    public final void a(long j) {
-        Surface surface;
-        rz6 rz6Var = this.b;
-        iga igaVar = rz6Var.f1;
-        if (this != rz6Var.T1 || rz6Var.f0 == null) {
-            return;
-        }
-        if (j == Long.MAX_VALUE) {
-            rz6Var.P0 = true;
-            return;
-        }
-        try {
-            rz6Var.I0(j);
-            b1d b1dVar = rz6Var.O1;
-            if (!b1dVar.equals(b1d.d) && !b1dVar.equals(rz6Var.P1)) {
-                rz6Var.P1 = b1dVar;
-                igaVar.M(b1dVar);
-            }
-            rz6Var.R0.e++;
-            uyc uycVar = rz6Var.i1;
-            boolean z = uycVar.e != 3;
-            uycVar.e = 3;
-            uycVar.k.getClass();
-            uycVar.g = ovc.X(SystemClock.elapsedRealtime());
-            if (z && (surface = rz6Var.y1) != null) {
-                igaVar.J(surface);
-                rz6Var.B1 = true;
-            }
-            rz6Var.n0(j);
-        } catch (dc4 e) {
-            rz6Var.Q0 = e;
-        }
-    }
-
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        if (message.what != 0) {
-            return false;
-        }
-        int i = message.arg1;
-        int i2 = message.arg2;
-        String str = ovc.a;
-        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
-        return true;
-    }
+public final class qz6 {
+    public String a;
+    public String b;
 }

@@ -1,163 +1,319 @@
 // default package
 
-import java.io.BufferedInputStream;
-import java.io.FilterInputStream;
-import java.io.IOException;
+import android.media.MediaCodecInfo;
+import android.os.Build;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class su6 extends FilterInputStream {
-    public final /* synthetic */ byte a;
+public abstract class su6 {
+    public static final HashMap a = new HashMap();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ su6(BufferedInputStream bufferedInputStream, byte b) {
-        super(bufferedInputStream);
-        this.a = b;
-    }
-
-    public static int a(int i) {
-        if (i >= 48 && i <= 57) {
-            return i - 48;
-        }
-        if (i >= 65 && i <= 70) {
-            return i - 55;
-        }
-        if (i < 97 || i > 102) {
-            return 0;
-        }
-        return i - 87;
-    }
-
-    public final void b(int i, byte[] bArr) {
-        int i2 = 0;
-        while (i2 < i) {
-            int read = read(bArr, i2, i - i2);
-            if (read <= 0) {
-                throw new t26(i2);
+    public static void a(String str, ArrayList arrayList) {
+        if ("audio/raw".equals(str)) {
+            if (Build.VERSION.SDK_INT < 26 && Build.DEVICE.equals("R9") && arrayList.size() == 1 && ((ku6) arrayList.get(0)).a.equals("OMX.MTK.AUDIO.DECODER.RAW")) {
+                arrayList.add(ku6.i("OMX.google.raw.decoder", "audio/raw", "audio/raw", null, false, true, false, false));
             }
-            i2 += read;
+            Collections.sort(arrayList, new p01(new vi6((byte) 7), (byte) 6));
+        }
+        if (Build.VERSION.SDK_INT >= 32 || arrayList.size() <= 1 || !"OMX.qti.audio.decoder.flac".equals(((ku6) arrayList.get(0)).a)) {
+            return;
+        }
+        arrayList.add((ku6) arrayList.remove(0));
+    }
+
+    public static MediaCodecInfo.CodecProfileLevel b(int i, int i2) {
+        MediaCodecInfo.CodecProfileLevel codecProfileLevel = new MediaCodecInfo.CodecProfileLevel();
+        codecProfileLevel.profile = i;
+        codecProfileLevel.level = i2;
+        return codecProfileLevel;
+    }
+
+    public static String c(is4 is4Var) {
+        an2 d;
+        boolean z;
+        String str = is4Var.t;
+        if ("audio/eac3-joc".equals(str)) {
+            if (Objects.equals(Build.MANUFACTURER, "Google")) {
+                return null;
+            }
+            return "audio/eac3";
+        }
+        if ("audio/vnd.dts.hd".equals(str) || "audio/vnd.dts.uhd;profile=p2".equals(str)) {
+            return "audio/vnd.dts";
+        }
+        if ("video/dolby-vision".equals(str) && (d = bn2.d(is4Var)) != null && (z = d.c)) {
+            uaf.p(z);
+            int i = d.a;
+            if (i == 16 || i == 256) {
+                return "video/hevc";
+            }
+            if (i == 512) {
+                return "video/avc";
+            }
+            if (i == 1024) {
+                lo2 lo2Var = is4Var.L;
+                if (lo2Var != null && lo2Var.c == 6 && lo2Var.b == 1) {
+                    return null;
+                }
+                return "video/av01";
+            }
+        }
+        if ("video/mv-hevc".equals(str)) {
+            return "video/hevc";
+        }
+        return null;
+    }
+
+    public static String d(MediaCodecInfo mediaCodecInfo, String str, String str2) {
+        for (String str3 : mediaCodecInfo.getSupportedTypes()) {
+            if (str3.equalsIgnoreCase(str2)) {
+                return str3;
+            }
+        }
+        if (str2.equals("video/dolby-vision")) {
+            if ("OMX.MS.HEVCDV.Decoder".equals(str)) {
+                return "video/hevcdv";
+            }
+            if ("OMX.RTK.video.decoder".equals(str) || "OMX.realtek.video.decoder.tunneled".equals(str)) {
+                return "video/dv_hevc";
+            }
+            return null;
+        }
+        if (str2.equals("video/mv-hevc")) {
+            if ("c2.qti.mvhevc.decoder".equals(str) || "c2.qti.mvhevc.decoder.secure".equals(str)) {
+                return "video/x-mvhevc";
+            }
+            return null;
+        }
+        if (str2.equals("audio/alac") && "OMX.lge.alac.decoder".equals(str)) {
+            return "audio/x-lg-alac";
+        }
+        if (str2.equals("audio/flac") && "OMX.lge.flac.decoder".equals(str)) {
+            return "audio/x-lg-flac";
+        }
+        if (str2.equals("audio/ac3") && "OMX.lge.ac3.decoder".equals(str)) {
+            return "audio/lg-ac3";
+        }
+        return null;
+    }
+
+    public static synchronized List e(String str, boolean z, boolean z2) {
+        synchronized (su6.class) {
+            ou6 ou6Var = new ou6(str, z, z2);
+            HashMap hashMap = a;
+            List list = (List) hashMap.get(ou6Var);
+            if (list != null) {
+                return list;
+            }
+            ArrayList f = f(ou6Var, new t41(z, z2, str.equals("video/mv-hevc")));
+            if (z && f.isEmpty() && Build.VERSION.SDK_INT == 23) {
+                f = f(ou6Var, new qof((byte) 21));
+                if (!f.isEmpty()) {
+                    rtd.f("MediaCodecUtil", "MediaCodecList API didn't list secure decoder for: " + str + ". Assuming: " + ((ku6) f.get(0)).a);
+                }
+            }
+            a(str, f);
+            lv5 q = lv5.q(f);
+            hashMap.put(ou6Var, q);
+            return q;
         }
     }
 
-    public final ikd c() {
-        byte[] bArr;
-        byte[] bArr2 = new byte[8];
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x00ac, code lost:
+    
+        if (r3 != r11) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:80:0x0068, code lost:
+    
+        if (r11 == false) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:81:0x0059, code lost:
+    
+        if (r17 != false) goto L19;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x00fe A[Catch: Exception -> 0x0148, TRY_ENTER, TryCatch #2 {Exception -> 0x0148, blocks: (B:3:0x000a, B:5:0x001f, B:7:0x0029, B:11:0x011d, B:12:0x002f, B:14:0x003f, B:42:0x00f6, B:45:0x00fe, B:47:0x0104, B:50:0x0125, B:51:0x0146), top: B:2:0x000a }] */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0125 A[ADDED_TO_REGION, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static ArrayList f(ou6 ou6Var, qu6 qu6Var) {
+        boolean z;
+        String str;
+        int i;
+        boolean j;
+        boolean z2;
+        ou6 ou6Var2 = ou6Var;
+        boolean z3 = ou6Var2.b;
         try {
-            b(2, bArr2);
-            byte b = bArr2[0];
-            boolean z = (b & 128) != 0;
-            boolean z2 = (b & 64) != 0;
-            boolean z3 = (b & 32) != 0;
-            boolean z4 = (b & 16) != 0;
-            int i = b & 15;
-            byte b2 = bArr2[1];
-            boolean z5 = (b2 & 128) != 0;
-            long j = b2 & Byte.MAX_VALUE;
-            if (j == 126) {
-                b(2, bArr2);
-                j = ((bArr2[0] & 255) << 8) | (bArr2[1] & 255);
-            } else if (j == 127) {
-                b(8, bArr2);
-                byte b3 = bArr2[0];
-                if ((b3 & 128) != 0) {
-                    throw new fkd(21, "The payload length of a frame is invalid.");
-                }
-                j = ((b3 & 255) << 56) | ((bArr2[1] & 255) << 48) | ((bArr2[2] & 255) << 40) | ((bArr2[3] & 255) << 32) | ((bArr2[4] & 255) << 24) | ((bArr2[5] & 255) << 16) | ((bArr2[6] & 255) << 8) | (bArr2[7] & 255);
-            }
-            byte[] bArr3 = null;
-            if (z5) {
-                bArr = new byte[4];
-                b(4, bArr);
-            } else {
-                bArr = null;
-            }
-            if (2147483647L < j) {
-                try {
-                    skip(j);
-                } catch (IOException unused) {
-                }
-                throw new fkd(22, "The payload length of a frame exceeds the maximum array size in Java.");
-            }
-            if (j != 0) {
-                int i2 = (int) j;
-                try {
-                    byte[] bArr4 = new byte[i2];
-                    b(i2, bArr4);
-                    if (z5 && bArr != null && bArr.length >= 4) {
-                        for (int i3 = 0; i3 < i2; i3++) {
-                            bArr4[i3] = (byte) (bArr4[i3] ^ bArr[i3 % 4]);
+            ArrayList arrayList = new ArrayList();
+            String str2 = ou6Var2.a;
+            int F = qu6Var.F();
+            boolean T = qu6Var.T();
+            int i2 = 0;
+            while (i2 < F) {
+                MediaCodecInfo d = qu6Var.d(i2);
+                int i3 = Build.VERSION.SDK_INT;
+                if (i3 < 29 || !d.isAlias()) {
+                    String name = d.getName();
+                    if (h(d, name, T, str2)) {
+                        int i4 = i2;
+                        String d2 = d(d, name, str2);
+                        if (d2 != null) {
+                            try {
+                                MediaCodecInfo.CodecCapabilities capabilitiesForType = d.getCapabilitiesForType(d2);
+                                boolean p = qu6Var.p("tunneled-playback", d2, capabilitiesForType);
+                                boolean D = qu6Var.D("tunneled-playback", capabilitiesForType);
+                                if (!ou6Var2.c) {
+                                    if (!D) {
+                                        boolean p2 = qu6Var.p("secure-playback", d2, capabilitiesForType);
+                                        boolean D2 = qu6Var.D("secure-playback", capabilitiesForType);
+                                        if (!z3) {
+                                            if (!D2) {
+                                                boolean i5 = i(d, str2);
+                                                z = T;
+                                                try {
+                                                    j = j(d, str2);
+                                                    if (i3 >= 29) {
+                                                        z2 = d.isVendor();
+                                                    } else {
+                                                        String c = b6e.c(d.getName());
+                                                        z2 = (c.startsWith("omx.google.") || c.startsWith("c2.android.") || c.startsWith("c2.google.")) ? false : true;
+                                                    }
+                                                    if (!z) {
+                                                        if (z3) {
+                                                            boolean z4 = z2;
+                                                            i = i4;
+                                                            if (p2) {
+                                                                str = name;
+                                                                try {
+                                                                    arrayList.add(ku6.i(name + ".secure", str2, d2, capabilitiesForType, i5, j, z4, true));
+                                                                    break;
+                                                                } catch (Exception e) {
+                                                                    e = e;
+                                                                    if (Build.VERSION.SDK_INT != 23) {
+                                                                    }
+                                                                    rtd.c("MediaCodecUtil", "Failed to query codec " + str + " (" + d2 + ")");
+                                                                    throw e;
+                                                                }
+                                                            }
+                                                            continue;
+                                                        }
+                                                    }
+                                                    i = i4;
+                                                } catch (Exception e2) {
+                                                    e = e2;
+                                                    str = name;
+                                                    i = i4;
+                                                    if (Build.VERSION.SDK_INT != 23 || arrayList.isEmpty()) {
+                                                        rtd.c("MediaCodecUtil", "Failed to query codec " + str + " (" + d2 + ")");
+                                                        throw e;
+                                                    }
+                                                    rtd.c("MediaCodecUtil", "Skipping codec " + str + " (failed to query capabilities)");
+                                                    i2 = i + 1;
+                                                    ou6Var2 = ou6Var;
+                                                    T = z;
+                                                }
+                                                try {
+                                                    arrayList.add(ku6.i(name, str2, d2, capabilitiesForType, i5, j, z2, false));
+                                                } catch (Exception e3) {
+                                                    e = e3;
+                                                    str = name;
+                                                    if (Build.VERSION.SDK_INT != 23) {
+                                                    }
+                                                    rtd.c("MediaCodecUtil", "Failed to query codec " + str + " (" + d2 + ")");
+                                                    throw e;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            } catch (Exception e4) {
+                                e = e4;
+                                z = T;
+                                str = name;
+                            }
+                            i2 = i + 1;
+                            ou6Var2 = ou6Var;
+                            T = z;
                         }
+                        z = T;
+                        i = i4;
+                        i2 = i + 1;
+                        ou6Var2 = ou6Var;
+                        T = z;
                     }
-                    bArr3 = bArr4;
-                } catch (OutOfMemoryError e) {
-                    try {
-                        skip(j);
-                    } catch (IOException unused2) {
-                    }
-                    throw new fkd(23, "OutOfMemoryError occurred during a trial to allocate a memory area for a frame's payload: " + e.getMessage(), e);
                 }
+                z = T;
+                i = i2;
+                i2 = i + 1;
+                ou6Var2 = ou6Var;
+                T = z;
             }
-            ikd ikdVar = new ikd();
-            ikdVar.a = z;
-            ikdVar.b = z2;
-            ikdVar.c = z3;
-            ikdVar.d = z4;
-            ikdVar.e = i;
-            ikdVar.f = z5;
-            ikdVar.c(bArr3);
-            return ikdVar;
-        } catch (t26 e2) {
-            if (e2.b == 0) {
-                throw new z08(48, "No more WebSocket frame from the server.");
-            }
-            throw e2;
+            return arrayList;
+        } catch (Exception e5) {
+            throw new pu6("Failed to query underlying media codecs", e5);
         }
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        switch (this.a) {
-            case 0:
-                int read = ((FilterInputStream) this).in.read();
-                if (read != 61) {
-                    return read;
-                }
-                int read2 = ((FilterInputStream) this).in.read();
-                int read3 = ((FilterInputStream) this).in.read();
-                if (read2 == -1 || read3 == -1) {
-                    return -1;
-                }
-                if (read2 == 13 && read3 == 10) {
-                    return read();
-                }
-                if (read2 == 10 || read3 == 10) {
-                    return read3;
-                }
-                return a(read3) | (a(read2) << 4);
-            default:
-                return super.read();
+    public static gk9 g(is4 is4Var, boolean z, boolean z2) {
+        Iterable e;
+        List e2 = e(is4Var.t, z, z2);
+        String c = c(is4Var);
+        if (c == null) {
+            jv5 jv5Var = lv5.b;
+            e = gk9.e;
+        } else {
+            e = e(c, z, z2);
         }
+        iv5 p = lv5.p();
+        p.d(e2);
+        p.d(e);
+        return p.f();
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                int i3 = 0;
-                for (int i4 = 0; i4 < i2; i4++) {
-                    int read = read();
-                    if (read == -1) {
-                        if (i3 == 0) {
-                            return -1;
-                        }
-                        return i3;
-                    }
-                    bArr[i + i4] = (byte) read;
-                    i3++;
-                }
-                return i3;
-            default:
-                return super.read(bArr, i, i2);
+    public static boolean h(MediaCodecInfo mediaCodecInfo, String str, boolean z, String str2) {
+        if (mediaCodecInfo.isEncoder()) {
+            return false;
         }
+        if (!z && str.endsWith(".secure")) {
+            return false;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if (i < 24 && (("OMX.SEC.aac.dec".equals(str) || "OMX.Exynos.AAC.Decoder".equals(str)) && "samsung".equals(Build.MANUFACTURER))) {
+            String str3 = Build.DEVICE;
+            if (str3.startsWith("zeroflte") || str3.startsWith("zerolte") || str3.startsWith("zenlte") || "SC-05G".equals(str3) || "marinelteatt".equals(str3) || "404SC".equals(str3) || "SC-04G".equals(str3) || "SCV31".equals(str3)) {
+                return false;
+            }
+        }
+        return (i == 23 && "audio/eac3-joc".equals(str2) && "OMX.MTK.AUDIO.DECODER.DSPAC3".equals(str)) ? false : true;
+    }
+
+    public static boolean i(MediaCodecInfo mediaCodecInfo, String str) {
+        return Build.VERSION.SDK_INT >= 29 ? mediaCodecInfo.isHardwareAccelerated() : !j(mediaCodecInfo, str);
+    }
+
+    public static boolean j(MediaCodecInfo mediaCodecInfo, String str) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            return mediaCodecInfo.isSoftwareOnly();
+        }
+        if (yn7.i(str)) {
+            return true;
+        }
+        String c = b6e.c(mediaCodecInfo.getName());
+        if (c.startsWith("arc.")) {
+            return false;
+        }
+        if (c.startsWith("omx.google.") || c.startsWith("omx.ffmpeg.")) {
+            return true;
+        }
+        if ((c.startsWith("omx.sec.") && c.contains(".sw.")) || c.equals("omx.qcom.video.decoder.hevcswvdec") || c.startsWith("c2.android.") || c.startsWith("c2.google.")) {
+            return true;
+        }
+        return (c.startsWith("omx.") || c.startsWith("c2.")) ? false : true;
     }
 }

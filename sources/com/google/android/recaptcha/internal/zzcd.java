@@ -1,6 +1,6 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class zzcd {
     private final int zzaX;
@@ -90,21 +90,21 @@ public final class zzcd {
     public static final zzcd zzaF = new zzcd(99);
     public static final zzcd zzaG = new zzcd(100);
     public static final zzcd zzaH = new zzcd(101);
-    public static final zzcd zzaI = new zzcd(v18.m1);
-    public static final zzcd zzaJ = new zzcd(v18.n1);
-    public static final zzcd zzaK = new zzcd(v18.o1);
-    public static final zzcd zzaL = new zzcd(v18.p1);
-    public static final zzcd zzaM = new zzcd(v18.q1);
-    public static final zzcd zzaN = new zzcd(v18.r1);
-    public static final zzcd zzaO = new zzcd(v18.s1);
-    public static final zzcd zzaP = new zzcd(v18.t1);
-    public static final zzcd zzaQ = new zzcd(v18.u1);
-    public static final zzcd zzaR = new zzcd(v18.v1);
-    public static final zzcd zzaS = new zzcd(v18.w1);
-    public static final zzcd zzaT = new zzcd(v18.x1);
-    public static final zzcd zzaU = new zzcd(v18.y1);
-    public static final zzcd zzaV = new zzcd(v18.z1);
-    public static final zzcd zzaW = new zzcd(v18.F1);
+    public static final zzcd zzaI = new zzcd(xw7.m1);
+    public static final zzcd zzaJ = new zzcd(xw7.n1);
+    public static final zzcd zzaK = new zzcd(xw7.o1);
+    public static final zzcd zzaL = new zzcd(xw7.p1);
+    public static final zzcd zzaM = new zzcd(xw7.q1);
+    public static final zzcd zzaN = new zzcd(xw7.r1);
+    public static final zzcd zzaO = new zzcd(xw7.s1);
+    public static final zzcd zzaP = new zzcd(xw7.t1);
+    public static final zzcd zzaQ = new zzcd(xw7.u1);
+    public static final zzcd zzaR = new zzcd(xw7.v1);
+    public static final zzcd zzaS = new zzcd(xw7.w1);
+    public static final zzcd zzaT = new zzcd(xw7.x1);
+    public static final zzcd zzaU = new zzcd(xw7.y1);
+    public static final zzcd zzaV = new zzcd(xw7.z1);
+    public static final zzcd zzaW = new zzcd(xw7.F1);
 
     public zzcd(int i) {
         this.zzaX = i;

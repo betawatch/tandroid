@@ -1,36 +1,10 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.net.Uri;
+import android.webkit.WebView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jdd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ rvc c;
-
-    public /* synthetic */ jdd(AtomicBoolean atomicBoolean, rvc rvcVar, byte b) {
-        this.a = b;
-        this.b = atomicBoolean;
-        this.c = rvcVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rvc rvcVar = this.c;
-        AtomicBoolean atomicBoolean = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.lambda$emulateSend$20(atomicBoolean, rvcVar);
-                break;
-            case 1:
-                WalletEngine2.lambda$emulateSendNFT$24(atomicBoolean, rvcVar);
-                break;
-            default:
-                WalletEngine2.lambda$emulateSendNFT$25(atomicBoolean, rvcVar);
-                break;
-        }
-    }
+public interface jdd {
+    void k(WebView webView, oy oyVar, Uri uri, boolean z, d26 d26Var);
 }

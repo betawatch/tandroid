@@ -1,40 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.content.DialogInterface;
-import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-import android.os.CancellationSignal;
-import java.util.concurrent.Executor;
+import android.os.Build;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class rk0 {
-    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
-        biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class rk0 {
+    public String a = null;
+    public String b = null;
+    public String c = null;
+    public byte d = 0;
 
-    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
-        biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
-    }
-
-    public static BiometricPrompt c(BiometricPrompt.Builder builder) {
-        return builder.build();
-    }
-
-    public static BiometricPrompt.Builder d(Context context) {
-        return new BiometricPrompt.Builder(context);
-    }
-
-    public static void e(BiometricPrompt.Builder builder, CharSequence charSequence) {
-        builder.setDescription(charSequence);
-    }
-
-    public static void f(BiometricPrompt.Builder builder, CharSequence charSequence, Executor executor, DialogInterface.OnClickListener onClickListener) {
-        builder.setNegativeButton(charSequence, executor, onClickListener);
-    }
-
-    public static void g(BiometricPrompt.Builder builder, CharSequence charSequence) {
-        builder.setTitle(charSequence);
+    public final rk0 a() {
+        if (TextUtils.isEmpty(this.a)) {
+            vi6.i("Title must be set and non-empty.");
+            return null;
+        }
+        if (!c6e.c(this.d)) {
+            StringBuilder sb = new StringBuilder("Authenticator combination is unsupported on API ");
+            sb.append(Build.VERSION.SDK_INT);
+            sb.append(": ");
+            byte b = this.d;
+            sb.append(b != 15 ? b != 255 ? b != 32768 ? b != 32783 ? b != 33023 ? String.valueOf((int) b) : "BIOMETRIC_WEAK | DEVICE_CREDENTIAL" : "BIOMETRIC_STRONG | DEVICE_CREDENTIAL" : "DEVICE_CREDENTIAL" : "BIOMETRIC_WEAK" : "BIOMETRIC_STRONG");
+            throw new IllegalArgumentException(sb.toString());
+        }
+        byte b2 = this.d;
+        boolean b3 = b2 != 0 ? c6e.b(b2) : false;
+        if (TextUtils.isEmpty(this.c) && !b3) {
+            vi6.i("Negative text must be set and non-empty.");
+            return null;
+        }
+        if (!TextUtils.isEmpty(this.c) && b3) {
+            vi6.i("Negative text must not be set if device credential authentication is allowed.");
+            return null;
+        }
+        String str = this.a;
+        String str2 = this.b;
+        String str3 = this.c;
+        byte b4 = this.d;
+        rk0 rk0Var = new rk0();
+        rk0Var.a = str;
+        rk0Var.b = str2;
+        rk0Var.c = str3;
+        rk0Var.d = b4;
+        return rk0Var;
     }
 }

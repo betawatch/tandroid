@@ -3,36 +3,49 @@
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f7a implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ee b;
+public final class f7a implements TextView.OnEditorActionListener {
+    public final /* synthetic */ e7a a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ TLRPC.Reaction c;
+    public final /* synthetic */ de[] d;
+    public final /* synthetic */ View e;
 
-    public /* synthetic */ f7a(ee eeVar, byte b) {
-        this.a = b;
-        this.b = eeVar;
+    public f7a(e7a e7aVar, int i, TLRPC.Reaction reaction, de[] deVarArr, View view) {
+        this.a = e7aVar;
+        this.b = i;
+        this.c = reaction;
+        this.d = deVarArr;
+        this.e = view;
     }
 
     @Override // android.widget.TextView.OnEditorActionListener
     public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        ee eeVar = this.b;
-        switch (b) {
-            case 0:
-                cm.w1(textView);
-                View d = eeVar.d(-1);
-                if (d != null) {
-                    d.callOnClick();
-                }
-                return false;
-            default:
-                if (i != 6) {
-                    return false;
-                }
-                eeVar.d(-1).callOnClick();
-                return true;
+        if (i != 6) {
+            return false;
         }
+        e7a e7aVar = this.a;
+        String obj = e7aVar.getText().toString();
+        if (obj.length() > 12) {
+            bm.D3(e7aVar);
+            return true;
+        }
+        pk7.u1(this.b).z4(vf9.d(this.c), obj);
+        de[] deVarArr = this.d;
+        de deVar = deVarArr[0];
+        if (deVar != null) {
+            deVar.dismiss();
+        }
+        if (deVarArr[0] == k7a.I) {
+            k7a.I = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

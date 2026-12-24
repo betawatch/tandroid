@@ -1,64 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class rm6 extends ew7 {
-    public final fud l;
-    public ef6 m;
-    public n51 n;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public rm6(fud fudVar) {
-        this.l = fudVar;
-        if (fudVar.a == null) {
-            fudVar.a = this;
-        } else {
-            wzb.b("There is already a listener registered");
-            throw null;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rm6 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sm6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ String d;
+
+    public /* synthetic */ rm6(sm6 sm6Var, String str, String str2, byte b) {
+        this.a = b;
+        this.b = sm6Var;
+        this.c = str;
+        this.d = str2;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
+            case 0:
+                bm.g3(new om6(this.b, tL_error, this.c, this.d, tLObject));
+                break;
+            default:
+                bm.g3(new om6(this.b, tL_error, tLObject, this.c, this.d));
+                break;
         }
-    }
-
-    @Override // ew7
-    public final void e() {
-        fud fudVar = this.l;
-        fudVar.b = true;
-        fudVar.d = false;
-        fudVar.c = false;
-        fudVar.i.drainPermits();
-        fudVar.c();
-    }
-
-    @Override // ew7
-    public final void f() {
-        this.l.b = false;
-    }
-
-    @Override // ew7
-    public final void h(m58 m58Var) {
-        super.h(m58Var);
-        this.m = null;
-        this.n = null;
-    }
-
-    public final void j() {
-        ef6 ef6Var = this.m;
-        n51 n51Var = this.n;
-        if (ef6Var == null || n51Var == null) {
-            return;
-        }
-        super.h(n51Var);
-        d(ef6Var, n51Var);
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(64);
-        sb.append("LoaderInfo{");
-        sb.append(Integer.toHexString(System.identityHashCode(this)));
-        sb.append(" #0 : ");
-        Class<?> cls = this.l.getClass();
-        sb.append(cls.getSimpleName());
-        sb.append("{");
-        sb.append(Integer.toHexString(System.identityHashCode(cls)));
-        sb.append("}}");
-        return sb.toString();
     }
 }

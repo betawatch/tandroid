@@ -1,37 +1,54 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.FragmentContextView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hx4 implements yvc {
+public final /* synthetic */ class hx4 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ float b;
-    public final /* synthetic */ r18 c;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ hx4(r18 r18Var, float f, byte b) {
+    public /* synthetic */ hx4(Object obj, float f, float f2, float f3, byte b) {
         this.a = b;
-        this.c = r18Var;
+        this.e = obj;
         this.b = f;
+        this.c = f2;
+        this.d = f3;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        float f = this.b;
-        r18 r18Var = this.c;
+        float f = this.d;
+        float f2 = this.c;
+        float f3 = this.b;
+        Object obj = this.e;
         switch (b) {
             case 0:
-                FragmentContextView fragmentContextView = (FragmentContextView) r18Var;
-                float[] fArr = FragmentContextView.Z0;
-                if (!((Boolean) obj).booleanValue()) {
-                    fragmentContextView.l(f, MediaController.x().y(fragmentContextView.c0), false);
-                    break;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ex4 ex4Var = ((ox4) obj).b;
+                ex4Var.d = f3 * floatValue;
+                ex4Var.e = f2 * floatValue;
+                ex4Var.i = floatValue * f;
+                break;
+            case 1:
+                ki5 ki5Var = (ki5) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ki5Var.z0 = ho4.z(1.0f, floatValue2, 1.0f, f3 * floatValue2);
+                ki5Var.s0 = f2 * floatValue2;
+                ki5Var.t0 = f * floatValue2;
+                ki5Var.invalidate();
                 break;
             default:
-                cm.f3(new j07((l07) r18Var, (int) y40.B(((Float) obj).floatValue(), r3.c.size(), 100.0f, f), (byte) 1));
+                hyc hycVar = (hyc) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                hycVar.f1 = ho4.z(1.0f, floatValue3, 1.0f, f3 * floatValue3);
+                hycVar.Y0 = f2 * floatValue3;
+                hycVar.Z0 = f * floatValue3;
+                hycVar.s.invalidate();
                 break;
         }
     }

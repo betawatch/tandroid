@@ -1,21 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class loe implements j58 {
-    public static final loe a = new loe();
-    public static final fi4 b = new fi4("inferenceCommonLogEvent", y40.o(cyb.m(pyd.class, new ixd(1))));
-    public static final fi4 c = new fi4("options", y40.o(cyb.m(pyd.class, new ixd(2))));
-    public static final fi4 d = new fi4("identifyLanguageResult", y40.o(cyb.m(pyd.class, new ixd(3))));
-    public static final fi4 e = new fi4("identifyPossibleLanguagesResult", y40.o(cyb.m(pyd.class, new ixd(4))));
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    @Override // g94
-    public final void a(Object obj, Object obj2) {
-        ief iefVar = (ief) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, iefVar.a);
-        k58Var.a(c, iefVar.b);
-        k58Var.a(d, iefVar.c);
-        k58Var.a(e, null);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class loe extends c4 {
+    public static final Parcelable.Creator<loe> CREATOR = new uhe((byte) 5);
+    public final int a;
+    public final String b;
+    public final byte[] c;
+    public final String d;
+
+    public loe(int i, String str, String str2, byte[] bArr) {
+        this.a = i;
+        this.b = str;
+        this.c = bArr;
+        this.d = str2;
+    }
+
+    public final String toString() {
+        byte[] bArr = this.c;
+        String obj = (bArr == null ? "null" : Integer.valueOf(bArr.length)).toString();
+        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
+        sb.append(this.a);
+        sb.append(",");
+        sb.append(this.b);
+        sb.append(", size=");
+        return o40.l(sb, obj, "]");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.l(parcel, 3, this.b);
+        ucf.c(parcel, 4, this.c);
+        ucf.l(parcel, 5, this.d);
+        ucf.s(parcel, r);
     }
 }

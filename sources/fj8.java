@@ -1,62 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Matrix;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class fj8 extends iia {
-    public final /* synthetic */ ij8 i2;
-    public final /* synthetic */ zha[] j2;
-    public final /* synthetic */ jj8 k2;
+public final class fj8 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ an0 b;
+    public final /* synthetic */ jj8 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fj8(jj8 jj8Var, e eVar, Context context, Integer num, int i, f6c f6cVar, int i2, int i3, ij8 ij8Var, zha[] zhaVarArr) {
-        super(eVar, context, true, num, i, true, f6cVar, i2, i3);
-        this.k2 = jj8Var;
-        this.i2 = ij8Var;
-        this.j2 = zhaVarArr;
+    public fj8(jj8 jj8Var, boolean z, an0 an0Var) {
+        this.c = jj8Var;
+        this.a = z;
+        this.b = an0Var;
     }
 
-    @Override // iia
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override // iia
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        jj8 jj8Var = this.k2;
-        if (tL_starGiftUnique != null) {
-            if (jj8Var.q0) {
-                jj8Var.s = null;
-                jj8Var.r = ep7.p0(tL_starGiftUnique);
-            } else {
-                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
-                if (!(peerColor instanceof TLRPC.TL_peerColorCollectible)) {
-                    return;
-                }
-                jj8Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
-                jj8Var.r = null;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        jj8 jj8Var = this.c;
+        TextureView textureView = jj8Var.j0;
+        if (jj8Var.m0 != null || surfaceTexture == null) {
+            return;
+        }
+        oj4 oj4Var = new oj4(surfaceTexture, jj8Var.D0, jj8Var.I0, jj8Var.x0, this.a, this.b, i, i2);
+        jj8Var.m0 = oj4Var;
+        if (!this.a) {
+            oj4Var.f(jj8Var.K0, jj8Var.L0);
+            oj4 oj4Var2 = jj8Var.m0;
+            Matrix transform = textureView.getTransform(null);
+            int width = textureView.getWidth();
+            int height = textureView.getHeight();
+            fn0 fn0Var = oj4Var2.J;
+            if (fn0Var != null) {
+                Matrix matrix = fn0Var.v;
+                transform.invert(matrix);
+                float f = width;
+                float f2 = height;
+                matrix.preScale(f, f2);
+                matrix.postScale(1.0f / f, 1.0f / f2);
+                fn0Var.c(matrix);
+                oj4Var2.b(false, false, false);
             }
-            jj8Var.M = null;
-            jj8Var.h = -1;
-        } else {
-            jj8Var.n = l == null ? 0L : l.longValue();
-            jj8Var.r = null;
-            jj8Var.s = null;
-            jj8Var.M = null;
         }
-        this.i2.b(true);
-        jj8Var.j(true);
-        jj8Var.i();
-        jj8Var.f(true);
-        zha zhaVar = this.j2[0];
-        if (zhaVar != null) {
-            jj8Var.s0 = null;
-            zhaVar.dismiss();
+        jj8Var.m0.c(jj8Var);
+        oj4 oj4Var3 = jj8Var.m0;
+        oj4Var3.getClass();
+        oj4Var3.postRunnable(new lj4(oj4Var3, i, i2, (byte) 1));
+        jj8Var.m0.b(true, true, false);
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        jj8 jj8Var = this.c;
+        oj4 oj4Var = jj8Var.m0;
+        if (oj4Var == null) {
+            return true;
         }
+        oj4Var.postRunnable(new mj4(oj4Var, (byte) 0));
+        jj8Var.m0 = null;
+        return true;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        jj8 jj8Var = this.c;
+        oj4 oj4Var = jj8Var.m0;
+        if (oj4Var != null) {
+            oj4Var.postRunnable(new lj4(oj4Var, i, i2, (byte) 1));
+            jj8Var.m0.b(false, true, false);
+            jj8Var.m0.postRunnable(new a58(this, (byte) 19));
+        }
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 }

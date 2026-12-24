@@ -1,28 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ju9 extends d76 {
-    public final e76 e;
+import org.telegram.tgnet.TLRPC;
 
-    public ju9(e76 e76Var) {
-        this.e = e76Var;
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public interface ju9 {
+    void a();
 
-    @Override // d76
-    public final boolean k() {
-        return false;
-    }
+    void b(int i, int i2);
 
-    @Override // d76
-    public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof ot2;
-        e76 e76Var = this.e;
-        if (z) {
-            e76Var.resumeWith(wjf.a(((ot2) v).a));
-        } else {
-            e76Var.resumeWith(q0e.a(v));
-        }
-    }
+    void c(TLRPC.Photo photo);
+
+    void d(TLRPC.Document document);
+
+    void e(TLRPC.Document document);
+
+    void f(TLRPC.Document document);
+
+    void g(float f);
 }

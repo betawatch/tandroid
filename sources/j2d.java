@@ -1,67 +1,24 @@
 // default package
 
-import android.app.Application;
-import java.lang.reflect.InvocationTargetException;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class j2d extends l2d {
-    public static j2d d;
-    public static final c5g e = new c5g(29);
-    public final Application c;
+public final class j2d {
+    public final short a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final byte[] g;
 
-    public j2d(Application application) {
-        super((byte) 0);
-        this.c = application;
-    }
-
-    @Override // l2d
-    public final h2d a(Class cls) {
-        Application application = this.c;
-        if (application != null) {
-            return b(cls, application);
-        }
-        nhc.i("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
-        return null;
-    }
-
-    public final h2d b(Class cls, Application application) {
-        if (!dm.class.isAssignableFrom(cls)) {
-            return mdf.a(cls);
-        }
-        try {
-            h2d h2dVar = (h2d) cls.getConstructor(Application.class).newInstance(application);
-            h2dVar.getClass();
-            return h2dVar;
-        } catch (IllegalAccessException e2) {
-            xt9.c("Cannot create an instance of ", cls, e2);
-            return null;
-        } catch (InstantiationException e3) {
-            xt9.c("Cannot create an instance of ", cls, e3);
-            return null;
-        } catch (NoSuchMethodException e4) {
-            xt9.c("Cannot create an instance of ", cls, e4);
-            return null;
-        } catch (InvocationTargetException e5) {
-            xt9.c("Cannot create an instance of ", cls, e5);
-            return null;
-        }
-    }
-
-    @Override // l2d, k2d
-    public final h2d n(Class cls, b63 b63Var) {
-        b63Var.getClass();
-        if (this.c != null) {
-            return a(cls);
-        }
-        Application application = (Application) b63Var.b(e);
-        if (application != null) {
-            return b(cls, application);
-        }
-        if (!dm.class.isAssignableFrom(cls)) {
-            return mdf.a(cls);
-        }
-        nn6.k("CreationExtras must have an application by `APPLICATION_KEY`");
-        return null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public j2d(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
+        this.g = bArr;
     }
 }

@@ -1,19 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class elf implements j58 {
-    public static final elf a = new elf();
-    public static final fi4 b = new fi4("errorCode", y40.o(cyb.n(i8e.class, new d6e(1))));
-    public static final fi4 c = new fi4("durationMs", y40.o(cyb.n(i8e.class, new d6e(2))));
-    public static final fi4 d = new fi4("subjectSegmenterOptions", y40.o(cyb.n(i8e.class, new d6e(3))));
-
-    @Override // g94
-    public final void a(Object obj, Object obj2) {
-        m1g m1gVar = (m1g) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, m1gVar.a);
-        k58Var.a(c, m1gVar.b);
-        k58Var.a(d, m1gVar.c);
+public abstract class elf {
+    public static int a(int i) {
+        return (int) (Integer.rotateLeft((int) (i * (-862048943)), 15) * 461845907);
     }
 }

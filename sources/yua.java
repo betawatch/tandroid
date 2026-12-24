@@ -1,91 +1,103 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
+import android.util.Log;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class yua extends yz3 {
-    public boolean g0;
-    public int h0;
-    public int i0;
-    public ValueAnimator j0;
-    public final /* synthetic */ tva k0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class yua extends lsb implements ow4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ cva c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yua(tva tvaVar, Context context, fva fvaVar, f6c f6cVar) {
-        super(context, fvaVar, null, 1, true, f6cVar);
-        this.k0 = tvaVar;
+    public /* synthetic */ yua(cva cvaVar, nz2 nz2Var, byte b) {
+        super(2, nz2Var);
+        this.a = b;
+        this.c = cvaVar;
     }
 
-    @Override // yz3
-    public final void c() {
-        this.k0.O0();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.g0) {
-            lz3 editText = this.k0.m1.getEditText();
-            editText.setOffsetY(editText.getOffsetY() - ((this.i0 - editText.getScrollY()) + (this.h0 - editText.getMeasuredHeight())));
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
-            ofFloat.addUpdateListener(new vha(editText, (byte) 8));
-            ValueAnimator valueAnimator = this.j0;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-            }
-            this.j0 = ofFloat;
-            ofFloat.setDuration(200L);
-            ofFloat.setInterpolator(i83.f);
-            ofFloat.start();
-            this.g0 = false;
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // yz3
-    public final void g() {
-        super.g();
-        i84 emojiView = getEmojiView();
-        tva tvaVar = this.k0;
-        if (emojiView != null) {
-            emojiView.A0 = false;
-            emojiView.z2 = false;
-            emojiView.setShouldDrawBackground(false);
-            emojiView.setBottomInset(tvaVar.A2.d);
-        }
-        FrameLayout frameLayout = tvaVar.W1;
-        if (frameLayout != null) {
-            frameLayout.bringToFront();
-        }
-        xua xuaVar = tvaVar.l1;
-        if (xuaVar != null) {
-            xuaVar.bringToFront();
-        }
-        xua xuaVar2 = tvaVar.o1;
-        if (xuaVar2 != null) {
-            xuaVar2.bringToFront();
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        byte b = this.a;
+        cva cvaVar = this.c;
+        switch (b) {
+            case 0:
+                return new yua(cvaVar, nz2Var, (byte) 0);
+            default:
+                return new yua(cvaVar, nz2Var, (byte) 1);
         }
     }
 
-    @Override // yz3
-    public final void t(int i, int i2) {
-        tva tvaVar = this.k0;
-        xua xuaVar = tvaVar.l1;
-        if (TextUtils.isEmpty(getEditText().getText())) {
-            getEditText().animate().cancel();
-            getEditText().setOffsetY(0.0f);
-            this.g0 = false;
-        } else {
-            this.g0 = true;
-            this.h0 = getEditText().getMeasuredHeight();
-            this.i0 = getEditText().getScrollY();
-            invalidate();
+    @Override // ow4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        i03 i03Var = (i03) obj;
+        nz2 nz2Var = (nz2) obj2;
+        switch (b) {
         }
-        tvaVar.p2 = xuaVar.getTop() + tvaVar.o2;
-        xuaVar.invalidate();
+        return ((yua) create(i03Var, nz2Var)).invokeSuspend(emcVar);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v1 */
+    /* JADX WARN: Type inference failed for: r2v2 */
+    /* JADX WARN: Type inference failed for: r4v0, types: [j03, java.lang.Object] */
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        emc emcVar = emc.a;
+        byte b2 = 0;
+        ?? r2 = 0;
+        ?? r4 = j03.a;
+        cva cvaVar = this.c;
+        nz2 nz2Var = null;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                if (z) {
+                    if (z) {
+                        icf.b(obj);
+                        return emcVar;
+                    }
+                    cub.b("call to 'resume' before 'invoke' with coroutine");
+                    return null;
+                }
+                icf.b(obj);
+                a57 a57Var = new a57(cvaVar.e.getData(), new xua(cvaVar, null), r2 == true ? 1 : 0, (byte) 29);
+                pa3 pa3Var = new pa3(cvaVar, (byte) 2);
+                this.b = true;
+                return a57Var.e(pa3Var, this) == r4 ? r4 : emcVar;
+            default:
+                boolean z2 = this.b;
+                try {
+                    if (!z2) {
+                        icf.b(obj);
+                        ea3 ea3Var = cvaVar.e;
+                        ava avaVar = new ava(cvaVar, nz2Var, b2);
+                        this.b = true;
+                        if (ea3Var.a(avaVar, this) == r4) {
+                            emcVar = r4;
+                        }
+                    } else {
+                        if (!z2) {
+                            cub.b("call to 'resume' before 'invoke' with coroutine");
+                            return null;
+                        }
+                        icf.b(obj);
+                    }
+                    return emcVar;
+                } catch (Exception e) {
+                    Log.d("FirebaseSessions", "App backgrounded, failed to update data. Message: " + e.getMessage());
+                    ska skaVar = cvaVar.h;
+                    if (skaVar == null) {
+                        ry5.e("localSessionData");
+                        throw null;
+                    }
+                    cvaVar.d.getClass();
+                    cvaVar.h = ska.a(skaVar, null, q4c.a(), null, 5);
+                    return emcVar;
+                }
+        }
     }
 }

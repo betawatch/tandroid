@@ -1,174 +1,269 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Collections;
+import j$.util.Objects;
 import java.util.List;
-import java.util.RandomAccess;
+import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class p36 extends AbstractList implements RandomAccess, Serializable {
-    public final int[] a;
-    public final int b;
-    public final int c;
+public final class p36 implements za4 {
+    public bb4 b;
+    public byte c;
+    public int d;
+    public int e;
+    public fp7 g;
+    public sd3 h;
+    public jj2 i;
+    public qp7 j;
+    public final m88 a = new m88(2);
+    public long f = -1;
 
-    public p36(int i, int i2, int[] iArr) {
-        this.a = iArr;
-        this.b = i;
-        this.c = i2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        if (!(obj instanceof Integer)) {
-            return false;
-        }
-        int intValue = ((Integer) obj).intValue();
-        int i = this.b;
-        while (true) {
-            if (i >= this.c) {
-                i = -1;
-                break;
+    /* JADX WARN: Removed duplicated region for block: B:53:0x018b  */
+    @Override // za4
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(ab4 ab4Var, b31 b31Var) {
+        String v;
+        jj2 jj2Var;
+        gk9 gk9Var;
+        int i;
+        fp7 fp7Var;
+        long j;
+        byte b = this.c;
+        long j2 = -1;
+        m88 m88Var = this.a;
+        if (b == 0) {
+            m88Var.K(2);
+            ((sd3) ab4Var).c(m88Var.a, 0, 2, false);
+            int H = m88Var.H();
+            this.d = H;
+            if (H == 65498) {
+                if (this.f != -1) {
+                    this.c = (byte) 4;
+                    return 0;
+                }
+                g();
+                return 0;
             }
-            if (this.a[i] == intValue) {
-                break;
+            if ((H < 65488 || H > 65497) && H != 65281) {
+                this.c = (byte) 1;
             }
-            i++;
+            return 0;
         }
-        return i != -1;
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+        if (b == 1) {
+            m88Var.K(2);
+            ((sd3) ab4Var).d(m88Var.a, 0, 2, false);
+            this.e = m88Var.H() - 2;
+            ((sd3) ab4Var).m(2, false);
+            this.c = (byte) 2;
+            return 0;
         }
-        if (!(obj instanceof p36)) {
-            return super.equals(obj);
-        }
-        p36 p36Var = (p36) obj;
-        int size = size();
-        if (p36Var.size() != size) {
-            return false;
-        }
-        for (int i = 0; i < size; i++) {
-            if (this.a[this.b + i] != p36Var.a[p36Var.b + i]) {
-                return false;
+        if (b != 2) {
+            if (b != 4) {
+                if (b != 5) {
+                    if (b == 6) {
+                        return -1;
+                    }
+                    cub.a();
+                    return 0;
+                }
+                if (this.i == null || ab4Var != this.h) {
+                    sd3 sd3Var = (sd3) ab4Var;
+                    this.h = sd3Var;
+                    this.i = new jj2(sd3Var, this.f);
+                }
+                qp7 qp7Var = this.j;
+                qp7Var.getClass();
+                int b2 = qp7Var.b(this.i, b31Var);
+                if (b2 == 1) {
+                    b31Var.a += this.f;
+                }
+                return b2;
             }
+            long j3 = ((sd3) ab4Var).d;
+            long j4 = this.f;
+            if (j3 != j4) {
+                b31Var.a = j4;
+                return 1;
+            }
+            sd3 sd3Var2 = (sd3) ab4Var;
+            if (!sd3Var2.d(m88Var.a, 0, 1, true)) {
+                g();
+                return 0;
+            }
+            sd3Var2.f = 0;
+            if (this.j == null) {
+                this.j = new qp7(drb.B, 8);
+            }
+            jj2 jj2Var2 = new jj2(sd3Var2, this.f);
+            this.i = jj2Var2;
+            if (!this.j.c(jj2Var2)) {
+                g();
+                return 0;
+            }
+            qp7 qp7Var2 = this.j;
+            long j5 = this.f;
+            bb4 bb4Var = this.b;
+            bb4Var.getClass();
+            qp7Var2.f(new jj2(j5, bb4Var, (byte) 9));
+            fp7 fp7Var2 = this.g;
+            fp7Var2.getClass();
+            bb4 bb4Var2 = this.b;
+            bb4Var2.getClass();
+            wec r0 = bb4Var2.r0(1024, 4);
+            hs4 hs4Var = new hs4();
+            hs4Var.r = yn7.n("image/jpeg");
+            hs4Var.l = new pn7(fp7Var2);
+            m0c.v(hs4Var, r0);
+            this.c = (byte) 5;
+            return 0;
         }
-        return true;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        nif.j(i, size());
-        return Integer.valueOf(this.a[this.b + i]);
-    }
-
-    @Override // java.util.AbstractList, java.util.Collection, java.util.List
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = this.b; i2 < this.c; i2++) {
-            i = (i * 31) + this.a[i2];
+        if (this.d == 65505) {
+            m88 m88Var2 = new m88(this.e);
+            ((sd3) ab4Var).c(m88Var2.a, 0, this.e, false);
+            if (this.g == null && "http://ns.adobe.com/xap/1.0/".equals(m88Var2.v()) && (v = m88Var2.v()) != null) {
+                long j6 = ((sd3) ab4Var).c;
+                if (j6 != -1) {
+                    try {
+                        jj2Var = ywd.a(v);
+                    } catch (NumberFormatException | XmlPullParserException | p88 unused) {
+                        rtd.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
+                        jj2Var = null;
+                    }
+                    if (jj2Var != null && (i = (gk9Var = (gk9) jj2Var.c).d) >= 2) {
+                        int i2 = i - 1;
+                        long j7 = -1;
+                        long j8 = -1;
+                        long j9 = -1;
+                        long j10 = -1;
+                        while (i2 >= 0) {
+                            dp7 dp7Var = (dp7) gk9Var.get(i2);
+                            String str = dp7Var.a;
+                            boolean z = str.equals("video/mp4") || str.equals("video/quicktime");
+                            long j11 = j2;
+                            if (i2 == 0) {
+                                j6 -= dp7Var.d;
+                                j = 0;
+                            } else {
+                                j = j6 - dp7Var.c;
+                            }
+                            long j12 = j6;
+                            j6 = j;
+                            if (z && j6 != j12) {
+                                j10 = j12 - j6;
+                                j9 = j6;
+                            }
+                            if (i2 == 0) {
+                                j8 = j12;
+                                j7 = j6;
+                            }
+                            i2--;
+                            j2 = j11;
+                        }
+                        long j13 = j2;
+                        if (j9 != j13 && j10 != j13 && j7 != j13 && j8 != j13) {
+                            fp7Var = new fp7(j7, j8, jj2Var.b, j9, j10);
+                            this.g = fp7Var;
+                            if (fp7Var != null) {
+                                this.f = fp7Var.d;
+                            }
+                        }
+                    }
+                }
+                fp7Var = null;
+                this.g = fp7Var;
+                if (fp7Var != null) {
+                }
+            }
+        } else {
+            ((sd3) ab4Var).m(this.e, false);
         }
-        return i;
+        this.c = (byte) 0;
+        return 0;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            int i = this.b;
-            int i2 = i;
+    @Override // za4
+    public final boolean c(ab4 ab4Var) {
+        String v;
+        m88 m88Var = this.a;
+        m88Var.K(2);
+        ((sd3) ab4Var).d(m88Var.a, 0, 2, false);
+        if (m88Var.H() == 65496) {
             while (true) {
-                if (i2 >= this.c) {
-                    i2 = -1;
+                sd3 sd3Var = (sd3) ab4Var;
+                m88Var.K(2);
+                sd3Var.d(m88Var.a, 0, 2, false);
+                int H = m88Var.H();
+                this.d = H;
+                if (H == 65498) {
                     break;
                 }
-                if (this.a[i2] == intValue) {
+                m88Var.K(2);
+                sd3Var.d(m88Var.a, 0, 2, false);
+                int H2 = m88Var.H() - 2;
+                if (H2 < 0) {
                     break;
                 }
-                i2++;
-            }
-            if (i2 >= 0) {
-                return i2 - i;
+                if (this.d != 65505) {
+                    sd3Var.a(H2, false);
+                } else {
+                    m88Var.K(H2);
+                    sd3Var.d(m88Var.a, 0, H2, false);
+                    if (Objects.equals(m88Var.v(), "http://ns.adobe.com/xap/1.0/") && (v = m88Var.v()) != null) {
+                        for (int i = 0; i < 4; i++) {
+                            if (v.contains(ywd.a[i] + "=\"1\"")) {
+                                return true;
+                            }
+                        }
+                    }
+                }
             }
         }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
         return false;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int i;
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            int i2 = this.c;
-            while (true) {
-                i2--;
-                i = this.b;
-                if (i2 < i) {
-                    i2 = -1;
-                    break;
-                }
-                if (this.a[i2] == intValue) {
-                    break;
-                }
-            }
-            if (i2 >= 0) {
-                return i2 - i;
-            }
+    @Override // za4
+    public final void d(long j, long j2) {
+        if (j == 0) {
+            this.c = (byte) 0;
+            this.j = null;
+        } else if (this.c == 5) {
+            qp7 qp7Var = this.j;
+            qp7Var.getClass();
+            qp7Var.d(j, j2);
         }
-        return -1;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        Integer num = (Integer) obj;
-        nif.j(i, size());
-        int i2 = this.b + i;
-        int[] iArr = this.a;
-        int i3 = iArr[i2];
-        num.getClass();
-        iArr[i2] = num.intValue();
-        return Integer.valueOf(i3);
+    @Override // za4
+    public final List e() {
+        jv5 jv5Var = lv5.b;
+        return gk9.e;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c - this.b;
+    @Override // za4
+    public final void f(bb4 bb4Var) {
+        this.b = bb4Var;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final List subList(int i, int i2) {
-        nif.n(i, i2, size());
-        if (i == i2) {
-            return Collections.EMPTY_LIST;
+    public final void g() {
+        bb4 bb4Var = this.b;
+        bb4Var.getClass();
+        bb4Var.j0();
+        this.b.u0(new zd0(-9223372036854775807L));
+        this.c = (byte) 6;
+    }
+
+    @Override // za4
+    public final void release() {
+        qp7 qp7Var = this.j;
+        if (qp7Var != null) {
+            qp7Var.getClass();
         }
-        int i3 = this.b;
-        return new p36(i + i3, i3 + i2, this.a);
     }
 
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(size() * 5);
-        sb.append('[');
-        int[] iArr = this.a;
-        int i = this.b;
-        sb.append(iArr[i]);
-        while (true) {
-            i++;
-            if (i >= this.c) {
-                sb.append(']');
-                return sb.toString();
-            }
-            sb.append(", ");
-            sb.append(iArr[i]);
-        }
+    @Override // za4
+    public final za4 a() {
+        return this;
     }
 }

@@ -1,23 +1,64 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ow8 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ pw8 a;
+public final class ow8 extends FrameLayout implements h0c {
+    public static final /* synthetic */ int f = 0;
+    public final mf0 a;
+    public final nw8 b;
+    public final Paint c;
+    public boolean d;
+    public final ad0 e;
 
-    public ow8(pw8 pw8Var) {
-        this.a = pw8Var;
+    public ow8(Context context, float f2) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.d = true;
+        this.e = new ad0((k0c) null);
+        mf0 mf0Var = new mf0(getContext());
+        this.a = mf0Var;
+        mf0Var.setRoundRadius(bm.M(f2));
+        nw8 nw8Var = new nw8(context);
+        TextPaint textPaint = new TextPaint(1);
+        nw8Var.a = textPaint;
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        int i = p0c.U6;
+        textPaint.setColor(p0c.v0(null, i, false));
+        nu9.p(textPaint, bm.M(11.5f));
+        this.b = nw8Var;
+        nw8Var.setAlpha(0.0f);
+        addView(mf0Var, n6f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(nw8Var, n6f.d(26, 26.0f, 85, 0.0f, 0.0f, 1.0f, 3.0f));
+        paint.setColor(p0c.v0(null, i, false));
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.c.d();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d) {
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(2.0f), this.c);
+        }
+        super.dispatchDraw(canvas);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.a.c.e();
+    @Override // h0c
+    public final void updateColors() {
+        try {
+            this.c.setColor(p0c.v0(null, p0c.U6, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

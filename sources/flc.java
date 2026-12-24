@@ -1,24 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class flc extends c4 {
-    public static final Parcelable.Creator<flc> CREATOR = new evd((byte) 25);
-    public int a;
-    public String b;
-    public String c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class flc extends clc {
+    public final int e;
+    public final gzb f;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        int i2 = this.a;
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        hkf.l(parcel, 2, this.b);
-        hkf.l(parcel, 3, this.c);
-        hkf.s(parcel, r);
+    public flc(String str, int i, gzb gzbVar) {
+        super(str, (gzb) null);
+        this.e = i;
+        this.f = gzbVar;
+    }
+
+    @Override // clc, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 3) {
+            textPaint.setColor(p0c.v0(null, p0c.D6, false));
+        } else if (i == 2) {
+            textPaint.setColor(-1);
+        } else if (i == 1) {
+            textPaint.setColor(p0c.v0(null, p0c.Sc, false));
+        } else {
+            textPaint.setColor(p0c.v0(null, p0c.Rc, false));
+        }
+        gzb gzbVar = this.f;
+        if (gzbVar != null) {
+            gzbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

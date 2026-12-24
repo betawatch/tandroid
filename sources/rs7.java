@@ -1,54 +1,25 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.io.UnsupportedEncodingException;
-import java.security.SecureRandom;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class rs7 {
-    public static final SecureRandom a = new SecureRandom();
+public final class rs7 extends View.BaseSavedState {
+    public static final Parcelable.Creator<rs7> CREATOR = new w47((byte) 4);
+    public int a;
 
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        try {
-            return str.getBytes("UTF-8");
-        } catch (UnsupportedEncodingException unused) {
-            return null;
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" scrollPosition=");
+        return nu9.l(sb, this.a, "}");
     }
 
-    public static String b(InputStream inputStream) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        while (true) {
-            int read = inputStream.read();
-            if (read == -1) {
-                if (byteArrayOutputStream.size() == 0) {
-                    return null;
-                }
-            } else {
-                if (read == 10) {
-                    break;
-                }
-                if (read != 13) {
-                    byteArrayOutputStream.write(read);
-                } else {
-                    int read2 = inputStream.read();
-                    if (read2 == -1) {
-                        byteArrayOutputStream.write(read);
-                        break;
-                    }
-                    if (read2 == 10) {
-                        break;
-                    }
-                    byteArrayOutputStream.write(read);
-                    byteArrayOutputStream.write(read2);
-                }
-            }
-        }
-        return byteArrayOutputStream.toString("UTF-8");
+    @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.a);
     }
 }

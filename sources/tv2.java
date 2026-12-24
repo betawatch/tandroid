@@ -1,80 +1,43 @@
 // default package
 
-import android.content.SharedPreferences;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_fragment;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class tv2 extends uv2 {
-    public final double d;
-    public final double e;
-    public final double f;
-    public final double g;
-    public final int h;
-    public volatile double i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class tv2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vpc b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ TLRPC.TL_error d;
 
-    public tv2(String str, double d, double d2, double d3, double d4, int i) {
-        super(str);
-        this.d = d;
-        this.e = d2;
-        this.f = d3;
-        this.g = d4;
-        this.h = i;
-        this.i = d;
+    public /* synthetic */ tv2(vpc vpcVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = vpcVar;
+        this.c = tLObject;
+        this.d = tL_error;
     }
 
-    @Override // uv2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        if (!(jSONValue instanceof TLRPC.TL_jsonNumber)) {
-            return false;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.d;
+        TLObject tLObject = this.c;
+        vpc vpcVar = this.b;
+        switch (b) {
+            case 0:
+                vpcVar.a(tLObject, tL_error);
+                break;
+            case 1:
+                vpcVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
+                break;
+            case 2:
+                vpcVar.a(tLObject instanceof TL_fragment.TL_collectibleInfo ? (TL_fragment.TL_collectibleInfo) tLObject : null, tL_error);
+                break;
+            default:
+                vpcVar.a(tLObject, tL_error);
+                break;
         }
-        double d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        if (Double.isNaN(d) || Double.isInfinite(d)) {
-            return false;
-        }
-        double max = Math.max(this.e, Math.min(this.f, d));
-        if (max == this.i || Math.abs(max - this.i) < this.g) {
-            return false;
-        }
-        this.i = max;
-        editor.putLong(e(), Double.doubleToRawLongBits(max));
-        return true;
-    }
-
-    @Override // uv2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h != 2) {
-            return false;
-        }
-        double d = this.i;
-        double d2 = this.d;
-        if (d == d2) {
-            return false;
-        }
-        this.i = d2;
-        editor.remove(e());
-        return true;
-    }
-
-    @Override // uv2
-    public final void d(SharedPreferences sharedPreferences) {
-        if (!sharedPreferences.contains(e())) {
-            this.i = this.d;
-            return;
-        }
-        try {
-            try {
-                this.i = Math.max(this.e, Math.min(this.f, Double.longBitsToDouble(sharedPreferences.getLong(e(), 0L))));
-            } catch (ClassCastException e) {
-                pj4.g(e, true);
-                this.i = this.d;
-            }
-        } catch (ClassCastException unused) {
-            this.i = Math.max(this.e, Math.min(this.f, sharedPreferences.getFloat(e(), (float) this.d)));
-        }
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.i;
     }
 }

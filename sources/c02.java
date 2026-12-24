@@ -1,217 +1,179 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import android.text.style.ImageSpan;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.NumberTextView;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class c02 implements TextWatcher {
-    public boolean a;
+public final class c02 extends FrameLayout {
+    public final /* synthetic */ byte a = 0;
     public boolean b;
-    public String c;
-    public boolean d;
-    public boolean e;
-    public final /* synthetic */ ChatActivityEnterView f;
+    public final View c;
+    public final Object d;
+    public final Object e;
+    public final Object f;
 
-    public c02(ChatActivityEnterView chatActivityEnterView) {
-        this.f = chatActivityEnterView;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0113  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x0120  */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x012a  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0170  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x017d  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0185  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x01a0  */
-    @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void afterTextChanged(Editable editable) {
-        boolean z;
-        wz1 wz1Var;
-        gz1 gz1Var;
-        float f = ChatActivityEnterView.j9;
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        chatActivityEnterView.K();
-        if (this.d) {
-            return;
-        }
-        if (this.c != null) {
-            this.d = true;
-            editable.replace(0, editable.length(), this.c);
-            this.c = null;
-            this.d = false;
-            return;
-        }
-        if (chatActivityEnterView.K3 == 0) {
-            if (this.b) {
-                chatActivityEnterView.G1();
-                this.b = false;
-            }
-            if (this.a) {
-                for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
-                    editable.removeSpan(imageSpan);
-                }
-                m14.m(editable, chatActivityEnterView.I0.getPaint().getFontMetricsInt(), false, null, 0);
-                this.a = false;
-            }
-        }
-        int codePointCount = Character.codePointCount(editable, 0, editable.length());
-        chatActivityEnterView.h0 = codePointCount;
-        int i = chatActivityEnterView.g0;
-        if (i > 0) {
-            int i2 = i - codePointCount;
-            if (i2 <= (chatActivityEnterView.f9 ? 5 : 100)) {
-                if (i2 < -9999) {
-                    i2 = -9999;
-                }
-                chatActivityEnterView.Y();
-                NumberTextView numberTextView = chatActivityEnterView.f0;
-                numberTextView.a(i2, numberTextView.getVisibility() == 0);
-                if (chatActivityEnterView.f0.getVisibility() != 0) {
-                    chatActivityEnterView.f0.setVisibility(0);
-                    chatActivityEnterView.f0.setAlpha(0.0f);
-                    chatActivityEnterView.f0.setScaleX(0.5f);
-                    chatActivityEnterView.f0.setScaleY(0.5f);
-                }
-                chatActivityEnterView.f0.animate().setListener(null).cancel();
-                chatActivityEnterView.f0.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
-                NumberTextView numberTextView2 = chatActivityEnterView.f0;
-                if (i2 >= 0) {
-                    numberTextView2.setTextColor(chatActivityEnterView.L0(j6c.s6));
-                    z = true;
-                    if (chatActivityEnterView.i4 != z) {
-                        chatActivityEnterView.i4 = z;
-                        gz1Var.invalidate();
-                    }
-                    wz1Var = chatActivityEnterView.q0;
-                    if (wz1Var != null) {
-                    }
-                    chatActivityEnterView.I();
-                    if (chatActivityEnterView.S2) {
-                        chatActivityEnterView.s0 = true;
-                        if (this.e) {
-                        }
-                    }
-                    chatActivityEnterView.f2(chatActivityEnterView.a0 <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-                    chatActivityEnterView.M(true);
-                    chatActivityEnterView.m2(chatActivityEnterView.a0 <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-                }
-                numberTextView2.setTextColor(chatActivityEnterView.L0(j6c.j7));
-                z = false;
-                if (chatActivityEnterView.i4 != z && (gz1Var = chatActivityEnterView.x2) != null) {
-                    chatActivityEnterView.i4 = z;
-                    gz1Var.invalidate();
-                }
-                wz1Var = chatActivityEnterView.q0;
-                if (wz1Var != null) {
-                    wz1Var.c();
-                }
-                chatActivityEnterView.I();
-                if (chatActivityEnterView.S2 && !chatActivityEnterView.s0 && !ep7.s1(chatActivityEnterView.U).N3() && !ztc.h(chatActivityEnterView.U).p() && chatActivityEnterView.h0 > ep7.s1(chatActivityEnterView.U).q4.q1.f() && chatActivityEnterView.h0 < ep7.s1(chatActivityEnterView.U).q4.r1.f()) {
-                    chatActivityEnterView.s0 = true;
-                    if (this.e) {
-                        chatActivityEnterView.h2();
-                    } else {
-                        cm.g3(new fq1(this, (byte) 15), 300L);
-                    }
-                }
-                chatActivityEnterView.f2(chatActivityEnterView.a0 <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-                chatActivityEnterView.M(true);
-                chatActivityEnterView.m2(chatActivityEnterView.a0 <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-            }
-        }
-        NumberTextView numberTextView3 = chatActivityEnterView.f0;
-        if (numberTextView3 != null) {
-            numberTextView3.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new fa1(this, (byte) 12));
-        }
-        z = true;
-        if (chatActivityEnterView.i4 != z) {
-        }
-        wz1Var = chatActivityEnterView.q0;
-        if (wz1Var != null) {
-        }
-        chatActivityEnterView.I();
-        if (chatActivityEnterView.S2) {
-        }
-        chatActivityEnterView.f2(chatActivityEnterView.a0 <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-        chatActivityEnterView.M(true);
-        chatActivityEnterView.m2(chatActivityEnterView.a0 <= 2 && !TextUtils.isEmpty(editable.toString().trim()));
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        ns3 ns3Var;
-        if (this.d) {
-            return;
-        }
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        if (chatActivityEnterView.x3) {
-            if (chatActivityEnterView.o1 && (ns3Var = chatActivityEnterView.m1) != null && ns3Var.r()) {
-                return;
-            }
-            this.c = charSequence.toString();
+    public c02(Activity activity, boolean z) {
+        super(activity);
+        this.b = false;
+        ImageView imageView = new ImageView(activity);
+        this.c = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView, n6f.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, n6f.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setTextSize(2, 16.0f);
+        textView.setGravity(3);
+        r1c.X(textView, p0c.A6, null);
+        linearLayout.addView(textView, n6f.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setTextSize(2, 13.0f);
+        textView2.setGravity(3);
+        r1c.X(textView2, p0c.s6, null);
+        linearLayout.addView(textView2, n6f.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
+        setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
+        if (z) {
+            Switch r3 = new Switch(activity, null);
+            this.f = r3;
+            r3.setDrawIconType(1);
+            addView(r3, n6f.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        if (this.d) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 1:
+                super.dispatchDraw(canvas);
+                if (this.b) {
+                    canvas.drawRect(bm.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), p0c.h0);
+                    break;
+                }
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
         }
-        ChatActivityEnterView chatActivityEnterView = this.f;
-        s02 s02Var = chatActivityEnterView.Y0;
-        boolean z = (s02Var == null ? ep7.d1().getInt("selected_page", 0) : s02Var.getCurrentPage()) != 0 && (chatActivityEnterView.B3 || chatActivityEnterView.C3);
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        if (i2 != 0 ? isEmpty : !isEmpty) {
-            if (z) {
-                chatActivityEnterView.Q1(false, true);
-            }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 0:
+                if (!(view instanceof xxa) || !this.b) {
+                    return super.drawChild(canvas, view, j);
+                }
+                xxa xxaVar = (xxa) view;
+                canvas.save();
+                canvas.scale(0.8f, 0.8f);
+                canvas.translate(-bm.M(12.0f), bm.M(6.0f));
+                int color = xxaVar.getTextPaint().getColor();
+                xxaVar.getTextPaint().setColor(-1);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                xxaVar.getTextPaint().setColor(color);
+                canvas.restore();
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
         }
-        if (chatActivityEnterView.a0 != chatActivityEnterView.I0.getLineCount()) {
-            this.e = (chatActivityEnterView.I0.getLineCount() >= 4) != (chatActivityEnterView.a0 >= 4);
-            if (!chatActivityEnterView.W && chatActivityEnterView.I0.getMeasuredWidth() > 0) {
-                chatActivityEnterView.j1(chatActivityEnterView.a0, chatActivityEnterView.I0.getLineCount());
-            }
-            int lineCount = chatActivityEnterView.I0.getLineCount();
-            chatActivityEnterView.a0 = lineCount;
-            chatActivityEnterView.f2((lineCount <= 2 || charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) ? false : true);
-            chatActivityEnterView.m2((chatActivityEnterView.a0 <= 2 || charSequence == null || TextUtils.isEmpty(charSequence.toString().trim())) ? false : true);
-        } else {
-            this.e = false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                Drawable drawable = (Drawable) this.f;
+                RectF rectF = (RectF) this.d;
+                if (this.b) {
+                    canvas.save();
+                    int M = bm.M(26.0f);
+                    canvas.translate(bm.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
+                    float f = M;
+                    rectF.set(-bm.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
+                    float f2 = f / 2.0f;
+                    canvas.drawRoundRect(rectF, f2, f2, (Paint) this.e);
+                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - bm.M(6.0f)) - drawable.getIntrinsicWidth(), bm.M(5.0f));
+                    drawable.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        if (chatActivityEnterView.K3 == 1) {
-            return;
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.a) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                Switch r0 = (Switch) this.f;
+                if (r0 != null) {
+                    accessibilityNodeInfo.setClassName("android.widget.Switch");
+                    accessibilityNodeInfo.setCheckable(true);
+                    accessibilityNodeInfo.setChecked(r0.h);
+                    StringBuilder sb = new StringBuilder();
+                    sb.append((Object) ((TextView) this.d).getText());
+                    sb.append("\n");
+                    sb.append((Object) ((TextView) this.e).getText());
+                    sb.append("\n");
+                    sb.append(wi6.M0(r0.h ? 2131747485 : 2131747487, null));
+                    accessibilityNodeInfo.setText(sb.toString());
+                    break;
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
         }
-        if (chatActivityEnterView.t3 && !chatActivityEnterView.G0 && !chatActivityEnterView.H0 && !chatActivityEnterView.J3 && !chatActivityEnterView.P2 && chatActivityEnterView.R2 == null && i3 > i2 && charSequence.length() > 0 && charSequence.length() == i + i3 && charSequence.charAt(charSequence.length() - 1) == '\n') {
-            this.b = true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        switch (this.a) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                ((Paint) this.e).setShader(new LinearGradient(0.0f, 0.0f, getMeasuredWidth(), 0.0f, new int[]{-9071617, -5999873}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                break;
         }
-        chatActivityEnterView.P2 = false;
-        chatActivityEnterView.P(true);
-        CharSequence p1 = cm.p1(charSequence.toString());
-        if (chatActivityEnterView.R3 != null && !chatActivityEnterView.J3) {
-            int i4 = i3 + 1;
-            if (i2 > i4 || i3 - i2 > 2 || TextUtils.isEmpty(charSequence)) {
-                chatActivityEnterView.Q3 = true;
-            }
-            chatActivityEnterView.R3.C0(charSequence, i2 > i4 || i3 - i2 > 2, false);
-        }
-        if (chatActivityEnterView.K3 != 2 && i3 - i2 > 1) {
-            this.a = true;
-        }
-        if (chatActivityEnterView.R2 == null && !chatActivityEnterView.Z2 && p1.length() != 0 && chatActivityEnterView.u3 < System.currentTimeMillis() - 5000 && !chatActivityEnterView.J3) {
-            chatActivityEnterView.u3 = System.currentTimeMillis();
-            c12 c12Var = chatActivityEnterView.R3;
-            if (c12Var != null) {
-                c12Var.c1();
-            }
-        }
-        chatActivityEnterView.K2();
+    }
+
+    public c02(Activity activity) {
+        super(activity);
+        this.d = new RectF();
+        this.e = new Paint(1);
+        this.b = false;
+        xxa xxaVar = new xxa(activity);
+        this.c = xxaVar;
+        addView(xxaVar, n6f.c(-1.0f, -1));
+        setWillNotDraw(false);
+        Drawable drawable = activity.getDrawable(R.drawable.msg_mini_close_tooltip);
+        this.f = drawable;
+        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        setClipToPadding(false);
+        setClipChildren(false);
+        bdf.a(this);
     }
 }

@@ -1,35 +1,28 @@
 // default package
 
-import android.os.Bundle;
-import android.text.Spanned;
+import java.io.Serializable;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class m93 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-    public static final String e;
+public final class m93 extends oz2 {
+    public Serializable a;
+    public Iterator b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ eyf d;
+    public int e;
 
-    static {
-        String str = ovc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
-        e = "4";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m93(eyf eyfVar, oz2 oz2Var) {
+        super(oz2Var);
+        this.d = eyfVar;
     }
 
-    public static Bundle a(Spanned spanned, Object obj, int i, Bundle bundle) {
-        Bundle bundle2 = new Bundle();
-        bundle2.putInt(a, spanned.getSpanStart(obj));
-        bundle2.putInt(b, spanned.getSpanEnd(obj));
-        bundle2.putInt(c, spanned.getSpanFlags(obj));
-        bundle2.putInt(d, i);
-        if (bundle != null) {
-            bundle2.putBundle(e, bundle);
-        }
-        return bundle2;
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.R(null, null, this);
     }
 }

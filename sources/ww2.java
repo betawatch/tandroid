@@ -1,44 +1,36 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ww2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConnectionsManager b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ww2 extends f6a {
+    public final /* synthetic */ ContactsActivity L;
 
-    public /* synthetic */ ww2(ConnectionsManager connectionsManager, int i, byte b) {
-        this.a = b;
-        this.b = connectionsManager;
-        this.c = i;
+    public ww2(ContactsActivity contactsActivity, Context context, kp6 kp6Var, boolean z, boolean z2, boolean z3) {
+        this.L = contactsActivity;
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.I = new ArrayList();
+        this.c = context;
+        this.h = kp6Var;
+        this.r = z;
+        this.s = z2;
+        this.y = 0L;
+        this.w = z3;
+        this.x = true;
+        m6a m6aVar = new m6a(true);
+        this.f = m6aVar;
+        m6aVar.a = new d6a(this);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ConnectionsManager connectionsManager = this.b;
-        switch (b) {
-            case 0:
-                connectionsManager.lambda$failNotRunningRequest$1(i);
-                break;
-            case 1:
-                connectionsManager.lambda$cancelRequestsForGuid$11(i);
-                break;
-            case 2:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            case 3:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            case 4:
-                connectionsManager.cancelRequest(i, true);
-                break;
-            default:
-                connectionsManager.cancelRequest(i, true);
-                break;
+    @Override // f6a
+    public final void F() {
+        if (this.E || this.f.e() || b() != 0) {
+            return;
         }
+        this.L.c.e(false, true);
     }
 }

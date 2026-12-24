@@ -1,40 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class jnf {
-    public static final Object a(long j, l05 l05Var, v03 v03Var) {
-        Object ot2Var;
-        Object C;
-        if (j <= 0) {
-            throw new hbc("Timed out immediately", null);
+public final class jnf extends xxf {
+    private static final jnf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+
+    static {
+        jnf jnfVar = new jnf();
+        zzb = jnfVar;
+        xxf.e(jnf.class, jnfVar);
+    }
+
+    public static hnf l() {
+        return (hnf) zzb.j();
+    }
+
+    public static /* synthetic */ void m(jnf jnfVar, int i) {
+        jnfVar.zzd |= 2;
+        jnfVar.zzf = i;
+    }
+
+    public static /* synthetic */ void n(jnf jnfVar, int i) {
+        jnfVar.zzd |= 4;
+        jnfVar.zzg = i;
+    }
+
+    public static /* synthetic */ void o(jnf jnfVar, boolean z) {
+        jnfVar.zzd |= 8;
+        jnfVar.zzh = z;
+    }
+
+    public static /* synthetic */ void p(jnf jnfVar, int i) {
+        jnfVar.zze = i - 1;
+        jnfVar.zzd |= 1;
+    }
+
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        ibc ibcVar = new ibc(j, v03Var);
-        ddf.c(ibcVar, true, new uu3(g4f.b(ibcVar.e.getContext()).a(ibcVar.f, ibcVar, ibcVar.d)));
-        try {
-            oqc.a(2, l05Var);
-            ot2Var = l05Var.invoke(ibcVar, ibcVar);
-        } catch (Throwable th) {
-            ot2Var = new ot2(th, false);
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", bm2.x, "zzf", "zzg", "zzh"});
         }
-        Object obj = r13.a;
-        if (ot2Var == obj || (C = ibcVar.C(ot2Var)) == q0e.b) {
-            return obj;
+        if (i2 == 3) {
+            return new jnf();
         }
-        if (C instanceof ot2) {
-            Throwable th2 = ((ot2) C).a;
-            if (!(th2 instanceof hbc)) {
-                throw th2;
-            }
-            if (((hbc) th2).a != ibcVar) {
-                throw th2;
-            }
-            if (ot2Var instanceof ot2) {
-                throw ((ot2) ot2Var).a;
-            }
-        } else {
-            ot2Var = q0e.a(C);
+        if (i2 == 4) {
+            return new hnf(zzb);
         }
-        return ot2Var;
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

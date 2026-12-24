@@ -1,25 +1,27 @@
 // default package
 
-import java.nio.ByteBuffer;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public enum i0c {
+    h(p0c.jg, p0c.kg, p0c.lg, p0c.yg, p0c.zg, p0c.Ag),
+    n(p0c.mg, p0c.ng, p0c.og, p0c.Bg, p0c.Cg, p0c.Dg),
+    r(p0c.pg, p0c.qg, p0c.rg, p0c.Eg, p0c.Fg, p0c.Gg),
+    s(p0c.sg, p0c.tg, p0c.ug, p0c.Hg, p0c.Ig, p0c.Jg),
+    w(p0c.vg, p0c.wg, p0c.xg, p0c.Kg, p0c.Lg, p0c.Mg);
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class i0c {
-    public int a;
-    public ByteBuffer b;
-    public int c;
-    public int d;
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
 
-    public i0c() {
-        if (jsf.J == null) {
-            jsf.J = new jsf((byte) 29);
-        }
-    }
-
-    public final int a(int i) {
-        if (i < this.d) {
-            return this.b.getShort(this.c + i);
-        }
-        return 0;
+    i0c(int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = i6;
     }
 }

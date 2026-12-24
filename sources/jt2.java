@@ -1,23 +1,33 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import org.xmlpull.v1.XmlPullParser;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.ComposeShader;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class jt2 {
-    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class jt2 extends it2 {
+    public final yna d;
+
+    public jt2() {
+        super((byte) 0);
+        this.d = new yna(Shader.TileMode.CLAMP);
     }
 
-    public static int b(TypedArray typedArray) {
-        return typedArray.getChangingConfigurations();
-    }
-
-    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
+    @Override // bad
+    public final void D0(Canvas canvas, p9d p9dVar) {
+        Paint paint = (Paint) this.a;
+        boolean f = f(p9dVar.c(), p9dVar);
+        Bitmap a = p9dVar.a();
+        yna ynaVar = this.d;
+        boolean c = f | ynaVar.c(a);
+        ynaVar.d.setLocalMatrix(p9dVar.c);
+        if (c || paint.getShader() == null) {
+            paint.setShader(new ComposeShader(ynaVar.d, ((yna) this.b).d, PorterDuff.Mode.SRC_OVER));
+        }
+        c(canvas, p9dVar);
     }
 }

@@ -1,21 +1,71 @@
 // default package
 
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
 import android.view.View;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ol implements View.OnLayoutChangeListener {
-    public final /* synthetic */ bn9 a;
-    public final /* synthetic */ Runnable b;
+public final class ol extends ClickableSpan {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public ol(bn9 bn9Var, Runnable runnable) {
-        this.a = bn9Var;
-        this.b = runnable;
+    public ol(de[] deVarArr, Context context, String str) {
+        this.a = (byte) 2;
+        this.b = deVarArr;
+        this.d = context;
+        this.c = str;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.removeOnLayoutChangeListener(this);
-        this.b.run();
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                gj0 gj0Var = (gj0) this.b;
+                if (gj0Var != null) {
+                    gj0Var.run();
+                }
+                s11.u(a.b, (String) this.c);
+                break;
+            case 1:
+                ((up5) this.b).a((ay) this.c, (dyb) this.d);
+                break;
+            default:
+                de deVar = ((de[]) this.b)[0];
+                if (deVar != null) {
+                    deVar.dismiss();
+                }
+                s11.u((Context) this.d, "https://t.me/" + ((String) this.c));
+                break;
+        }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setColor(p0c.u0(p0c.Rc, (k0c) this.d));
+                textPaint.setUnderlineText(false);
+                break;
+            case 1:
+            default:
+                super.updateDrawState(textPaint);
+                break;
+            case 2:
+                super.updateDrawState(textPaint);
+                textPaint.setUnderlineText(false);
+                break;
+        }
+    }
+
+    public /* synthetic */ ol(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 }

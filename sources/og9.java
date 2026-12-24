@@ -1,7 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface og9 {
-    void a(ng9 ng9Var, int i);
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class og9 extends xkc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        xkc.h(new og9());
+    }
+
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        po4 po4Var = new po4(context, null);
+        po4Var.setViewType(16);
+        po4Var.setMinimumHeight(bm.M(48.0f));
+        return po4Var;
+    }
 }

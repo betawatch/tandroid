@@ -1,36 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class h8c extends FrameLayout {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ Rect b;
-    public final /* synthetic */ f9c c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h8c(f9c f9cVar, Context context, int i, Rect rect) {
-        super(context);
-        this.c = f9cVar;
-        this.a = i;
-        this.b = rect;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum h8c extends t9c {
+    public h8c() {
+        super("BeforeAttributeValue", 36);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        f9c f9cVar = this.c;
-        Drawable drawable = f9cVar.r;
-        Rect rect = this.b;
-        if (this.a == 0) {
-            drawable.setBounds(f9cVar.a0.getLeft() - rect.left, 0, f9cVar.a0.getRight() + rect.right, getMeasuredHeight());
-        } else {
-            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        l8c l8cVar = t9c.d0;
+        if (d == 0) {
+            d7cVar.m(this);
+            d7cVar.i.v((char) 65533);
+            d7cVar.c = l8cVar;
+            return;
         }
-        f9cVar.r.draw(canvas);
+        if (d != ' ') {
+            if (d == '\"') {
+                d7cVar.c = t9c.b0;
+                return;
+            }
+            if (d != '`') {
+                o7c o7cVar = t9c.a;
+                if (d == 65535) {
+                    d7cVar.l(this);
+                    d7cVar.k();
+                    d7cVar.c = o7cVar;
+                    return;
+                }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
+                    return;
+                }
+                if (d == '&') {
+                    rl1Var.q();
+                    d7cVar.c = l8cVar;
+                    return;
+                }
+                if (d == '\'') {
+                    d7cVar.c = t9c.c0;
+                    return;
+                }
+                switch (d) {
+                    case xw7.w0 /* 60 */:
+                    case xw7.x0 /* 61 */:
+                        break;
+                    case xw7.y0 /* 62 */:
+                        d7cVar.m(this);
+                        d7cVar.k();
+                        d7cVar.c = o7cVar;
+                        break;
+                    default:
+                        rl1Var.q();
+                        d7cVar.c = l8cVar;
+                        break;
+                }
+                return;
+            }
+            d7cVar.m(this);
+            d7cVar.i.v(d);
+            d7cVar.c = l8cVar;
+        }
     }
 }

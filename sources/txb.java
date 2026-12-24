@@ -1,44 +1,24 @@
 // default package
 
-import java.io.Serializable;
+import java.util.regex.Pattern;
+import org.telegram.messenger.voip.CallAudioDevice;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class txb implements sxb, Serializable {
-    public final transient Object a = new Object();
-    public final sxb b;
-    public volatile transient boolean c;
-    public transient Object d;
+public final class txb {
+    public static final Pattern d = Pattern.compile("\\s+");
+    public static final xv5 e = xv5.p(2, CallAudioDevice.NAME_AUTO, "none");
+    public static final xv5 f = xv5.p(3, "dot", "sesame", "circle");
+    public static final xv5 g = xv5.p(2, "filled", "open");
+    public static final xv5 h = xv5.p(3, "after", "before", "outside");
+    public final int a;
+    public final byte b;
+    public final int c;
 
-    public txb(sxb sxbVar) {
-        this.b = sxbVar;
-    }
-
-    @Override // sxb
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
-        }
-        return this.d;
-    }
-
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    /* JADX WARN: Multi-variable type inference failed */
+    public txb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 }

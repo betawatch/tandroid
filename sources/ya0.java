@@ -1,37 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class ya0 {
-    public Double a;
-    public int b;
-    public boolean c;
-    public int d;
-    public long e;
-    public long f;
-    public byte g;
+    public final Integer a;
+    public final Object b;
+    public final fx8 c;
+    public final sb0 d;
 
-    public final za0 a() {
-        if (this.g == 31) {
-            return new za0(this.a, this.b, this.c, this.d, this.e, this.f);
+    public ya0(Integer num, Object obj, fx8 fx8Var, sb0 sb0Var) {
+        this.a = num;
+        if (obj == null) {
+            hed.f("Null payload");
+            throw null;
         }
-        StringBuilder sb = new StringBuilder();
-        if ((this.g & 1) == 0) {
-            sb.append(" batteryVelocity");
+        this.b = obj;
+        this.c = fx8Var;
+        this.d = sb0Var;
+    }
+
+    public static ya0 a(Object obj) {
+        return new ya0(null, obj, fx8.a, null);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        if ((this.g & 2) == 0) {
-            sb.append(" proximityOn");
+        if (!(obj instanceof ya0)) {
+            return false;
         }
-        if ((this.g & 4) == 0) {
-            sb.append(" orientation");
+        ya0 ya0Var = (ya0) obj;
+        Integer num = ya0Var.a;
+        Integer num2 = this.a;
+        if (num2 == null) {
+            if (num != null) {
+                return false;
+            }
+        } else if (!num2.equals(num)) {
+            return false;
         }
-        if ((this.g & 8) == 0) {
-            sb.append(" ramUsed");
+        if (!this.b.equals(ya0Var.b) || !this.c.equals(ya0Var.c)) {
+            return false;
         }
-        if ((this.g & 16) == 0) {
-            sb.append(" diskUsed");
-        }
-        wzb.b(xv2.o("Missing required properties:", sb));
-        return null;
+        sb0 sb0Var = ya0Var.d;
+        sb0 sb0Var2 = this.d;
+        return sb0Var2 == null ? sb0Var == null : sb0Var2.equals(sb0Var);
+    }
+
+    public final int hashCode() {
+        Integer num = this.a;
+        int hashCode = ((((((num == null ? 0 : num.hashCode()) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003;
+        sb0 sb0Var = this.d;
+        return (hashCode ^ (sb0Var != null ? sb0Var.hashCode() : 0)) * 1000003;
+    }
+
+    public final String toString() {
+        return "Event{code=" + this.a + ", payload=" + this.b + ", priority=" + this.c + ", productData=" + this.d + ", eventContext=null}";
     }
 }

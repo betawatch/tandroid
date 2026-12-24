@@ -1,47 +1,64 @@
 // default package
 
-import android.app.Activity;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class pn7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ ee c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class pn7 {
+    public final nn7[] a;
+    public final long b;
 
-    public /* synthetic */ pn7(Activity activity, ee eeVar, byte b) {
-        this.a = b;
-        this.b = activity;
-        this.c = eeVar;
+    public pn7(List list) {
+        this((nn7[]) list.toArray(new nn7[0]));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ee eeVar = this.c;
-        Activity activity = this.b;
-        switch (b) {
-            case 0:
-                if (!activity.isFinishing()) {
-                    try {
-                        eeVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        pj4.g(e, true);
-                    }
-                }
-                break;
-            default:
-                try {
-                    if (!activity.isFinishing()) {
-                        eeVar.dismiss();
-                        break;
-                    }
-                } catch (Exception e2) {
-                    pj4.g(e2, true);
-                    return;
-                }
-                break;
+    public final pn7 a(nn7... nn7VarArr) {
+        if (nn7VarArr.length == 0) {
+            return this;
         }
+        String str = spc.a;
+        nn7[] nn7VarArr2 = this.a;
+        Object[] copyOf = Arrays.copyOf(nn7VarArr2, nn7VarArr2.length + nn7VarArr.length);
+        System.arraycopy(nn7VarArr, 0, copyOf, nn7VarArr2.length, nn7VarArr.length);
+        return new pn7(this.b, (nn7[]) copyOf);
+    }
+
+    public final pn7 b(pn7 pn7Var) {
+        return pn7Var == null ? this : a(pn7Var.a);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && pn7.class == obj.getClass()) {
+            pn7 pn7Var = (pn7) obj;
+            if (Arrays.equals(this.a, pn7Var.a) && this.b == pn7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return l7f.b(this.b) + (Arrays.hashCode(this.a) * 31);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("entries=");
+        sb.append(Arrays.toString(this.a));
+        long j = this.b;
+        sb.append(j == -9223372036854775807L ? "" : j47.n(j, ", presentationTimeUs="));
+        return sb.toString();
+    }
+
+    public pn7(long j, nn7... nn7VarArr) {
+        this.b = j;
+        this.a = nn7VarArr;
+    }
+
+    public pn7(nn7... nn7VarArr) {
+        this(-9223372036854775807L, nn7VarArr);
     }
 }

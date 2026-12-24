@@ -1,21 +1,29 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface wrd {
-    boolean A();
+public final class wrd implements ct2, wv3 {
+    @Override // ct2
+    public final Object K(ko2 ko2Var) {
+        return new m84(ko2Var.d(go7.class));
+    }
 
-    void B(sw2 sw2Var, bp bpVar, boolean z);
-
-    void E();
-
-    void a();
-
-    fi0 b(fi0 fi0Var);
-
-    void d(Bundle bundle);
-
-    void q(int i);
+    @Override // wv3
+    public final ae0 a(Context context, String str, vv3 vv3Var) {
+        ae0 ae0Var = new ae0();
+        int a = vv3Var.a(context, str, true);
+        ae0Var.b = a;
+        if (a != 0) {
+            ae0Var.c = 1;
+            return ae0Var;
+        }
+        int b = vv3Var.b(context, str);
+        ae0Var.a = b;
+        if (b != 0) {
+            ae0Var.c = -1;
+        }
+        return ae0Var;
+    }
 }

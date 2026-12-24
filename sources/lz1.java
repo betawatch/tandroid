@@ -1,44 +1,32 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.l;
+import android.os.Bundle;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class lz1 implements ul9, ck {
-    public final /* synthetic */ ChatActivityEnterView a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class lz1 extends zv1 {
+    public boolean be;
+    public final /* synthetic */ TLRPC.User ce;
+    public final /* synthetic */ TLRPC.User de;
+    public final /* synthetic */ long ee;
 
-    public /* synthetic */ lz1(ChatActivityEnterView chatActivityEnterView) {
-        this.a = chatActivityEnterView;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lz1(Bundle bundle, TLRPC.User user, TLRPC.User user2, long j) {
+        super(bundle);
+        this.ce = user;
+        this.de = user2;
+        this.ee = j;
     }
 
-    @Override // ck
-    public final void B(int i, int i2, boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        chatActivityEnterView.H1(z, i, i2, 0L, true);
-        ui7 ui7Var = chatActivityEnterView.P0;
-        if (ui7Var != null) {
-            ui7Var.g();
-            chatActivityEnterView.P0 = null;
-        }
-    }
-
-    public final void a(boolean z) {
-        ChatActivityEnterView chatActivityEnterView = this.a;
-        vc vcVar = chatActivityEnterView.Z1;
-        l lVar = chatActivityEnterView.G2;
-        if (lVar != null) {
-            lVar.invalidate();
-        }
-        if (z) {
+    @Override // zv1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.be) {
             return;
         }
-        b9d b9dVar = chatActivityEnterView.V1;
-        if (b9dVar != null) {
-            vl9 vl9Var = chatActivityEnterView.l1;
-            b9dVar.c(Math.round(Math.max(1.0f, (vl9Var.w - vl9Var.s) * vl9Var.r)));
-        }
-        cm.r(vcVar);
-        cm.g3(vcVar, 300L);
+        this.be = true;
+        j41.b0(this).I(R.raw.contact_check, wi6.a0(null, null, 2131751695, moc.r(this.ce)), bm.R2(wi6.a0(null, null, 2131751696, moc.r(this.de)), -1, 0, new hu(this, this.ee, (byte) 6), null)).j();
     }
 }

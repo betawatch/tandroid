@@ -1,15 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.media.MediaCodec;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Message;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface my {
-    void a(td4 td4Var);
+public final /* synthetic */ class my implements MediaCodec.OnFrameRenderedListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wu6 b;
 
-    void c(int i);
+    public /* synthetic */ my(gu6 gu6Var, wu6 wu6Var, byte b) {
+        this.a = b;
+        this.b = wu6Var;
+    }
 
-    g9a d(ew4 ew4Var);
-
-    void f(long j);
-
-    boolean g(int i, ew4 ew4Var);
+    @Override // android.media.MediaCodec.OnFrameRenderedListener
+    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
+        byte b = this.a;
+        wu6 wu6Var = this.b;
+        switch (b) {
+            case 0:
+                Handler handler = wu6Var.a;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    wu6Var.a(j);
+                    break;
+                } else {
+                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
+                    break;
+                }
+            default:
+                Handler handler2 = wu6Var.a;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    wu6Var.a(j);
+                    break;
+                } else {
+                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
+                    break;
+                }
+        }
+    }
 }

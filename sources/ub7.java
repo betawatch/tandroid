@@ -1,34 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ub7 implements kx2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lq b;
-    public final /* synthetic */ im6 c;
-    public final /* synthetic */ k57 d;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-    public /* synthetic */ ub7(lq lqVar, im6 im6Var, k57 k57Var, byte b) {
-        this.a = b;
-        this.b = lqVar;
-        this.c = im6Var;
-        this.d = k57Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ub7 extends TLRPC.TL_messageMediaStory {
+    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        this.user_id = inputSerializedData.readInt64(z);
+        this.id = inputSerializedData.readInt32(z);
+        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
     }
 
-    @Override // kx2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        k57 k57Var = this.d;
-        im6 im6Var = this.c;
-        lq lqVar = this.b;
-        wb7 wb7Var = (wb7) obj;
-        switch (b) {
-            case 0:
-                wb7Var.v(lqVar.b, (sb7) lqVar.c, im6Var, k57Var);
-                break;
-            default:
-                wb7Var.t(lqVar.b, (sb7) lqVar.c, im6Var, k57Var);
-                break;
-        }
+    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(-946147809);
+        outputSerializedData.writeInt64(this.user_id);
+        outputSerializedData.writeInt32(this.id);
+        this.storyItem.serializeToStream(outputSerializedData);
     }
 }

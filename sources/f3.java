@@ -5,21 +5,21 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class f3 extends lsa {
+public class f3 extends lma {
     public final Map b;
-    public final /* synthetic */ z2 c;
+    public final /* synthetic */ wq7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f3(z2 z2Var, Map map) {
+    public f3(wq7 wq7Var, Map map) {
         super((byte) 0);
-        this.c = z2Var;
+        this.c = wq7Var;
         map.getClass();
         this.b = map;
     }
 
-    @Override // lsa, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final void clear() {
         Iterator it = iterator();
         while (true) {
@@ -62,7 +62,7 @@ public class f3 extends lsa {
         return new d3((AbstractSet) this, this.b.entrySet().iterator(), (byte) 1);
     }
 
-    @Override // lsa, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
         int i;
         Collection collection = (Collection) this.b.remove(obj);

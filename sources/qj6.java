@@ -1,30 +1,48 @@
 // default package
 
-import androidx.car.app.model.Action;
-import androidx.car.app.model.ActionStrip;
-import androidx.car.app.model.CarText;
-import androidx.car.app.model.ItemList;
-import androidx.car.app.model.ListTemplate;
-import java.util.ArrayList;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class qj6 {
-    public final boolean a;
-    public final ItemList b;
-    public final ArrayList c;
-    public final CarText d;
-    public final Action e;
-    public final ActionStrip f;
-    public final ArrayList g;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class qj6 extends d6 {
+    public final /* synthetic */ ck6 a;
 
-    public qj6(ListTemplate listTemplate) {
-        this.a = listTemplate.isLoading();
-        this.e = listTemplate.getHeaderAction();
-        this.d = listTemplate.getTitle();
-        this.b = listTemplate.getSingleList();
-        this.c = new ArrayList(listTemplate.getSectionedLists());
-        this.f = listTemplate.getActionStrip();
-        this.g = new ArrayList(listTemplate.getActions());
+    public qj6(ck6 ck6Var) {
+        this.a = ck6Var;
+    }
+
+    @Override // d6
+    public final void b(int i) {
+        ck6 ck6Var = this.a;
+        if (i == -1) {
+            ck6Var.finishFragment();
+            return;
+        }
+        if (i != 1) {
+            if (i == 5) {
+                ck6Var.D0(false);
+                return;
+            }
+            if (i == 6) {
+                ck6Var.C0(null);
+                return;
+            }
+            if ((i == 2 || i == 3 || i == 4) && ck6Var.F != null) {
+                ck6Var.E0();
+                ck6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
+                return;
+            }
+            return;
+        }
+        try {
+            TLRPC.GeoPoint geoPoint = ck6Var.J0.k.media.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            ck6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

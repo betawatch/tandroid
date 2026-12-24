@@ -1,7 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface aae {
-    int zza();
+public abstract class aae {
+    public static f21 a(int i, d21 d21Var, int i2) {
+        int i3 = i2 & 2;
+        d21 d21Var2 = d21.a;
+        if (i3 != 0) {
+            d21Var = d21Var2;
+        }
+        if (i == -2) {
+            if (d21Var != d21Var2) {
+                return new dv2(1, d21Var);
+            }
+            hg1.p.getClass();
+            return new f21(gg1.b);
+        }
+        if (i != -1) {
+            return i != 0 ? i != Integer.MAX_VALUE ? d21Var == d21Var2 ? new f21(i) : new dv2(i, d21Var) : new f21(ConnectionsManager.DEFAULT_DATACENTER_ID) : d21Var == d21Var2 ? new f21(0) : new dv2(1, d21Var);
+        }
+        if (d21Var == d21Var2) {
+            return new dv2(1, d21.b);
+        }
+        vi6.i("CONFLATED capacity cannot be used with non-default onBufferOverflow");
+        return null;
+    }
 }

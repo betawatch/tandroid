@@ -1,13 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class w9e {
-    public static final w9e c = new w9e();
-    public volatile Thread a;
-    public volatile w9e b;
+public abstract class w9e {
+    public static void a(long j, m88 m88Var, wec[] wecVarArr) {
+        int i;
+        while (true) {
+            if (m88Var.a() <= 1) {
+                return;
+            }
+            int i2 = 0;
+            while (true) {
+                if (m88Var.a() == 0) {
+                    i = -1;
+                    break;
+                }
+                int A = m88Var.A();
+                i2 += A;
+                if (A != 255) {
+                    i = i2;
+                    break;
+                }
+            }
+            int i3 = 0;
+            while (true) {
+                if (m88Var.a() == 0) {
+                    i3 = -1;
+                    break;
+                }
+                int A2 = m88Var.A();
+                i3 += A2;
+                if (A2 != 255) {
+                    break;
+                }
+            }
+            int i4 = m88Var.b + i3;
+            if (i3 == -1 || i3 > m88Var.a()) {
+                rtd.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
+                i4 = m88Var.c;
+            } else if (i == 4 && i3 >= 8) {
+                int A3 = m88Var.A();
+                int H = m88Var.H();
+                int m = H == 49 ? m88Var.m() : 0;
+                int A4 = m88Var.A();
+                if (H == 47) {
+                    m88Var.O(1);
+                }
+                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
+                if (H == 49) {
+                    z &= m == 1195456820;
+                }
+                if (z) {
+                    b(j, m88Var, wecVarArr);
+                }
+            }
+            m88Var.N(i4);
+        }
+    }
 
-    public w9e() {
-        cae.h.d(this, Thread.currentThread());
+    public static void b(long j, m88 m88Var, wec[] wecVarArr) {
+        int A = m88Var.A();
+        if ((A & 64) != 0) {
+            m88Var.O(1);
+            int i = (A & 31) * 3;
+            int i2 = m88Var.b;
+            for (wec wecVar : wecVarArr) {
+                m88Var.N(i2);
+                wecVar.e(i, m88Var);
+                uaf.p(j != -9223372036854775807L);
+                wecVar.a(j, 1, i, 0, null);
+            }
+        }
     }
 }

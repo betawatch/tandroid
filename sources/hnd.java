@@ -1,51 +1,51 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import java.util.Collections;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class hnd implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ nnd a;
-    public final /* synthetic */ cod b;
-    public final /* synthetic */ cod c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ View e;
+public final class hnd extends ind {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ ind w;
 
-    public hnd(nnd nndVar, cod codVar, cod codVar2, int i, View view) {
-        this.a = nndVar;
-        this.b = codVar;
-        this.c = codVar2;
-        this.d = i;
-        this.e = view;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hnd(ind indVar, int i, int i2) {
+        super((byte) 1);
+        this.w = indVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float animatedFraction = valueAnimator.getAnimatedFraction();
-        nnd nndVar = this.a;
-        mnd mndVar = nndVar.a;
-        mndVar.d(animatedFraction);
-        float b = mndVar.b();
-        PathInterpolator pathInterpolator = jnd.e;
-        int i = Build.VERSION.SDK_INT;
-        cod codVar = this.b;
-        snd rndVar = i >= 34 ? new rnd(codVar) : i >= 30 ? new qnd(codVar) : i >= 29 ? new pnd(codVar) : new ond(codVar);
-        for (int i2 = 1; i2 <= 512; i2 <<= 1) {
-            int i3 = this.d & i2;
-            znd zndVar = codVar.a;
-            if (i3 == 0) {
-                rndVar.c(i2, zndVar.f(i2));
-            } else {
-                u16 f = zndVar.f(i2);
-                u16 f2 = this.c.a.f(i2);
-                float f3 = 1.0f - b;
-                rndVar.c(i2, cod.e(f, (int) (((f.a - f2.a) * f3) + 0.5d), (int) (((f.b - f2.b) * f3) + 0.5d), (int) (((f.c - f2.c) * f3) + 0.5d), (int) (((f.d - f2.d) * f3) + 0.5d)));
-            }
-        }
-        jnd.g(this.e, rndVar.b(), Collections.singletonList(nndVar));
+    @Override // java.util.List
+    public final Object get(int i) {
+        iif.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // oid
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override // oid
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override // oid
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // ind, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final ind subList(int i, int i2) {
+        iif.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

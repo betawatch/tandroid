@@ -1,28 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class f81 extends na {
-    public final x71 c;
+import android.content.Context;
 
-    public f81(int i, x71 x71Var) {
-        super(i, false);
-        this.c = x71Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class f81 extends i71 {
+    public final /* synthetic */ g81 f0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f81(g81 g81Var, Context context) {
+        super(context, 11, i71.a0, 0, i71.b0);
+        this.f0 = g81Var;
     }
 
-    public final boolean equals(Object obj) {
-        x71 x71Var;
-        if (this == obj) {
-            return true;
+    @Override // i71
+    public final void c(int i, boolean z) {
+        i81 i81Var = (i81) this.f0.f;
+        if (!z) {
+            i81Var.b.u1();
+            return;
         }
-        if (obj == null || f81.class != obj.getClass()) {
-            return false;
+        int i2 = -1;
+        if (i == 8) {
+            i = -1;
         }
-        f81 f81Var = (f81) obj;
-        if (this.a != f81Var.a) {
-            return false;
+        int i3 = 0;
+        while (true) {
+            if (i3 < i81Var.g0.size()) {
+                e81 e81Var = (e81) i81Var.g0.get(i3);
+                if (e81Var != null && e81Var.a == 11 && e81Var.f == i) {
+                    i2 = i3;
+                    break;
+                }
+                i3++;
+            } else {
+                break;
+            }
         }
-        x71 x71Var2 = this.c;
-        return x71Var2 == null || (x71Var = f81Var.c) == null || x71Var2.a == x71Var.a;
+        if (i2 >= 0) {
+            i81Var.b.l1(new te(i2, (byte) 3), 0, true);
+        } else {
+            i81Var.b.u1();
+        }
     }
 }

@@ -1,16 +1,172 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class d87 {
-    public final j87 a;
-    public final c87 b;
-    public b87 c = b87.c;
-    public int d;
-    public long e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public d87(j87 j87Var, c87 c87Var) {
-        this.a = j87Var;
-        this.b = c87Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class d87 extends FrameLayout {
+    public final ad0 a;
+    public final mf0 b;
+    public final xxa c;
+    public final xxa d;
+    public TLRPC.TL_chatInviteImporter e;
+    public boolean f;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public d87(Context context, final c87 c87Var, boolean z) {
+        super(context);
+        int i;
+        float f;
+        this.a = new ad0((k0c) null);
+        mf0 mf0Var = new mf0(getContext());
+        this.b = mf0Var;
+        xxa xxaVar = new xxa(getContext());
+        this.c = xxaVar;
+        xxa xxaVar2 = new xxa(getContext());
+        this.d = xxaVar2;
+        mf0Var.setRoundRadius(bm.M(23.0f));
+        addView(mf0Var, n6f.d(46, 46.0f, wi6.a0 ? 5 : 3, 12.0f, 8.0f, 12.0f, 0.0f));
+        xxaVar.setGravity(wi6.a0 ? 5 : 3);
+        final byte b = 1;
+        xxaVar.setMaxLines(1);
+        r1c.W(xxaVar, p0c.A6, null);
+        xxaVar.setTextSize(17);
+        xxaVar.setTypeface(bm.o());
+        boolean z2 = wi6.a0;
+        addView(xxaVar, n6f.d(-1, -2.0f, 48, z2 ? 12.0f : 74.0f, 12.0f, z2 ? 74.0f : 12.0f, 0.0f));
+        xxaVar2.setGravity(wi6.a0 ? 5 : 3);
+        xxaVar2.setMaxLines(1);
+        r1c.W(xxaVar2, p0c.s6, null);
+        xxaVar2.setTextSize(14);
+        boolean z3 = wi6.a0;
+        addView(xxaVar2, n6f.d(-1, -2.0f, 48, z3 ? 12.0f : 74.0f, 36.0f, z3 ? 74.0f : 12.0f, 0.0f));
+        int M = bm.M(17.0f);
+        TextView textView = new TextView(getContext());
+        Object[] objArr = 0;
+        textView.setBackground(g0c.f(p0c.xi, 16.0f));
+        textView.setGravity((wi6.a0 ? 5 : 3) | 16);
+        textView.setMaxLines(1);
+        textView.setPadding(M, 0, M, 0);
+        textView.setText(wi6.M0(z ? 2131754371 : 2131754366, null));
+        r1c.X(textView, p0c.Bi, null);
+        textView.setTextSize(14.0f);
+        textView.setTypeface(bm.o());
+        final Object[] objArr2 = objArr == true ? 1 : 0;
+        textView.setOnClickListener(new View.OnClickListener(this) { // from class: b87
+            public final /* synthetic */ d87 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = objArr2;
+                c87 c87Var2 = c87Var;
+                d87 d87Var = this.b;
+                switch (b2) {
+                    case 0:
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = d87Var.e;
+                        if (tL_chatInviteImporter != null) {
+                            ((p87) c87Var2).d(tL_chatInviteImporter, true);
+                            break;
+                        }
+                        break;
+                    default:
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = d87Var.e;
+                        if (tL_chatInviteImporter2 != null) {
+                            ((p87) c87Var2).d(tL_chatInviteImporter2, false);
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        boolean z4 = wi6.a0;
+        if (z4) {
+            i = 5;
+            f = 0.0f;
+        } else {
+            i = 3;
+            f = 73.0f;
+        }
+        addView(textView, n6f.d(-2, 32.0f, i, f, 62.0f, z4 ? 73.0f : 0.0f, 0.0f));
+        float e = vu8.e(textView, textView.getPaint()) + (M << 1);
+        TextView textView2 = new TextView(getContext());
+        int M2 = bm.M(16.0f);
+        textView2.setBackground(p0c.h0(M2, M2, M2, M2, 0, p0c.v0(null, p0c.c6, false), -16777216));
+        textView2.setGravity((wi6.a0 ? 5 : 3) | 16);
+        textView2.setMaxLines(1);
+        textView2.setPadding(M, 0, M, 0);
+        textView2.setText(wi6.M0(2131751325, null));
+        r1c.X(textView2, p0c.h6, null);
+        textView2.setTextSize(14.0f);
+        textView2.setTypeface(bm.o());
+        textView2.setOnClickListener(new View.OnClickListener(this) { // from class: b87
+            public final /* synthetic */ d87 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                c87 c87Var2 = c87Var;
+                d87 d87Var = this.b;
+                switch (b2) {
+                    case 0:
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = d87Var.e;
+                        if (tL_chatInviteImporter != null) {
+                            ((p87) c87Var2).d(tL_chatInviteImporter, true);
+                            break;
+                        }
+                        break;
+                    default:
+                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = d87Var.e;
+                        if (tL_chatInviteImporter2 != null) {
+                            ((p87) c87Var2).d(tL_chatInviteImporter2, false);
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, bm.M(32.0f), wi6.a0 ? 5 : 3);
+        layoutParams.topMargin = bm.M(62.0f);
+        layoutParams.leftMargin = wi6.a0 ? 0 : (int) (bm.M(79.0f) + e);
+        layoutParams.rightMargin = wi6.a0 ? (int) (e + bm.M(79.0f)) : 0;
+        addView(textView2, layoutParams);
+    }
+
+    public mf0 getAvatarImageView() {
+        return this.b;
+    }
+
+    public TLRPC.TL_chatInviteImporter getImporter() {
+        return this.e;
+    }
+
+    public String getStatus() {
+        return this.d.getText().toString();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.f) {
+            canvas.drawLine(wi6.a0 ? 0.0f : bm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(72.0f) : 0), getMeasuredHeight() - 1, p0c.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(107.0f), TLObject.FLAG_30));
     }
 }

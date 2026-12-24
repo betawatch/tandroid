@@ -1,59 +1,40 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class bt5 implements cs7 {
-    public final String a;
-    public final String b;
-    public final List c;
+public final class bt5 extends jq6 {
+    public final /* synthetic */ byte g;
+    public final String h;
+    public final String i;
 
-    public bt5(String str, String str2, List list) {
-        this.a = str;
-        this.b = str2;
-        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
+    public /* synthetic */ bt5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
     }
 
-    @Override // cs7
-    public final ew4 a() {
-        return null;
-    }
-
-    @Override // cs7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // jq6
+    public final void a(t4e t4eVar) {
+        switch (this.g) {
+            case 0:
+                t4eVar.i(this);
+                break;
+            default:
+                t4eVar.s(this);
+                break;
         }
-        if (obj != null && bt5.class == obj.getClass()) {
-            bt5 bt5Var = (bt5) obj;
-            if (TextUtils.equals(this.a, bt5Var.a) && TextUtils.equals(this.b, bt5Var.b) && this.c.equals(bt5Var.c)) {
-                return true;
-            }
+    }
+
+    @Override // jq6
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
-    }
-
-    public final String toString() {
-        String str = this.a;
-        return "HlsTrackMetadataEntry".concat(str != null ? y40.k(wz8.p(" [", str, ", "), this.b, "]") : "");
-    }
-
-    @Override // cs7
-    public final void b(m57 m57Var) {
     }
 }

@@ -1,67 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kdb implements yvc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ afb b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ yvc d;
-    public final /* synthetic */ boolean[] e;
-    public final /* synthetic */ yvc f;
+import java.util.Locale;
+import org.telegram.tgnet.tl.TL_stats;
 
-    public /* synthetic */ kdb(afb afbVar, int i, yvc yvcVar, boolean[] zArr, yvc yvcVar2) {
-        this.b = afbVar;
-        this.c = i;
-        this.d = yvcVar;
-        this.e = zArr;
-        this.f = yvcVar2;
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class kdb {
+    public String A;
+    public boolean B;
+    public boolean C;
+    public String D;
+    public String E;
+    public String F;
+    public boolean G;
+    public boolean H;
+    public String a;
+    public String b;
+    public String c;
+    public boolean d;
+    public String e;
+    public String f;
+    public String g;
+    public boolean h;
+    public String i;
+    public String j;
+    public String k;
+    public boolean l;
+    public String m;
+    public String n;
+    public String o;
+    public String p;
+    public String q;
+    public boolean r;
+    public boolean s;
+    public String t;
+    public String u;
+    public String v;
+    public boolean w;
+    public boolean x;
+    public String y;
+    public String z;
 
-    @Override // yvc
-    public final void a(Object obj) {
-        byte b = this.a;
-        yvc yvcVar = this.f;
-        boolean[] zArr = this.e;
-        yvc yvcVar2 = this.d;
-        int i = this.c;
-        afb afbVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                if (i > 0) {
-                    afbVar.P();
-                }
-                if (yvcVar2 != null) {
-                    yvcVar2.a(bool.booleanValue() ? "paid" : "failed");
-                }
-                if (yvcVar != null) {
-                    yvcVar.a(Boolean.TRUE);
-                    break;
-                }
-                break;
-            default:
-                if (i > 0) {
-                    afbVar.P();
-                }
-                if (yvcVar2 != null) {
-                    yvcVar2.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (yvcVar != null) {
-                    yvcVar.a(bool.booleanValue() ? "paid" : "failed");
-                    break;
-                }
-                break;
+    public static yja a(TL_stats.TL_statsAbsValueAndPrev tL_statsAbsValueAndPrev) {
+        String str;
+        double d = tL_statsAbsValueAndPrev.current;
+        double d2 = tL_statsAbsValueAndPrev.previous;
+        int i = (int) (d - d2);
+        float abs = d2 == 0.0d ? 0.0f : Math.abs((i / ((float) d2)) * 100.0f);
+        String p0 = bm.p0((int) tL_statsAbsValueAndPrev.current, 0);
+        boolean z = true;
+        if (i != 0 && abs != 0.0f) {
+            int i2 = (int) abs;
+            if (abs == i2) {
+                Locale locale = Locale.ENGLISH;
+                str = ((i > 0 ? "+" : "") + bm.p0(i, 0)) + " (" + i2 + "%)";
+            } else {
+                str = String.format(Locale.ENGLISH, "%s (%.1f%s)", (i > 0 ? "+" : "") + bm.p0(i, 0), Float.valueOf(abs), "%");
+            }
         }
-    }
-
-    public /* synthetic */ kdb(afb afbVar, boolean[] zArr, int i, yvc yvcVar, yvc yvcVar2) {
-        this.b = afbVar;
-        this.e = zArr;
-        this.c = i;
-        this.d = yvcVar;
-        this.f = yvcVar2;
+        boolean z2 = i >= 0;
+        if (i == 0 && tL_statsAbsValueAndPrev.current == 0.0d) {
+            z = false;
+        }
+        Boolean valueOf = Boolean.valueOf(z2);
+        Boolean valueOf2 = Boolean.valueOf(z);
+        yja yjaVar = new yja((byte) 16, false);
+        yjaVar.b = p0;
+        yjaVar.e = str;
+        yjaVar.c = valueOf;
+        yjaVar.d = valueOf2;
+        return yjaVar;
     }
 }

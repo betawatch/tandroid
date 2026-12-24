@@ -1,53 +1,120 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Locale;
+import java.io.DataInputStream;
+import java.io.EOFException;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class jq6 {
-    public final String a;
-    public final boolean b;
-    public final String c;
+public abstract class jq6 {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
 
-    public jq6(String str, String str2) {
-        mif.g(str, "The log tag cannot be null or empty.");
-        this.a = str;
-        this.b = str.length() <= 23;
-        this.c = TextUtils.isEmpty(str2) ? null : ny6.m("[", str2, "] ");
+    public jq6(r61 r61Var, jq6 jq6Var, String str) {
+        this.a = (byte) 0;
+        this.b = r61Var;
+        this.c = jq6Var;
+        this.d = str;
+        this.e = new DataInputStream(r61Var);
     }
 
-    public final void a(Exception exc, String str, Object... objArr) {
-        if (Build.TYPE.equals("user") || !this.b) {
-            return;
-        }
-        String str2 = this.a;
-        if (Log.isLoggable(str2, 3)) {
-            Log.d(str2, d(str, objArr), exc);
+    public void a(t4e t4eVar) {
+        t4eVar.v(this);
+    }
+
+    public final void b(jq6 jq6Var) {
+        jq6Var.g();
+        jq6Var.e(this);
+        jq6 jq6Var2 = (jq6) this.d;
+        if (jq6Var2 == null) {
+            this.c = jq6Var;
+            this.d = jq6Var;
+        } else {
+            jq6Var2.f = jq6Var;
+            jq6Var.e = jq6Var2;
+            this.d = jq6Var;
         }
     }
 
-    public final void b(String str, Object... objArr) {
-        if (Build.TYPE.equals("user") || !this.b) {
-            return;
+    public final iq6 c() {
+        r61 r61Var = (r61) this.b;
+        DataInputStream dataInputStream = (DataInputStream) this.e;
+        iq6 iq6Var = (iq6) this.f;
+        if (iq6Var != null) {
+            while (iq6Var.i() > 0) {
+                if (((nd9) ((r61) iq6Var.b)).skip(iq6Var.i()) == 0) {
+                    throw new EOFException("Cannot skip atom");
+                }
+            }
         }
-        String str2 = this.a;
-        if (Log.isLoggable(str2, 3)) {
-            Log.d(str2, d(str, objArr));
+        int readInt = dataInputStream.readInt();
+        byte[] bArr = new byte[4];
+        dataInputStream.readFully(bArr);
+        iq6 iq6Var2 = new iq6(readInt == 1 ? new nd9(r61Var, 16L, dataInputStream.readLong() - 16) : new nd9(r61Var, 8L, readInt - 8), this, new String(bArr, "ISO8859_1"), (byte) 0);
+        this.f = iq6Var2;
+        return iq6Var2;
+    }
+
+    public final iq6 d(String str) {
+        iq6 c = c();
+        String str2 = (String) c.d;
+        if (str2.matches(str)) {
+            return c;
+        }
+        vi6.l(ho4.q("atom type mismatch, expected ", str, ", got ", str2));
+        return null;
+    }
+
+    public void e(jq6 jq6Var) {
+        this.b = jq6Var;
+    }
+
+    public String f() {
+        return "";
+    }
+
+    public final void g() {
+        jq6 jq6Var = (jq6) this.e;
+        if (jq6Var != null) {
+            jq6Var.f = (jq6) this.f;
+        } else {
+            jq6 jq6Var2 = (jq6) this.b;
+            if (jq6Var2 != null) {
+                jq6Var2.c = (jq6) this.f;
+            }
+        }
+        jq6 jq6Var3 = (jq6) this.f;
+        if (jq6Var3 != null) {
+            jq6Var3.e = jq6Var;
+        } else {
+            jq6 jq6Var4 = (jq6) this.b;
+            if (jq6Var4 != null) {
+                jq6Var4.d = jq6Var;
+            }
+        }
+        this.b = null;
+        this.f = null;
+        this.e = null;
+    }
+
+    public String toString() {
+        switch (this.a) {
+            case 1:
+                return getClass().getSimpleName() + "{" + f() + "}";
+            default:
+                return super.toString();
         }
     }
 
-    public final void c(Object... objArr) {
-        Log.e(this.a, d("Bundle is null", objArr));
-    }
-
-    public final String d(String str, Object... objArr) {
-        if (objArr.length != 0) {
-            str = String.format(Locale.ROOT, str, objArr);
-        }
-        String str2 = this.c;
-        return !TextUtils.isEmpty(str2) ? String.valueOf(str2).concat(str) : str;
+    public jq6() {
+        this.a = (byte) 1;
+        this.b = null;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = null;
     }
 }

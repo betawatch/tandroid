@@ -1,19 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class uye implements j58 {
-    public static final uye a = new uye();
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.util.Arrays;
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class uye implements Comparable {
+    public static int c(byte b) {
+        return (b >> 5) & 7;
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static uye d(byte... bArr) {
+        bArr.getClass();
+        jze jzeVar = new jze(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
+        try {
+            return ulf.a(jzeVar);
+        } finally {
+            try {
+                jzeVar.close();
+            } catch (IOException unused) {
+            }
         }
-        throw null;
+    }
+
+    public int a() {
+        return 0;
+    }
+
+    public final uye b(Class cls) {
+        if (cls.isInstance(this)) {
+            return (uye) cls.cast(this);
+        }
+        throw new kye(ho4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+    }
+
+    public int zza() {
+        return c(Byte.MIN_VALUE);
     }
 }

@@ -1,38 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class uzf extends v4g {
-    private static final uzf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
+public final class uzf {
+    public final lwf a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    static {
-        uzf uzfVar = new uzf();
-        zzb = uzfVar;
-        v4g.e(uzf.class, uzfVar);
+    public uzf(lwf lwfVar, String str, Object[] objArr) {
+        this.a = lwfVar;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 1;
+        int i3 = 13;
+        while (true) {
+            int i4 = i2 + 1;
+            char charAt2 = str.charAt(i2);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i3);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i3;
+                i3 += 13;
+                i2 = i4;
+            }
+        }
     }
 
-    @Override // v4g
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
-        if (i2 == 2) {
-            ewe eweVar = ewe.s;
-            return new s6g(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002᠌\u0001", new Object[]{"zzd", "zze", eweVar, "zzf", eweVar});
-        }
-        if (i2 == 3) {
-            return new uzf();
-        }
-        if (i2 == 4) {
-            return new vyf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return (i & 4) == 4 ? 3 : 2;
     }
 }

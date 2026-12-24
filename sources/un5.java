@@ -1,49 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class un5 extends rkb {
-    public final /* synthetic */ byte O;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class un5 {
+    public final String a;
+    public final byte b;
+    public final double c;
+    public final String d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ un5(Context context, View view, int i, f6c f6cVar, byte b) {
-        super(context, view, i, f6cVar);
-        this.O = b;
+    /* JADX WARN: Multi-variable type inference failed */
+    public un5(int i, String str, String str2) {
+        boolean z = true;
+        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
+            z = false;
+        }
+        uaf.p(z);
+        this.a = str;
+        this.b = i;
+        this.d = str2;
+        this.c = 0.0d;
     }
 
-    @Override // rkb, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.O) {
-            case 0:
-                super.onAttachedToWindow();
-                this.b.getImageReceiver().v0(false);
-                break;
-            case 1:
-                super.onAttachedToWindow();
-                this.b.getImageReceiver().v0(false);
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof un5)) {
+            return false;
+        }
+        un5 un5Var = (un5) obj;
+        return this.b == un5Var.b && Double.compare(this.c, un5Var.c) == 0 && this.a.equals(un5Var.a) && Objects.equals(this.d, un5Var.d);
     }
 
-    @Override // rkb, android.view.View
-    public final void setVisibility(int i) {
-        switch (this.O) {
-            case 2:
-                super.setVisibility(i);
-                if (i != 0) {
-                    e(false, false);
-                    break;
-                }
-                break;
-            default:
-                super.setVisibility(i);
-                break;
-        }
+    public final int hashCode() {
+        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
+    }
+
+    public un5(String str, double d) {
+        this.a = str;
+        this.b = (byte) 2;
+        this.c = d;
+        this.d = null;
     }
 }

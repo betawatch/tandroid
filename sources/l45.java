@@ -1,31 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l45 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n45 b;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-    public /* synthetic */ l45(n45 n45Var, byte b) {
-        this.a = b;
-        this.b = n45Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class l45 implements p55, y45 {
+    public final int a;
+    public final /* synthetic */ m45 b;
+
+    public l45(m45 m45Var, int i) {
+        this.b = m45Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        n45 n45Var = this.b;
-        switch (b) {
-            case 0:
-                n45Var.E();
-                break;
-            default:
-                String str = "https://t.me/giftcode/" + n45Var.h;
-                bp3 bp3Var = new bp3(nk4.k(3, "onlySelect", "dialogsType", true));
-                bp3Var.H2 = new p34(n45Var, str, (byte) 6);
-                n45Var.e.presentFragment(bp3Var);
-                ((o45) n45Var).r.dismiss();
-                break;
-        }
+    @Override // y45
+    public final int a() {
+        boolean c = ho4.c(this.a);
+        m45 m45Var = this.b;
+        return c ? m45Var.s : m45Var.q;
+    }
+
+    @Override // y45
+    public final void e(float f, float f2, int i, Canvas canvas, RectF rectF) {
+        this.b.b(this.a, canvas, rectF, i, f, f2);
+    }
+
+    @Override // p55
+    public final void f(float f, float f2, float f3, float f4, Canvas canvas) {
+        this.b.c(canvas, this.a, f, f2, f3, f4);
+    }
+
+    @Override // y45
+    public final int g() {
+        boolean c = ho4.c(this.a);
+        m45 m45Var = this.b;
+        return c ? m45Var.n : m45Var.m;
+    }
+
+    @Override // y45
+    public final int h() {
+        boolean c = ho4.c(this.a);
+        m45 m45Var = this.b;
+        return c ? m45Var.r : m45Var.p;
+    }
+
+    @Override // y45
+    public final boolean i() {
+        return true;
     }
 }

@@ -1,30 +1,25 @@
 // default package
 
-import java.util.TimerTask;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class xs6 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ys6 b;
+public final class xs6 extends sw5 {
+    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
 
-    public /* synthetic */ xs6(ys6 ys6Var, byte b) {
-        this.a = b;
-        this.b = ys6Var;
+    @Override // sw5
+    public final jq6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
+        }
+        x16 x16Var = new x16();
+        x16Var.g = xu2.l(1, 1, a);
+        return x16Var;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                cm.f3(new nd6(this, (byte) 14));
-                break;
-            default:
-                if (this.b.a0 != null) {
-                    cm.f3(new nd6(this, (byte) 15));
-                    break;
-                }
-                break;
-        }
+    @Override // sw5
+    public final char c() {
+        return '$';
     }
 }

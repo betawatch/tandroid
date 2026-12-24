@@ -1,7 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface r18 {
-    void didReceivedNotification(int i, int i2, Object... objArr);
+public final class r18 implements ja6, dc1 {
+    public final ea6 a;
+    public final zt4 b;
+    public s18 c;
+    public final /* synthetic */ t18 d;
+
+    public r18(t18 t18Var, ea6 ea6Var, zt4 zt4Var) {
+        zt4Var.getClass();
+        this.d = t18Var;
+        this.a = ea6Var;
+        this.b = zt4Var;
+        ea6Var.a(this);
+    }
+
+    @Override // ja6
+    public final void b(ma6 ma6Var, ca6 ca6Var) {
+        if (ca6Var == ca6.ON_START) {
+            t18 t18Var = this.d;
+            kt ktVar = t18Var.b;
+            zt4 zt4Var = this.b;
+            ktVar.addLast(zt4Var);
+            s18 s18Var = new s18(t18Var, zt4Var);
+            zt4Var.b.add(s18Var);
+            t18Var.c();
+            zt4Var.c = new x23(0, t18Var, t18.class, "updateEnabledCallbacks", "updateEnabledCallbacks()V", 0, (byte) 4);
+            this.c = s18Var;
+            return;
+        }
+        if (ca6Var != ca6.ON_STOP) {
+            if (ca6Var == ca6.ON_DESTROY) {
+                cancel();
+            }
+        } else {
+            s18 s18Var2 = this.c;
+            if (s18Var2 != null) {
+                s18Var2.cancel();
+            }
+        }
+    }
+
+    @Override // dc1
+    public final void cancel() {
+        this.a.b(this);
+        this.b.b.remove(this);
+        s18 s18Var = this.c;
+        if (s18Var != null) {
+            s18Var.cancel();
+        }
+        this.c = null;
+    }
 }

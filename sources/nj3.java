@@ -1,32 +1,30 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class nj3 extends b4 implements ScheduledFuture {
-    public final ScheduledFuture n;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class nj3 implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ om3 b;
 
-    public nj3(mj3 mj3Var) {
-        this.n = mj3Var.b(new uu6(this));
+    public /* synthetic */ nj3(om3 om3Var, byte b) {
+        this.a = b;
+        this.b = om3Var;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Delayed delayed) {
-        return this.n.compareTo(delayed);
-    }
-
-    @Override // b4
-    public final void d() {
-        ScheduledFuture scheduledFuture = this.n;
-        Object obj = this.a;
-        scheduledFuture.cancel((obj instanceof u3) && ((u3) obj).a);
-    }
-
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.n.getDelay(timeUnit);
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        om3 om3Var = this.b;
+        switch (b) {
+            case 0:
+                om3Var.Q1 = (Long) obj;
+                om3Var.r5();
+                break;
+            default:
+                om3Var.r4((TL_account.TL_birthday) obj);
+                break;
+        }
     }
 }

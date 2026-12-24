@@ -1,47 +1,54 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class u92 extends nx8 {
-    public final /* synthetic */ w92 J;
+public final class u92 extends lib {
+    public final /* synthetic */ byte S = 1;
+    public final /* synthetic */ View T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u92(w92 w92Var, Context context, int i) {
-        super(context, i, null, null);
-        this.J = w92Var;
+    public u92(wnc wncVar) {
+        super(null, false);
+        this.T = wncVar;
     }
 
-    @Override // nx8
-    public final void h(g00 g00Var, ActionMode actionMode) {
-        if (g00Var.isFocused() && g00Var.hasSelection()) {
-            Menu menu = actionMode.getMenu();
-            if (menu.findItem(R.id.copy) != null) {
-                zw1.K6(menu, ((zw1) ((y92) this.J.e).d.n1).h, false, true, true, true);
-            }
+    @Override // lib
+    public final void f(long j) {
+        byte b = this.S;
+        View view = this.T;
+        switch (b) {
+            case 0:
+                v92 v92Var = (v92) view;
+                v92Var.I.getOrCreateStoryViewer().H(v92Var.getContext(), j, new bf1(this, (byte) 21));
+                break;
+            case 1:
+                ((ee9) view).b(j);
+                break;
+            default:
+                wnc wncVar = (wnc) view;
+                e R = LaunchActivity.R();
+                if (R != null) {
+                    R.getOrCreateStoryViewer().getClass();
+                    R.getOrCreateStoryViewer().H(wncVar.getContext(), j, gib.a((bi9) wncVar.getParent()));
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // nx8
-    public final void j(boolean z) {
-        y92 y92Var = (y92) this.J.e;
-        i83 i83Var = y92.H1;
-        y92Var.p0(this, z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u92(ee9 ee9Var, k0c k0cVar) {
+        super(k0cVar, false);
+        this.T = ee9Var;
     }
 
-    @Override // nx8
-    public final void k(nx8 nx8Var) {
-        y92 y92Var = (y92) this.J.e;
-        i83 i83Var = y92.H1;
-        y92Var.q0(nx8Var);
-    }
-
-    @Override // nx8
-    public final void l(g00 g00Var) {
-        ((y92) this.J.e).d.A0(g00Var, true);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u92(v92 v92Var) {
+        super(null, true);
+        this.T = v92Var;
     }
 }

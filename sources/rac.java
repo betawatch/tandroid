@@ -1,161 +1,123 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class rac {
-    public static final String g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public Object a;
-    public Object b;
-    public int c;
-    public long d;
-    public long e;
-    public boolean f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class rac extends LinearLayout implements h0c {
+    public final k0c a;
+    public final mf0 b;
+    public final ud6 c;
+    public final ud6 d;
+    public int e;
+    public int f;
 
-    static {
-        String str = ovc.a;
-        g = "0";
-        h = "1";
-        i = "2";
-        j = "3";
-        k = "4";
-        l = "5";
-        m = "6";
+    public rac(Context context, k0c k0cVar) {
+        super(context);
+        this.e = 90;
+        this.a = k0cVar;
+        setOrientation(1);
+        mf0 mf0Var = new mf0(context);
+        this.b = mf0Var;
+        mf0Var.getImageReceiver().M(1);
+        mf0Var.getImageReceiver().L(1);
+        mf0Var.setOnClickListener(new wsa(this, (byte) 27));
+        addView(mf0Var, n6f.t(90, 90, 17, 0, 9, 0, 9));
+        ud6 ud6Var = new ud6(context, null);
+        this.c = ud6Var;
+        ud6Var.setTextSize(1, 20.0f);
+        ud6Var.setGravity(17);
+        ud6Var.setTypeface(bm.o());
+        ud6Var.setTextAlignment(4);
+        addView(ud6Var, n6f.t(-1, -2, 17, 48, 0, 48, 10));
+        ud6 ud6Var2 = new ud6(context, null);
+        this.d = ud6Var2;
+        ud6Var2.setTextSize(1, 14.0f);
+        ud6Var2.setGravity(17);
+        ud6Var2.setTextAlignment(4);
+        addView(ud6Var2, n6f.t(-1, -2, 17, 48, 0, 48, 17));
+        updateColors();
     }
 
-    public rac() {
-        ha haVar = ha.c;
+    public final void a(CharSequence charSequence, CharSequence charSequence2) {
+        ud6 ud6Var = this.c;
+        ud6Var.setText(charSequence);
+        ud6Var.setVisibility(0);
+        ud6 ud6Var2 = this.d;
+        ud6Var2.setText(charSequence2);
+        ud6Var2.setMaxWidth(in5.a(charSequence2, ud6Var2.getPaint()));
+        ud6Var2.requestLayout();
+        updateColors();
     }
 
-    public final long a(int i2, int i3) {
-        fa a = ha.c.a(i2);
-        if (a.a != -1) {
-            return a.e[i3];
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.A6));
+        hashSet.add(Integer.valueOf(p0c.Rc));
+        hashSet.add(Integer.valueOf(p0c.v6));
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setEmoji(int i) {
+        if (this.f != i) {
+            this.f = i;
+            cd9 cd9Var = new cd9(i, bm.M(90.0f), bm.M(90.0f));
+            mf0 mf0Var = this.b;
+            mf0Var.setImageDrawable(cd9Var);
+            mf0Var.getImageReceiver().L(2);
         }
-        return -9223372036854775807L;
     }
 
-    public final int b(long j2) {
-        fa a;
-        int i2;
-        ha haVar = ha.c;
-        long j3 = this.d;
-        int i3 = haVar.a;
-        if (j2 != Long.MIN_VALUE && (j3 == -9223372036854775807L || j2 < j3)) {
-            int i4 = 0;
-            while (i4 < i3) {
-                haVar.a(i4).getClass();
-                haVar.a(i4).getClass();
-                if (0 > j2 && ((i2 = (a = haVar.a(i4)).a) == -1 || a.a(-1) < i2)) {
-                    break;
-                }
-                i4++;
-            }
-            if (i4 < i3) {
-                if (j3 != -9223372036854775807L) {
-                    haVar.a(i4).getClass();
-                    if (0 <= j3) {
-                    }
-                }
-                return i4;
-            }
+    public void setEmojiSize(int i) {
+        if (this.e != i) {
+            this.e = i;
+            updateColors();
         }
-        return -1;
     }
 
-    public final int c(long j2) {
-        int i2;
-        ha haVar = ha.c;
-        int i3 = haVar.a;
-        int i4 = i3 - 1;
-        if (i4 == i3 - 1) {
-            haVar.a(i4).getClass();
+    public void setEmojiStatic(int i) {
+        if (this.f != i) {
+            mf0 mf0Var = this.b;
+            mf0Var.c();
+            this.f = i;
+            mf0Var.setImageResource(i);
         }
-        while (i4 >= 0 && j2 != Long.MIN_VALUE) {
-            haVar.a(i4).getClass();
-            if (j2 >= 0) {
-                break;
-            }
-            i4--;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.c.setVisibility(8);
+        ud6 ud6Var = this.d;
+        ud6Var.setText(charSequence);
+        ud6Var.setMaxWidth(in5.a(charSequence, ud6Var.getPaint()));
+        ud6Var.requestLayout();
+        updateColors();
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        int i = p0c.A6;
+        k0c k0cVar = this.a;
+        int u0 = p0c.u0(i, k0cVar);
+        ud6 ud6Var = this.c;
+        ud6Var.setTextColor(u0);
+        int i2 = p0c.Rc;
+        ud6Var.setLinkTextColor(p0c.u0(i2, k0cVar));
+        if (ud6Var.getVisibility() != 0) {
+            i = p0c.v6;
         }
-        if (i4 >= 0) {
-            fa a = haVar.a(i4);
-            int i5 = a.a;
-            if (i5 != -1) {
-                while (i2 < i5) {
-                    int i6 = a.d[i2];
-                    i2 = (i6 == 0 || i6 == 1) ? 0 : i2 + 1;
-                }
-            }
-            return i4;
-        }
-        return -1;
-    }
-
-    public final long d(int i2) {
-        ha.c.a(i2).getClass();
-        return 0L;
-    }
-
-    public final int e(int i2) {
-        return ha.c.a(i2).a(-1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !rac.class.equals(obj.getClass())) {
-            return false;
-        }
-        rac racVar = (rac) obj;
-        if (!Objects.equals(this.a, racVar.a) || !Objects.equals(this.b, racVar.b) || this.c != racVar.c || this.d != racVar.d || this.e != racVar.e || this.f != racVar.f) {
-            return false;
-        }
-        ha haVar = ha.c;
-        return haVar.equals(haVar);
-    }
-
-    public final boolean f(int i2) {
-        ha haVar = ha.c;
-        int i3 = haVar.a;
-        if (i2 != i3 - 1 || i2 != i3 - 1) {
-            return false;
-        }
-        haVar.a(i2).getClass();
-        return false;
-    }
-
-    public final boolean g(int i2) {
-        ha.c.a(i2).getClass();
-        return false;
-    }
-
-    public final void h(Object obj, Object obj2, int i2, long j2, long j3, boolean z) {
-        ha haVar = ha.c;
-        this.a = obj;
-        this.b = obj2;
-        this.c = i2;
-        this.d = j2;
-        this.e = j3;
-        this.f = z;
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (v18.t3 + (obj == null ? 0 : obj.hashCode())) * 31;
-        Object obj2 = this.b;
-        int hashCode2 = (((hashCode + (obj2 != null ? obj2.hashCode() : 0)) * 31) + this.c) * 31;
-        long j2 = this.d;
-        int i2 = (hashCode2 + ((int) (j2 ^ (j2 >>> 32)))) * 31;
-        long j3 = this.e;
-        return ha.c.hashCode() + ((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.f ? 1 : 0)) * 31);
+        int u02 = p0c.u0(i, k0cVar);
+        ud6 ud6Var2 = this.d;
+        ud6Var2.setTextColor(u02);
+        ud6Var2.setLinkTextColor(p0c.u0(i2, k0cVar));
+        int i3 = this.e;
+        this.b.setLayoutParams(n6f.t(i3, i3, 17, 0, ud6Var.getVisibility() == 0 ? 0 : 9, 0, 9));
     }
 }

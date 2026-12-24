@@ -1,38 +1,39 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.ByteChannel;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j71 implements l46 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m71 b;
+    public final /* synthetic */ d71 c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class j71 implements ByteChannel {
-    public ByteBuffer a;
-
-    @Override // java.nio.channels.Channel
-    public final boolean isOpen() {
-        return true;
+    public /* synthetic */ j71(m71 m71Var, d71 d71Var, byte b) {
+        this.a = b;
+        this.b = m71Var;
+        this.c = d71Var;
     }
 
-    @Override // java.nio.channels.ReadableByteChannel
-    public final int read(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        ByteBuffer byteBuffer2 = this.a;
-        if (byteBuffer2.remaining() <= 0) {
-            return -1;
+    @Override // l46
+    public final void a(int i) {
+        byte b = this.a;
+        d71 d71Var = this.c;
+        m71 m71Var = this.b;
+        switch (b) {
+            case 0:
+                d71Var.b = i;
+                m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
+                bm.Z3(m71Var.b);
+                break;
+            default:
+                if (i == 4) {
+                    m71Var.d.remove(d71Var);
+                    m71Var.Z();
+                } else {
+                    d71Var.b = i;
+                    bm.Z3(m71Var.b);
+                }
+                m71Var.getMessagesController().k4.h(m71Var.e, m71Var.d);
+                break;
         }
-        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
-        byteBuffer2.position(byteBuffer2.position() + remaining);
-        return remaining;
-    }
-
-    @Override // java.nio.channels.WritableByteChannel
-    public final int write(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        this.a.put(byteBuffer);
-        return remaining;
-    }
-
-    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
     }
 }

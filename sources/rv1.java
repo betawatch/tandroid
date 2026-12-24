@@ -1,22 +1,48 @@
 // default package
 
-import android.content.Context;
+import android.util.SparseIntArray;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class rv1 extends bn9 implements bob {
-    public final /* synthetic */ zw1 j3;
+public final /* synthetic */ class rv1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xv1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rv1(zw1 zw1Var, Context context, xw1 xw1Var) {
-        super(context, xw1Var);
-        this.j3 = zw1Var;
+    public /* synthetic */ rv1(xv1 xv1Var, byte b) {
+        this.a = b;
+        this.b = xv1Var;
     }
 
-    @Override // bob
-    public final void b(int[] iArr) {
-        zw1 zw1Var = this.j3;
-        iArr[0] = ((int) zw1Var.V9) - cm.M(4.0f);
-        iArr[1] = le9.g(3.0f, zw1Var.D0.getPaddingBottom(), zw1Var.D0.getMeasuredHeight());
+    @Override // java.lang.Runnable
+    public final void run() {
+        tr5 tr5Var;
+        tr5 tr5Var2;
+        byte b = this.a;
+        xv1 xv1Var = this.b;
+        switch (b) {
+            case 0:
+                xv1Var.e = new SparseIntArray();
+                zv1 zv1Var = xv1Var.z;
+                eb7 eb7Var = (eb7) zv1Var.getThemedDrawable("drawableMsgOut");
+                xv1Var.m = eb7Var;
+                tr5Var = ((e) zv1Var).parentLayout;
+                eb7Var.J = tr5Var.getMessageDrawableOutStart();
+                eb7 eb7Var2 = (eb7) zv1Var.getThemedDrawable("drawableMsgOutMedia");
+                xv1Var.n = eb7Var2;
+                tr5Var2 = ((e) zv1Var).parentLayout;
+                eb7Var2.J = tr5Var2.getMessageDrawableOutMediaStart();
+                xv1Var.m.K = 0.0f;
+                xv1Var.n.K = 0.0f;
+                zv1Var.hd();
+                xv1Var.t(0.0f);
+                break;
+            default:
+                xv1Var.m.J = null;
+                xv1Var.n.J = null;
+                xv1Var.e = null;
+                xv1Var.t(1.0f);
+                break;
+        }
     }
 }

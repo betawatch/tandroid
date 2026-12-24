@@ -1,223 +1,176 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
-import java.util.HashSet;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class s12 extends View implements c6c {
-    public LinearGradient H;
-    public int I;
-    public int J;
-    public int K;
-    public int L;
-    public int M;
-    public rn0 a;
-    public rn0 b;
-    public int c;
-    public int d;
-    public y95 e;
-    public int f;
-    public int h;
-    public final Paint n;
-    public LinearGradient r;
-    public LinearGradient s;
-    public f6c w;
-    public final Paint x;
-    public LinearGradient y;
+public final class s12 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public boolean c;
+    public final /* synthetic */ KeyEvent.Callback d;
 
-    public s12(Context context) {
-        super(context);
-        this.n = new Paint();
-        this.x = new Paint();
+    public /* synthetic */ s12(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.d = callback;
     }
 
-    public final void a() {
-        this.a.setBounds(0, 0, getMeasuredWidth(), this.c);
-        this.b.setBounds(0, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight());
-        this.s = null;
-        this.r = null;
-    }
-
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final LinearGradient b(boolean z) {
-        int i = this.h;
-        int o = lq2.o(i, (Color.alpha(i) << 1) / 3);
-        int o2 = lq2.o(this.h, 0);
-        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, this.c, new int[]{i, o, o2}, new float[]{0.0f, 0.82f, 1.0f}, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, getMeasuredHeight() - this.d, 0.0f, getMeasuredHeight(), new int[]{o2, o, i}, new float[]{0.0f, 0.18f, 1.0f}, Shader.TileMode.CLAMP);
-    }
-
-    public final void c(jn0 jn0Var, nn0 nn0Var) {
-        hn0 c = jn0Var.c(this, null, false);
-        c.q(nn0Var);
-        rn0 rn0Var = new rn0(c);
-        this.a = rn0Var;
-        rn0Var.b(-cm.M(30.0f), true);
-        hn0 c2 = jn0Var.c(this, null, false);
-        c2.q(nn0Var);
-        rn0 rn0Var2 = new rn0(c2);
-        this.b = rn0Var2;
-        rn0Var2.b(cm.M(30.0f), true);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        Paint paint;
-        super.onDraw(canvas);
-        if (j6c.g1(this.w)) {
-            int v0 = j6c.v0(null, j6c.wa, false);
-            int v02 = j6c.v0(null, j6c.xa, false);
-            int measuredHeight = getMeasuredHeight();
-            if (this.y == null || this.J != v0 || this.I != v02 || this.K != this.c || this.L != this.d || this.M != measuredHeight) {
-                this.J = v0;
-                this.I = v02;
-                this.K = this.c;
-                this.L = this.d;
-                this.M = measuredHeight;
-                int[] iArr = {v0, v02, lq2.o(v02, 0)};
-                Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-                this.y = new LinearGradient(0.0f, 0.0f, 0.0f, Math.max(1, this.c), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-                this.H = new LinearGradient(0.0f, measuredHeight, 0.0f, measuredHeight - Math.max(1, this.d), iArr, new float[]{0.0f, 0.557f, 1.0f}, tileMode);
-            }
-            int i = this.c;
-            Paint paint2 = this.x;
-            if (i > 0 && this.a.K > 0) {
-                paint2.setShader(this.y);
-                paint2.setAlpha(this.a.K);
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint2);
-            }
-            if (this.d > 0) {
-                paint2.setShader(this.H);
-                paint2.setAlpha(v18.d4);
-                canvas2 = canvas;
-                canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
-            } else {
-                canvas2 = canvas;
-            }
-        } else {
-            canvas2 = canvas;
-            this.a.draw(canvas2);
-            this.b.draw(canvas2);
-        }
-        if (Color.alpha(this.h) != 0) {
-            int i2 = this.c;
-            Paint paint3 = this.n;
-            if (i2 <= 0 || this.a.K <= 0) {
-                paint = paint3;
-            } else {
-                LinearGradient linearGradient = this.r;
-                if (linearGradient == null) {
-                    linearGradient = b(true);
-                    this.r = linearGradient;
-                }
-                paint3.setShader(linearGradient);
-                paint3.setAlpha(this.a.K);
-                paint = paint3;
-                canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.c, paint);
-            }
-            if (this.d > 0) {
-                LinearGradient linearGradient2 = this.s;
-                if (linearGradient2 == null) {
-                    linearGradient2 = b(false);
-                    this.s = linearGradient2;
-                }
-                paint.setShader(linearGradient2);
-                paint.setAlpha(v18.d4);
-                canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        a();
-    }
-
-    public void setFadeHeightBottom(int i) {
-        this.b.b(i, true);
-    }
-
-    public void setFadeHeightTop(int i) {
-        this.a.b(-i, true);
-    }
-
-    public void setFadeTopAlpha(int i) {
-        rn0 rn0Var = this.a;
-        if (rn0Var.K != i) {
-            rn0Var.K = i;
-            invalidate();
-        }
-    }
-
-    public void setFadeZoneBottom(int i) {
-        if (this.d != i) {
-            this.d = i;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setFadeZoneTop(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a();
-            invalidate();
-        }
-    }
-
-    public void setIgnoreFastWay(boolean z) {
-        this.a.J = z;
-        this.b.J = z;
-    }
-
-    public void setOverlayColor(int i) {
-        if (this.h != i) {
-            this.h = i;
-            this.s = null;
-            this.r = null;
-            invalidate();
-        }
-    }
-
-    public void setResourcesProvider(f6c f6cVar) {
-        this.w = f6cVar;
-    }
-
-    public void setup(jn0 jn0Var) {
-        c(jn0Var, null);
-    }
-
-    public void setupColorKey(int i) {
-        this.f = i;
-        if (this.e == null) {
-            y95 y95Var = new y95();
-            this.e = y95Var;
-            y95Var.a(j6c.v0(null, i, false));
-            y95 y95Var2 = this.e;
-            setup(new jn0(y95Var2, y95Var2, y95Var2));
-        }
-    }
-
-    @Override // c6c
-    public final void updateColors() {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
         int i;
-        y95 y95Var = this.e;
-        if (y95Var == null || (i = this.f) == -1) {
-            return;
+        byte b = this.a;
+        boolean z2 = false;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                u22 u22Var = (u22) callback;
+                k0c k0cVar = u22Var.a;
+                jo joVar = u22Var.B0;
+                r12 r12Var = u22Var.N1;
+                jo joVar2 = u22Var.A0;
+                if (this.c != TextUtils.isEmpty(editable)) {
+                    i22 i22Var = u22Var.H1;
+                    if (i22Var != null) {
+                        i22Var.P(i22Var.getSelectedItemsCount());
+                    }
+                    this.c = !this.c;
+                }
+                if (this.b) {
+                    for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                        editable.removeSpan(imageSpan);
+                    }
+                    sy3.l(editable, r12Var.getEditText().getPaint().getFontMetricsInt(), false);
+                    this.b = false;
+                }
+                int codePointCount = Character.codePointCount(editable, 0, editable.length());
+                u22Var.M0 = codePointCount;
+                u22Var.v0.a(codePointCount > 0, true);
+                int i2 = u22Var.L0;
+                if (i2 <= 0 || (i = i2 - u22Var.M0) > 100) {
+                    joVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new l91((Object) this, (byte) 13));
+                    joVar.setAlpha(0.0f);
+                    z = true;
+                } else {
+                    if (i < -9999) {
+                        i = -9999;
+                    }
+                    long j = i;
+                    joVar2.c(wi6.E(j, ','), joVar2.getVisibility() == 0, true);
+                    if (joVar2.getVisibility() != 0) {
+                        joVar2.setVisibility(0);
+                        joVar2.setAlpha(0.0f);
+                        joVar2.setScaleX(0.5f);
+                        joVar2.setScaleY(0.5f);
+                    }
+                    joVar2.animate().setListener(null).cancel();
+                    joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+                    if (i < 0) {
+                        r1c.U(joVar2, p0c.j7, k0cVar);
+                        z = false;
+                    } else {
+                        r1c.U(joVar2, p0c.s6, k0cVar);
+                        z = true;
+                    }
+                    joVar.c(wi6.E(j, ','), false, true);
+                    joVar.setAlpha(1.0f);
+                }
+                if (u22Var.d2 != z) {
+                    u22Var.d2 = z;
+                    u22Var.R1.invalidate();
+                }
+                if (!u22Var.h1) {
+                    if (r12Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(r12Var.getText().toString().trim())) {
+                        z2 = true;
+                    }
+                    u22Var.Z0(z2);
+                }
+                u22Var.O(true);
+                return;
+            default:
+                d8d d8dVar = (d8d) callback;
+                if (!this.b) {
+                    d8dVar.f(editable);
+                    return;
+                }
+                this.b = false;
+                this.c = true;
+                try {
+                    editable.append('.');
+                    this.c = false;
+                    d8dVar.c.setSelection(editable.length());
+                    return;
+                } catch (Throwable th) {
+                    this.c = false;
+                    throw th;
+                }
         }
-        y95Var.a(j6c.v0(null, i, false));
-        invalidate();
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                d8d d8dVar = (d8d) this.d;
+                z7d z7dVar = d8dVar.c;
+                if (charSequence.length() > 0 && i2 == charSequence.length() && i3 == 0 && z7dVar.getLayout() != null) {
+                    d8dVar.O = z7dVar.getLayout().getLineLeft(0) - z7dVar.getScrollX();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.d;
+        switch (b) {
+            case 0:
+                u22 u22Var = (u22) callback;
+                if (i3 - i2 >= 1) {
+                    this.b = true;
+                }
+                if (u22Var.G4 == null) {
+                    u22Var.T();
+                }
+                if (u22Var.G4.getAdapter() != null) {
+                    u22Var.G4.setReversed(false);
+                    u22Var.G4.getAdapter().U(charSequence, u22Var.N1.getEditText().getSelectionStart(), null, false, false);
+                    u22Var.l1();
+                    break;
+                }
+                break;
+            default:
+                this.b = i3 > 0 && TextUtils.equals(charSequence, "0");
+                d8d d8dVar = (d8d) callback;
+                if (!d8dVar.S && !this.c) {
+                    if (i2 != 0 || i3 != 0) {
+                        y5d y5dVar = d8dVar.d;
+                        boolean z = i3 > 0 && i3 >= i2;
+                        if (y5dVar.y && y5dVar.r && y5dVar.E == -1) {
+                            fd9 fd9Var = y5dVar.h;
+                            if (fd9Var == null) {
+                                y5dVar.e0 = m0c.f(y5dVar.e0, z ? -160.0f : 160.0f, 360.0f, -360.0f);
+                                break;
+                            } else if (!fd9Var.b()) {
+                                y5dVar.h.setProgress(0.0f);
+                                y5dVar.h.d();
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+        }
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

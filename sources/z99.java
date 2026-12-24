@@ -1,26 +1,33 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class z99 extends pcb {
-    public final /* synthetic */ byte D3;
-    public final /* synthetic */ aa9 E3;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class z99 extends bi9 {
+    public i13 f3;
+    public ma9 g3;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z99(aa9 aa9Var, Context context, int i, long j, f6c f6cVar, byte b) {
-        super(context, i, j, f6cVar, null);
-        this.D3 = b;
-        this.E3 = aa9Var;
-    }
-
-    @Override // pcb, jz0, uh0
-    public final d51 j() {
-        byte b = this.D3;
-        aa9 aa9Var = this.E3;
-        switch (b) {
+    @Override // bi9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int i;
+        if (this.g3 != null) {
+            canvas2 = canvas;
+            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
+        } else {
+            canvas2 = canvas;
+            i = -1;
         }
-        return d51.b0(aa9Var.a.a);
+        i13 i13Var = this.f3;
+        if (i13Var != null) {
+            i13Var.x(canvas2);
+        }
+        super.dispatchDraw(canvas2);
+        ma9 ma9Var = this.g3;
+        if (ma9Var != null) {
+            ma9Var.x(canvas2);
+            canvas2.restoreToCount(i);
+        }
     }
 }

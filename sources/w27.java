@@ -1,131 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class w27 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ kh0 n;
-    public final /* synthetic */ Object r;
+public final class w27 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g37 b;
 
-    public /* synthetic */ w27(l47 l47Var, int i, ArrayList arrayList, boolean z, long j, int i2, int i3, long j2) {
-        this.n = l47Var;
-        this.b = i;
-        this.r = arrayList;
-        this.h = z;
-        this.c = j;
-        this.e = i2;
-        this.f = i3;
-        this.d = j2;
+    public /* synthetic */ w27(g37 g37Var, byte b) {
+        this.a = b;
+        this.b = g37Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        int i2;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        Object obj = this.r;
-        kh0 kh0Var = this.n;
+        g37 g37Var = this.b;
         switch (b) {
             case 0:
-                l47 l47Var = (l47) kh0Var;
-                ArrayList arrayList = (ArrayList) obj;
-                int i3 = this.b;
-                boolean z = this.h;
-                long j = this.c;
-                int i4 = this.e;
-                int i5 = this.f;
-                long j2 = this.d;
-                if (i3 == 0) {
-                    try {
-                        if (arrayList.isEmpty() || z) {
-                            l47Var.getMessagesStorage().G(i4, i5, j, j2);
-                            j2 = j2;
-                            i5 = i5;
-                            i4 = i4;
-                            j = j;
-                            if (arrayList.isEmpty()) {
-                            }
-                        }
-                    } catch (Exception e) {
-                        pj4.g(e, true);
-                        return;
-                    }
-                }
-                l47Var.getMessagesStorage().b.beginTransaction();
-                int i6 = (j2 > 0L ? 1 : (j2 == 0L ? 0 : -1));
-                SQLitePreparedStatement executeFast = i6 != 0 ? l47Var.getMessagesStorage().b.executeFast("REPLACE INTO media_topics VALUES(?, ?, ?, ?, ?, ?)") : l47Var.getMessagesStorage().b.executeFast("REPLACE INTO media_v4 VALUES(?, ?, ?, ?, ?)");
-                int size = arrayList.size();
-                int i7 = 0;
-                while (i7 < size) {
-                    Object obj2 = arrayList.get(i7);
-                    i7++;
-                    TLRPC.Message message = (TLRPC.Message) obj2;
-                    if (l47.t(message)) {
-                        executeFast.requery();
-                        ug7.x5(message);
-                        i = i6;
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
-                        message.serializeToStream(nativeByteBuffer);
-                        i2 = i3;
-                        executeFast.bindInteger(1, message.id);
-                        executeFast.bindLong(2, j);
-                        int i8 = 3;
-                        if (i != 0) {
-                            executeFast.bindLong(3, j2);
-                            i8 = 4;
-                        }
-                        executeFast.bindInteger(i8, message.date);
-                        executeFast.bindInteger(i8 + 1, i5);
-                        executeFast.bindByteBuffer(i8 + 2, nativeByteBuffer);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    } else {
-                        i = i6;
-                        i2 = i3;
-                    }
-                    i6 = i;
-                    i3 = i2;
-                }
-                int i9 = i3;
-                executeFast.dispose();
-                if (!z || i4 != 0 || i9 != 0) {
-                    int i10 = (z && i9 == 0) ? 1 : ((TLRPC.Message) arrayList.get(arrayList.size() - 1)).id;
-                    if (i9 != 0) {
-                        l47Var.getMessagesStorage().u(j, i10, ((TLRPC.Message) arrayList.get(0)).id, i5, j2);
-                    } else if (i4 != 0) {
-                        l47Var.getMessagesStorage().u(j, i10, i4, i5, j2);
-                    } else {
-                        l47Var.getMessagesStorage().u(j, i10, ConnectionsManager.DEFAULT_DATACENTER_ID, i5, j2);
-                    }
-                }
-                l47Var.getMessagesStorage().b.commitTransaction();
+                g37Var.dismiss();
                 break;
             default:
-                ((sr7) kh0Var).G0(this.b, this.e, this.f, this.c, this.d, (TLRPC.messages_Messages) obj, this.h);
+                if (g37Var.r.g()) {
+                    g37Var.f.getClass();
+                    u37.j(2);
+                }
+                g37Var.dismiss();
                 break;
         }
-    }
-
-    public /* synthetic */ w27(sr7 sr7Var, int i, TLRPC.messages_Messages messages_messages, long j, long j2, int i2, int i3, boolean z) {
-        this.n = sr7Var;
-        this.b = i;
-        this.r = messages_messages;
-        this.c = j;
-        this.d = j2;
-        this.e = i2;
-        this.f = i3;
-        this.h = z;
     }
 }

@@ -1,36 +1,38 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class m8e extends g5e {
-    public final transient Object[] c;
-    public final transient boolean d;
-    public final transient int e;
+public final class m8e extends gle {
+    private static final m8e zzb;
+    private int zzd;
+    private q9e zze;
+    private q9e zzf;
+    private int zzg;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public m8e(int i, int i2, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
-        this.e = i2;
+    static {
+        m8e m8eVar = new m8e();
+        zzb = m8eVar;
+        gle.k(m8e.class, m8eVar);
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        brf.a(i, this.e);
-        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // p4e
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.e;
+    @Override // gle
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new xte(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", bae.b});
+        }
+        if (i2 == 3) {
+            return new m8e();
+        }
+        if (i2 == 4) {
+            return new h8e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

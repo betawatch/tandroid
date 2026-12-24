@@ -1,98 +1,63 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class nxb extends Drawable {
-    public boolean a;
-    public final hn b;
-    public final Drawable c;
-    public final Drawable d;
-    public int e = v18.d4;
+public final class nxb extends FrameLayout {
+    public static Paint d;
+    public final TextView a;
+    public int b;
+    public float c;
 
-    public nxb(bf2 bf2Var) {
-        this.b = new hn(420L, bf2Var, i83.h);
-        this.c = bf2Var.getContext().getResources().getDrawable(R.drawable.summary_arrow);
-        this.d = bf2Var.getContext().getResources().getDrawable(R.drawable.summary_stars);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        Drawable drawable = this.d;
-        drawable.setBounds(bounds);
-        drawable.setAlpha(this.e);
-        drawable.draw(canvas);
-        float d = this.b.d(this.a);
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float width = getBounds().width();
-        canvas.save();
-        if (d < 0.5f) {
-            float abs = Math.abs(d - 0.5f) + 0.5f;
-            canvas.scale(abs, abs, centerX, centerY);
+    public nxb(Context context) {
+        super(context);
+        this.c = 1.0f;
+        if (d == null) {
+            d = new Paint(1);
         }
-        canvas.save();
-        if (d > 0.5f) {
-            float abs2 = Math.abs(d - 0.5f) + 0.5f;
-            float f = -abs2;
-            float f2 = width * 0.32f;
-            canvas.scale(f, f, getBounds().left + f2, getBounds().bottom - f2);
-            float f3 = 1.0f - abs2;
-            canvas.translate((-width) * f3 * 0.4f, f3 * width * 0.4f);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextColor(-14606047);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setMaxLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity((wi6.a0 ? 5 : 3) | 16);
+        textView.setPadding(0, 0, 0, bm.M(3.0f));
+        boolean z = wi6.a0;
+        addView(textView, n6f.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21 : 57, 0.0f, z ? 57 : 21, 0.0f));
+    }
+
+    @Override // android.view.View
+    public float getAlpha() {
+        return this.c;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = this.b;
+        if (i != 0) {
+            d.setColor(i);
+            d.setAlpha((int) (this.c * 255.0f));
+            canvas.drawCircle(!wi6.a0 ? bm.M(28.0f) : getMeasuredWidth() - bm.M(28.0f), getMeasuredHeight() / 2, bm.M(10.0f), d);
         }
-        Rect bounds2 = getBounds();
-        Drawable drawable2 = this.c;
-        drawable2.setBounds(bounds2);
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        if (d > 0.5f) {
-            float f4 = -(Math.abs(d - 0.5f) + 0.5f);
-            float f5 = 0.32f * width;
-            canvas.scale(f4, f4, getBounds().right - f5, getBounds().top + f5);
-        }
-        canvas.rotate(180.0f, centerX, centerY);
-        if (d > 0.5f) {
-            float abs3 = 1.0f - (Math.abs(d - 0.5f) + 0.5f);
-            canvas.translate((-width) * abs3 * 0.4f, width * abs3 * 0.4f);
-        }
-        drawable2.setBounds(getBounds());
-        drawable2.setAlpha(this.e);
-        drawable2.draw(canvas);
-        canvas.restore();
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.c.getIntrinsicHeight();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.c.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.e = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.setColorFilter(colorFilter);
-        this.d.setColorFilter(colorFilter);
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        this.c = f;
+        invalidate();
     }
 }

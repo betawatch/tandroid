@@ -1,11 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class dt8 {
-    public final boolean a;
+import android.content.Context;
 
-    public dt8(boolean z) {
-        this.a = z;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class dt8 extends gt8 {
+    public final /* synthetic */ et8 e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dt8(et8 et8Var, Context context) {
+        super(et8Var.s, context);
+        this.e = et8Var;
     }
 }

@@ -1,74 +1,98 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ju0 implements Runnable {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ju0 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xu0 b;
+    public final /* synthetic */ pu0 b;
 
-    public /* synthetic */ ju0(xu0 xu0Var, byte b) {
+    public /* synthetic */ ju0(pu0 pu0Var, byte b) {
         this.a = b;
-        this.b = xu0Var;
+        this.b = pu0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        xu0 xu0Var = this.b;
+        final pu0 pu0Var = this.b;
         switch (b) {
             case 0:
-                ju0 ju0Var = xu0Var.w0;
-                int currentTime = xu0Var.getConnectionsManager().getCurrentTime();
-                xu0Var.e0.setEnabled(xu0Var.c0 > 0 || xu0Var.T > currentTime);
-                int i = xu0Var.T;
-                xb xbVar = xu0Var.e0;
-                if (currentTime >= i) {
-                    xbVar.g(null, true);
-                    xu0Var.e0.i(fhb.h1(false, xu0Var.b0 ? on6.M0(2131752944, null) : on6.H(' ', "BotStarsButtonWithdrawShort", (int) xu0Var.c0), xu0Var.g0), true, true);
-                    break;
-                } else {
-                    xbVar.i(on6.M0(2131752943, null), true, true);
-                    if (xu0Var.v0 == null) {
-                        xu0Var.v0 = new SpannableStringBuilder("l");
-                        mq2 mq2Var = new mq2(R.drawable.mini_switch_lock, 0);
-                        mq2Var.n = 1;
-                        xu0Var.v0.setSpan(mq2Var, 0, 1, 33);
-                    }
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-                    spannableStringBuilder.append((CharSequence) xu0Var.v0).append((CharSequence) xu0.F0(xu0Var.T - currentTime));
-                    xu0Var.e0.g(spannableStringBuilder, true);
-                    w41 w41Var = xu0Var.n0;
-                    if (w41Var != null) {
-                        a41 a41Var = w41Var.e;
-                        if ((a41Var instanceof d41) && a41Var.isAttachedToWindow()) {
-                            le9.r(null, null, 2131752927, new Object[]{xu0.F0(xu0Var.T - currentTime)}, ((d41) xu0Var.n0.e).b);
+                final byte b2 = 1;
+                bm.g3(new Runnable() { // from class: hu0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        pu0 pu0Var2 = pu0Var;
+                        switch (b3) {
+                            case 0:
+                                pu0Var2.j = new ArrayList();
+                                pu0Var2.i = false;
+                                if (tLObject2 instanceof Vector) {
+                                    Vector vector = (Vector) tLObject2;
+                                    for (int i = 0; i < vector.objects.size(); i++) {
+                                        pu0Var2.j.add((TLRPC.User) vector.objects.get(i));
+                                    }
+                                    pk7.u1(pu0Var2.a).m4(pu0Var2.j, false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                int i2 = pu0Var2.a;
+                                pu0Var2.l = new ArrayList();
+                                pu0Var2.k = false;
+                                if (tLObject2 instanceof TLRPC.messages_Chats) {
+                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
+                                    pk7.u1(i2).f4(messages_chats.chats, false);
+                                    pu0Var2.l.addAll(messages_chats.chats);
+                                }
+                                xw7.f(i2).k(xw7.T3, new Object[0]);
+                                break;
                         }
                     }
-                    cm.r(ju0Var);
-                    cm.g3(ju0Var, 1000L);
-                    break;
-                }
-                break;
-            case 1:
-                xu0Var.C0();
-                break;
-            case 2:
-                l21.u(xu0Var.getParentActivity(), on6.M0(2131752931, null));
-                break;
-            case 3:
-                xu0Var.A0();
-                break;
-            case 4:
-                l21.u(xu0Var.getParentActivity(), on6.M0(2131753007, null));
-                break;
-            case 5:
-                l21.u(xu0Var.getParentActivity(), on6.M0(2131753027, null));
+                });
                 break;
             default:
-                xu0Var.f0.setLoading(false);
+                final byte b3 = 0;
+                bm.g3(new Runnable() { // from class: hu0
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        pu0 pu0Var2 = pu0Var;
+                        switch (b32) {
+                            case 0:
+                                pu0Var2.j = new ArrayList();
+                                pu0Var2.i = false;
+                                if (tLObject2 instanceof Vector) {
+                                    Vector vector = (Vector) tLObject2;
+                                    for (int i = 0; i < vector.objects.size(); i++) {
+                                        pu0Var2.j.add((TLRPC.User) vector.objects.get(i));
+                                    }
+                                    pk7.u1(pu0Var2.a).m4(pu0Var2.j, false);
+                                    break;
+                                }
+                                break;
+                            default:
+                                int i2 = pu0Var2.a;
+                                pu0Var2.l = new ArrayList();
+                                pu0Var2.k = false;
+                                if (tLObject2 instanceof TLRPC.messages_Chats) {
+                                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject2;
+                                    pk7.u1(i2).f4(messages_chats.chats, false);
+                                    pu0Var2.l.addAll(messages_chats.chats);
+                                }
+                                xw7.f(i2).k(xw7.T3, new Object[0]);
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

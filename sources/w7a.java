@@ -1,48 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class w7a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d8a b;
-    public final /* synthetic */ Runnable c;
+import android.app.Activity;
+import java.util.ArrayList;
 
-    public /* synthetic */ w7a(d8a d8aVar, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = d8aVar;
-        this.c = runnable;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class w7a extends fn3 {
+    public final /* synthetic */ ul3 l0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w7a(ul3 ul3Var, bi9 bi9Var, Activity activity, int i, int i2) {
+        super(bi9Var, activity, i, i2, false, null);
+        this.l0 = ul3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable runnable = this.c;
-        d8a d8aVar = this.b;
-        switch (b) {
-            case 0:
-                if (!d8aVar.h) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            default:
-                if (!d8aVar.h) {
-                    d8aVar.h = true;
-                    d8aVar.e.C();
-                    d8aVar.b.removeCallbacks(d8aVar.n);
-                    vc4 vc4Var = d8aVar.f;
-                    if (vc4Var != null) {
-                        vc4Var.h1();
-                        d8aVar.f = null;
-                    }
-                    d8aVar.g = null;
-                    d8aVar.a.quitSafely();
-                }
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-        }
+    @Override // jmc
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        super.O(z);
+        v7a v7aVar = this.l0.o0;
+        v7aVar.e(this.c0 || this.d0 || (arrayList = this.W) == null || !arrayList.isEmpty(), z);
+        v7aVar.d.setText(wi6.M0(2131747764, null));
+        v7aVar.e.setVisibility(8);
     }
 }

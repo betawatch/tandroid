@@ -1,23 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface zm0 {
-    int C1();
+public abstract class zm0 extends bi9 {
+    public int f3;
+    public int g3;
+    public boolean h3;
+    public int i3;
+    public boolean j3;
 
-    int G0();
+    public int H1() {
+        return bm.M(203.0f);
+    }
 
-    float J0();
+    public final void I1() {
+        if (getLayoutParams() == null) {
+            return;
+        }
+        if (!hqa.f()) {
+            this.f3 = 0;
+            ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = 0;
+        } else {
+            this.f3 = H1();
+            ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = -this.f3;
+        }
+    }
 
-    float K0();
+    @Override // bi9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        if (this.f3 == 0 || f1()) {
+            super.dispatchDraw(canvas);
+        } else {
+            canvas.clipRect(0, this.f3, getMeasuredWidth(), getMeasuredHeight() + this.i3);
+            super.dispatchDraw(canvas);
+        }
+    }
 
-    int O();
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public boolean drawChild(Canvas canvas, View view, long j) {
+        if (view.getY() + view.getMeasuredHeight() >= this.f3 || this.j3 || f1()) {
+            return super.drawChild(canvas, view, j);
+        }
+        return true;
+    }
 
-    int j();
+    @Override // bi9, vp5
+    public final void e(Canvas canvas, RectF rectF) {
+        this.j3 = true;
+        super.e(canvas, rectF);
+        this.j3 = false;
+    }
 
-    float n1();
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        I1();
+    }
 
-    int o1();
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public void onMeasure(int i, int i2) {
+        this.h3 = true;
+        I1();
+        super.setPadding(getPaddingLeft(), this.g3 + this.f3, getPaddingRight(), getPaddingBottom());
+        this.h3 = false;
+        super.onMeasure(i, i2);
+    }
 
-    int z0();
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public void requestLayout() {
+        if (this.h3) {
+            return;
+        }
+        super.requestLayout();
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        this.g3 = i2;
+        super.setPadding(i, i2 + this.f3, i3, i4);
+    }
 }

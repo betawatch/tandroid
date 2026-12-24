@@ -1,77 +1,49 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class cm6 implements c8a, TextureView.SurfaceTextureListener {
-    public final au8 a;
-    public volatile Surface b;
-    public boolean c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class cm6 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cp6 b;
 
-    public cm6(au8 au8Var) {
-        this.a = au8Var;
-        au8Var.setSurfaceTextureListener(this);
-        SurfaceTexture surfaceTexture = au8Var.getSurfaceTexture();
-        if (surfaceTexture != null) {
-            this.b = new Surface(surfaceTexture);
+    public /* synthetic */ cm6(cp6 cp6Var, byte b) {
+        this.a = b;
+        this.b = cp6Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        cp6 cp6Var = this.b;
+        switch (b) {
+            case 0:
+                if (cp6Var.d == animator) {
+                    cp6Var.d = null;
+                    break;
+                }
+                break;
+            default:
+                cp6Var.c.setVisibility(8);
+                if (cp6Var.d == animator) {
+                    cp6Var.d = null;
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // c8a
-    public final boolean b() {
-        return true;
-    }
-
-    public final void c(SurfaceTexture surfaceTexture) {
-        if (this.c) {
-            if (surfaceTexture != null) {
-                x6a.I(this, new nd6(surfaceTexture, (byte) 7));
-            }
-        } else {
-            this.c = true;
-            Surface surface = this.b;
-            this.b = null;
-            x6a.I(this, new bm6(surface, surfaceTexture, (byte) 1));
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.c.setVisibility(0);
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
         }
-    }
-
-    @Override // c8a
-    public final Surface getSurface() {
-        return this.b;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (this.c) {
-            return;
-        }
-        this.b = new Surface(surfaceTexture);
-        x6a.I(this, null);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.c) {
-            return false;
-        }
-        Surface surface = this.b;
-        this.b = null;
-        x6a.I(this, new bm6(surface, surfaceTexture, (byte) 0));
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override // c8a
-    public final void a(int i, int i2) {
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

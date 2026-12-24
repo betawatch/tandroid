@@ -1,126 +1,129 @@
 // default package
 
-import android.os.SystemClock;
+import android.content.Context;
+import android.content.Intent;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.c;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class azc {
-    public final yk2 a;
-    public final uyc b;
-    public final vyc g;
-    public final pr4 h;
-    public long m;
-    public final o01 c = new o01();
-    public final jr d = new jr();
-    public final jr e = new jr();
-    public final o15 f = new o15(16);
-    public long i = -9223372036854775807L;
-    public b1d l = b1d.d;
-    public long j = -9223372036854775807L;
-    public long k = -9223372036854775807L;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class azc implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public azc(yk2 yk2Var, uyc uycVar, vyc vycVar, pr4 pr4Var) {
-        this.a = yk2Var;
-        this.b = uycVar;
-        this.g = vycVar;
-        this.h = pr4Var;
+    public /* synthetic */ azc(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
+        this.e = intent;
+        this.f = phoneCall;
+        this.h = context;
+        this.b = i;
+        this.c = j;
+        this.d = z;
     }
 
-    public final void a(long j, long j2) {
-        final yk2 yk2Var = this.a;
-        zi3 zi3Var = (zi3) yk2Var.c;
-        while (true) {
-            o15 o15Var = this.f;
-            if (o15Var.c == 0) {
-                return;
-            }
-            long f = o15Var.f();
-            Long l = (Long) this.e.n(f);
-            uyc uycVar = this.b;
-            if (l != null && l.longValue() != this.m) {
-                this.m = l.longValue();
-                uycVar.e(2);
-            }
-            pr4 pr4Var = this.h;
-            pr4Var.b(1000 * f);
-            long j3 = this.m;
-            long a = pr4Var.a();
-            long j4 = pr4Var.h;
-            uyc uycVar2 = this.b;
-            o01 o01Var = this.c;
-            int a2 = uycVar2.a(f, j, j2, j3, false, false, a, j4, o01Var);
-            if (a2 != 5 && a2 != 4) {
-                this.g.a(f, o01Var.a);
-            }
-            if (a2 == 0 || a2 == 1) {
-                this.j = f;
-                final byte b = 0;
-                boolean z = a2 == 0;
-                long k = o15Var.k();
-                b1d b1dVar = (b1d) this.d.n(k);
-                if (b1dVar != null && !b1dVar.equals(b1d.d) && !b1dVar.equals(this.l)) {
-                    this.l = b1dVar;
-                    dw4 dw4Var = new dw4();
-                    dw4Var.z = b1dVar.a;
-                    dw4Var.A = b1dVar.b;
-                    dw4Var.s = ns7.n("video/raw");
-                    yk2Var.b = new ew4(dw4Var);
-                    zi3Var.j.execute(new xy2(yk2Var, b1dVar, (byte) 29));
-                }
-                long nanoTime = z ? System.nanoTime() : o01Var.b;
-                r12 = uycVar.e == 3 ? (byte) 0 : (byte) 1;
-                uycVar.e = 3;
-                uycVar.k.getClass();
-                uycVar.g = ovc.X(SystemClock.elapsedRealtime());
-                if (r12 != 0 && zi3Var.f != null) {
-                    zi3Var.j.execute(new Runnable() { // from class: yi3
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            byte b2 = b;
-                            yk2 yk2Var2 = yk2Var;
-                            switch (b2) {
-                                case 0:
-                                    ((zi3) yk2Var2.c).i.onFirstFrameRendered();
-                                    break;
-                                default:
-                                    ((zi3) yk2Var2.c).i.c0();
-                                    break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ffd ffdVar;
+        TLRPC.User user;
+        switch (this.a) {
+            case 0:
+                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
+                break;
+            default:
+                z zVar = (z) this.e;
+                int i = this.b;
+                long j = this.c;
+                JSONObject jSONObject = (JSONObject) this.f;
+                String str = (String) this.h;
+                boolean z = this.d;
+                if (!zVar.A && (ffdVar = zVar.R) != null) {
+                    byte b = 19;
+                    if (i != 19) {
+                        kif kifVar = ffdVar.d;
+                        if (kifVar == null) {
+                            ffdVar.b(3, null, j);
+                            break;
+                        } else {
+                            kifVar.getClass();
+                            wed g = zed.g(ffdVar);
+                            if (g != null && g.i && (!z || zed.F(g))) {
+                                TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
+                                tL_widgetQueryTypeData.with_wallet = z;
+                                zed.x(g, ffdVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
+                                break;
+                            } else {
+                                ffdVar.b(3, null, j);
+                                break;
                             }
                         }
-                    });
-                }
-                ew4 ew4Var = (ew4) yk2Var.b;
-                zi3Var.k.a(k, nanoTime, ew4Var == null ? new ew4(new dw4()) : ew4Var, null);
-                ((y0d) zi3Var.d.remove()).a(nanoTime);
-            } else if (a2 == 2 || a2 == 3) {
-                this.j = f;
-                o15Var.k();
-                zi3Var.j.execute(new Runnable() { // from class: yi3
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = r2;
-                        yk2 yk2Var2 = yk2Var;
-                        switch (b2) {
-                            case 0:
-                                ((zi3) yk2Var2.c).i.onFirstFrameRendered();
-                                break;
-                            default:
-                                ((zi3) yk2Var2.c).i.c0();
-                                break;
+                    } else if (ffdVar.d == null) {
+                        ffdVar.b(3, null, j);
+                        break;
+                    } else {
+                        wed g2 = zed.g(ffdVar);
+                        if (g2 != null) {
+                            long j2 = g2.n;
+                            if (j2 != 0) {
+                                user = pk7.u1(g2.b).Z1(Long.valueOf(j2));
+                                e T = LaunchActivity.T();
+                                if (g2 != null || !zed.F(g2) || user == null || !user.bot) {
+                                    ffdVar.b(5, null, j);
+                                    break;
+                                } else if (T != null && T.getContext() != null) {
+                                    byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
+                                    Context context = T.getContext();
+                                    int i2 = g2.b;
+                                    k0c resourceProvider = T.getResourceProvider();
+                                    ved vedVar = new ved(g2, ffdVar, j, bytes);
+                                    ArrayList arrayList = dc5.a;
+                                    ac5 ac5Var = new ac5(new boolean[]{false}, vedVar);
+                                    c F = c.F(i2);
+                                    boolean[] zArr = {false};
+                                    pu puVar = new pu((Object) zArr, (Object) context, i2, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) ac5Var, (byte) 7);
+                                    if (!F.R()) {
+                                        dc5.a.add(puVar);
+                                        F.H0(puVar);
+                                        bm.h3(new ui4(puVar, zArr, ac5Var, b), 10000L);
+                                        break;
+                                    } else {
+                                        puVar.run();
+                                        break;
+                                    }
+                                } else {
+                                    ffdVar.b(3, null, j);
+                                    break;
+                                }
+                            }
                         }
+                        user = null;
+                        e T2 = LaunchActivity.T();
+                        if (g2 != null) {
+                        }
+                        ffdVar.b(5, null, j);
                     }
-                });
-                ((y0d) zi3Var.d.remove()).b();
-            } else {
-                if (a2 != 4) {
-                    if (a2 == 5) {
-                        return;
-                    }
-                    wzb.b(String.valueOf(a2));
-                    return;
                 }
-                this.j = f;
-            }
+                break;
         }
+    }
+
+    public /* synthetic */ azc(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
+        this.e = zVar;
+        this.b = i;
+        this.c = j;
+        this.f = jSONObject;
+        this.h = str;
+        this.d = z;
     }
 }

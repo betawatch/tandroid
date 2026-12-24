@@ -1,182 +1,300 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
-import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Wallet.c;
+import android.hardware.display.DisplayManager;
+import android.os.Build;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class msc extends e {
-    public za a;
-    public je4 b;
-    public int c;
-    public int d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class msc {
+    public final xu6 a;
+    public final rsc b;
+    public final short c;
+    public boolean d;
+    public long g;
+    public boolean i;
+    public boolean l;
+    public boolean m;
+    public int e = 0;
+    public long f = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public float j = 1.0f;
+    public itb k = itb.a;
 
-    public msc() {
-        super(null);
-        this.c = -1;
+    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
+    public msc(Context context, xu6 xu6Var, long j) {
+        this.a = xu6Var;
+        this.c = (int) j;
+        this.b = new rsc(context);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public View createView(Context context) {
-        h39 h39Var = new h39(this, (byte) 25);
-        z2b z2bVar = this.simpleActionBar;
-        if (z2bVar != null) {
-            z2bVar.setBackButtonDrawable(new af0(false));
-            this.simpleActionBar.setTitle(h0());
-            this.simpleActionBar.setActionBarMenuOnItemClick(h39Var);
-        } else {
-            this.actionBar.setBackButtonDrawable(new af0(false));
-            this.actionBar.setAllowOverlayTitle(true);
-            this.actionBar.setTitle(h0());
-            this.actionBar.setActionBarMenuOnItemClick(h39Var);
-        }
-        this.b = new je4(context, null, (byte) 3);
-        if (!useSimpleActionBar()) {
-            m7c.h(j6c.U6, null, this.b);
-        }
-        za zaVar = new za((e) this, (e) this, (rvc) new bhb(this, (byte) 11), (wvc) new lsc(this), (xvc) new lsc(this), (byte) 5);
-        this.a = zaVar;
-        this.b.addView(zaVar, zdf.c(-1.0f, -1));
-        je4 je4Var = this.b;
-        this.fragmentView = je4Var;
-        return je4Var;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0076, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:113:0x00ac, code lost:
     
-        if (r0.f(r10.public_key) != false) goto L26;
+        if (r18 > 100000) goto L49;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x0024, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:119:0x00b7, code lost:
     
-        if (r8.f() != false) goto L12;
+        if (r31 >= r35) goto L49;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x001e, code lost:
-    
-        if (r0.f(r10.public_key) == false) goto L10;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:44:? A[RETURN, SYNTHETIC] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void g0(ArrayList arrayList, ksc kscVar) {
-        List<od5> list;
-        c D = c.D(this.currentAccount);
-        TL_wallet.WalletState walletState = D.e;
-        boolean z = true;
-        if (walletState instanceof TL_wallet.TL_walletState) {
-            TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) walletState;
-            if (!tL_walletState.can_export_phrase) {
-                ge5 ge5Var = D.c;
-                if (ge5Var != null) {
+    public final int a(long j, long j2, long j3, long j4, boolean z, boolean z2, long j5, long j6, wz0 wz0Var) {
+        long j7;
+        boolean z3;
+        long j8;
+        long j9;
+        long j10;
+        long j11;
+        float f;
+        float f2;
+        wz0Var.a = -9223372036854775807L;
+        wz0Var.b = -9223372036854775807L;
+        boolean z4 = this.d;
+        if (z4 && this.f == -9223372036854775807L) {
+            this.f = j2;
+        }
+        long j12 = (long) ((j - j2) / this.j);
+        if (z4) {
+            this.k.getClass();
+            j12 -= spc.T(SystemClock.elapsedRealtime()) - j3;
+        }
+        wz0Var.a = j12;
+        if (!z || z2) {
+            if (this.l) {
+                if (this.h == -9223372036854775807L || this.i) {
+                    int i = this.e;
+                    if (i != 0) {
+                        if (i == 1) {
+                            j7 = -9223372036854775807L;
+                        } else if (i == 2) {
+                            j7 = -9223372036854775807L;
+                        } else {
+                            if (i != 3) {
+                                cub.a();
+                                return 0;
+                            }
+                            this.k.getClass();
+                            j7 = -9223372036854775807L;
+                            long T = spc.T(SystemClock.elapsedRealtime()) - this.g;
+                            if (this.d) {
+                                long j13 = this.f;
+                                if (j13 != -9223372036854775807L) {
+                                    if (j13 != j2) {
+                                        if (j12 < -30000) {
+                                        }
+                                    }
+                                }
+                            }
+                            z3 = false;
+                        }
+                        z3 = true;
+                    } else {
+                        j7 = -9223372036854775807L;
+                        z3 = this.d;
+                    }
+                } else {
+                    z3 = false;
+                    j7 = -9223372036854775807L;
+                }
+                if (z3) {
+                    return 0;
+                }
+                if (!this.d || j2 == this.f) {
+                    return 5;
+                }
+                this.k.getClass();
+                long nanoTime = System.nanoTime();
+                rsc rscVar = this.b;
+                long j14 = (wz0Var.a * 1000) + nanoTime;
+                long j15 = rscVar.n;
+                if (j != j15) {
+                    rscVar.o = rscVar.l;
+                    rscVar.p = rscVar.m;
+                    rscVar.q = j15;
+                    rscVar.j = rscVar.k;
+                }
+                long j16 = rscVar.o;
+                if (j16 != -1) {
+                    if (j5 != j7) {
+                        f = (j6 - j16) * j5;
+                        f2 = rscVar.h;
+                    } else {
+                        f = (j - rscVar.q) * 1000;
+                        f2 = rscVar.h;
+                    }
+                    long j17 = rscVar.p + ((long) (f / f2));
+                    if (Math.abs(j14 - j17) <= 20000000) {
+                        j14 = j17;
+                    } else {
+                        rscVar.b();
+                    }
+                }
+                rscVar.l = j6;
+                rscVar.m = j14;
+                rscVar.n = j;
+                osc oscVar = rscVar.c;
+                if (oscVar != null) {
+                    long j18 = oscVar.c;
+                    long j19 = rscVar.c.d;
+                    if (j18 != j7 && j19 != j7) {
+                        long j20 = (((j14 - j18) / j19) * j19) + j18;
+                        if (j14 <= j20) {
+                            j8 = j20 - j19;
+                        } else {
+                            j20 += j19;
+                            j8 = j20;
+                        }
+                        long j21 = j20 - j14;
+                        long j22 = j14 - j8;
+                        long abs = Math.abs(j21 - j22);
+                        if (abs < j19 / 2) {
+                            j10 = j19;
+                            long j23 = j10 / 4;
+                            j9 = j8;
+                            if (abs < j23) {
+                                j11 = rscVar.j;
+                                if (j11 != 0) {
+                                    rscVar.k = j11;
+                                } else {
+                                    if (j21 < j22) {
+                                        j23 = -j23;
+                                    }
+                                    rscVar.k = j23;
+                                    j11 = j23;
+                                }
+                            } else {
+                                j11 = 0;
+                                rscVar.k = 0L;
+                            }
+                        } else {
+                            j9 = j8;
+                            j10 = j19;
+                            j11 = rscVar.j;
+                            rscVar.k = j11;
+                        }
+                        if (j21 + j11 >= j22) {
+                            j20 = j9;
+                        }
+                        j14 = j20 - ((j10 * 80) / 100);
+                    }
+                }
+                wz0Var.b = j14;
+                long j24 = (j14 - nanoTime) / 1000;
+                wz0Var.a = j24;
+                boolean z5 = (this.h == j7 || this.i) ? false : true;
+                if (this.a.U0(j24, j2, z2, z5)) {
+                    return 4;
+                }
+                long j25 = wz0Var.a;
+                return (j25 >= -30000 || z2) ? j25 <= 50000 ? 1 : 5 : z5 ? 3 : 2;
+            }
+            if (this.a.U0(j12, j2, z2, true)) {
+                return 4;
+            }
+            if (!this.d || wz0Var.a >= 30000) {
+                this.m = true;
+                return 5;
+            }
+        }
+        return 3;
+    }
+
+    public final boolean b(boolean z) {
+        if (z && (this.e == 3 || (this.m && !this.l))) {
+            this.h = -9223372036854775807L;
+            return true;
+        }
+        if (this.h == -9223372036854775807L) {
+            return false;
+        }
+        this.k.getClass();
+        if (SystemClock.elapsedRealtime() < this.h) {
+            return true;
+        }
+        this.h = -9223372036854775807L;
+        return false;
+    }
+
+    public final void c(boolean z) {
+        long j;
+        this.i = z;
+        long j2 = this.c;
+        if (j2 > 0) {
+            this.k.getClass();
+            j = SystemClock.elapsedRealtime() + j2;
+        } else {
+            j = -9223372036854775807L;
+        }
+        this.h = j;
+    }
+
+    public final void d() {
+        this.d = true;
+        this.k.getClass();
+        this.g = spc.T(SystemClock.elapsedRealtime());
+        rsc rscVar = this.b;
+        rscVar.d = true;
+        rscVar.b();
+        if (!rscVar.b) {
+            DisplayManager displayManager = (DisplayManager) rscVar.a.getSystemService("display");
+            osc oscVar = null;
+            if (displayManager != null) {
+                try {
+                    Choreographer choreographer = Choreographer.getInstance();
+                    oscVar = Build.VERSION.SDK_INT >= 33 ? new qsc(choreographer, displayManager) : new psc(choreographer, displayManager);
+                } catch (RuntimeException e) {
+                    rtd.g("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
                 }
             }
-            arrayList.add(zqc.v(on6.M0(2131742529, null)));
-            zqc e = zqc.e(1, on6.M0(2131742531, null));
-            e.r = true;
-            arrayList.add(e);
-            arrayList.add(zqc.E(on6.M0(2131742526, null)));
-            TL_wallet.WalletState walletState2 = D.e;
-            if (!(!(walletState2 instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState2).backup_enabled)) {
-                if (walletState2 instanceof TL_wallet.TL_walletState) {
-                    TL_wallet.TL_walletState tL_walletState2 = (TL_wallet.TL_walletState) walletState2;
-                    if (tL_walletState2.can_enable_backup) {
-                        ge5 ge5Var2 = D.c;
-                        if (ge5Var2 != null) {
-                        }
-                    }
-                }
-                zqc e2 = zqc.e(4, on6.M0(2131742656, null));
-                e2.s = true;
-                arrayList.add(e2);
-                list = D.L;
-                if (list.isEmpty()) {
-                    for (od5 od5Var : list) {
-                        if (od5Var.e) {
-                            boolean z2 = g31.a;
-                        } else {
-                            if (z) {
-                                arrayList.add(zqc.E(null));
-                                arrayList.add(zqc.v(on6.M0(2131742545, null)));
-                                z = false;
-                            }
-                            String str = od5Var.a;
-                            long j = od5Var.c;
-                            int i = od5Var.b;
-                            boolean z3 = od5Var.e;
-                            int i2 = hed.b;
-                            zqc M = zqc.M(hed.class);
-                            M.m = str;
-                            M.C = j;
-                            M.A = i;
-                            M.r = z3;
-                            arrayList.add(M);
-                        }
-                    }
-                    if (z) {
-                        return;
-                    }
-                    arrayList.add(zqc.E(on6.M0(2131742544, null)));
-                    return;
-                }
+            rscVar.c = oscVar;
+            rscVar.b = true;
+        }
+        osc oscVar2 = rscVar.c;
+        if (oscVar2 != null) {
+            oscVar2.a();
+        }
+        rscVar.c(false);
+    }
+
+    public final void e(int i) {
+        if (i == 0) {
+            this.e = 1;
+        } else if (i == 1) {
+            this.e = 0;
+        } else {
+            if (i != 2) {
+                cub.a();
                 return;
             }
-            arrayList.add(zqc.v(on6.M0(2131742642, null)));
-            TL_wallet.WalletState walletState3 = D.e;
-            if (!(walletState3 instanceof TL_wallet.TL_walletState) ? false : ((TL_wallet.TL_walletState) walletState3).backup_enabled) {
-                zqc e3 = zqc.e(3, on6.M0(2131742651, null));
-                e3.s = true;
-                arrayList.add(e3);
-                arrayList.add(zqc.E(on6.M0(2131742704, null)));
-            } else {
-                zqc e4 = zqc.e(2, on6.M0(2131742643, null));
-                e4.r = true;
-                arrayList.add(e4);
-                arrayList.add(zqc.E(on6.M0(2131742707, null)));
-            }
-            zqc e22 = zqc.e(4, on6.M0(2131742656, null));
-            e22.s = true;
-            arrayList.add(e22);
-            list = D.L;
-            if (list.isEmpty()) {
-            }
+            this.e = Math.min(this.e, 2);
         }
+        this.b.b();
     }
 
-    public CharSequence h0() {
-        return on6.M0(2131752700, null);
+    public final void f(Surface surface) {
+        this.l = surface != null;
+        this.m = false;
+        rsc rscVar = this.b;
+        if (rscVar.e != surface) {
+            rscVar.a();
+            rscVar.e = surface;
+            rscVar.c(true);
+        }
+        this.e = Math.min(this.e, 1);
     }
 
-    public void i0(zqc zqcVar, View view) {
-        byte b = 1;
-        if (zqcVar.d == 1) {
-            r61 d = r61.d(this.currentAccount);
-            TL_account.createBusinessChatLink createbusinesschatlink = new TL_account.createBusinessChatLink();
-            TL_account.TL_inputBusinessChatLink tL_inputBusinessChatLink = new TL_account.TL_inputBusinessChatLink();
-            createbusinesschatlink.link = tL_inputBusinessChatLink;
-            tL_inputBusinessChatLink.message = "";
-            ConnectionsManager.getInstance(d.a).sendRequest(createbusinesschatlink, new p61(d, b));
+    public final void g(float f) {
+        uaf.f(f > 0.0f);
+        if (f == this.j) {
             return;
         }
-        if (zqcVar.a == 29) {
-            Object obj = zqcVar.H;
-            if (obj instanceof m61) {
-                Bundle j = le9.j(6, "chatMode");
-                j.putString("business_link", ((m61) obj).a.link);
-                presentFragment(new zw1(j));
-            }
-        }
-    }
-
-    public boolean j0(zqc zqcVar, View view) {
-        return false;
+        this.j = f;
+        rsc rscVar = this.b;
+        rscVar.h = f;
+        rscVar.c(false);
     }
 }

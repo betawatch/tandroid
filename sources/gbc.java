@@ -1,21 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gbc extends rw4 {
-    public final g57 f;
+public final /* synthetic */ class gbc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sbc b;
+    public final /* synthetic */ long c;
 
-    public gbc(uac uacVar, g57 g57Var) {
-        super(uacVar);
-        this.f = g57Var;
+    public /* synthetic */ gbc(sbc sbcVar, long j, byte b) {
+        this.a = b;
+        this.b = sbcVar;
+        this.c = j;
     }
 
-    @Override // rw4, uac
-    public final tac m(int i, tac tacVar, long j) {
-        super.m(i, tacVar, j);
-        g57 g57Var = this.f;
-        tacVar.b = g57Var;
-        b57 b57Var = g57Var.b;
-        return tacVar;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        sbc sbcVar = this.b;
+        switch (b) {
+            case 0:
+                sbcVar.c.put(j, 0);
+                sbcVar.getNotificationCenter().k(xw7.y5, Long.valueOf(j), Boolean.FALSE);
+                break;
+            default:
+                sbcVar.o(0, j, false);
+                break;
+        }
     }
 }

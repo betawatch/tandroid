@@ -1,39 +1,82 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RTCStatsCollectorCallback;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class uj8 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ RTCStatsCollectorCallback c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class uj8 extends FrameLayout {
+    public sj8[] a;
+    public mv6[] b;
+    public int c;
+    public tj8 d;
+    public Paint e;
 
-    public /* synthetic */ uj8(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = rTCStatsCollectorCallback;
+    public final void a(int i, mv6 mv6Var) {
+        this.b[i] = mv6Var;
+        sj8[] sj8VarArr = this.a;
+        if (mv6Var == null) {
+            sj8VarArr[i].setVisibility(4);
+            return;
+        }
+        xv6 xv6Var = mv6Var.d;
+        sj8 sj8Var = sj8VarArr[i];
+        mf0 mf0Var = (mf0) sj8Var.b;
+        mf0Var.r();
+        if (xv6Var == null || xv6Var.I == null) {
+            mf0Var.setImageDrawable(p0c.L4);
+        } else {
+            mf0Var.s(xv6Var.J, xv6Var.K, true);
+            boolean z = xv6Var.b;
+            int i2 = xv6Var.C;
+            if (z) {
+                StringBuilder m = nu9.m(i2, "vthumb://", ":");
+                m.append(xv6Var.I);
+                mf0Var.p(m.toString(), null, p0c.L4);
+            } else {
+                StringBuilder m2 = nu9.m(i2, "thumb://", ":");
+                m2.append(xv6Var.I);
+                mf0Var.p(m2.toString(), null, p0c.L4);
+            }
+        }
+        ((TextView) sj8Var.c).setText(mv6Var.c);
+        ((TextView) sj8Var.d).setText(String.format("%d", Integer.valueOf(mv6Var.e.size())));
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
-                break;
-            default:
-                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
-                break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View[] viewArr = this.a;
+        int M = bm.S1() ? ((bm.M(490.0f) - bm.M(12.0f)) - (bm.M(4.0f) * (this.c - 1))) / this.c : ((bm.q.x - bm.M(12.0f)) - (bm.M(4.0f) * (this.c - 1))) / this.c;
+        for (int i3 = 0; i3 < this.c; i3++) {
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
+            layoutParams.topMargin = bm.M(4.0f);
+            layoutParams.leftMargin = (bm.M(4.0f) + M) * i3;
+            layoutParams.width = M;
+            layoutParams.height = M;
+            layoutParams.gravity = 51;
+            viewArr[i3].setLayoutParams(layoutParams);
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(4.0f) + M, TLObject.FLAG_30));
+    }
+
+    public void setAlbumsCount(int i) {
+        int i2 = 0;
+        while (true) {
+            sj8[] sj8VarArr = this.a;
+            if (i2 >= sj8VarArr.length) {
+                this.c = i;
+                return;
+            } else {
+                sj8VarArr[i2].setVisibility(i2 < i ? 0 : 4);
+                i2++;
+            }
         }
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        this.b.lambda$getStats$33(this.c);
+    public void setDelegate(tj8 tj8Var) {
+        this.d = tj8Var;
     }
 }

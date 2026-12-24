@@ -1,63 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class c64 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public boolean e;
-    public final /* synthetic */ byte g;
-    public final /* synthetic */ r18 h;
-    public boolean d = false;
-    public long f = -1;
+import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
 
-    public c64(r18 r18Var, int i, long j, long j2, byte b) {
-        this.g = b;
-        this.h = r18Var;
-        this.a = i;
-        this.b = j;
-        this.c = j2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class c64 extends pmc {
+    public final /* synthetic */ byte n3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ c64(Context context, int i, int i2, boolean z, vpc vpcVar, aqc aqcVar, bqc bqcVar, k0c k0cVar, int i3, int i4) {
+        super(context, i, i2, z, vpcVar, aqcVar, bqcVar, k0cVar, i3, i4);
+        this.n3 = (byte) 4;
     }
 
-    public final void a() {
-        boolean z;
-        byte b = this.g;
-        r18 r18Var = this.h;
-        switch (b) {
+    @Override // bi9
+    public final boolean C1(View view) {
+        switch (this.n3) {
+            case 4:
+                if (view instanceof jfc) {
+                    jfc jfcVar = (jfc) view;
+                    if (jfcVar.K > 0.0f || jfcVar.N.d()) {
+                        return false;
+                    }
+                }
+                return true;
+            default:
+                return super.C1(view);
+        }
+    }
+
+    @Override // bi9
+    public final Integer d1(int i) {
+        switch (this.n3) {
             case 0:
-                i84 i84Var = (i84) r18Var;
-                if (i84Var.x1 == null || i84Var.getVisibility() != 0 || !i84Var.O0) {
-                    z = false;
+                ykc G = this.g3.G(i);
+                if (G != null && G.d == 2) {
                     break;
                 } else {
-                    z = true;
                     break;
                 }
                 break;
-            default:
-                z = ((pd7) r18Var).N();
-                break;
         }
-        this.d = z;
-        if (z) {
-            return;
-        }
-        if (this.e) {
-            ep7.s1(this.a).Q4(2, 0, this.b, this.c, null);
-        }
-        this.f = -1L;
+        return super.d1(i);
     }
 
-    public final void b() {
-        if (this.d) {
-            if (this.f == -1) {
-                this.f = System.currentTimeMillis();
-            } else if (System.currentTimeMillis() - this.f > 2000) {
-                this.e = true;
-                this.f = System.currentTimeMillis();
-                ep7.s1(this.a).Q4(10, 0, this.b, this.c, null);
-            }
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.n3) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (bm.q.y * 0.35f), View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2)));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ c64(Context context, int i, int i2, boolean z, vpc vpcVar, aqc aqcVar, bqc bqcVar, k0c k0cVar, byte b) {
+        super(context, i, i2, z, vpcVar, aqcVar, bqcVar, k0cVar);
+        this.n3 = b;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ c64(e eVar, vpc vpcVar, aqc aqcVar, bqc bqcVar) {
+        super(eVar, vpcVar, aqcVar, bqcVar);
+        this.n3 = (byte) 0;
     }
 }

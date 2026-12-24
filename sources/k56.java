@@ -1,6 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface k56 {
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class k56 extends k58 {
+    private Path o3;
+    public final /* synthetic */ sm8 p3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public k56(sm8 sm8Var, Context context) {
+        super(context);
+        this.p3 = sm8Var;
+        this.o3 = new Path();
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        ViewGroup barView;
+        barView = this.p3.getBarView();
+        RectF rectF = bm.P;
+        rectF.set(bm.Y1(r0.p1, barView.getLeft() - getLeft(), 0), bm.Y1(r0.p1, barView.getTop() - getTop(), 0), bm.Y1(r0.p1, barView.getRight() - getLeft(), getWidth()), bm.Y1(r0.p1, barView.getBottom() - getTop(), getHeight()));
+        this.o3.rewind();
+        this.o3.addRoundRect(rectF, bm.M(32.0f), bm.M(32.0f), Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.o3);
+        super.draw(canvas);
+        canvas.restore();
+    }
 }

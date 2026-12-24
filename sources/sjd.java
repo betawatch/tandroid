@@ -1,27 +1,25 @@
 // default package
 
-import android.view.TextureView;
-import android.view.View;
-import android.view.ViewGroup;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface sjd {
-    void a(boolean z, ojd ojdVar, float f, boolean z2);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class sjd extends c4 {
+    public static final Parcelable.Creator<sjd> CREATOR = new w47((byte) 26);
+    public final List a;
 
-    TextureView b(View view, boolean z, float f, int i, boolean z2);
+    public sjd(List list) {
+        list.getClass();
+        this.a = list;
+    }
 
-    void c();
-
-    void d(float f);
-
-    void e();
-
-    TextureView f(View view, boolean z, int i, int i2, boolean z2);
-
-    void g(vjd vjdVar, boolean z);
-
-    ViewGroup h();
-
-    boolean i();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = ucf.r(parcel, 20293);
+        ucf.h(parcel, 1, this.a);
+        ucf.s(parcel, r);
+    }
 }

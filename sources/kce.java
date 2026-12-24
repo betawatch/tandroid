@@ -1,42 +1,25 @@
 // default package
 
-import java.io.Serializable;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class kce extends mbe implements Serializable {
-    public final mbe a;
+public final class kce {
+    public static final kce b;
+    public static final kce c;
+    public final CancellationException a;
 
-    public kce(mbe mbeVar) {
-        this.a = mbeVar;
-    }
-
-    @Override // mbe
-    public final mbe a() {
-        return this.a;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    static {
+        if (aof.d) {
+            c = null;
+            b = null;
+        } else {
+            c = new kce(null);
+            b = new kce(null);
         }
-        if (obj instanceof kce) {
-            return this.a.equals(((kce) obj).a);
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString().concat(".reverse()");
+    public kce(CancellationException cancellationException) {
+        this.a = cancellationException;
     }
 }

@@ -1,110 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import android.app.Notification;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class mx7 extends jz0 {
-    public final jt1 k1;
-    public final ArrayList l1;
-    public boolean m1;
-    public FrameLayout n1;
-    public Integer o1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mx7(Context context, f6c f6cVar, View... viewArr) {
-        super(1, f6cVar, context, true);
-        List asList = Arrays.asList(viewArr);
-        ArrayList arrayList = new ArrayList();
-        this.l1 = arrayList;
-        if (asList != null) {
-            arrayList.addAll(asList);
-        }
-        kx7 kx7Var = new kx7(this, context);
-        this.b = kx7Var;
-        jt1 jt1Var = new jt1((byte) 3, context, this);
-        this.k1 = jt1Var;
-        int i = this.v0;
-        jt1Var.setPadding(i, 0, i, cm.n);
-        kx7Var.addView(jt1Var, zdf.e(-1, -1, v18.D1));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class mx7 {
+    public static Notification.MessagingStyle a(Notification.MessagingStyle messagingStyle, Notification.MessagingStyle.Message message) {
+        return messagingStyle.addMessage(message);
     }
 
-    public final void A0(LinearLayout linearLayout) {
-        FrameLayout frameLayout = this.n1;
-        if (frameLayout == null) {
-            FrameLayout frameLayout2 = new FrameLayout(getContext());
-            this.n1 = frameLayout2;
-            frameLayout2.setClipChildren(false);
-            this.n1.setClipToPadding(false);
-            this.b.addView(this.n1, zdf.e(-1, -2, 80));
-        } else {
-            frameLayout.removeAllViews();
-        }
-        this.n1.addView(linearLayout, zdf.e(-1, -2, 80));
-        jt1 jt1Var = this.k1;
-        int i = this.v0;
-        jt1Var.setPadding(i, 0, i, 0);
-        ((kx7) this.b).requestLayout();
+    public static Notification.MessagingStyle b(CharSequence charSequence) {
+        return new Notification.MessagingStyle(charSequence);
     }
 
-    @Override // jz0
-    public final boolean B(MotionEvent motionEvent) {
-        return this.k1.getCurrentPosition() == 0;
-    }
-
-    @Override // jz0, android.app.Dialog
-    public final void onBackPressed() {
-        jt1 jt1Var = this.k1;
-        if (jt1Var.getCurrentPosition() <= 0) {
-            super.onBackPressed();
-            return;
-        }
-        for (View view : jt1Var.getViewPages()) {
-            if (view != null) {
-                cm.w1(view);
-            }
-        }
-        jt1Var.E(jt1Var.getCurrentPosition() - 1);
-    }
-
-    @Override // jz0, android.app.Dialog
-    public final void show() {
-        if (!this.m1) {
-            this.m1 = true;
-            this.k1.setAdapter(new cq2(this, (byte) 3));
-        }
-        super.show();
-        Integer num = this.o1;
-        if (num != null) {
-            s0(num.intValue());
-        }
-    }
-
-    public final void x0(lx7 lx7Var) {
-        this.l1.add(lx7Var);
-        if (this.m1) {
-            jt1 jt1Var = this.k1;
-            jt1Var.D(false);
-            jt1Var.o(false);
-        }
-    }
-
-    public final void y0(int i) {
-        this.o1 = Integer.valueOf(i);
-        n0(i);
-        E(i);
-        ((kx7) this.b).invalidate();
-    }
-
-    @Override // jz0
-    public final boolean z() {
-        return this.k1.getCurrentPosition() == 0;
+    public static Notification.MessagingStyle c(Notification.MessagingStyle messagingStyle, CharSequence charSequence) {
+        return messagingStyle.setConversationTitle(charSequence);
     }
 }

@@ -1,26 +1,41 @@
 // default package
 
-import j$.util.function.BiFunction$-CC;
-import java.util.function.BiFunction;
-import java.util.function.Function;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class x11 implements BiFunction {
-    public final /* synthetic */ byte a;
-
-    public final /* synthetic */ BiFunction andThen(Function function) {
-        byte b = this.a;
-        return BiFunction$-CC.$default$andThen(this, function);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class x11 extends b21 {
+    @Override // b21
+    public final float a() {
+        return 1.0f;
     }
 
-    @Override // java.util.function.BiFunction
-    public final Object apply(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                return Long.valueOf(Math.max(((Long) obj).longValue(), ((Long) obj2).longValue()));
-            default:
-                return Integer.valueOf(((Integer) obj2).intValue() + ((Integer) obj).intValue());
+    @Override // b21
+    public final float c() {
+        return 1.0f;
+    }
+
+    @Override // b21
+    public final int d() {
+        return R.raw.photo_eraser;
+    }
+
+    @Override // b21
+    public final float f() {
+        return 0.35f;
+    }
+
+    @Override // b21
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskEraser";
         }
+        if (i == 1) {
+            return "compositeWithMaskEraser";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
     }
 }

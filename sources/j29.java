@@ -1,40 +1,22 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.HashMap;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class j29 {
-    public static final SparseArray a = new SparseArray();
-    public static final HashMap b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class j29 extends View {
+    public final /* synthetic */ int a;
 
-    static {
-        HashMap hashMap = new HashMap();
-        b = hashMap;
-        hashMap.put(i29.a, 0);
-        hashMap.put(i29.b, 1);
-        hashMap.put(i29.c, 2);
-        for (i29 i29Var : hashMap.keySet()) {
-            a.append(((Integer) b.get(i29Var)).intValue(), i29Var);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j29(Context context, int i) {
+        super(context);
+        this.a = i;
     }
 
-    public static int a(i29 i29Var) {
-        Integer num = (Integer) b.get(i29Var);
-        if (num != null) {
-            return num.intValue();
-        }
-        cq4.g(i29Var, "PriorityMapping is missing known Priority value ");
-        return 0;
-    }
-
-    public static i29 b(int i) {
-        i29 i29Var = (i29) a.get(i);
-        if (i29Var != null) {
-            return i29Var;
-        }
-        nn6.k(le9.l(i, "Unknown Priority for value "));
-        return null;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
     }
 }

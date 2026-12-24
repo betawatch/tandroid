@@ -1,40 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class qg3 {
-    public static final /* synthetic */ int[] a;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-    static {
-        int[] iArr = new int[ue6.values().length];
-        try {
-            iArr[ue6.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qg3 implements ug3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tg3 b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TimeUnit f;
+
+    public /* synthetic */ qg3(tg3 tg3Var, Runnable runnable, long j, long j2, TimeUnit timeUnit, byte b) {
+        this.a = b;
+        this.b = tg3Var;
+        this.c = runnable;
+        this.d = j;
+        this.e = j2;
+        this.f = timeUnit;
+    }
+
+    @Override // ug3
+    public final ScheduledFuture a(mnd mndVar) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        tg3 tg3Var = this.b;
+        switch (b) {
+            case 0:
+                return tg3Var.b.scheduleAtFixedRate(new rg3(tg3Var, runnable, mndVar, (byte) 0), this.d, this.e, this.f);
+            default:
+                return tg3Var.b.scheduleWithFixedDelay(new rg3(tg3Var, runnable, mndVar, (byte) 2), this.d, this.e, this.f);
         }
-        try {
-            iArr[ue6.ON_START.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[ue6.ON_RESUME.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[ue6.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[ue6.ON_STOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[ue6.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[ue6.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
     }
 }

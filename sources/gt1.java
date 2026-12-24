@@ -1,120 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.view.MotionEvent;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.webrtc.MediaStreamTrack;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class gt1 extends zd7 {
-    public boolean c0;
-    public final /* synthetic */ zw1 d0;
+public final class gt1 extends hf9 {
+    public final int[] n1;
+    public ValueAnimator o1;
+    public boolean p1;
+    public final /* synthetic */ zv1 q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gt1(zw1 zw1Var, Context context, long j, long j2, zw1 zw1Var2, f6c f6cVar) {
-        super(context, j, j2, zw1Var2, f6cVar);
-        this.d0 = zw1Var;
-        this.c0 = true;
+    public gt1(zv1 zv1Var, zv1 zv1Var2, Activity activity, int i, k0c k0cVar) {
+        super(3, i, k0cVar, activity, zv1Var2);
+        this.q1 = zv1Var;
+        this.n1 = new int[2];
+        this.p1 = true;
     }
 
-    @Override // zd7
-    public final boolean a() {
-        zw1 zw1Var = this.d0;
-        return zw1Var.W.getVisibility() != 0 || zw1Var.F3;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() <= 0.0f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // zd7
-    public final void j() {
-        this.d0.id();
-    }
-
-    @Override // zd7
-    public final void k(TLRPC.BotInlineResult botInlineResult) {
-        zw1 zw1Var = this.d0;
-        if (zw1Var.getParentActivity() == null || botInlineResult.content == null) {
-            return;
-        }
-        if (!botInlineResult.type.equals(MediaStreamTrack.VIDEO_TRACK_KIND) && !botInlineResult.type.equals("web_player_video")) {
-            zw1Var.Sa(0, botInlineResult.content.url, null, null, false);
-            return;
-        }
-        int[] h1 = ug7.h1(botInlineResult);
-        pr1 pr1Var = zw1Var.pb;
-        String str = botInlineResult.title;
-        if (str == null) {
-            str = "";
-        }
-        String str2 = str;
-        String str3 = botInlineResult.description;
-        String str4 = botInlineResult.content.url;
-        f14.D0(zw1Var, null, pr1Var, str2, str3, str4, str4, h1[0], h1[1], -1, zw1Var.b8());
-    }
-
-    @Override // zd7
-    public final void l(boolean z) {
-        String M0;
-        zw1 zw1Var = this.d0;
-        ot1 ot1Var = zw1Var.d0;
-        if (ot1Var != null) {
-            pd7 adapter = getAdapter();
-            TLRPC.User user = adapter.A0;
-            if (user != null) {
-                M0 = user.bot_inline_placeholder;
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        super.onLayout(z, i, i2, i3, i4);
+        aVar = ((e) this.q1).actionBar;
+        t7 i5 = aVar.t(null).i(28);
+        if (i5 != null) {
+            int[] iArr = this.n1;
+            getLocationInWindow(iArr);
+            float x = getX();
+            float width = getWidth() + x;
+            i5.getLocationInWindow(iArr);
+            float width2 = (i5.getWidth() / 2.0f) + iArr[0];
+            int M = bm.M(20.0f);
+            boolean z2 = wi6.a0;
+            float f = width2 + (M * (z2 ? -1 : 1));
+            boolean z3 = this.p1;
+            if (z2) {
+                q(!z3, f - x);
             } else {
-                String str = adapter.u0;
-                M0 = (str == null || !str.equals("gif")) ? null : on6.M0(2131745368, null);
+                q(!z3, f - width);
             }
-            ot1Var.setCaption(M0);
-            fz1 fz1Var = zw1Var.d0.H2;
-            if (fz1Var != null) {
-                if (!z) {
-                    fz1Var.e = false;
-                    return;
-                }
-                fz1Var.e = true;
-                fz1Var.b = System.currentTimeMillis();
-                fz1Var.invalidateSelf();
-            }
+            this.p1 = false;
         }
     }
 
-    @Override // zd7
-    public final void m() {
-        zw1 zw1Var = this.d0;
-        if (zw1Var.u5 && ((getAdapter().V == null || zw1Var.v5 || zw1Var.w5) && zw1Var.h != null && getAdapter().V != null)) {
-            SharedPreferences e1 = ep7.e1();
-            if (!e1.getBoolean("secretbot", false)) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, zw1Var.Ka, zw1Var.getParentActivity());
-                String M0 = on6.M0(R.string.AppName, null);
-                ee eeVar = alertDialog$Builder.a;
-                eeVar.V = M0;
-                eeVar.X = on6.M0(2131745298, null);
-                alertDialog$Builder.j(on6.M0(2131747437, null), null);
-                zw1Var.showDialog(eeVar);
-                e1.edit().putBoolean("secretbot", true).commit();
-            }
+    public final void q(boolean z, float f) {
+        ValueAnimator valueAnimator = this.o1;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.o1 = null;
         }
-        zw1Var.id();
-    }
-
-    @Override // zd7
-    public final void n(boolean z) {
-        if (this.c0 != z) {
-            zw1 zw1Var = this.d0;
-            cm.S3(zw1Var.v1, !zw1Var.isInPreviewMode() && z, false);
-            this.c0 = z;
+        if (!z) {
+            setBubbleOffset(f);
+            return;
         }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.V0, f);
+        this.o1 = ofFloat;
+        ofFloat.addUpdateListener(new g0(this, (byte) 29));
+        this.o1.setInterpolator(a73.h);
+        this.o1.setDuration(420L);
+        this.o1.start();
     }
 }

@@ -1,19 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class zpb {
-    public int a;
-    public int b;
-
-    public final int a() {
-        if (this.a != 6) {
-            return 0;
-        }
-        int i = this.b;
-        if (i == 7) {
-            return 1;
-        }
-        return i == 6 ? 2 : 0;
-    }
+public final class zpb extends gdf {
+    public static final zpb b = new zpb();
+    public static final zpb c = new zpb();
+    public static final zpb d = new zpb();
+    public static final zpb e = new zpb();
 }

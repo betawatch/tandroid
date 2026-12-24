@@ -1,478 +1,405 @@
 // default package
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.channels.FileLock;
-import org.telegram.tgnet.TLObject;
+import android.os.Build;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.Base64;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tlgen.TLMethod_feed_getFeed;
+import org.telegram.tlgen.TLMethod_feed_setChannelHidden;
+import org.telegram.tlgen.TLMethod_feed_setForYouSettings;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class kv7 implements c36 {
-    public static final bt7 j = new bt7();
-    public final i13 a;
-    public final File b;
-    public final pk1 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final lw7 g;
-    public final bzb h;
-    public final bzb i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class kv7 {
+    public static final kv7[] j = new kv7[4];
+    public static final String[] k = {"ai", "psychology", "politics", "crypto", "biotech", "games", "sport", "health", "inspiration"};
+    public boolean c;
+    public boolean d;
+    public String e;
+    public HashSet f;
+    public TL_feed.TL_interestCategories h;
+    public boolean i;
+    public boolean a = true;
+    public final HashSet b = new HashSet();
+    public final ArrayList g = new ArrayList();
 
-    public kv7(i13 i13Var, File file) {
-        i13Var.getClass();
-        this.a = i13Var;
-        this.b = file;
-        Object obj = nv7.b;
-        this.c = new pk1(new bc3(file, null, (byte) 1), o84.a, -2, y21.a, (byte) 0);
-        this.d = ".lock";
-        this.e = ".version";
-        this.f = "fcntl failed: EAGAIN";
-        this.g = new lw7();
-        this.h = new bzb(new hv7(this, (byte) 1));
-        this.i = new bzb(new hv7(this, (byte) 0));
-    }
-
-    public static void f(File file) {
-        File parentFile = file.getCanonicalFile().getParentFile();
-        if (parentFile != null) {
-            parentFile.mkdirs();
-            if (!parentFile.isDirectory()) {
-                wg.e(file, "Unable to create parent directories of ");
+    public static void a(int i, TL_feed.FeedSettings feedSettings) {
+        if (feedSettings != null) {
+            if (Looper.myLooper() != Looper.getMainLooper()) {
+                bm.g3(new cm7(i, (Object) feedSettings, (byte) 3));
                 return;
             }
+            if (feedSettings.exclude_archive && !pk7.u1(i).a4.getBoolean("news_src_archive_answered", false)) {
+                pk7.u1(i).a4.edit().putBoolean("news_src_archive_answered", true).apply();
+            }
+            if (!feedSettings.filter_ids.isEmpty() && !pk7.u1(i).a4.getBoolean("news_src_folders_answered", false)) {
+                pk7.u1(i).a4.edit().putBoolean("news_src_folders_answered", true).apply();
+            }
+            if (!TextUtils.isEmpty(feedSettings.for_you_translate_to_lang) && !pk7.u1(i).a4.getBoolean("news_tr_answered", false)) {
+                pk7.u1(i).a4.edit().putBoolean("news_tr_answered", true).apply();
+            }
+            kv7 e = e(i);
+            boolean z = !feedSettings.exclude_archive;
+            HashSet hashSet = new HashSet(feedSettings.filter_ids);
+            String str = feedSettings.for_you_translate_to_lang;
+            boolean isEmpty = TextUtils.isEmpty(str);
+            boolean z2 = !isEmpty;
+            HashSet hashSet2 = feedSettings.for_you_do_not_translate_langs == null ? null : new HashSet(feedSettings.for_you_do_not_translate_langs);
+            boolean z3 = e.a;
+            HashSet hashSet3 = e.b;
+            if (z == z3 && hashSet.equals(hashSet3) && feedSettings.open_added == e.c && z2 == e.d && (isEmpty || str.equals(e.e))) {
+                HashSet hashSet4 = e.f;
+                if (hashSet2 == null) {
+                    if (hashSet4 == null) {
+                        return;
+                    }
+                } else if (hashSet2.equals(hashSet4)) {
+                    return;
+                }
+            }
+            e.a = z;
+            hashSet3.clear();
+            hashSet3.addAll(hashSet);
+            e.c = feedSettings.open_added;
+            e.d = z2;
+            if (!isEmpty) {
+                e.e = str;
+            }
+            e.f = hashSet2;
+            e.q(i);
+            xw7.f(i).k(xw7.R, new Object[0]);
         }
-        if (file.exists()) {
+    }
+
+    public static int b(int i) {
+        pk7 u1 = pk7.u1(i);
+        ArrayList W0 = u1.W0(1);
+        int size = W0.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = W0.get(i3);
+            i3++;
+            TLRPC.Dialog dialog = (TLRPC.Dialog) obj;
+            if (dialog != null) {
+                long j2 = dialog.id;
+                if (j2 < 0) {
+                    TLRPC.Chat M0 = u1.M0(Long.valueOf(-j2));
+                    if (bf2.V(M0) && !bf2.r0(M0)) {
+                        i2++;
+                    }
+                }
+            }
+        }
+        return i2;
+    }
+
+    public static HashSet c(int i) {
+        HashSet hashSet = new HashSet();
+        try {
+            InputMethodManager inputMethodManager = (InputMethodManager) a.b.getSystemService("input_method");
+            Iterator<InputMethodInfo> it = inputMethodManager.getEnabledInputMethodList().iterator();
+            while (it.hasNext()) {
+                for (InputMethodSubtype inputMethodSubtype : inputMethodManager.getEnabledInputMethodSubtypeList(it.next(), true)) {
+                    if ("keyboard".equals(inputMethodSubtype.getMode())) {
+                        String i2 = yv7.i((Build.VERSION.SDK_INT < 24 || TextUtils.isEmpty(inputMethodSubtype.getLanguageTag())) ? inputMethodSubtype.getLocale() : inputMethodSubtype.getLanguageTag());
+                        if (!i2.isEmpty() && qgc.G0(i2, null, null) != null) {
+                            hashSet.add(i2);
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+        if (hashSet.isEmpty()) {
+            String language = Locale.getDefault().getLanguage();
+            hashSet.add(TextUtils.isEmpty(language) ? "en" : language.toLowerCase());
+        }
+        hashSet.remove(yv7.l(i));
+        return hashSet;
+    }
+
+    public static ArrayList d(int i) {
+        pk7 u1 = pk7.u1(i);
+        k5 a = k5.a(i);
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList(u1.y);
+        ArrayList T0 = u1.T0();
+        int size = T0.size();
+        int i2 = 0;
+        while (i2 < size) {
+            int i3 = i2 + 1;
+            vj7 vj7Var = (vj7) T0.get(i2);
+            if (i(vj7Var)) {
+                int size2 = arrayList2.size();
+                int i4 = 0;
+                while (true) {
+                    if (i4 < size2) {
+                        int i5 = i4 + 1;
+                        TLRPC.Dialog dialog = (TLRPC.Dialog) arrayList2.get(i4);
+                        if (dialog != null) {
+                            long j2 = dialog.id;
+                            if (j2 < 0 && bf2.V(u1.M0(Long.valueOf(-j2))) && vj7Var.b(a, dialog.id, dialog, true)) {
+                                arrayList.add(vj7Var);
+                                break;
+                            }
+                        }
+                        i4 = i5;
+                    }
+                }
+            }
+            i2 = i3;
+        }
+        return arrayList;
+    }
+
+    public static kv7 e(int i) {
+        kv7[] kv7VarArr = j;
+        if (kv7VarArr[i] == null) {
+            kv7 kv7Var = new kv7();
+            kv7VarArr[i] = kv7Var;
+            String string = pk7.u1(i).a4.getString("news_settings_cache", null);
+            if (string != null) {
+                try {
+                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
+                    kv7Var.a = serializedData.readBool(false);
+                    int readInt32 = serializedData.readInt32(false);
+                    for (int i2 = 0; i2 < readInt32; i2++) {
+                        kv7Var.b.add(Integer.valueOf(serializedData.readInt32(false)));
+                    }
+                    kv7Var.c = serializedData.readBool(false);
+                    kv7Var.d = serializedData.readBool(false);
+                    String readString = serializedData.readString(false);
+                    kv7Var.e = readString.isEmpty() ? null : readString;
+                    if (serializedData.readBool(false)) {
+                        kv7Var.f = new HashSet();
+                        int readInt322 = serializedData.readInt32(false);
+                        for (int i3 = 0; i3 < readInt322; i3++) {
+                            kv7Var.f.add(serializedData.readString(false));
+                        }
+                    }
+                    serializedData.cleanup();
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                }
+            }
+        }
+        return kv7VarArr[i];
+    }
+
+    public static TL_feed.TL_interestCategories f(int i) {
+        kv7 e = e(i);
+        if (!e.i) {
+            e.i = true;
+            String string = pk7.u1(i).a4.getString("news_interests_cache", null);
+            if (string != null) {
+                try {
+                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
+                    TL_feed.InterestCategories TLdeserialize = TL_feed.InterestCategories.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                    if (TLdeserialize instanceof TL_feed.TL_interestCategories) {
+                        e.h = (TL_feed.TL_interestCategories) TLdeserialize;
+                    }
+                    serializedData.cleanup();
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                }
+            }
+        }
+        return e.h;
+    }
+
+    public static HashSet g(int i) {
+        HashSet hashSet = e(i).f;
+        if (hashSet == null) {
+            return null;
+        }
+        return new HashSet(hashSet);
+    }
+
+    public static boolean h(int i, long j2) {
+        TLRPC.Dialog dialog;
+        pk7 u1 = pk7.u1(i);
+        TLRPC.Chat M0 = u1.M0(Long.valueOf(-j2));
+        if (M0 != null && !M0.in_news && (dialog = (TLRPC.Dialog) u1.T.f(j2)) != null) {
+            if (dialog.folder_id != 1 || e(i).a) {
+                HashSet hashSet = e(i).b;
+                if (!hashSet.isEmpty()) {
+                    k5 a = k5.a(i);
+                    ArrayList T0 = u1.T0();
+                    int size = T0.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        int i3 = i2 + 1;
+                        vj7 vj7Var = (vj7) T0.get(i2);
+                        if (vj7Var != null && hashSet.contains(Integer.valueOf(vj7Var.a))) {
+                            long j3 = j2;
+                            if (!vj7Var.b(a, j3, dialog, true)) {
+                                j2 = j3;
+                            }
+                        }
+                        i2 = i3;
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean i(vj7 vj7Var) {
+        if (vj7Var == null || vj7Var.d() || vj7Var.p) {
+            return false;
+        }
+        return (vj7Var.g & (pk7.x5 | 96)) == 0;
+    }
+
+    public static ArrayList j(List list) {
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList(list);
+        for (int i = 0; i < 9; i++) {
+            String str = k[i];
+            int i2 = 0;
+            while (true) {
+                if (i2 >= arrayList2.size()) {
+                    break;
+                }
+                TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) arrayList2.get(i2);
+                String str2 = interestCategory.title;
+                if (str2 != null && str2.trim().equalsIgnoreCase(str)) {
+                    arrayList.add(interestCategory);
+                    arrayList2.remove(i2);
+                    break;
+                }
+                i2++;
+            }
+        }
+        arrayList.addAll(arrayList2);
+        return arrayList;
+    }
+
+    public static void k(int i, cqc cqcVar) {
+        kv7 e = e(i);
+        TLMethod_feed_setForYouSettings tLMethod_feed_setForYouSettings = new TLMethod_feed_setForYouSettings();
+        if (e.d) {
+            tLMethod_feed_setForYouSettings.translate_to_lang = yv7.l(i);
+        }
+        tLMethod_feed_setForYouSettings.do_not_translate_langs = e.f == null ? new ArrayList<>() : new ArrayList<>(e.f);
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_feed_setForYouSettings, new iv7(i, cqcVar, (byte) 1));
+    }
+
+    public static void l(int i, cqc cqcVar) {
+        kv7 e = e(i);
+        TLMethod_feed_getFeed tLMethod_feed_getFeed = new TLMethod_feed_getFeed();
+        tLMethod_feed_getFeed.filter_id = 0;
+        tLMethod_feed_getFeed.limit = 1;
+        TL_feed.FeedSourcesSettings feedSourcesSettings = new TL_feed.FeedSourcesSettings();
+        tLMethod_feed_getFeed.settings = feedSourcesSettings;
+        feedSourcesSettings.exclude_archive = !e.a;
+        feedSourcesSettings.filter_ids = new ArrayList<>(e.b);
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_feed_getFeed, new iv7(i, cqcVar, (byte) 0));
+    }
+
+    public static void m(int i, long j2, cqc cqcVar, boolean z) {
+        TLRPC.Chat Q;
+        if (z) {
+            ArrayList arrayList = e(i).g;
+            arrayList.remove(Long.valueOf(j2));
+            arrayList.add(0, Long.valueOf(j2));
+        } else {
+            e(i).g.remove(Long.valueOf(j2));
+        }
+        pk7 u1 = pk7.u1(i);
+        if (u1.M0(Long.valueOf(j2)) == null && (Q = en7.a0(i).Q(j2)) != null) {
+            u1.d4(Q, true);
+        }
+        TLRPC.InputChannel h1 = u1.h1(j2);
+        if (h1 instanceof TLRPC.TL_inputChannelEmpty) {
+            cqcVar.a(null);
             return;
         }
-        file.createNewFile();
+        TLMethod_feed_setChannelHidden tLMethod_feed_setChannelHidden = new TLMethod_feed_setChannelHidden();
+        tLMethod_feed_setChannelHidden.channel = h1;
+        tLMethod_feed_setChannelHidden.hidden = z;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_feed_setChannelHidden, new i86(i, j2, cqcVar, z));
     }
 
-    @Override // c36
-    public final Object a(oc3 oc3Var) {
-        if (this.i.b == ewe.c) {
-            return lge.c(this.a, new gv7(this, null, (byte) 1), oc3Var);
+    public static void n(int i, HashSet hashSet, HashSet hashSet2) {
+        if (!pk7.u1(i).a4.getBoolean("news_src_folders_answered", false)) {
+            pk7.u1(i).a4.edit().putBoolean("news_src_folders_answered", true).apply();
         }
-        return new Integer(iwa.b.nativeIncrementAndGetCounterValue(((iwa) this.i.getValue()).a));
-    }
-
-    @Override // c36
-    public final Object b(v03 v03Var) {
-        if (this.i.b == ewe.c) {
-            return lge.c(this.a, new gv7(this, null, (byte) 0), v03Var);
+        HashSet hashSet3 = new HashSet(hashSet2);
+        if (hashSet3.containsAll(hashSet)) {
+            hashSet3.clear();
         }
-        return new Integer(iwa.b.nativeGetCounterValue(((iwa) this.i.getValue()).a));
+        kv7 e = e(i);
+        e.b.clear();
+        e.b.addAll(hashSet3);
+        e.q(i);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x0078, code lost:
-    
-        if (r10.d(r0) != r6) goto L26;
-     */
-    /* JADX WARN: Finally extract failed */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x00b4 A[Catch: all -> 0x00d8, TRY_ENTER, TRY_LEAVE, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00d4 A[Catch: all -> 0x00d8, TRY_ENTER, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00ae  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
-    /* JADX WARN: Type inference failed for: r8v21, types: [jw7] */
-    /* JADX WARN: Type inference failed for: r9v0, types: [java.io.Closeable, java.lang.Object, xz4] */
-    @Override // c36
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(xz4 xz4Var, v03 v03Var) {
-        iv7 iv7Var;
-        Object obj;
-        int i;
-        r13 r13Var;
-        lw7 lw7Var;
-        xz4 xz4Var2;
-        Throwable th;
-        Object d;
-        jw7 jw7Var;
-        xz4 xz4Var3;
-        Closeable closeable;
-        FileLock fileLock;
-        FileLock fileLock2;
-        Object invoke;
-        jw7 jw7Var2;
-        try {
-            try {
-                try {
-                    if (v03Var instanceof iv7) {
-                        iv7Var = (iv7) v03Var;
-                        int i2 = iv7Var.f;
-                        if ((i2 & TLObject.FLAG_31) != 0) {
-                            iv7Var.f = i2 - TLObject.FLAG_31;
-                            obj = iv7Var.d;
-                            i = iv7Var.f;
-                            r13Var = r13.a;
-                            if (i != 0) {
-                                wjf.b(obj);
-                                iv7Var.a = this;
-                                iv7Var.b = xz4Var;
-                                lw7Var = this.g;
-                                iv7Var.c = lw7Var;
-                                iv7Var.f = 1;
-                                xz4Var2 = xz4Var;
-                            } else {
-                                if (i != 1) {
-                                    if (i != 2) {
-                                        if (i != 3) {
-                                            wzb.b("call to 'resume' before 'invoke' with coroutine");
-                                            return null;
-                                        }
-                                        fileLock = (FileLock) iv7Var.c;
-                                        closeable = (Closeable) iv7Var.b;
-                                        jw7Var2 = (jw7) iv7Var.a;
-                                        try {
-                                            wjf.b(obj);
-                                            if (fileLock != null) {
-                                                fileLock.release();
-                                            }
-                                            try {
-                                                iie.a(closeable, null);
-                                                ((lw7) jw7Var2).f(null);
-                                                return obj;
-                                            } catch (Throwable th2) {
-                                                th = th2;
-                                                obj = jw7Var2;
-                                                ((lw7) obj).f(null);
-                                                throw th;
-                                            }
-                                        } catch (Throwable th3) {
-                                            th = th3;
-                                            if (fileLock != null) {
-                                            }
-                                            throw th;
-                                        }
-                                    }
-                                    closeable = (Closeable) iv7Var.c;
-                                    jw7Var = (jw7) iv7Var.b;
-                                    xz4Var3 = (xz4) iv7Var.a;
-                                    try {
-                                        wjf.b(obj);
-                                        fileLock2 = (FileLock) obj;
-                                        try {
-                                            iv7Var.a = jw7Var;
-                                            iv7Var.b = closeable;
-                                            iv7Var.c = fileLock2;
-                                            iv7Var.f = 3;
-                                            invoke = xz4Var3.invoke(iv7Var);
-                                            if (invoke != r13Var) {
-                                                jw7Var2 = jw7Var;
-                                                fileLock = fileLock2;
-                                                obj = invoke;
-                                                if (fileLock != null) {
-                                                }
-                                                iie.a(closeable, null);
-                                                ((lw7) jw7Var2).f(null);
-                                                return obj;
-                                            }
-                                            return r13Var;
-                                        } catch (Throwable th4) {
-                                            fileLock = fileLock2;
-                                            th = th4;
-                                            if (fileLock != null) {
-                                                fileLock.release();
-                                            }
-                                            throw th;
-                                        }
-                                    } catch (Throwable th5) {
-                                        th = th5;
-                                        fileLock = null;
-                                        if (fileLock != null) {
-                                        }
-                                        throw th;
-                                    }
-                                }
-                                ?? r8 = (jw7) iv7Var.c;
-                                xz4 xz4Var4 = (xz4) iv7Var.b;
-                                kv7 kv7Var = (kv7) iv7Var.a;
-                                wjf.b(obj);
-                                lw7Var = r8;
-                                this = kv7Var;
-                                xz4Var2 = xz4Var4;
-                            }
-                            FileOutputStream fileOutputStream = new FileOutputStream((File) this.h.getValue());
-                            bt7 bt7Var = j;
-                            iv7Var.a = xz4Var2;
-                            iv7Var.b = lw7Var;
-                            iv7Var.c = fileOutputStream;
-                            iv7Var.f = 2;
-                            d = bt7Var.d(fileOutputStream, iv7Var);
-                            if (d != r13Var) {
-                                lw7 lw7Var2 = lw7Var;
-                                obj = d;
-                                jw7Var = lw7Var2;
-                                xz4Var3 = xz4Var2;
-                                closeable = fileOutputStream;
-                                fileLock2 = (FileLock) obj;
-                                iv7Var.a = jw7Var;
-                                iv7Var.b = closeable;
-                                iv7Var.c = fileLock2;
-                                iv7Var.f = 3;
-                                invoke = xz4Var3.invoke(iv7Var);
-                                if (invoke != r13Var) {
-                                }
-                            }
-                            return r13Var;
-                        }
-                    }
-                    bt7 bt7Var2 = j;
-                    iv7Var.a = xz4Var2;
-                    iv7Var.b = lw7Var;
-                    iv7Var.c = fileOutputStream;
-                    iv7Var.f = 2;
-                    d = bt7Var2.d(fileOutputStream, iv7Var);
-                    if (d != r13Var) {
-                    }
-                    return r13Var;
-                } catch (Throwable th6) {
-                    th = th6;
-                    fileLock = null;
-                    if (fileLock != null) {
-                    }
-                    throw th;
-                }
-                if (i != 0) {
-                }
-                FileOutputStream fileOutputStream2 = new FileOutputStream((File) this.h.getValue());
-            } catch (Throwable th7) {
-                th = th7;
-            }
-        } catch (Throwable th8) {
-            obj = iv7Var;
-            try {
-                throw th8;
-            } catch (Throwable th9) {
-                iie.a(xz4Var, th8);
-                throw th9;
+    public static void o(int i, HashSet hashSet) {
+        kv7 e = e(i);
+        e.f = new HashSet(hashSet);
+        e.q(i);
+    }
+
+    public static TL_feed.FeedSettings p(TL_feed.FeedMessages feedMessages) {
+        if (feedMessages instanceof TL_feed.TL_feedMessages) {
+            return ((TL_feed.TL_feedMessages) feedMessages).settings;
+        }
+        if (feedMessages instanceof TL_feed.TL_feedMessagesNotModified) {
+            return ((TL_feed.TL_feedMessagesNotModified) feedMessages).settings;
+        }
+        return null;
+    }
+
+    public final void q(int i) {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeBool(this.a);
+        HashSet hashSet = this.b;
+        serializedData.writeInt32(hashSet.size());
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            serializedData.writeInt32(((Integer) it.next()).intValue());
+        }
+        serializedData.writeBool(this.c);
+        serializedData.writeBool(this.d);
+        String str = this.e;
+        if (str == null) {
+            str = "";
+        }
+        serializedData.writeString(str);
+        serializedData.writeBool(this.f != null);
+        HashSet hashSet2 = this.f;
+        if (hashSet2 != null) {
+            serializedData.writeInt32(hashSet2.size());
+            Iterator it2 = this.f.iterator();
+            while (it2.hasNext()) {
+                serializedData.writeString((String) it2.next());
             }
         }
-        iv7Var = new iv7(this, v03Var);
-        obj = iv7Var.d;
-        i = iv7Var.f;
-        r13Var = r13.a;
+        pk7.u1(i).a4.edit().putString("news_settings_cache", Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
+        serializedData.cleanup();
     }
 
-    @Override // c36
-    public final du4 d() {
-        return this.c;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00d4 A[Catch: all -> 0x00f0, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00dc  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0103  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00ec A[Catch: all -> 0x00f0, TRY_ENTER, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x006b  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0027  */
-    /* JADX WARN: Type inference failed for: r18v0, types: [l05] */
-    /* JADX WARN: Type inference failed for: r1v13 */
-    /* JADX WARN: Type inference failed for: r1v17 */
-    /* JADX WARN: Type inference failed for: r1v18, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r1v2 */
-    /* JADX WARN: Type inference failed for: r1v20 */
-    /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4 */
-    /* JADX WARN: Type inference failed for: r1v5 */
-    /* JADX WARN: Type inference failed for: r3v11 */
-    /* JADX WARN: Type inference failed for: r3v12 */
-    /* JADX WARN: Type inference failed for: r3v13 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [java.lang.Object, jv7] */
-    /* JADX WARN: Type inference failed for: r3v3 */
-    /* JADX WARN: Type inference failed for: r3v6 */
-    /* JADX WARN: Type inference failed for: r3v7, types: [lw7] */
-    /* JADX WARN: Type inference failed for: r4v0, types: [int, java.io.Closeable] */
-    @Override // c36
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(l05 l05Var, v03 v03Var) {
-        ?? r3;
-        ?? r4;
-        ?? r1;
-        lw7 lw7Var;
-        FileLock fileLock;
-        FileLock fileLock2;
-        FileInputStream fileInputStream;
-        boolean z;
-        try {
-            if (v03Var instanceof jv7) {
-                jv7 jv7Var = (jv7) v03Var;
-                int i = jv7Var.h;
-                if ((i & TLObject.FLAG_31) != 0) {
-                    jv7Var.h = i - TLObject.FLAG_31;
-                    r3 = jv7Var;
-                    Object obj = r3.e;
-                    r4 = r3.h;
-                    if (r4 == 0) {
-                        if (r4 == 1) {
-                            r1 = r3.d;
-                            lw7Var = r3.a;
-                            try {
-                                wjf.b(obj);
-                                z = r1;
-                                if (z) {
-                                    lw7Var.f(null);
-                                }
-                                return obj;
-                            } catch (Throwable th) {
-                                th = th;
-                                if (r1 != 0) {
-                                }
-                                throw th;
-                            }
-                        }
-                        if (r4 != 2) {
-                            wzb.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        boolean z2 = r3.d;
-                        fileLock2 = r3.c;
-                        fileInputStream = r3.b;
-                        lw7 lw7Var2 = r3.a;
-                        try {
-                            wjf.b(obj);
-                            r1 = z2;
-                            r3 = lw7Var2;
-                            if (fileLock2 != null) {
-                                fileLock2.release();
-                            }
-                            try {
-                                iie.a(fileInputStream, null);
-                                if (r1 != 0) {
-                                    r3.f(null);
-                                }
-                                return obj;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                lw7Var = r3;
-                                if (r1 != 0) {
-                                    lw7Var.f(null);
-                                }
-                                throw th;
-                            }
-                        } catch (Throwable th3) {
-                            th = th3;
-                            if (fileLock2 != null) {
-                            }
-                            throw th;
-                        }
-                    }
-                    wjf.b(obj);
-                    lw7 lw7Var3 = this.g;
-                    boolean e = lw7Var3.e();
-                    r13 r13Var = r13.a;
-                    try {
-                        if (e) {
-                            FileInputStream fileInputStream2 = new FileInputStream((File) this.h.getValue());
-                            try {
-                                try {
-                                    fileLock = fileInputStream2.getChannel().tryLock(0L, Long.MAX_VALUE, true);
-                                } catch (Throwable th4) {
-                                    th = th4;
-                                    fileLock2 = null;
-                                    if (fileLock2 != null) {
-                                    }
-                                    throw th;
-                                }
-                            } catch (IOException e2) {
-                                String message = e2.getMessage();
-                                if (message != null) {
-                                    String str = this.f;
-                                    str.getClass();
-                                    if (message.startsWith(str)) {
-                                        fileLock = null;
-                                    }
-                                }
-                                String message2 = e2.getMessage();
-                                if (message2 == null || !message2.startsWith("Resource deadlock would occur")) {
-                                    throw e2;
-                                }
-                                fileLock = null;
-                            }
-                            try {
-                                Boolean valueOf = Boolean.valueOf(fileLock != null);
-                                r3.a = lw7Var3;
-                                r3.b = fileInputStream2;
-                                r3.c = fileLock;
-                                r3.d = e;
-                                r3.h = 2;
-                                obj = l05Var.invoke(valueOf, r3);
-                                if (obj != r13Var) {
-                                    fileLock2 = fileLock;
-                                    r3 = lw7Var3;
-                                    r1 = e;
-                                    fileInputStream = fileInputStream2;
-                                    if (fileLock2 != null) {
-                                    }
-                                    iie.a(fileInputStream, null);
-                                    if (r1 != 0) {
-                                    }
-                                    return obj;
-                                }
-                            } catch (Throwable th5) {
-                                th = th5;
-                                fileLock2 = fileLock;
-                                if (fileLock2 != null) {
-                                    fileLock2.release();
-                                }
-                                throw th;
-                            }
-                        } else {
-                            Boolean bool = Boolean.FALSE;
-                            r3.a = lw7Var3;
-                            r3.d = e;
-                            r3.h = 1;
-                            obj = l05Var.invoke(bool, r3);
-                            if (obj != r13Var) {
-                                lw7Var = lw7Var3;
-                                z = e;
-                                if (z) {
-                                }
-                                return obj;
-                            }
-                        }
-                        return r13Var;
-                    } catch (Throwable th6) {
-                        th = th6;
-                        lw7Var = lw7Var3;
-                        r1 = e;
-                        if (r1 != 0) {
-                        }
-                        throw th;
-                    }
-                }
-            }
-            if (r4 == 0) {
-            }
-        } catch (Throwable th7) {
-            try {
-                throw th7;
-            } catch (Throwable th8) {
-                try {
-                    iie.a(r4, th7);
-                    throw th8;
-                } catch (Throwable th9) {
-                    th = th9;
-                    r1 = this;
-                    lw7Var = r3;
-                    if (r1 != 0) {
-                    }
-                    throw th;
-                }
-            }
-        }
-        r3 = new jv7(this, v03Var);
-        Object obj2 = r3.e;
-        r4 = r3.h;
+    public final void r(int i) {
+        SerializedData serializedData = new SerializedData();
+        this.h.serializeToStream(serializedData);
+        pk7.u1(i).a4.edit().putString("news_interests_cache", Base64.encodeToString(serializedData.toByteArray(), 2)).apply();
+        serializedData.cleanup();
     }
 }

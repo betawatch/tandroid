@@ -5,17 +5,17 @@ import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.model.IInputCallback;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class InputCallbackDelegateImpl implements k16 {
+public class InputCallbackDelegateImpl implements zw5 {
     private final IInputCallback mCallback;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+    /* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
     static class OnInputCallbackStub extends IInputCallback.Stub {
-        private final j16 mCallback;
+        private final yw5 mCallback;
 
-        public OnInputCallbackStub(j16 j16Var) {
+        public OnInputCallbackStub(yw5 yw5Var) {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -39,32 +39,32 @@ public class InputCallbackDelegateImpl implements k16 {
         }
     }
 
-    private InputCallbackDelegateImpl(j16 j16Var) {
-        this.mCallback = new OnInputCallbackStub(j16Var);
+    private InputCallbackDelegateImpl(yw5 yw5Var) {
+        this.mCallback = new OnInputCallbackStub(yw5Var);
     }
 
-    public static k16 create(j16 j16Var) {
-        Objects.requireNonNull(j16Var);
+    public static zw5 create(yw5 yw5Var) {
+        Objects.requireNonNull(yw5Var);
         throw new ClassCastException();
     }
 
-    public void sendInputSubmitted(String str, x68 x68Var) {
+    public void sendInputSubmitted(String str, a28 a28Var) {
         try {
             IInputCallback iInputCallback = this.mCallback;
             Objects.requireNonNull(iInputCallback);
             iInputCallback.onInputSubmitted(str, androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            nhc.n(e);
+            cub.c(e);
         }
     }
 
-    public void sendInputTextChanged(String str, x68 x68Var) {
+    public void sendInputTextChanged(String str, a28 a28Var) {
         try {
             IInputCallback iInputCallback = this.mCallback;
             Objects.requireNonNull(iInputCallback);
             iInputCallback.onInputTextChanged(str, androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            nhc.n(e);
+            cub.c(e);
         }
     }
 

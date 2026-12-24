@@ -1,14 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class x6b {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
+public final /* synthetic */ class x6b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a7b b;
+
+    public /* synthetic */ x6b(a7b a7bVar, byte b) {
+        this.a = b;
+        this.b = a7bVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        a7b a7bVar = this.b;
+        switch (b) {
+            case 0:
+                a7bVar.invalidate();
+                bm.g3(new x6b(a7bVar, (byte) 1));
+                break;
+            default:
+                z6b z6bVar = a7bVar.e;
+                if (z6bVar != null) {
+                    a7bVar.getVisibilityFactor();
+                    ProfileActivity profileActivity = ((oz8) z6bVar).b;
+                    RectF rectF = ProfileActivity.g7;
+                    profileActivity.r.setTranslationX(profileActivity.m2(profileActivity.I6, profileActivity.K6));
+                    profileActivity.r.setTranslationY(profileActivity.n2(profileActivity.L6));
+                    break;
+                }
+                break;
+        }
+    }
 }

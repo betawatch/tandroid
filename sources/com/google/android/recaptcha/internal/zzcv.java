@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-final class zzcv extends w03 {
+final class zzcv extends oz2 {
     Object zza;
     Object zzb;
     long zzc;
@@ -15,12 +15,12 @@ final class zzcv extends w03 {
     int zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzcv(zzcx zzcxVar, v03 v03Var) {
-        super(v03Var);
+    public zzcv(zzcx zzcxVar, nz2 nz2Var) {
+        super(nz2Var);
         this.zzg = zzcxVar;
     }
 
-    @Override // jh0
+    @Override // yg0
     public final Object invokeSuspend(Object obj) {
         this.zzf = obj;
         this.zzh |= TLObject.FLAG_31;

@@ -1,27 +1,42 @@
 // default package
 
-import java.io.FileOutputStream;
-import org.telegram.tgnet.TLObject;
+import android.app.Activity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class fv7 extends w03 {
-    public FileOutputStream a;
-    public long b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ bt7 d;
-    public int e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fv7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hv7 b;
+    public final /* synthetic */ long c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fv7(bt7 bt7Var, v03 v03Var) {
-        super(v03Var);
-        this.d = bt7Var;
+    public /* synthetic */ fv7(hv7 hv7Var, long j, byte b) {
+        this.a = b;
+        this.b = hv7Var;
+        this.c = j;
     }
 
-    @Override // jh0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.d(null, this);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        hv7 hv7Var = this.b;
+        switch (b) {
+            case 0:
+                hv7Var.a.presentFragment(zv1.fa(j));
+                break;
+            case 1:
+                hv7Var.a.presentFragment(ProfileActivity.d3(j));
+                break;
+            default:
+                su7 su7Var = hv7Var.a;
+                Activity parentActivity = su7Var.getParentActivity();
+                int i = p0c.oj;
+                k0c k0cVar = hv7Var.b;
+                b41 v = j41.v(parentActivity, su7Var, null, 1, this.c, 1, p0c.u0(i, k0cVar), p0c.u0(p0c.qj, k0cVar), 5000, true, null);
+                v.k = true;
+                v.k(true);
+                break;
+        }
     }
 }

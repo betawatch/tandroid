@@ -1,30 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class rx0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ty0 b;
+public final class rx0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ww0 c;
+    public final /* synthetic */ by0 d;
 
-    public /* synthetic */ rx0(ty0 ty0Var, byte b) {
-        this.a = b;
-        this.b = ty0Var;
+    public rx0(by0 by0Var, int i, int i2, ww0 ww0Var) {
+        this.d = by0Var;
+        this.a = i;
+        this.b = i2;
+        this.c = ww0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        ty0 ty0Var = this.b;
-        switch (b) {
-            case 0:
-                ty0Var.V0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ty0Var.h();
-                break;
-            default:
-                ty0Var.I.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int f = fp2.f(1.0f, this.a, this.b);
+        by0 by0Var = this.d;
+        by0Var.S = f;
+        by0Var.i();
+        ay0 ay0Var = by0Var.f;
+        ay0Var.invalidate();
+        yx0 yx0Var = by0Var.Y;
+        yx0Var.setBackgroundColor(by0Var.S);
+        ww0 ww0Var = this.c;
+        ww0Var.b(yx0Var, 1.0f);
+        by0Var.a = ww0Var.a(p0c.rj);
+        ay0Var.invalidate();
     }
 }

@@ -1,54 +1,134 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class hz2 extends LinearLayout {
-    public final xf0 a;
+public final class hz2 implements Runnable {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ jz2 b;
 
-    public hz2(Context context) {
-        super(context);
-        setOrientation(1);
-        xf0 xf0Var = new xf0(context);
-        this.a = xf0Var;
-        xf0Var.setImageDrawable(new ym6(xf0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", cm.M(110.0f), cm.M(110.0f)));
-        if (!cm.R1()) {
-            addView(xf0Var, zdf.r(v18.u1, v18.u1, 49));
-        }
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
-        m7c.X(textView, j6c.A6, null);
-        textView.setGravity(1);
-        textView.setText(on6.M0(2131747829, null));
-        textView.setTypeface(cm.o());
-        addView(textView, zdf.t(-2, -2, 49, 0, 15, 0, 7));
-        TextView textView2 = new TextView(context);
-        textView2.setTextSize(1, 14.0f);
-        m7c.X(textView2, j6c.W6, null);
-        textView2.setGravity(1);
-        textView2.setText(on6.M0(2131747828, null));
-        textView2.setMaxWidth(cm.M(260.0f));
-        textView2.setLineSpacing(cm.M(2.0f), 1.0f);
-        addView(textView2, zdf.t(-2, -2, 49, 0, 0, 0, 19));
-        f71 f71Var = new f71(null, context, true);
-        f71Var.setUseWrapContent(true);
-        f71Var.f();
-        f71Var.setPadding(cm.M(28.0f), 0, cm.M(28.0f), 0);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
-        spannableStringBuilder.setSpan(new mq2(R.drawable.filled_new_contact_24, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) on6.M0(2131747958, null));
-        f71Var.i(spannableStringBuilder, false, true);
-        addView(f71Var, zdf.r(-2, 44, 49));
+    public hz2(jz2 jz2Var, boolean z) {
+        this.b = jz2Var;
+        this.a = z;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.setImageDrawable(new bi9(R.raw.utyan_empty, cm.M(110.0f), cm.M(110.0f)));
+    /* JADX WARN: Removed duplicated region for block: B:14:0x00fa  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        File file;
+        File file2;
+        String str;
+        String t;
+        File L;
+        TLRPC.Document document;
+        jz2 jz2Var = this.b;
+        int i = jz2Var.d;
+        byte b = jz2Var.Q;
+        String str2 = null;
+        if (b == 5 || b == 3) {
+            TLRPC.Document document2 = jz2Var.M;
+            if (document2 != null) {
+                str2 = uf4.t(null, document2);
+                uf4.I(i);
+                file = uf4.L(jz2Var.M);
+            } else {
+                if (jz2Var.K.content instanceof TLRPC.TL_webDocument) {
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(Utilities.a(jz2Var.K.content.url));
+                    sb.append(".");
+                    sb.append(fu5.x(jz2Var.K.content.url, jz2Var.Q == 5 ? "mp3" : "ogg"));
+                    str2 = sb.toString();
+                    file = new File(uf4.B(4), str2);
+                }
+                str = null;
+                file2 = null;
+            }
+            file2 = file;
+            str = str2;
+        } else {
+            if (jz2Var.R) {
+                TLRPC.BotInlineResult botInlineResult = jz2Var.K;
+                if (botInlineResult != null) {
+                    TLRPC.Document document3 = botInlineResult.document;
+                    if (document3 instanceof TLRPC.TL_document) {
+                        t = uf4.t(null, document3);
+                        uf4.I(i);
+                        L = uf4.L(jz2Var.K.document);
+                    } else {
+                        TLRPC.Photo photo = botInlineResult.photo;
+                        if (photo instanceof TLRPC.TL_photo) {
+                            TLRPC.PhotoSize y = uf4.y(photo.sizes, bm.b1(false), true, null, false);
+                            jz2Var.P = y;
+                            t = uf4.t(null, y);
+                            uf4.I(i);
+                            L = uf4.L(jz2Var.P);
+                        } else if (botInlineResult.content instanceof TLRPC.TL_webDocument) {
+                            StringBuilder sb2 = new StringBuilder();
+                            sb2.append(Utilities.a(jz2Var.K.content.url));
+                            sb2.append(".");
+                            TLRPC.WebDocument webDocument = jz2Var.K.content;
+                            sb2.append(fu5.x(webDocument.url, uf4.J(webDocument.mime_type)));
+                            t = sb2.toString();
+                            L = new File(uf4.B(4), t);
+                            if (jz2Var.Q == 2) {
+                                TLRPC.WebDocument webDocument2 = jz2Var.K.thumb;
+                                if ((webDocument2 instanceof TLRPC.TL_webDocument) && "video/mp4".equals(webDocument2.mime_type)) {
+                                    t = null;
+                                }
+                            }
+                        } else {
+                            if (botInlineResult.thumb instanceof TLRPC.TL_webDocument) {
+                                StringBuilder sb3 = new StringBuilder();
+                                sb3.append(Utilities.a(jz2Var.K.thumb.url));
+                                sb3.append(".");
+                                TLRPC.WebDocument webDocument3 = jz2Var.K.thumb;
+                                sb3.append(fu5.x(webDocument3.url, uf4.J(webDocument3.mime_type)));
+                                t = sb3.toString();
+                                L = new File(uf4.B(4), t);
+                            }
+                            L = null;
+                            t = null;
+                        }
+                    }
+                    document = jz2Var.M;
+                    if (document == null && jz2Var.Q == 2 && fc7.N0(document) != null) {
+                        file2 = L;
+                        str = str2;
+                    } else {
+                        file2 = L;
+                        str = t;
+                    }
+                } else {
+                    TLRPC.Document document4 = jz2Var.M;
+                    if (document4 != null) {
+                        t = uf4.t(null, document4);
+                        uf4.I(i);
+                        L = uf4.L(jz2Var.M);
+                        document = jz2Var.M;
+                        if (document == null) {
+                        }
+                        file2 = L;
+                        str = t;
+                    }
+                    L = null;
+                    t = null;
+                    document = jz2Var.M;
+                    if (document == null) {
+                    }
+                    file2 = L;
+                    str = t;
+                }
+            }
+            str = null;
+            file2 = null;
+        }
+        bm.g3(new mb1(this, str, file2, !TextUtils.isEmpty(str) && file2.exists(), this.a));
     }
 }

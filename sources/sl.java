@@ -1,35 +1,43 @@
 // default package
 
-import android.view.animation.Interpolator;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class sl implements Interpolator {
-    public final /* synthetic */ double a;
-    public final /* synthetic */ double b;
-    public final /* synthetic */ double c;
-    public final /* synthetic */ double d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class sl extends ClickableSpan {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ k0c c;
+    public final /* synthetic */ Runnable d;
 
-    public sl(double d, double d2, double d3, double d4) {
-        this.a = d;
-        this.b = d2;
-        this.c = d3;
-        this.d = d4;
+    public sl(int i, int i2, k0c k0cVar, Runnable runnable) {
+        this.a = i;
+        this.b = i2;
+        this.c = k0cVar;
+        this.d = runnable;
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        double exp;
-        double d = this.a;
-        double d2 = this.d;
-        double d3 = this.b;
-        if (d < 1.0d) {
-            double exp2 = Math.exp((-f) * d * d3);
-            double d4 = this.c * f;
-            exp = ((Math.sin(d4) * d2) + (Math.cos(d4) * 1.0d)) * exp2;
-        } else {
-            exp = Math.exp((-f) * d3) * ((d2 * f) + 1.0d);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        Runnable runnable = this.d;
+        if (runnable != null) {
+            runnable.run();
         }
-        return (float) (1.0d - exp);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.a;
+        textPaint.setUnderlineText(i == 4);
+        int i2 = this.b;
+        if (i2 >= 0) {
+            textPaint.setColor(p0c.u0(i2, this.c));
+        }
+        if (i == 2) {
+            textPaint.setTypeface(bm.o());
+        }
     }
 }

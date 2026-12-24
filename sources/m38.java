@@ -1,350 +1,221 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class m38 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t38 b;
-    public final /* synthetic */ LongSparseIntArray c;
-    public final /* synthetic */ ArrayList d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class m38 {
+    public final byte a;
+    public final int b;
+    public final boolean c;
+    public final int d;
+    public final long e;
+    public final long f;
+    public final long g;
+    public final long h;
+    public long i;
+    public final int j;
+    public boolean k;
+    public final String l;
+    public final int m;
 
-    public /* synthetic */ m38(t38 t38Var, LongSparseIntArray longSparseIntArray, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = t38Var;
-        this.c = longSparseIntArray;
-        this.d = arrayList;
+    /* JADX WARN: Multi-variable type inference failed */
+    public m38(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = i3;
+        this.e = j;
+        this.f = j2;
+        this.g = j3;
+        this.h = j4;
+        this.j = i4;
+        this.l = TextUtils.isEmpty(str) ? null : str;
+        this.m = i5;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:103:0x01ff A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x0217  */
-    /* JADX WARN: Removed duplicated region for block: B:112:0x021e  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x0228 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:120:0x024f  */
-    /* JADX WARN: Removed duplicated region for block: B:147:0x02ca  */
-    /* JADX WARN: Removed duplicated region for block: B:164:0x0238  */
-    /* JADX WARN: Removed duplicated region for block: B:169:0x0246  */
-    /* JADX WARN: Removed duplicated region for block: B:174:0x01f7  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x01df  */
-    @Override // java.lang.Runnable
+    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
+            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
+        }
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0090  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x008b  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
+    public static m38 c(TL_wallet.walletTransaction wallettransaction) {
         int i;
-        boolean z;
         long j;
-        boolean z2;
-        boolean v2;
-        ArrayList arrayList;
-        cu6 cu6Var;
-        ArrayList arrayList2;
-        ArrayList arrayList3;
-        cu6 cu6Var2;
-        ArrayList arrayList4;
-        Integer num;
-        Integer num2;
-        int i2;
-        long j2;
-        int i3;
+        TL_wallet.nftItem nftitem;
+        if (wallettransaction == null) {
+            return null;
+        }
+        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
+        if (!(walletTransactionPeer instanceof TL_wallet.walletTransactionPeerOnchainGift)) {
+            return null;
+        }
+        TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction = ((TL_wallet.walletTransactionPeerOnchainGift) walletTransactionPeer).action;
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionBuy) {
+            long j2 = wallettransaction.amount;
+            int i2 = (j2 > 0 || (j2 == 0 && !wallettransaction.incoming)) ? 1 : 0;
+            long abs = Math.abs(j2);
+            if (i2 != 0 && wallettransaction.amount > 0 && (nftitem = wallettransaction.nft) != null) {
+                TL_stars.StarGift starGift = nftitem.gift;
+                if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                    i = l38.h((TL_stars.TL_starGiftUnique) starGift);
+                    if (i > 0 || i >= 10000) {
+                        j = 0;
+                    } else {
+                        abs = new BigDecimal(wallettransaction.amount).multiply(BigDecimal.valueOf(10000L)).divide(BigDecimal.valueOf(10000 - i), 0, RoundingMode.HALF_UP).longValue();
+                        j = abs - wallettransaction.amount;
+                    }
+                    return new m38(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749433 : 2131749425);
+                }
+            }
+            i = -1;
+            if (i > 0) {
+            }
+            j = 0;
+            return new m38(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749433 : 2131749425);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionChangePrice) {
+            TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = (TL_wallet.walletOnchainGiftActionChangePrice) walletOnchainGiftAction;
+            boolean hasOldPrice = walletonchaingiftactionchangeprice.hasOldPrice();
+            long j3 = wallettransaction.amount;
+            if (!hasOldPrice) {
+                return new m38(3, R.drawable.wallet_transaction_out, false, -1, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
+            }
+            m38 m38Var = new m38(9, R.drawable.wallet_transaction_reprice, true, 0, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
+            m38Var.i = walletonchaingiftactionchangeprice.old_price;
+            return m38Var;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionDelist) {
+            return new m38(4, R.drawable.wallet_transaction_in, true, 1, wallettransaction.amount, 0L, 0L, 0L, 0, null, 0);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
+            TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = (TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction;
+            long j4 = wallettransaction.amount;
+            return new m38(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : walletonchaingiftactionoffercreate.amount), walletonchaingiftactionoffercreate.price, walletonchaingiftactionoffercreate.service_fee, 0L, walletonchaingiftactionoffercreate.expires_at, walletonchaingiftactionoffercreate.counterparty_address, 2131742490);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
+            TL_wallet.walletOnchainGiftActionOfferAccept walletonchaingiftactionofferaccept = (TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction;
+            boolean z = walletonchaingiftactionofferaccept.buyer;
+            long j5 = wallettransaction.amount;
+            if (z) {
+                return new m38(0, R.drawable.wallet_transaction_swap, true, 1, -(j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price + walletonchaingiftactionofferaccept.service_fee), walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749425);
+            }
+            return new m38(2, R.drawable.wallet_transaction_swap, true, 0, j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749433);
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
+            TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = (TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction;
+            m38 d = d(6, wallettransaction, walletonchaingiftactionoffercancel.refund_amount, walletonchaingiftactionoffercancel.price, walletonchaingiftactionoffercancel.fine, walletonchaingiftactionoffercancel.counterparty_address);
+            d.k = (walletonchaingiftactionoffercancel.flags & 4) != 0;
+            return d;
+        }
+        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
+            TL_wallet.walletOnchainGiftActionOfferDecline walletonchaingiftactionofferdecline = (TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction;
+            return d(7, wallettransaction, walletonchaingiftactionofferdecline.refund_amount, walletonchaingiftactionofferdecline.price, 0L, walletonchaingiftactionofferdecline.counterparty_address);
+        }
+        if (!(walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire)) {
+            return null;
+        }
+        TL_wallet.walletOnchainGiftActionOfferExpire walletonchaingiftactionofferexpire = (TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction;
+        return d(8, wallettransaction, walletonchaingiftactionofferexpire.refund_amount, walletonchaingiftactionofferexpire.price, 0L, walletonchaingiftactionofferexpire.counterparty_address);
+    }
+
+    public static m38 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
+        long j4 = wallettransaction.amount;
+        return new m38(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742490);
+    }
+
+    public static SpannableStringBuilder f(int i, long j) {
+        return fbb.c1(true, wi6.a0(null, null, i, "⭐️ " + c.u(j, false)), 0.7f, null);
+    }
+
+    public final CharSequence b() {
         byte b = this.a;
-        ArrayList arrayList5 = this.d;
-        LongSparseIntArray longSparseIntArray = this.c;
+        long j = this.e;
+        long j2 = this.f;
         switch (b) {
             case 0:
-                t38 t38Var = this.b;
-                cu6 cu6Var3 = t38Var.c;
-                ArrayList arrayList6 = t38Var.b;
-                cu6 cu6Var4 = t38Var.r;
-                ArrayList arrayList7 = t38Var.a;
-                cu6 cu6Var5 = t38Var.f;
-                int i4 = t38Var.M;
-                t38Var.getAccountInstance().d();
-                int i5 = 0;
-                while (i5 < longSparseIntArray.size()) {
-                    long keyAt = longSparseIntArray.keyAt(i5);
-                    Integer num3 = (Integer) cu6Var5.f(keyAt);
-                    int i6 = longSparseIntArray.get(keyAt);
-                    if (gl3.y(keyAt)) {
-                        TLRPC.Chat M0 = t38Var.getMessagesController().M0(Long.valueOf(-keyAt));
-                        int i7 = (M0 == null || M0.min || dg2.r0(M0) || dg2.Y(M0)) ? 0 : i6;
-                        if (M0 != null) {
-                            z = M0.forum;
-                            i = i7;
-                            if (z) {
-                                int o = t38Var.o(keyAt, 0L);
-                                if (o == -1) {
-                                    j = 0;
-                                    z2 = t38Var.x(keyAt, null, false, false);
-                                } else {
-                                    j = 0;
-                                    if (o == 2) {
-                                        z2 = false;
-                                    }
-                                }
-                                if (t38Var.O && !z2 && (num = (Integer) cu6Var4.f(keyAt)) != null && num.intValue() != 0) {
-                                    i = num.intValue();
-                                    z2 = true;
-                                }
-                                if (i == 0) {
-                                    t38Var.e.l(keyAt);
-                                }
-                                if (i < 0) {
-                                    if (num3 != null) {
-                                        i = num3.intValue() + i;
-                                    }
-                                    arrayList = arrayList6;
-                                    cu6Var = cu6Var4;
-                                    arrayList2 = arrayList7;
-                                    i5++;
-                                    arrayList7 = arrayList2;
-                                    arrayList6 = arrayList;
-                                    cu6Var4 = cu6Var;
-                                }
-                                if ((!z2 || i == 0) && num3 != null) {
-                                    v2 = t38Var.getMessagesController().v2(keyAt);
-                                    int i8 = t38Var.M;
-                                    if (v2) {
-                                        t38Var.M = i8 - (num3.intValue() > 0 ? 1 : 0);
-                                    } else {
-                                        t38Var.M = i8 - num3.intValue();
-                                    }
-                                }
-                                if (i == 0) {
-                                    cu6Var5.l(keyAt);
-                                    cu6Var4.l(keyAt);
-                                    int i9 = 0;
-                                    while (i9 < arrayList7.size()) {
-                                        ug7 ug7Var = (ug7) arrayList7.get(i9);
-                                        TLRPC.Message message = ug7Var.k;
-                                        if (message.from_scheduled || ug7.B0(message) != keyAt || ug7Var.J) {
-                                            arrayList3 = arrayList6;
-                                            cu6Var2 = cu6Var4;
-                                            arrayList4 = arrayList7;
-                                        } else {
-                                            if (t38.y(ug7Var)) {
-                                                t38Var.N--;
-                                            }
-                                            arrayList7.remove(i9);
-                                            i9--;
-                                            arrayList6.remove(ug7Var);
-                                            arrayList3 = arrayList6;
-                                            cu6Var2 = cu6Var4;
-                                            long j3 = ug7Var.k.peer_id.channel_id;
-                                            long j4 = j3 != j ? -j3 : j;
-                                            SparseArray sparseArray = (SparseArray) cu6Var3.f(j4);
-                                            arrayList4 = arrayList7;
-                                            if (sparseArray != null) {
-                                                sparseArray.remove(ug7Var.f1());
-                                                if (sparseArray.size() == 0) {
-                                                    cu6Var3.l(j4);
-                                                }
-                                            }
-                                            arrayList5.add(ug7Var);
-                                        }
-                                        i9++;
-                                        arrayList7 = arrayList4;
-                                        arrayList6 = arrayList3;
-                                        cu6Var4 = cu6Var2;
-                                    }
-                                    arrayList = arrayList6;
-                                    cu6Var = cu6Var4;
-                                    arrayList2 = arrayList7;
-                                    i5++;
-                                    arrayList7 = arrayList2;
-                                    arrayList6 = arrayList;
-                                    cu6Var4 = cu6Var;
-                                } else {
-                                    arrayList = arrayList6;
-                                    cu6Var = cu6Var4;
-                                    arrayList2 = arrayList7;
-                                    if (z2) {
-                                        if (!t38Var.getMessagesController().n2(keyAt)) {
-                                            boolean v22 = t38Var.getMessagesController().v2(keyAt);
-                                            int i10 = t38Var.M;
-                                            if (v22) {
-                                                t38Var.M = i10 + (i > 0 ? 1 : 0);
-                                            } else {
-                                                t38Var.M = i10 + i;
-                                            }
-                                        }
-                                        cu6Var5.k(keyAt, Integer.valueOf(i));
-                                    }
-                                    i5++;
-                                    arrayList7 = arrayList2;
-                                    arrayList6 = arrayList;
-                                    cu6Var4 = cu6Var;
-                                }
-                            } else {
-                                j = 0;
-                            }
-                            z2 = true;
-                            if (t38Var.O) {
-                                i = num.intValue();
-                                z2 = true;
-                            }
-                            if (i == 0) {
-                            }
-                            if (i < 0) {
-                            }
-                            if (!z2) {
-                            }
-                            v2 = t38Var.getMessagesController().v2(keyAt);
-                            int i82 = t38Var.M;
-                            if (v2) {
-                            }
-                            if (i == 0) {
-                            }
-                        } else {
-                            i = i7;
-                        }
-                    } else {
-                        i = i6;
-                    }
-                    z = false;
-                    if (z) {
-                    }
-                    z2 = true;
-                    if (t38Var.O) {
-                    }
-                    if (i == 0) {
-                    }
-                    if (i < 0) {
-                    }
-                    if (!z2) {
-                    }
-                    v2 = t38Var.getMessagesController().v2(keyAt);
-                    int i822 = t38Var.M;
-                    if (v2) {
-                    }
-                    if (i == 0) {
-                    }
+                if (j2 == 0) {
+                    j2 = Math.abs(j);
                 }
-                ArrayList arrayList8 = arrayList6;
-                if (!arrayList5.isEmpty()) {
-                    cm.f3(new j38(t38Var, arrayList5, (byte) 3));
+                return f(2131742531, j2);
+            case 1:
+                if (j != 0) {
+                    j2 = Math.abs(j);
                 }
-                if (i4 != t38Var.M) {
-                    if (t38Var.O) {
-                        t38Var.Q(t38Var.P > t38Var.getConnectionsManager().getCurrentTime());
-                    } else {
-                        arrayList8.clear();
-                        t38Var.Z(t38Var.O);
-                    }
-                    cm.f3(new n38(t38Var, cu6Var5.m(), (byte) 2));
-                }
-                t38Var.O = false;
-                if (t38Var.V) {
-                    t38Var.S(t38Var.t());
-                    break;
-                }
-                break;
+                return f(2131742520, j2);
+            case 2:
+                return f(2131742530, Math.abs(j));
+            case 3:
+                return j2 != 0 ? f(2131742524, j2) : wi6.M0(2131742525, null);
+            case 4:
+                return wi6.M0(2131742523, null);
+            case 5:
+                return wi6.M0(2131742526, null);
+            case 6:
+                return wi6.M0(2131742529, null);
+            case 7:
+                return wi6.M0(2131742528, null);
+            case 8:
+                return wi6.M0(2131742527, null);
+            case 9:
+                return f(2131742522, j2);
             default:
-                t38 t38Var2 = this.b;
-                ArrayList arrayList9 = t38Var2.b;
-                cu6 cu6Var6 = t38Var2.c;
-                ArrayList arrayList10 = t38Var2.a;
-                cu6 cu6Var7 = t38Var2.f;
-                int i11 = t38Var2.M;
-                t38Var2.getAccountInstance().d();
-                Integer num4 = 0;
-                int i12 = 0;
-                while (i12 < longSparseIntArray.size()) {
-                    long keyAt2 = longSparseIntArray.keyAt(i12);
-                    long j5 = -keyAt2;
-                    long j6 = longSparseIntArray.get(keyAt2);
-                    Integer num5 = (Integer) cu6Var7.f(j5);
-                    Integer num6 = num5 == null ? num4 : num5;
-                    Integer num7 = num4;
-                    Integer num8 = num6;
-                    int i13 = 0;
-                    while (i13 < arrayList10.size()) {
-                        ug7 ug7Var2 = (ug7) arrayList10.get(i13);
-                        int i14 = i13;
-                        if (ug7.B0(ug7Var2.k) == j5) {
-                            i2 = i12;
-                            j2 = j6;
-                            if (ug7Var2.f1() <= j2) {
-                                SparseArray sparseArray2 = (SparseArray) cu6Var6.f(j5);
-                                if (sparseArray2 != null) {
-                                    sparseArray2.remove(ug7Var2.f1());
-                                    if (sparseArray2.size() == 0) {
-                                        cu6Var6.l(j5);
-                                    }
-                                }
-                                arrayList9.remove(ug7Var2);
-                                arrayList10.remove(ug7Var2);
-                                i3 = i14 - 1;
-                                if (t38.y(ug7Var2)) {
-                                    t38Var2.N--;
-                                }
-                                arrayList5.add(ug7Var2);
-                                num8 = Integer.valueOf(num8.intValue() - 1);
-                                i13 = i3 + 1;
-                                i12 = i2;
-                                j6 = j2;
-                            }
-                        } else {
-                            i2 = i12;
-                            j2 = j6;
-                        }
-                        i3 = i14;
-                        i13 = i3 + 1;
-                        i12 = i2;
-                        j6 = j2;
-                    }
-                    int i15 = i12;
-                    if (num8.intValue() <= 0) {
-                        t38Var2.e.l(j5);
-                        num2 = num7;
-                    } else {
-                        num2 = num8;
-                    }
-                    if (!num2.equals(num6)) {
-                        if (!t38Var2.getMessagesController().n2(j5)) {
-                            boolean v23 = t38Var2.getMessagesController().v2(j5);
-                            int i16 = t38Var2.M;
-                            if (v23) {
-                                int i17 = i16 - (num6.intValue() > 0 ? 1 : 0);
-                                t38Var2.M = i17;
-                                t38Var2.M = i17 + (num2.intValue() > 0 ? 1 : 0);
-                            } else {
-                                int intValue = i16 - num6.intValue();
-                                t38Var2.M = intValue;
-                                t38Var2.M = num2.intValue() + intValue;
-                            }
-                        }
-                        cu6Var7.k(j5, num2);
-                    }
-                    if (num2.intValue() == 0) {
-                        cu6Var7.l(j5);
-                        t38Var2.r.l(j5);
-                    }
-                    i12 = i15 + 1;
-                    num4 = num7;
-                }
-                if (arrayList5.isEmpty()) {
-                    cm.f3(new j38(t38Var2, arrayList5, (byte) 4));
-                }
-                if (i11 != t38Var2.M) {
-                    if (t38Var2.O) {
-                        t38Var2.Q(t38Var2.P > t38Var2.getConnectionsManager().getCurrentTime());
-                    } else {
-                        arrayList9.clear();
-                        t38Var2.Z(t38Var2.O);
-                    }
-                    cm.f3(new n38(t38Var2, cu6Var7.m(), (byte) 3));
-                }
-                t38Var2.O = false;
-                if (t38Var2.V) {
-                    t38Var2.S(t38Var2.t());
-                    break;
-                }
-                break;
+                return "";
+        }
+    }
+
+    public final String e() {
+        switch (this.a) {
+            case 0:
+                return wi6.M0(2131742517, null);
+            case 1:
+                return wi6.M0(2131742514, null);
+            case 2:
+                return wi6.M0(2131742519, null);
+            case 3:
+                return wi6.M0(2131742516, null);
+            case 4:
+                return wi6.M0(2131742515, null);
+            case 5:
+                return wi6.M0(2131742526, null);
+            case 6:
+                return wi6.M0(2131742529, null);
+            case 7:
+                return wi6.M0(2131742528, null);
+            case 8:
+                return wi6.M0(2131742527, null);
+            case 9:
+                return wi6.M0(2131742518, null);
+            default:
+                return "";
         }
     }
 }

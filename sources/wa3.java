@@ -1,45 +1,27 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class wa3 extends a2 {
-    public final /* synthetic */ byte f;
+public final class wa3 extends oz2 {
+    public eb3 a;
+    public acb b;
+    public boolean c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ eb3 e;
+    public int f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wa3(String str, byte b) {
-        super(str);
-        this.f = b;
+    public wa3(eb3 eb3Var, nz2 nz2Var) {
+        super(nz2Var);
+        this.e = eb3Var;
     }
 
-    @Override // a2, n01
-    public final void getBox(WritableByteChannel writableByteChannel) {
-        switch (this.f) {
-            case 1:
-                writableByteChannel.write(d());
-                ByteBuffer allocate = ByteBuffer.allocate(8);
-                hcf.f(0, allocate);
-                hcf.e(0, allocate);
-                allocate.putInt(this.b.size());
-                writableByteChannel.write((ByteBuffer) allocate.rewind());
-                c(writableByteChannel);
-                break;
-            default:
-                super.getBox(writableByteChannel);
-                break;
-        }
-    }
-
-    @Override // a2, n01
-    public final long getSize() {
-        switch (this.f) {
-            case 1:
-                long b = b();
-                return 8 + b + (b + 16 >= 4294967296L ? 16 : 8);
-            default:
-                return super.getSize();
-        }
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.g(false, this);
     }
 }

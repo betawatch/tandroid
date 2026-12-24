@@ -1,33 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.List;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class g67 extends z77 {
-    public final String a;
-    public final f67 b;
+public final /* synthetic */ class g67 implements w67, x67, cw2 {
+    public final /* synthetic */ c77 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
 
-    public g67(String str, f67 f67Var) {
-        this.a = str;
-        this.b = f67Var;
+    public /* synthetic */ g67(c77 c77Var, int i, int i2) {
+        this.a = c77Var;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // z77
-    public final void f(int i) {
-        f67 f67Var;
-        String str = this.a;
-        if (str == null || (f67Var = this.b) == null) {
-            return;
+    @Override // cw2
+    public final void accept(Object obj) {
+        c77 c77Var = this.a;
+        ((i57) c77Var.a.get()).getClass();
+        a77 a77Var = c77Var.n;
+        if (a77Var != null) {
+            a77Var.setFixedSize(this.b, this.c);
         }
-        f67Var.q(i, str);
     }
 
-    @Override // z77
-    public final void i(int i) {
-        f67 f67Var;
-        String str = this.a;
-        if (str == null || (f67Var = this.b) == null) {
-            return;
-        }
-        f67Var.r(i, str);
+    @Override // x67
+    public final void b(br8 br8Var, g47 g47Var, List list) {
+        c77 c77Var = this.a;
+        br8Var.r0(list, c77Var.f(g47Var, br8Var, this.b), c77Var.f(g47Var, br8Var, this.c));
+    }
+
+    @Override // w67
+    public final void g(br8 br8Var, g47 g47Var) {
+        c77 c77Var = this.a;
+        br8Var.P(c77Var.f(g47Var, br8Var, this.b), c77Var.f(g47Var, br8Var, this.c));
     }
 }

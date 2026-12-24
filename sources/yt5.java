@@ -1,25 +1,39 @@
 // default package
 
-import android.view.TextureView;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yt5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ au5 b;
+    public final /* synthetic */ Boolean c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public abstract class yt5 extends TextureView {
-    @Override // android.view.View
-    public void invalidate() {
-        if (wt5.c) {
-            wt5.b.add(this);
-        } else {
-            super.invalidate();
-        }
+    public /* synthetic */ yt5(au5 au5Var, Boolean bool, byte b) {
+        this.a = b;
+        this.b = au5Var;
+        this.c = bool;
     }
 
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (wt5.c) {
-            wt5.b.add(this);
-        } else {
-            super.invalidate(i, i2, i3, i4);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Boolean bool = this.c;
+        au5 au5Var = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                au5Var.h.u.remove(au5Var.a.e);
+                bm.g3(new yt5(au5Var, bool, b2));
+                break;
+            default:
+                boolean booleanValue = bool.booleanValue();
+                tt5 tt5Var = au5Var.a;
+                if (!booleanValue) {
+                    xw7.f(tt5Var.o).k(xw7.b2, tt5Var.e, 2);
+                    break;
+                } else {
+                    xw7.f(tt5Var.o).k(xw7.a2, tt5Var.e, tt5Var.p);
+                    break;
+                }
         }
     }
 }

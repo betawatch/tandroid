@@ -1,57 +1,160 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class j1e extends Binder implements IInterface {
-    @Override // android.os.Binder
-    public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i <= 16777215) {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        } else if (super.onTransact(i, parcel, parcel2, i2)) {
-            return true;
+public abstract class j1e implements Map, Serializable, j$.util.Map {
+    public static final Map.Entry[] b = new Map.Entry[0];
+    public transient s1e a;
+
+    @Override // java.util.Map
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final s1e entrySet() {
+        s1e s1eVar = this.a;
+        if (s1eVar == null) {
+            t2e t2eVar = (t2e) this;
+            s1eVar = t2eVar.isEmpty() ? z4e.G : new l2e(t2eVar);
+            this.a = s1eVar;
         }
-        qde qdeVar = (qde) this;
-        if (i == 1) {
-            qdeVar.init(l58.T(parcel.readStrongBinder()));
-            parcel2.writeNoException();
-            return true;
-        }
-        if (i == 2) {
-            String readString = parcel.readString();
-            int i3 = q6e.a;
-            boolean booleanFlagValue = qdeVar.getBooleanFlagValue(readString, parcel.readInt() != 0, parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(booleanFlagValue ? 1 : 0);
-            return true;
-        }
-        if (i == 3) {
-            int intFlagValue = qdeVar.getIntFlagValue(parcel.readString(), parcel.readInt(), parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeInt(intFlagValue);
-            return true;
-        }
-        if (i == 4) {
-            long longFlagValue = qdeVar.getLongFlagValue(parcel.readString(), parcel.readLong(), parcel.readInt());
-            parcel2.writeNoException();
-            parcel2.writeLong(longFlagValue);
-            return true;
-        }
-        if (i != 5) {
-            return false;
-        }
-        String stringFlagValue = qdeVar.getStringFlagValue(parcel.readString(), parcel.readString(), parcel.readInt());
-        parcel2.writeNoException();
-        parcel2.writeString(stringFlagValue);
-        return true;
+        return s1eVar;
     }
 
-    @Override // android.os.IInterface
-    public IBinder asBinder() {
-        return this;
+    @Override // java.util.Map
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$compute(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
+        return Map.-CC.$default$computeIfAbsent(this, obj, function);
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
+        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return get(obj) != null;
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        return ((t2e) this).d.contains(obj);
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof java.util.Map) {
+            return ((t2e) this).entrySet().equals(((java.util.Map) obj).entrySet());
+        }
+        return false;
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
+        Map.-CC.$default$forEach(this, biConsumer);
+    }
+
+    @Override // java.util.Map
+    public abstract Object get(Object obj);
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final Object getOrDefault(Object obj, Object obj2) {
+        Object obj3 = get(obj);
+        return obj3 != null ? obj3 : obj2;
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return lkf.a(entrySet());
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        return ((t2e) this).size() == 0;
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
+        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map
+    public final void putAll(java.util.Map map) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
+        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ Object replace(Object obj, Object obj2) {
+        return Map.-CC.$default$replace(this, obj, obj2);
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
+        Map.-CC.$default$replaceAll(this, biFunction);
+    }
+
+    public final String toString() {
+        t2e t2eVar = (t2e) this;
+        int size = t2eVar.size();
+        if (size < 0) {
+            vi6.i(nu9.k(size, "size cannot be negative but was: "));
+            return null;
+        }
+        StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
+        sb.append('{');
+        boolean z = true;
+        for (Map.Entry entry : t2eVar.entrySet()) {
+            if (!z) {
+                sb.append(", ");
+            }
+            sb.append(entry.getKey());
+            sb.append('=');
+            sb.append(entry.getValue());
+            z = false;
+        }
+        sb.append('}');
+        return sb.toString();
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
+        return Map.-CC.$default$replace(this, obj, obj2, obj3);
+    }
+
+    @Override // java.util.Map, j$.util.Map, java.util.concurrent.ConcurrentMap
+    public final /* synthetic */ boolean remove(Object obj, Object obj2) {
+        return Map.-CC.$default$remove(this, obj, obj2);
     }
 }

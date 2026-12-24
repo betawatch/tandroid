@@ -1,32 +1,36 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_payments_validateRequestedInfo;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class tc8 extends zz3 {
-    public final /* synthetic */ byte l2;
+public final class tc8 implements hd8 {
+    public final /* synthetic */ p a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tc8(Context context, byte b) {
-        super(context);
-        this.l2 = b;
+    public tc8(p pVar) {
+        this.a = pVar;
     }
 
-    @Override // pz3, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b = this.l2;
+    @Override // hd8
+    public final boolean c(String str, String str2, boolean z, TLRPC.TL_inputPaymentCredentialsGooglePay tL_inputPaymentCredentialsGooglePay, TLRPC.TL_paymentSavedCredentialsCard tL_paymentSavedCredentialsCard) {
         return false;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.l2) {
-            case 0:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+    @Override // hd8
+    public final void d(TLMethod_payments_validateRequestedInfo tLMethod_payments_validateRequestedInfo) {
+        p pVar = this.a;
+        pVar.J0 = tLMethod_payments_validateRequestedInfo;
+        pVar.I0(tLMethod_payments_validateRequestedInfo.info);
+    }
+
+    @Override // hd8
+    public final void b() {
+    }
+
+    @Override // hd8
+    public final void a(TL_account.Password password) {
     }
 }

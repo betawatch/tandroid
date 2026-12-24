@@ -1,24 +1,16 @@
 // default package
 
-import j$.util.function.IntUnaryOperator$-CC;
-import java.util.function.IntUnaryOperator;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class bkd implements IntUnaryOperator {
-    public final /* synthetic */ IntUnaryOperator andThen(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$-CC.$default$andThen(this, intUnaryOperator);
-    }
+public final class bkd extends hid {
+    public final /* synthetic */ TaskCompletionSource b;
 
-    @Override // java.util.function.IntUnaryOperator
-    public final int applyAsInt(int i) {
-        if (i >= 16777215) {
-            return 1;
-        }
-        return i + 1;
-    }
-
-    public final /* synthetic */ IntUnaryOperator compose(IntUnaryOperator intUnaryOperator) {
-        return IntUnaryOperator$-CC.$default$compose(this, intUnaryOperator);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bkd(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
     }
 }

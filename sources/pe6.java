@@ -1,32 +1,49 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class pe6 extends y1 {
+    public final oe6 a = new oe6();
+    public final int b;
+    public boolean c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class pe6 extends FrameLayout {
-    public TextView a;
-
-    public void setCellHeight(int i) {
-        setLayoutParams(new ViewGroup.LayoutParams(cm.M(54.0f), i));
+    public pe6(int i) {
+        this.b = i;
     }
 
-    public void setLetter(String str) {
-        this.a.setText(str.toUpperCase());
+    @Override // y1
+    public final boolean b(ql0 ql0Var) {
+        if (!this.c) {
+            return true;
+        }
+        return true;
     }
 
-    public void setLetterProgress(float f) {
-        TextView textView = this.a;
-        textView.setAlpha(f);
-        float f2 = (0.4f * f) + 0.6f;
-        textView.setScaleX(f2);
-        textView.setScaleY(f2);
-        textView.setTranslationX((1.0f - f) * (-cm.M(10.0f)));
+    @Override // y1
+    public final ql0 e() {
+        return this.a;
     }
 
-    public void setLetterTextSize(float f) {
-        this.a.setTextSize(1, f);
+    @Override // y1
+    public final boolean f() {
+        return true;
+    }
+
+    @Override // y1
+    public final an2 h(ps3 ps3Var) {
+        if (ps3Var.h) {
+            if (((jq6) this.a.c) == null) {
+                return null;
+            }
+            ql0 e = ps3Var.h().e();
+            this.c = (e instanceof i88) || (e instanceof oe6);
+            return an2.a(ps3Var.e);
+        }
+        int i = ps3Var.g;
+        int i2 = this.b;
+        if (i >= i2) {
+            return new an2(-1, ps3Var.c + i2, false);
+        }
+        return null;
     }
 }

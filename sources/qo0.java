@@ -1,140 +1,120 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.Calendar;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
+import java.io.File;
+import org.telegram.messenger.ShortcutResultReceiver;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qo0 implements q48, nj9, wd {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class qo0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cqc b;
 
-    public /* synthetic */ qo0(int i, boolean[] zArr, TLRPC.Document document, int i2, boolean[] zArr2, yvc yvcVar) {
-        this.a = i;
-        this.c = zArr;
-        this.d = document;
-        this.b = i2;
-        this.e = zArr2;
-        this.f = yvcVar;
+    public /* synthetic */ qo0(cqc cqcVar, byte b) {
+        this.a = b;
+        this.b = cqcVar;
     }
 
-    @Override // q48
-    public final void h(s48 s48Var, int i) {
-        fj fjVar = (fj) this.c;
-        vo0 vo0Var = (vo0) this.d;
-        wo0 wo0Var = (wo0) this.e;
-        s48 s48Var2 = (s48) this.f;
-        try {
-            fjVar.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
-        if (s48Var.getTag() != null && s48Var.getTag().equals("DAY")) {
-            if (s48Var.getValue() == s48Var.getMinValue()) {
-                Calendar calendar = Calendar.getInstance();
-                calendar.setTimeInMillis(System.currentTimeMillis());
-                int i2 = calendar.get(11);
-                int i3 = (calendar.get(12) / 5) + 1;
-                if (i3 > 11) {
-                    if (i2 == 23) {
-                        s48Var.setMinValue(s48Var.getMinValue() + 1);
-                        vo0Var.setMinValue(0);
-                    } else {
-                        vo0Var.setMinValue(i2 + 1);
-                    }
-                    wo0Var.setMinValue(0);
-                } else {
-                    vo0Var.setMinValue(i2);
-                    wo0Var.setMinValue(i3);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        cqc cqcVar = this.b;
+        switch (b) {
+            case 0:
+                cqcVar.a(null);
+                break;
+            case 1:
+                cqcVar.a(null);
+                break;
+            case 2:
+                bm.g3(new qo0(cqcVar, b2));
+                break;
+            case 3:
+                i81.i0 = false;
+                long n0 = i81.n0(uf4.k(4), 5);
+                long n02 = i81.n0(uf4.k(4), 4);
+                long n03 = i81.n0(uf4.k(100), 0) + i81.n0(uf4.k(0), 0);
+                long n04 = i81.n0(uf4.k(101), 0) + i81.n0(uf4.k(2), 0);
+                long n05 = i81.n0(uf4.k(5), 1) + i81.n0(uf4.k(3), 1);
+                long n06 = i81.n0(uf4.k(5), 2) + i81.n0(uf4.k(3), 2);
+                long n07 = i81.n0(uf4.k(4), 3) + i81.n0(new File(uf4.k(4), "acache"), 0);
+                long n08 = i81.n0(uf4.k(1), 0);
+                long n09 = i81.n0(uf4.k(6), 0);
+                long n010 = i81.n0(bm.R0(), 1);
+                boolean z = l21.a;
+                long j = n0 + n02 + n04 + n08 + n03 + n05 + n06 + n07 + n09 + n010;
+                i81.k0 = Long.valueOf(j);
+                i81.j0 = System.currentTimeMillis();
+                if (!i81.i0) {
+                    bm.g3(new qf(cqcVar, j, (byte) 1));
+                    break;
                 }
-            } else if (s48Var.getValue() == s48Var.getMaxValue()) {
-                vo0Var.setMaxValue(this.a);
-                wo0Var.setMaxValue(Math.min(this.b / 5, 11));
-            } else {
-                vo0Var.setMinValue(0);
-                wo0Var.setMinValue(0);
-                vo0Var.setMaxValue(23);
-                wo0Var.setMaxValue(11);
-            }
+                break;
+            case 4:
+                if (cqcVar != null) {
+                    cqcVar.a(null);
+                    break;
+                }
+                break;
+            case 5:
+                if (cqcVar != null) {
+                    cqcVar.a(null);
+                    break;
+                }
+                break;
+            case 6:
+                if (cqcVar != null) {
+                    cqcVar.a(null);
+                    break;
+                }
+                break;
+            case 7:
+                if (cqcVar != null) {
+                    cqcVar.a(null);
+                    break;
+                }
+                break;
+            case 8:
+                if (cqcVar != null) {
+                    cqcVar.a(null);
+                    break;
+                }
+                break;
+            case 9:
+                cqcVar.a(null);
+                break;
+            case 10:
+                if (cqcVar != null) {
+                    cqcVar.a(null);
+                    break;
+                }
+                break;
+            case 11:
+                if (cqcVar != null) {
+                    cqcVar.a(null);
+                    break;
+                }
+                break;
+            case 12:
+                int i = ShortcutResultReceiver.a;
+                cqcVar.a(Boolean.TRUE);
+                break;
+            case 13:
+                cqcVar.a(1);
+                break;
+            case 14:
+                cqcVar.a(LaunchActivity.T());
+                break;
+            case 15:
+                cqcVar.a("Wallet engine is closed");
+                break;
+            case 16:
+                cqcVar.a(null);
+                break;
+            default:
+                cqcVar.a(null);
+                break;
         }
-        if (s48Var.getTag() != null && s48Var.getTag().equals("HOUR") && s48Var2.getValue() == s48Var2.getMinValue()) {
-            if (s48Var.getValue() != s48Var.getMinValue()) {
-                wo0Var.setMinValue(0);
-                wo0Var.setMaxValue(11);
-                return;
-            }
-            Calendar calendar2 = Calendar.getInstance();
-            calendar2.setTimeInMillis(System.currentTimeMillis());
-            int i4 = (calendar2.get(12) / 5) + 1;
-            if (i4 > 11) {
-                wo0Var.setMinValue(0);
-            } else {
-                wo0Var.setMinValue(i4);
-            }
-        }
-    }
-
-    @Override // nj9
-    public final void k(pj9 pj9Var, int i) {
-        SparseIntArray sparseIntArray = (SparseIntArray) this.c;
-        z2d z2dVar = (z2d) this.d;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.e;
-        int[] iArr = (int[]) this.f;
-        int i2 = this.b + i;
-        int i3 = this.a;
-        sparseIntArray.put(i3, i2);
-        if (z2dVar.getCurrentItem() == i3) {
-            actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().f(iArr[0], i2, true);
-        }
-    }
-
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        boolean[] zArr = (boolean[]) this.c;
-        TLRPC.Document document = (TLRPC.Document) this.d;
-        boolean[] zArr2 = (boolean[]) this.e;
-        yvc yvcVar = (yvc) this.f;
-        int i2 = this.a;
-        if (!ztc.h(i2).p()) {
-            new m09((e) new sta(null), 12, false).show();
-            return;
-        }
-        zArr[0] = true;
-        TL_account.updateEmojiStatus updateemojistatus = new TL_account.updateEmojiStatus();
-        TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-        tL_emojiStatus.document_id = document.id;
-        int i3 = this.b;
-        if (i3 > 0) {
-            tL_emojiStatus.flags |= 1;
-            tL_emojiStatus.until = ConnectionsManager.getInstance(i2).getCurrentTime() + i3;
-        }
-        updateemojistatus.emoji_status = tL_emojiStatus;
-        ConnectionsManager.getInstance(i2).sendRequest(updateemojistatus, new gi(zArr2, yvcVar, i2, updateemojistatus, (byte) 8));
-    }
-
-    public /* synthetic */ qo0(fj fjVar, vo0 vo0Var, wo0 wo0Var, int i, int i2, s48 s48Var) {
-        this.c = fjVar;
-        this.d = vo0Var;
-        this.e = wo0Var;
-        this.a = i;
-        this.b = i2;
-        this.f = s48Var;
-    }
-
-    public /* synthetic */ qo0(SparseIntArray sparseIntArray, int i, int i2, z2d z2dVar, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, int[] iArr) {
-        this.c = sparseIntArray;
-        this.a = i;
-        this.b = i2;
-        this.d = z2dVar;
-        this.e = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        this.f = iArr;
     }
 }

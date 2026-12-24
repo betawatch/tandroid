@@ -1,133 +1,29 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
+import com.google.android.recaptcha.internal.zzqv;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class odf extends r3f {
-    private static Map<Object, odf> zzd = new ConcurrentHashMap();
-    protected qpf zzb;
-    private int zzc;
-
-    public odf() {
-        this.zza = 0;
-        this.zzb = qpf.f;
-        this.zzc = -1;
+public abstract /* synthetic */ class odf {
+    public static int a(int i, int i2, int i3) {
+        return (n2f.m(i) * i2) + i3;
     }
 
-    public static Object e(Method method, odf odfVar, Object... objArr) {
-        try {
-            return method.invoke(odfVar, objArr);
-        } catch (IllegalAccessException e) {
-            nhc.k("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            nhc.k("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
-        }
+    public static int b(int i, int i2, int i3, int i4) {
+        return n2f.t(i) + i2 + i3 + i4;
     }
 
-    public static odf f(Class cls) {
-        odf odfVar = zzd.get(cls);
-        if (odfVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                odfVar = zzd.get(cls);
-            } catch (ClassNotFoundException e) {
-                au3.f("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (odfVar != null) {
-            return odfVar;
-        }
-        try {
-            odf odfVar2 = (odf) ((odf) jqf.a.allocateInstance(cls)).d(6);
-            if (odfVar2 != null) {
-                zzd.put(cls, odfVar2);
-                return odfVar2;
-            }
-            wzb.a();
-            return null;
-        } catch (InstantiationException e2) {
-            ffa.o(e2);
-            return null;
-        }
+    public static int c(int i, int i2, long j, ArrayList arrayList) {
+        arrayList.add(Long.valueOf(j));
+        return i + i2;
     }
 
-    public static void g(Class cls, odf odfVar) {
-        zzd.put(cls, odfVar);
+    public static int d(int i, int i2, int i3) {
+        return zzqv.zzA(i) + i2 + i3;
     }
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [aff, xdf] */
-    public static aff i() {
-        return xdf.d;
-    }
-
-    @Override // r3f
-    public final void b(int i) {
-        this.zzc = i;
-    }
-
-    @Override // r3f
-    public final int c() {
-        return this.zzc;
-    }
-
-    public abstract Object d(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        fmf fmfVar = fmf.c;
-        fmfVar.getClass();
-        return fmfVar.a(getClass()).f(this, (odf) obj);
-    }
-
-    public final int h() {
-        int i = this.zzc;
-        if (i != -1) {
-            return i;
-        }
-        fmf fmfVar = fmf.c;
-        fmfVar.getClass();
-        int zzb = fmfVar.a(getClass()).zzb(this);
-        this.zzc = zzb;
-        return zzb;
-    }
-
-    public final int hashCode() {
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        fmf fmfVar = fmf.c;
-        fmfVar.getClass();
-        int g = fmfVar.a(getClass()).g(this);
-        this.zza = g;
-        return g;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        wae.c(this, sb, 0);
-        return sb.toString();
+    public static int e(int i, int i2, int i3) {
+        return jxf.o(i) + i2 + i3;
     }
 }

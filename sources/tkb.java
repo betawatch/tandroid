@@ -1,71 +1,49 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ContextThemeWrapper;
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class tkb extends View {
-    public final Paint a;
-    private final Path b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class tkb extends xkc {
+    public static final /* synthetic */ int b = 0;
 
-    public tkb(ContextThemeWrapper contextThemeWrapper) {
-        super(contextThemeWrapper);
-        Paint paint = new Paint();
-        this.a = paint;
-        this.b = new Path();
-        paint.setColor(-1);
-        paint.setAlpha(40);
-        setLayerType(2, null);
+    static {
+        xkc.h(new tkb());
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float M = cm.M(10.0f);
-        float f = M * 2.0f;
-        float measuredWidth = getMeasuredWidth() - f;
-        float measuredHeight = getMeasuredHeight() - f;
-        canvas.save();
-        RectF rectF = cm.P;
-        float f2 = M + measuredWidth;
-        rectF.set(M, M, f2, f2);
-        rectF.offset(0.0f, (measuredHeight - rectF.height()) / 2.0f);
-        float f3 = measuredWidth / 7.0f;
-        this.b.rewind();
-        this.b.addRoundRect(rectF, f3, f3, Path.Direction.CW);
-        canvas.clipPath(this.b);
-        int M2 = cm.M(10.0f);
-        canvas.save();
-        canvas.translate(rectF.left, rectF.top);
-        float f4 = M2;
-        int width = ((int) (rectF.width() / f4)) + 1;
-        int height = ((int) (rectF.height() / f4)) + 1;
-        for (int i = 0; i < height; i++) {
-            canvas.save();
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = i2 % 2;
-                if (!(i3 == 0 && i % 2 == 0) && (i3 == 0 || i % 2 == 0)) {
-                    canvas2 = canvas;
-                } else {
-                    canvas2 = canvas;
-                    canvas2.drawRect(0.0f, 0.0f, f4, f4, this.a);
-                }
-                canvas2.translate(f4, 0.0f);
-                i2++;
-                canvas = canvas2;
-            }
-            Canvas canvas3 = canvas;
-            canvas3.restore();
-            canvas3.translate(0.0f, f4);
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        ukb ukbVar = (ukb) view;
+        Object obj = ykcVar.H;
+        TLRPC.WebPage webPage = obj instanceof TLRPC.WebPage ? (TLRPC.WebPage) obj : null;
+        View.OnClickListener onClickListener = ykcVar.E;
+        jo joVar = ukbVar.e;
+        ImageView imageView = ukbVar.b;
+        ImageView imageView2 = ukbVar.c;
+        boolean z2 = (webPage == null || (webPage instanceof TLRPC.TL_webPagePending)) ? false : true;
+        imageView.setAlpha(z2 ? 1.0f : 0.0f);
+        imageView.setScaleX(z2 ? 1.0f : 0.4f);
+        imageView.setScaleY(z2 ? 1.0f : 0.4f);
+        imageView2.setAlpha(z2 ? 0.0f : 1.0f);
+        imageView2.setScaleX(z2 ? 0.4f : 1.0f);
+        imageView2.setScaleY(z2 ? 0.4f : 1.0f);
+        jo joVar2 = ukbVar.d;
+        if (z2) {
+            joVar2.c(TextUtils.isEmpty(webPage.site_name) ? webPage.title : webPage.site_name, false, true);
+            joVar.c(webPage.description, false, true);
+        } else {
+            joVar2.c(ukbVar.h, false, true);
+            joVar.c(ukbVar.n, false, true);
         }
-        Canvas canvas4 = canvas;
-        canvas4.restore();
-        canvas4.restore();
+        ukbVar.f.setOnClickListener(onClickListener);
+    }
+
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new ukb(context);
     }
 }

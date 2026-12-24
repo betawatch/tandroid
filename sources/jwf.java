@@ -1,38 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class jwf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = xwf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    hpd.c(String.valueOf(i2).length() + 15, i2, "negative size: ");
-                    return;
-                }
-                a = xwf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+public final class jwf {
+    public static final asd b = asd.c(1, new Object[]{"optional-module-barcode", "com.google.android.gms.vision.barcode"}, null);
+    public final String a;
+
+    public jwf(Context context, pua puaVar) {
+        context.getPackageName();
+        rp2.a(context);
+        synchronized (gxf.class) {
+            byte b2 = 0;
+            if (gxf.b == null) {
+                gxf.b = new gxf(b2);
             }
-            throw new IndexOutOfBoundsException(a);
         }
-    }
-
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : xwf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        this.a = "common";
+        cq6.Q();
+        cq6.V(new no7(this, (byte) 8));
+        cq6.Q();
+        Objects.requireNonNull(puaVar);
+        cq6.V(new kgf(puaVar, (byte) 3));
+        asd asdVar = b;
+        if (asdVar.containsKey("common")) {
+            xv3.d(context, (String) asdVar.get("common"), false);
         }
-    }
-
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return xwf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
-        }
-        if (i2 >= 0) {
-            return xwf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        hpd.c(String.valueOf(i2).length() + 15, i2, "negative size: ");
-        return null;
     }
 }

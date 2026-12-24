@@ -1,0 +1,50 @@
+// default package
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class eqb extends IllegalStateException {
+    public final byte a;
+    public final int b;
+
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public eqb(int i, int i2) {
+        super(r0);
+        String n;
+        if (i == 0) {
+            n = ho4.n(i2, "Player stuck buffering and not loading for ", " ms");
+        } else if (i == 1) {
+            n = ho4.n(i2, "Player stuck buffering with no progress for ", " ms");
+        } else if (i == 2) {
+            n = ho4.n(i2, "Player stuck playing with no progress for ", " ms");
+        } else if (i == 3) {
+            n = ho4.n(i2, "Player stuck playing without ending for ", " ms");
+        } else {
+            if (i != 4) {
+                cub.a();
+                throw null;
+            }
+            n = ho4.n(i2, "Player stuck suppressed for ", " ms");
+        }
+        this.a = i;
+        this.b = i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || eqb.class != obj.getClass()) {
+            return false;
+        }
+        eqb eqbVar = (eqb) obj;
+        return this.a == eqbVar.a && this.b == eqbVar.b;
+    }
+
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
+    }
+}

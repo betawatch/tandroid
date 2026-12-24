@@ -1,242 +1,143 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PathMeasure;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.view.animation.DecelerateInterpolator;
+import android.content.Context;
+import android.os.Trace;
+import android.text.TextUtils;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class gi9 {
-    public static DecelerateInterpolator y;
-    public final View i;
-    public boolean k;
-    public boolean l;
-    public Drawable m;
-    public Drawable n;
-    public final Paint p;
-    public boolean s;
-    public long a = 0;
-    public float b = 0.0f;
-    public float c = 0.0f;
-    public float d = 0.0f;
-    public long e = 0;
-    public float f = 0.0f;
-    public final RectF g = new RectF();
-    public final RectF h = new RectF();
-    public float j = 1.0f;
-    public int o = -1;
-    public int q = cm.M(4.0f);
-    public Paint r = null;
-    public float t = 3000.0f;
-    private final Path u = new Path();
-    public final Matrix v = new Matrix();
-    public final PathMeasure w = new PathMeasure();
-    private final Path x = new Path();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class gi9 {
+    public final hi9 a = new hi9();
+    public boolean b = false;
 
-    public gi9(View view) {
-        if (y == null) {
-            y = new DecelerateInterpolator();
-        }
-        Paint paint = new Paint(1);
-        this.p = paint;
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeWidth(cm.M(3.0f));
-        Paint paint2 = new Paint(1);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setStrokeWidth(cm.M(2.0f));
-        new Paint(1);
-        this.i = view;
+    public void B(ii9 ii9Var) {
+        this.a.registerObserver(ii9Var);
     }
 
-    public final void a(Canvas canvas) {
-        Paint paint;
-        Drawable drawable = this.n;
-        RectF rectF = this.g;
-        if (drawable != null) {
-            drawable.setAlpha((int) (this.j * 255.0f * 1.0f));
-            this.n.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            this.n.draw(canvas);
-        }
-        Drawable drawable2 = this.m;
-        if (drawable2 != null) {
-            if (this.n != null) {
-                drawable2.setAlpha((int) nk4.h(1.0f, this.j, 255.0f, 1.0f));
-            } else {
-                drawable2.setAlpha(v18.d4);
-            }
-            this.m.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-            this.m.draw(canvas);
-        }
-        if (!this.k && !this.l) {
-            g(false);
-            return;
-        }
-        Paint paint2 = this.r;
-        if (paint2 != null) {
-            paint = paint2;
+    public final void C(boolean z) {
+        if (this.a.a()) {
+            cub.b("Cannot change whether this adapter has stable IDs while the adapter has registered observers.");
         } else {
-            int i = this.o;
-            Paint paint3 = this.p;
-            paint3.setColor(i);
-            if (this.l) {
-                paint3.setAlpha((int) (this.j * 255.0f * 1.0f));
-            } else {
-                paint3.setAlpha(v18.d4);
+            this.b = z;
+        }
+    }
+
+    public final cj9 a(ViewGroup viewGroup, int i) {
+        try {
+            int i2 = mec.a;
+            Trace.beginSection("RV CreateView");
+            cj9 x = x(viewGroup, i);
+            if (x.a.getParent() != null) {
+                throw new IllegalStateException("ViewHolder views must not be attached when created. Ensure that you are not passing 'true' to the attachToRoot parameter of LayoutInflater.inflate(..., boolean attachToRoot)");
             }
-            paint = paint3;
-        }
-        float f = rectF.left;
-        float f2 = this.q;
-        float f3 = rectF.top + f2;
-        float f4 = rectF.right - f2;
-        float f5 = rectF.bottom - f2;
-        RectF rectF2 = this.h;
-        rectF2.set(f + f2, f3, f4, f5);
-        b(this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), canvas, paint, rectF2);
-        g(true);
-    }
-
-    public final void b(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
-        if (!this.s) {
-            canvas.drawArc(rectF, f, f2, false, paint);
-            return;
-        }
-        float height = rectF.height() * 0.32f;
-        if (Math.abs(f2) == 360.0f) {
-            canvas.drawRoundRect(rectF, height, height, paint);
-            return;
-        }
-        float f3 = ((((int) f) / 90) * 90) + 90;
-        float f4 = (-199.0f) + f3;
-        float f5 = ((f + f2) - f4) / 360.0f;
-        this.u.rewind();
-        this.u.addRoundRect(rectF, height, height, Path.Direction.CW);
-        Matrix matrix = this.v;
-        matrix.reset();
-        matrix.postRotate(f3, rectF.centerX(), rectF.centerY());
-        this.u.transform(matrix);
-        Path path = this.u;
-        PathMeasure pathMeasure = this.w;
-        pathMeasure.setPath(path, false);
-        float length = pathMeasure.getLength();
-        this.x.reset();
-        pathMeasure.getSegment(((f - f4) / 360.0f) * length, length * f5, this.x, true);
-        this.x.rLineTo(0.0f, 0.0f);
-        canvas.drawPath(this.x, paint);
-        if (f5 > 1.0f) {
-            b(f + 90.0f, f2 - 90.0f, canvas, paint, rectF);
+            x.f = i;
+            Trace.endSection();
+            return x;
+        } catch (Throwable th) {
+            int i3 = mec.a;
+            Trace.endSection();
+            throw th;
         }
     }
 
-    public final void c() {
-        int M = cm.M(2.0f);
-        RectF rectF = this.g;
-        int i = ((int) rectF.left) - M;
-        int i2 = ((int) rectF.top) - M;
-        int i3 = M << 1;
-        this.i.invalidate(i, i2, ((int) rectF.right) + i3, ((int) rectF.bottom) + i3);
+    public int b() {
+        return 14;
     }
 
-    public final void d(Drawable drawable, boolean z, boolean z2) {
-        Drawable drawable2;
-        this.a = System.currentTimeMillis();
-        if (!z2 || (drawable2 = this.m) == drawable) {
-            this.n = null;
-            this.l = false;
-        } else {
-            this.n = drawable2;
-            this.l = this.k;
-            this.j = 1.0f;
-            e(z2, 1.0f);
-        }
-        this.k = z;
-        this.m = drawable;
-        if (z2) {
-            c();
-        } else {
-            this.i.invalidate();
-        }
+    public long c(int i) {
+        return -1L;
     }
 
-    public final void e(boolean z, float f) {
-        if (f != 1.0f && this.j != 0.0f && this.n != null) {
-            this.j = 0.0f;
-            this.n = null;
-        }
-        if (z) {
-            float f2 = this.f;
-            if (f2 > f) {
-                this.f = f;
-                f2 = f;
-            }
-            this.d = f2;
-        } else {
-            this.f = f;
-            this.d = f;
-        }
-        this.c = f;
-        this.e = 0L;
-        c();
+    public int d(int i) {
+        return 0;
     }
 
-    public final void f(int i, int i2, int i3, int i4) {
-        this.g.set(i, i2, i3, i4);
+    public int e() {
+        return b();
     }
 
-    public final void g(boolean z) {
-        long currentTimeMillis = System.currentTimeMillis();
-        long j = currentTimeMillis - this.a;
-        this.a = currentTimeMillis;
-        if (!z) {
-            if (this.n != null) {
-                float f = this.j - (j / 200.0f);
-                this.j = f;
-                if (f <= 0.0f) {
-                    this.j = 0.0f;
-                    this.n = null;
-                }
-                c();
-                return;
-            }
-            return;
-        }
-        if (this.f != 1.0f) {
-            this.b = ((360 * j) / this.t) + this.b;
-            float f2 = this.c;
-            float f3 = this.d;
-            float f4 = f2 - f3;
-            if (f4 > 0.0f) {
-                long j2 = this.e + j;
-                this.e = j2;
-                if (j2 >= 300) {
-                    this.f = f2;
-                    this.d = f2;
-                    this.e = 0L;
-                } else {
-                    this.f = (y.getInterpolation(j2 / 300.0f) * f4) + f3;
-                }
-            }
-            c();
-        }
-        if (this.f < 1.0f || this.n == null) {
-            return;
-        }
-        float f5 = this.j - (j / 200.0f);
-        this.j = f5;
-        if (f5 <= 0.0f) {
-            this.j = 0.0f;
-            this.n = null;
-        }
-        c();
+    public void f() {
+        this.a.b();
+    }
+
+    public void g(int i) {
+        this.a.d(i, 1, null);
+    }
+
+    public final void h(int i, Object obj) {
+        this.a.d(i, 1, obj);
+    }
+
+    public void i(int i) {
+        this.a.e(i, 1);
+    }
+
+    public void j(int i, int i2) {
+        this.a.c(i, i2);
+    }
+
+    public void m(int i, int i2) {
+        this.a.d(i, i2, null);
+    }
+
+    public void n(int i, int i2, Object obj) {
+        this.a.d(i, i2, obj);
+    }
+
+    public void p(int i, int i2) {
+        this.a.e(i, i2);
+    }
+
+    public void q(int i, int i2) {
+        this.a.f(i, i2);
+    }
+
+    public void s(int i) {
+        this.a.f(i, 1);
+    }
+
+    public void w(cj9 cj9Var, int i, List list) {
+        t(cj9Var, i);
+    }
+
+    public cj9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        jq0 jq0Var = new jq0(context);
+        jq0Var.setOrientation(0);
+        jq0Var.setPadding(bm.M(16.0f), bm.M(8.0f), bm.M(16.0f), bm.M(8.0f));
+        ac acVar = new ac(context, (byte) 13);
+        jq0Var.b = acVar;
+        xw7.i(acVar);
+        acVar.setTextSize(1, 16.0f);
+        int i2 = p0c.A6;
+        r1c.X(acVar, i2, null);
+        acVar.setTag(Integer.valueOf(i2));
+        acVar.setMaxLines(2);
+        acVar.setEllipsize(TextUtils.TruncateAt.END);
+        jq0Var.addView(acVar, n6f.q(-1, -2, 1.0f, 16, 0, 0, bm.M(8.0f), 0));
+        TextView textView = new TextView(context);
+        jq0Var.a = textView;
+        textView.setTextSize(1, 14.0f);
+        int i3 = p0c.s6;
+        r1c.X(textView, i3, null);
+        textView.setTag(Integer.valueOf(i3));
+        jq0Var.addView(textView, n6f.p(-2, -2, 0.0f, 16));
+        jq0Var.setLayoutParams(new oi9(-1, -2));
+        return new lh9(jq0Var);
+    }
+
+    public void A(cj9 cj9Var) {
+    }
+
+    public void y(cj9 cj9Var) {
+    }
+
+    public void z(cj9 cj9Var) {
+    }
+
+    public void t(cj9 cj9Var, int i) {
     }
 }

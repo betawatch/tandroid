@@ -1,26 +1,29 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class apc implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ epc c;
+public final class apc extends wnc {
+    public final k0c c0;
+    public jp2 d0;
+    public boolean e0;
 
-    public apc(epc epcVar, int i) {
-        this.c = epcVar;
-        this.b = i;
+    public apc(Context context, k0c k0cVar) {
+        super(6, 0, k0cVar, context, false, false);
+        this.c0 = k0cVar;
+        this.c.setTextSize(14);
+        this.b.setTranslationY(-bm.O(0.33f));
+        this.c.setTranslationY(-bm.O(0.67f));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        epc epcVar = this.c;
-        epcVar.R = true;
-        epcVar.n.scrollBy(0, floatValue - this.a);
-        epcVar.R = false;
-        this.a = floatValue;
+    @Override // wnc
+    public final void i(int i) {
+        jp2 jp2Var;
+        super.i(i);
+        if (!this.e0 || (jp2Var = this.d0) == null) {
+            return;
+        }
+        this.a.setImageDrawable(jp2Var);
     }
 }

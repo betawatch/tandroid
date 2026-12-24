@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class xbe implements j58 {
-    public static final xbe a = new xbe();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        cyb.w(cyb.m(pyd.class, new ixd(1)));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class xbe extends c4 {
+    public static final Parcelable.Creator<xbe> CREATOR = new u8e((byte) 11);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+
+    public xbe(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

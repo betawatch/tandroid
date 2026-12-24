@@ -1,35 +1,32 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class i06 extends FrameLayout {
-    public View a;
-    public TextView b;
-    public ei9 c;
-    public LinearLayout d;
+public final class i06 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j06 b;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(80.0f), TLObject.FLAG_30));
+    public /* synthetic */ i06(j06 j06Var, byte b) {
+        this.a = b;
+        this.b = j06Var;
     }
 
-    public void setGravity(int i) {
-        this.b.setGravity(i);
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        TextView textView = this.b;
-        m7c.q(textView);
-        textView.setTextColor(i);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        j06 j06Var = this.b;
+        switch (b) {
+            case 0:
+                j06Var.e.T1 = null;
+                j06Var.requestLayout();
+                break;
+            default:
+                j06Var.e.T1 = null;
+                j06Var.a = false;
+                break;
+        }
     }
 }

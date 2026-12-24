@@ -1,27 +1,87 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class iv7 extends w03 {
-    public Object a;
-    public Object b;
-    public Object c;
-    public /* synthetic */ Object d;
-    public final /* synthetic */ kv7 e;
-    public int f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class iv7 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ cqc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iv7(kv7 kv7Var, v03 v03Var) {
-        super(v03Var);
-        this.e = kv7Var;
+    public /* synthetic */ iv7(int i, cqc cqcVar, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = cqcVar;
     }
 
-    @Override // jh0
-    public final Object invokeSuspend(Object obj) {
-        this.d = obj;
-        this.f |= TLObject.FLAG_31;
-        return this.e.c(null, this);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final cqc cqcVar = this.c;
+        final int i = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 0;
+                bm.g3(new Runnable() { // from class: jv7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        cqc cqcVar2 = cqcVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b3) {
+                            case 0:
+                                TL_feed.FeedSettings p = tLObject2 instanceof TL_feed.FeedMessages ? kv7.p((TL_feed.FeedMessages) tLObject2) : null;
+                                kv7.a(i2, p);
+                                cqcVar2.a(Boolean.valueOf(p != null));
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
+                                if (z) {
+                                    kv7.a(i2, (TL_feed.FeedSettings) tLObject2);
+                                }
+                                if (cqcVar2 != null) {
+                                    cqcVar2.a(Boolean.valueOf(z));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 1;
+                bm.g3(new Runnable() { // from class: jv7
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        cqc cqcVar2 = cqcVar;
+                        int i2 = i;
+                        TLObject tLObject2 = tLObject;
+                        switch (b32) {
+                            case 0:
+                                TL_feed.FeedSettings p = tLObject2 instanceof TL_feed.FeedMessages ? kv7.p((TL_feed.FeedMessages) tLObject2) : null;
+                                kv7.a(i2, p);
+                                cqcVar2.a(Boolean.valueOf(p != null));
+                                break;
+                            default:
+                                boolean z = tLObject2 instanceof TL_feed.FeedSettings;
+                                if (z) {
+                                    kv7.a(i2, (TL_feed.FeedSettings) tLObject2);
+                                }
+                                if (cqcVar2 != null) {
+                                    cqcVar2.a(Boolean.valueOf(z));
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

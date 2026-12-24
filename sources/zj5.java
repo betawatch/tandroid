@@ -1,165 +1,170 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
 import java.util.HashSet;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_exportChatInvite;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class zj5 extends bn9 {
-    public final LongSparseIntArray j3;
-    public final /* synthetic */ rk5 k3;
+public final class zj5 extends e implements tw7 {
+    public yj5 a;
+    public bi9 b;
+    public a64 c;
+    public long d;
+    public boolean e;
+    public TLRPC.TL_chatInviteExported f;
+    public boolean h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zj5(rk5 rk5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.k3 = rk5Var;
-        this.j3 = new LongSparseIntArray();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00ac  */
-    @Override // bn9, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        int i;
-        int i2;
-        View view;
-        zj5 zj5Var = this;
-        rk5 rk5Var = zj5Var.k3;
-        RectF rectF = rk5Var.o2;
-        LongSparseIntArray longSparseIntArray = rk5Var.q4;
-        hk5 hk5Var = rk5Var.P1;
-        boolean z = hk5Var.K != Float.MAX_VALUE;
-        LongSparseIntArray longSparseIntArray2 = zj5Var.j3;
-        longSparseIntArray2.clear();
-        for (int i3 = 0; i3 < longSparseIntArray.size(); i3++) {
-            longSparseIntArray2.put(longSparseIntArray.keyAt(i3), 1);
-        }
-        longSparseIntArray.clear();
-        int childCount = zj5Var.getChildCount();
-        float f2 = Float.MAX_VALUE;
-        float f3 = 0.0f;
-        int i4 = 0;
-        boolean z2 = false;
-        while (i4 < childCount) {
-            View childAt = zj5Var.getChildAt(i4);
-            co9 J = zj5Var.J(childAt);
-            if (J == null || (i2 = J.f) == 3 || i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) {
-                i = childCount;
-            } else {
-                if (i2 == 1) {
-                    View view2 = J.a;
-                    if (view2 instanceof fn5) {
-                        fn5 fn5Var = (fn5) view2;
-                        view = childAt;
-                        i = childCount;
-                        longSparseIntArray.append(fn5Var.getPeerId(), 1);
-                        if (longSparseIntArray2.get(fn5Var.getPeerId(), 0) == 0) {
-                            z2 = true;
-                        } else {
-                            longSparseIntArray2.delete(fn5Var.getPeerId());
-                        }
-                        if (z) {
-                            f3 = Math.max(f3, view.getY() + view.getMeasuredHeight());
-                            f2 = Math.min(f2, Math.max(0.0f, view.getY()));
-                        } else if (!hk5Var.I.contains(J)) {
-                            f2 = Math.min(f2, Math.max(0, view.getTop()));
-                            f3 = Math.max(f3, view.getBottom());
-                        }
-                    }
-                }
-                i = childCount;
-                view = childAt;
-                if (z) {
-                }
-            }
-            i4++;
-            zj5Var = this;
-            childCount = i;
-        }
-        if (longSparseIntArray2.size() > 0) {
-            z2 = true;
-        }
-        if (z2) {
-            rk5Var.H1();
-        }
-        if (z) {
-            float f4 = hk5Var.K;
-            float f5 = hk5Var.F;
-            float f6 = 1.0f - f5;
-            f = (f2 * f5) + (f4 * f6);
-            f3 = (f3 * f5) + (f6 * hk5Var.J);
-        } else {
-            f = f2;
-        }
-        if (f2 != Float.MAX_VALUE) {
-            rectF.set((getMeasuredWidth() - (cm.R1() ? Math.min(cm.M(420.0f), getMeasuredWidth()) : getMeasuredWidth())) >> 1, f, getMeasuredWidth() - r4, Math.min(getMeasuredHeight() - getTranslationY(), f3));
-            canvas.drawRoundRect(rectF, cm.M(13.0f), cm.M(13.0f), rk5Var.v2);
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.k3.L4) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        hk5 hk5Var = this.k3.P1;
-        HashSet hashSet = hk5Var.I;
-        rk5 rk5Var = hk5Var.L;
-        HashSet hashSet2 = hk5Var.H;
-        if (hk5Var.G == null) {
-            hashSet2.clear();
-            hashSet2.addAll(hk5Var.q);
-            hashSet.clear();
-            hashSet.addAll(hk5Var.p);
-            hk5Var.J = 0.0f;
-            hk5Var.K = Float.MAX_VALUE;
-            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
-                return;
-            }
-            zj5 zj5Var = rk5Var.I1;
-            int childCount = zj5Var.getChildCount();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = zj5Var.getChildAt(i6);
-                co9 J = zj5Var.J(childAt);
-                if (J != null && (i5 = J.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(J)) {
-                    hk5Var.J = Math.max(hk5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                    hk5Var.K = Math.min(hk5Var.K, Math.max(0.0f, childAt.getY()));
-                }
-            }
-            hk5Var.F = 0.0f;
-            zj5Var.invalidate();
+    public final void Z(boolean z) {
+        this.e = true;
+        TLMethod_messages_exportChatInvite tLMethod_messages_exportChatInvite = new TLMethod_messages_exportChatInvite();
+        tLMethod_messages_exportChatInvite.peer = getMessagesController().l1(-this.d);
+        ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLMethod_messages_exportChatInvite, new ca1((byte) 5, this, z)), this.classGuid);
+        yj5 yj5Var = this.a;
+        if (yj5Var != null) {
+            yj5Var.f();
         }
     }
 
-    @Override // bn9, android.view.View
-    public final void setVisibility(int i) {
-        if (getVisibility() != i) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof yk5) {
-                    this.k3.y0((yk5) childAt, childAt.isAttachedToWindow() && i == 0);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(p0c.A6));
+        hashSet.add(Integer.valueOf(p0c.v6));
+        hashSet.add(Integer.valueOf(p0c.V6));
+        hashSet.add(Integer.valueOf(p0c.X6));
+        hashSet.add(Integer.valueOf(p0c.c6));
+        hashSet.add(Integer.valueOf(p0c.n8));
+        hashSet.add(Integer.valueOf(p0c.u8));
+        hashSet.add(Integer.valueOf(p0c.p8));
+        hashSet.add(Integer.valueOf(p0c.m8));
+        hashSet.add(Integer.valueOf(p0c.X5));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(wi6.M0(2131748821, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ui2(this, (byte) 26));
+        this.a = new yj5(this, context);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        a64 a64Var = new a64(context, null);
+        this.c = a64Var;
+        a64Var.b();
+        bi9 bi9Var = new bi9(context, null);
+        this.b = bi9Var;
+        bi9Var.z1();
+        this.b.setSectionsDrawBackground(true);
+        this.b.setLayoutManager(new cc6(1, false));
+        this.b.setEmptyView(this.c);
+        this.b.setVerticalScrollBarEnabled(false);
+        frameLayout.addView(this.b, n6f.e(-1, -1, 51));
+        frameLayout.addView(this.c, n6f.e(-1, -1, 51));
+        this.b.setAdapter(this.a);
+        this.b.setOnItemClickListener(new wk4(this, (byte) 4));
+        return this.fragmentView;
+    }
+
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        long j = this.d;
+        if (i == xw7.V) {
+            TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
+            int intValue = ((Integer) objArr[1]).intValue();
+            if (chatFull.id == j && intValue == this.classGuid) {
+                TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) getMessagesController().r.f(j);
+                this.f = tL_chatInviteExported;
+                if (tL_chatInviteExported == null) {
+                    Z(false);
+                    return;
+                }
+                this.e = false;
+                yj5 yj5Var = this.a;
+                if (yj5Var != null) {
+                    yj5Var.f();
                 }
             }
         }
-        super.setVisibility(i);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final bi9 getListViewForSimpleGlass() {
+        return this.b;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(new t1c(this.c, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (s1c) null, p0c.b6));
+        return arrayList;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        super.onFragmentCreate();
+        xw7.f(this.currentAccount).b(this, xw7.V);
+        getMessagesController().g3(this.classGuid, this.d, true);
+        this.e = true;
+        this.h = true;
+        this.n = 2;
+        this.r = 3;
+        this.s = 4;
+        this.x = 6;
+        this.w = 5;
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        xw7.f(this.currentAccount).n(this, xw7.V);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        yj5 yj5Var = this.a;
+        if (yj5Var != null) {
+            yj5Var.f();
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onThemeColorsChanged() {
+        super.onThemeColorsChanged();
+        try {
+            a64 a64Var = this.c;
+            if (a64Var != null) {
+                a64Var.setProgressBarColor(p0c.v0(null, p0c.b6, false));
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

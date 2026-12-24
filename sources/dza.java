@@ -1,47 +1,46 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import j$.util.Objects;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dza implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fza b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class dza {
+    public final long a;
+    public final long b;
+    public final int c;
 
-    public /* synthetic */ dza(fza fzaVar, String str, byte b) {
-        this.a = b;
-        this.b = fzaVar;
-        this.c = str;
+    public dza(long j, int i, long j2) {
+        uaf.f(j < j2);
+        this.a = j;
+        this.b = j2;
+        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                fza fzaVar = this.b;
-                String str = this.c;
-                fzaVar.getClass();
-                cm.f3(new dza(fzaVar, str, b));
-                break;
-            default:
-                fza fzaVar2 = this.b;
-                String str2 = this.c;
-                ArrayList arrayList = null;
-                fzaVar2.f = null;
-                if (!dg2.T(fzaVar2.n) && fzaVar2.s.U0 != null) {
-                    arrayList = new ArrayList(fzaVar2.s.U0.participants.participants);
-                }
-                fzaVar2.r = 2;
-                if (arrayList != null) {
-                    Utilities.g.b(new es9(fzaVar2, str2, arrayList, (byte) 29));
-                } else {
-                    fzaVar2.r = 1;
-                }
-                fzaVar2.e.g(str2, false, false, true, false, dg2.T(fzaVar2.n) ? fzaVar2.n.id : 0L, false, 2, 1);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && dza.class == obj.getClass()) {
+            dza dzaVar = (dza) obj;
+            if (this.a == dzaVar.a && this.b == dzaVar.b && this.c == dzaVar.c) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b), Integer.valueOf(this.c));
+    }
+
+    public final String toString() {
+        String str = spc.a;
+        Locale locale = Locale.US;
+        StringBuilder o = vu8.o(this.a, "Segment: startTimeMs=", ", endTimeMs=");
+        o.append(this.b);
+        o.append(", speedDivisor=");
+        o.append(this.c);
+        return o.toString();
     }
 }

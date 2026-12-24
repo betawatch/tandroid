@@ -1,28 +1,27 @@
 // default package
 
-import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gwe extends xud {
-    public final /* synthetic */ di0 g;
+public final class gwe extends c4 {
+    public static final Parcelable.Creator<gwe> CREATOR = new uhe((byte) 27);
+    public final int a;
+    public final int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gwe(di0 di0Var, int i, Bundle bundle) {
-        super(di0Var, i, bundle);
-        this.g = di0Var;
+    public gwe(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // xud
-    public final boolean a() {
-        this.g.o.a(sw2.f);
-        return true;
-    }
-
-    @Override // xud
-    public final void b(sw2 sw2Var) {
-        di0 di0Var = this.g;
-        di0Var.o.a(sw2Var);
-        di0Var.s(sw2Var);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        ucf.s(parcel, r);
     }
 }

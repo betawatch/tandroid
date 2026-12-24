@@ -1,17 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class s07 {
-    public final ug7 a;
-    public final float b;
-    public final int c;
-    public final int d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-    public s07(ug7 ug7Var) {
-        this.a = ug7Var;
-        this.b = ug7Var.b0;
-        this.c = ug7Var.d0;
-        this.d = ug7Var.i0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class s07 extends c4 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public static final ql6 e = new ql6("MediaLiveSeekableRange", null);
+    public static final Parcelable.Creator<s07> CREATOR = new nzd((byte) 1);
+
+    public s07(long j, long j2, boolean z, boolean z2) {
+        this.a = Math.max(j, 0L);
+        this.b = Math.max(j2, 0L);
+        this.c = z;
+        this.d = z2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof s07)) {
+            return false;
+        }
+        s07 s07Var = (s07) obj;
+        return this.a == s07Var.a && this.b == s07Var.b && this.c == s07Var.c && this.d == s07Var.d;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        ucf.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

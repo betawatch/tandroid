@@ -1,82 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import android.util.Log;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class wye {
-    public static Object a(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
+    public static String a(Context context, int i) {
+        if (context == null) {
+            return "";
         }
-        nn6.k(le9.l(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
-    }
-
-    public static int b(int i, int i2, int i3) {
-        return (i & (~i3)) | (i2 & i3);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x002a, code lost:
-    
-        r6 = r6 & r11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x002b, code lost:
-    
-        if (r5 != (-1)) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x002d, code lost:
-    
-        e(r1, r6, r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0030, code lost:
-    
-        return r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0031, code lost:
-    
-        r13[r5] = b(r13[r5], r6, r11);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0039, code lost:
-    
-        return r2;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
-        int b = gaf.b(obj);
-        int i2 = b & i;
-        int d = d(i2, obj3);
-        if (d != 0) {
-            int i3 = ~i;
-            int i4 = b & i3;
-            int i5 = -1;
-            while (true) {
-                int i6 = d - 1;
-                int i7 = iArr[i6];
-                if ((i7 & i3) != i4 || !chf.a(obj, objArr[i6]) || (objArr2 != null && !chf.a(obj2, objArr2[i6]))) {
-                    int i8 = i7 & i;
-                    if (i8 == 0) {
-                        break;
-                    }
-                    i5 = i6;
-                    d = i8;
-                }
+        if (i == 1) {
+            return context.getString(R.string.fingerprint_error_hw_not_available);
+        }
+        if (i != 7) {
+            switch (i) {
+                case 9:
+                    break;
+                case 10:
+                    return context.getString(R.string.fingerprint_error_user_canceled);
+                case 11:
+                    return context.getString(R.string.fingerprint_error_no_fingerprints);
+                case 12:
+                    return context.getString(R.string.fingerprint_error_hw_not_present);
+                default:
+                    Log.e("BiometricUtils", "Unknown error code: " + i);
+                    return context.getString(R.string.default_error_msg);
             }
         }
-        return -1;
-    }
-
-    public static int d(int i, Object obj) {
-        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? ((short[]) obj)[i] & 65535 : ((int[]) obj)[i];
-    }
-
-    public static void e(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
-        } else {
-            ((int[]) obj)[i] = i2;
-        }
+        return context.getString(R.string.fingerprint_error_lockout);
     }
 }

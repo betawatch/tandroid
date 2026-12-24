@@ -1,244 +1,108 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class eg1 {
-    public final /* synthetic */ byte a;
-    public byte[] b;
-    public int c;
-    public int d;
-    public int e;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-    public eg1(int i, int i2) {
-        this.a = (byte) 0;
-        this.c = i;
-        this.d = i2;
-        this.b = new byte[(i2 << 1) - 1];
-        this.e = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class eg1 extends FrameLayout {
+    public static final /* synthetic */ int f = 0;
+    public final ud6 a;
+    public final dg1 b;
+    public Integer c;
+    public ValueAnimator d;
+    public final /* synthetic */ fg1 e;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eg1(fg1 fg1Var, Activity activity) {
+        super(activity);
+        this.e = fg1Var;
+        fg1Var.G = this;
+        setPadding(bm.M(18.0f), bm.M(10.0f), bm.M(18.0f), bm.M(17.0f));
+        byte b = 0;
+        setClipChildren(false);
+        ud6 ud6Var = new ud6(activity, null);
+        this.a = ud6Var;
+        ud6Var.setTextSize(1, 15.0f);
+        int i = p0c.z6;
+        r1c.X(ud6Var, i, null);
+        ud6Var.setGravity(wi6.a0 ? 5 : 3);
+        int i2 = p0c.D6;
+        r1c.G(ud6Var, i2, null);
+        int i3 = p0c.E6;
+        r1c.C(ud6Var, i3, null);
+        ud6Var.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
+        dg1 dg1Var = new dg1(b, activity, this);
+        fg1Var.H = dg1Var;
+        this.b = dg1Var;
+        dg1Var.setTextSize(1, 15.0f);
+        r1c.X(dg1Var, i, null);
+        dg1Var.setGravity(wi6.a0 ? 5 : 3);
+        r1c.G(dg1Var, i2, null);
+        r1c.C(dg1Var, i3, null);
+        dg1Var.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
+        addView(ud6Var, n6f.e(-1, -2, 48));
+        addView(dg1Var, n6f.e(-1, -2, 48));
+        if (fg1Var.y == 0) {
+            ud6Var.setText(bm.W2(wi6.M0(2131743137, null)));
+            return;
+        }
+        String M0 = wi6.M0(2131752913, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+        int indexOf = M0.indexOf(42);
+        int lastIndexOf = M0.lastIndexOf(42);
+        if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
+            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
+            spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
+            spannableStringBuilder.setSpan(new clc("https://fragment.com", (gzb) null), indexOf, lastIndexOf - 1, 33);
+        }
+        ud6Var.setText(spannableStringBuilder);
     }
 
     public final void a() {
-        int i;
-        int i2 = this.c;
-        nif.q(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
-    }
-
-    public final int b() {
-        return ((this.e - this.c) << 3) - this.d;
-    }
-
-    public final void c() {
-        if (this.d == 0) {
-            return;
+        dg1 dg1Var = this.b;
+        if (dg1Var.getVisibility() == 0) {
+            dg1Var.measure(View.MeasureSpec.makeMeasureSpec((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30), -2137483649);
         }
-        this.d = 0;
-        this.c++;
-        a();
-    }
-
-    public final int d() {
-        nif.q(this.d == 0);
-        return this.c;
-    }
-
-    public final boolean e() {
-        switch (this.a) {
-            case 1:
-                boolean z = (this.b[this.c] & (128 >> this.d)) != 0;
-                m();
-                return z;
-            default:
-                boolean z2 = (((this.b[this.d] & 255) >> this.e) & 1) == 1;
-                n(1);
-                return z2;
+        ValueAnimator valueAnimator = this.d;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
+        Integer num = this.c;
+        final int measuredHeight = num == null ? getMeasuredHeight() : num.intValue();
+        int M = bm.M(27.0f);
+        ud6 ud6Var = this.a;
+        final int height = ud6Var.getHeight() + M + ((dg1Var.getVisibility() != 0 || TextUtils.isEmpty(dg1Var.getText())) ? 0 : bm.M(8.0f) + dg1Var.getMeasuredHeight());
+        final float translationY = ud6Var.getTranslationY();
+        final float M2 = (dg1Var.getVisibility() != 0 || TextUtils.isEmpty(dg1Var.getText())) ? 0.0f : bm.M(8.0f) + dg1Var.getMeasuredHeight();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.d = ofFloat;
+        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: cg1
+            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
+                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                eg1 eg1Var = eg1.this;
+                eg1Var.a.setTranslationY(bm.V1(translationY, M2, floatValue));
+                eg1Var.c = Integer.valueOf(bm.Y1(floatValue, measuredHeight, height));
+                eg1Var.requestLayout();
+            }
+        });
+        this.d.setDuration(200L);
+        this.d.setInterpolator(a73.h);
+        this.d.start();
     }
 
-    public final int f(int i) {
-        switch (this.a) {
-            case 1:
-                if (i == 0) {
-                    return 0;
-                }
-                this.d += i;
-                int i2 = 0;
-                while (true) {
-                    int i3 = this.d;
-                    if (i3 <= 8) {
-                        byte[] bArr = this.b;
-                        int i4 = this.c;
-                        int i5 = (i2 | ((bArr[i4] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
-                        if (i3 == 8) {
-                            this.d = 0;
-                            this.c = i4 + 1;
-                        }
-                        a();
-                        return i5;
-                    }
-                    int i6 = i3 - 8;
-                    this.d = i6;
-                    byte[] bArr2 = this.b;
-                    int i7 = this.c;
-                    this.c = i7 + 1;
-                    i2 |= (bArr2[i7] & 255) << i6;
-                }
-            default:
-                int i8 = this.d;
-                int min = Math.min(i, 8 - this.e);
-                byte[] bArr3 = this.b;
-                int i9 = i8 + 1;
-                int i10 = ((bArr3[i8] & 255) >> this.e) & (v18.d4 >> (8 - min));
-                while (min < i) {
-                    i10 |= (bArr3[i9] & 255) << min;
-                    min += 8;
-                    i9++;
-                }
-                int i11 = i10 & ((-1) >>> (32 - i));
-                n(i);
-                return i11;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        Integer num = this.c;
+        if (num != null) {
+            i2 = View.MeasureSpec.makeMeasureSpec(num.intValue(), TLObject.FLAG_30);
         }
-    }
-
-    public final void g(int i, byte[] bArr) {
-        int i2 = i >> 3;
-        for (int i3 = 0; i3 < i2; i3++) {
-            byte[] bArr2 = this.b;
-            int i4 = this.c;
-            int i5 = i4 + 1;
-            this.c = i5;
-            byte b = bArr2[i4];
-            int i6 = this.d;
-            byte b2 = (byte) (b << i6);
-            bArr[i3] = b2;
-            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
-        }
-        int i7 = i & 7;
-        if (i7 == 0) {
-            return;
-        }
-        byte b3 = (byte) (bArr[i2] & (v18.d4 >> i7));
-        bArr[i2] = b3;
-        int i8 = this.d;
-        if (i8 + i7 > 8) {
-            byte[] bArr3 = this.b;
-            int i9 = this.c;
-            this.c = i9 + 1;
-            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
-            i8 -= 8;
-            this.d = i8;
-        }
-        int i10 = i8 + i7;
-        this.d = i10;
-        byte[] bArr4 = this.b;
-        int i11 = this.c;
-        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
-        if (i10 == 8) {
-            this.d = 0;
-            this.c = i11 + 1;
-        }
-        a();
-    }
-
-    public final long h(int i) {
-        if (i <= 32) {
-            int f = f(i);
-            String str = ovc.a;
-            return f & 4294967295L;
-        }
-        int f2 = f(i - 32);
-        int f3 = f(32);
-        String str2 = ovc.a;
-        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
-    }
-
-    public final void i(int i, byte[] bArr) {
-        nif.q(this.d == 0);
-        System.arraycopy(this.b, this.c, bArr, 0, i);
-        this.c += i;
-        a();
-    }
-
-    public final void j(int i, byte[] bArr) {
-        this.b = bArr;
-        this.c = 0;
-        this.d = 0;
-        this.e = i;
-    }
-
-    public final void k(jd8 jd8Var) {
-        j(jd8Var.c, jd8Var.a);
-        l(jd8Var.b << 3);
-    }
-
-    public final void l(int i) {
-        int i2 = i / 8;
-        this.c = i2;
-        this.d = i - (i2 << 3);
-        a();
-    }
-
-    public final void m() {
-        int i = this.d + 1;
-        this.d = i;
-        if (i == 8) {
-            this.d = 0;
-            this.c++;
-        }
-        a();
-    }
-
-    public final void n(int i) {
-        int i2;
-        switch (this.a) {
-            case 1:
-                int i3 = i / 8;
-                int i4 = this.c + i3;
-                this.c = i4;
-                int i5 = (i - (i3 << 3)) + this.d;
-                this.d = i5;
-                if (i5 > 7) {
-                    this.c = i4 + 1;
-                    this.d = i5 - 8;
-                }
-                a();
-                break;
-            default:
-                int i6 = i / 8;
-                int i7 = this.d + i6;
-                this.d = i7;
-                int i8 = (i - (i6 << 3)) + this.e;
-                this.e = i8;
-                if (i8 > 7) {
-                    i7++;
-                    this.d = i7;
-                    i8 -= 8;
-                    this.e = i8;
-                }
-                nif.q(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
-                break;
-        }
-    }
-
-    public final void o(int i) {
-        nif.q(this.d == 0);
-        this.c += i;
-        a();
-    }
-
-    public eg1(byte[] bArr) {
-        this.a = (byte) 2;
-        this.b = bArr;
-        this.c = bArr.length;
-    }
-
-    public eg1(int i, byte[] bArr) {
-        this.a = (byte) 1;
-        this.b = bArr;
-        this.e = i;
-    }
-
-    public eg1() {
-        this.a = (byte) 1;
-        this.b = ovc.b;
+        super.onMeasure(i, i2);
     }
 }

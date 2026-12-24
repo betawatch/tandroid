@@ -1,18 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class h49 implements nb4, wpc {
+    public final /* synthetic */ mra a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class h49 extends w03 {
-    public qk4 a;
-    public /* synthetic */ Object b;
-    public int c;
+    public /* synthetic */ h49(mra mraVar) {
+        this.a = mraVar;
+    }
 
-    @Override // jh0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return sif.a(null, null, this);
+    @Override // wpc
+    public final Object i(Integer num, Object obj) {
+        mra mraVar = this.a;
+        mraVar.j();
+        if (num.intValue() != -1) {
+            return Boolean.FALSE;
+        }
+        mraVar.i(new g49(mraVar, (byte) 1), null);
+        return Boolean.TRUE;
+    }
+
+    @Override // nb4
+    public final void y(int i, float f, float f2, ob4 ob4Var) {
+        this.a.o();
+    }
+
+    @Override // nb4
+    public final void o0(float f, int i) {
     }
 }

@@ -1,71 +1,51 @@
 // default package
 
+import android.text.TextUtils;
 import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class e3b implements wi6, fk3 {
-    public final View a;
-    public boolean b;
-    public float c = 1.0f;
-    public float d = 1.0f;
-    public float e = 1.0f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class e3b implements xpc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o6b b;
 
-    public e3b(View view) {
-        this.a = view;
+    public /* synthetic */ e3b(o6b o6bVar, byte b) {
+        this.a = b;
+        this.b = o6bVar;
     }
 
-    @Override // fk3
-    public final void a() {
-        View view = this.a;
-        if (f3b.g(view)) {
-            return;
+    @Override // xpc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                this.b.x2((View) obj2, (CharSequence) obj, ((Boolean) obj3).booleanValue());
+                break;
+            default:
+                ArrayList arrayList = (ArrayList) obj;
+                o6b o6bVar = this.b;
+                pv0 pv0Var = new pv0((Object) o6bVar, obj3, (Object) arrayList, obj2, (byte) 23);
+                ArrayList arrayList2 = new ArrayList();
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj4 = arrayList.get(i);
+                    i++;
+                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
+                    if ((starGift instanceof TL_stars.TL_starGiftUnique) && !o6bVar.S2.contains(starGift.slug) && (o6bVar.T2.contains(starGift.slug) || o6bVar.B2((TL_stars.TL_starGiftUnique) starGift) || (!TextUtils.isEmpty(starGift.gift_address) && c.F(o6bVar.a).D().c(starGift.gift_address)))) {
+                        arrayList2.add((TL_stars.TL_starGiftUnique) starGift);
+                    }
+                }
+                if (!arrayList2.isEmpty()) {
+                    o6bVar.g2(arrayList2, 0, new dv7((Object) new boolean[]{false}, (Object) pv0Var, (Object) new int[]{arrayList2.size()}, (byte) 10));
+                    break;
+                } else {
+                    pv0Var.a(Boolean.TRUE);
+                    break;
+                }
+                break;
         }
-        if (view instanceof g3b) {
-            ((g3b) view).X();
-        } else {
-            view.setVisibility(8);
-        }
-        c(1.0f, 1.0f);
-    }
-
-    @Override // wi6
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final void c(float f, float f2) {
-        float f3 = this.c;
-        if (f3 == f && this.d == f2) {
-            return;
-        }
-        View view = this.a;
-        if (f3 == 1.0f) {
-            this.e = view.getAlpha();
-        }
-        this.c = f;
-        this.d = f2;
-        view.setAlpha(this.e * f);
-        float min = Math.min(cm.U1(0.6f, 1.0f, f), f2);
-        view.setScaleX(min);
-        view.setScaleY(min);
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof e3b) && ((e3b) obj).a == this.a;
-    }
-
-    @Override // wi6
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
-    }
-
-    @Override // wi6
-    public final int getWidth() {
-        return f3b.e(this.a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
     }
 }

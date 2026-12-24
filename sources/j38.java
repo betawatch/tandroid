@@ -1,72 +1,61 @@
 // default package
 
-import android.content.Intent;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.ui.PopupNotificationActivity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class j38 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t38 b;
-    public final /* synthetic */ ArrayList c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class j38 implements tw7 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ g38 d;
 
-    public /* synthetic */ j38(t38 t38Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = t38Var;
-        this.c = arrayList;
+    public /* synthetic */ j38(String str, int i, long j, g38 g38Var) {
+        this.a = str;
+        this.b = i;
+        this.c = j;
+        this.d = g38Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                t38 t38Var = this.b;
-                t38Var.x = this.c;
-                Intent intent = new Intent(a.b, (Class<?>) PopupNotificationActivity.class);
-                intent.putExtra("force", true);
-                intent.putExtra("currentAccount", t38Var.currentAccount);
-                intent.setFlags(268763140);
-                a.b.startActivity(intent);
-                a.b.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
-                break;
-            case 1:
-                t38 t38Var2 = this.b;
-                ArrayList arrayList = this.c;
-                int size = arrayList.size();
-                for (int i = 0; i < size; i++) {
-                    t38Var2.w.remove(arrayList.get(i));
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+        TLRPC.Message message;
+        if (i != 1 || objArr.length < 2) {
+            return;
+        }
+        Object obj = objArr[1];
+        if (obj instanceof ArrayList) {
+            ArrayList arrayList = (ArrayList) obj;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (i3 < size) {
+                Object obj2 = arrayList.get(i3);
+                i3++;
+                if ((obj2 instanceof fc7) && (message = ((fc7) obj2).k) != null) {
+                    TLRPC.MessageAction messageAction = message.action;
+                    if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                        TL_stars.StarGift starGift = ((TLRPC.TL_messageActionStarGiftUnique) messageAction).gift;
+                        if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                            String str = ((TL_stars.TL_starGiftUnique) starGift).slug;
+                            String str2 = this.a;
+                            if (TextUtils.equals(str2, str)) {
+                                a9b v = a9b.v(this.b, false);
+                                v.O(str2);
+                                v.M(this.c);
+                                this.d.run();
+                                return;
+                            }
+                        } else {
+                            continue;
+                        }
+                    } else {
+                        continue;
+                    }
                 }
-                v18.e().k(v18.i4, new Object[0]);
-                break;
-            case 2:
-                t38 t38Var3 = this.b;
-                ArrayList arrayList2 = this.c;
-                int size2 = arrayList2.size();
-                for (int i2 = 0; i2 < size2; i2++) {
-                    t38Var3.w.remove(arrayList2.get(i2));
-                }
-                v18.e().k(v18.i4, new Object[0]);
-                break;
-            case 3:
-                t38 t38Var4 = this.b;
-                ArrayList arrayList3 = this.c;
-                int size3 = arrayList3.size();
-                for (int i3 = 0; i3 < size3; i3++) {
-                    t38Var4.w.remove(arrayList3.get(i3));
-                }
-                v18.e().k(v18.i4, new Object[0]);
-                break;
-            default:
-                t38 t38Var5 = this.b;
-                ArrayList arrayList4 = this.c;
-                int size4 = arrayList4.size();
-                for (int i4 = 0; i4 < size4; i4++) {
-                    t38Var5.w.remove(arrayList4.get(i4));
-                }
-                v18.e().k(v18.i4, new Object[0]);
-                break;
+            }
         }
     }
 }

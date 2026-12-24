@@ -1,94 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class f1f extends x8e {
-    private static volatile bje zzbg;
-    private static final f1f zzbiv;
-    private int zzbb;
-    private String zzbis = "";
-    private long zzbit;
-    private long zzbiu;
-    private int zzya;
+public final class f1f implements m08 {
+    public static final f1f a = new f1f();
 
     static {
-        f1f f1fVar = new f1f();
-        zzbiv = f1fVar;
-        x8e.c(f1f.class, f1fVar);
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static e1f j() {
-        return (e1f) ((v8e) zzbiv.a(5));
-    }
-
-    /* JADX WARN: Type inference failed for: r2v12, types: [bje, java.lang.Object] */
-    @Override // x8e
-    public final Object a(int i) {
-        bje bjeVar;
-        switch (q1f.a[i - 1]) {
-            case 1:
-                return new f1f();
-            case 2:
-                return new e1f(zzbiv);
-            case 3:
-                return new fke(zzbiv, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0005\u0000\u0000\u0000\u0001\u0004\u0000\u0002\b\u0001\u0003\u0002\u0002\u0004\u0002\u0003", new Object[]{"zzbb", "zzya", "zzbis", "zzbit", "zzbiu"});
-            case 4:
-                return zzbiv;
-            case 5:
-                bje bjeVar2 = zzbg;
-                if (bjeVar2 != null) {
-                    return bjeVar2;
-                }
-                synchronized (f1f.class) {
-                    bje bjeVar3 = zzbg;
-                    bjeVar = bjeVar3;
-                    if (bjeVar3 == null) {
-                        ?? w8eVar = new w8e();
-                        zzbg = w8eVar;
-                        bjeVar = w8eVar;
-                    }
-                }
-                return bjeVar;
-            case 6:
-                return (byte) 1;
-            default:
-                hpd.a();
-            case 7:
-                return null;
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    public final int e() {
-        return this.zzya;
-    }
-
-    public final boolean f() {
-        return (this.zzbb & 1) == 1;
-    }
-
-    public final String g() {
-        return this.zzbis;
-    }
-
-    public final long h() {
-        return this.zzbit;
-    }
-
-    public final long i() {
-        return this.zzbiu;
-    }
-
-    public final void k(String str) {
-        this.zzbb |= 2;
-        this.zzbis = str;
-    }
-
-    public final void l(long j) {
-        this.zzbb |= 4;
-        this.zzbit = j;
-    }
-
-    public final void m(long j) {
-        this.zzbb |= 8;
-        this.zzbiu = j;
+        throw null;
     }
 }

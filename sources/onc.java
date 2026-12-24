@@ -1,27 +1,49 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class onc implements za6, ya6 {
-    public final /* synthetic */ boc a;
-    public final /* synthetic */ TL_stories.StoryItem b;
-    public final /* synthetic */ znc c;
+public final class onc implements yz2 {
+    public final onc a;
+    public final eb3 b;
 
-    public /* synthetic */ onc(boc bocVar, TL_stories.StoryItem storyItem, znc zncVar) {
-        this.a = bocVar;
-        this.b = storyItem;
-        this.c = zncVar;
+    public onc(onc oncVar, eb3 eb3Var) {
+        this.a = oncVar;
+        this.b = eb3Var;
     }
 
-    @Override // za6
-    public final void a(String str) {
-        cm.f3(new r9b((Object) this.a, (Object) this.b, (Object) str, (Object) this.c, (byte) 19));
+    public final void a(eb3 eb3Var) {
+        if (this.b == eb3Var) {
+            cub.b("Calling updateData inside updateData on the same DataStore instance is not supported\nsince updates made in the parent updateData call will not be visible to the nested\nupdateData call. See https://issuetracker.google.com/issues/241760537 for details.");
+            return;
+        }
+        onc oncVar = this.a;
+        if (oncVar != null) {
+            oncVar.a(eb3Var);
+        }
     }
 
-    @Override // ya6
-    public final void j(Exception exc) {
-        cm.f3(new hsb(this.a, this.b, this.c, (byte) 14));
+    @Override // a03
+    public final Object fold(Object obj, ow4 ow4Var) {
+        return ow4Var.invoke(obj, this);
+    }
+
+    @Override // a03
+    public final yz2 get(zz2 zz2Var) {
+        return yre.a(this, zz2Var);
+    }
+
+    @Override // yz2
+    public final zz2 getKey() {
+        return mo7.d;
+    }
+
+    @Override // a03
+    public final a03 minusKey(zz2 zz2Var) {
+        return yre.b(this, zz2Var);
+    }
+
+    @Override // a03
+    public final a03 plus(a03 a03Var) {
+        return yre.c(this, a03Var);
     }
 }

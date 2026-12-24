@@ -1,38 +1,21 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ip9 extends uz5 {
-    public final /* synthetic */ jp9 c;
+public final class ip9 extends j26 {
+    public final gc1 e;
 
-    public ip9(jp9 jp9Var) {
-        this.c = jp9Var;
+    public ip9(gc1 gc1Var) {
+        this.e = gc1Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        jp9 jp9Var = this.c;
-        nif.j(i, jp9Var.h);
-        Object[] objArr = jp9Var.e;
-        int i2 = i << 1;
-        boolean z = jp9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    @Override // j26
+    public final boolean k() {
+        return false;
     }
 
-    @Override // pz5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.h;
+    @Override // j26
+    public final void l(Throwable th) {
+        this.e.resumeWith(emc.a);
     }
 }

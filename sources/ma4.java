@@ -1,47 +1,182 @@
 // default package
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r4v1 ma4, still in use, count: 1, list:
-  (r4v1 ma4) from 0x0033: FILLED_NEW_ARRAY (r1v1 ma4), (r0v0 ma4), (r5v1 ma4), (r4v1 ma4) A[WRAPPED] (LINE:52) elemType: ma4
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ma4 {
-    b(1),
-    c(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(3),
-    d(2);
+import android.util.SparseIntArray;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public static final ma4[] e;
-    public final byte a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public class ma4 extends jc5 {
+    public final boolean Q;
+    public final SparseIntArray R;
+    public final SparseIntArray S;
+    public int T;
+    public int U;
+    public int V;
+    public int W;
 
-    static {
-        ma4 ma4Var = b;
-        ma4 ma4Var2 = c;
-        ma4 ma4Var3 = d;
-        e = new ma4[]{ma4Var2, ma4Var, ma4Var3, r4};
+    public ma4(int i, boolean z) {
+        super(i);
+        this.R = new SparseIntArray();
+        this.S = new SparseIntArray();
+        this.Q = z;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ma4(int i) {
-        this.a = i;
+    public static jya A1(jya jyaVar) {
+        if (jyaVar == null) {
+            return null;
+        }
+        float f = jyaVar.a;
+        float f2 = 100.0f;
+        if (f == 0.0f) {
+            jyaVar.a = 100.0f;
+            f = 100.0f;
+        }
+        float f3 = jyaVar.b;
+        if (f3 == 0.0f) {
+            jyaVar.b = 100.0f;
+        } else {
+            f2 = f3;
+        }
+        float f4 = f / f2;
+        if (f4 <= 4.0f && f4 >= 0.2f) {
+            return jyaVar;
+        }
+        float max = Math.max(f, f2);
+        jyaVar.a = max;
+        jyaVar.b = max;
+        return jyaVar;
     }
 
-    public static ma4 valueOf(String str) {
-        return (ma4) Enum.valueOf(ma4.class, str);
+    public jya B1(int i) {
+        return new jya(100.0f, 100.0f);
     }
 
-    public static ma4[] values() {
-        return (ma4[]) f.clone();
+    public final boolean C1(int i) {
+        z1();
+        return this.S.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID) != Integer.MAX_VALUE;
+    }
+
+    @Override // jc5, ni9
+    public final int H(yj2 yj2Var, zi9 zi9Var) {
+        return zi9Var.b();
+    }
+
+    @Override // jc5, ni9
+    public final int u(yj2 yj2Var, zi9 zi9Var) {
+        return 1;
+    }
+
+    @Override // jc5, cc6, ni9
+    public final boolean x0() {
+        return false;
+    }
+
+    public final void z1() {
+        int i;
+        int min;
+        boolean z;
+        float f;
+        SparseIntArray sparseIntArray = this.R;
+        if (sparseIntArray.size() == z() && this.W == this.m && this.T == this.J) {
+            return;
+        }
+        int i2 = this.m;
+        this.W = i2;
+        float f2 = i2;
+        if (f2 == 0.0f) {
+            f2 = 100.0f;
+        }
+        sparseIntArray.clear();
+        SparseIntArray sparseIntArray2 = this.S;
+        sparseIntArray2.clear();
+        boolean z2 = false;
+        this.V = 0;
+        this.U = 0;
+        int z3 = z();
+        this.T = z3;
+        if (z3 == 0) {
+            return;
+        }
+        int M = bm.M(100.0f);
+        int i3 = this.J;
+        boolean z4 = this.Q;
+        int i4 = z3 + (z4 ? 1 : 0);
+        int i5 = 0;
+        int i6 = 0;
+        int i7 = i3;
+        while (i5 < i4) {
+            jya A1 = i5 < z3 ? A1(B1(i5)) : null;
+            if (A1 == null) {
+                z = i6 != 0 ? true : z2;
+                i = M;
+                min = i3;
+            } else {
+                i = M;
+                min = Math.min(i3, (int) Math.floor((((A1.a / A1.b) * M) / f2) * i3));
+                boolean z5 = i7 < min || (min > 33 && i7 < min + (-15));
+                if (A1.c) {
+                    sparseIntArray.put(i5, i7);
+                    this.V++;
+                    f = f2;
+                    i7 = i3;
+                    i6 = 0;
+                    i5++;
+                    M = i;
+                    f2 = f;
+                    z2 = false;
+                } else {
+                    z = z5;
+                }
+            }
+            if (z) {
+                if (i7 == 0 || i6 == 0) {
+                    f = f2;
+                } else {
+                    int i8 = i7 / i6;
+                    int i9 = i5 - i6;
+                    f = f2;
+                    int i10 = i9;
+                    while (true) {
+                        int i11 = i9 + i6;
+                        if (i10 >= i11) {
+                            break;
+                        }
+                        if (i10 == i11 - 1) {
+                            sparseIntArray.put(i10, sparseIntArray.get(i10) + i7);
+                        } else {
+                            sparseIntArray.put(i10, sparseIntArray.get(i10) + i8);
+                        }
+                        i7 -= i8;
+                        i10++;
+                    }
+                    sparseIntArray2.put(i5 - 1, this.V);
+                }
+                if (i5 == z3) {
+                    break;
+                }
+                this.V++;
+                i7 = i3;
+                i6 = 0;
+            } else {
+                f = f2;
+                if (i7 < min) {
+                    min = i7;
+                }
+            }
+            if (this.V == 0) {
+                this.U = Math.max(this.U, i5);
+            }
+            if (i5 == z3 - 1 && !z4) {
+                sparseIntArray2.put(i5, this.V);
+            }
+            i6++;
+            i7 -= min;
+            sparseIntArray.put(i5, min);
+            i5++;
+            M = i;
+            f2 = f;
+            z2 = false;
+        }
+        this.V++;
     }
 }

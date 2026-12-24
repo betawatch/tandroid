@@ -1,43 +1,47 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class paa implements yvc {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class paa implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ taa b;
+    public final /* synthetic */ jca b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ paa(taa taaVar, byte b) {
+    public /* synthetic */ paa(jca jcaVar, boolean z, byte b) {
         this.a = b;
-        this.b = taaVar;
+        this.b = jcaVar;
+        this.c = z;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        taa taaVar = this.b;
+        boolean z = this.c;
+        jca jcaVar = this.b;
         switch (b) {
             case 0:
-                saa saaVar = (saa) obj;
-                taaVar.L = null;
-                taaVar.I = saaVar;
-                taaVar.H = saaVar != null;
-                taaVar.a();
-                taaVar.invalidate();
-                zrb zrbVar = taaVar.b;
-                if (zrbVar != null) {
-                    zrbVar.run();
-                    break;
+                gba gbaVar = jcaVar.i0;
+                waa waaVar = jcaVar.j0;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!z) {
+                    floatValue = 1.0f - floatValue;
                 }
+                float f = 1.0f - floatValue;
+                gbaVar.setAlpha(f);
+                gbaVar.setTranslationY(bm.M(8.0f) * floatValue);
+                waaVar.setAlpha(floatValue);
+                waaVar.setTranslationY(bm.M(8.0f) * f);
+                jcaVar.k0.setAlpha(waaVar.getAlpha() * floatValue);
                 break;
             default:
-                e eVar = (e) obj;
-                saa saaVar2 = taaVar.I;
-                if (saaVar2 != null || eVar == null) {
-                    saaVar2.c(eVar);
-                    break;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (!z) {
+                    floatValue2 = 1.0f - floatValue2;
                 }
+                jcaVar.k0.setAlpha(jcaVar.j0.getAlpha() * floatValue2);
+                break;
         }
     }
 }

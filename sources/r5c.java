@@ -1,97 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
-import android.view.TextureView;
-import android.view.View;
-import java.util.ArrayList;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class r5c {
+    public final String c;
+    public int d;
+    public final /* synthetic */ s5c e;
+    public long b = -1;
+    public final long a = System.currentTimeMillis();
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class r5c extends TextureView {
-    public static Boolean f;
-    public p5c a;
-    public final po b;
-    public final ArrayList c;
-    public Runnable d;
-    public boolean e;
-
-    public r5c(Context context, Runnable runnable) {
-        super(context);
-        this.b = new po(this, (byte) 1);
-        this.c = new ArrayList();
-        this.d = runnable;
-        setOpaque(false);
-        setSurfaceTextureListener(new m36(this, (byte) 5));
+    public r5c(s5c s5cVar, String str) {
+        this.e = s5cVar;
+        this.c = str;
+        s5cVar.a++;
     }
 
-    public static void b(Runnable runnable) {
-        if (runnable == null) {
-            return;
-        }
-        if (Thread.currentThread() != Looper.getMainLooper().getThread()) {
-            cm.f3(runnable);
-        } else {
-            runnable.run();
-        }
-    }
-
-    public static boolean c() {
-        Boolean bool = f;
-        if (bool == null) {
-            bool = Boolean.valueOf(ep7.e1().getBoolean("nothanos", false));
-            f = bool;
-        }
-        return bool == null || !bool.booleanValue();
-    }
-
-    public final void a(View view) {
-        int i = 0;
-        int i2 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.c;
-            if (i2 >= arrayList.size()) {
-                break;
-            }
-            q5c q5cVar = (q5c) arrayList.get(i2);
-            if (q5cVar.a == view) {
-                Runnable runnable = q5cVar.d;
-                if (runnable != null) {
-                    b(runnable);
-                    q5cVar.d = null;
-                }
-                arrayList.remove(i2);
-                i2--;
-                z = true;
-            }
-            i2++;
-        }
-        if (z) {
-            return;
-        }
-        p5c p5cVar = this.a;
-        ArrayList arrayList2 = p5cVar.a0;
-        if (p5cVar.b.get()) {
-            Handler handler = p5cVar.getHandler();
-            if (handler != null) {
-                handler.sendMessage(handler.obtainMessage(5, view));
-                return;
-            }
-            while (i < arrayList2.size()) {
-                o5c o5cVar = (o5c) arrayList2.get(i);
-                if (o5cVar.a.contains(view)) {
-                    Runnable runnable2 = o5cVar.f;
-                    if (runnable2 != null) {
-                        b(runnable2);
-                        o5cVar.f = null;
-                    }
-                    arrayList2.remove(i);
-                    i--;
-                }
-                i++;
-            }
-        }
+    public String toString() {
+        StringBuilder sb = new StringBuilder(this.c);
+        sb.append(": ");
+        sb.append(this.b < 0 ? "not done" : j47.p(new StringBuilder(), this.b - this.a, "ms"));
+        return sb.toString();
     }
 }

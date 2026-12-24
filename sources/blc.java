@@ -1,13 +1,59 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class blc extends TL_wallet.walletTransaction {
-    public final TL_wallet.walletTransaction a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class blc extends MetricAffectingSpan {
+    public final CharSequence a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final gzb e;
 
-    public blc(TL_wallet.walletTransaction wallettransaction) {
-        this.a = wallettransaction;
+    public blc(CharSequence charSequence, int i, int i2, byte b, gzb gzbVar) {
+        this.a = charSequence;
+        this.b = i;
+        this.c = i2;
+        this.d = b;
+        this.e = gzbVar;
+    }
+
+    public final void a() {
+        bm.g(this.a.subSequence(this.b, this.c).toString());
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setTextSize(bm.M(hqa.T0 - 1));
+        byte b = this.d;
+        if (b == 2) {
+            textPaint.setColor(-1);
+        } else if (b == 1) {
+            textPaint.setColor(p0c.v0(null, p0c.Qc, false));
+        } else {
+            textPaint.setColor(p0c.v0(null, p0c.Pc, false));
+        }
+        gzb gzbVar = this.e;
+        if (gzbVar != null) {
+            gzbVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+            textPaint.setUnderlineText(false);
+        }
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTextSize(bm.M(hqa.T0 - 1));
+        textPaint.setFlags(textPaint.getFlags() | 128);
+        gzb gzbVar = this.e;
+        if (gzbVar != null) {
+            gzbVar.a(textPaint);
+        } else {
+            textPaint.setTypeface(Typeface.MONOSPACE);
+        }
     }
 }

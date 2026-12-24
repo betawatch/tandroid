@@ -1,54 +1,56 @@
 // default package
 
-import android.os.Bundle;
-import android.widget.LinearLayout;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_payments_getUniqueStarGift;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class r4b extends LinearLayout {
-    public boolean a() {
-        return this instanceof fr6;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class r4b extends ClickableSpan {
+    public final /* synthetic */ boolean[] a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ k0c d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ String h;
+
+    public r4b(boolean[] zArr, int i, Context context, k0c k0cVar, long j, String str, String str2) {
+        this.a = zArr;
+        this.b = i;
+        this.c = context;
+        this.d = k0cVar;
+        this.e = j;
+        this.f = str;
+        this.h = str2;
     }
 
-    public boolean b() {
-        return this instanceof fr6;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        boolean[] zArr = this.a;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        int i = this.b;
+        f fVar = new f(zArr, i, this.c, this.d, (byte) 9);
+        long j = this.e;
+        String str = this.f;
+        if (j != 0) {
+            fVar.a(Long.valueOf(j), str);
+            return;
+        }
+        TLMethod_payments_getUniqueStarGift tLMethod_payments_getUniqueStarGift = new TLMethod_payments_getUniqueStarGift();
+        tLMethod_payments_getUniqueStarGift.slug = this.h.concat("-1");
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getUniqueStarGift, new nwa(fVar, str, (byte) 5));
     }
 
-    public boolean c(boolean z) {
-        return true;
-    }
-
-    public String getHeaderName() {
-        return "";
-    }
-
-    public void d() {
-    }
-
-    public void e() {
-    }
-
-    public void g() {
-    }
-
-    public void i() {
-    }
-
-    public void j() {
-    }
-
-    public void updateColors() {
-    }
-
-    public void h(String str) {
-    }
-
-    public void k(Bundle bundle) {
-    }
-
-    public void l(Bundle bundle) {
-    }
-
-    public void m(Bundle bundle, boolean z) {
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(textPaint.linkColor);
+        textPaint.setUnderlineText(false);
     }
 }

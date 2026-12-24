@@ -1,30 +1,35 @@
 // default package
 
-import android.graphics.Typeface;
-import java.lang.reflect.Array;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class tqc extends sqc {
-    @Override // sqc
-    public final Typeface i(Object obj) {
-        try {
-            Object newInstance = Array.newInstance((Class<?>) this.f, 1);
-            Array.set(newInstance, 0, obj);
-            return (Typeface) this.l.invoke(null, newInstance, "sans-serif", -1, -1);
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            nhc.n(e);
-            return null;
-        }
+public final /* synthetic */ class tqc implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ OutputSerializedData b;
+
+    public /* synthetic */ tqc(OutputSerializedData outputSerializedData, byte b) {
+        this.a = b;
+        this.b = outputSerializedData;
     }
 
-    @Override // sqc
-    public final Method l(Class cls) {
-        Class cls2 = Integer.TYPE;
-        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), String.class, cls2, cls2);
-        declaredMethod.setAccessible(true);
-        return declaredMethod;
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        OutputSerializedData outputSerializedData = this.b;
+        switch (b) {
+            case 0:
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                break;
+            case 1:
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                break;
+            case 2:
+                outputSerializedData.writeByteArray((byte[]) obj);
+                break;
+            default:
+                outputSerializedData.writeString((String) obj);
+                break;
+        }
     }
 }

@@ -1,53 +1,40 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class f6d implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class f6d implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ WalletEngine2 b;
+    public final /* synthetic */ cqc c;
+    public final /* synthetic */ String d;
 
-    public /* synthetic */ f6d(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public /* synthetic */ f6d(WalletEngine2 walletEngine2, cqc cqcVar, String str) {
+        this.b = walletEngine2;
+        this.c = cqcVar;
+        this.d = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        VoIPService voIPService = this.b;
+        String str = this.d;
+        cqc cqcVar = this.c;
+        WalletEngine2 walletEngine2 = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
-                break;
-            case 2:
-                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
-                break;
-            case 3:
-                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
-                break;
-            case 4:
-                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
-                break;
-            case 5:
-                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
-                break;
-            case 6:
-                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
-                break;
-            case 7:
-                voIPService.lambda$hangUp$4(tLObject, tL_error);
+                walletEngine2.lambda$getTransactionByHash$42(str, cqcVar);
                 break;
             default:
-                voIPService.lambda$hangUp$5(tLObject, tL_error);
+                walletEngine2.lambda$previewSignMessage$10(cqcVar, str);
                 break;
         }
+    }
+
+    public /* synthetic */ f6d(WalletEngine2 walletEngine2, String str, cqc cqcVar) {
+        this.b = walletEngine2;
+        this.d = str;
+        this.c = cqcVar;
     }
 }

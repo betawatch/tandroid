@@ -1,228 +1,449 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.SystemClock;
+import java.security.SecureRandom;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.SaveToGallerySettingsActivity;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class t9a extends oa {
-    public final /* synthetic */ SaveToGallerySettingsActivity d;
+public final class t9a {
+    public static Paint N;
+    public static Paint O;
+    public long A;
+    public gn B;
+    public Paint C;
+    public float D;
+    public int E;
+    public int F;
+    public float[] G;
+    public float[] H;
+    public float[] I;
+    public boolean J;
+    public float K;
+    public float L;
+    public s9a M;
+    public int a;
+    public int b;
+    public float c;
+    public float d;
+    public boolean e;
+    public boolean f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+    public yd2 k;
+    public byte[] l;
+    public fc7 m;
+    public yd2 n;
+    public boolean o;
+    public int p;
+    public int q;
+    public int r;
+    public float s;
+    public float t;
+    public boolean u;
+    public gn v;
+    public float w;
+    private Path x;
+    private Path y;
+    public boolean z;
 
-    public t9a(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
-        this.d = saveToGallerySettingsActivity;
+    public final void a(float f, float f2, Path path) {
+        float O2 = bm.O(2.0f);
+        int E = vu8.E(14.0f, this.h, 2);
+        float f3 = f2 * this.w;
+        RectF rectF = bm.P;
+        float f4 = O2 / 2.0f;
+        rectF.set((bm.O(1.0f) + f) - f4, ((-f3) - f4) + bm.M(7.0f) + E, bm.O(1.0f) + f + f4, f3 + f4 + bm.M(7.0f) + E);
+        path.addRoundRect(rectF, O2, O2, Path.Direction.CW);
     }
 
-    @Override // an9
-    public final boolean D(co9 co9Var) {
-        int i = co9Var.f;
-        return i == 1 || i == 2 || i == 4 || i == 6;
-    }
-
-    @Override // gn9
-    public final int b() {
-        return this.d.s.size();
-    }
-
-    @Override // gn9
-    public final int d(int i) {
-        return ((u9a) this.d.s.get(i)).a;
-    }
-
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        String str;
-        View view = co9Var.a;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
-        ArrayList arrayList = saveToGallerySettingsActivity.s;
-        if (((u9a) arrayList.get(i)).a == 1) {
-            ((b3c) view).setNeedDivider(saveToGallerySettingsActivity.w.size() > 0);
-            return;
+    public final float[] b(int i) {
+        byte[] bArr = this.l;
+        if (bArr == null || i <= 0) {
+            return null;
         }
-        if (((u9a) arrayList.get(i)).a == 6) {
-            f3c f3cVar = (f3c) view;
-            x9a j0 = saveToGallerySettingsActivity.j0();
-            if (i == saveToGallerySettingsActivity.e) {
-                f3cVar.f(on6.M0(2131745524, null), j0.a, true);
-                int i2 = j6c.Uj;
-                f3cVar.c(saveToGallerySettingsActivity.getThemedColor(i2), R.drawable.msg_filled_data_photos);
-                saveToGallerySettingsActivity.i0(f3cVar, i2);
-                return;
-            }
-            f3cVar.f(on6.M0(2131745517, null), j0.b, false);
-            int i3 = j6c.Rj;
-            f3cVar.c(saveToGallerySettingsActivity.getThemedColor(i3), R.drawable.msg_filled_data_videos);
-            saveToGallerySettingsActivity.i0(f3cVar, i3);
-            return;
-        }
-        if (((u9a) arrayList.get(i)).a == 7) {
-            r3c r3cVar = (r3c) view;
-            if (i != saveToGallerySettingsActivity.h) {
-                r3cVar.setText(((u9a) arrayList.get(i)).d);
-                return;
-            }
-            long j = saveToGallerySettingsActivity.j0().c;
-            if (saveToGallerySettingsActivity.c != null) {
-                r3cVar.setText(on6.a0("SaveToGalleryVideoHintCurrent", null, 2131745520, new Object[0]));
-                return;
-            }
-            int i4 = saveToGallerySettingsActivity.a;
-            if (i4 == 1) {
-                r3cVar.setText(on6.a0("SaveToGalleryVideoHintUser", null, 2131745518, new Object[0]));
-                return;
-            } else if (i4 == 4) {
-                r3cVar.setText(on6.a0("SaveToGalleryVideoHintChannels", null, 2131745521, new Object[0]));
-                return;
-            } else {
-                if (i4 == 2) {
-                    r3cVar.setText(on6.a0("SaveToGalleryVideoHintGroup", null, 2131745519, new Object[0]));
-                    return;
+        float[] fArr = new float[i];
+        int i2 = 5;
+        int length = (bArr.length << 3) / 5;
+        float f = length / i;
+        float f2 = 0.0f;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        loop0: while (i3 < length) {
+            if (i3 == i4) {
+                int i6 = i4;
+                int i7 = 0;
+                while (i4 == i6) {
+                    f2 += f;
+                    i6 = (int) f2;
+                    i7++;
                 }
-                return;
-            }
-        }
-        if (((u9a) arrayList.get(i)).a == 5) {
-            ((qq5) view).setText(((u9a) arrayList.get(i)).d);
-            return;
-        }
-        if (((u9a) arrayList.get(i)).a == 2) {
-            wtc wtcVar = (wtc) view;
-            w9a w9aVar = ((u9a) arrayList.get(i)).c;
-            TLObject b2 = saveToGallerySettingsActivity.getMessagesController().b2(w9aVar.d);
-            if (b2 instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) b2;
-                str = user.self ? on6.M0(2131745505, null) : gz2.m(0, user.first_name, user.last_name);
-            } else {
-                str = b2 instanceof TLRPC.Chat ? ((TLRPC.Chat) b2).title : null;
-            }
-            wtcVar.setSelfAsSavedMessages(true);
-            StringBuilder sb = new StringBuilder();
-            if (w9aVar.a()) {
-                if (w9aVar.a) {
-                    sb.append(on6.M0(2131745524, null));
-                }
-                if (w9aVar.b) {
-                    if (sb.length() != 0) {
-                        sb.append(", ");
-                    }
-                    long j2 = w9aVar.c;
-                    if (j2 <= 0 || j2 >= 4194304000L) {
-                        sb.append(on6.a0("SaveToGalleryVideos", null, 2131745517, new Object[0]));
-                    } else {
-                        sb.append(on6.a0("SaveToGalleryVideosUpTo", null, 2131745516, cm.j0(j2, true, false)));
+                int i8 = i3 * 5;
+                int i9 = i8 / 8;
+                int i10 = i8 - (i9 << 3);
+                int i11 = 5 - (8 - i10);
+                byte min = (byte) ((this.l[i9] >> i10) & ((2 << (Math.min(i2, r15) - 1)) - 1));
+                if (i11 > 0) {
+                    int i12 = i9 + 1;
+                    byte[] bArr2 = this.l;
+                    if (i12 < bArr2.length) {
+                        min = (byte) (((byte) (min << i11)) | (bArr2[i12] & ((2 << (4 - r15)) - 1)));
                     }
                 }
-            } else {
-                sb.append(on6.M0(2131745525, null));
+                int i13 = 0;
+                while (i13 < i7) {
+                    if (i5 >= i) {
+                        break loop0;
+                    }
+                    fArr[i5] = Math.max(0.0f, (min * 7) / 31.0f);
+                    i13++;
+                    i5++;
+                }
+                i4 = i6;
             }
-            wtcVar.d(b2, str, sb, i == arrayList.size() - 1 || ((u9a) arrayList.get(i + 1)).a == 2);
+            i3++;
+            i2 = 5;
         }
+        return fArr;
     }
 
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
+    /* JADX WARN: Removed duplicated region for block: B:108:0x02ce  */
+    /* JADX WARN: Removed duplicated region for block: B:121:0x0373 A[LOOP:3: B:119:0x036d->B:121:0x0373, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:98:0x0282  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(Canvas canvas, yd2 yd2Var) {
+        int i;
+        float f;
+        float f2;
+        float f3;
+        float f4;
+        RectF rectF;
+        s9a s9aVar;
+        ArrayList arrayList;
         int i2;
-        TLObject M0;
         int i3;
-        View view;
-        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.d;
-        View view2 = null;
-        switch (i) {
-            case 1:
-                b3c b3cVar = new b3c(viewGroup.getContext());
-                b3cVar.o(R.drawable.msg_contact_add, on6.M0(2131747529, null), true);
-                b3cVar.g(j6c.p6, j6c.o6);
-                m7c.h(j6c.X5, null, b3cVar);
-                view2 = b3cVar;
-                break;
-            case 2:
-                View wtcVar = new wtc(4, 0, null, viewGroup.getContext(), false, false);
-                m7c.h(j6c.X5, null, wtcVar);
-                view2 = wtcVar;
-                break;
-            case 3:
-                view = new aua(viewGroup.getContext(), (le9) null);
-                view2 = view;
-                break;
-            case 4:
-                b3c b3cVar2 = new b3c(viewGroup.getContext());
-                b3cVar2.k(on6.M0(2131747521, null), false);
-                b3cVar2.g(-1, j6c.j7);
-                m7c.h(j6c.X5, null, b3cVar2);
-                view = b3cVar2;
-                view2 = view;
-                break;
-            case 5:
-                View qq5Var = new qq5(viewGroup.getContext());
-                m7c.h(j6c.X5, null, qq5Var);
-                view = qq5Var;
-                view2 = view;
-                break;
-            case 6:
-                View f3cVar = new f3c(viewGroup.getContext());
-                m7c.h(j6c.X5, null, f3cVar);
-                view = f3cVar;
-                view2 = view;
-                break;
-            case 7:
-                view2 = new r3c(viewGroup.getContext());
-                break;
-            case 8:
-                LinearLayout linearLayout = new LinearLayout(saveToGallerySettingsActivity.getParentActivity());
-                linearLayout.setOrientation(1);
-                nfa nfaVar = new nfa(saveToGallerySettingsActivity.getParentActivity());
-                FrameLayout frameLayout = new FrameLayout(saveToGallerySettingsActivity.getParentActivity());
-                v9a v9aVar = new v9a(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                v9aVar.setTextSize(cm.M(13.0f));
-                v9aVar.setText(cm.j0(524288L, true, false));
-                frameLayout.addView(v9aVar, zdf.e(-2, -2, 83));
-                v9a v9aVar2 = new v9a(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                v9aVar2.setTextSize(cm.M(13.0f));
-                frameLayout.addView(v9aVar2, zdf.e(-2, -2, 81));
-                v9a v9aVar3 = new v9a(saveToGallerySettingsActivity, saveToGallerySettingsActivity.getParentActivity());
-                v9aVar3.setTextSize(cm.M(13.0f));
-                long j = 4194304000L;
-                v9aVar3.setText(cm.j0(4194304000L, true, false));
-                frameLayout.addView(v9aVar3, zdf.e(-2, -2, 85));
-                linearLayout.addView(frameLayout, zdf.t(-1, 20, 0, 21, 10, 21, 0));
-                linearLayout.addView(nfaVar, zdf.t(-1, 38, 0, 5, 0, 5, 4));
-                long j2 = saveToGallerySettingsActivity.j0().c;
-                if (j2 >= 0 && j2 <= 4194304000L) {
-                    j = j2;
-                }
-                nfaVar.setReportChanges(true);
-                nfaVar.setDelegate(new pp2((byte) 14, this, nfaVar, v9aVar, v9aVar2, v9aVar3, false));
-                nfaVar.setProgress(((float) j) > 7.340032E7f ? y40.B(j - 104857600, 4.0894464E9f, 0.3f, 0.7f) : ((j - 524288) / 1.0433331E8f) * 0.7f);
-                nfaVar.y.n(false, nfaVar.getProgress());
-                m7c.h(j6c.X5, null, linearLayout);
-                view2 = linearLayout;
-                break;
-            case 9:
-                vtc vtcVar = new vtc(saveToGallerySettingsActivity.getParentActivity(), saveToGallerySettingsActivity.getResourceProvider());
-                if (gl3.D(saveToGallerySettingsActivity.b)) {
-                    i3 = ((e) saveToGallerySettingsActivity).currentAccount;
-                    M0 = ep7.s1(i3).X1(Long.valueOf(saveToGallerySettingsActivity.b));
-                } else {
-                    i2 = ((e) saveToGallerySettingsActivity).currentAccount;
-                    M0 = ep7.s1(i2).M0(Long.valueOf(-saveToGallerySettingsActivity.b));
-                }
-                vtcVar.a(null, M0);
-                m7c.h(j6c.X5, saveToGallerySettingsActivity.getResourceProvider(), vtcVar);
-                view = vtcVar;
-                view2 = view;
-                break;
-            case 10:
-                view = new aua(viewGroup.getContext(), (le9) null);
-                view2 = view;
-                break;
+        float[] fArr;
+        float[] fArr2;
+        fc7 fc7Var;
+        if (this.l == null || (i = this.g) == 0 || this.s <= 0.0f) {
+            return;
         }
-        return ny6.g(view2, view2, -1, -2);
+        float O2 = i / bm.O(3.0f);
+        if (O2 > 0.1f) {
+            float f5 = this.t;
+            if (f5 != 1.0f) {
+                float f6 = f5 + 0.10666667f;
+                this.t = f6;
+                if (f6 > 1.0f) {
+                    this.t = 1.0f;
+                } else {
+                    yd2Var.invalidate();
+                }
+            }
+            float f7 = this.v.f(false, 1.0f);
+            Path path = this.x;
+            if (path == null) {
+                this.x = new Path();
+            } else {
+                path.reset();
+            }
+            Path path2 = this.y;
+            if (path2 == null) {
+                this.y = new Path();
+            } else {
+                path2.reset();
+            }
+            yd2 yd2Var2 = this.k;
+            boolean z = (yd2Var2 == null || (fc7Var = yd2Var2.T5) == null || !fc7Var.c5()) ? false : true;
+            float[] fArr3 = this.H;
+            if (fArr3 == null || (fArr2 = this.I) == null) {
+                f = O2;
+                f2 = 3.0f;
+                if (this.G != null) {
+                    int i4 = 0;
+                    while (true) {
+                        float f8 = i4;
+                        if (f8 >= f || i4 >= this.G.length) {
+                            break;
+                        }
+                        float O3 = bm.O(3.0f) * f8;
+                        float a = t7f.a((f7 * f) - f8, 0.0f, 1.0f);
+                        a(O3, j47.z(1.0f, a, bm.O(1.0f), bm.O(this.G[z ? (r3.length - 1) - i4 : i4]) * a), this.x);
+                        i4++;
+                    }
+                }
+                f3 = 0.0f;
+            } else {
+                int i5 = this.g;
+                int i6 = this.i;
+                float f9 = (i5 - i6) / (this.j - i6);
+                int max = Math.max(fArr3.length, fArr2.length);
+                int min = Math.min(this.H.length, this.I.length);
+                float[] fArr4 = this.H;
+                int length = fArr4.length;
+                float[] fArr5 = this.I;
+                f2 = 3.0f;
+                float[] fArr6 = length < fArr5.length ? fArr4 : fArr5;
+                float[] fArr7 = fArr4.length < fArr5.length ? fArr5 : fArr4;
+                if (fArr4.length >= fArr5.length) {
+                    f9 = 1.0f - f9;
+                }
+                int i7 = -1;
+                f3 = 0.0f;
+                int i8 = 0;
+                while (i8 < max) {
+                    float f10 = i8;
+                    float f11 = O2;
+                    int b = t7f.b((int) Math.floor((f10 / max) * min), 0, min - 1);
+                    float f12 = b;
+                    if (i7 < b) {
+                        a(bm.O(3.0f) * bm.V1(f12, f10, f9), bm.O(bm.V1(fArr6[z ? (fArr6.length - 1) - b : b], fArr7[z ? (fArr7.length - 1) - i8 : i8], f9)), this.x);
+                        i7 = b;
+                    } else {
+                        float O4 = bm.O(3.0f) * bm.V1(f12, f10, f9);
+                        if (z) {
+                            b = (fArr6.length - 1) - b;
+                        }
+                        a(O4, bm.O(bm.V1(fArr6[b], fArr7[z ? (fArr7.length - 1) - i8 : i8], f9)), this.y);
+                        f3 = f9;
+                    }
+                    i8++;
+                    O2 = f11;
+                }
+                f = O2;
+            }
+            if (this.J || this.L > 0.0f) {
+                canvas.save();
+                f4 = 0.0f;
+                canvas.clipRect(0.0f, 0.0f, m0c.B(this.K, this.L, 1.0f, bm.O(f2) * f), this.h);
+            } else {
+                f4 = 0.0f;
+            }
+            if (f3 > f4) {
+                canvas.save();
+                canvas.clipPath(this.y);
+                d(canvas, f3 * this.s);
+                canvas.restore();
+            }
+            canvas.save();
+            canvas.clipPath(this.x);
+            d(canvas, this.s);
+            canvas.restore();
+            if (this.J || this.L > 0.0f) {
+                canvas.restore();
+                if (this.M == null) {
+                    this.M = new s9a(new gx9(this, (byte) 19));
+                }
+                float f13 = this.K;
+                if (f13 < 0.99f && (fArr = this.G) != null) {
+                    int i9 = (int) ((1.0f - f13) * f);
+                    if (z) {
+                        i9 = (int) ((f - 1.0f) - i9);
+                    }
+                    if (i9 >= 0 && i9 < fArr.length) {
+                        float O5 = bm.O(this.G[i9]) * t7f.a((f7 * f) - i9, 0.0f, 1.0f);
+                        rectF = bm.P;
+                        float O6 = bm.O(f2) * (1.0f - this.K) * f;
+                        float O7 = bm.O(2.0f);
+                        int E = vu8.E(14.0f, this.h, 2);
+                        float f14 = O5 * this.w;
+                        float f15 = O7 / 2.0f;
+                        rectF.set((bm.O(1.0f) + O6) - f15, ((-f14) - f15) + bm.M(7.0f) + E, bm.O(1.0f) + O6 + f15, f14 + f15 + bm.M(7.0f) + E);
+                        s9aVar = this.M;
+                        s9aVar.d.setColor(this.q);
+                        s9aVar.e = rectF;
+                        float f16 = this.L;
+                        Paint paint = s9aVar.d;
+                        ArrayList arrayList2 = s9aVar.c;
+                        arrayList = s9aVar.b;
+                        long currentTimeMillis = System.currentTimeMillis();
+                        long min2 = Math.min(20L, currentTimeMillis - s9aVar.f);
+                        s9aVar.f = currentTimeMillis;
+                        i2 = 0;
+                        while (i2 < arrayList.size()) {
+                            r9a r9aVar = (r9a) arrayList.get(i2);
+                            float f17 = min2;
+                            float f18 = r9aVar.f - (f17 / r9aVar.g);
+                            r9aVar.f = f18;
+                            if (f18 < 0.0f) {
+                                arrayList2.add(r9aVar);
+                                arrayList.remove(i2);
+                                i2--;
+                            } else {
+                                float f19 = r9aVar.a;
+                                float f20 = r9aVar.d;
+                                float f21 = r9aVar.c;
+                                r9aVar.a = (((f20 * f21) * f17) / 500.0f) + f19;
+                                float f22 = r9aVar.b;
+                                float f23 = r9aVar.e;
+                                r9aVar.b = (((f21 * f23) * f17) / 500.0f) + f22;
+                                r9aVar.e = f23 - ((bm.M(0.33f) * min2) / 500.0f);
+                            }
+                            i2++;
+                        }
+                        if (s9aVar.e != null) {
+                            int min3 = Math.min(4, 250 - arrayList.size());
+                            for (int i10 = 0; i10 < min3; i10++) {
+                                r9a r9aVar2 = arrayList2.isEmpty() ? new r9a() : (r9a) arrayList2.remove(0);
+                                RectF rectF2 = s9aVar.e;
+                                float f24 = rectF2.left;
+                                float width = rectF2.width();
+                                SecureRandom secureRandom = Utilities.b;
+                                r9aVar2.a = (secureRandom.nextFloat() * width) + f24;
+                                RectF rectF3 = s9aVar.e;
+                                r9aVar2.b = (secureRandom.nextFloat() * rectF3.height()) + rectF3.top;
+                                double nextInt = (secureRandom.nextInt(xw7.d3) - 125) * 0.017453292519943295d;
+                                r9aVar2.d = ((float) (Math.cos(nextInt) - Math.sin(nextInt))) * 0.8f;
+                                r9aVar2.e = ((float) (Math.cos(nextInt) + Math.sin(nextInt))) - 0.2f;
+                                r9aVar2.f = 1.0f;
+                                r9aVar2.c = bm.M((secureRandom.nextFloat() * 7.0f) + 10.0f);
+                                r9aVar2.g = bm.Y1(secureRandom.nextFloat(), 420, 550);
+                                arrayList.add(r9aVar2);
+                            }
+                        }
+                        for (i3 = 0; i3 < arrayList.size(); i3++) {
+                            r9a r9aVar3 = (r9a) arrayList.get(i3);
+                            paint.setAlpha((int) (255.0f * f16 * r9aVar3.f));
+                            canvas.drawPoint(r9aVar3.a, r9aVar3.b, paint);
+                        }
+                        s9aVar.a.run();
+                    }
+                }
+                rectF = null;
+                s9aVar = this.M;
+                s9aVar.d.setColor(this.q);
+                s9aVar.e = rectF;
+                float f162 = this.L;
+                Paint paint2 = s9aVar.d;
+                ArrayList arrayList22 = s9aVar.c;
+                arrayList = s9aVar.b;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                long min22 = Math.min(20L, currentTimeMillis2 - s9aVar.f);
+                s9aVar.f = currentTimeMillis2;
+                i2 = 0;
+                while (i2 < arrayList.size()) {
+                }
+                if (s9aVar.e != null) {
+                }
+                while (i3 < arrayList.size()) {
+                }
+                s9aVar.a.run();
+            }
+        }
+    }
+
+    public final void d(Canvas canvas, float f) {
+        gn gnVar = this.B;
+        float O2 = bm.O(2.0f);
+        fc7 fc7Var = this.m;
+        boolean z = fc7Var != null && fc7Var.k.media_unread && !fc7Var.X3() && this.c <= 0.0f;
+        this.u = z;
+        N.setColor(z ? this.q : this.o ? this.r : this.p);
+        O.setColor(this.q);
+        gnVar.a = this.n;
+        float f2 = gnVar.f(false, (!this.z || MediaController.y().H(this.m)) ? 0.0f : 1.0f);
+        Paint paint = N;
+        paint.setColor(fp2.f(f2, paint.getColor(), this.p));
+        float f3 = 1.0f - f2;
+        O.setAlpha((int) (r3.getAlpha() * f3 * f));
+        N.setAlpha((int) (r3.getAlpha() * f));
+        canvas.drawRect(0.0f, 0.0f, this.g + O2, this.h, N);
+        if (f2 < 1.0f) {
+            canvas.drawRect(0.0f, 0.0f, (this.g + O2) * this.c * f3, this.h, O);
+        }
+        if (f2 > 0.0f) {
+            if (this.C == null || Math.abs(this.D - this.g) > bm.M(8.0f) || this.E != this.p || this.F != this.q) {
+                Paint paint2 = this.C;
+                if (paint2 == null) {
+                    paint2 = new Paint(1);
+                    this.C = paint2;
+                }
+                this.E = this.p;
+                this.F = this.q;
+                float f4 = this.g;
+                this.D = f4;
+                int i = this.E;
+                paint2.setShader(new LinearGradient(0.0f, 0.0f, f4, 0.0f, new int[]{i, this.F, i}, new float[]{0.0f, 0.2f, 0.4f}, Shader.TileMode.CLAMP));
+            }
+            this.C.setAlpha((int) (f2 * 255.0f * f));
+            canvas.save();
+            float pow = ((((float) Math.pow((SystemClock.elapsedRealtime() - this.A) / 270.0f, 0.75d)) % 1.6f) - 0.6f) * this.D;
+            canvas.translate(pow, 0.0f);
+            canvas.drawRect(-pow, 0.0f, (this.g + 5) - pow, this.h, this.C);
+            canvas.restore();
+            yd2 yd2Var = this.n;
+            if (yd2Var != null) {
+                yd2Var.invalidate();
+            }
+        }
+    }
+
+    public final void e(int i, int i2, int i3) {
+        this.p = i;
+        this.q = i2;
+        this.r = i3;
+    }
+
+    public final void f() {
+        g(false, 0.0f);
+    }
+
+    public final void g(boolean z, float f) {
+        if (!this.k.X2()) {
+            this.c = 1.0f;
+            return;
+        }
+        boolean z2 = this.u;
+        this.c = z2 ? 1.0f : f;
+        int i = z2 ? this.g : this.a;
+        if (z && i != 0 && f == 0.0f) {
+            this.t = 0.0f;
+        } else if (!z) {
+            this.t = 1.0f;
+        }
+        int ceil = (int) Math.ceil(this.g * f);
+        this.a = ceil;
+        if (ceil < 0) {
+            this.a = 0;
+            return;
+        }
+        int i2 = this.g;
+        if (ceil > i2) {
+            this.a = i2;
+        }
+    }
+
+    public final void h(int i, int i2, int i3, int i4) {
+        this.g = i;
+        this.h = i2;
+        float[] fArr = this.G;
+        if (fArr == null || fArr.length != ((int) (i / bm.O(3.0f)))) {
+            this.G = b((int) (this.g / bm.O(3.0f)));
+        }
+        if (i3 == i4) {
+            this.I = null;
+            this.H = null;
+        } else {
+            if (this.i == i3 && this.j == i4) {
+                return;
+            }
+            this.i = i3;
+            this.j = i4;
+            this.H = b((int) (i3 / bm.O(3.0f)));
+            this.I = b((int) (this.j / bm.O(3.0f)));
+        }
     }
 }

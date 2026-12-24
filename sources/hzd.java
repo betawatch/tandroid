@@ -1,23 +1,23 @@
 // default package
 
-import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class hzd {
-    public static final /* synthetic */ int a = 0;
+public final class hzd extends c4 {
+    public static final Parcelable.Creator<hzd> CREATOR = new nzd((byte) 0);
+    public final int a;
 
-    static {
-        hzd.class.getClassLoader();
+    public hzd(int i) {
+        this.a = i;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.s(parcel, r);
     }
 }

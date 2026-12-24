@@ -1,52 +1,53 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Intent;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class j92 implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yvc b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class j92 implements r42 {
+    public final /* synthetic */ u22 a;
+    public final /* synthetic */ l92 b;
 
-    public /* synthetic */ j92(yvc yvcVar, byte b) {
-        this.a = b;
-        this.b = yvcVar;
+    public j92(l92 l92Var, u22 u22Var) {
+        this.b = l92Var;
+        this.a = u22Var;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
-        byte b = this.a;
-        yvc yvcVar = this.b;
-        switch (b) {
-            case 0:
-                yvcVar.a(new sw8((String) obj));
-                break;
-            case 1:
-                jgd jgdVar = (jgd) obj;
-                if (jgdVar != null) {
-                    yvcVar.a(jgdVar);
-                    break;
-                }
-                break;
-            case 2:
-                String str = (String) obj;
-                wf5.m("disconnect session", str);
-                yvcVar.a(str);
-                break;
-            case 3:
-                int[] iArr = (int[]) obj;
-                boolean z = false;
-                if (iArr.length >= 1 && iArr[0] == 0) {
-                    z = true;
-                }
-                yvcVar.a(Boolean.valueOf(z));
-                break;
-            case 4:
-                yvcVar.a((TL_stars.StarGift) obj);
-                break;
-            default:
-                yvcVar.a((Boolean) obj);
-                break;
+    @Override // r42
+    public final void A() {
+        try {
+            Intent intent = new Intent("android.intent.action.GET_CONTENT");
+            intent.setType("*/*");
+            this.b.d.k1.startActivityForResult(intent, 21);
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
+    }
+
+    @Override // r42
+    public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
+        ht9 ht9Var = this.b.K;
+        if (!arrayList.isEmpty()) {
+            ht9Var.f2((String) arrayList.get(0));
+        } else if (!arrayList3.isEmpty()) {
+            fc7 fc7Var = (fc7) arrayList3.get(0);
+            ht9Var.getClass();
+            if (fc7Var != null && fc7Var.I0() != null) {
+                TLRPC.Document I0 = fc7Var.I0();
+                TLRPC.Message message = fc7Var.k;
+                ht9Var.g2(I0, message != null ? message.attachPath : null);
+            }
+        }
+        this.a.V(true);
+    }
+
+    @Override // r42
+    public final void S() {
+    }
+
+    @Override // r42
+    public final void n(ArrayList arrayList, boolean z, int i, long j) {
     }
 }

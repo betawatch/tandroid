@@ -1,44 +1,43 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rd8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PasscodeActivity b;
-    public final /* synthetic */ boolean c;
+public final class rd8 extends td8 {
+    public int H;
+    public final /* synthetic */ oe8 I;
 
-    public /* synthetic */ rd8(PasscodeActivity passcodeActivity, boolean z, byte b) {
-        this.a = b;
-        this.b = passcodeActivity;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rd8(oe8 oe8Var, Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        this.I = oe8Var;
+        this.H = 0;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        PasscodeActivity passcodeActivity = this.b;
-        switch (b) {
-            case 0:
-                passcodeActivity.getMediaDataController().o();
-                if (z) {
-                    passcodeActivity.presentFragment(new PasscodeActivity(0), true);
-                    uh6 uh6Var = passcodeActivity.Y;
-                    if (uh6Var != null) {
-                        cm.f3(uh6Var);
-                        passcodeActivity.Y = null;
-                    }
-                } else {
-                    passcodeActivity.finishFragment();
-                }
-                v18.e().k(53, new Object[0]);
-                break;
-            default:
-                passcodeActivity.x.e(true, z);
-                cm.r(passcodeActivity.X);
-                break;
+    @Override // td8
+    public final void a() {
+        oe8 oe8Var = this.I;
+        if (oe8Var.getParentActivity() != null) {
+            bm.o3(oe8Var.getParentActivity(), oe8Var.isLightStatusBar());
         }
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.H != actionBarButtonColor) {
+            ImageView imageView = oe8Var.K;
+            if (imageView != null) {
+                this.H = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = oe8Var.L;
+            if (imageView2 != null) {
+                this.H = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        oe8Var.L0();
+        oe8Var.E0();
     }
 }

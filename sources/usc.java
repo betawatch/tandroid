@@ -1,23 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class usc extends l13 {
-    public static final usc c = new usc();
-
-    @Override // l13
-    public final void c(i13 i13Var, Runnable runnable) {
-        ih3.d.c.b(runnable, true);
-    }
-
-    @Override // l13
-    public final l13 e(int i) {
-        nef.a(i);
-        return i >= h2c.d ? this : super.e(i);
-    }
-
-    @Override // l13
-    public final String toString() {
-        return "Dispatchers.IO";
-    }
+public interface usc {
 }

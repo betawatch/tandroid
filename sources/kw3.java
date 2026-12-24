@@ -1,33 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class kw3 implements i13 {
-    public final /* synthetic */ i13 a;
-    public final Throwable b;
+import android.os.Build;
+import android.widget.EdgeEffect;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-    public kw3(i13 i13Var, Throwable th) {
-        this.a = i13Var;
-        this.b = th;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class kw3 extends ki9 {
+    public final jw3[] a = new jw3[4];
+    public final ArrayList b = new ArrayList();
+
+    @Override // ki9
+    public final EdgeEffect a(RecyclerView recyclerView, int i) {
+        jw3[] jw3VarArr = this.a;
+        jw3 jw3Var = jw3VarArr[i];
+        byte b = 0;
+        if (jw3Var != null) {
+            jw3Var.c.removeCallbacks(jw3Var.d);
+            if (jw3Var.e) {
+                jw3Var.e = false;
+                iw3 iw3Var = jw3Var.b;
+                if (iw3Var != null) {
+                    iw3Var.a(jw3Var.a, false);
+                }
+            }
+            jw3Var.f = true;
+        }
+        jw3 jw3Var2 = new jw3(recyclerView, i, new iw3(this, b));
+        jw3VarArr[i] = jw3Var2;
+        return jw3Var2;
     }
 
-    @Override // i13
-    public final Object fold(Object obj, l05 l05Var) {
-        return this.a.fold(obj, l05Var);
-    }
-
-    @Override // i13
-    public final g13 get(h13 h13Var) {
-        return this.a.get(h13Var);
-    }
-
-    @Override // i13
-    public final i13 minusKey(h13 h13Var) {
-        return this.a.minusKey(h13Var);
-    }
-
-    @Override // i13
-    public final i13 plus(i13 i13Var) {
-        return this.a.plus(i13Var);
+    public final float b(int i) {
+        jw3 jw3Var = this.a[i];
+        if (Build.VERSION.SDK_INT < 31 || jw3Var == null || jw3Var.isFinished()) {
+            return 0.0f;
+        }
+        return jw3Var.getDistance();
     }
 }

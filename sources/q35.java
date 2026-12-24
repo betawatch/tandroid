@@ -1,23 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class q35 extends o63 {
-    public final Context e;
-    public e63 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final n53 i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class q35 extends om {
+    public final /* synthetic */ r35 N;
 
-    public q35(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new n53(this, new Handler(Looper.getMainLooper()), (byte) 4);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q35(r35 r35Var, View view, int i) {
+        super(i, view);
+        this.N = r35Var;
+    }
+
+    @Override // om, ym
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.N;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
+        }
     }
 }

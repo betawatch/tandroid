@@ -1,13 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class sv7 {
-    public final m85 a;
-    public final long b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sv7 implements g66, f66 {
+    public final /* synthetic */ pv0 a;
 
-    public sv7(m85 m85Var, long j) {
-        this.a = m85Var;
-        this.b = j;
+    public /* synthetic */ sv7(pv0 pv0Var) {
+        this.a = pv0Var;
+    }
+
+    @Override // g66
+    public final void a(String str) {
+        bm.g3(new im7(this.a, str, (byte) 20));
+    }
+
+    @Override // f66
+    public final void l(Exception exc) {
+        bm.g3(new hb7(this.a, (byte) 21));
     }
 }

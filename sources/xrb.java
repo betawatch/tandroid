@@ -1,170 +1,128 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
+import android.graphics.RenderEffect;
+import android.graphics.RuntimeShader;
+import android.view.RoundedCorner;
 import android.view.View;
+import android.view.WindowInsets;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class xrb extends Drawable {
-    public int a;
-    public final View b;
-    public final Paint c;
-    public final Paint d;
-    public final hn g;
-    public boolean h;
-    public Paint i;
-    public int e = v18.d4;
-    public final float[] f = new float[15];
-    Path j = new Path();
+public final class xrb extends t43 {
+    public final ArrayList b;
+    public final RuntimeShader c;
+    public RenderEffect d;
+    public int e;
+    public int f;
+    public int g;
+    public float h;
+    public final float[] i;
+    public final float[] j;
+    public final float[] k;
+    public final float[] l;
 
     public xrb(View view) {
-        this.b = view;
-        this.g = new hn(350L, view, i83.h);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setShadowLayer(cm.M(4.0f), 0.0f, 0.0f, 1593835520);
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        paint2.setColor(-1);
+        super(view);
+        this.b = new ArrayList();
+        this.i = new float[7];
+        this.j = new float[7];
+        this.k = new float[7];
+        this.l = new float[7];
+        RuntimeShader e = gc.e(bm.z2(null, R.raw.superripple_effect));
+        this.c = e;
+        h(true);
+        this.d = RenderEffect.createRuntimeShaderEffect(e, "img");
     }
 
-    public final void a() {
-        int i = this.a + 1;
-        this.a = i;
-        if (i >= 2) {
-            this.a = 0;
-        }
-    }
-
-    public final void b(boolean z, boolean z2) {
-        this.h = z;
-        if (z2) {
-            this.b.invalidate();
-        } else {
-            this.g.e(true, z ? 1.0f : 0.0f);
-        }
-    }
-
-    public final void c(float f) {
-        this.c.setShadowLayer(cm.M(2.0f) / f, 0.0f, cm.O(0.7f) / f, lq2.o(-16777216, 45));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int i;
-        Paint paint;
-        int i2;
-        int i3;
-        float centerX = getBounds().centerX();
-        float[] fArr = this.f;
-        int i4 = 0;
-        fArr[0] = centerX;
-        int i5 = 1;
-        fArr[1] = getBounds().centerY();
-        int i6 = 2;
-        fArr[2] = getBounds().height() / 2.0f;
-        int i7 = 3;
-        fArr[3] = (getBounds().width() * 1.027f) + getBounds().left;
-        int i8 = 4;
-        fArr[4] = (getBounds().height() * 0.956f) + getBounds().top;
-        fArr[5] = getBounds().height() * 0.055f;
-        fArr[6] = (getBounds().width() * 0.843f) + getBounds().left;
-        fArr[7] = (getBounds().height() * 0.812f) + getBounds().top;
-        fArr[8] = getBounds().height() * 0.132f;
-        fArr[9] = (getBounds().width() * (-0.02699995f)) + getBounds().left;
-        fArr[10] = (getBounds().height() * 0.956f) + getBounds().top;
-        fArr[11] = getBounds().height() * 0.055f;
-        fArr[12] = (getBounds().width() * 0.157f) + getBounds().left;
-        fArr[13] = (getBounds().height() * 0.812f) + getBounds().top;
-        fArr[14] = getBounds().height() * 0.132f;
-        float e = this.g.e(false, this.h ? 1.0f : 0.0f);
-        int i9 = this.a;
-        Paint paint2 = this.d;
-        if (i9 == 0) {
-            paint2.setColor(-1);
-        } else if (i9 == 1) {
-            if (this.i == null) {
-                Paint paint3 = new Paint(1);
-                this.i = paint3;
-                paint3.setColor(-16777216);
-                this.i.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                this.i.setStrokeWidth(cm.M(3.0f));
-            }
-            paint2.setColor(lq2.o(-16777216, v18.K1));
-        }
-        if (this.e != 255 || this.a == 1) {
-            canvas.saveLayerAlpha(getBounds().left - (getBounds().width() * 0.2f), getBounds().top, (getBounds().width() * 0.2f) + getBounds().right, (getBounds().height() * 0.2f) + getBounds().bottom, this.e, 31);
-        } else {
-            canvas.save();
-        }
-        this.j.rewind();
-        int i10 = 0;
-        while (i10 < i6) {
-            if (this.a == i5 && i10 == 0) {
-                i2 = i6;
+    public final void h(boolean z) {
+        RoundedCorner roundedCorner;
+        RoundedCorner roundedCorner2;
+        RoundedCorner roundedCorner3;
+        RoundedCorner roundedCorner4;
+        View view = (View) this.a;
+        if (z || this.f != view.getWidth() || this.g != view.getHeight() || Math.abs(this.h - bm.p) > 0.01f) {
+            RuntimeShader runtimeShader = this.c;
+            int width = view.getWidth();
+            this.f = width;
+            int height = view.getHeight();
+            this.g = height;
+            runtimeShader.setFloatUniform("size", width, height);
+            RuntimeShader runtimeShader2 = this.c;
+            float f = bm.p;
+            this.h = f;
+            runtimeShader2.setFloatUniform("density", f);
+            WindowInsets rootWindowInsets = view.getRootWindowInsets();
+            if (rootWindowInsets == null) {
+                roundedCorner4 = null;
+                roundedCorner = null;
+                roundedCorner2 = null;
+                roundedCorner3 = null;
             } else {
-                if (i10 == 0) {
-                    paint = this.c;
-                    i = i5;
-                } else {
-                    i = i4;
-                    paint = paint2;
-                }
-                int i11 = i4;
-                while (i11 < 5) {
-                    if (i11 == i5 || i11 == i6) {
-                        i3 = i6;
-                        if (e != 1.0f) {
-                            int i12 = i11 * 3;
-                            this.j.addCircle(fArr[i12], fArr[i12 + 1], ((1.0f - e) * fArr[i12 + 2]) - i, Path.Direction.CW);
-                        }
-                    } else if (i11 == i7 || i11 == i8) {
-                        i3 = i6;
-                        if (e != 0.0f) {
-                            int i13 = i11 * 3;
-                            this.j.addCircle(fArr[i13], fArr[i13 + 1], (fArr[i13 + 2] * e) - i, Path.Direction.CW);
-                        }
-                    } else {
-                        int i14 = i11 * 3;
-                        i3 = i6;
-                        this.j.addCircle(fArr[i14], fArr[i14 + 1], fArr[i14 + 2] - i, Path.Direction.CW);
-                    }
-                    i11++;
-                    i6 = i3;
-                    i7 = 3;
-                    i5 = 1;
-                    i8 = 4;
-                }
-                i2 = i6;
-                canvas.drawPath(this.j, paint);
+                roundedCorner = rootWindowInsets.getRoundedCorner(0);
+                roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
+                roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
+                roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
             }
-            i10++;
-            i6 = i2;
-            i7 = 3;
-            i4 = 0;
-            i5 = 1;
-            i8 = 4;
+            this.c.setFloatUniform("radius", (roundedCorner4 == null || (view != view.getRootView() && bm.n > 0)) ? 0.0f : roundedCorner4.getRadius(), roundedCorner2 == null ? 0.0f : roundedCorner2.getRadius(), (roundedCorner3 == null || (view != view.getRootView() && bm.n > 0)) ? 0.0f : roundedCorner3.getRadius(), roundedCorner != null ? roundedCorner.getRadius() : 0.0f);
         }
-        canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.e = i;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void i() {
+        float[] fArr;
+        float[] fArr2;
+        float[] fArr3;
+        float[] fArr4;
+        View view = (View) this.a;
+        ArrayList arrayList = this.b;
+        boolean z = false;
+        if (!arrayList.isEmpty()) {
+            boolean z2 = true;
+            boolean z3 = this.e != Math.min(7, arrayList.size());
+            this.e = Math.min(7, arrayList.size());
+            int i = 0;
+            while (true) {
+                int i2 = this.e;
+                fArr = this.l;
+                fArr2 = this.k;
+                fArr3 = this.j;
+                fArr4 = this.i;
+                if (i >= i2) {
+                    break;
+                }
+                wrb wrbVar = (wrb) arrayList.get(i);
+                boolean z4 = z3 || Math.abs(fArr4[i] - wrbVar.d) > 0.001f;
+                float f = wrbVar.d;
+                float f2 = wrbVar.c;
+                float f3 = wrbVar.b;
+                float f4 = wrbVar.a;
+                fArr4[i] = f;
+                boolean z5 = z4 || Math.abs(fArr3[i] - f4) > 0.001f;
+                fArr3[i] = f4;
+                boolean z6 = z5 || Math.abs(fArr2[i] - f3) > 0.001f;
+                fArr2[i] = f3;
+                z3 = z6 || Math.abs(fArr[i] - f2) > 0.001f;
+                fArr[i] = f2;
+                i++;
+            }
+            if (!z3 && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - bm.p) <= 0.01f) {
+                z2 = false;
+            }
+            if (z2) {
+                this.c.setIntUniform("count", this.e);
+                this.c.setFloatUniform("t", fArr4);
+                this.c.setFloatUniform("centerX", fArr3);
+                this.c.setFloatUniform("centerY", fArr2);
+                this.c.setFloatUniform("intensity", fArr);
+                h(false);
+                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
+            }
+            z = z2;
+        }
+        view.setRenderEffect(arrayList.isEmpty() ? null : this.d);
+        if (z) {
+            view.invalidate();
+        }
     }
 }

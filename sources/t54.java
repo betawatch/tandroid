@@ -1,43 +1,40 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class t54 extends tg5 {
-    public final /* synthetic */ i84 Q;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class t54 implements a03, Serializable {
+    public static final t54 a = new t54();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t54(i84 i84Var) {
-        super(5);
-        this.Q = i84Var;
+    @Override // a03
+    public final yz2 get(zz2 zz2Var) {
+        zz2Var.getClass();
+        return null;
     }
 
-    @Override // tg5, ug6, nn9
-    public final int n0(int i, bl2 bl2Var, zn9 zn9Var) {
-        int n0 = super.n0(i, bl2Var, zn9Var);
-        i84 i84Var = this.Q;
-        if (n0 != 0 && i84Var.H0.getScrollState() == 1) {
-            i84Var.b2 = false;
-            i84Var.Y();
-        }
-        if (i84Var.X0 == null) {
-            c64 c64Var = new c64(i84Var, i84Var.g1, i84Var.x1.a(), i84Var.x1.f(), (byte) 0);
-            i84Var.X0 = c64Var;
-            c64Var.a();
-        }
-        i84Var.X0.b();
-        return n0;
+    public final int hashCode() {
+        return 0;
     }
 
-    @Override // nn9
-    public final void u0(RecyclerView recyclerView, zn9 zn9Var, int i) {
-        try {
-            wg6 wg6Var = new wg6(recyclerView.getContext(), 2);
-            wg6Var.a = i;
-            v0(wg6Var);
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
+    @Override // a03
+    public final a03 minusKey(zz2 zz2Var) {
+        zz2Var.getClass();
+        return this;
+    }
+
+    @Override // a03
+    public final a03 plus(a03 a03Var) {
+        a03Var.getClass();
+        return a03Var;
+    }
+
+    public final String toString() {
+        return "EmptyCoroutineContext";
+    }
+
+    @Override // a03
+    public final Object fold(Object obj, ow4 ow4Var) {
+        return obj;
     }
 }

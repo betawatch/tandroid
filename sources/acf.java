@@ -1,56 +1,111 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class acf extends c4 {
-    public static final Parcelable.Creator<acf> CREATOR = new roe((byte) 4);
-    public final String a;
-    public final int b;
-    public final int c;
+public enum acf implements e3e {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    c(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(xw7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(xw7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(xw7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(xw7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(xw7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.A1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(407),
+    d(9999);
 
-    public acf(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    acf(int i) {
+        this.a = i;
     }
 
-    public final boolean equals(Object obj) {
-        Object obj2;
-        String str;
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && acf.class == obj.getClass()) {
-            acf acfVar = (acf) obj;
-            if (this.b == acfVar.b && this.c == acfVar.c && ((str = this.a) == (obj2 = acfVar.a) || (str != null && str.equals(obj2)))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return y40.k(xv2.p("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 1, this.a);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        hkf.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        hkf.s(parcel, r);
+    @Override // e3e
+    public final int zza() {
+        return this.a;
     }
 }

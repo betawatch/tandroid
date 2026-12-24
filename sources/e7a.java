@@ -1,32 +1,61 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e7a implements wd, i68 {
-    public final /* synthetic */ r7a a;
+public final class e7a extends EditTextBoldCursor {
+    public final fm N1;
+    public int O1;
+    public final io P1;
+    public final /* synthetic */ k0c Q1;
 
-    public /* synthetic */ e7a(r7a r7aVar) {
-        this.a = r7aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e7a(Context context, k0c k0cVar) {
+        super(context);
+        this.Q1 = k0cVar;
+        this.N1 = new fm(this);
+        io ioVar = new io(false, true, true);
+        this.P1 = ioVar;
+        ioVar.n(0.2f, 160L, a73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.setCallback(this);
+        ioVar.b = 5;
     }
 
-    @Override // i68
-    public final cod J0(View view, cod codVar) {
-        u16 g = codVar.a.g(647);
-        r7a r7aVar = this.a;
-        r7aVar.U = g;
-        r7aVar.f.requestLayout();
-        return cod.b;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.N1.a(p0c.u0(this.O1 < 0 ? p0c.j7 : p0c.J5, this.Q1), false);
+        io ioVar = this.P1;
+        ioVar.u(a);
+        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        ioVar.draw(canvas);
     }
 
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), TLObject.FLAG_30));
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, ex3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        io ioVar = this.P1;
+        if (ioVar != null) {
+            this.O1 = 12 - charSequence.length();
+            ioVar.a();
+            ioVar.t(this.O1 > 4 ? "" : String.valueOf(this.O1), true, true);
         }
-        this.a.dismiss();
-        v18.e().k(v18.w2, new Object[0]);
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.P1 || super.verifyDrawable(drawable);
     }
 }

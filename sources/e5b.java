@@ -1,62 +1,112 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class e5b implements Iterator {
-    public int a = -1;
-    public boolean b;
-    public Iterator c;
-    public final /* synthetic */ c5b d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class e5b extends Drawable {
+    public final Paint a;
+    public final LinearGradient[] b;
+    public final Matrix c;
+    public final gn d;
+    private final Path e;
+    public final qbb f;
+    public int g;
+    public int h;
 
-    public e5b(c5b c5bVar) {
-        this.d = c5bVar;
+    public e5b() {
+        Paint paint = new Paint(1);
+        Paint paint2 = new Paint(1);
+        this.a = new Paint(1);
+        this.b = new LinearGradient[2];
+        this.c = new Matrix();
+        this.d = new gn(1.0f, new jha(this, (byte) 20), 0L, 420L, a73.h);
+        this.e = new Path();
+        this.f = new qbb(1, 45);
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setColor(117440511);
+        paint.setStrokeWidth(bm.O(1.0f));
+        paint2.setStyle(style);
+        paint2.setColor(301989887);
+        paint2.setStrokeWidth(bm.O(0.6666667f));
     }
 
-    public final Iterator a() {
-        Iterator it = this.c;
-        if (it != null) {
-            return it;
-        }
-        Iterator it2 = this.d.b.entrySet().iterator();
-        this.c = it2;
-        return it2;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        int i = this.a + 1;
-        c5b c5bVar = this.d;
-        return i < c5bVar.a.size() || (!c5bVar.b.isEmpty() && a().hasNext());
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        this.b = true;
-        int i = this.a + 1;
-        this.a = i;
-        c5b c5bVar = this.d;
-        return i < c5bVar.a.size() ? (Map.Entry) c5bVar.a.get(this.a) : (Map.Entry) a().next();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        if (!this.b) {
-            wzb.b("remove() was called before next()");
+    public final void a(int i, int i2) {
+        if (this.g == i && this.h == i2) {
             return;
         }
-        this.b = false;
-        int i = c5b.f;
-        c5b c5bVar = this.d;
-        c5bVar.c();
-        if (this.a >= c5bVar.a.size()) {
-            a().remove();
-            return;
+        LinearGradient[] linearGradientArr = this.b;
+        linearGradientArr[0] = linearGradientArr[1];
+        this.g = i;
+        this.h = i2;
+        linearGradientArr[1] = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.d.f(true, 0.0f);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        bm.P.set(getBounds());
+        float M = bm.M(24.0f);
+        int i = 0;
+        float f = this.d.f(false, 1.0f);
+        while (true) {
+            LinearGradient[] linearGradientArr = this.b;
+            if (i >= linearGradientArr.length) {
+                this.e.rewind();
+                Path path = this.e;
+                RectF rectF = bm.P;
+                path.addRoundRect(rectF, M, M, Path.Direction.CW);
+                canvas.save();
+                canvas.clipPath(this.e);
+                qbb qbbVar = this.f;
+                qbbVar.g(rectF);
+                qbbVar.h = 30.0f;
+                qbbVar.d();
+                qbbVar.a(canvas, p0c.p1(0.6f, -1));
+                invalidateSelf();
+                canvas.restore();
+                bm.Q(canvas, rectF, M);
+                return;
+            }
+            if (linearGradientArr[i] != null) {
+                float pow = (float) Math.pow(1.0f - Math.abs(i - f), 0.5d);
+                if (pow > 0.0f) {
+                    Matrix matrix = this.c;
+                    matrix.reset();
+                    RectF rectF2 = bm.P;
+                    matrix.postScale(rectF2.width() / 100.0f, 1.0f);
+                    linearGradientArr[i].setLocalMatrix(matrix);
+                    LinearGradient linearGradient = linearGradientArr[i];
+                    Paint paint = this.a;
+                    paint.setShader(linearGradient);
+                    paint.setAlpha((int) (pow * 255.0f));
+                    canvas.drawRoundRect(rectF2, M, M, paint);
+                }
+            }
+            i++;
         }
-        int i2 = this.a;
-        this.a = i2 - 1;
-        c5bVar.i(i2);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

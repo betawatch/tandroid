@@ -1,15 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class go3 extends qm {
-    @Override // qm, android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(cm.M(-2.0f), cm.M(1.0f));
-        super.draw(canvas);
-        canvas.restore();
+public final class go3 extends ii3 {
+    public final /* synthetic */ byte a5;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ go3(om3 om3Var, Context context, boolean z, int i, k0c k0cVar) {
+        super(om3Var, context, z, i, k0cVar);
+        this.a5 = (byte) 2;
+    }
+
+    @Override // ii3
+    public final boolean W() {
+        byte b = this.a5;
+        return false;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ go3(byte b, Context context, boolean z) {
+        super(context, z);
+        this.a5 = b;
     }
 }

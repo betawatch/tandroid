@@ -1,33 +1,98 @@
 // default package
 
-import android.util.SparseArray;
+import android.os.Handler;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class qt2 {
-    public static final qt2 a;
-    public static final /* synthetic */ qt2[] b;
+public abstract class qt2 extends bi0 {
+    public final HashMap i = new HashMap();
+    public Handler j;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    qt2 EF0;
-
-    static {
-        qt2 qt2Var = new qt2("NOT_SET", 0);
-        qt2 qt2Var2 = new qt2("EVENT_OVERRIDE", 1);
-        a = qt2Var2;
-        b = new qt2[]{qt2Var, qt2Var2};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, qt2Var);
-        sparseArray.put(5, qt2Var2);
+    @Override // bi0
+    public final void e() {
+        for (pt2 pt2Var : this.i.values()) {
+            pt2Var.a.d(pt2Var.b);
+        }
     }
 
-    public static qt2 valueOf(String str) {
-        return (qt2) Enum.valueOf(qt2.class, str);
+    @Override // bi0
+    public final void g() {
+        for (pt2 pt2Var : this.i.values()) {
+            pt2Var.a.f(pt2Var.b);
+        }
     }
 
-    public static qt2[] values() {
-        return (qt2[]) b.clone();
+    @Override // bi0
+    public void k() {
+        Iterator it = this.i.values().iterator();
+        while (it.hasNext()) {
+            ((pt2) it.next()).a.k();
+        }
+    }
+
+    @Override // bi0
+    public void q() {
+        HashMap hashMap = this.i;
+        for (pt2 pt2Var : hashMap.values()) {
+            bi0 bi0Var = pt2Var.a;
+            ot2 ot2Var = pt2Var.c;
+            bi0Var.p(pt2Var.b);
+            bi0Var.s(ot2Var);
+            bi0Var.r(ot2Var);
+        }
+        hashMap.clear();
+    }
+
+    public abstract f77 u(Integer num, f77 f77Var);
+
+    public abstract void x(Integer num, bi0 bi0Var, y4c y4cVar);
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v2, types: [g77, nt2] */
+    public final void y(final Integer num, bi0 bi0Var) {
+        HashMap hashMap = this.i;
+        uaf.f(!hashMap.containsKey(num));
+        ?? r1 = new g77() { // from class: nt2
+            @Override // g77
+            public final void a(bi0 bi0Var2, y4c y4cVar) {
+                qt2.this.x(num, bi0Var2, y4cVar);
+            }
+        };
+        ot2 ot2Var = new ot2(this, num);
+        hashMap.put(num, new pt2(bi0Var, r1, ot2Var));
+        Handler handler = this.j;
+        handler.getClass();
+        bi0Var.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) bi0Var.c.d;
+        i77 i77Var = new i77();
+        i77Var.a = handler;
+        i77Var.b = ot2Var;
+        copyOnWriteArrayList.add(i77Var);
+        Handler handler2 = this.j;
+        handler2.getClass();
+        CopyOnWriteArrayList copyOnWriteArrayList2 = bi0Var.d.c;
+        mu3 mu3Var = new mu3();
+        mu3Var.a = handler2;
+        mu3Var.b = ot2Var;
+        copyOnWriteArrayList2.add(mu3Var);
+        vq8 vq8Var = this.g;
+        vq8Var.getClass();
+        bd3 bd3Var = this.h;
+        bd3Var.getClass();
+        bi0Var.l(r1, vq8Var, bd3Var);
+        if (this.b.isEmpty()) {
+            bi0Var.d(r1);
+        }
+    }
+
+    public long v(long j, Integer num) {
+        return j;
+    }
+
+    public int w(int i, Integer num) {
+        return i;
     }
 }

@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
 public final class d {
     public long A;
@@ -20,9 +20,9 @@ public final class d {
     public final File b;
     public final long c;
     public final long d;
-    public final w40 e;
-    public final h40 f;
-    public final d40 g;
+    public final m40 e;
+    public final x30 f;
+    public final t30 g;
     public final HandlerThread h;
     public final Handler i;
     public final HandlerThread j;
@@ -43,14 +43,14 @@ public final class d {
     public final AtomicInteger m = new AtomicInteger();
     public final ByteBuffer s = ByteBuffer.allocateDirect(1920).order(ByteOrder.nativeOrder());
 
-    public d(File file, File file2, long j, long j2, w40 w40Var, h40 h40Var, d40 d40Var) {
+    public d(File file, File file2, long j, long j2, m40 m40Var, x30 x30Var, t30 t30Var) {
         this.a = file;
         this.b = file2;
         this.c = j;
         this.d = j2;
-        this.e = w40Var;
-        this.f = h40Var;
-        this.g = d40Var;
+        this.e = m40Var;
+        this.f = x30Var;
+        this.g = t30Var;
         HandlerThread handlerThread = new HandlerThread("AudioRecorderCapture", -16);
         this.h = handlerThread;
         handlerThread.start();
@@ -76,20 +76,20 @@ public final class d {
             this.z++;
             this.A += nanoTime2;
             this.B = Math.max(this.B, nanoTime2);
-            h40 h40Var = this.f;
+            x30 x30Var = this.f;
             if (!b) {
-                h40Var.b("RNNoise processing failed; recording unprocessed PCM");
+                x30Var.b("RNNoise processing failed; recording unprocessed PCM");
                 this.u.c();
                 this.u = null;
             } else if (this.z % 100 == 0) {
-                h40Var.b("RNNoise processing: averageMs=" + ((this.A / this.z) / 1000000.0d) + ", maxMs=" + (this.B / 1000000.0d));
+                x30Var.b("RNNoise processing: averageMs=" + ((this.A / this.z) / 1000000.0d) + ", maxMs=" + (this.B / 1000000.0d));
             }
             byteBuffer.position(0);
             byteBuffer.limit(i);
         }
         AudioRecorderNative audioRecorderNative = this.t;
         if (audioRecorderNative == null || audioRecorderNative.g(i, byteBuffer) == 0) {
-            wzb.b("Native Opus encoding failed");
+            cub.b("Native Opus encoding failed");
         }
     }
 
@@ -118,12 +118,12 @@ public final class d {
                 throw new IllegalStateException("AudioRecord read failed: " + read);
             }
             byteBuffer.limit(read);
-            s8d s8dVar = bpf.a;
-            if (s8dVar != null && read > 0) {
+            q1d q1dVar = jhf.a;
+            if (q1dVar != null && read > 0) {
                 try {
-                    s8dVar.p(read, byteBuffer);
+                    q1dVar.p(read, byteBuffer);
                 } catch (Throwable th) {
-                    pj4.g(th, true);
+                    zf4.g(th, true);
                 }
             }
             int i = read / 2;
@@ -139,29 +139,29 @@ public final class d {
                 long elapsedRealtime = SystemClock.elapsedRealtime();
                 if (elapsedRealtime - this.r >= 32) {
                     final double sqrt = i == 0 ? 0.0d : Math.sqrt(j / i);
-                    final d40 d40Var = this.g;
+                    final t30 t30Var = this.g;
                     final long j3 = this.q;
-                    Handler handler = ((a50) d40Var.c).i;
-                    final long j4 = d40Var.a;
-                    handler.post(new Runnable() { // from class: s40
+                    Handler handler = ((q40) t30Var.c).i;
+                    final long j4 = t30Var.a;
+                    handler.post(new Runnable() { // from class: i40
                         @Override // java.lang.Runnable
                         public final void run() {
-                            a50 a50Var = (a50) d40.this.c;
-                            if (j4 == a50Var.o && a50Var.G == 3) {
-                                a50Var.q = j3;
-                                long k = a50Var.k();
+                            q40 q40Var = (q40) t30.this.c;
+                            if (j4 == q40Var.o && q40Var.G == 3) {
+                                q40Var.q = j3;
+                                long k = q40Var.k();
                                 double d = sqrt;
                                 if (d >= 0.0d) {
-                                    MediaController mediaController = ((a07) a50Var.f.a).a;
-                                    mediaController.l1 = k;
-                                    v18.f(mediaController.j1).k(v18.m2, Integer.valueOf(mediaController.i1), Double.valueOf(d / 2.0d));
+                                    MediaController mediaController = ((gv6) q40Var.f.b).a;
+                                    mediaController.i1 = k;
+                                    xw7.f(mediaController.g1).k(xw7.m2, Integer.valueOf(mediaController.f1), Double.valueOf(d / 2.0d));
                                 }
                             }
                         }
                     });
                     this.r = elapsedRealtime;
                 }
-                this.i.post(new l10(this, (byte) 3));
+                this.i.post(new g10(this, (byte) 3));
             } catch (Throwable th2) {
                 th = th2;
                 b = 1;
@@ -191,7 +191,7 @@ public final class d {
         if (this.o) {
             return;
         }
-        this.i.postAtFrontOfQueue(new l10(this, b));
+        this.i.postAtFrontOfQueue(new g10(this, b));
     }
 
     public final void f(Exception exc) {

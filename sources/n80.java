@@ -1,27 +1,13 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Set;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class n80 implements m08 {
+    public static final n80 a = new n80();
+    public static final pe4 b = new pe4("storageMetrics", o40.o(o40.n(p79.class, new ty(1))));
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class n80 {
-    public static final Set a = Collections.newSetFromMap(new ConcurrentHashMap());
-
-    public static void a(File file, ArrayList arrayList) {
-        File[] listFiles;
-        if (file == null || (listFiles = file.listFiles()) == null) {
-            return;
-        }
-        for (File file2 : listFiles) {
-            if (file2.isDirectory()) {
-                a(file2, arrayList);
-            } else if (!file2.getName().equals(".nomedia") && !a.contains(file2.getAbsolutePath())) {
-                arrayList.add(new m80(file2));
-            }
-        }
+    @Override // k64
+    public final void a(Object obj, Object obj2) {
+        ((n08) obj2).a(b, ((i65) obj).a);
     }
 }

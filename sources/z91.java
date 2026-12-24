@@ -1,19 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class z91 extends FrameLayout {
-    public final bn9 a;
+public final /* synthetic */ class z91 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ta1 b;
+    public final /* synthetic */ int c;
 
-    public z91(bn9 bn9Var, Context context) {
-        super(context);
-        this.a = bn9Var;
-        setClipChildren(false);
-        setClipToPadding(false);
-        setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
-        addView(bn9Var, new FrameLayout.LayoutParams(-1, -1));
+    public /* synthetic */ z91(ta1 ta1Var, int i, byte b) {
+        this.a = b;
+        this.b = ta1Var;
+        this.c = i;
+    }
+
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        int i = this.c;
+        ta1 ta1Var = this.b;
+        switch (b) {
+            case 0:
+                ta1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            default:
+                ta1Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+        }
     }
 }

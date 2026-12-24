@@ -1,62 +1,29 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class uz4 extends LinkedHashMap {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ byte a;
-
+public final class uz4 extends vz4 {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uz4(int i, float f, boolean z, byte b2) {
-        super(i, f, z);
-        this.a = b2;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Matcher b(Pattern pattern, String str) {
-        Matcher matcher = (Matcher) get(pattern);
-        if (matcher != null) {
-            matcher.reset(str);
-            return matcher;
-        }
-        Matcher matcher2 = pattern.matcher(str);
-        put(pattern, matcher2);
-        return matcher2;
-    }
-
-    @Override // java.util.LinkedHashMap
-    public final boolean removeEldestEntry(Map.Entry entry) {
-        switch (this.a) {
-            case 0:
-                if (size() > 4) {
-                }
-                break;
-            case 1:
-                if (size() > 32) {
-                }
-                break;
+    public uz4(CharSequence charSequence, byte b) {
+        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        switch (b) {
             case 2:
-                if (size() > 600) {
-                }
+                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
                 break;
             case 3:
-                if (size() > 512) {
-                }
-                break;
-            case 4:
-                if (size() > 100) {
-                }
+                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
                 break;
             default:
-                if (size() > 8192) {
-                }
                 break;
         }
-        return false;
+    }
+
+    public uz4(CharSequence charSequence, String str) {
+        super(charSequence, str);
+        if (str.length() > 0) {
+            return;
+        }
+        vi6.i("type must not be empty");
+        throw null;
     }
 }

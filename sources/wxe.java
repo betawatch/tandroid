@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class wxe implements j58 {
-    public static final wxe a = new wxe();
+import java.util.Arrays;
 
-    static {
-        cyb.w(cyb.o(mae.class, cyb.r(cyb.o(mae.class, cyb.r(cyb.o(mae.class, new e9e(1)), 2)), 3)));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class wxe extends uye {
+    public final long a;
+
+    public wxe(long j) {
+        this.a = j;
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
+        uye uyeVar = (uye) obj;
+        if (zza() != uyeVar.zza()) {
+            return zza() - uyeVar.zza();
         }
-        throw null;
+        long abs = Math.abs(this.a);
+        long abs2 = Math.abs(((wxe) uyeVar).a);
+        if (abs < abs2) {
+            return -1;
+        }
+        return abs > abs2 ? 1 : 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && wxe.class == obj.getClass() && this.a == ((wxe) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
+    }
+
+    public final String toString() {
+        return Long.toString(this.a);
+    }
+
+    @Override // uye
+    public final int zza() {
+        return uye.c(this.a >= 0 ? (byte) 0 : (byte) 32);
     }
 }

@@ -1,6 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public interface u1a {
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class u1a extends qm0 {
+    public final RectF j0;
+
+    public u1a(v1a v1aVar) {
+        super(v1aVar, v1aVar, v1aVar);
+        this.j0 = new RectF();
+    }
+
+    @Override // qm0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.S.m;
+        if (rect.isEmpty() || this.c == 0) {
+            return;
+        }
+        RectF rectF = this.j0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        ga9.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
+    }
 }

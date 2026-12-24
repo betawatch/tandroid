@@ -1,50 +1,45 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Callable;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class rv4 implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ Context c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+public enum rv4 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(0, "unknown delay"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17(1, "input"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(2, "animation"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF37(3, "layout"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF47(4, "draw"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF57(5, "sync"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF67(6, "cmd issue"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF81(7, "swap buffers"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(31, "GPU_DURATION", "gpu"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF115(8, "total");
 
-    public /* synthetic */ rv4(String str, Context context, Object obj, int i, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = context;
-        this.e = obj;
-        this.d = i;
+    public final byte a;
+    public final String b;
+    public final byte c;
+    public long d;
+    public double e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    rv4(int i, String str, String str2) {
+        this.d = Long.MIN_VALUE;
+        this.e = 0.0d;
+        this.a = r4;
+        this.b = str2;
+        this.c = i;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        byte b = this.a;
-        int i = this.d;
-        Object obj = this.e;
-        Context context = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                Object[] objArr = {(ov4) obj};
-                ArrayList arrayList = new ArrayList(1);
-                Object obj2 = objArr[0];
-                Objects.requireNonNull(obj2);
-                arrayList.add(obj2);
-                return uv4.b(str, context, DesugarCollections.unmodifiableList(arrayList), i);
-            default:
-                try {
-                    return uv4.b(str, context, (List) obj, i);
-                } catch (Throwable unused) {
-                    return new tv4(-3);
-                }
-        }
+    rv4(int i, String str) {
+        this(24, r7, str);
     }
 }

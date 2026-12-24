@@ -1,45 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class mpd extends yqd {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+import java.util.ListIterator;
 
-    public /* synthetic */ mpd(Object obj, byte b) {
-        this.h = b;
-        this.n = obj;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class mpd extends xmc implements ListIterator {
+    public final int b;
+    public int c;
+    public final fqd d;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mpd(fqd fqdVar, int i) {
+        super((byte) 5);
+        int size = fqdVar.size();
+        if (i < 0 || i > size) {
+            xu3.e(onf.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = fqdVar;
     }
 
-    @Override // yqd
-    public final void b() {
-        switch (this.h) {
-            case 0:
-                npd npdVar = (npd) ((wpa) this.n).b;
-                npdVar.b.b("unlinkToDeath", new Object[0]);
-                npdVar.n.asBinder().unlinkToDeath(npdVar.k, 0);
-                npdVar.n = null;
-                npdVar.g = false;
-                return;
-            default:
-                synchronized (((npd) this.n).f) {
-                    if (((npd) this.n).l.get() > 0 && ((npd) this.n).l.decrementAndGet() > 0) {
-                        ((npd) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
-                        return;
-                    }
-                    npd npdVar2 = (npd) this.n;
-                    if (npdVar2.n != null) {
-                        npdVar2.b.b("Unbind from service.", new Object[0]);
-                        npd npdVar3 = (npd) this.n;
-                        npdVar3.a.unbindService(npdVar3.m);
-                        npdVar2 = (npd) this.n;
-                        npdVar2.g = false;
-                        npdVar2.n = null;
-                        npdVar2.m = null;
-                    }
-                    npdVar2.e();
-                    return;
-                }
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            ad5.n();
+            return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            ad5.n();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

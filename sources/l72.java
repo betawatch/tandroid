@@ -1,46 +1,30 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l72 implements lx2 {
+public final /* synthetic */ class l72 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ p72 b;
 
-    public /* synthetic */ l72(byte b) {
+    public /* synthetic */ l72(p72 p72Var, byte b) {
         this.a = b;
+        this.b = p72Var;
     }
 
-    @Override // lx2
-    public final void accept(Object obj) {
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        p72 p72Var = this.b;
+        switch (b) {
             case 0:
-                View view = (View) obj;
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                if (view instanceof mn8) {
-                    mn8 mn8Var = (mn8) view;
-                    mn8Var.g(mn8Var.getPhotoEntry() != null && mn8Var.getPhotoEntry().M, Float.valueOf(250.0f));
-                    mn8Var.setHighQuality(mn8Var.getPhotoEntry() != null && mn8Var.getPhotoEntry().c());
-                    mn8Var.j(mn8Var.getPhotoEntry() != null ? mn8Var.getPhotoEntry().N : 0L, ChatAttachAlertPhotoLayout.V1.size() > 1);
-                    break;
-                }
-                break;
-            case 1:
-                break;
-            case 2:
-                View view2 = (View) obj;
-                if (view2 instanceof eda) {
-                    ((eda) view2).a(false, true);
-                    break;
-                }
+                p72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p72Var.invalidate();
                 break;
             default:
-                View view3 = (View) obj;
-                if (view3 instanceof eda) {
-                    ((eda) view3).a(false, true);
-                    break;
-                }
+                p72Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p72Var.invalidate();
                 break;
         }
     }

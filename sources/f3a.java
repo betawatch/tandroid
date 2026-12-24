@@ -1,26 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class f3a {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pf9 b;
+import java.util.Iterator;
 
-    public /* synthetic */ f3a(pf9 pf9Var, byte b) {
-        this.a = b;
-        this.b = pf9Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class f3a extends g3a implements Iterator {
+    public e3a a;
+    public boolean b = true;
+    public final /* synthetic */ h3a c;
+
+    public f3a(h3a h3aVar) {
+        this.c = h3aVar;
     }
 
-    public final void a(Exception exc) {
-        byte b = this.a;
-        pf9 pf9Var = this.b;
-        switch (b) {
-            case 0:
-                ((r5a) pf9Var.b).i.post(new g5a(pf9Var, exc, (byte) 0));
-                break;
-            default:
-                ((r5a) pf9Var.b).i.post(new g5a(pf9Var, exc, (byte) 1));
-                break;
+    @Override // g3a
+    public final void a(e3a e3aVar) {
+        e3a e3aVar2 = this.a;
+        if (e3aVar == e3aVar2) {
+            e3a e3aVar3 = e3aVar2.d;
+            this.a = e3aVar3;
+            this.b = e3aVar3 == null;
         }
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        if (this.b) {
+            return this.c.a != null;
+        }
+        e3a e3aVar = this.a;
+        return (e3aVar == null || e3aVar.c == null) ? false : true;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.b) {
+            this.b = false;
+            e3a e3aVar = this.c.a;
+            this.a = e3aVar;
+            return e3aVar;
+        }
+        e3a e3aVar2 = this.a;
+        e3a e3aVar3 = e3aVar2 != null ? e3aVar2.c : null;
+        this.a = e3aVar3;
+        return e3aVar3;
     }
 }

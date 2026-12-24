@@ -1,43 +1,43 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface s5b {
-    void a(int i, ByteBuffer byteBuffer);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class s5b extends FrameLayout {
+    public final /* synthetic */ t5b a;
 
-    Object b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s5b(t5b t5bVar, Context context) {
+        super(context);
+        this.a = t5bVar;
+    }
 
-    void c(int i, ByteBuffer byteBuffer);
-
-    void d(int i, int i2);
-
-    void e(int i, int i2);
-
-    int f(int i, int i2, int i3);
-
-    void flush();
-
-    void g();
-
-    Object h();
-
-    void i(int i);
-
-    boolean j();
-
-    void k(long j, int i, long j2);
-
-    Object l();
-
-    void m(int i, int i2, int i3, int i4, int i5);
-
-    void n(int i);
-
-    int o();
-
-    void p(int i);
-
-    int q(int i, int i2);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        t5b t5bVar = this.a;
+        wo5 wo5Var = t5bVar.i;
+        if (wo5Var == null || wo5Var.d.getChildCount() < 2 || t5bVar.u == null || t5bVar.n == null) {
+            return;
+        }
+        View childAt = wo5Var.d.getChildAt(1);
+        float f = 0.0f;
+        float f2 = 0.0f;
+        while (childAt != null) {
+            if (childAt == t5bVar.n) {
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) t5bVar.u.getLayoutParams();
+                t5bVar.u.setTranslationY(((f2 - t5bVar.n.getPaddingTop()) - marginLayoutParams.topMargin) - t5bVar.u.getMeasuredHeight());
+                t5bVar.u.p(0.0f, ((r3.getMeasuredWidth() / 2.0f) + ((f - t5bVar.n.getPaddingLeft()) - marginLayoutParams.leftMargin)) - bm.M(12.0f));
+                return;
+            } else {
+                f += childAt.getLeft() - childAt.getScrollX();
+                f2 += childAt.getTop() - childAt.getScrollY();
+                childAt = childAt.getParent() instanceof View ? (View) childAt.getParent() : null;
+            }
+        }
+    }
 }

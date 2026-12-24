@@ -1,320 +1,70 @@
 // default package
 
-import android.net.Uri;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.widget.ProgressBar;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class d8f {
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    public static int a(String str) {
-        char c;
-        if (str == null) {
-            return -1;
-        }
-        String n = ns7.n(str);
-        n.getClass();
-        switch (n.hashCode()) {
-            case -2123537834:
-                if (n.equals("audio/eac3-joc")) {
-                    c = 0;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662384011:
-                if (n.equals("video/mp2p")) {
-                    c = 1;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662384007:
-                if (n.equals("video/mp2t")) {
-                    c = 2;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1662095187:
-                if (n.equals("video/webm")) {
-                    c = 3;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1606874997:
-                if (n.equals("audio/amr-wb")) {
-                    c = 4;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487656890:
-                if (n.equals("image/avif")) {
-                    c = 5;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487464693:
-                if (n.equals("image/heic")) {
-                    c = 6;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487464690:
-                if (n.equals("image/heif")) {
-                    c = 7;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487394660:
-                if (n.equals("image/jpeg")) {
-                    c = '\b';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1487018032:
-                if (n.equals("image/webp")) {
-                    c = '\t';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1248337486:
-                if (n.equals("application/mp4")) {
-                    c = '\n';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1079884372:
-                if (n.equals("video/x-msvideo")) {
-                    c = 11;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -1004728940:
-                if (n.equals("text/vtt")) {
-                    c = '\f';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -879272239:
-                if (n.equals("image/bmp")) {
-                    c = '\r';
-                    break;
-                }
-                c = 65535;
-                break;
-            case -879258763:
-                if (n.equals("image/png")) {
-                    c = 14;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -387023398:
-                if (n.equals("audio/x-matroska")) {
-                    c = 15;
-                    break;
-                }
-                c = 65535;
-                break;
-            case -43467528:
-                if (n.equals("application/webm")) {
-                    c = 16;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 13915911:
-                if (n.equals("video/x-flv")) {
-                    c = 17;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078296:
-                if (n.equals("audio/ac3")) {
-                    c = 18;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078297:
-                if (n.equals("audio/ac4")) {
-                    c = 19;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187078669:
-                if (n.equals("audio/amr")) {
-                    c = 20;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187090232:
-                if (n.equals("audio/mp4")) {
-                    c = 21;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187091926:
-                if (n.equals("audio/ogg")) {
-                    c = 22;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 187099443:
-                if (n.equals("audio/wav")) {
-                    c = 23;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1331848029:
-                if (n.equals("video/mp4")) {
-                    c = 24;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1503095341:
-                if (n.equals("audio/3gpp")) {
-                    c = 25;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504578661:
-                if (n.equals("audio/eac3")) {
-                    c = 26;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504619009:
-                if (n.equals("audio/flac")) {
-                    c = 27;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504824762:
-                if (n.equals("audio/midi")) {
-                    c = 28;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1504831518:
-                if (n.equals("audio/mpeg")) {
-                    c = 29;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 1505118770:
-                if (n.equals("audio/webm")) {
-                    c = 30;
-                    break;
-                }
-                c = 65535;
-                break;
-            case 2039520277:
-                if (n.equals("video/x-matroska")) {
-                    c = 31;
-                    break;
-                }
-                c = 65535;
-                break;
-            default:
-                c = 65535;
-                break;
-        }
-        switch (c) {
-        }
-        return -1;
+    public static ContextThemeWrapper a(Context context, boolean z) {
+        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, !z ? R.attr.dialogTheme : R.attr.alertDialogTheme));
+        return g(contextThemeWrapper, R.attr.mediaRouteTheme) != 0 ? new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper)) : contextThemeWrapper;
     }
 
-    public static int b(Uri uri) {
-        String lastPathSegment = uri.getLastPathSegment();
-        if (lastPathSegment == null) {
-            return -1;
+    public static int b(Context context) {
+        return fp2.g(-1, f(context, R.attr.colorPrimary)) >= 3.0d ? -1 : -570425344;
+    }
+
+    public static float c(Context context) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(android.R.attr.disabledAlpha, typedValue, true)) {
+            return typedValue.getFloat();
         }
-        if (lastPathSegment.endsWith(".ac3") || lastPathSegment.endsWith(".ec3")) {
-            return 0;
+        return 0.5f;
+    }
+
+    public static Drawable d(Context context, int i) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
+        Drawable a = q5e.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        if (h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
         }
-        if (lastPathSegment.endsWith(".ac4")) {
-            return 1;
+        obtainStyledAttributes.recycle();
+        return a;
+    }
+
+    public static int e(Context context) {
+        return h(context) ? b(context) == -570425344 ? R.style.Theme_MediaRouter_Light : R.style.Theme_MediaRouter_Light_DarkControlPanel : b(context) == -570425344 ? R.style.Theme_MediaRouter_LightControlPanel : R.style.Theme_MediaRouter;
+    }
+
+    public static int f(Context context, int i) {
+        TypedValue typedValue = new TypedValue();
+        context.getTheme().resolveAttribute(i, typedValue, true);
+        return typedValue.resourceId != 0 ? context.getResources().getColor(typedValue.resourceId) : typedValue.data;
+    }
+
+    public static int g(Context context, int i) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
+            return typedValue.resourceId;
         }
-        if (lastPathSegment.endsWith(".adts") || lastPathSegment.endsWith(".aac")) {
-            return 2;
+        return 0;
+    }
+
+    public static boolean h(Context context) {
+        TypedValue typedValue = new TypedValue();
+        return context.getTheme().resolveAttribute(R.attr.isLightTheme, typedValue, true) && typedValue.data != 0;
+    }
+
+    public static void i(Context context, ProgressBar progressBar) {
+        if (progressBar.isIndeterminate()) {
+            progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(h(context) ? R.color.mr_cast_progressbar_progress_and_thumb_light : R.color.mr_cast_progressbar_progress_and_thumb_dark), PorterDuff.Mode.SRC_IN);
         }
-        if (lastPathSegment.endsWith(".amr")) {
-            return 3;
-        }
-        if (lastPathSegment.endsWith(".flac")) {
-            return 4;
-        }
-        if (lastPathSegment.endsWith(".flv")) {
-            return 5;
-        }
-        if (lastPathSegment.endsWith(".mid") || lastPathSegment.endsWith(".midi") || lastPathSegment.endsWith(".smf")) {
-            return 15;
-        }
-        if (lastPathSegment.startsWith(".mk", lastPathSegment.length() - 4) || lastPathSegment.endsWith(".webm")) {
-            return 6;
-        }
-        if (lastPathSegment.endsWith(".mp3")) {
-            return 7;
-        }
-        if (lastPathSegment.endsWith(".mp4") || lastPathSegment.startsWith(".m4", lastPathSegment.length() - 4) || lastPathSegment.startsWith(".mp4", lastPathSegment.length() - 5) || lastPathSegment.startsWith(".cmf", lastPathSegment.length() - 5)) {
-            return 8;
-        }
-        if (lastPathSegment.startsWith(".og", lastPathSegment.length() - 4) || lastPathSegment.endsWith(".opus")) {
-            return 9;
-        }
-        if (lastPathSegment.endsWith(".ps") || lastPathSegment.endsWith(".mpeg") || lastPathSegment.endsWith(".mpg") || lastPathSegment.endsWith(".m2p")) {
-            return 10;
-        }
-        if (lastPathSegment.endsWith(".ts") || lastPathSegment.startsWith(".ts", lastPathSegment.length() - 4)) {
-            return 11;
-        }
-        if (lastPathSegment.endsWith(".wav") || lastPathSegment.endsWith(".wave")) {
-            return 12;
-        }
-        if (lastPathSegment.endsWith(".vtt") || lastPathSegment.endsWith(".webvtt")) {
-            return 13;
-        }
-        if (lastPathSegment.endsWith(".jpg") || lastPathSegment.endsWith(".jpeg")) {
-            return 14;
-        }
-        if (lastPathSegment.endsWith(".avi")) {
-            return 16;
-        }
-        if (lastPathSegment.endsWith(".png")) {
-            return 17;
-        }
-        if (lastPathSegment.endsWith(".webp")) {
-            return 18;
-        }
-        if (lastPathSegment.endsWith(".bmp") || lastPathSegment.endsWith(".dib")) {
-            return 19;
-        }
-        if (lastPathSegment.endsWith(".heic") || lastPathSegment.endsWith(".heif")) {
-            return 20;
-        }
-        return lastPathSegment.endsWith(".avif") ? 21 : -1;
     }
 }

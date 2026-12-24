@@ -1,21 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface s31 {
-    boolean a();
+public final class s31 extends w21 {
+    public float a;
+    public r31 b;
+    public mf0 c;
+    public jo d;
+    public boolean e;
 
-    void b(float f);
+    @Override // f31
+    public CharSequence getAccessibilityText() {
+        return this.d.getText();
+    }
 
-    void c(w41 w41Var);
+    public void setProgress(float f) {
+        if (this.e != (f < 1.0f)) {
+            this.e = f < 1.0f;
+            this.c.animate().scaleX(this.e ? 0.78f : 1.0f).scaleY(this.e ? 0.78f : 1.0f).setDuration(320L).setInterpolator(a73.h).start();
+        }
+        this.a = f;
+        this.b.invalidate();
+    }
 
-    boolean d();
-
-    int e(int i);
-
-    boolean f(int i);
-
-    void g(w41 w41Var);
-
-    int h(int i);
+    public void setTextColor(int i) {
+        this.d.setTextColor(i);
+    }
 }

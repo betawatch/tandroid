@@ -1,36 +1,19 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class fee {
-    public static ByteBuffer a(o58 o58Var) {
-        ByteBuffer byteBuffer = o58Var.b;
-        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining() + 9);
-        allocate.put((byte) ((o58Var.a << 3) | 2));
-        int remaining = byteBuffer.remaining();
-        nif.f(remaining > 0);
-        int i = remaining;
-        int i2 = 0;
-        do {
-            i2++;
-            i >>= 7;
-        } while (i != 0);
-        ByteBuffer allocate2 = ByteBuffer.allocate(i2);
-        nif.q(i2 < 8);
-        for (int i3 = 0; i3 < i2; i3++) {
-            int i4 = (byte) (remaining & v18.K1);
-            remaining >>= 7;
-            if (remaining != 0) {
-                i4 |= 128;
-            }
-            allocate2.put((byte) i4);
+public final class fee implements m08 {
+    public static final fee a = new fee();
+
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        allocate2.flip();
-        allocate.put(allocate2);
-        allocate.put(byteBuffer.duplicate());
-        allocate.flip();
-        return allocate;
+        throw null;
     }
 }

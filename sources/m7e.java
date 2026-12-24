@@ -1,60 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public final class m7e extends z7e {
-    public final transient z7e r;
+public final class m7e {
+    public static final y1e b = new y1e((byte) 1);
+    public final a8e a;
 
-    public m7e(z7e z7eVar) {
-        super((byte) 4);
-        this.r = z7eVar;
-    }
-
-    @Override // z7e, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        z7e z7eVar = this.r;
-        irf.a(i, z7eVar.size());
-        return z7eVar.get((z7eVar.size() - 1) - i);
-    }
-
-    @Override // z7e, java.util.List
-    public final int indexOf(Object obj) {
-        int lastIndexOf = this.r.lastIndexOf(obj);
-        if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
+    public m7e() {
+        s9e s9eVar;
+        try {
+            s9eVar = (s9e) Class.forName("com.google.protobuf.DescriptorMessageInfoFactory").getDeclaredMethod("getInstance", null).invoke(null, null);
+        } catch (Exception unused) {
+            s9eVar = b;
         }
-        return -1;
-    }
-
-    @Override // z7e, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int indexOf = this.r.indexOf(obj);
-        if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override // z7e
-    public final z7e y() {
-        return this.r;
-    }
-
-    @Override // z7e, java.util.List
-    /* renamed from: z */
-    public final z7e subList(int i, int i2) {
-        z7e z7eVar = this.r;
-        irf.b(i, i2, z7eVar.size());
-        return z7eVar.subList(z7eVar.size() - i2, z7eVar.size() - i).y();
+        s9e[] s9eVarArr = {y1e.b, s9eVar};
+        a8e a8eVar = new a8e();
+        a8eVar.a = s9eVarArr;
+        Charset charset = k2e.a;
+        this.a = a8eVar;
     }
 }

@@ -1,60 +1,36 @@
 // default package
 
-import java.util.Comparator;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bm4 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LongSparseIntArray b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class bm4 implements ye0 {
+    public static final AtomicReference a = new AtomicReference();
 
-    public /* synthetic */ bm4(LongSparseIntArray longSparseIntArray, byte b) {
-        this.a = b;
-        this.b = longSparseIntArray;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        LongSparseIntArray longSparseIntArray = this.b;
-        Long l = (Long) obj;
-        Long l2 = (Long) obj2;
-        switch (b) {
-            case 0:
-                int i = longSparseIntArray.get(l.longValue());
-                int i2 = longSparseIntArray.get(l2.longValue());
-                if (i <= i2) {
-                    if (i < i2) {
-                        break;
+    @Override // ye0
+    public final void a(boolean z) {
+        synchronized (dm4.k) {
+            ArrayList arrayList = new ArrayList(dm4.l.values());
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                dm4 dm4Var = (dm4) obj;
+                if (dm4Var.e.get()) {
+                    Log.d("FirebaseApp", "Notifying background state change listeners.");
+                    Iterator it = dm4Var.i.iterator();
+                    while (it.hasNext()) {
+                        dm4 dm4Var2 = ((am4) it.next()).a;
+                        if (!z) {
+                            ((xd3) dm4Var2.h.get()).c();
+                        }
                     }
-                } else {
-                    break;
                 }
-                break;
-            case 1:
-                int i3 = longSparseIntArray.get(l.longValue());
-                int i4 = longSparseIntArray.get(l2.longValue());
-                if (i3 <= i4) {
-                    if (i3 < i4) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-            default:
-                int i5 = longSparseIntArray.get(l.longValue());
-                int i6 = longSparseIntArray.get(l2.longValue());
-                if (i5 >= i6) {
-                    if (i5 > i6) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
+            }
         }
-        return -1;
     }
 }

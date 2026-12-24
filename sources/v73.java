@@ -1,144 +1,353 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.Crop.CropAreaView;
+import android.text.Spanned;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class v73 implements ViewTreeObserver.OnPreDrawListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h07 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ z73 e;
-
-    public /* synthetic */ v73(z73 z73Var, h07 h07Var, int i, int i2, byte b) {
-        this.a = b;
-        this.e = z73Var;
-        this.b = h07Var;
-        this.c = i;
-        this.d = i2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public abstract class v73 {
+    public static void a(gzb gzbVar, StringBuilder sb) {
+        if (gzbVar != null) {
+            if ((gzbVar.a & 768) > 0) {
+                sb.append("<spoiler>");
+            }
+            if ((gzbVar.a & 1) > 0) {
+                sb.append("<b>");
+            }
+            if ((gzbVar.a & 2) > 0) {
+                sb.append("<i>");
+            }
+            if ((gzbVar.a & 16) > 0) {
+                sb.append("<u>");
+            }
+            if ((gzbVar.a & 8) > 0) {
+                sb.append("<s>");
+            }
+            if ((gzbVar.a & 4) > 0) {
+                sb.append("<code>");
+            }
+            if ((gzbVar.a & 128) <= 0 || gzbVar.d == null) {
+                return;
+            }
+            sb.append("<a href=\"");
+            sb.append(gzbVar.d.url);
+            sb.append("\">");
+        }
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        float f;
-        float f2;
-        float f3;
-        float f4;
-        byte b = this.a;
-        h07 h07Var = this.b;
-        z73 z73Var = this.e;
-        int i = this.d;
-        int i2 = this.c;
-        switch (b) {
-            case 0:
-                z73Var.l(false);
-                CropAreaView cropAreaView = z73Var.a;
-                if (h07Var != null) {
-                    float f5 = h07Var.v;
-                    if (f5 > 1.0E-4f) {
-                        cropAreaView.setLockedAspectRatio(f5);
-                        y73 y73Var = z73Var.Q;
-                        if (y73Var != null) {
-                            y73Var.F0(true);
-                        }
-                    }
-                    z73Var.setFreeform(h07Var.u);
-                    float aspectRatio = cropAreaView.getAspectRatio();
-                    int i3 = h07Var.k;
-                    if (i3 == 90 || i3 == 270) {
-                        aspectRatio = 1.0f / aspectRatio;
-                        x73 x73Var = z73Var.P;
-                        f = x73Var.b;
-                        f2 = x73Var.a;
-                        i2 = i;
-                        i = i2;
-                    } else {
-                        x73 x73Var2 = z73Var.P;
-                        f = x73Var2.a;
-                        f2 = x73Var2.b;
-                    }
-                    if (!z73Var.y || cropAreaView.getLockAspectRatio() <= 0.0f) {
-                        cropAreaView.e(z73Var.getCurrentWidth(), z73Var.getCurrentHeight(), (((float) i3) + z73Var.P.g) % 180.0f != 0.0f, z73Var.y);
-                    } else {
-                        cropAreaView.setLockedAspectRatio(1.0f / cropAreaView.getLockAspectRatio());
-                        cropAreaView.setActualRect(cropAreaView.getLockAspectRatio());
-                    }
-                    z73Var.P.d(i3);
-                    cropAreaView.setActualRect((aspectRatio * h07Var.e) / h07Var.f);
-                    x73 x73Var3 = z73Var.P;
-                    x73Var3.j = h07Var.l;
-                    x73Var3.e(h07Var.d);
-                    x73 x73Var4 = z73Var.P;
-                    float f6 = h07Var.a * i;
-                    float f7 = x73Var4.f;
-                    x73Var4.g(f6 * f7, h07Var.b * i2 * f7);
-                    float max = Math.max(cropAreaView.getCropWidth() / f, cropAreaView.getCropHeight() / f2);
-                    x73 x73Var5 = z73Var.P;
-                    x73Var5.f(h07Var.c * (max / x73Var5.f), 0.0f, 0.0f);
-                    z73Var.r(false);
-                    y73 y73Var2 = z73Var.Q;
-                    if (y73Var2 != null) {
-                        y73Var2.N0(false);
-                    }
-                }
-                cropAreaView.getViewTreeObserver().removeOnPreDrawListener(this);
-                break;
-            default:
-                z73Var.l(false);
-                CropAreaView cropAreaView2 = z73Var.a;
-                if (h07Var != null) {
-                    float f8 = h07Var.v;
-                    if (f8 > 1.0E-4f) {
-                        cropAreaView2.setLockedAspectRatio(f8);
-                        y73 y73Var3 = z73Var.Q;
-                        if (y73Var3 != null) {
-                            y73Var3.F0(true);
-                        }
-                    }
-                    z73Var.setFreeform(h07Var.u);
-                    float aspectRatio2 = cropAreaView2.getAspectRatio();
-                    int i4 = h07Var.k;
-                    if (i4 == 90 || i4 == 270) {
-                        aspectRatio2 = 1.0f / aspectRatio2;
-                        x73 x73Var6 = z73Var.P;
-                        f3 = x73Var6.b;
-                        f4 = x73Var6.a;
-                        i2 = i;
-                        i = i2;
-                    } else {
-                        x73 x73Var7 = z73Var.P;
-                        f3 = x73Var7.a;
-                        f4 = x73Var7.b;
-                    }
-                    if (!z73Var.y || cropAreaView2.getLockAspectRatio() <= 0.0f) {
-                        cropAreaView2.e(z73Var.getCurrentWidth(), z73Var.getCurrentHeight(), (((float) i4) + z73Var.P.g) % 180.0f != 0.0f, z73Var.y);
-                    } else {
-                        cropAreaView2.setLockedAspectRatio(1.0f / cropAreaView2.getLockAspectRatio());
-                        cropAreaView2.setActualRect(cropAreaView2.getLockAspectRatio());
-                    }
-                    z73Var.P.d(i4);
-                    cropAreaView2.setActualRect((aspectRatio2 * h07Var.e) / h07Var.f);
-                    x73 x73Var8 = z73Var.P;
-                    x73Var8.j = h07Var.l;
-                    x73Var8.e(h07Var.d);
-                    x73 x73Var9 = z73Var.P;
-                    float f9 = h07Var.a * i;
-                    float f10 = x73Var9.f;
-                    x73Var9.g(f9 * f10, h07Var.b * i2 * f10);
-                    float max2 = Math.max(cropAreaView2.getCropWidth() / f3, cropAreaView2.getCropHeight() / f4);
-                    x73 x73Var10 = z73Var.P;
-                    x73Var10.f(h07Var.c * (max2 / x73Var10.f), 0.0f, 0.0f);
-                    z73Var.r(false);
-                    y73 y73Var4 = z73Var.Q;
-                    if (y73Var4 != null) {
-                        y73Var4.N0(false);
-                    }
-                }
-                cropAreaView2.getViewTreeObserver().removeOnPreDrawListener(this);
-                break;
+    public static void b(gzb gzbVar, StringBuilder sb) {
+        if (gzbVar != null) {
+            if ((gzbVar.a & 128) > 0 && gzbVar.d != null) {
+                sb.append("</a>");
+            }
+            if ((gzbVar.a & 4) > 0) {
+                sb.append("</code>");
+            }
+            if ((gzbVar.a & 8) > 0) {
+                sb.append("</s>");
+            }
+            if ((gzbVar.a & 16) > 0) {
+                sb.append("</u>");
+            }
+            if ((gzbVar.a & 2) > 0) {
+                sb.append("</i>");
+            }
+            if ((gzbVar.a & 1) > 0) {
+                sb.append("</b>");
+            }
+            if ((gzbVar.a & 768) > 0) {
+                sb.append("</spoiler>");
+            }
         }
-        return false;
+    }
+
+    public static String c(Spanned spanned) {
+        int i;
+        int i2;
+        String str;
+        int i3;
+        int i4;
+        String str2;
+        int i5;
+        StringBuilder sb = new StringBuilder();
+        int length = spanned.length();
+        int i6 = 0;
+        while (i6 < length) {
+            int nextSpanTransition = spanned.nextSpanTransition(i6, length, rc9.class);
+            if (nextSpanTransition < 0) {
+                nextSpanTransition = length;
+            }
+            rc9[] rc9VarArr = (rc9[]) spanned.getSpans(i6, nextSpanTransition, rc9.class);
+            if (rc9VarArr != null) {
+                for (rc9 rc9Var : rc9VarArr) {
+                    sb.append(rc9Var.e ? "<blockquote collapsed>" : "<blockquote>");
+                }
+            }
+            while (i6 < nextSpanTransition) {
+                int nextSpanTransition2 = spanned.nextSpanTransition(i6, nextSpanTransition, hzb.class);
+                if (nextSpanTransition2 < 0) {
+                    nextSpanTransition2 = nextSpanTransition;
+                }
+                hzb[] hzbVarArr = (hzb[]) spanned.getSpans(i6, nextSpanTransition2, hzb.class);
+                String str3 = "<pre>";
+                if (hzbVarArr != null) {
+                    for (hzb hzbVar : hzbVarArr) {
+                        if (hzbVar != null) {
+                            a(hzbVar.b, sb);
+                        }
+                    }
+                }
+                while (i6 < nextSpanTransition2) {
+                    int nextSpanTransition3 = spanned.nextSpanTransition(i6, nextSpanTransition2, elc.class);
+                    if (nextSpanTransition3 < 0) {
+                        nextSpanTransition3 = nextSpanTransition2;
+                    }
+                    elc[] elcVarArr = (elc[]) spanned.getSpans(i6, nextSpanTransition3, elc.class);
+                    String str4 = "\">";
+                    if (elcVarArr != null) {
+                        for (elc elcVar : elcVarArr) {
+                            a(elcVar.a, sb);
+                            sb.append("<a href=\"");
+                            sb.append(elcVar.getURL());
+                            sb.append("\">");
+                        }
+                    }
+                    while (i6 < nextSpanTransition3) {
+                        int nextSpanTransition4 = spanned.nextSpanTransition(i6, nextSpanTransition3, blc.class);
+                        if (nextSpanTransition4 < 0) {
+                            nextSpanTransition4 = nextSpanTransition3;
+                        }
+                        blc[] blcVarArr = (blc[]) spanned.getSpans(i6, nextSpanTransition4, blc.class);
+                        if (blcVarArr != null) {
+                            for (blc blcVar : blcVarArr) {
+                                if (blcVar != null) {
+                                    sb.append(str3);
+                                }
+                            }
+                        }
+                        while (i6 < nextSpanTransition4) {
+                            int nextSpanTransition5 = spanned.nextSpanTransition(i6, nextSpanTransition4, tm2.class);
+                            int i7 = length;
+                            int i8 = nextSpanTransition5 < 0 ? nextSpanTransition4 : nextSpanTransition5;
+                            tm2[] tm2VarArr = (tm2[]) spanned.getSpans(i6, i8, tm2.class);
+                            int i9 = i6;
+                            int i10 = nextSpanTransition;
+                            if (tm2VarArr != null) {
+                                int i11 = 0;
+                                while (i11 < tm2VarArr.length) {
+                                    tm2 tm2Var = tm2VarArr[i11];
+                                    if (tm2Var != null) {
+                                        String str5 = tm2Var.a;
+                                        if (TextUtils.isEmpty(str5)) {
+                                            sb.append(str3);
+                                        } else {
+                                            i5 = i11;
+                                            vu8.A("<pre lang=\"", str5, str4, sb);
+                                            i11 = i5 + 1;
+                                        }
+                                    }
+                                    i5 = i11;
+                                    i11 = i5 + 1;
+                                }
+                            }
+                            int i12 = i9;
+                            while (i12 < i8) {
+                                int nextSpanTransition6 = spanned.nextSpanTransition(i12, i8, bn.class);
+                                int i13 = i8;
+                                if (nextSpanTransition6 >= 0) {
+                                    i8 = nextSpanTransition6;
+                                }
+                                bn[] bnVarArr = (bn[]) spanned.getSpans(i12, i8, bn.class);
+                                int i14 = i12;
+                                int i15 = nextSpanTransition2;
+                                if (bnVarArr != null) {
+                                    int i16 = 0;
+                                    while (i16 < bnVarArr.length) {
+                                        bn bnVar = bnVarArr[i16];
+                                        int i17 = i16;
+                                        if (bnVar == null || bnVar.standard) {
+                                            str2 = str3;
+                                        } else {
+                                            str2 = str3;
+                                            sb.append("<animated-emoji data-document-id=\"" + bnVar.documentId + str4);
+                                        }
+                                        i16 = i17 + 1;
+                                        str3 = str2;
+                                    }
+                                }
+                                String str6 = str3;
+                                int i18 = i14;
+                                while (i18 < i8) {
+                                    char charAt = spanned.charAt(i18);
+                                    if (charAt == '\n') {
+                                        sb.append("<br>");
+                                    } else if (charAt == '<') {
+                                        sb.append("&lt;");
+                                    } else if (charAt == '>') {
+                                        sb.append("&gt;");
+                                    } else if (charAt == '&') {
+                                        sb.append("&amp;");
+                                    } else {
+                                        i = i18;
+                                        i2 = nextSpanTransition3;
+                                        if (charAt < 55296 || charAt > 57343) {
+                                            str = str4;
+                                            if (charAt > '~' || charAt < ' ') {
+                                                sb.append("&#");
+                                                sb.append((int) charAt);
+                                                sb.append(";");
+                                            } else if (charAt == ' ') {
+                                                i3 = i;
+                                                while (true) {
+                                                    int i19 = i3 + 1;
+                                                    if (i19 >= i8 || spanned.charAt(i19) != ' ') {
+                                                        break;
+                                                    }
+                                                    sb.append("&nbsp;");
+                                                    i3 = i19;
+                                                }
+                                                sb.append(' ');
+                                                i18 = i3 + 1;
+                                                nextSpanTransition3 = i2;
+                                                str4 = str;
+                                            } else {
+                                                sb.append(charAt);
+                                            }
+                                            i3 = i;
+                                            i18 = i3 + 1;
+                                            nextSpanTransition3 = i2;
+                                            str4 = str;
+                                        } else {
+                                            if (charAt < 56320 && (i4 = i + 1) < i8) {
+                                                str = str4;
+                                                char charAt2 = spanned.charAt(i4);
+                                                if (charAt2 >= 56320 && charAt2 <= 57343) {
+                                                    sb.append("&#");
+                                                    sb.append(((charAt - 55296) << 10) | 65536 | (charAt2 - 56320));
+                                                    sb.append(";");
+                                                    i3 = i4;
+                                                    i18 = i3 + 1;
+                                                    nextSpanTransition3 = i2;
+                                                    str4 = str;
+                                                }
+                                                i3 = i;
+                                                i18 = i3 + 1;
+                                                nextSpanTransition3 = i2;
+                                                str4 = str;
+                                            }
+                                            str = str4;
+                                            i3 = i;
+                                            i18 = i3 + 1;
+                                            nextSpanTransition3 = i2;
+                                            str4 = str;
+                                        }
+                                    }
+                                    i = i18;
+                                    i2 = nextSpanTransition3;
+                                    str = str4;
+                                    i3 = i;
+                                    i18 = i3 + 1;
+                                    nextSpanTransition3 = i2;
+                                    str4 = str;
+                                }
+                                int i20 = nextSpanTransition3;
+                                String str7 = str4;
+                                if (bnVarArr != null) {
+                                    for (bn bnVar2 : bnVarArr) {
+                                        if (bnVar2 != null && !bnVar2.standard) {
+                                            sb.append("</animated-emoji>");
+                                        }
+                                    }
+                                }
+                                i12 = i8;
+                                i8 = i13;
+                                nextSpanTransition2 = i15;
+                                str3 = str6;
+                                nextSpanTransition3 = i20;
+                                str4 = str7;
+                            }
+                            int i21 = i8;
+                            int i22 = nextSpanTransition2;
+                            String str8 = str3;
+                            int i23 = nextSpanTransition3;
+                            String str9 = str4;
+                            if (tm2VarArr != null) {
+                                for (tm2 tm2Var2 : tm2VarArr) {
+                                    if (tm2Var2 != null) {
+                                        sb.append("</pre>");
+                                    }
+                                }
+                            }
+                            length = i7;
+                            nextSpanTransition = i10;
+                            i6 = i21;
+                            nextSpanTransition2 = i22;
+                            str3 = str8;
+                            nextSpanTransition3 = i23;
+                            str4 = str9;
+                        }
+                        int i24 = length;
+                        int i25 = nextSpanTransition;
+                        int i26 = nextSpanTransition2;
+                        String str10 = str3;
+                        int i27 = nextSpanTransition3;
+                        String str11 = str4;
+                        if (blcVarArr != null) {
+                            for (blc blcVar2 : blcVarArr) {
+                                if (blcVar2 != null) {
+                                    sb.append("</pre>");
+                                }
+                            }
+                        }
+                        i6 = nextSpanTransition4;
+                        length = i24;
+                        nextSpanTransition = i25;
+                        nextSpanTransition2 = i26;
+                        str3 = str10;
+                        nextSpanTransition3 = i27;
+                        str4 = str11;
+                    }
+                    int i28 = length;
+                    int i29 = nextSpanTransition;
+                    int i30 = nextSpanTransition2;
+                    String str12 = str3;
+                    int i31 = nextSpanTransition3;
+                    if (elcVarArr != null) {
+                        for (elc elcVar2 : elcVarArr) {
+                            sb.append("</a>");
+                            b(elcVar2.a, sb);
+                        }
+                    }
+                    length = i28;
+                    nextSpanTransition = i29;
+                    nextSpanTransition2 = i30;
+                    str3 = str12;
+                    i6 = i31;
+                }
+                int i32 = length;
+                int i33 = nextSpanTransition;
+                int i34 = nextSpanTransition2;
+                if (hzbVarArr != null) {
+                    for (hzb hzbVar2 : hzbVarArr) {
+                        if (hzbVar2 != null) {
+                            b(hzbVar2.b, sb);
+                        }
+                    }
+                }
+                length = i32;
+                nextSpanTransition = i33;
+                i6 = i34;
+            }
+            int i35 = length;
+            int i36 = nextSpanTransition;
+            if (rc9VarArr != null) {
+                for (int length2 = rc9VarArr.length - 1; length2 >= 0; length2--) {
+                    sb.append("</blockquote>");
+                }
+            }
+            length = i35;
+            i6 = i36;
+        }
+        return sb.toString();
     }
 }

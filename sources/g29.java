@@ -1,11 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class g29 extends skf {
-    public static final g29 b = new g29();
-    public static final g29 c = new g29();
-    public static final g29 d = new g29();
-    public static final g29 e = new g29();
-    public static final g29 f = new g29();
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class g29 extends qxb {
+    @Override // qxb
+    public final int a(int i) {
+        RectF rectF = ProfileActivity.g7;
+        return i;
+    }
 }

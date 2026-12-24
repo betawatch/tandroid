@@ -1,80 +1,92 @@
 // default package
 
-import java.util.ListIterator;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class lud extends xsc implements ListIterator {
-    public final int b;
-    public int c;
-    public final oud d;
+public enum lud {
+    b(-999),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF18(-3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(-2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF36(-1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF44(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF52(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF60(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF70(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF83(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF109(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF122(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF133(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF148(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF163(12);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lud(oud oudVar, int i) {
-        super((byte) 2);
-        int size = oudVar.size();
-        if (i < 0 || i > size) {
-            au3.e(lqf.c(i, size, "index"));
-            throw null;
+    public static final w1e c;
+    public final int a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v8 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    static {
+        boolean z = false;
+        kq kqVar = new kq((byte) 21, z);
+        kqVar.c = new Object[8];
+        kqVar.b = 0;
+        lud[] values = values();
+        int length = values.length;
+        for (?? r2 = z; r2 < length; r2++) {
+            lud ludVar = values[r2];
+            Integer valueOf = Integer.valueOf(ludVar.a);
+            int i = kqVar.b + 1;
+            Object[] objArr = (Object[]) kqVar.c;
+            int length2 = objArr.length;
+            int i2 = i << 1;
+            if (i2 > length2) {
+                if (i2 > length2) {
+                    length2 = length2 + (length2 >> 1) + 1;
+                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
+                    if (length2 < 0) {
+                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    }
+                }
+                objArr = Arrays.copyOf(objArr, length2);
+                kqVar.c = objArr;
+            }
+            int i3 = kqVar.b;
+            int i4 = i3 << 1;
+            objArr[i4] = valueOf;
+            objArr[i4 + 1] = ludVar;
+            kqVar.b = i3 + 1;
         }
-        this.b = size;
-        this.c = i;
-        this.d = oudVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            wd5.o();
-            return null;
+        nyd nydVar = (nyd) kqVar.d;
+        if (nydVar != null) {
+            throw nydVar.a();
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            wd5.o();
-            return null;
+        w1e c2 = w1e.c(kqVar.b, (Object[]) kqVar.c, kqVar);
+        nyd nydVar2 = (nyd) kqVar.d;
+        if (nydVar2 != null) {
+            throw nydVar2.a();
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
+        c = c2;
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    lud(int i) {
+        this.a = i;
     }
 }

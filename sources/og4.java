@@ -1,43 +1,35 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class og4 {
-    public final View a;
-    public final Bitmap b;
-    public boolean c;
-    public final Paint d = new Paint(2);
-    public float e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class og4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg4 b;
+    public final /* synthetic */ TLRPC.TL_messages_sendMedia c;
+    public final /* synthetic */ Object[] d;
 
-    public og4(View view, Bitmap bitmap) {
-        this.a = view;
-        this.b = bitmap;
+    public /* synthetic */ og4(vg4 vg4Var, TLRPC.TL_messages_sendMedia tL_messages_sendMedia, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = vg4Var;
+        this.c = tL_messages_sendMedia;
+        this.d = objArr;
     }
 
-    public static og4 a(View view) {
-        if (view.getVisibility() != 0 || view.getAlpha() <= 0.0f) {
-            return null;
-        }
-        int width = view.getWidth();
-        int height = view.getHeight();
-        if (width <= 0 || height <= 0 || width * height > 4000000) {
-            return null;
-        }
-        try {
-            Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            float alpha = view.getAlpha();
-            view.setAlpha(1.0f);
-            view.draw(canvas);
-            view.setAlpha(alpha);
-            return new og4(view, createBitmap);
-        } catch (Throwable unused) {
-            return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        vg4 vg4Var = this.b;
+        switch (b) {
+            case 0:
+                vg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (bia) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+            default:
+                vg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (bia) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
         }
     }
 }

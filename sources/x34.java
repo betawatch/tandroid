@@ -1,21 +1,48 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class x34 extends tva {
-    public final /* synthetic */ h44 T2;
+public final /* synthetic */ class x34 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x34(h44 h44Var, Context context, String str, String str2, f6c f6cVar) {
-        super(context, null, str, false, str2, false, f6cVar);
-        this.T2 = h44Var;
+    public /* synthetic */ x34(Object obj, float f, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = i;
     }
 
-    @Override // tva
-    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        cm.g3(new ir7((Object) this, (Object) cu6Var, i, (byte) 23), 100L);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        float f = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                n54 n54Var = ((y34) obj).G;
+                try {
+                    ec6 ec6Var = new ec6(n54Var.Q.getContext(), 0, f);
+                    ec6Var.a = i;
+                    n54Var.R.v0(ec6Var);
+                    break;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            default:
+                jca jcaVar = (jca) obj;
+                try {
+                    ec6 ec6Var2 = new ec6(jcaVar.i0.getContext(), 0, f);
+                    ec6Var2.a = i;
+                    jcaVar.s0.v0(ec6Var2);
+                    break;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                }
+        }
     }
 }

@@ -1,64 +1,128 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class aua extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+public abstract class aua extends fta {
+    public TextPaint k3;
+    public StaticLayout l3;
+    public float m3;
+    public float n3;
+    public joc o3;
+    public pc5 p3;
+    public tc5 q3;
 
-    public aua(Context context, le9 le9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void I1(View view) {
+        if (view instanceof mc5) {
+            pc5 pc5Var = this.p3;
+            if (pc5Var == null || !pc5Var.g()) {
+                ((mc5) view).a(1.0f, 1.0f);
+            } else if (view.getWidth() > 0) {
+                ((mc5) view).a(this.p3.c.B / view.getWidth(), 1.0f);
+            }
         }
     }
 
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(this.a), TLObject.FLAG_30));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public aua(Context context, Object obj) {
-        this(context, (le9) null);
-    }
-
-    public aua(Context context) {
-        this(context, (le9) null);
-    }
-
-    public aua(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    public final void J1() {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            I1(getChildAt(i));
         }
+    }
+
+    @Override // bi9
+    public final void Q0(Canvas canvas, RectF rectF, long j) {
+        pc5 pc5Var = this.p3;
+        if (pc5Var == null || !pc5Var.g()) {
+            super.Q0(canvas, rectF, j);
+            return;
+        }
+        int itemDecorationCount = getItemDecorationCount();
+        for (int i = 0; i < itemDecorationCount; i++) {
+            Object b0 = b0(i);
+            if (b0 instanceof vp5) {
+                ((vp5) b0).e(canvas, rectF);
+            }
+        }
+        this.q3.a(canvas, rectF, j);
+    }
+
+    @Override // bi9, vp5
+    public final void a(erb erbVar, RectF rectF) {
+        pc5 pc5Var = this.p3;
+        if (pc5Var == null || !pc5Var.g()) {
+            super.a(erbVar, rectF);
+        } else {
+            erbVar.b = true;
+        }
+    }
+
+    @Override // bi9, android.view.ViewGroup, android.view.View
+    public void dispatchDraw(Canvas canvas) {
+        SparseArray<Float> messageAlphaEnter = getMessageAlphaEnter();
+        for (int i = 0; i < getChildCount(); i++) {
+            View childAt = getChildAt(i);
+            int R = kua.R(childAt);
+            float f = 1.0f;
+            if (R != 0 && messageAlphaEnter != null && messageAlphaEnter.get(R, null) != null) {
+                f = messageAlphaEnter.get(R, Float.valueOf(1.0f)).floatValue();
+            }
+            if (childAt instanceof nua) {
+                nua nuaVar = (nua) childAt;
+                H1(nuaVar);
+                if (nuaVar.w != f) {
+                    nuaVar.w = f;
+                    nuaVar.invalidate();
+                }
+            } else if (childAt instanceof jqa) {
+                ((jqa) childAt).setEnterAnimationAlpha(f);
+            } else if (childAt instanceof fqa) {
+                ((fqa) childAt).setEnterAnimationAlpha(f);
+            }
+        }
+        super.dispatchDraw(canvas);
+        tc5 tc5Var = this.q3;
+        if (tc5Var != null) {
+            tc5Var.a(canvas, null, getDrawingTime());
+        }
+    }
+
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        tc5 tc5Var = this.q3;
+        if (tc5Var == null || tc5Var.d || !tc5Var.b.g() || !(view.getLayoutParams() instanceof oi9)) {
+            return super.drawChild(canvas, view, j);
+        }
+        return false;
+    }
+
+    public SparseArray<Float> getMessageAlphaEnter() {
+        return null;
+    }
+
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView
+    public final void k0(View view) {
+        super.k0(view);
+        I1(view);
+    }
+
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        pc5 pc5Var = this.p3;
+        if (pc5Var != null) {
+            pc5Var.i();
+        }
+        J1();
+    }
+
+    public void H1(nua nuaVar) {
     }
 }

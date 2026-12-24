@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public final class ybe implements j58 {
-    public static final ybe a = new ybe();
+public abstract class ybe {
+    public static final rbe a;
+    public static final rbe b;
 
     static {
-        cyb.w(cyb.l(nxd.class, new mwd(1)));
-    }
-
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+        rbe rbeVar = null;
+        try {
+            rbeVar = (rbe) Class.forName("com.google.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        throw null;
+        a = rbeVar;
+        b = new rbe();
     }
 }

@@ -1,47 +1,34 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class gi3 {
-    public final String a;
-    public final ha5 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class gi3 extends ReplacementSpan {
+    public final int a;
 
-    public gi3(Set set, ha5 ha5Var) {
-        this.a = b(set);
-        this.b = ha5Var;
+    public gi3(int i) {
+        this.a = i;
     }
 
-    public static String b(Set set) {
-        StringBuilder sb = new StringBuilder();
-        Iterator it = set.iterator();
-        while (it.hasNext()) {
-            ub0 ub0Var = (ub0) it.next();
-            sb.append(ub0Var.a);
-            sb.append('/');
-            sb.append(ub0Var.b);
-            if (it.hasNext()) {
-                sb.append(' ');
-            }
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        if (fontMetricsInt == null) {
+            fontMetricsInt = paint.getFontMetricsInt();
         }
-        return sb.toString();
+        if (fontMetricsInt != null) {
+            int i3 = 1 - (fontMetricsInt.descent - fontMetricsInt.ascent);
+            fontMetricsInt.descent = i3;
+            fontMetricsInt.bottom = i3;
+            fontMetricsInt.ascent = -1;
+            fontMetricsInt.top = -1;
+        }
+        return this.a;
     }
 
-    public final String a() {
-        Set unmodifiableSet;
-        ha5 ha5Var = this.b;
-        synchronized (((HashSet) ha5Var.a)) {
-            unmodifiableSet = DesugarCollections.unmodifiableSet((HashSet) ha5Var.a);
-        }
-        boolean isEmpty = unmodifiableSet.isEmpty();
-        String str = this.a;
-        if (isEmpty) {
-            return str;
-        }
-        return str + ' ' + b(ha5Var.z());
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

@@ -1,25 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.os.Handler;
-import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class a8a extends gh3 {
-    @Override // gh3
-    public final void c(Context context, int i, r50 r50Var, Handler handler, pc4 pc4Var, ArrayList arrayList) {
-        arrayList.add(new z7a(context, this.b, handler, pc4Var, r50Var));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class a8a extends si9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ul3 b;
+
+    public /* synthetic */ a8a(ul3 ul3Var, byte b) {
+        this.a = b;
+        this.b = ul3Var;
     }
 
-    @Override // gh3
-    public final void e(Context context, int i, Handler handler, pc4 pc4Var, ArrayList arrayList) {
-        pz6 pz6Var = new pz6(context);
-        pz6Var.c = this.b;
-        pz6Var.d = (short) 5000;
-        pz6Var.e = handler;
-        pz6Var.f = pc4Var;
-        pz6Var.g = (byte) 50;
-        arrayList.add(new b8a(pz6Var));
+    @Override // si9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        ul3 ul3Var = this.b;
+        switch (b) {
+            case 0:
+                ul3Var.T();
+                break;
+            default:
+                ul3Var.T();
+                break;
+        }
     }
 }

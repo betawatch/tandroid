@@ -1,24 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class ig5 extends ScrollView {
-    public final /* synthetic */ short a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ig5 {
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public Shader g;
+    public final byte i;
+    public float a = -1.0f;
+    public float b = -1.0f;
+    public final Matrix h = new Matrix();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public ig5(Context context, int i) {
-        super(context);
-        this.a = i;
+    public ig5(int i) {
+        this.i = i;
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), cm.M(this.a)), TLObject.FLAG_31));
+    public final void a() {
+        byte b = this.i;
+        if (jg5.d1(b)) {
+            this.a = ho4.A(Utilities.b.nextInt(100), 0.2f, 100.0f, 0.85f);
+            this.b = 1.0f;
+        } else if (b == 1) {
+            SecureRandom secureRandom = Utilities.b;
+            this.a = ho4.A(secureRandom.nextInt(100), 0.3f, 100.0f, 0.2f);
+            this.b = ho4.A(secureRandom.nextInt(100), 0.3f, 100.0f, 0.7f);
+        } else {
+            SecureRandom secureRandom2 = Utilities.b;
+            this.a = o40.B(secureRandom2.nextInt(100), 100.0f, 0.2f, 0.8f);
+            this.b = secureRandom2.nextInt(100) / 100.0f;
+        }
+    }
+
+    public final void b(int i, int i2, int i3, long j, float f) {
+        if (this.g == null) {
+            return;
+        }
+        float f2 = this.e;
+        if (f2 == 0.0f || this.f >= f2) {
+            this.e = Utilities.b.nextInt(xw7.d3) + 1500;
+            this.f = 0.0f;
+            if (this.a == -1.0f) {
+                a();
+            }
+            this.c = this.a;
+            this.d = this.b;
+            a();
+        }
+        float f3 = j;
+        float f4 = 1.0f;
+        float f5 = (f3 * 0.02f * f) + (f3 * 1.0f) + this.f;
+        this.f = f5;
+        float f6 = this.e;
+        if (f5 > f6) {
+            this.f = f6;
+            f5 = f6;
+        }
+        float interpolation = a73.g.getInterpolation(f5 / f6);
+        float f7 = i3;
+        float f8 = this.c;
+        float f9 = (((((this.a - f8) * interpolation) + f8) * f7) + i2) - 200.0f;
+        float f10 = this.d;
+        float f11 = (((((this.b - f10) * interpolation) + f10) * f7) + i) - 200.0f;
+        byte b = this.i;
+        if (!jg5.d1(b)) {
+            f4 = b == 1 ? 4.0f : 2.5f;
+        }
+        float M = (bm.M(122.0f) / 400.0f) * f4;
+        Matrix matrix = this.h;
+        matrix.reset();
+        matrix.postTranslate(f9, f11);
+        matrix.postScale(M, M, f9 + 200.0f, f11 + 200.0f);
+        this.g.setLocalMatrix(matrix);
     }
 }

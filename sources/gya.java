@@ -1,37 +1,26 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class gya extends fwa {
-    public final /* synthetic */ m0b p0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gya(m0b m0bVar, Context context, f6c f6cVar) {
-        super(0, f6cVar, context);
-        this.p0 = m0bVar;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class gya implements v9a {
+    @Override // v9a
+    public final boolean d() {
+        return true;
     }
 
-    @Override // fwa
-    public final boolean d(ug7 ug7Var) {
-        long playlistTopicId;
-        m0b m0bVar = this.p0;
-        b0b[] b0bVarArr = m0bVar.g1;
-        if (ug7.W4(ug7Var.k) || ug7Var.l4()) {
-            boolean Q = MediaController.x().Q(ug7Var);
-            MediaController.x().q0(Q ? b0bVarArr[4].a : null, false);
-            return Q;
-        }
-        if (!ug7Var.N3()) {
-            return false;
-        }
-        MediaController x = MediaController.x();
-        ArrayList arrayList = b0bVarArr[4].a;
-        long j = m0bVar.T0;
-        playlistTopicId = m0bVar.getPlaylistTopicId();
-        return x.m0(arrayList, ug7Var, j, true, null, playlistTopicId);
+    @Override // v9a
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // v9a
+    public final u9a f(long j) {
+        x9a x9aVar = new x9a(j, 0L);
+        return new u9a(x9aVar, x9aVar);
+    }
+
+    @Override // v9a
+    public final long h() {
+        return -9223372036854775807L;
     }
 }

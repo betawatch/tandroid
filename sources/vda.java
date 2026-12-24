@@ -1,28 +1,47 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class vda extends sn9 {
+public final class vda extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ io3 b;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ wda c;
 
-    public /* synthetic */ vda(io3 io3Var, byte b) {
+    public /* synthetic */ vda(wda wdaVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = io3Var;
+        this.c = wdaVar;
+        this.b = arrayList;
     }
 
-    @Override // sn9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        io3 io3Var = this.b;
+        wda wdaVar = this.c;
+        ArrayList arrayList = this.b;
         switch (b) {
             case 0:
-                io3Var.T();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    wdaVar.removeView((View) arrayList.get(i));
+                }
+                wdaVar.getClass();
+                wdaVar.h.clear();
+                wdaVar.b = null;
+                wdaVar.c = false;
+                ((xda) wdaVar.n).b.setAllowDrawCursor(true);
                 break;
             default:
-                io3Var.T();
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    wdaVar.removeView((View) arrayList.get(i2));
+                }
+                wdaVar.h.clear();
+                wdaVar.b = null;
+                wdaVar.c = false;
+                ((xda) wdaVar.n).b.setAllowDrawCursor(true);
                 break;
         }
     }

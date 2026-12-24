@@ -1,117 +1,69 @@
 // default package
 
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.HashMap;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class x99 extends b66 {
-    public final /* synthetic */ mxa e;
-    public final /* synthetic */ aa9 f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class x99 extends gi9 {
+    public final /* synthetic */ qa9 c;
 
-    public x99(aa9 aa9Var, mxa mxaVar) {
-        this.f = aa9Var;
-        this.e = mxaVar;
+    public x99(qa9 qa9Var) {
+        this.c = qa9Var;
     }
 
-    public static TL_stars.SavedStarGift v(co9 co9Var) {
-        View view = co9Var.a;
-        if (view instanceof o75) {
-            return ((o75) view).getSavedGift();
+    @Override // gi9
+    public final int b() {
+        return this.c.s;
+    }
+
+    @Override // gi9
+    public final int d(int i) {
+        qa9 qa9Var = this.c;
+        ba9 ba9Var = (ba9) qa9Var.n.get(qa9Var.f(i));
+        return (ba9Var.b == null || i != ba9Var.d) ? 1 : 0;
+    }
+
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        qa9 qa9Var = this.c;
+        ba9 ba9Var = (ba9) qa9Var.n.get(qa9Var.f(i));
+        int i2 = cj9Var.f;
+        View view = cj9Var.a;
+        if (i2 != 0) {
+            ((y99) view).set((TLRPC.Document) ba9Var.c.get((i - ba9Var.d) - (ba9Var.b == null ? 0 : 1)));
+            return;
         }
-        return null;
-    }
-
-    @Override // b66
-    public final void a(RecyclerView recyclerView, co9 co9Var) {
-        super.a(recyclerView, co9Var);
-        co9Var.a.setPressed(false);
-    }
-
-    @Override // b66
-    public final int f(RecyclerView recyclerView, co9 co9Var) {
-        return u(v(co9Var)) ? b66.m(15, 0) : b66.m(0, 0);
-    }
-
-    @Override // b66
-    public final boolean k() {
-        return this.f.h;
-    }
-
-    @Override // b66
-    public final boolean l() {
-        return this.f.h;
-    }
-
-    @Override // b66
-    public final boolean o(RecyclerView recyclerView, co9 co9Var, co9 co9Var2) {
-        ga9 ga9Var;
-        aa9 aa9Var = this.f;
-        za zaVar = aa9Var.f;
-        if (aa9Var.e == null || !aa9Var.h || !u(v(co9Var)) || !u(v(co9Var2))) {
-            return false;
+        aa9 aa9Var = (aa9) view;
+        String str = ba9Var.b;
+        int i3 = (qa9Var.x || ba9Var.a != 2) ? 0 : 1;
+        TextView textView = aa9Var.b;
+        TextView textView2 = aa9Var.a;
+        textView2.setText(str != null ? str.replace('\n', ' ') : null);
+        textView2.setTextColor(aa9Var.c.y);
+        textView.setVisibility(i3 != 0 ? 0 : 8);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
+        int M = bm.M(15.0f) + (i3 != 0 ? bm.M(6.0f) + bm.M(20.0f) + bm.M(12.0f) + ((int) Math.ceil(vu8.e(textView, textView.getPaint()))) : 0);
+        if (layoutParams.rightMargin != M) {
+            layoutParams.rightMargin = M;
+            textView2.setLayoutParams(layoutParams);
         }
-        int b = co9Var.b();
-        int b2 = co9Var2.b();
-        int indexOf = aa9Var.e.l.indexOf(v(co9Var));
-        int indexOf2 = aa9Var.e.l.indexOf(v(co9Var2));
-        if (indexOf < 0 || indexOf2 < 0) {
-            return false;
-        }
-        boolean z = aa9Var.d;
-        reb rebVar = aa9Var.e;
-        mxa mxaVar = this.e;
-        if (z) {
-            rebVar.o(indexOf, indexOf2);
-            mxaVar.e.o(aa9Var.e.d);
+    }
+
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        View y99Var;
+        qa9 qa9Var = this.c;
+        if (i == 0) {
+            y99Var = new aa9(qa9Var, viewGroup.getContext());
+            y99Var.setLayoutParams(new oi9(-1, bm.M(44.0f)));
         } else {
-            if (rebVar.q == null) {
-                rebVar.q = rebVar.i();
-            }
-            rebVar.o(indexOf, indexOf2);
+            y99Var = new y99(viewGroup.getContext(), qa9Var.a);
+            y99Var.setLayoutParams(new oi9(-1, -2));
         }
-        zaVar.k3.j(b, b2);
-        zaVar.k3.T();
-        if (aa9Var.d) {
-            HashMap hashMap = ea9.d0;
-            mxaVar.f(true);
-        }
-        e eVar = mxaVar.a;
-        if ((eVar instanceof ProfileActivity) && (ga9Var = ((ProfileActivity) eVar).z0) != null) {
-            ga9Var.c();
-        }
-        return true;
-    }
-
-    @Override // b66
-    public final void q(co9 co9Var, int i) {
-        if (i != 0) {
-            za zaVar = this.f.f;
-            if (zaVar != null) {
-                zaVar.O0(false);
-            }
-            if (co9Var != null) {
-                co9Var.a.setPressed(true);
-            }
-        }
-    }
-
-    public final boolean u(TL_stars.SavedStarGift savedStarGift) {
-        aa9 aa9Var = this.f;
-        if (!aa9Var.h) {
-            return false;
-        }
-        if (aa9Var.e == this.e.d) {
-            return savedStarGift != null && savedStarGift.pinned_to_top;
-        }
-        return true;
-    }
-
-    @Override // b66
-    public final void r(co9 co9Var) {
+        return new w99(y99Var);
     }
 }

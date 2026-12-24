@@ -1,13 +1,17 @@
 // default package
 
-import android.os.Handler;
 import android.os.Looper;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class bvd extends Handler {
-    public bvd(Looper looper) {
-        super(looper);
-        Looper.getMainLooper();
+public final class bvd {
+    public static final ql6 c = new ql6("MediaRouterOPTListener", null);
+    public final dxd a;
+    public final yj9 b;
+
+    public bvd(dxd dxdVar) {
+        raf.h(dxdVar);
+        this.a = dxdVar;
+        this.b = new yj9(Looper.getMainLooper(), (byte) 3);
     }
 }

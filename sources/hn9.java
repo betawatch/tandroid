@@ -1,41 +1,56 @@
 // default package
 
-import android.database.Observable;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class hn9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class hn9 extends xkc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        xkc.h(new hn9());
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((in9) ((Observable) this).mObservers.get(size)).a();
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        in9 in9Var = (in9) view;
+        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) ykcVar.H;
+        int i = ykcVar.A;
+        String str = (String) ykcVar.m;
+        boolean z2 = ykcVar.e;
+        in9Var.getClass();
+        ShapeDrawable I = p0c.I(bm.M(20.0f), stargiftattributebackdrop.center_color | (-16777216));
+        CharSequence charSequence = stargiftattributebackdrop.name;
+        if (!TextUtils.isEmpty(str)) {
+            charSequence = bm.y1(charSequence, str, in9Var.P);
         }
+        if (i > 0) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
+            spannableStringBuilder.append((CharSequence) "  ");
+            int length = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) Integer.toString(i));
+            spannableStringBuilder.setSpan(new vkc(bm.o()), length, spannableStringBuilder.length(), 33);
+            charSequence = spannableStringBuilder;
+        }
+        in9Var.k(charSequence, 0, I);
+        in9Var.setChecked(z2);
     }
 
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((in9) ((Observable) this).mObservers.get(size)).e(i, i2);
-        }
-    }
-
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((in9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
-        }
-    }
-
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((in9) ((Observable) this).mObservers.get(size)).d(i, i2);
-        }
-    }
-
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((in9) ((Observable) this).mObservers.get(size)).f(i, i2);
-        }
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        in9 in9Var = new in9(0, k0cVar, context, false, false);
+        in9Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
+        in9Var.c(p0c.y8, p0c.z8);
+        in9Var.h(-1, PorterDuff.Mode.MULTIPLY);
+        in9Var.c.setTranslationX(bm.M(2.0f));
+        in9Var.a(2);
+        in9Var.setBackground(null);
+        return in9Var;
     }
 }

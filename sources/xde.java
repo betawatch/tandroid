@@ -1,27 +1,27 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class xde extends uce {
-    @Override // uce
-    public final void a(long j, Object obj) {
-        ((j0e) ((oae) vpe.l(j, obj))).a = false;
+public final class xde extends c4 {
+    public static final Parcelable.Creator<xde> CREATOR = new u8e((byte) 22);
+    public final int a;
+    public final ConnectionConfiguration[] b;
+
+    public xde(int i, ConnectionConfiguration[] connectionConfigurationArr) {
+        this.a = i;
+        this.b = connectionConfigurationArr;
     }
 
-    @Override // uce
-    public final void b(x8e x8eVar, x8e x8eVar2, long j) {
-        oae oaeVar = (oae) vpe.l(j, x8eVar);
-        oae oaeVar2 = (oae) vpe.l(j, x8eVar2);
-        int size = oaeVar.size();
-        int size2 = oaeVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((j0e) oaeVar).a) {
-                oaeVar = oaeVar.h(size2 + size);
-            }
-            oaeVar.addAll(oaeVar2);
-        }
-        if (size > 0) {
-            oaeVar2 = oaeVar;
-        }
-        vpe.d(j, x8eVar, oaeVar2);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.o(parcel, 3, this.b, i);
+        ucf.s(parcel, r);
     }
 }

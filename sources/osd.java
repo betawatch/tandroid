@@ -1,20 +1,82 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class osd {
-    public final xj6 a;
-    public final lf4[] b;
-    public final boolean c;
-    public final short d;
-    public final /* synthetic */ ep9 e;
+import java.util.Map;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public osd(ep9 ep9Var, xj6 xj6Var, lf4[] lf4VarArr, boolean z, int i) {
-        this.e = ep9Var;
-        this.a = xj6Var;
-        this.b = lf4VarArr;
-        this.c = z;
-        this.d = i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class osd extends n3 {
+    public final Object b;
+    public int c;
+    public final /* synthetic */ ur2 d;
+
+    public osd(ur2 ur2Var, int i) {
+        super((byte) 1, false);
+        this.d = ur2Var;
+        Object[] objArr = ur2Var.d;
+        objArr.getClass();
+        this.b = objArr[i];
+        this.c = i;
+    }
+
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        ur2 ur2Var = this.d;
+        if (i != -1 && i < ur2Var.size()) {
+            int i2 = this.c;
+            Object[] objArr = ur2Var.d;
+            objArr.getClass();
+            if (mnf.a(obj, objArr[i2])) {
+                return;
+            }
+        }
+        Object obj2 = ur2.w;
+        this.c = ur2Var.x(obj);
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        ur2 ur2Var = this.d;
+        Map n = ur2Var.n();
+        if (n != null) {
+            return n.get(this.b);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
+        }
+        Object[] objArr = ur2Var.e;
+        objArr.getClass();
+        return objArr[i];
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        ur2 ur2Var = this.d;
+        Map n = ur2Var.n();
+        Object obj2 = this.b;
+        if (n != null) {
+            return n.put(obj2, obj);
+        }
+        a();
+        int i = this.c;
+        if (i == -1) {
+            ur2Var.put(obj2, obj);
+            return null;
+        }
+        Object[] objArr = ur2Var.e;
+        objArr.getClass();
+        Object obj3 = objArr[i];
+        int i2 = this.c;
+        Object[] objArr2 = ur2Var.e;
+        objArr2.getClass();
+        objArr2[i2] = obj;
+        return obj3;
     }
 }

@@ -4,13 +4,13 @@ import android.os.Bundle;
 import android.os.Parcelable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-class MediaBrowserCompat$SearchResultReceiver extends iu9 {
-    @Override // iu9
+class MediaBrowserCompat$SearchResultReceiver extends gp9 {
+    @Override // gp9
     public final void a(int i, Bundle bundle) {
         if (bundle != null) {
-            bundle = p97.E0(bundle);
+            bundle = b57.A0(bundle);
         }
         if (i != 0) {
             throw null;

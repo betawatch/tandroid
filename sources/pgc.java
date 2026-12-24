@@ -1,49 +1,40 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
+import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class pgc extends iia {
-    public boolean i2;
-    public final /* synthetic */ qgc j2;
+public final class pgc extends gi9 {
+    public Context c;
+    public View d;
+    public int e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pgc(qgc qgcVar, qgc qgcVar2, Activity activity) {
-        super(qgcVar2, activity, false, null, 3, null);
-        this.j2 = qgcVar;
-        this.i2 = true;
+    public final void D(View view) {
+        if (this.d == view) {
+            return;
+        }
+        this.e++;
+        this.d = view;
+        g(1);
     }
 
-    @Override // iia
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        int i2;
-        qgc qgcVar = this.j2;
-        i = ((e) qgcVar).currentAccount;
-        boolean z = false;
-        if (!TextUtils.isEmpty(ztc.h(i).i0)) {
-            l47 mediaDataController = qgcVar.getMediaDataController();
-            i2 = ((e) qgcVar).currentAccount;
-            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(ztc.h(i2).i0);
-            if ((o0 == null ? 0L : o0.set.id) == l47.r0(document)) {
-                z = true;
-            }
-        }
-        qgcVar.n0(l, z);
+    @Override // gi9
+    public final int b() {
+        return 2;
     }
 
-    @Override // iia, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.i2) {
-            this.i2 = false;
-            this.j2.f.q(null);
+    @Override // gi9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
         }
+        return this.e;
+    }
+
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        return i == 0 ? new lh9(new ogc(this.c, (byte) 0)) : new lh9(this.d);
     }
 }

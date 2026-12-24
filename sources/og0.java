@@ -1,30 +1,54 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class og0 extends c4 {
-    public static final Parcelable.Creator<og0> CREATOR = new s7f((byte) 2);
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class og0 extends xxa {
+    public final /* synthetic */ byte O0;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.l(parcel, 4, this.c);
-        hkf.l(parcel, 5, this.d);
-        hkf.l(parcel, 6, this.e);
-        hkf.l(parcel, 7, this.f);
-        hkf.l(parcel, 8, this.h);
-        hkf.s(parcel, r);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ og0(Context context, byte b) {
+        super(context);
+        this.O0 = b;
+    }
+
+    @Override // xxa
+    public final boolean k(CharSequence charSequence) {
+        switch (this.O0) {
+            case 0:
+                return l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 4:
+                return l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            case 5:
+                return l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
+            default:
+                return super.k(charSequence);
+        }
+    }
+
+    @Override // xxa
+    public final boolean l(CharSequence charSequence, boolean z) {
+        switch (this.O0) {
+            case 1:
+                return super.l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+            case 2:
+                return super.l(sy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), z);
+            default:
+                return super.l(charSequence, z);
+        }
+    }
+
+    @Override // xxa, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.O0) {
+            case 3:
+                super.onMeasure(i, i2);
+                setPivotY(getMeasuredHeight() / 2.0f);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 }

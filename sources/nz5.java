@@ -1,52 +1,27 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class nz5 extends oz5 {
-    public Object[] a;
-    public int b;
-    public boolean c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class nz5 extends si9 {
+    public final /* synthetic */ cc6 a;
+    public final /* synthetic */ a06 b;
 
-    public nz5(int i) {
-        sje.b(i, "initialCapacity");
-        this.a = new Object[i];
-        this.b = 0;
+    public nz5(a06 a06Var, cc6 cc6Var) {
+        this.b = a06Var;
+        this.a = cc6Var;
     }
 
-    public final void c(Object obj) {
-        obj.getClass();
-        e(1);
-        Object[] objArr = this.a;
-        int i = this.b;
-        this.b = i + 1;
-        objArr[i] = obj;
-    }
-
-    public final void d(Iterable iterable) {
-        if (iterable instanceof Collection) {
-            Collection collection = (Collection) iterable;
-            e(collection.size());
-            if (collection instanceof pz5) {
-                this.b = ((pz5) collection).g(this.b, this.a);
-                return;
-            }
+    @Override // si9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        a06 a06Var = this.b;
+        a06Var.E0();
+        if (!a06Var.H1 || a06Var.G1) {
+            return;
         }
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            a(it.next());
-        }
-    }
-
-    public final void e(int i) {
-        Object[] objArr = this.a;
-        int b = oz5.b(objArr.length, this.b + i);
-        if (b > objArr.length || this.c) {
-            this.a = Arrays.copyOf(this.a, b);
-            this.c = false;
+        if (a06Var.I1 - this.a.M0() < 10) {
+            a06Var.A0();
         }
     }
 }

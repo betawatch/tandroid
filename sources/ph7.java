@@ -1,3534 +1,1401 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Rect;
+import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.text.style.URLSpan;
-import android.util.LongSparseArray;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewOutlineProvider;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import androidx.recyclerview.widget.RecyclerView;
+import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.TextureView;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ph7 extends FrameLayout {
-    public static final /* synthetic */ int h0 = 0;
-    public final c8 H;
-    public final uh7 I;
-    public final FrameLayout J;
-    public final uh7 K;
-    public final uh7 L;
-    public final int M;
-    public final p97 N;
-    public boolean O;
-    public int P;
-    public int Q;
-    public boolean R;
-    public boolean S;
-    public AnimatorSet T;
-    public final Rect U;
-    public int V;
-    public float W;
-    public final int a;
-    public int a0;
-    public final bb1 b;
-    public boolean b0;
-    public final ch7 c;
-    public boolean c0;
-    public final v4c d;
-    public int d0;
-    public final jh7 e;
-    public int e0;
-    public final ev f;
-    public boolean f0;
-    public final /* synthetic */ vh7 g0;
-    public final lh7 h;
-    public final ks n;
-    public wg7 r;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout s;
-    public final ih7 w;
-    public final ih7 x;
-    public final c8 y;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ph7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x06cc  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x06fa  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x06d1  */
-    /* JADX WARN: Type inference failed for: r11v9, types: [android.view.View, org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout] */
-    /* JADX WARN: Type inference failed for: r12v4 */
-    /* JADX WARN: Type inference failed for: r12v5, types: [android.graphics.drawable.Drawable, java.lang.String] */
-    /* JADX WARN: Type inference failed for: r12v6 */
-    /* JADX WARN: Type inference failed for: r2v54, types: [android.view.View, c8] */
-    /* JADX WARN: Type inference failed for: r2v55, types: [android.view.View, c8] */
-    /* JADX WARN: Type inference failed for: r2v60, types: [android.view.View, android.view.ViewGroup, android.widget.FrameLayout] */
-    /* JADX WARN: Type inference failed for: r2v61, types: [android.view.View, c8] */
-    /* JADX WARN: Type inference failed for: r2v62, types: [android.view.View, c8] */
-    /* JADX WARN: Type inference failed for: r34v0, types: [android.view.KeyEvent$Callback, android.view.View, android.view.ViewGroup, android.widget.FrameLayout, java.lang.Object, ph7] */
-    /* JADX WARN: Type inference failed for: r3v3, types: [android.view.View, android.view.ViewGroup, bb1, l4b] */
-    /* JADX WARN: Type inference failed for: r3v6, types: [jn0] */
-    /* JADX WARN: Type inference failed for: r9v10, types: [android.view.ViewGroup] */
+    public /* synthetic */ ph7(y95 y95Var, j95 j95Var, cqc cqcVar, long j) {
+        this.a = (byte) 10;
+        this.b = y95Var;
+        this.e = j95Var;
+        this.d = cqcVar;
+        this.c = j;
+    }
+
+    private final void a() {
+        pk7 pk7Var = (pk7) this.b;
+        String str = (String) this.d;
+        Runnable runnable = (Runnable) this.e;
+        TLRPC.Chat M0 = pk7Var.M0(Long.valueOf(this.c));
+        if (M0.usernames != null) {
+            for (int i = 0; i < M0.usernames.size(); i++) {
+                TLRPC.TL_username tL_username = M0.usernames.get(i);
+                if (tL_username != null && tL_username.editable) {
+                    tL_username.username = str;
+                    break;
+                }
+            }
+        }
+        ArrayList<TLRPC.TL_username> arrayList = M0.usernames;
+        if (arrayList == null || arrayList.size() >= 1) {
+            if (M0.usernames == null) {
+                M0.usernames = new ArrayList<>();
+            }
+            TLRPC.TL_username tL_username2 = new TLRPC.TL_username();
+            tL_username2.username = str;
+            tL_username2.active = true;
+            tL_username2.editable = true;
+            M0.usernames.add(0, tL_username2);
+        } else {
+            M0.username = str;
+        }
+        ArrayList arrayList2 = new ArrayList();
+        arrayList2.add(M0);
+        pk7Var.getMessagesStorage().q1(null, arrayList2, true, true);
+        pk7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_13));
+        runnable.run();
+    }
+
+    private final void b() {
+        pk7 pk7Var = (pk7) this.b;
+        ArrayList arrayList = (ArrayList) this.d;
+        ArrayList arrayList2 = (ArrayList) this.e;
+        SparseArray sparseArray = pk7Var.X;
+        kp6 kp6Var = pk7Var.J1;
+        long j = this.c;
+        ArrayList arrayList3 = (ArrayList) kp6Var.f(j);
+        if (arrayList3 != null) {
+            arrayList3.removeAll(arrayList);
+            if (arrayList3.isEmpty()) {
+                kp6Var.l(j);
+            }
+        }
+        ArrayList arrayList4 = (ArrayList) pk7Var.U.f(j);
+        if (arrayList4 != null) {
+            for (int i = 0; i < arrayList4.size(); i++) {
+                fc7 fc7Var = (fc7) arrayList4.get(i);
+                int i2 = 0;
+                while (true) {
+                    if (i2 < arrayList2.size()) {
+                        fc7 fc7Var2 = (fc7) arrayList2.get(i2);
+                        if (fc7Var.i1() == fc7Var2.i1()) {
+                            arrayList4.set(i, fc7Var2);
+                            if (fc7Var2.k.peer_id.channel_id == 0) {
+                                fc7 fc7Var3 = (fc7) sparseArray.get(fc7Var2.i1());
+                                sparseArray.remove(fc7Var2.i1());
+                                if (fc7Var3 != null) {
+                                    sparseArray.put(fc7Var3.i1(), fc7Var3);
+                                }
+                            }
+                            pk7Var.getNotificationCenter().k(xw7.r, new Object[0]);
+                        } else {
+                            i2++;
+                        }
+                    }
+                }
+            }
+        }
+        pk7Var.getNotificationCenter().k(xw7.o0, Long.valueOf(j), arrayList2);
+    }
+
+    private final void c() {
+        pk7 pk7Var = (pk7) this.b;
+        TLObject tLObject = (TLObject) this.d;
+        y86 y86Var = (y86) this.e;
+        long j = this.c;
+        if (tLObject != null) {
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            pk7Var.m4(groupcall.users, false);
+            pk7Var.f4(groupcall.chats, false);
+            ze2 ze2Var = new ze2();
+            ze2Var.v(pk7Var.getAccountInstance(), j, groupcall);
+            pk7Var.f1.k(groupcall.call.id, ze2Var);
+            pk7Var.g1.k(j, ze2Var);
+            pk7Var.getNotificationCenter().k(xw7.x2, Long.valueOf(j), Long.valueOf(groupcall.call.id), Boolean.FALSE);
+            if (y86Var != null) {
+                y86Var.run();
+            }
+        }
+        pk7Var.o1.remove(Long.valueOf(j));
+    }
+
+    private final void d() {
+        long j;
+        en7 en7Var = (en7) this.b;
+        TLRPC.TL_messageReactions tL_messageReactions = (TLRPC.TL_messageReactions) this.d;
+        TLRPC.TL_messageReactions tL_messageReactions2 = (TLRPC.TL_messageReactions) this.e;
+        kp6 kp6Var = new kp6();
+        kp6 kp6Var2 = new kp6();
+        if (tL_messageReactions.results != null && tL_messageReactions.reactions_as_tags) {
+            for (int i = 0; i < tL_messageReactions.results.size(); i++) {
+                vf9 d = vf9.d(tL_messageReactions.results.get(i).reaction);
+                kp6Var.k(d.h, d);
+            }
+        }
+        if (tL_messageReactions2 != null && tL_messageReactions2.results != null && tL_messageReactions2.reactions_as_tags) {
+            for (int i2 = 0; i2 < tL_messageReactions2.results.size(); i2++) {
+                vf9 d2 = vf9.d(tL_messageReactions2.results.get(i2).reaction);
+                kp6Var2.k(d2.h, d2);
+            }
+        }
+        int i3 = 0;
+        boolean z = false;
+        while (true) {
+            int m = kp6Var.m();
+            j = this.c;
+            if (i3 >= m) {
+                break;
+            }
+            long j2 = kp6Var.j(i3);
+            vf9 vf9Var = (vf9) kp6Var.n(i3);
+            if (!kp6Var2.d(j2)) {
+                z = en7Var.getMessagesController().J5(j, vf9Var, false) || z;
+            }
+            i3++;
+        }
+        for (int i4 = 0; i4 < kp6Var2.m(); i4++) {
+            long j3 = kp6Var2.j(i4);
+            vf9 vf9Var2 = (vf9) kp6Var2.n(i4);
+            if (!kp6Var.d(j3)) {
+                z = en7Var.getMessagesController().J5(j, vf9Var2, true) || z;
+            }
+        }
+        if (z) {
+            if (j != 0) {
+                en7Var.getMessagesController().H5(0L);
+            }
+            en7Var.getMessagesController().H5(j);
+        }
+    }
+
+    private final void e() {
+        en7 en7Var = (en7) this.b;
+        en7Var.getMessagesController().J((TLRPC.TL_dialog) this.d, (TLRPC.InputPeer) this.e, this.c);
+    }
+
+    private final void f() {
+        en7 en7Var = (en7) this.b;
+        TLRPC.User[] userArr = (TLRPC.User[]) this.d;
+        CountDownLatch countDownLatch = (CountDownLatch) this.e;
+        userArr[0] = en7Var.i0(this.c);
+        countDownLatch.countDown();
+    }
+
+    private final void g() {
+        en7 en7Var = (en7) this.b;
+        ArrayList arrayList = (ArrayList) this.d;
+        ArrayList arrayList2 = (ArrayList) this.e;
+        en7Var.getFileLoader().h(arrayList);
+        en7Var.getMessagesController().v3(arrayList2, this.c);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0036, code lost:
+    
+        if (r5 == null) goto L10;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ph7(vh7 vh7Var, Context context, int i) {
-        super(r5);
-        yg7 yg7Var;
-        Context context2;
-        ph7 ph7Var;
-        boolean z;
-        uh7 uh7Var;
-        uh7 uh7Var2;
-        ViewOutlineProvider viewOutlineProvider;
-        ph7 ph7Var2;
-        int i2;
-        v4c m;
-        ?? r12;
-        LinearLayout linearLayout;
-        yg7 yg7Var2;
-        boolean z2;
-        Context context3 = context;
-        this.g0 = vh7Var;
-        byte b = 1;
-        this.O = true;
-        this.P = -1;
-        this.Q = -1;
-        final byte b2 = 0;
-        this.R = false;
-        this.U = new Rect();
-        this.b0 = false;
-        this.f0 = true;
-        this.N = new p97((Object) context3, (byte) 23);
-        this.a = i;
-        byte b3 = 10;
-        setOnTouchListener(new c7(this, (byte) 10));
-        ?? bb1Var = new bb1((byte) 6, context3, this);
-        this.b = bb1Var;
-        rh7 rh7Var = vh7Var.J;
-        boolean z3 = vh7Var.b;
-        yg7 yg7Var3 = vh7Var.d;
-        Drawable m2 = ((xw1) rh7Var).m();
-        if (((xw1) rh7Var).f == null) {
-            int i3 = j6c.a;
-        }
-        bb1Var.O(m2);
-        bb1Var.setOccupyStatusBar(false);
-        bb1Var.setOutlineProvider(new bn0(this, (byte) 7));
-        bb1Var.setClipToOutline(true);
-        bb1Var.setElevation(cm.M(4.0f));
-        ch7 ch7Var = new ch7(context3, rh7Var);
-        this.c = ch7Var;
-        m7c.h(j6c.m8, rh7Var, ch7Var);
-        jh7 jh7Var = new jh7(this);
-        this.e = jh7Var;
-        jh7Var.D = new vt1(this, b);
-        byte b4 = 27;
-        ev evVar = new ev(this, context3, rh7Var, b4);
-        this.f = evVar;
-        lh7 lh7Var = new lh7(this, evVar, rh7Var);
-        this.h = lh7Var;
-        evVar.setItemAnimator(lh7Var);
-        evVar.setOnScrollListener(new gs2(this, b4));
-        evVar.setOnItemClickListener(new mh7(this));
-        ks ksVar = new ks(this, (byte) 5);
-        this.n = ksVar;
-        evVar.setAdapter(ksVar);
-        evVar.setPadding(0, cm.M(4.0f), 0, cm.M(4.0f));
-        ag7 ag7Var = new ag7(this, b);
-        ag7Var.O = new ws0(this, b3);
-        evVar.setClipToPadding(false);
-        evVar.setLayoutManager(ag7Var);
-        evVar.i(new bt1((byte) 9));
-        bb1Var.addView(evVar);
-        addView(bb1Var, zdf.d(-1, 400.0f, 0, 8.0f, 0.0f, 8.0f, 0.0f));
-        bb1Var.addView(ch7Var, zdf.c(-2.0f, -1));
-        ?? actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(R.drawable.popup_fixed_alert2, 1, rh7Var, getContext());
-        this.s = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().setOnForegroundOpenFinished(new gh7(this, b));
-        hn0 c = vh7Var.K.c(actionBarPopupWindow$ActionBarPopupWindowLayout, null, false);
-        c.q(pfe.k(rh7Var));
-        c.r(cm.M(8.0f));
-        c.W.e = true;
-        c.s(cm.M(12.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackground(c);
-        addView(actionBarPopupWindow$ActionBarPopupWindowLayout, zdf.c(-2.0f, -2));
-        if (i == 0) {
-            wg7 wg7Var = yg7Var3.a;
-            boolean z4 = yg7Var3.s;
-            if (wg7Var != null) {
-                if (!wg7Var.j || yg7Var3.i) {
-                    r12 = 0;
-                    yg7Var = yg7Var3;
-                } else {
-                    LinearLayout k = le9.k(context3, 1);
-                    if (z3) {
-                        linearLayout = k;
-                        yg7Var2 = yg7Var3;
-                        z2 = true;
-                    } else {
-                        ?? r9 = k;
-                        yg7Var2 = yg7Var3;
-                        c8 c8Var = new c8(0, vh7Var.J, context3, true, false);
-                        c8Var.k(on6.M0(2131753742, null), R.drawable.msg_arrow_back, null);
-                        c8Var.setOnClickListener(new View.OnClickListener(this) { // from class: dh7
-                            public final /* synthetic */ ph7 b;
-
-                            {
-                                this.b = this;
-                            }
-
-                            @Override // android.view.View.OnClickListener
-                            public final void onClick(View view) {
-                                int i4;
-                                TLRPC.Message message;
-                                TLRPC.MessageMedia messageMedia;
-                                TLRPC.Message message2;
-                                TLRPC.MessageMedia messageMedia2;
-                                TLRPC.Message message3;
-                                TLRPC.Message message4;
-                                byte b5 = b2;
-                                ph7 ph7Var3 = this.b;
-                                switch (b5) {
-                                    case 0:
-                                        ph7Var3.g0.d.d = null;
-                                        ph7Var3.e.e(false);
-                                        ph7Var3.g(false, false);
-                                        ph7Var3.s.getSwipeBack().b(true);
-                                        break;
-                                    case 1:
-                                        jh7 jh7Var2 = ph7Var3.e;
-                                        vh7 vh7Var2 = ph7Var3.g0;
-                                        if (ph7Var3.a(null) != null) {
-                                            if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                                r4c r4cVar = jh7Var2.W;
-                                                ug7 a = ph7Var3.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                                yg7 yg7Var4 = vh7Var2.d;
-                                                int i5 = jh7Var2.u;
-                                                yg7Var4.e = i5;
-                                                int i6 = jh7Var2.v;
-                                                yg7Var4.f = i6;
-                                                yg7Var4.d = ow1.b(i5, i6, a);
-                                                vh7Var2.b();
-                                                vh7Var2.a(true);
-                                                break;
-                                            } else {
-                                                ph7Var3.f();
-                                                break;
-                                            }
-                                        }
-                                        break;
-                                    case 2:
-                                        jh7 jh7Var3 = ph7Var3.e;
-                                        vh7 vh7Var3 = ph7Var3.g0;
-                                        yg7 yg7Var5 = vh7Var3.d;
-                                        int i7 = vh7Var3.x;
-                                        boolean z5 = vh7Var3.b;
-                                        if (yg7Var5.d != null && !z5) {
-                                            yg7Var5.d = null;
-                                            jh7Var3.e(false);
-                                            ph7Var3.g(false, true);
-                                            ph7Var3.l(true);
-                                            break;
-                                        } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i7).q4.X1.f()) {
-                                            ug7 a2 = ph7Var3.a(null);
-                                            if (a2 != null) {
-                                                if (!jh7Var3.w()) {
-                                                    yg7Var5.e = 0;
-                                                    int min = Math.min(ep7.s1(i7).q4.X1.f(), ow1.d(a2));
-                                                    yg7Var5.f = min;
-                                                    yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                                    View b6 = ph7Var3.b();
-                                                    if (b6 instanceof bf2) {
-                                                        jh7Var3.Z((bf2) b6, yg7Var5.e, yg7Var5.f);
-                                                    }
-                                                    if (!z5) {
-                                                        ph7Var3.s.getSwipeBack().e(ph7Var3.M);
-                                                    }
-                                                    ph7Var3.g(true, true);
-                                                    break;
-                                                } else {
-                                                    yg7Var5.e = jh7Var3.u;
-                                                    yg7Var5.f = jh7Var3.v;
-                                                    r4c r4cVar2 = jh7Var3.W;
-                                                    yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var3.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                                    vh7Var3.b();
-                                                    vh7Var3.a(true);
-                                                    break;
-                                                }
-                                            }
-                                        } else {
-                                            ph7Var3.f();
-                                            break;
-                                        }
-                                        break;
-                                    case 3:
-                                        ph7Var3.g0.c(false);
-                                        break;
-                                    case 4:
-                                        ph7Var3.g0.c(false);
-                                        break;
-                                    case 5:
-                                        ph7Var3.g0.a(true);
-                                        break;
-                                    case 6:
-                                        vh7 vh7Var4 = ph7Var3.g0;
-                                        if (!vh7Var4.b) {
-                                            ju1 ju1Var = (ju1) vh7Var4;
-                                            ju1Var.a(true);
-                                            zw1 zw1Var = ju1Var.L;
-                                            zw1Var.I5 = null;
-                                            zw1Var.G5 = null;
-                                            zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                            zw1Var.J6();
-                                            break;
-                                        } else {
-                                            ju1 ju1Var2 = (ju1) vh7Var4;
-                                            ju1Var2.a(true);
-                                            zw1 zw1Var2 = ju1Var2.L;
-                                            zw1Var2.G5 = null;
-                                            zw1Var2.jc(zw1Var2.I5);
-                                            break;
-                                        }
-                                    case 7:
-                                        ph7Var3.g0.c(true);
-                                        break;
-                                    case 8:
-                                        ph7Var3.g0.a(true);
-                                        break;
-                                    case 9:
-                                        ju1 ju1Var3 = (ju1) ph7Var3.g0;
-                                        ju1Var3.a(true);
-                                        zw1 zw1Var3 = ju1Var3.L;
-                                        zw1Var3.A5.d(null, zw1Var3.o6);
-                                        zw1Var3.J6();
-                                        break;
-                                    case 10:
-                                        ph7Var3.g0.a(true);
-                                        break;
-                                    case 11:
-                                        ju1 ju1Var4 = (ju1) ph7Var3.g0;
-                                        ju1Var4.a(true);
-                                        zw1 zw1Var4 = ju1Var4.L;
-                                        zw1Var4.b6 = null;
-                                        ot1 ot1Var = zw1Var4.d0;
-                                        if (ot1Var != null) {
-                                            ot1Var.P3 = null;
-                                            ot1Var.Q3 = false;
-                                        }
-                                        yg7 yg7Var6 = zw1Var4.A5;
-                                        if (yg7Var6 != null) {
-                                            i4 = ((e) zw1Var4).currentAccount;
-                                            ug7 ug7Var = zw1Var4.I5;
-                                            yg7Var6.e(i4, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                        }
-                                        zw1Var4.J6();
-                                        break;
-                                    case 12:
-                                        yg7 yg7Var7 = ph7Var3.g0.d;
-                                        if (yg7Var7.o) {
-                                            boolean z6 = !yg7Var7.q;
-                                            yg7Var7.q = z6;
-                                            ph7Var3.K.a(z6, true);
-                                            ph7Var3.L.a(yg7Var7.q, true);
-                                            if (ph7Var3.r.e.size() > 0 && (message2 = ((ug7) ph7Var3.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                                boolean z7 = yg7Var7.q;
-                                                messageMedia2.force_small_media = z7;
-                                                messageMedia2.force_large_media = !z7;
-                                            }
-                                            if (ph7Var3.r.f.size() > 0 && (message = ((ug7) ph7Var3.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                                boolean z8 = yg7Var7.q;
-                                                messageMedia.force_small_media = z8;
-                                                messageMedia.force_large_media = !z8;
-                                            }
-                                            ph7Var3.i();
-                                            ph7Var3.b0 = true;
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        yg7 yg7Var8 = ph7Var3.g0.d;
-                                        boolean z9 = yg7Var8.r;
-                                        yg7Var8.r = !z9;
-                                        ph7Var3.I.a(z9, true);
-                                        if (ph7Var3.r.e.size() > 0 && (message4 = ((ug7) ph7Var3.r.e.get(0)).k) != null) {
-                                            message4.invert_media = yg7Var8.r;
-                                        }
-                                        if (ph7Var3.r.f.size() > 0 && (message3 = ((ug7) ph7Var3.r.f.get(0)).k) != null) {
-                                            message3.invert_media = yg7Var8.r;
-                                        }
-                                        ph7Var3.i();
-                                        ph7Var3.b0 = true;
-                                        break;
-                                }
-                            }
-                        });
-                        r9.addView(c8Var, zdf.o(-1, 48));
-                        l8 l8Var = new l8(context3, rh7Var);
-                        m7c.i(l8Var, m7c.K(0.06f, j6c.y8), rh7Var);
-                        l8Var.setTag(R.id.fit_width_tag, 1);
-                        r9.addView(l8Var, zdf.o(-1, 8));
-                        c8 c8Var2 = new c8(0, vh7Var.J, context3, false, true);
-                        c8Var2.k(on6.M0(2131746036, null), R.drawable.menu_quote_specific, null);
-                        z2 = true;
-                        final boolean z5 = true ? 1 : 0;
-                        c8Var2.setOnClickListener(new View.OnClickListener(this) { // from class: dh7
-                            public final /* synthetic */ ph7 b;
-
-                            {
-                                this.b = this;
-                            }
-
-                            @Override // android.view.View.OnClickListener
-                            public final void onClick(View view) {
-                                int i4;
-                                TLRPC.Message message;
-                                TLRPC.MessageMedia messageMedia;
-                                TLRPC.Message message2;
-                                TLRPC.MessageMedia messageMedia2;
-                                TLRPC.Message message3;
-                                TLRPC.Message message4;
-                                byte b5 = z5;
-                                ph7 ph7Var3 = this.b;
-                                switch (b5) {
-                                    case 0:
-                                        ph7Var3.g0.d.d = null;
-                                        ph7Var3.e.e(false);
-                                        ph7Var3.g(false, false);
-                                        ph7Var3.s.getSwipeBack().b(true);
-                                        break;
-                                    case 1:
-                                        jh7 jh7Var2 = ph7Var3.e;
-                                        vh7 vh7Var2 = ph7Var3.g0;
-                                        if (ph7Var3.a(null) != null) {
-                                            if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                                r4c r4cVar = jh7Var2.W;
-                                                ug7 a = ph7Var3.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                                yg7 yg7Var4 = vh7Var2.d;
-                                                int i5 = jh7Var2.u;
-                                                yg7Var4.e = i5;
-                                                int i6 = jh7Var2.v;
-                                                yg7Var4.f = i6;
-                                                yg7Var4.d = ow1.b(i5, i6, a);
-                                                vh7Var2.b();
-                                                vh7Var2.a(true);
-                                                break;
-                                            } else {
-                                                ph7Var3.f();
-                                                break;
-                                            }
-                                        }
-                                        break;
-                                    case 2:
-                                        jh7 jh7Var3 = ph7Var3.e;
-                                        vh7 vh7Var3 = ph7Var3.g0;
-                                        yg7 yg7Var5 = vh7Var3.d;
-                                        int i7 = vh7Var3.x;
-                                        boolean z52 = vh7Var3.b;
-                                        if (yg7Var5.d != null && !z52) {
-                                            yg7Var5.d = null;
-                                            jh7Var3.e(false);
-                                            ph7Var3.g(false, true);
-                                            ph7Var3.l(true);
-                                            break;
-                                        } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i7).q4.X1.f()) {
-                                            ug7 a2 = ph7Var3.a(null);
-                                            if (a2 != null) {
-                                                if (!jh7Var3.w()) {
-                                                    yg7Var5.e = 0;
-                                                    int min = Math.min(ep7.s1(i7).q4.X1.f(), ow1.d(a2));
-                                                    yg7Var5.f = min;
-                                                    yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                                    View b6 = ph7Var3.b();
-                                                    if (b6 instanceof bf2) {
-                                                        jh7Var3.Z((bf2) b6, yg7Var5.e, yg7Var5.f);
-                                                    }
-                                                    if (!z52) {
-                                                        ph7Var3.s.getSwipeBack().e(ph7Var3.M);
-                                                    }
-                                                    ph7Var3.g(true, true);
-                                                    break;
-                                                } else {
-                                                    yg7Var5.e = jh7Var3.u;
-                                                    yg7Var5.f = jh7Var3.v;
-                                                    r4c r4cVar2 = jh7Var3.W;
-                                                    yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var3.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                                    vh7Var3.b();
-                                                    vh7Var3.a(true);
-                                                    break;
-                                                }
-                                            }
-                                        } else {
-                                            ph7Var3.f();
-                                            break;
-                                        }
-                                        break;
-                                    case 3:
-                                        ph7Var3.g0.c(false);
-                                        break;
-                                    case 4:
-                                        ph7Var3.g0.c(false);
-                                        break;
-                                    case 5:
-                                        ph7Var3.g0.a(true);
-                                        break;
-                                    case 6:
-                                        vh7 vh7Var4 = ph7Var3.g0;
-                                        if (!vh7Var4.b) {
-                                            ju1 ju1Var = (ju1) vh7Var4;
-                                            ju1Var.a(true);
-                                            zw1 zw1Var = ju1Var.L;
-                                            zw1Var.I5 = null;
-                                            zw1Var.G5 = null;
-                                            zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                            zw1Var.J6();
-                                            break;
-                                        } else {
-                                            ju1 ju1Var2 = (ju1) vh7Var4;
-                                            ju1Var2.a(true);
-                                            zw1 zw1Var2 = ju1Var2.L;
-                                            zw1Var2.G5 = null;
-                                            zw1Var2.jc(zw1Var2.I5);
-                                            break;
-                                        }
-                                    case 7:
-                                        ph7Var3.g0.c(true);
-                                        break;
-                                    case 8:
-                                        ph7Var3.g0.a(true);
-                                        break;
-                                    case 9:
-                                        ju1 ju1Var3 = (ju1) ph7Var3.g0;
-                                        ju1Var3.a(true);
-                                        zw1 zw1Var3 = ju1Var3.L;
-                                        zw1Var3.A5.d(null, zw1Var3.o6);
-                                        zw1Var3.J6();
-                                        break;
-                                    case 10:
-                                        ph7Var3.g0.a(true);
-                                        break;
-                                    case 11:
-                                        ju1 ju1Var4 = (ju1) ph7Var3.g0;
-                                        ju1Var4.a(true);
-                                        zw1 zw1Var4 = ju1Var4.L;
-                                        zw1Var4.b6 = null;
-                                        ot1 ot1Var = zw1Var4.d0;
-                                        if (ot1Var != null) {
-                                            ot1Var.P3 = null;
-                                            ot1Var.Q3 = false;
-                                        }
-                                        yg7 yg7Var6 = zw1Var4.A5;
-                                        if (yg7Var6 != null) {
-                                            i4 = ((e) zw1Var4).currentAccount;
-                                            ug7 ug7Var = zw1Var4.I5;
-                                            yg7Var6.e(i4, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                        }
-                                        zw1Var4.J6();
-                                        break;
-                                    case 12:
-                                        yg7 yg7Var7 = ph7Var3.g0.d;
-                                        if (yg7Var7.o) {
-                                            boolean z6 = !yg7Var7.q;
-                                            yg7Var7.q = z6;
-                                            ph7Var3.K.a(z6, true);
-                                            ph7Var3.L.a(yg7Var7.q, true);
-                                            if (ph7Var3.r.e.size() > 0 && (message2 = ((ug7) ph7Var3.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                                boolean z7 = yg7Var7.q;
-                                                messageMedia2.force_small_media = z7;
-                                                messageMedia2.force_large_media = !z7;
-                                            }
-                                            if (ph7Var3.r.f.size() > 0 && (message = ((ug7) ph7Var3.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                                boolean z8 = yg7Var7.q;
-                                                messageMedia.force_small_media = z8;
-                                                messageMedia.force_large_media = !z8;
-                                            }
-                                            ph7Var3.i();
-                                            ph7Var3.b0 = true;
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        yg7 yg7Var8 = ph7Var3.g0.d;
-                                        boolean z9 = yg7Var8.r;
-                                        yg7Var8.r = !z9;
-                                        ph7Var3.I.a(z9, true);
-                                        if (ph7Var3.r.e.size() > 0 && (message4 = ((ug7) ph7Var3.r.e.get(0)).k) != null) {
-                                            message4.invert_media = yg7Var8.r;
-                                        }
-                                        if (ph7Var3.r.f.size() > 0 && (message3 = ((ug7) ph7Var3.r.f.get(0)).k) != null) {
-                                            message3.invert_media = yg7Var8.r;
-                                        }
-                                        ph7Var3.i();
-                                        ph7Var3.b0 = true;
-                                        break;
-                                }
-                            }
-                        });
-                        r9.addView(c8Var2, zdf.o(-1, 48));
-                        linearLayout = r9;
-                    }
-                    this.M = actionBarPopupWindow$ActionBarPopupWindowLayout.b(linearLayout);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().setStickToRight(z2);
-                    FrameLayout frameLayout = new FrameLayout(context3);
-                    r12 = 0;
-                    ih7 ih7Var = new ih7(context, 1, true, false, vh7Var.J, (byte) 0);
-                    this.w = ih7Var;
-                    ih7Var.k(on6.M0(z3 ? 2131746036 : 2131745251, null), R.drawable.menu_select_quote, null);
-                    ih7 ih7Var2 = new ih7(context, 1, true, false, vh7Var.J, (byte) 1);
-                    context3 = context;
-                    this.x = ih7Var2;
-                    ih7Var2.k(on6.M0(2131752031, null), R.drawable.menu_quote_delete, null);
-                    int i4 = j6c.C5;
-                    w2a V = j6c.V(j6c.u0(i4, rh7Var), 6, 0);
-                    i7c M = m7c.M(i4);
-                    frameLayout.setBackground(V);
-                    m7c.j(frameLayout, V, null, M, rh7Var);
-                    final byte b5 = 2;
-                    frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: dh7
-                        public final /* synthetic */ ph7 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            int i42;
-                            TLRPC.Message message;
-                            TLRPC.MessageMedia messageMedia;
-                            TLRPC.Message message2;
-                            TLRPC.MessageMedia messageMedia2;
-                            TLRPC.Message message3;
-                            TLRPC.Message message4;
-                            byte b52 = b5;
-                            ph7 ph7Var3 = this.b;
-                            switch (b52) {
-                                case 0:
-                                    ph7Var3.g0.d.d = null;
-                                    ph7Var3.e.e(false);
-                                    ph7Var3.g(false, false);
-                                    ph7Var3.s.getSwipeBack().b(true);
-                                    break;
-                                case 1:
-                                    jh7 jh7Var2 = ph7Var3.e;
-                                    vh7 vh7Var2 = ph7Var3.g0;
-                                    if (ph7Var3.a(null) != null) {
-                                        if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                            r4c r4cVar = jh7Var2.W;
-                                            ug7 a = ph7Var3.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                            yg7 yg7Var4 = vh7Var2.d;
-                                            int i5 = jh7Var2.u;
-                                            yg7Var4.e = i5;
-                                            int i6 = jh7Var2.v;
-                                            yg7Var4.f = i6;
-                                            yg7Var4.d = ow1.b(i5, i6, a);
-                                            vh7Var2.b();
-                                            vh7Var2.a(true);
-                                            break;
-                                        } else {
-                                            ph7Var3.f();
-                                            break;
-                                        }
-                                    }
-                                    break;
-                                case 2:
-                                    jh7 jh7Var3 = ph7Var3.e;
-                                    vh7 vh7Var3 = ph7Var3.g0;
-                                    yg7 yg7Var5 = vh7Var3.d;
-                                    int i7 = vh7Var3.x;
-                                    boolean z52 = vh7Var3.b;
-                                    if (yg7Var5.d != null && !z52) {
-                                        yg7Var5.d = null;
-                                        jh7Var3.e(false);
-                                        ph7Var3.g(false, true);
-                                        ph7Var3.l(true);
-                                        break;
-                                    } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i7).q4.X1.f()) {
-                                        ug7 a2 = ph7Var3.a(null);
-                                        if (a2 != null) {
-                                            if (!jh7Var3.w()) {
-                                                yg7Var5.e = 0;
-                                                int min = Math.min(ep7.s1(i7).q4.X1.f(), ow1.d(a2));
-                                                yg7Var5.f = min;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                                View b6 = ph7Var3.b();
-                                                if (b6 instanceof bf2) {
-                                                    jh7Var3.Z((bf2) b6, yg7Var5.e, yg7Var5.f);
-                                                }
-                                                if (!z52) {
-                                                    ph7Var3.s.getSwipeBack().e(ph7Var3.M);
-                                                }
-                                                ph7Var3.g(true, true);
-                                                break;
-                                            } else {
-                                                yg7Var5.e = jh7Var3.u;
-                                                yg7Var5.f = jh7Var3.v;
-                                                r4c r4cVar2 = jh7Var3.W;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var3.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                                vh7Var3.b();
-                                                vh7Var3.a(true);
-                                                break;
-                                            }
-                                        }
-                                    } else {
-                                        ph7Var3.f();
-                                        break;
-                                    }
-                                    break;
-                                case 3:
-                                    ph7Var3.g0.c(false);
-                                    break;
-                                case 4:
-                                    ph7Var3.g0.c(false);
-                                    break;
-                                case 5:
-                                    ph7Var3.g0.a(true);
-                                    break;
-                                case 6:
-                                    vh7 vh7Var4 = ph7Var3.g0;
-                                    if (!vh7Var4.b) {
-                                        ju1 ju1Var = (ju1) vh7Var4;
-                                        ju1Var.a(true);
-                                        zw1 zw1Var = ju1Var.L;
-                                        zw1Var.I5 = null;
-                                        zw1Var.G5 = null;
-                                        zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                        zw1Var.J6();
-                                        break;
-                                    } else {
-                                        ju1 ju1Var2 = (ju1) vh7Var4;
-                                        ju1Var2.a(true);
-                                        zw1 zw1Var2 = ju1Var2.L;
-                                        zw1Var2.G5 = null;
-                                        zw1Var2.jc(zw1Var2.I5);
-                                        break;
-                                    }
-                                case 7:
-                                    ph7Var3.g0.c(true);
-                                    break;
-                                case 8:
-                                    ph7Var3.g0.a(true);
-                                    break;
-                                case 9:
-                                    ju1 ju1Var3 = (ju1) ph7Var3.g0;
-                                    ju1Var3.a(true);
-                                    zw1 zw1Var3 = ju1Var3.L;
-                                    zw1Var3.A5.d(null, zw1Var3.o6);
-                                    zw1Var3.J6();
-                                    break;
-                                case 10:
-                                    ph7Var3.g0.a(true);
-                                    break;
-                                case 11:
-                                    ju1 ju1Var4 = (ju1) ph7Var3.g0;
-                                    ju1Var4.a(true);
-                                    zw1 zw1Var4 = ju1Var4.L;
-                                    zw1Var4.b6 = null;
-                                    ot1 ot1Var = zw1Var4.d0;
-                                    if (ot1Var != null) {
-                                        ot1Var.P3 = null;
-                                        ot1Var.Q3 = false;
-                                    }
-                                    yg7 yg7Var6 = zw1Var4.A5;
-                                    if (yg7Var6 != null) {
-                                        i42 = ((e) zw1Var4).currentAccount;
-                                        ug7 ug7Var = zw1Var4.I5;
-                                        yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                    }
-                                    zw1Var4.J6();
-                                    break;
-                                case 12:
-                                    yg7 yg7Var7 = ph7Var3.g0.d;
-                                    if (yg7Var7.o) {
-                                        boolean z6 = !yg7Var7.q;
-                                        yg7Var7.q = z6;
-                                        ph7Var3.K.a(z6, true);
-                                        ph7Var3.L.a(yg7Var7.q, true);
-                                        if (ph7Var3.r.e.size() > 0 && (message2 = ((ug7) ph7Var3.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                            boolean z7 = yg7Var7.q;
-                                            messageMedia2.force_small_media = z7;
-                                            messageMedia2.force_large_media = !z7;
-                                        }
-                                        if (ph7Var3.r.f.size() > 0 && (message = ((ug7) ph7Var3.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                            boolean z8 = yg7Var7.q;
-                                            messageMedia.force_small_media = z8;
-                                            messageMedia.force_large_media = !z8;
-                                        }
-                                        ph7Var3.i();
-                                        ph7Var3.b0 = true;
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    yg7 yg7Var8 = ph7Var3.g0.d;
-                                    boolean z9 = yg7Var8.r;
-                                    yg7Var8.r = !z9;
-                                    ph7Var3.I.a(z9, true);
-                                    if (ph7Var3.r.e.size() > 0 && (message4 = ((ug7) ph7Var3.r.e.get(0)).k) != null) {
-                                        message4.invert_media = yg7Var8.r;
-                                    }
-                                    if (ph7Var3.r.f.size() > 0 && (message3 = ((ug7) ph7Var3.r.f.get(0)).k) != null) {
-                                        message3.invert_media = yg7Var8.r;
-                                    }
-                                    ph7Var3.i();
-                                    ph7Var3.b0 = true;
-                                    break;
-                            }
-                        }
-                    });
-                    frameLayout.addView(ih7Var, zdf.c(48.0f, -1));
-                    frameLayout.addView(ih7Var2, zdf.c(48.0f, -1));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout, zdf.o(-1, 48));
-                    yg7Var = yg7Var2;
-                }
-                if (!yg7Var.t && !z4 && !yg7Var.u) {
-                    ?? frameLayout2 = new FrameLayout(context3);
-                    ?? c8Var3 = new c8(1, vh7Var.J, context3, false, false);
-                    this.y = c8Var3;
-                    c8Var3.k(on6.M0(2131745857, r12), R.drawable.msg_forward_replace, r12);
-                    final byte b6 = 3;
-                    c8Var3.setOnClickListener(new View.OnClickListener(this) { // from class: dh7
-                        public final /* synthetic */ ph7 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            int i42;
-                            TLRPC.Message message;
-                            TLRPC.MessageMedia messageMedia;
-                            TLRPC.Message message2;
-                            TLRPC.MessageMedia messageMedia2;
-                            TLRPC.Message message3;
-                            TLRPC.Message message4;
-                            byte b52 = b6;
-                            ph7 ph7Var3 = this.b;
-                            switch (b52) {
-                                case 0:
-                                    ph7Var3.g0.d.d = null;
-                                    ph7Var3.e.e(false);
-                                    ph7Var3.g(false, false);
-                                    ph7Var3.s.getSwipeBack().b(true);
-                                    break;
-                                case 1:
-                                    jh7 jh7Var2 = ph7Var3.e;
-                                    vh7 vh7Var2 = ph7Var3.g0;
-                                    if (ph7Var3.a(null) != null) {
-                                        if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                            r4c r4cVar = jh7Var2.W;
-                                            ug7 a = ph7Var3.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                            yg7 yg7Var4 = vh7Var2.d;
-                                            int i5 = jh7Var2.u;
-                                            yg7Var4.e = i5;
-                                            int i6 = jh7Var2.v;
-                                            yg7Var4.f = i6;
-                                            yg7Var4.d = ow1.b(i5, i6, a);
-                                            vh7Var2.b();
-                                            vh7Var2.a(true);
-                                            break;
-                                        } else {
-                                            ph7Var3.f();
-                                            break;
-                                        }
-                                    }
-                                    break;
-                                case 2:
-                                    jh7 jh7Var3 = ph7Var3.e;
-                                    vh7 vh7Var3 = ph7Var3.g0;
-                                    yg7 yg7Var5 = vh7Var3.d;
-                                    int i7 = vh7Var3.x;
-                                    boolean z52 = vh7Var3.b;
-                                    if (yg7Var5.d != null && !z52) {
-                                        yg7Var5.d = null;
-                                        jh7Var3.e(false);
-                                        ph7Var3.g(false, true);
-                                        ph7Var3.l(true);
-                                        break;
-                                    } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i7).q4.X1.f()) {
-                                        ug7 a2 = ph7Var3.a(null);
-                                        if (a2 != null) {
-                                            if (!jh7Var3.w()) {
-                                                yg7Var5.e = 0;
-                                                int min = Math.min(ep7.s1(i7).q4.X1.f(), ow1.d(a2));
-                                                yg7Var5.f = min;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                                View b62 = ph7Var3.b();
-                                                if (b62 instanceof bf2) {
-                                                    jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                                }
-                                                if (!z52) {
-                                                    ph7Var3.s.getSwipeBack().e(ph7Var3.M);
-                                                }
-                                                ph7Var3.g(true, true);
-                                                break;
-                                            } else {
-                                                yg7Var5.e = jh7Var3.u;
-                                                yg7Var5.f = jh7Var3.v;
-                                                r4c r4cVar2 = jh7Var3.W;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var3.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                                vh7Var3.b();
-                                                vh7Var3.a(true);
-                                                break;
-                                            }
-                                        }
-                                    } else {
-                                        ph7Var3.f();
-                                        break;
-                                    }
-                                    break;
-                                case 3:
-                                    ph7Var3.g0.c(false);
-                                    break;
-                                case 4:
-                                    ph7Var3.g0.c(false);
-                                    break;
-                                case 5:
-                                    ph7Var3.g0.a(true);
-                                    break;
-                                case 6:
-                                    vh7 vh7Var4 = ph7Var3.g0;
-                                    if (!vh7Var4.b) {
-                                        ju1 ju1Var = (ju1) vh7Var4;
-                                        ju1Var.a(true);
-                                        zw1 zw1Var = ju1Var.L;
-                                        zw1Var.I5 = null;
-                                        zw1Var.G5 = null;
-                                        zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                        zw1Var.J6();
-                                        break;
-                                    } else {
-                                        ju1 ju1Var2 = (ju1) vh7Var4;
-                                        ju1Var2.a(true);
-                                        zw1 zw1Var2 = ju1Var2.L;
-                                        zw1Var2.G5 = null;
-                                        zw1Var2.jc(zw1Var2.I5);
-                                        break;
-                                    }
-                                case 7:
-                                    ph7Var3.g0.c(true);
-                                    break;
-                                case 8:
-                                    ph7Var3.g0.a(true);
-                                    break;
-                                case 9:
-                                    ju1 ju1Var3 = (ju1) ph7Var3.g0;
-                                    ju1Var3.a(true);
-                                    zw1 zw1Var3 = ju1Var3.L;
-                                    zw1Var3.A5.d(null, zw1Var3.o6);
-                                    zw1Var3.J6();
-                                    break;
-                                case 10:
-                                    ph7Var3.g0.a(true);
-                                    break;
-                                case 11:
-                                    ju1 ju1Var4 = (ju1) ph7Var3.g0;
-                                    ju1Var4.a(true);
-                                    zw1 zw1Var4 = ju1Var4.L;
-                                    zw1Var4.b6 = null;
-                                    ot1 ot1Var = zw1Var4.d0;
-                                    if (ot1Var != null) {
-                                        ot1Var.P3 = null;
-                                        ot1Var.Q3 = false;
-                                    }
-                                    yg7 yg7Var6 = zw1Var4.A5;
-                                    if (yg7Var6 != null) {
-                                        i42 = ((e) zw1Var4).currentAccount;
-                                        ug7 ug7Var = zw1Var4.I5;
-                                        yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                    }
-                                    zw1Var4.J6();
-                                    break;
-                                case 12:
-                                    yg7 yg7Var7 = ph7Var3.g0.d;
-                                    if (yg7Var7.o) {
-                                        boolean z6 = !yg7Var7.q;
-                                        yg7Var7.q = z6;
-                                        ph7Var3.K.a(z6, true);
-                                        ph7Var3.L.a(yg7Var7.q, true);
-                                        if (ph7Var3.r.e.size() > 0 && (message2 = ((ug7) ph7Var3.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                            boolean z7 = yg7Var7.q;
-                                            messageMedia2.force_small_media = z7;
-                                            messageMedia2.force_large_media = !z7;
-                                        }
-                                        if (ph7Var3.r.f.size() > 0 && (message = ((ug7) ph7Var3.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                            boolean z8 = yg7Var7.q;
-                                            messageMedia.force_small_media = z8;
-                                            messageMedia.force_large_media = !z8;
-                                        }
-                                        ph7Var3.i();
-                                        ph7Var3.b0 = true;
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    yg7 yg7Var8 = ph7Var3.g0.d;
-                                    boolean z9 = yg7Var8.r;
-                                    yg7Var8.r = !z9;
-                                    ph7Var3.I.a(z9, true);
-                                    if (ph7Var3.r.e.size() > 0 && (message4 = ((ug7) ph7Var3.r.e.get(0)).k) != null) {
-                                        message4.invert_media = yg7Var8.r;
-                                    }
-                                    if (ph7Var3.r.f.size() > 0 && (message3 = ((ug7) ph7Var3.r.f.get(0)).k) != null) {
-                                        message3.invert_media = yg7Var8.r;
-                                    }
-                                    ph7Var3.i();
-                                    ph7Var3.b0 = true;
-                                    break;
-                            }
-                        }
-                    });
-                    context3 = context;
-                    ?? c8Var4 = new c8(1, vh7Var.J, context3, false, false);
-                    this.H = c8Var4;
-                    c8Var4.k(on6.M0(2131746034, r12), R.drawable.msg_forward_replace, r12);
-                    final byte b7 = 4;
-                    c8Var4.setOnClickListener(new View.OnClickListener(this) { // from class: dh7
-                        public final /* synthetic */ ph7 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            int i42;
-                            TLRPC.Message message;
-                            TLRPC.MessageMedia messageMedia;
-                            TLRPC.Message message2;
-                            TLRPC.MessageMedia messageMedia2;
-                            TLRPC.Message message3;
-                            TLRPC.Message message4;
-                            byte b52 = b7;
-                            ph7 ph7Var3 = this.b;
-                            switch (b52) {
-                                case 0:
-                                    ph7Var3.g0.d.d = null;
-                                    ph7Var3.e.e(false);
-                                    ph7Var3.g(false, false);
-                                    ph7Var3.s.getSwipeBack().b(true);
-                                    break;
-                                case 1:
-                                    jh7 jh7Var2 = ph7Var3.e;
-                                    vh7 vh7Var2 = ph7Var3.g0;
-                                    if (ph7Var3.a(null) != null) {
-                                        if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                            r4c r4cVar = jh7Var2.W;
-                                            ug7 a = ph7Var3.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                            yg7 yg7Var4 = vh7Var2.d;
-                                            int i5 = jh7Var2.u;
-                                            yg7Var4.e = i5;
-                                            int i6 = jh7Var2.v;
-                                            yg7Var4.f = i6;
-                                            yg7Var4.d = ow1.b(i5, i6, a);
-                                            vh7Var2.b();
-                                            vh7Var2.a(true);
-                                            break;
-                                        } else {
-                                            ph7Var3.f();
-                                            break;
-                                        }
-                                    }
-                                    break;
-                                case 2:
-                                    jh7 jh7Var3 = ph7Var3.e;
-                                    vh7 vh7Var3 = ph7Var3.g0;
-                                    yg7 yg7Var5 = vh7Var3.d;
-                                    int i7 = vh7Var3.x;
-                                    boolean z52 = vh7Var3.b;
-                                    if (yg7Var5.d != null && !z52) {
-                                        yg7Var5.d = null;
-                                        jh7Var3.e(false);
-                                        ph7Var3.g(false, true);
-                                        ph7Var3.l(true);
-                                        break;
-                                    } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i7).q4.X1.f()) {
-                                        ug7 a2 = ph7Var3.a(null);
-                                        if (a2 != null) {
-                                            if (!jh7Var3.w()) {
-                                                yg7Var5.e = 0;
-                                                int min = Math.min(ep7.s1(i7).q4.X1.f(), ow1.d(a2));
-                                                yg7Var5.f = min;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                                View b62 = ph7Var3.b();
-                                                if (b62 instanceof bf2) {
-                                                    jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                                }
-                                                if (!z52) {
-                                                    ph7Var3.s.getSwipeBack().e(ph7Var3.M);
-                                                }
-                                                ph7Var3.g(true, true);
-                                                break;
-                                            } else {
-                                                yg7Var5.e = jh7Var3.u;
-                                                yg7Var5.f = jh7Var3.v;
-                                                r4c r4cVar2 = jh7Var3.W;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var3.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                                vh7Var3.b();
-                                                vh7Var3.a(true);
-                                                break;
-                                            }
-                                        }
-                                    } else {
-                                        ph7Var3.f();
-                                        break;
-                                    }
-                                    break;
-                                case 3:
-                                    ph7Var3.g0.c(false);
-                                    break;
-                                case 4:
-                                    ph7Var3.g0.c(false);
-                                    break;
-                                case 5:
-                                    ph7Var3.g0.a(true);
-                                    break;
-                                case 6:
-                                    vh7 vh7Var4 = ph7Var3.g0;
-                                    if (!vh7Var4.b) {
-                                        ju1 ju1Var = (ju1) vh7Var4;
-                                        ju1Var.a(true);
-                                        zw1 zw1Var = ju1Var.L;
-                                        zw1Var.I5 = null;
-                                        zw1Var.G5 = null;
-                                        zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                        zw1Var.J6();
-                                        break;
-                                    } else {
-                                        ju1 ju1Var2 = (ju1) vh7Var4;
-                                        ju1Var2.a(true);
-                                        zw1 zw1Var2 = ju1Var2.L;
-                                        zw1Var2.G5 = null;
-                                        zw1Var2.jc(zw1Var2.I5);
-                                        break;
-                                    }
-                                case 7:
-                                    ph7Var3.g0.c(true);
-                                    break;
-                                case 8:
-                                    ph7Var3.g0.a(true);
-                                    break;
-                                case 9:
-                                    ju1 ju1Var3 = (ju1) ph7Var3.g0;
-                                    ju1Var3.a(true);
-                                    zw1 zw1Var3 = ju1Var3.L;
-                                    zw1Var3.A5.d(null, zw1Var3.o6);
-                                    zw1Var3.J6();
-                                    break;
-                                case 10:
-                                    ph7Var3.g0.a(true);
-                                    break;
-                                case 11:
-                                    ju1 ju1Var4 = (ju1) ph7Var3.g0;
-                                    ju1Var4.a(true);
-                                    zw1 zw1Var4 = ju1Var4.L;
-                                    zw1Var4.b6 = null;
-                                    ot1 ot1Var = zw1Var4.d0;
-                                    if (ot1Var != null) {
-                                        ot1Var.P3 = null;
-                                        ot1Var.Q3 = false;
-                                    }
-                                    yg7 yg7Var6 = zw1Var4.A5;
-                                    if (yg7Var6 != null) {
-                                        i42 = ((e) zw1Var4).currentAccount;
-                                        ug7 ug7Var = zw1Var4.I5;
-                                        yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                    }
-                                    zw1Var4.J6();
-                                    break;
-                                case 12:
-                                    yg7 yg7Var7 = ph7Var3.g0.d;
-                                    if (yg7Var7.o) {
-                                        boolean z6 = !yg7Var7.q;
-                                        yg7Var7.q = z6;
-                                        ph7Var3.K.a(z6, true);
-                                        ph7Var3.L.a(yg7Var7.q, true);
-                                        if (ph7Var3.r.e.size() > 0 && (message2 = ((ug7) ph7Var3.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                            boolean z7 = yg7Var7.q;
-                                            messageMedia2.force_small_media = z7;
-                                            messageMedia2.force_large_media = !z7;
-                                        }
-                                        if (ph7Var3.r.f.size() > 0 && (message = ((ug7) ph7Var3.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                            boolean z8 = yg7Var7.q;
-                                            messageMedia.force_small_media = z8;
-                                            messageMedia.force_large_media = !z8;
-                                        }
-                                        ph7Var3.i();
-                                        ph7Var3.b0 = true;
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    yg7 yg7Var8 = ph7Var3.g0.d;
-                                    boolean z9 = yg7Var8.r;
-                                    yg7Var8.r = !z9;
-                                    ph7Var3.I.a(z9, true);
-                                    if (ph7Var3.r.e.size() > 0 && (message4 = ((ug7) ph7Var3.r.e.get(0)).k) != null) {
-                                        message4.invert_media = yg7Var8.r;
-                                    }
-                                    if (ph7Var3.r.f.size() > 0 && (message3 = ((ug7) ph7Var3.r.f.get(0)).k) != null) {
-                                        message3.invert_media = yg7Var8.r;
-                                    }
-                                    ph7Var3.i();
-                                    ph7Var3.b0 = true;
-                                    break;
-                            }
-                        }
-                    });
-                    frameLayout2.addView(c8Var4, zdf.c(48.0f, -1));
-                    frameLayout2.addView(c8Var3, zdf.c(48.0f, -1));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout2, zdf.o(-1, 48));
-                }
-                if (!z4 && !yg7Var.u) {
-                    l8 l8Var2 = new l8(context3, rh7Var);
-                    m7c.i(l8Var2, m7c.K(0.06f, j6c.y8), rh7Var);
-                    l8Var2.setTag(R.id.fit_width_tag, 1);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var2, zdf.o(-1, 8));
-                }
-                g(yg7Var.d != null, false);
-                ?? c8Var5 = new c8(1, vh7Var.J, context3, false, false);
-                c8Var5.k(on6.M0(2131754203, r12), R.drawable.msg_select, r12);
-                final byte b8 = 5;
-                c8Var5.setOnClickListener(new View.OnClickListener(this) { // from class: dh7
-                    public final /* synthetic */ ph7 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        int i42;
-                        TLRPC.Message message;
-                        TLRPC.MessageMedia messageMedia;
-                        TLRPC.Message message2;
-                        TLRPC.MessageMedia messageMedia2;
-                        TLRPC.Message message3;
-                        TLRPC.Message message4;
-                        byte b52 = b8;
-                        ph7 ph7Var3 = this.b;
-                        switch (b52) {
-                            case 0:
-                                ph7Var3.g0.d.d = null;
-                                ph7Var3.e.e(false);
-                                ph7Var3.g(false, false);
-                                ph7Var3.s.getSwipeBack().b(true);
-                                break;
-                            case 1:
-                                jh7 jh7Var2 = ph7Var3.e;
-                                vh7 vh7Var2 = ph7Var3.g0;
-                                if (ph7Var3.a(null) != null) {
-                                    if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                        r4c r4cVar = jh7Var2.W;
-                                        ug7 a = ph7Var3.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                        yg7 yg7Var4 = vh7Var2.d;
-                                        int i5 = jh7Var2.u;
-                                        yg7Var4.e = i5;
-                                        int i6 = jh7Var2.v;
-                                        yg7Var4.f = i6;
-                                        yg7Var4.d = ow1.b(i5, i6, a);
-                                        vh7Var2.b();
-                                        vh7Var2.a(true);
-                                        break;
-                                    } else {
-                                        ph7Var3.f();
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 2:
-                                jh7 jh7Var3 = ph7Var3.e;
-                                vh7 vh7Var3 = ph7Var3.g0;
-                                yg7 yg7Var5 = vh7Var3.d;
-                                int i7 = vh7Var3.x;
-                                boolean z52 = vh7Var3.b;
-                                if (yg7Var5.d != null && !z52) {
-                                    yg7Var5.d = null;
-                                    jh7Var3.e(false);
-                                    ph7Var3.g(false, true);
-                                    ph7Var3.l(true);
-                                    break;
-                                } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i7).q4.X1.f()) {
-                                    ug7 a2 = ph7Var3.a(null);
-                                    if (a2 != null) {
-                                        if (!jh7Var3.w()) {
-                                            yg7Var5.e = 0;
-                                            int min = Math.min(ep7.s1(i7).q4.X1.f(), ow1.d(a2));
-                                            yg7Var5.f = min;
-                                            yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                            View b62 = ph7Var3.b();
-                                            if (b62 instanceof bf2) {
-                                                jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                            }
-                                            if (!z52) {
-                                                ph7Var3.s.getSwipeBack().e(ph7Var3.M);
-                                            }
-                                            ph7Var3.g(true, true);
-                                            break;
-                                        } else {
-                                            yg7Var5.e = jh7Var3.u;
-                                            yg7Var5.f = jh7Var3.v;
-                                            r4c r4cVar2 = jh7Var3.W;
-                                            yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var3.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                            vh7Var3.b();
-                                            vh7Var3.a(true);
-                                            break;
-                                        }
-                                    }
-                                } else {
-                                    ph7Var3.f();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                ph7Var3.g0.c(false);
-                                break;
-                            case 4:
-                                ph7Var3.g0.c(false);
-                                break;
-                            case 5:
-                                ph7Var3.g0.a(true);
-                                break;
-                            case 6:
-                                vh7 vh7Var4 = ph7Var3.g0;
-                                if (!vh7Var4.b) {
-                                    ju1 ju1Var = (ju1) vh7Var4;
-                                    ju1Var.a(true);
-                                    zw1 zw1Var = ju1Var.L;
-                                    zw1Var.I5 = null;
-                                    zw1Var.G5 = null;
-                                    zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                    zw1Var.J6();
-                                    break;
-                                } else {
-                                    ju1 ju1Var2 = (ju1) vh7Var4;
-                                    ju1Var2.a(true);
-                                    zw1 zw1Var2 = ju1Var2.L;
-                                    zw1Var2.G5 = null;
-                                    zw1Var2.jc(zw1Var2.I5);
-                                    break;
-                                }
-                            case 7:
-                                ph7Var3.g0.c(true);
-                                break;
-                            case 8:
-                                ph7Var3.g0.a(true);
-                                break;
-                            case 9:
-                                ju1 ju1Var3 = (ju1) ph7Var3.g0;
-                                ju1Var3.a(true);
-                                zw1 zw1Var3 = ju1Var3.L;
-                                zw1Var3.A5.d(null, zw1Var3.o6);
-                                zw1Var3.J6();
-                                break;
-                            case 10:
-                                ph7Var3.g0.a(true);
-                                break;
-                            case 11:
-                                ju1 ju1Var4 = (ju1) ph7Var3.g0;
-                                ju1Var4.a(true);
-                                zw1 zw1Var4 = ju1Var4.L;
-                                zw1Var4.b6 = null;
-                                ot1 ot1Var = zw1Var4.d0;
-                                if (ot1Var != null) {
-                                    ot1Var.P3 = null;
-                                    ot1Var.Q3 = false;
-                                }
-                                yg7 yg7Var6 = zw1Var4.A5;
-                                if (yg7Var6 != null) {
-                                    i42 = ((e) zw1Var4).currentAccount;
-                                    ug7 ug7Var = zw1Var4.I5;
-                                    yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                }
-                                zw1Var4.J6();
-                                break;
-                            case 12:
-                                yg7 yg7Var7 = ph7Var3.g0.d;
-                                if (yg7Var7.o) {
-                                    boolean z6 = !yg7Var7.q;
-                                    yg7Var7.q = z6;
-                                    ph7Var3.K.a(z6, true);
-                                    ph7Var3.L.a(yg7Var7.q, true);
-                                    if (ph7Var3.r.e.size() > 0 && (message2 = ((ug7) ph7Var3.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                        boolean z7 = yg7Var7.q;
-                                        messageMedia2.force_small_media = z7;
-                                        messageMedia2.force_large_media = !z7;
-                                    }
-                                    if (ph7Var3.r.f.size() > 0 && (message = ((ug7) ph7Var3.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                        boolean z8 = yg7Var7.q;
-                                        messageMedia.force_small_media = z8;
-                                        messageMedia.force_large_media = !z8;
-                                    }
-                                    ph7Var3.i();
-                                    ph7Var3.b0 = true;
-                                    break;
-                                }
-                                break;
-                            default:
-                                yg7 yg7Var8 = ph7Var3.g0.d;
-                                boolean z9 = yg7Var8.r;
-                                yg7Var8.r = !z9;
-                                ph7Var3.I.a(z9, true);
-                                if (ph7Var3.r.e.size() > 0 && (message4 = ((ug7) ph7Var3.r.e.get(0)).k) != null) {
-                                    message4.invert_media = yg7Var8.r;
-                                }
-                                if (ph7Var3.r.f.size() > 0 && (message3 = ((ug7) ph7Var3.r.f.get(0)).k) != null) {
-                                    message3.invert_media = yg7Var8.r;
-                                }
-                                ph7Var3.i();
-                                ph7Var3.b0 = true;
-                                break;
-                        }
-                    }
-                });
-                actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var5, zdf.o(-1, 48));
-                ?? c8Var6 = new c8(1, vh7Var.J, context, false, true);
-                c8Var6.k(on6.M0(z3 ? 2131751319 : 2131751318, r12), R.drawable.msg_delete, r12);
-                int i5 = j6c.k7;
-                int i6 = j6c.j7;
-                c8Var6.c(i5, i6);
-                c8Var6.i(0.12f, i6);
-                final byte b9 = 6;
-                c8Var6.setOnClickListener(new View.OnClickListener(this) { // from class: dh7
-                    public final /* synthetic */ ph7 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        int i42;
-                        TLRPC.Message message;
-                        TLRPC.MessageMedia messageMedia;
-                        TLRPC.Message message2;
-                        TLRPC.MessageMedia messageMedia2;
-                        TLRPC.Message message3;
-                        TLRPC.Message message4;
-                        byte b52 = b9;
-                        ph7 ph7Var3 = this.b;
-                        switch (b52) {
-                            case 0:
-                                ph7Var3.g0.d.d = null;
-                                ph7Var3.e.e(false);
-                                ph7Var3.g(false, false);
-                                ph7Var3.s.getSwipeBack().b(true);
-                                break;
-                            case 1:
-                                jh7 jh7Var2 = ph7Var3.e;
-                                vh7 vh7Var2 = ph7Var3.g0;
-                                if (ph7Var3.a(null) != null) {
-                                    if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                        r4c r4cVar = jh7Var2.W;
-                                        ug7 a = ph7Var3.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                        yg7 yg7Var4 = vh7Var2.d;
-                                        int i52 = jh7Var2.u;
-                                        yg7Var4.e = i52;
-                                        int i62 = jh7Var2.v;
-                                        yg7Var4.f = i62;
-                                        yg7Var4.d = ow1.b(i52, i62, a);
-                                        vh7Var2.b();
-                                        vh7Var2.a(true);
-                                        break;
-                                    } else {
-                                        ph7Var3.f();
-                                        break;
-                                    }
-                                }
-                                break;
-                            case 2:
-                                jh7 jh7Var3 = ph7Var3.e;
-                                vh7 vh7Var3 = ph7Var3.g0;
-                                yg7 yg7Var5 = vh7Var3.d;
-                                int i7 = vh7Var3.x;
-                                boolean z52 = vh7Var3.b;
-                                if (yg7Var5.d != null && !z52) {
-                                    yg7Var5.d = null;
-                                    jh7Var3.e(false);
-                                    ph7Var3.g(false, true);
-                                    ph7Var3.l(true);
-                                    break;
-                                } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i7).q4.X1.f()) {
-                                    ug7 a2 = ph7Var3.a(null);
-                                    if (a2 != null) {
-                                        if (!jh7Var3.w()) {
-                                            yg7Var5.e = 0;
-                                            int min = Math.min(ep7.s1(i7).q4.X1.f(), ow1.d(a2));
-                                            yg7Var5.f = min;
-                                            yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                            View b62 = ph7Var3.b();
-                                            if (b62 instanceof bf2) {
-                                                jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                            }
-                                            if (!z52) {
-                                                ph7Var3.s.getSwipeBack().e(ph7Var3.M);
-                                            }
-                                            ph7Var3.g(true, true);
-                                            break;
-                                        } else {
-                                            yg7Var5.e = jh7Var3.u;
-                                            yg7Var5.f = jh7Var3.v;
-                                            r4c r4cVar2 = jh7Var3.W;
-                                            yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var3.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                            vh7Var3.b();
-                                            vh7Var3.a(true);
-                                            break;
-                                        }
-                                    }
-                                } else {
-                                    ph7Var3.f();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                ph7Var3.g0.c(false);
-                                break;
-                            case 4:
-                                ph7Var3.g0.c(false);
-                                break;
-                            case 5:
-                                ph7Var3.g0.a(true);
-                                break;
-                            case 6:
-                                vh7 vh7Var4 = ph7Var3.g0;
-                                if (!vh7Var4.b) {
-                                    ju1 ju1Var = (ju1) vh7Var4;
-                                    ju1Var.a(true);
-                                    zw1 zw1Var = ju1Var.L;
-                                    zw1Var.I5 = null;
-                                    zw1Var.G5 = null;
-                                    zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                    zw1Var.J6();
-                                    break;
-                                } else {
-                                    ju1 ju1Var2 = (ju1) vh7Var4;
-                                    ju1Var2.a(true);
-                                    zw1 zw1Var2 = ju1Var2.L;
-                                    zw1Var2.G5 = null;
-                                    zw1Var2.jc(zw1Var2.I5);
-                                    break;
-                                }
-                            case 7:
-                                ph7Var3.g0.c(true);
-                                break;
-                            case 8:
-                                ph7Var3.g0.a(true);
-                                break;
-                            case 9:
-                                ju1 ju1Var3 = (ju1) ph7Var3.g0;
-                                ju1Var3.a(true);
-                                zw1 zw1Var3 = ju1Var3.L;
-                                zw1Var3.A5.d(null, zw1Var3.o6);
-                                zw1Var3.J6();
-                                break;
-                            case 10:
-                                ph7Var3.g0.a(true);
-                                break;
-                            case 11:
-                                ju1 ju1Var4 = (ju1) ph7Var3.g0;
-                                ju1Var4.a(true);
-                                zw1 zw1Var4 = ju1Var4.L;
-                                zw1Var4.b6 = null;
-                                ot1 ot1Var = zw1Var4.d0;
-                                if (ot1Var != null) {
-                                    ot1Var.P3 = null;
-                                    ot1Var.Q3 = false;
-                                }
-                                yg7 yg7Var6 = zw1Var4.A5;
-                                if (yg7Var6 != null) {
-                                    i42 = ((e) zw1Var4).currentAccount;
-                                    ug7 ug7Var = zw1Var4.I5;
-                                    yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                }
-                                zw1Var4.J6();
-                                break;
-                            case 12:
-                                yg7 yg7Var7 = ph7Var3.g0.d;
-                                if (yg7Var7.o) {
-                                    boolean z6 = !yg7Var7.q;
-                                    yg7Var7.q = z6;
-                                    ph7Var3.K.a(z6, true);
-                                    ph7Var3.L.a(yg7Var7.q, true);
-                                    if (ph7Var3.r.e.size() > 0 && (message2 = ((ug7) ph7Var3.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                        boolean z7 = yg7Var7.q;
-                                        messageMedia2.force_small_media = z7;
-                                        messageMedia2.force_large_media = !z7;
-                                    }
-                                    if (ph7Var3.r.f.size() > 0 && (message = ((ug7) ph7Var3.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                        boolean z8 = yg7Var7.q;
-                                        messageMedia.force_small_media = z8;
-                                        messageMedia.force_large_media = !z8;
-                                    }
-                                    ph7Var3.i();
-                                    ph7Var3.b0 = true;
-                                    break;
-                                }
-                                break;
-                            default:
-                                yg7 yg7Var8 = ph7Var3.g0.d;
-                                boolean z9 = yg7Var8.r;
-                                yg7Var8.r = !z9;
-                                ph7Var3.I.a(z9, true);
-                                if (ph7Var3.r.e.size() > 0 && (message4 = ((ug7) ph7Var3.r.e.get(0)).k) != null) {
-                                    message4.invert_media = yg7Var8.r;
-                                }
-                                if (ph7Var3.r.f.size() > 0 && (message3 = ((ug7) ph7Var3.r.f.get(0)).k) != null) {
-                                    message3.invert_media = yg7Var8.r;
-                                }
-                                ph7Var3.i();
-                                ph7Var3.b0 = true;
-                                break;
-                        }
-                    }
-                });
-                actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var6, zdf.o(-1, 48));
-                context2 = context;
-                ph7Var2 = this;
-                viewOutlineProvider = r12;
-                i2 = ph7Var2.a;
-                if (i2 == 1) {
-                    ph7Var2.r = yg7Var.b;
-                } else if (i2 == 0) {
-                    ph7Var2.r = yg7Var.a;
-                } else if (i2 == 2) {
-                    ph7Var2.r = yg7Var.c;
-                }
-                m = ph7Var2.e.m(context2);
-                ph7Var2.d = m;
-                m.setElevation(cm.M(8.0f));
-                m.setOutlineProvider(viewOutlineProvider);
-                if (m.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) m.getParent()).removeView(m);
-                }
-                ph7Var2.addView(m, zdf.d(-1, -1.0f, 51, 0.0f, a.getCurrentActionBarHeight() / cm.p, 0.0f, 0.0f));
-                ph7Var2.e.Q(ph7Var2.f);
+    private final void h() {
+        en7 en7Var = (en7) this.b;
+        long j = this.c;
+        Boolean[] boolArr = (Boolean[]) this.d;
+        CountDownLatch countDownLatch = (CountDownLatch) this.e;
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                sQLiteCursor = en7Var.b.queryFinalized("SELECT date FROM dialogs WHERE did = " + j, new Object[0]);
+                boolArr[0] = Boolean.valueOf(sQLiteCursor.next());
+            } catch (Exception e) {
+                en7Var.p(e, true);
             }
-        }
-        yg7Var = yg7Var3;
-        if (i != 1 || yg7Var.b == null) {
-            final ph7 ph7Var3 = this;
-            ph7Var = ph7Var3;
-            if (i == 2) {
-                ph7Var = ph7Var3;
-                if (yg7Var.c != null) {
-                    uh7 uh7Var3 = new uh7(context, R.raw.position_below, on6.M0(2131748609, null), R.raw.position_above, on6.M0(2131748605, null), vh7Var.J);
-                    ph7Var3.I = uh7Var3;
-                    uh7Var3.a(!yg7Var.r, false);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(uh7Var3, zdf.o(-1, 48));
-                    FrameLayout frameLayout3 = new FrameLayout(context);
-                    ph7Var3.J = frameLayout3;
-                    int i7 = j6c.C5;
-                    w2a V2 = j6c.V(j6c.u0(i7, rh7Var), 0, 0);
-                    i7c M2 = m7c.M(i7);
-                    frameLayout3.setBackground(V2);
-                    m7c.j(frameLayout3, V2, null, M2, rh7Var);
-                    uh7 uh7Var4 = new uh7(context, R.raw.media_shrink, on6.M0(2131748581, null), R.raw.media_enlarge, on6.M0(2131748580, null), vh7Var.J);
-                    ph7Var3.K = uh7Var4;
-                    uh7Var4.setBackground(null);
-                    uh7Var4.setVisibility(yg7Var.p ? 4 : 0);
-                    frameLayout3.addView(uh7Var4, zdf.o(-1, 48));
-                    uh7 uh7Var5 = new uh7(context, R.raw.media_shrink, on6.M0(2131748567, null), R.raw.media_enlarge, on6.M0(2131748566, null), vh7Var.J);
-                    ph7Var3.L = uh7Var5;
-                    uh7Var5.setBackground(null);
-                    uh7Var5.setVisibility(!yg7Var.p ? 4 : 0);
-                    frameLayout3.setAlpha(yg7Var.o ? 1.0f : 0.5f);
-                    frameLayout3.addView(uh7Var5, zdf.o(-1, 48));
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(frameLayout3, zdf.o(-1, 48));
-                    frameLayout3.setVisibility((!yg7Var.n || yg7Var.o) ? 0 : 8);
-                    uh7Var4.a(yg7Var.q, false);
-                    uh7Var5.a(yg7Var.q, false);
-                    l8 l8Var3 = new l8(context, rh7Var);
-                    m7c.i(l8Var3, m7c.K(0.06f, j6c.y8), rh7Var);
-                    l8Var3.setTag(R.id.fit_width_tag, 1);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var3, zdf.o(-1, 8));
-                    c8 c8Var7 = new c8(1, vh7Var.J, context, false, false);
-                    c8Var7.k(on6.M0(2131754203, null), R.drawable.msg_select, null);
-                    final byte b10 = 10;
-                    c8Var7.setOnClickListener(new View.OnClickListener(ph7Var3) { // from class: dh7
-                        public final /* synthetic */ ph7 b;
-
-                        {
-                            this.b = ph7Var3;
-                        }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            int i42;
-                            TLRPC.Message message;
-                            TLRPC.MessageMedia messageMedia;
-                            TLRPC.Message message2;
-                            TLRPC.MessageMedia messageMedia2;
-                            TLRPC.Message message3;
-                            TLRPC.Message message4;
-                            byte b52 = b10;
-                            ph7 ph7Var32 = this.b;
-                            switch (b52) {
-                                case 0:
-                                    ph7Var32.g0.d.d = null;
-                                    ph7Var32.e.e(false);
-                                    ph7Var32.g(false, false);
-                                    ph7Var32.s.getSwipeBack().b(true);
-                                    break;
-                                case 1:
-                                    jh7 jh7Var2 = ph7Var32.e;
-                                    vh7 vh7Var2 = ph7Var32.g0;
-                                    if (ph7Var32.a(null) != null) {
-                                        if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                            r4c r4cVar = jh7Var2.W;
-                                            ug7 a = ph7Var32.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                            yg7 yg7Var4 = vh7Var2.d;
-                                            int i52 = jh7Var2.u;
-                                            yg7Var4.e = i52;
-                                            int i62 = jh7Var2.v;
-                                            yg7Var4.f = i62;
-                                            yg7Var4.d = ow1.b(i52, i62, a);
-                                            vh7Var2.b();
-                                            vh7Var2.a(true);
-                                            break;
-                                        } else {
-                                            ph7Var32.f();
-                                            break;
-                                        }
-                                    }
-                                    break;
-                                case 2:
-                                    jh7 jh7Var3 = ph7Var32.e;
-                                    vh7 vh7Var3 = ph7Var32.g0;
-                                    yg7 yg7Var5 = vh7Var3.d;
-                                    int i72 = vh7Var3.x;
-                                    boolean z52 = vh7Var3.b;
-                                    if (yg7Var5.d != null && !z52) {
-                                        yg7Var5.d = null;
-                                        jh7Var3.e(false);
-                                        ph7Var32.g(false, true);
-                                        ph7Var32.l(true);
-                                        break;
-                                    } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i72).q4.X1.f()) {
-                                        ug7 a2 = ph7Var32.a(null);
-                                        if (a2 != null) {
-                                            if (!jh7Var3.w()) {
-                                                yg7Var5.e = 0;
-                                                int min = Math.min(ep7.s1(i72).q4.X1.f(), ow1.d(a2));
-                                                yg7Var5.f = min;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                                View b62 = ph7Var32.b();
-                                                if (b62 instanceof bf2) {
-                                                    jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                                }
-                                                if (!z52) {
-                                                    ph7Var32.s.getSwipeBack().e(ph7Var32.M);
-                                                }
-                                                ph7Var32.g(true, true);
-                                                break;
-                                            } else {
-                                                yg7Var5.e = jh7Var3.u;
-                                                yg7Var5.f = jh7Var3.v;
-                                                r4c r4cVar2 = jh7Var3.W;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var32.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                                vh7Var3.b();
-                                                vh7Var3.a(true);
-                                                break;
-                                            }
-                                        }
-                                    } else {
-                                        ph7Var32.f();
-                                        break;
-                                    }
-                                    break;
-                                case 3:
-                                    ph7Var32.g0.c(false);
-                                    break;
-                                case 4:
-                                    ph7Var32.g0.c(false);
-                                    break;
-                                case 5:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 6:
-                                    vh7 vh7Var4 = ph7Var32.g0;
-                                    if (!vh7Var4.b) {
-                                        ju1 ju1Var = (ju1) vh7Var4;
-                                        ju1Var.a(true);
-                                        zw1 zw1Var = ju1Var.L;
-                                        zw1Var.I5 = null;
-                                        zw1Var.G5 = null;
-                                        zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                        zw1Var.J6();
-                                        break;
-                                    } else {
-                                        ju1 ju1Var2 = (ju1) vh7Var4;
-                                        ju1Var2.a(true);
-                                        zw1 zw1Var2 = ju1Var2.L;
-                                        zw1Var2.G5 = null;
-                                        zw1Var2.jc(zw1Var2.I5);
-                                        break;
-                                    }
-                                case 7:
-                                    ph7Var32.g0.c(true);
-                                    break;
-                                case 8:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 9:
-                                    ju1 ju1Var3 = (ju1) ph7Var32.g0;
-                                    ju1Var3.a(true);
-                                    zw1 zw1Var3 = ju1Var3.L;
-                                    zw1Var3.A5.d(null, zw1Var3.o6);
-                                    zw1Var3.J6();
-                                    break;
-                                case 10:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 11:
-                                    ju1 ju1Var4 = (ju1) ph7Var32.g0;
-                                    ju1Var4.a(true);
-                                    zw1 zw1Var4 = ju1Var4.L;
-                                    zw1Var4.b6 = null;
-                                    ot1 ot1Var = zw1Var4.d0;
-                                    if (ot1Var != null) {
-                                        ot1Var.P3 = null;
-                                        ot1Var.Q3 = false;
-                                    }
-                                    yg7 yg7Var6 = zw1Var4.A5;
-                                    if (yg7Var6 != null) {
-                                        i42 = ((e) zw1Var4).currentAccount;
-                                        ug7 ug7Var = zw1Var4.I5;
-                                        yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                    }
-                                    zw1Var4.J6();
-                                    break;
-                                case 12:
-                                    yg7 yg7Var7 = ph7Var32.g0.d;
-                                    if (yg7Var7.o) {
-                                        boolean z6 = !yg7Var7.q;
-                                        yg7Var7.q = z6;
-                                        ph7Var32.K.a(z6, true);
-                                        ph7Var32.L.a(yg7Var7.q, true);
-                                        if (ph7Var32.r.e.size() > 0 && (message2 = ((ug7) ph7Var32.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                            boolean z7 = yg7Var7.q;
-                                            messageMedia2.force_small_media = z7;
-                                            messageMedia2.force_large_media = !z7;
-                                        }
-                                        if (ph7Var32.r.f.size() > 0 && (message = ((ug7) ph7Var32.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                            boolean z8 = yg7Var7.q;
-                                            messageMedia.force_small_media = z8;
-                                            messageMedia.force_large_media = !z8;
-                                        }
-                                        ph7Var32.i();
-                                        ph7Var32.b0 = true;
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    yg7 yg7Var8 = ph7Var32.g0.d;
-                                    boolean z9 = yg7Var8.r;
-                                    yg7Var8.r = !z9;
-                                    ph7Var32.I.a(z9, true);
-                                    if (ph7Var32.r.e.size() > 0 && (message4 = ((ug7) ph7Var32.r.e.get(0)).k) != null) {
-                                        message4.invert_media = yg7Var8.r;
-                                    }
-                                    if (ph7Var32.r.f.size() > 0 && (message3 = ((ug7) ph7Var32.r.f.get(0)).k) != null) {
-                                        message3.invert_media = yg7Var8.r;
-                                    }
-                                    ph7Var32.i();
-                                    ph7Var32.b0 = true;
-                                    break;
-                            }
-                        }
-                    });
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var7, zdf.o(-1, 48));
-                    c8 c8Var8 = new c8(1, vh7Var.J, context, false, true);
-                    context2 = context;
-                    c8Var8.k(on6.M0(2131751320, null), R.drawable.msg_delete, null);
-                    int i8 = j6c.k7;
-                    int i9 = j6c.j7;
-                    c8Var8.c(i8, i9);
-                    final byte b11 = 11;
-                    c8Var8.setOnClickListener(new View.OnClickListener(ph7Var3) { // from class: dh7
-                        public final /* synthetic */ ph7 b;
-
-                        {
-                            this.b = ph7Var3;
-                        }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            int i42;
-                            TLRPC.Message message;
-                            TLRPC.MessageMedia messageMedia;
-                            TLRPC.Message message2;
-                            TLRPC.MessageMedia messageMedia2;
-                            TLRPC.Message message3;
-                            TLRPC.Message message4;
-                            byte b52 = b11;
-                            ph7 ph7Var32 = this.b;
-                            switch (b52) {
-                                case 0:
-                                    ph7Var32.g0.d.d = null;
-                                    ph7Var32.e.e(false);
-                                    ph7Var32.g(false, false);
-                                    ph7Var32.s.getSwipeBack().b(true);
-                                    break;
-                                case 1:
-                                    jh7 jh7Var2 = ph7Var32.e;
-                                    vh7 vh7Var2 = ph7Var32.g0;
-                                    if (ph7Var32.a(null) != null) {
-                                        if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                            r4c r4cVar = jh7Var2.W;
-                                            ug7 a = ph7Var32.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                            yg7 yg7Var4 = vh7Var2.d;
-                                            int i52 = jh7Var2.u;
-                                            yg7Var4.e = i52;
-                                            int i62 = jh7Var2.v;
-                                            yg7Var4.f = i62;
-                                            yg7Var4.d = ow1.b(i52, i62, a);
-                                            vh7Var2.b();
-                                            vh7Var2.a(true);
-                                            break;
-                                        } else {
-                                            ph7Var32.f();
-                                            break;
-                                        }
-                                    }
-                                    break;
-                                case 2:
-                                    jh7 jh7Var3 = ph7Var32.e;
-                                    vh7 vh7Var3 = ph7Var32.g0;
-                                    yg7 yg7Var5 = vh7Var3.d;
-                                    int i72 = vh7Var3.x;
-                                    boolean z52 = vh7Var3.b;
-                                    if (yg7Var5.d != null && !z52) {
-                                        yg7Var5.d = null;
-                                        jh7Var3.e(false);
-                                        ph7Var32.g(false, true);
-                                        ph7Var32.l(true);
-                                        break;
-                                    } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i72).q4.X1.f()) {
-                                        ug7 a2 = ph7Var32.a(null);
-                                        if (a2 != null) {
-                                            if (!jh7Var3.w()) {
-                                                yg7Var5.e = 0;
-                                                int min = Math.min(ep7.s1(i72).q4.X1.f(), ow1.d(a2));
-                                                yg7Var5.f = min;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                                View b62 = ph7Var32.b();
-                                                if (b62 instanceof bf2) {
-                                                    jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                                }
-                                                if (!z52) {
-                                                    ph7Var32.s.getSwipeBack().e(ph7Var32.M);
-                                                }
-                                                ph7Var32.g(true, true);
-                                                break;
-                                            } else {
-                                                yg7Var5.e = jh7Var3.u;
-                                                yg7Var5.f = jh7Var3.v;
-                                                r4c r4cVar2 = jh7Var3.W;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var32.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                                vh7Var3.b();
-                                                vh7Var3.a(true);
-                                                break;
-                                            }
-                                        }
-                                    } else {
-                                        ph7Var32.f();
-                                        break;
-                                    }
-                                    break;
-                                case 3:
-                                    ph7Var32.g0.c(false);
-                                    break;
-                                case 4:
-                                    ph7Var32.g0.c(false);
-                                    break;
-                                case 5:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 6:
-                                    vh7 vh7Var4 = ph7Var32.g0;
-                                    if (!vh7Var4.b) {
-                                        ju1 ju1Var = (ju1) vh7Var4;
-                                        ju1Var.a(true);
-                                        zw1 zw1Var = ju1Var.L;
-                                        zw1Var.I5 = null;
-                                        zw1Var.G5 = null;
-                                        zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                        zw1Var.J6();
-                                        break;
-                                    } else {
-                                        ju1 ju1Var2 = (ju1) vh7Var4;
-                                        ju1Var2.a(true);
-                                        zw1 zw1Var2 = ju1Var2.L;
-                                        zw1Var2.G5 = null;
-                                        zw1Var2.jc(zw1Var2.I5);
-                                        break;
-                                    }
-                                case 7:
-                                    ph7Var32.g0.c(true);
-                                    break;
-                                case 8:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 9:
-                                    ju1 ju1Var3 = (ju1) ph7Var32.g0;
-                                    ju1Var3.a(true);
-                                    zw1 zw1Var3 = ju1Var3.L;
-                                    zw1Var3.A5.d(null, zw1Var3.o6);
-                                    zw1Var3.J6();
-                                    break;
-                                case 10:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 11:
-                                    ju1 ju1Var4 = (ju1) ph7Var32.g0;
-                                    ju1Var4.a(true);
-                                    zw1 zw1Var4 = ju1Var4.L;
-                                    zw1Var4.b6 = null;
-                                    ot1 ot1Var = zw1Var4.d0;
-                                    if (ot1Var != null) {
-                                        ot1Var.P3 = null;
-                                        ot1Var.Q3 = false;
-                                    }
-                                    yg7 yg7Var6 = zw1Var4.A5;
-                                    if (yg7Var6 != null) {
-                                        i42 = ((e) zw1Var4).currentAccount;
-                                        ug7 ug7Var = zw1Var4.I5;
-                                        yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                    }
-                                    zw1Var4.J6();
-                                    break;
-                                case 12:
-                                    yg7 yg7Var7 = ph7Var32.g0.d;
-                                    if (yg7Var7.o) {
-                                        boolean z6 = !yg7Var7.q;
-                                        yg7Var7.q = z6;
-                                        ph7Var32.K.a(z6, true);
-                                        ph7Var32.L.a(yg7Var7.q, true);
-                                        if (ph7Var32.r.e.size() > 0 && (message2 = ((ug7) ph7Var32.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                            boolean z7 = yg7Var7.q;
-                                            messageMedia2.force_small_media = z7;
-                                            messageMedia2.force_large_media = !z7;
-                                        }
-                                        if (ph7Var32.r.f.size() > 0 && (message = ((ug7) ph7Var32.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                            boolean z8 = yg7Var7.q;
-                                            messageMedia.force_small_media = z8;
-                                            messageMedia.force_large_media = !z8;
-                                        }
-                                        ph7Var32.i();
-                                        ph7Var32.b0 = true;
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    yg7 yg7Var8 = ph7Var32.g0.d;
-                                    boolean z9 = yg7Var8.r;
-                                    yg7Var8.r = !z9;
-                                    ph7Var32.I.a(z9, true);
-                                    if (ph7Var32.r.e.size() > 0 && (message4 = ((ug7) ph7Var32.r.e.get(0)).k) != null) {
-                                        message4.invert_media = yg7Var8.r;
-                                    }
-                                    if (ph7Var32.r.f.size() > 0 && (message3 = ((ug7) ph7Var32.r.f.get(0)).k) != null) {
-                                        message3.invert_media = yg7Var8.r;
-                                    }
-                                    ph7Var32.i();
-                                    ph7Var32.b0 = true;
-                                    break;
-                            }
-                        }
-                    });
-                    c8Var8.i(0.12f, i9);
-                    actionBarPopupWindow$ActionBarPopupWindowLayout.a(c8Var8, zdf.o(-1, 48));
-                    final byte b12 = 12;
-                    frameLayout3.setOnClickListener(new View.OnClickListener(ph7Var3) { // from class: dh7
-                        public final /* synthetic */ ph7 b;
-
-                        {
-                            this.b = ph7Var3;
-                        }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            int i42;
-                            TLRPC.Message message;
-                            TLRPC.MessageMedia messageMedia;
-                            TLRPC.Message message2;
-                            TLRPC.MessageMedia messageMedia2;
-                            TLRPC.Message message3;
-                            TLRPC.Message message4;
-                            byte b52 = b12;
-                            ph7 ph7Var32 = this.b;
-                            switch (b52) {
-                                case 0:
-                                    ph7Var32.g0.d.d = null;
-                                    ph7Var32.e.e(false);
-                                    ph7Var32.g(false, false);
-                                    ph7Var32.s.getSwipeBack().b(true);
-                                    break;
-                                case 1:
-                                    jh7 jh7Var2 = ph7Var32.e;
-                                    vh7 vh7Var2 = ph7Var32.g0;
-                                    if (ph7Var32.a(null) != null) {
-                                        if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                            r4c r4cVar = jh7Var2.W;
-                                            ug7 a = ph7Var32.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                            yg7 yg7Var4 = vh7Var2.d;
-                                            int i52 = jh7Var2.u;
-                                            yg7Var4.e = i52;
-                                            int i62 = jh7Var2.v;
-                                            yg7Var4.f = i62;
-                                            yg7Var4.d = ow1.b(i52, i62, a);
-                                            vh7Var2.b();
-                                            vh7Var2.a(true);
-                                            break;
-                                        } else {
-                                            ph7Var32.f();
-                                            break;
-                                        }
-                                    }
-                                    break;
-                                case 2:
-                                    jh7 jh7Var3 = ph7Var32.e;
-                                    vh7 vh7Var3 = ph7Var32.g0;
-                                    yg7 yg7Var5 = vh7Var3.d;
-                                    int i72 = vh7Var3.x;
-                                    boolean z52 = vh7Var3.b;
-                                    if (yg7Var5.d != null && !z52) {
-                                        yg7Var5.d = null;
-                                        jh7Var3.e(false);
-                                        ph7Var32.g(false, true);
-                                        ph7Var32.l(true);
-                                        break;
-                                    } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i72).q4.X1.f()) {
-                                        ug7 a2 = ph7Var32.a(null);
-                                        if (a2 != null) {
-                                            if (!jh7Var3.w()) {
-                                                yg7Var5.e = 0;
-                                                int min = Math.min(ep7.s1(i72).q4.X1.f(), ow1.d(a2));
-                                                yg7Var5.f = min;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                                View b62 = ph7Var32.b();
-                                                if (b62 instanceof bf2) {
-                                                    jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                                }
-                                                if (!z52) {
-                                                    ph7Var32.s.getSwipeBack().e(ph7Var32.M);
-                                                }
-                                                ph7Var32.g(true, true);
-                                                break;
-                                            } else {
-                                                yg7Var5.e = jh7Var3.u;
-                                                yg7Var5.f = jh7Var3.v;
-                                                r4c r4cVar2 = jh7Var3.W;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var32.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                                vh7Var3.b();
-                                                vh7Var3.a(true);
-                                                break;
-                                            }
-                                        }
-                                    } else {
-                                        ph7Var32.f();
-                                        break;
-                                    }
-                                    break;
-                                case 3:
-                                    ph7Var32.g0.c(false);
-                                    break;
-                                case 4:
-                                    ph7Var32.g0.c(false);
-                                    break;
-                                case 5:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 6:
-                                    vh7 vh7Var4 = ph7Var32.g0;
-                                    if (!vh7Var4.b) {
-                                        ju1 ju1Var = (ju1) vh7Var4;
-                                        ju1Var.a(true);
-                                        zw1 zw1Var = ju1Var.L;
-                                        zw1Var.I5 = null;
-                                        zw1Var.G5 = null;
-                                        zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                        zw1Var.J6();
-                                        break;
-                                    } else {
-                                        ju1 ju1Var2 = (ju1) vh7Var4;
-                                        ju1Var2.a(true);
-                                        zw1 zw1Var2 = ju1Var2.L;
-                                        zw1Var2.G5 = null;
-                                        zw1Var2.jc(zw1Var2.I5);
-                                        break;
-                                    }
-                                case 7:
-                                    ph7Var32.g0.c(true);
-                                    break;
-                                case 8:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 9:
-                                    ju1 ju1Var3 = (ju1) ph7Var32.g0;
-                                    ju1Var3.a(true);
-                                    zw1 zw1Var3 = ju1Var3.L;
-                                    zw1Var3.A5.d(null, zw1Var3.o6);
-                                    zw1Var3.J6();
-                                    break;
-                                case 10:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 11:
-                                    ju1 ju1Var4 = (ju1) ph7Var32.g0;
-                                    ju1Var4.a(true);
-                                    zw1 zw1Var4 = ju1Var4.L;
-                                    zw1Var4.b6 = null;
-                                    ot1 ot1Var = zw1Var4.d0;
-                                    if (ot1Var != null) {
-                                        ot1Var.P3 = null;
-                                        ot1Var.Q3 = false;
-                                    }
-                                    yg7 yg7Var6 = zw1Var4.A5;
-                                    if (yg7Var6 != null) {
-                                        i42 = ((e) zw1Var4).currentAccount;
-                                        ug7 ug7Var = zw1Var4.I5;
-                                        yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                    }
-                                    zw1Var4.J6();
-                                    break;
-                                case 12:
-                                    yg7 yg7Var7 = ph7Var32.g0.d;
-                                    if (yg7Var7.o) {
-                                        boolean z6 = !yg7Var7.q;
-                                        yg7Var7.q = z6;
-                                        ph7Var32.K.a(z6, true);
-                                        ph7Var32.L.a(yg7Var7.q, true);
-                                        if (ph7Var32.r.e.size() > 0 && (message2 = ((ug7) ph7Var32.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                            boolean z7 = yg7Var7.q;
-                                            messageMedia2.force_small_media = z7;
-                                            messageMedia2.force_large_media = !z7;
-                                        }
-                                        if (ph7Var32.r.f.size() > 0 && (message = ((ug7) ph7Var32.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                            boolean z8 = yg7Var7.q;
-                                            messageMedia.force_small_media = z8;
-                                            messageMedia.force_large_media = !z8;
-                                        }
-                                        ph7Var32.i();
-                                        ph7Var32.b0 = true;
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    yg7 yg7Var8 = ph7Var32.g0.d;
-                                    boolean z9 = yg7Var8.r;
-                                    yg7Var8.r = !z9;
-                                    ph7Var32.I.a(z9, true);
-                                    if (ph7Var32.r.e.size() > 0 && (message4 = ((ug7) ph7Var32.r.e.get(0)).k) != null) {
-                                        message4.invert_media = yg7Var8.r;
-                                    }
-                                    if (ph7Var32.r.f.size() > 0 && (message3 = ((ug7) ph7Var32.r.f.get(0)).k) != null) {
-                                        message3.invert_media = yg7Var8.r;
-                                    }
-                                    ph7Var32.i();
-                                    ph7Var32.b0 = true;
-                                    break;
-                            }
-                        }
-                    });
-                    final byte b13 = 13;
-                    uh7Var3.setOnClickListener(new View.OnClickListener(ph7Var3) { // from class: dh7
-                        public final /* synthetic */ ph7 b;
-
-                        {
-                            this.b = ph7Var3;
-                        }
-
-                        @Override // android.view.View.OnClickListener
-                        public final void onClick(View view) {
-                            int i42;
-                            TLRPC.Message message;
-                            TLRPC.MessageMedia messageMedia;
-                            TLRPC.Message message2;
-                            TLRPC.MessageMedia messageMedia2;
-                            TLRPC.Message message3;
-                            TLRPC.Message message4;
-                            byte b52 = b13;
-                            ph7 ph7Var32 = this.b;
-                            switch (b52) {
-                                case 0:
-                                    ph7Var32.g0.d.d = null;
-                                    ph7Var32.e.e(false);
-                                    ph7Var32.g(false, false);
-                                    ph7Var32.s.getSwipeBack().b(true);
-                                    break;
-                                case 1:
-                                    jh7 jh7Var2 = ph7Var32.e;
-                                    vh7 vh7Var2 = ph7Var32.g0;
-                                    if (ph7Var32.a(null) != null) {
-                                        if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                            r4c r4cVar = jh7Var2.W;
-                                            ug7 a = ph7Var32.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                            yg7 yg7Var4 = vh7Var2.d;
-                                            int i52 = jh7Var2.u;
-                                            yg7Var4.e = i52;
-                                            int i62 = jh7Var2.v;
-                                            yg7Var4.f = i62;
-                                            yg7Var4.d = ow1.b(i52, i62, a);
-                                            vh7Var2.b();
-                                            vh7Var2.a(true);
-                                            break;
-                                        } else {
-                                            ph7Var32.f();
-                                            break;
-                                        }
-                                    }
-                                    break;
-                                case 2:
-                                    jh7 jh7Var3 = ph7Var32.e;
-                                    vh7 vh7Var3 = ph7Var32.g0;
-                                    yg7 yg7Var5 = vh7Var3.d;
-                                    int i72 = vh7Var3.x;
-                                    boolean z52 = vh7Var3.b;
-                                    if (yg7Var5.d != null && !z52) {
-                                        yg7Var5.d = null;
-                                        jh7Var3.e(false);
-                                        ph7Var32.g(false, true);
-                                        ph7Var32.l(true);
-                                        break;
-                                    } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i72).q4.X1.f()) {
-                                        ug7 a2 = ph7Var32.a(null);
-                                        if (a2 != null) {
-                                            if (!jh7Var3.w()) {
-                                                yg7Var5.e = 0;
-                                                int min = Math.min(ep7.s1(i72).q4.X1.f(), ow1.d(a2));
-                                                yg7Var5.f = min;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                                View b62 = ph7Var32.b();
-                                                if (b62 instanceof bf2) {
-                                                    jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                                }
-                                                if (!z52) {
-                                                    ph7Var32.s.getSwipeBack().e(ph7Var32.M);
-                                                }
-                                                ph7Var32.g(true, true);
-                                                break;
-                                            } else {
-                                                yg7Var5.e = jh7Var3.u;
-                                                yg7Var5.f = jh7Var3.v;
-                                                r4c r4cVar2 = jh7Var3.W;
-                                                yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var32.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                                vh7Var3.b();
-                                                vh7Var3.a(true);
-                                                break;
-                                            }
-                                        }
-                                    } else {
-                                        ph7Var32.f();
-                                        break;
-                                    }
-                                    break;
-                                case 3:
-                                    ph7Var32.g0.c(false);
-                                    break;
-                                case 4:
-                                    ph7Var32.g0.c(false);
-                                    break;
-                                case 5:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 6:
-                                    vh7 vh7Var4 = ph7Var32.g0;
-                                    if (!vh7Var4.b) {
-                                        ju1 ju1Var = (ju1) vh7Var4;
-                                        ju1Var.a(true);
-                                        zw1 zw1Var = ju1Var.L;
-                                        zw1Var.I5 = null;
-                                        zw1Var.G5 = null;
-                                        zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                        zw1Var.J6();
-                                        break;
-                                    } else {
-                                        ju1 ju1Var2 = (ju1) vh7Var4;
-                                        ju1Var2.a(true);
-                                        zw1 zw1Var2 = ju1Var2.L;
-                                        zw1Var2.G5 = null;
-                                        zw1Var2.jc(zw1Var2.I5);
-                                        break;
-                                    }
-                                case 7:
-                                    ph7Var32.g0.c(true);
-                                    break;
-                                case 8:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 9:
-                                    ju1 ju1Var3 = (ju1) ph7Var32.g0;
-                                    ju1Var3.a(true);
-                                    zw1 zw1Var3 = ju1Var3.L;
-                                    zw1Var3.A5.d(null, zw1Var3.o6);
-                                    zw1Var3.J6();
-                                    break;
-                                case 10:
-                                    ph7Var32.g0.a(true);
-                                    break;
-                                case 11:
-                                    ju1 ju1Var4 = (ju1) ph7Var32.g0;
-                                    ju1Var4.a(true);
-                                    zw1 zw1Var4 = ju1Var4.L;
-                                    zw1Var4.b6 = null;
-                                    ot1 ot1Var = zw1Var4.d0;
-                                    if (ot1Var != null) {
-                                        ot1Var.P3 = null;
-                                        ot1Var.Q3 = false;
-                                    }
-                                    yg7 yg7Var6 = zw1Var4.A5;
-                                    if (yg7Var6 != null) {
-                                        i42 = ((e) zw1Var4).currentAccount;
-                                        ug7 ug7Var = zw1Var4.I5;
-                                        yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                                    }
-                                    zw1Var4.J6();
-                                    break;
-                                case 12:
-                                    yg7 yg7Var7 = ph7Var32.g0.d;
-                                    if (yg7Var7.o) {
-                                        boolean z6 = !yg7Var7.q;
-                                        yg7Var7.q = z6;
-                                        ph7Var32.K.a(z6, true);
-                                        ph7Var32.L.a(yg7Var7.q, true);
-                                        if (ph7Var32.r.e.size() > 0 && (message2 = ((ug7) ph7Var32.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                            boolean z7 = yg7Var7.q;
-                                            messageMedia2.force_small_media = z7;
-                                            messageMedia2.force_large_media = !z7;
-                                        }
-                                        if (ph7Var32.r.f.size() > 0 && (message = ((ug7) ph7Var32.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                            boolean z8 = yg7Var7.q;
-                                            messageMedia.force_small_media = z8;
-                                            messageMedia.force_large_media = !z8;
-                                        }
-                                        ph7Var32.i();
-                                        ph7Var32.b0 = true;
-                                        break;
-                                    }
-                                    break;
-                                default:
-                                    yg7 yg7Var8 = ph7Var32.g0.d;
-                                    boolean z9 = yg7Var8.r;
-                                    yg7Var8.r = !z9;
-                                    ph7Var32.I.a(z9, true);
-                                    if (ph7Var32.r.e.size() > 0 && (message4 = ((ug7) ph7Var32.r.e.get(0)).k) != null) {
-                                        message4.invert_media = yg7Var8.r;
-                                    }
-                                    if (ph7Var32.r.f.size() > 0 && (message3 = ((ug7) ph7Var32.r.f.get(0)).k) != null) {
-                                        message3.invert_media = yg7Var8.r;
-                                    }
-                                    ph7Var32.i();
-                                    ph7Var32.b0 = true;
-                                    break;
-                            }
-                        }
-                    });
-                    ph7Var2 = ph7Var3;
-                    viewOutlineProvider = null;
-                    i2 = ph7Var2.a;
-                    if (i2 == 1) {
-                    }
-                    m = ph7Var2.e.m(context2);
-                    ph7Var2.d = m;
-                    m.setElevation(cm.M(8.0f));
-                    m.setOutlineProvider(viewOutlineProvider);
-                    if (m.getParent() instanceof ViewGroup) {
-                    }
-                    ph7Var2.addView(m, zdf.d(-1, -1.0f, 51, 0.0f, a.getCurrentActionBarHeight() / cm.p, 0.0f, 0.0f));
-                    ph7Var2.e.Q(ph7Var2.f);
-                }
+            sQLiteCursor.dispose();
+            countDownLatch.countDown();
+        } catch (Throwable th) {
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
             }
-        } else {
-            if (!ztc.h(vh7Var.x).p()) {
-                for (int i10 = 0; i10 < yg7Var.b.e.size(); i10++) {
-                    if (((ug7) yg7Var.b.e.get(i10)).D == 36) {
-                        z = false;
-                        break;
-                    }
-                }
-            }
-            z = true;
-            final byte b14 = 7;
-            uh7 uh7Var6 = new uh7(context, R.raw.name_hide, on6.M0(yg7Var.j ? 2131744930 : 2131744929, null), R.raw.name_show, on6.M0(yg7Var.j ? 2131748994 : 2131748993, null), vh7Var.J);
-            this.s.a(uh7Var6, zdf.o(-1, 48));
-            if (yg7Var.g) {
-                uh7Var = uh7Var6;
-                uh7 uh7Var7 = new uh7(context, R.raw.caption_hide, on6.M0(2131744942, null), R.raw.caption_show, on6.M0(2131749006, null), vh7Var.J);
-                uh7Var7.a(yg7Var.l, false);
-                this.s.a(uh7Var7, zdf.o(-1, 48));
-                uh7Var2 = uh7Var7;
-            } else {
-                uh7Var = uh7Var6;
-                uh7Var2 = null;
-            }
-            c8 c8Var9 = new c8(0, vh7Var.J, context, true, false);
-            c8Var9.setOnClickListener(new View.OnClickListener(this) { // from class: dh7
-                public final /* synthetic */ ph7 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    int i42;
-                    TLRPC.Message message;
-                    TLRPC.MessageMedia messageMedia;
-                    TLRPC.Message message2;
-                    TLRPC.MessageMedia messageMedia2;
-                    TLRPC.Message message3;
-                    TLRPC.Message message4;
-                    byte b52 = b14;
-                    ph7 ph7Var32 = this.b;
-                    switch (b52) {
-                        case 0:
-                            ph7Var32.g0.d.d = null;
-                            ph7Var32.e.e(false);
-                            ph7Var32.g(false, false);
-                            ph7Var32.s.getSwipeBack().b(true);
-                            break;
-                        case 1:
-                            jh7 jh7Var2 = ph7Var32.e;
-                            vh7 vh7Var2 = ph7Var32.g0;
-                            if (ph7Var32.a(null) != null) {
-                                if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                    r4c r4cVar = jh7Var2.W;
-                                    ug7 a = ph7Var32.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                    yg7 yg7Var4 = vh7Var2.d;
-                                    int i52 = jh7Var2.u;
-                                    yg7Var4.e = i52;
-                                    int i62 = jh7Var2.v;
-                                    yg7Var4.f = i62;
-                                    yg7Var4.d = ow1.b(i52, i62, a);
-                                    vh7Var2.b();
-                                    vh7Var2.a(true);
-                                    break;
-                                } else {
-                                    ph7Var32.f();
-                                    break;
-                                }
-                            }
-                            break;
-                        case 2:
-                            jh7 jh7Var3 = ph7Var32.e;
-                            vh7 vh7Var3 = ph7Var32.g0;
-                            yg7 yg7Var5 = vh7Var3.d;
-                            int i72 = vh7Var3.x;
-                            boolean z52 = vh7Var3.b;
-                            if (yg7Var5.d != null && !z52) {
-                                yg7Var5.d = null;
-                                jh7Var3.e(false);
-                                ph7Var32.g(false, true);
-                                ph7Var32.l(true);
-                                break;
-                            } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i72).q4.X1.f()) {
-                                ug7 a2 = ph7Var32.a(null);
-                                if (a2 != null) {
-                                    if (!jh7Var3.w()) {
-                                        yg7Var5.e = 0;
-                                        int min = Math.min(ep7.s1(i72).q4.X1.f(), ow1.d(a2));
-                                        yg7Var5.f = min;
-                                        yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                        View b62 = ph7Var32.b();
-                                        if (b62 instanceof bf2) {
-                                            jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                        }
-                                        if (!z52) {
-                                            ph7Var32.s.getSwipeBack().e(ph7Var32.M);
-                                        }
-                                        ph7Var32.g(true, true);
-                                        break;
-                                    } else {
-                                        yg7Var5.e = jh7Var3.u;
-                                        yg7Var5.f = jh7Var3.v;
-                                        r4c r4cVar2 = jh7Var3.W;
-                                        yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var32.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                        vh7Var3.b();
-                                        vh7Var3.a(true);
-                                        break;
-                                    }
-                                }
-                            } else {
-                                ph7Var32.f();
-                                break;
-                            }
-                            break;
-                        case 3:
-                            ph7Var32.g0.c(false);
-                            break;
-                        case 4:
-                            ph7Var32.g0.c(false);
-                            break;
-                        case 5:
-                            ph7Var32.g0.a(true);
-                            break;
-                        case 6:
-                            vh7 vh7Var4 = ph7Var32.g0;
-                            if (!vh7Var4.b) {
-                                ju1 ju1Var = (ju1) vh7Var4;
-                                ju1Var.a(true);
-                                zw1 zw1Var = ju1Var.L;
-                                zw1Var.I5 = null;
-                                zw1Var.G5 = null;
-                                zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                zw1Var.J6();
-                                break;
-                            } else {
-                                ju1 ju1Var2 = (ju1) vh7Var4;
-                                ju1Var2.a(true);
-                                zw1 zw1Var2 = ju1Var2.L;
-                                zw1Var2.G5 = null;
-                                zw1Var2.jc(zw1Var2.I5);
-                                break;
-                            }
-                        case 7:
-                            ph7Var32.g0.c(true);
-                            break;
-                        case 8:
-                            ph7Var32.g0.a(true);
-                            break;
-                        case 9:
-                            ju1 ju1Var3 = (ju1) ph7Var32.g0;
-                            ju1Var3.a(true);
-                            zw1 zw1Var3 = ju1Var3.L;
-                            zw1Var3.A5.d(null, zw1Var3.o6);
-                            zw1Var3.J6();
-                            break;
-                        case 10:
-                            ph7Var32.g0.a(true);
-                            break;
-                        case 11:
-                            ju1 ju1Var4 = (ju1) ph7Var32.g0;
-                            ju1Var4.a(true);
-                            zw1 zw1Var4 = ju1Var4.L;
-                            zw1Var4.b6 = null;
-                            ot1 ot1Var = zw1Var4.d0;
-                            if (ot1Var != null) {
-                                ot1Var.P3 = null;
-                                ot1Var.Q3 = false;
-                            }
-                            yg7 yg7Var6 = zw1Var4.A5;
-                            if (yg7Var6 != null) {
-                                i42 = ((e) zw1Var4).currentAccount;
-                                ug7 ug7Var = zw1Var4.I5;
-                                yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                            }
-                            zw1Var4.J6();
-                            break;
-                        case 12:
-                            yg7 yg7Var7 = ph7Var32.g0.d;
-                            if (yg7Var7.o) {
-                                boolean z6 = !yg7Var7.q;
-                                yg7Var7.q = z6;
-                                ph7Var32.K.a(z6, true);
-                                ph7Var32.L.a(yg7Var7.q, true);
-                                if (ph7Var32.r.e.size() > 0 && (message2 = ((ug7) ph7Var32.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                    boolean z7 = yg7Var7.q;
-                                    messageMedia2.force_small_media = z7;
-                                    messageMedia2.force_large_media = !z7;
-                                }
-                                if (ph7Var32.r.f.size() > 0 && (message = ((ug7) ph7Var32.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                    boolean z8 = yg7Var7.q;
-                                    messageMedia.force_small_media = z8;
-                                    messageMedia.force_large_media = !z8;
-                                }
-                                ph7Var32.i();
-                                ph7Var32.b0 = true;
-                                break;
-                            }
-                            break;
-                        default:
-                            yg7 yg7Var8 = ph7Var32.g0.d;
-                            boolean z9 = yg7Var8.r;
-                            yg7Var8.r = !z9;
-                            ph7Var32.I.a(z9, true);
-                            if (ph7Var32.r.e.size() > 0 && (message4 = ((ug7) ph7Var32.r.e.get(0)).k) != null) {
-                                message4.invert_media = yg7Var8.r;
-                            }
-                            if (ph7Var32.r.f.size() > 0 && (message3 = ((ug7) ph7Var32.r.f.get(0)).k) != null) {
-                                message3.invert_media = yg7Var8.r;
-                            }
-                            ph7Var32.i();
-                            ph7Var32.b0 = true;
-                            break;
-                    }
-                }
-            });
-            c8Var9.k(on6.M0(2131752507, null), R.drawable.msg_forward_replace, null);
-            this.s.a(c8Var9, zdf.o(-1, 48));
-            l8 l8Var4 = new l8(context, rh7Var);
-            m7c.i(l8Var4, m7c.K(0.06f, j6c.y8), rh7Var);
-            l8Var4.setTag(R.id.fit_width_tag, 1);
-            final byte b15 = 8;
-            this.s.a(l8Var4, zdf.o(-1, 8));
-            c8 c8Var10 = new c8(1, vh7Var.J, context, false, false);
-            c8Var10.k(on6.M0(2131754203, null), R.drawable.msg_select, null);
-            c8Var10.setOnClickListener(new View.OnClickListener(this) { // from class: dh7
-                public final /* synthetic */ ph7 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    int i42;
-                    TLRPC.Message message;
-                    TLRPC.MessageMedia messageMedia;
-                    TLRPC.Message message2;
-                    TLRPC.MessageMedia messageMedia2;
-                    TLRPC.Message message3;
-                    TLRPC.Message message4;
-                    byte b52 = b15;
-                    ph7 ph7Var32 = this.b;
-                    switch (b52) {
-                        case 0:
-                            ph7Var32.g0.d.d = null;
-                            ph7Var32.e.e(false);
-                            ph7Var32.g(false, false);
-                            ph7Var32.s.getSwipeBack().b(true);
-                            break;
-                        case 1:
-                            jh7 jh7Var2 = ph7Var32.e;
-                            vh7 vh7Var2 = ph7Var32.g0;
-                            if (ph7Var32.a(null) != null) {
-                                if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                    r4c r4cVar = jh7Var2.W;
-                                    ug7 a = ph7Var32.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                    yg7 yg7Var4 = vh7Var2.d;
-                                    int i52 = jh7Var2.u;
-                                    yg7Var4.e = i52;
-                                    int i62 = jh7Var2.v;
-                                    yg7Var4.f = i62;
-                                    yg7Var4.d = ow1.b(i52, i62, a);
-                                    vh7Var2.b();
-                                    vh7Var2.a(true);
-                                    break;
-                                } else {
-                                    ph7Var32.f();
-                                    break;
-                                }
-                            }
-                            break;
-                        case 2:
-                            jh7 jh7Var3 = ph7Var32.e;
-                            vh7 vh7Var3 = ph7Var32.g0;
-                            yg7 yg7Var5 = vh7Var3.d;
-                            int i72 = vh7Var3.x;
-                            boolean z52 = vh7Var3.b;
-                            if (yg7Var5.d != null && !z52) {
-                                yg7Var5.d = null;
-                                jh7Var3.e(false);
-                                ph7Var32.g(false, true);
-                                ph7Var32.l(true);
-                                break;
-                            } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i72).q4.X1.f()) {
-                                ug7 a2 = ph7Var32.a(null);
-                                if (a2 != null) {
-                                    if (!jh7Var3.w()) {
-                                        yg7Var5.e = 0;
-                                        int min = Math.min(ep7.s1(i72).q4.X1.f(), ow1.d(a2));
-                                        yg7Var5.f = min;
-                                        yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                        View b62 = ph7Var32.b();
-                                        if (b62 instanceof bf2) {
-                                            jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                        }
-                                        if (!z52) {
-                                            ph7Var32.s.getSwipeBack().e(ph7Var32.M);
-                                        }
-                                        ph7Var32.g(true, true);
-                                        break;
-                                    } else {
-                                        yg7Var5.e = jh7Var3.u;
-                                        yg7Var5.f = jh7Var3.v;
-                                        r4c r4cVar2 = jh7Var3.W;
-                                        yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var32.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                        vh7Var3.b();
-                                        vh7Var3.a(true);
-                                        break;
-                                    }
-                                }
-                            } else {
-                                ph7Var32.f();
-                                break;
-                            }
-                            break;
-                        case 3:
-                            ph7Var32.g0.c(false);
-                            break;
-                        case 4:
-                            ph7Var32.g0.c(false);
-                            break;
-                        case 5:
-                            ph7Var32.g0.a(true);
-                            break;
-                        case 6:
-                            vh7 vh7Var4 = ph7Var32.g0;
-                            if (!vh7Var4.b) {
-                                ju1 ju1Var = (ju1) vh7Var4;
-                                ju1Var.a(true);
-                                zw1 zw1Var = ju1Var.L;
-                                zw1Var.I5 = null;
-                                zw1Var.G5 = null;
-                                zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                zw1Var.J6();
-                                break;
-                            } else {
-                                ju1 ju1Var2 = (ju1) vh7Var4;
-                                ju1Var2.a(true);
-                                zw1 zw1Var2 = ju1Var2.L;
-                                zw1Var2.G5 = null;
-                                zw1Var2.jc(zw1Var2.I5);
-                                break;
-                            }
-                        case 7:
-                            ph7Var32.g0.c(true);
-                            break;
-                        case 8:
-                            ph7Var32.g0.a(true);
-                            break;
-                        case 9:
-                            ju1 ju1Var3 = (ju1) ph7Var32.g0;
-                            ju1Var3.a(true);
-                            zw1 zw1Var3 = ju1Var3.L;
-                            zw1Var3.A5.d(null, zw1Var3.o6);
-                            zw1Var3.J6();
-                            break;
-                        case 10:
-                            ph7Var32.g0.a(true);
-                            break;
-                        case 11:
-                            ju1 ju1Var4 = (ju1) ph7Var32.g0;
-                            ju1Var4.a(true);
-                            zw1 zw1Var4 = ju1Var4.L;
-                            zw1Var4.b6 = null;
-                            ot1 ot1Var = zw1Var4.d0;
-                            if (ot1Var != null) {
-                                ot1Var.P3 = null;
-                                ot1Var.Q3 = false;
-                            }
-                            yg7 yg7Var6 = zw1Var4.A5;
-                            if (yg7Var6 != null) {
-                                i42 = ((e) zw1Var4).currentAccount;
-                                ug7 ug7Var = zw1Var4.I5;
-                                yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                            }
-                            zw1Var4.J6();
-                            break;
-                        case 12:
-                            yg7 yg7Var7 = ph7Var32.g0.d;
-                            if (yg7Var7.o) {
-                                boolean z6 = !yg7Var7.q;
-                                yg7Var7.q = z6;
-                                ph7Var32.K.a(z6, true);
-                                ph7Var32.L.a(yg7Var7.q, true);
-                                if (ph7Var32.r.e.size() > 0 && (message2 = ((ug7) ph7Var32.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                    boolean z7 = yg7Var7.q;
-                                    messageMedia2.force_small_media = z7;
-                                    messageMedia2.force_large_media = !z7;
-                                }
-                                if (ph7Var32.r.f.size() > 0 && (message = ((ug7) ph7Var32.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                    boolean z8 = yg7Var7.q;
-                                    messageMedia.force_small_media = z8;
-                                    messageMedia.force_large_media = !z8;
-                                }
-                                ph7Var32.i();
-                                ph7Var32.b0 = true;
-                                break;
-                            }
-                            break;
-                        default:
-                            yg7 yg7Var8 = ph7Var32.g0.d;
-                            boolean z9 = yg7Var8.r;
-                            yg7Var8.r = !z9;
-                            ph7Var32.I.a(z9, true);
-                            if (ph7Var32.r.e.size() > 0 && (message4 = ((ug7) ph7Var32.r.e.get(0)).k) != null) {
-                                message4.invert_media = yg7Var8.r;
-                            }
-                            if (ph7Var32.r.f.size() > 0 && (message3 = ((ug7) ph7Var32.r.f.get(0)).k) != null) {
-                                message3.invert_media = yg7Var8.r;
-                            }
-                            ph7Var32.i();
-                            ph7Var32.b0 = true;
-                            break;
-                    }
-                }
-            });
-            this.s.a(c8Var10, zdf.o(-1, 48));
-            c8 c8Var11 = new c8(1, vh7Var.J, context, false, true);
-            c8Var11.k(on6.M0(2131751321, null), R.drawable.msg_delete, null);
-            int i11 = j6c.k7;
-            int i12 = j6c.j7;
-            c8Var11.c(i11, i12);
-            final byte b16 = 9;
-            c8Var11.setOnClickListener(new View.OnClickListener(this) { // from class: dh7
-                public final /* synthetic */ ph7 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    int i42;
-                    TLRPC.Message message;
-                    TLRPC.MessageMedia messageMedia;
-                    TLRPC.Message message2;
-                    TLRPC.MessageMedia messageMedia2;
-                    TLRPC.Message message3;
-                    TLRPC.Message message4;
-                    byte b52 = b16;
-                    ph7 ph7Var32 = this.b;
-                    switch (b52) {
-                        case 0:
-                            ph7Var32.g0.d.d = null;
-                            ph7Var32.e.e(false);
-                            ph7Var32.g(false, false);
-                            ph7Var32.s.getSwipeBack().b(true);
-                            break;
-                        case 1:
-                            jh7 jh7Var2 = ph7Var32.e;
-                            vh7 vh7Var2 = ph7Var32.g0;
-                            if (ph7Var32.a(null) != null) {
-                                if (jh7Var2.v - jh7Var2.u <= ep7.s1(vh7Var2.x).q4.X1.f()) {
-                                    r4c r4cVar = jh7Var2.W;
-                                    ug7 a = ph7Var32.a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                                    yg7 yg7Var4 = vh7Var2.d;
-                                    int i52 = jh7Var2.u;
-                                    yg7Var4.e = i52;
-                                    int i62 = jh7Var2.v;
-                                    yg7Var4.f = i62;
-                                    yg7Var4.d = ow1.b(i52, i62, a);
-                                    vh7Var2.b();
-                                    vh7Var2.a(true);
-                                    break;
-                                } else {
-                                    ph7Var32.f();
-                                    break;
-                                }
-                            }
-                            break;
-                        case 2:
-                            jh7 jh7Var3 = ph7Var32.e;
-                            vh7 vh7Var3 = ph7Var32.g0;
-                            yg7 yg7Var5 = vh7Var3.d;
-                            int i72 = vh7Var3.x;
-                            boolean z52 = vh7Var3.b;
-                            if (yg7Var5.d != null && !z52) {
-                                yg7Var5.d = null;
-                                jh7Var3.e(false);
-                                ph7Var32.g(false, true);
-                                ph7Var32.l(true);
-                                break;
-                            } else if (jh7Var3.v - jh7Var3.u <= ep7.s1(i72).q4.X1.f()) {
-                                ug7 a2 = ph7Var32.a(null);
-                                if (a2 != null) {
-                                    if (!jh7Var3.w()) {
-                                        yg7Var5.e = 0;
-                                        int min = Math.min(ep7.s1(i72).q4.X1.f(), ow1.d(a2));
-                                        yg7Var5.f = min;
-                                        yg7Var5.d = ow1.b(yg7Var5.e, min, a2);
-                                        View b62 = ph7Var32.b();
-                                        if (b62 instanceof bf2) {
-                                            jh7Var3.Z((bf2) b62, yg7Var5.e, yg7Var5.f);
-                                        }
-                                        if (!z52) {
-                                            ph7Var32.s.getSwipeBack().e(ph7Var32.M);
-                                        }
-                                        ph7Var32.g(true, true);
-                                        break;
-                                    } else {
-                                        yg7Var5.e = jh7Var3.u;
-                                        yg7Var5.f = jh7Var3.v;
-                                        r4c r4cVar2 = jh7Var3.W;
-                                        yg7Var5.d = ow1.b(yg7Var5.e, yg7Var5.f, ph7Var32.a(r4cVar2 != null ? ((bf2) r4cVar2).getMessageObject() : null));
-                                        vh7Var3.b();
-                                        vh7Var3.a(true);
-                                        break;
-                                    }
-                                }
-                            } else {
-                                ph7Var32.f();
-                                break;
-                            }
-                            break;
-                        case 3:
-                            ph7Var32.g0.c(false);
-                            break;
-                        case 4:
-                            ph7Var32.g0.c(false);
-                            break;
-                        case 5:
-                            ph7Var32.g0.a(true);
-                            break;
-                        case 6:
-                            vh7 vh7Var4 = ph7Var32.g0;
-                            if (!vh7Var4.b) {
-                                ju1 ju1Var = (ju1) vh7Var4;
-                                ju1Var.a(true);
-                                zw1 zw1Var = ju1Var.L;
-                                zw1Var.I5 = null;
-                                zw1Var.G5 = null;
-                                zw1Var.A5.f(null, null, zw1Var.o6, null);
-                                zw1Var.J6();
-                                break;
-                            } else {
-                                ju1 ju1Var2 = (ju1) vh7Var4;
-                                ju1Var2.a(true);
-                                zw1 zw1Var2 = ju1Var2.L;
-                                zw1Var2.G5 = null;
-                                zw1Var2.jc(zw1Var2.I5);
-                                break;
-                            }
-                        case 7:
-                            ph7Var32.g0.c(true);
-                            break;
-                        case 8:
-                            ph7Var32.g0.a(true);
-                            break;
-                        case 9:
-                            ju1 ju1Var3 = (ju1) ph7Var32.g0;
-                            ju1Var3.a(true);
-                            zw1 zw1Var3 = ju1Var3.L;
-                            zw1Var3.A5.d(null, zw1Var3.o6);
-                            zw1Var3.J6();
-                            break;
-                        case 10:
-                            ph7Var32.g0.a(true);
-                            break;
-                        case 11:
-                            ju1 ju1Var4 = (ju1) ph7Var32.g0;
-                            ju1Var4.a(true);
-                            zw1 zw1Var4 = ju1Var4.L;
-                            zw1Var4.b6 = null;
-                            ot1 ot1Var = zw1Var4.d0;
-                            if (ot1Var != null) {
-                                ot1Var.P3 = null;
-                                ot1Var.Q3 = false;
-                            }
-                            yg7 yg7Var6 = zw1Var4.A5;
-                            if (yg7Var6 != null) {
-                                i42 = ((e) zw1Var4).currentAccount;
-                                ug7 ug7Var = zw1Var4.I5;
-                                yg7Var6.e(i42, null, null, ug7Var == zw1Var4.p4 ? null : ug7Var, zw1Var4.G5, zw1Var4.K5);
-                            }
-                            zw1Var4.J6();
-                            break;
-                        case 12:
-                            yg7 yg7Var7 = ph7Var32.g0.d;
-                            if (yg7Var7.o) {
-                                boolean z6 = !yg7Var7.q;
-                                yg7Var7.q = z6;
-                                ph7Var32.K.a(z6, true);
-                                ph7Var32.L.a(yg7Var7.q, true);
-                                if (ph7Var32.r.e.size() > 0 && (message2 = ((ug7) ph7Var32.r.e.get(0)).k) != null && (messageMedia2 = message2.media) != null) {
-                                    boolean z7 = yg7Var7.q;
-                                    messageMedia2.force_small_media = z7;
-                                    messageMedia2.force_large_media = !z7;
-                                }
-                                if (ph7Var32.r.f.size() > 0 && (message = ((ug7) ph7Var32.r.f.get(0)).k) != null && (messageMedia = message.media) != null) {
-                                    boolean z8 = yg7Var7.q;
-                                    messageMedia.force_small_media = z8;
-                                    messageMedia.force_large_media = !z8;
-                                }
-                                ph7Var32.i();
-                                ph7Var32.b0 = true;
-                                break;
-                            }
-                            break;
-                        default:
-                            yg7 yg7Var8 = ph7Var32.g0.d;
-                            boolean z9 = yg7Var8.r;
-                            yg7Var8.r = !z9;
-                            ph7Var32.I.a(z9, true);
-                            if (ph7Var32.r.e.size() > 0 && (message4 = ((ug7) ph7Var32.r.e.get(0)).k) != null) {
-                                message4.invert_media = yg7Var8.r;
-                            }
-                            if (ph7Var32.r.f.size() > 0 && (message3 = ((ug7) ph7Var32.r.f.get(0)).k) != null) {
-                                message3.invert_media = yg7Var8.r;
-                            }
-                            ph7Var32.i();
-                            ph7Var32.b0 = true;
-                            break;
-                    }
-                }
-            });
-            c8Var11.i(0.12f, i12);
-            this.s.a(c8Var11, zdf.o(-1, 48));
-            uh7 uh7Var8 = uh7Var;
-            uh7Var8.a(yg7Var.k, false);
-            uh7 uh7Var9 = uh7Var2;
-            ph7 ph7Var4 = this;
-            uh7Var8.setOnClickListener(new hh7(this, z, context, uh7Var9, uh7Var8, (byte) 0));
-            ph7Var = ph7Var4;
-            if (uh7Var9 != null) {
-                uh7Var9.setOnClickListener(new i65(ph7Var4, uh7Var9, uh7Var8, (byte) 8));
-                ph7Var = ph7Var4;
-            }
+            throw th;
         }
-        context2 = context;
-        ph7Var2 = ph7Var;
-        viewOutlineProvider = null;
-        i2 = ph7Var2.a;
-        if (i2 == 1) {
-        }
-        m = ph7Var2.e.m(context2);
-        ph7Var2.d = m;
-        m.setElevation(cm.M(8.0f));
-        m.setOutlineProvider(viewOutlineProvider);
-        if (m.getParent() instanceof ViewGroup) {
-        }
-        ph7Var2.addView(m, zdf.d(-1, -1.0f, 51, 0.0f, a.getCurrentActionBarHeight() / cm.p, 0.0f, 0.0f));
-        ph7Var2.e.Q(ph7Var2.f);
     }
 
-    public final ug7 a(ug7 ug7Var) {
-        pg7 pg7Var;
-        yg7 yg7Var = this.g0.d;
-        wg7 wg7Var = yg7Var.a;
-        if (wg7Var == null) {
-            return null;
-        }
-        LongSparseArray longSparseArray = wg7Var.d;
-        if (longSparseArray == null || longSparseArray.size() <= 0 || (pg7Var = (pg7) yg7Var.a.d.valueAt(0)) == null) {
-            return (ug7) yg7Var.a.e.get(0);
-        }
-        if (pg7Var.i) {
-            if (ug7Var != null) {
-                return ug7Var;
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0040, code lost:
+    
+        if (r6 == null) goto L22;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private final void i() {
+        en7 en7Var = (en7) this.b;
+        long j = this.c;
+        Integer[] numArr = (Integer[]) this.d;
+        CountDownLatch countDownLatch = (CountDownLatch) this.e;
+        en7Var.getClass();
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                sQLiteCursor = en7Var.b.queryFinalized("SELECT pts FROM dialogs WHERE did = " + (-j), new Object[0]);
+                if (sQLiteCursor.next()) {
+                    numArr[0] = Integer.valueOf(sQLiteCursor.intValue(0));
+                }
+            } catch (Exception e) {
+                en7Var.p(e, true);
             }
-            ow1 ow1Var = yg7Var.d;
-            if (ow1Var != null) {
-                return ow1Var.a;
+            sQLiteCursor.dispose();
+            try {
+                countDownLatch.countDown();
+            } catch (Exception e2) {
+                en7Var.p(e2, true);
             }
+        } catch (Throwable th) {
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+            throw th;
         }
-        return pg7Var.h;
+    }
+
+    private final void j() {
+        en7 en7Var = (en7) this.b;
+        TLRPC.Chat[] chatArr = (TLRPC.Chat[]) this.d;
+        CountDownLatch countDownLatch = (CountDownLatch) this.e;
+        chatArr[0] = en7Var.P(this.c);
+        countDownLatch.countDown();
+    }
+
+    private final void k() {
+        en7 en7Var = (en7) this.b;
+        long j = this.c;
+        ArrayList arrayList = (ArrayList) this.d;
+        CountDownLatch countDownLatch = (CountDownLatch) this.e;
+        try {
+            try {
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                en7Var.V(String.valueOf(j), arrayList3, arrayList2);
+                if (!arrayList3.isEmpty() && !arrayList2.isEmpty()) {
+                    ArrayList arrayList4 = new ArrayList();
+                    en7Var.m0(arrayList2, arrayList4, false);
+                    if (!arrayList4.isEmpty()) {
+                        arrayList.add((TLObject) arrayList3.get(0));
+                        arrayList.add((TLObject) arrayList4.get(0));
+                    }
+                }
+            } catch (Exception e) {
+                en7Var.p(e, true);
+            }
+        } finally {
+            countDownLatch.countDown();
+        }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final View b() {
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0370  */
+    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x0377  */
+    /* JADX WARN: Type inference failed for: r6v22 */
+    /* JADX WARN: Type inference failed for: r6v23, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r6v34 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    private final void l() {
+        SQLitePreparedStatement sQLitePreparedStatement;
+        kp6 kp6Var;
         int i;
-        View childAt;
-        ug7 a = a(null);
-        if (a != null) {
-            while (true) {
-                ev evVar = this.f;
-                if (i >= evVar.getChildCount()) {
-                    break;
-                }
-                childAt = evVar.getChildAt(i);
-                tv5 tv5Var = (tv5) childAt;
-                i = (tv5Var.getMessageObject() == null || !(tv5Var.getMessageObject() == a || tv5Var.getMessageObject().f1() == a.f1())) ? i + 1 : 0;
-            }
-            return childAt;
-        }
-        return null;
-    }
-
-    public final pg7 c(ug7 ug7Var) {
-        if (ug7Var.d1() == 0) {
-            return null;
-        }
-        pg7 pg7Var = (pg7) this.r.d.get(ug7Var.d1());
-        if (pg7Var == null || (pg7Var.d.size() > 1 && pg7Var.d(ug7Var) != null)) {
-            return pg7Var;
-        }
-        return null;
-    }
-
-    public final boolean d(bf2 bf2Var) {
-        ug7 a;
-        if (bf2Var == null || bf2Var.getMessageObject() == null || (a = a(null)) == null) {
-            return false;
-        }
-        return bf2Var.getMessageObject() == a || bf2Var.getMessageObject().f1() == a.f1();
-    }
-
-    public final void e(float f, int i) {
-        boolean z = this.g0.w;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.s;
-        bb1 bb1Var = this.b;
-        ch7 ch7Var = this.c;
-        if (z) {
-            ch7Var.setTranslationY(0.0f);
-            bb1Var.invalidateOutline();
-            bb1Var.setTranslationY(0.0f);
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY(0.0f);
-        } else {
-            ch7Var.setTranslationY(i);
-            bb1Var.invalidateOutline();
-            bb1Var.setTranslationY(f);
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationY((f + bb1Var.getMeasuredHeight()) - cm.M(2.0f));
-        }
-        float x = bb1Var.getX();
-        v4c v4cVar = this.d;
-        v4cVar.setTranslationX(x);
-        v4cVar.setTranslationY(bb1Var.getY());
-    }
-
-    public final void f() {
-        vh7 vh7Var = this.g0;
-        new d51(vh7Var, vh7Var.J).I(R.raw.error, on6.M0(2131746043, null), on6.M0(2131746042, null)).j();
-    }
-
-    public final void g(boolean z, boolean z2) {
-        if (this.g0.b) {
-            z = false;
-        }
-        if (z2 && this.S == z) {
-            return;
-        }
-        this.S = z;
-        AnimatorSet animatorSet = this.T;
-        if (animatorSet != null) {
-            animatorSet.cancel();
-            this.T = null;
-        }
-        c8 c8Var = this.H;
-        c8 c8Var2 = this.y;
-        ih7 ih7Var = this.x;
-        ih7 ih7Var2 = this.w;
-        if (!z2) {
-            if (ih7Var2 != null) {
-                ih7Var2.setAlpha(!z ? 1.0f : 0.0f);
-                ih7Var2.setVisibility(!z ? 0 : 4);
-            }
-            if (ih7Var != null) {
-                ih7Var.setAlpha(z ? 1.0f : 0.0f);
-                ih7Var.setVisibility(z ? 0 : 4);
-            }
-            if (c8Var2 != null) {
-                c8Var2.setAlpha(!z ? 1.0f : 0.0f);
-                c8Var2.setVisibility(!z ? 0 : 4);
-            }
-            if (c8Var != null) {
-                c8Var.setAlpha(z ? 1.0f : 0.0f);
-                c8Var.setVisibility(z ? 0 : 4);
-                return;
-            }
-            return;
-        }
-        this.T = new AnimatorSet();
-        ArrayList arrayList = new ArrayList();
-        Property property = View.ALPHA;
-        if (ih7Var2 != null) {
-            ih7Var2.setVisibility(0);
-            arrayList.add(ObjectAnimator.ofFloat(ih7Var2, (Property<ih7, Float>) property, !z ? 1.0f : 0.0f));
-        }
-        if (ih7Var != null) {
-            ih7Var.setVisibility(0);
-            arrayList.add(ObjectAnimator.ofFloat(ih7Var, (Property<ih7, Float>) property, z ? 1.0f : 0.0f));
-        }
-        if (c8Var2 != null) {
-            c8Var2.setVisibility(0);
-            arrayList.add(ObjectAnimator.ofFloat(c8Var2, (Property<c8, Float>) property, !z ? 1.0f : 0.0f));
-        }
-        if (c8Var != null) {
-            c8Var.setVisibility(0);
-            arrayList.add(ObjectAnimator.ofFloat(c8Var, (Property<c8, Float>) property, z ? 1.0f : 0.0f));
-        }
-        this.T.playTogether(arrayList);
-        this.T.setDuration(360L);
-        this.T.setInterpolator(i83.h);
-        this.T.addListener(new ro4((byte) 13, this, z));
-        this.T.start();
-    }
-
-    public final void h(bf2 bf2Var) {
-        URLSpan uRLSpan;
-        TLRPC.WebPage webPage;
-        if (this.a == 2) {
-            yg7 yg7Var = this.g0.d;
-            if (!yg7Var.n && (uRLSpan = yg7Var.w) != null && (webPage = yg7Var.v) != null && !(webPage instanceof TLRPC.TL_webPagePending)) {
-                bf2Var.x3(uRLSpan);
-                return;
-            }
-        }
-        bf2Var.x3(null);
-    }
-
-    public final void i() {
-        int i;
-        vh7 vh7Var = this.g0;
-        yg7 yg7Var = vh7Var.d;
-        lh7 lh7Var = this.h;
-        if (lh7Var.k()) {
-            this.c0 = true;
-            return;
-        }
-        for (int i2 = 0; i2 < this.r.f.size(); i2++) {
-            ug7 ug7Var = (ug7) this.r.f.get(i2);
-            ug7Var.M1 = true;
-            ug7Var.h2 = vh7Var.a;
-            boolean z = yg7Var.k;
-            TLRPC.Message message = ug7Var.k;
-            if (z) {
-                i = message.flags & (-5);
-                message.flags = i;
-                ug7Var.g2 = true;
-            } else {
-                i = message.flags | 4;
-                message.flags = i;
-                ug7Var.g2 = false;
-            }
-            if (this.a == 2) {
-                TLRPC.WebPage webPage = yg7Var.v;
-                if (webPage != null) {
-                    TLRPC.MessageMedia messageMedia = message.media;
-                    if (messageMedia == null || messageMedia.webpage != webPage) {
-                        message.flags = i | 512;
-                        message.media = new TLRPC.TL_messageMediaWebPage();
-                        TLRPC.MessageMedia messageMedia2 = ug7Var.k.media;
-                        messageMedia2.webpage = yg7Var.v;
-                        boolean z2 = yg7Var.q;
-                        messageMedia2.force_large_media = !z2;
-                        messageMedia2.force_small_media = z2;
-                        messageMedia2.manual = true;
-                        ug7Var.y = null;
-                        ug7Var.o0();
-                        ug7Var.p0 = null;
-                        ug7Var.q0 = null;
-                        ug7Var.n0 = null;
-                        ug7Var.o0 = null;
-                        ug7Var.r0(true);
-                        ug7Var.K(true);
+        int i2;
+        SQLitePreparedStatement sQLitePreparedStatement2;
+        int i3;
+        int i4;
+        ArrayList arrayList;
+        int i5;
+        int i6;
+        ?? r6;
+        SQLiteCursor queryFinalized;
+        SQLitePreparedStatement sQLitePreparedStatement3;
+        SQLiteCursor sQLiteCursor;
+        SQLitePreparedStatement sQLitePreparedStatement4;
+        int i7;
+        SQLiteCursor sQLiteCursor2;
+        en7 en7Var = (en7) this.b;
+        long j = this.c;
+        TLRPC.Poll poll = (TLRPC.Poll) this.d;
+        TLRPC.PollResults pollResults = (TLRPC.PollResults) this.e;
+        boolean z = true;
+        SQLiteCursor sQLiteCursor3 = null;
+        try {
+            try {
+                SQLiteDatabase sQLiteDatabase = en7Var.b;
+                Locale locale = Locale.US;
+                SQLiteCursor queryFinalized2 = sQLiteDatabase.queryFinalized("SELECT uid, mid FROM polls_v2 WHERE id = " + j, new Object[0]);
+                kp6 kp6Var2 = null;
+                while (queryFinalized2.next()) {
+                    try {
+                        try {
+                            try {
+                                long longValue = queryFinalized2.longValue(0);
+                                if (kp6Var2 == null) {
+                                    kp6Var2 = new kp6();
+                                }
+                                ArrayList arrayList2 = (ArrayList) kp6Var2.f(longValue);
+                                if (arrayList2 == null) {
+                                    arrayList2 = new ArrayList();
+                                    kp6Var2.k(longValue, arrayList2);
+                                }
+                                arrayList2.add(Integer.valueOf(queryFinalized2.intValue(1)));
+                            } catch (Exception e) {
+                                e = e;
+                                sQLiteCursor3 = queryFinalized2;
+                                en7Var.p(e, z);
+                                if (sQLiteCursor3 != null) {
+                                    sQLiteCursor3.dispose();
+                                    return;
+                                }
+                                return;
+                            }
+                        } catch (Throwable th) {
+                            th = th;
+                            sQLiteCursor3 = queryFinalized2;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        sQLiteCursor3 = queryFinalized2;
                     }
-                } else {
-                    message.flags = i & (-513);
-                    message.media = null;
                 }
-            }
-            if (yg7Var.l) {
-                ug7Var.z = null;
-            } else {
-                ug7Var.k0();
-            }
-            if (ug7Var.X3()) {
-                xg7 xg7Var = (xg7) ug7Var.k.media;
-                xg7Var.results.total_voters = yg7Var.l ? 0 : xg7Var.a;
-            }
-        }
-        for (int i3 = 0; i3 < this.r.h.size(); i3++) {
-            ((TLRPC.PollAnswerVoters) this.r.h.get(i3)).chosen = !yg7Var.k;
-        }
-        for (int i4 = 0; i4 < this.r.d.size(); i4++) {
-            lh7Var.U((pg7) this.r.d.valueAt(i4));
-        }
-        this.n.m(0, this.r.f.size());
-    }
-
-    public final void j() {
-        final int i = this.V;
-        final float f = this.W;
-        vh7 vh7Var = this.g0;
-        boolean z = vh7Var.w;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.s;
-        ev evVar = this.f;
-        if (z) {
-            this.W = 0.0f;
-            this.V = 0;
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationX(cm.M(8.0f) + evVar.getMeasuredWidth());
-        } else {
-            int measuredHeight = evVar.getMeasuredHeight();
-            int i2 = 0;
-            for (int i3 = 0; i3 < evVar.getChildCount(); i3++) {
-                View childAt = evVar.getChildAt(i3);
-                if (RecyclerView.U(childAt) != -1) {
-                    measuredHeight = Math.min(measuredHeight, childAt.getTop());
-                    i2++;
-                }
-            }
-            wg7 wg7Var = this.r;
-            if (wg7Var == null || i2 == 0 || i2 > wg7Var.f.size()) {
-                this.V = 0;
-            } else {
-                int d = y40.d(4.0f, measuredHeight, 0);
-                this.V = d;
-                this.V = Math.min(((evVar.getMeasuredHeight() - this.V) + d) - ((int) ((((cm.q.y - (Build.VERSION.SDK_INT >= 35 ? cm.n : 0)) * 0.8f) - this.d0) - cm.M(8.0f))), this.V);
-            }
-            float x = fr1.x(getMeasuredHeight() - cm.M(16.0f), (this.b.getMeasuredHeight() - this.V) + (this.d0 - cm.M(8.0f)), 2.0f, cm.M(8.0f)) - this.V;
-            this.W = x;
-            if (x > cm.M(8.0f)) {
-                this.W = cm.M(8.0f);
-            }
-            actionBarPopupWindow$ActionBarPopupWindowLayout.setTranslationX(getMeasuredWidth() - actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredWidth());
-        }
-        if (this.O) {
-            float f2 = this.W;
-            int i4 = this.V;
-            this.a0 = i4;
-            e(f2, i4);
-            return;
-        }
-        if (this.V == i && this.W == f) {
-            return;
-        }
-        ValueAnimator valueAnimator = vh7Var.h;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        vh7Var.h = ofFloat;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: eh7
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                float f3 = 1.0f - floatValue;
-                ph7 ph7Var = ph7.this;
-                int i5 = (int) ((ph7Var.V * floatValue) + (i * f3));
-                ph7Var.a0 = i5;
-                ph7Var.e((ph7Var.W * floatValue) + (f * f3), i5);
-            }
-        });
-        vh7Var.h.setDuration(250L);
-        vh7Var.h.setInterpolator(fe2.V);
-        vh7Var.h.addListener(new g15((Object) this, (byte) 25));
-        cm.g3(vh7Var.H, 50L);
-        this.a0 = i;
-        e(f, i);
-    }
-
-    public final void k() {
-        ug7 ug7Var;
-        vh7 vh7Var = this.g0;
-        yg7 yg7Var = vh7Var.d;
-        if (this.a == 0) {
-            jh7 jh7Var = this.e;
-            if (jh7Var.v - jh7Var.u <= ep7.s1(vh7Var.x).q4.X1.f()) {
-                r4c r4cVar = jh7Var.W;
-                ug7 a = a(r4cVar != null ? ((bf2) r4cVar).getMessageObject() : null);
-                if (yg7Var.d != null && jh7Var.w()) {
-                    yg7Var.e = jh7Var.u;
-                    yg7Var.f = jh7Var.v;
-                    if (a != null) {
-                        ow1 ow1Var = yg7Var.d;
-                        if (ow1Var.m || (ug7Var = ow1Var.a) == null || ug7Var.f1() != a.f1()) {
-                            yg7Var.d = ow1.b(yg7Var.e, yg7Var.f, a);
-                            vh7Var.b();
+                queryFinalized2.dispose();
+                if (kp6Var2 != null) {
+                    en7Var.b.beginTransaction();
+                    SQLitePreparedStatement executeFast = en7Var.b.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
+                    SQLitePreparedStatement executeFast2 = en7Var.b.executeFast("UPDATE messages_topics SET data = ? WHERE mid = ? AND uid = ?");
+                    int m = kp6Var2.m();
+                    for (int i8 = 0; i8 < m; i8++) {
+                        long j2 = kp6Var2.j(i8);
+                        ArrayList arrayList3 = (ArrayList) kp6Var2.n(i8);
+                        int size = arrayList3.size();
+                        int i9 = 0;
+                        while (i9 < size) {
+                            Integer num = (Integer) arrayList3.get(i9);
+                            SQLitePreparedStatement sQLitePreparedStatement5 = executeFast;
+                            int i10 = size;
+                            int i11 = 0;
+                            boolean z2 = false;
+                            while (i11 < 2) {
+                                SQLiteDatabase sQLiteDatabase2 = en7Var.b;
+                                int i12 = i9;
+                                if (i11 == 1) {
+                                    Locale locale2 = Locale.US;
+                                    try {
+                                        StringBuilder sb = new StringBuilder();
+                                        i6 = i11;
+                                        sb.append("SELECT data FROM messages_topics WHERE mid = ");
+                                        sb.append(num);
+                                        sb.append(" AND uid = ");
+                                        sb.append(j2);
+                                        sQLiteCursor2 = sQLiteCursor3;
+                                        try {
+                                            queryFinalized = sQLiteDatabase2.queryFinalized(sb.toString(), new Object[0]);
+                                            sQLitePreparedStatement3 = executeFast2;
+                                            r6 = 0;
+                                        } catch (Exception e3) {
+                                            e = e3;
+                                            sQLiteCursor3 = sQLiteCursor2;
+                                            z = true;
+                                            en7Var.p(e, z);
+                                            if (sQLiteCursor3 != null) {
+                                            }
+                                        } catch (Throwable th2) {
+                                            th = th2;
+                                            sQLiteCursor3 = sQLiteCursor2;
+                                            if (sQLiteCursor3 != null) {
+                                            }
+                                            throw th;
+                                        }
+                                    } catch (Exception e4) {
+                                        e = e4;
+                                        sQLiteCursor2 = sQLiteCursor3;
+                                    } catch (Throwable th3) {
+                                        th = th3;
+                                        sQLiteCursor2 = sQLiteCursor3;
+                                    }
+                                } else {
+                                    i6 = i11;
+                                    Locale locale3 = Locale.US;
+                                    r6 = 0;
+                                    queryFinalized = sQLiteDatabase2.queryFinalized("SELECT data FROM messages_v2 WHERE mid = " + num + " AND uid = " + j2, new Object[0]);
+                                    sQLitePreparedStatement3 = sQLitePreparedStatement5;
+                                }
+                                if (queryFinalized.next()) {
+                                    NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(r6);
+                                    if (byteBufferValue != 0) {
+                                        sQLiteCursor = queryFinalized;
+                                        TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(r6), r6);
+                                        sQLitePreparedStatement4 = executeFast2;
+                                        i7 = m;
+                                        TLdeserialize.readAttachPath(byteBufferValue, en7Var.getUserConfig().n);
+                                        byteBufferValue.reuse();
+                                        TLRPC.MessageMedia messageMedia = TLdeserialize.media;
+                                        if (messageMedia instanceof TLRPC.TL_messageMediaPoll) {
+                                            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) messageMedia;
+                                            if (poll != null) {
+                                                tL_messageMediaPoll.poll = poll;
+                                            }
+                                            if (pollResults != null) {
+                                                fc7.p6(tL_messageMediaPoll, pollResults);
+                                            }
+                                            fc7.C5(TLdeserialize);
+                                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(TLdeserialize.getObjectSize());
+                                            TLdeserialize.serializeToStream(nativeByteBuffer);
+                                            sQLitePreparedStatement3.requery();
+                                            sQLitePreparedStatement3.bindByteBuffer(1, nativeByteBuffer);
+                                            sQLitePreparedStatement3.bindInteger(2, num.intValue());
+                                            sQLitePreparedStatement3.bindLong(3, j2);
+                                            sQLitePreparedStatement3.step();
+                                            nativeByteBuffer.reuse();
+                                        }
+                                    } else {
+                                        sQLiteCursor = queryFinalized;
+                                        sQLitePreparedStatement4 = executeFast2;
+                                        i7 = m;
+                                    }
+                                    z2 = true;
+                                } else {
+                                    sQLiteCursor = queryFinalized;
+                                    sQLitePreparedStatement4 = executeFast2;
+                                    i7 = m;
+                                }
+                                sQLiteCursor.dispose();
+                                i11 = i6 + 1;
+                                i9 = i12;
+                                sQLiteCursor3 = sQLiteCursor;
+                                executeFast2 = sQLitePreparedStatement4;
+                                m = i7;
+                            }
+                            int i13 = i9;
+                            SQLiteCursor sQLiteCursor4 = sQLiteCursor3;
+                            SQLitePreparedStatement sQLitePreparedStatement6 = executeFast2;
+                            int i14 = m;
+                            if (!z2) {
+                                SQLiteDatabase sQLiteDatabase3 = en7Var.b;
+                                Locale locale4 = Locale.US;
+                                sQLiteDatabase3.executeFast("DELETE FROM polls_v2 WHERE mid = " + num + " AND uid = " + j2).stepThis().dispose();
+                            }
+                            i9 = i13 + 1;
+                            executeFast = sQLitePreparedStatement5;
+                            size = i10;
+                            sQLiteCursor3 = sQLiteCursor4;
+                            executeFast2 = sQLitePreparedStatement6;
+                            m = i14;
                         }
                     }
+                    SQLitePreparedStatement sQLitePreparedStatement7 = executeFast2;
+                    executeFast.dispose();
+                    sQLitePreparedStatement7.dispose();
+                    SQLitePreparedStatement executeFast3 = en7Var.b.executeFast("UPDATE media_v4 SET data = ? WHERE mid = ? AND uid = ?");
+                    SQLitePreparedStatement executeFast4 = en7Var.b.executeFast("UPDATE media_topics SET data = ? WHERE mid = ? AND uid = ? AND topic_id = ?");
+                    int m2 = kp6Var2.m();
+                    SQLiteCursor sQLiteCursor5 = sQLiteCursor3;
+                    int i15 = 0;
+                    while (i15 < m2) {
+                        try {
+                            long j3 = kp6Var2.j(i15);
+                            ArrayList arrayList4 = (ArrayList) kp6Var2.n(i15);
+                            int size2 = arrayList4.size();
+                            SQLiteCursor sQLiteCursor6 = sQLiteCursor5;
+                            int i16 = 0;
+                            while (i16 < size2) {
+                                try {
+                                    Integer num2 = (Integer) arrayList4.get(i16);
+                                    SQLitePreparedStatement sQLitePreparedStatement8 = executeFast3;
+                                    SQLiteCursor sQLiteCursor7 = sQLiteCursor6;
+                                    int i17 = 0;
+                                    while (i17 < 1) {
+                                        boolean z3 = i17 == 1;
+                                        try {
+                                            SQLiteDatabase sQLiteDatabase4 = en7Var.b;
+                                            if (z3) {
+                                                Locale locale5 = Locale.US;
+                                                sQLitePreparedStatement = executeFast4;
+                                                StringBuilder sb2 = new StringBuilder();
+                                                kp6Var = kp6Var2;
+                                                sb2.append("SELECT data, topic_id FROM media_topics WHERE mid = ");
+                                                sb2.append(num2);
+                                                sb2.append(" AND uid = ");
+                                                sb2.append(j3);
+                                                i = m2;
+                                                queryFinalized2 = sQLiteDatabase4.queryFinalized(sb2.toString(), new Object[0]);
+                                                sQLitePreparedStatement2 = sQLitePreparedStatement;
+                                                i2 = 0;
+                                            } else {
+                                                sQLitePreparedStatement = executeFast4;
+                                                kp6Var = kp6Var2;
+                                                i = m2;
+                                                Locale locale6 = Locale.US;
+                                                i2 = 0;
+                                                queryFinalized2 = sQLiteDatabase4.queryFinalized("SELECT data FROM media_v4 WHERE mid = " + num2 + " AND uid = " + j3, new Object[0]);
+                                                sQLitePreparedStatement2 = sQLitePreparedStatement8;
+                                            }
+                                            try {
+                                                if (queryFinalized2.next()) {
+                                                    NativeByteBuffer byteBufferValue2 = queryFinalized2.byteBufferValue(i2);
+                                                    i3 = i15;
+                                                    long longValue2 = z3 ? queryFinalized2.longValue(1) : 0L;
+                                                    if (byteBufferValue2 != null) {
+                                                        sQLiteCursor7 = queryFinalized2;
+                                                        i4 = i16;
+                                                        TLRPC.Message TLdeserialize2 = TLRPC.Message.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
+                                                        arrayList = arrayList4;
+                                                        i5 = size2;
+                                                        TLdeserialize2.readAttachPath(byteBufferValue2, en7Var.getUserConfig().n);
+                                                        byteBufferValue2.reuse();
+                                                        TLRPC.MessageMedia messageMedia2 = TLdeserialize2.media;
+                                                        if (messageMedia2 instanceof TLRPC.TL_messageMediaPoll) {
+                                                            TLRPC.TL_messageMediaPoll tL_messageMediaPoll2 = (TLRPC.TL_messageMediaPoll) messageMedia2;
+                                                            if (poll != null) {
+                                                                tL_messageMediaPoll2.poll = poll;
+                                                            }
+                                                            if (pollResults != null) {
+                                                                fc7.p6(tL_messageMediaPoll2, pollResults);
+                                                            }
+                                                            fc7.C5(TLdeserialize2);
+                                                            NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(TLdeserialize2.getObjectSize());
+                                                            TLdeserialize2.serializeToStream(nativeByteBuffer2);
+                                                            sQLitePreparedStatement2.requery();
+                                                            sQLitePreparedStatement2.bindByteBuffer(1, nativeByteBuffer2);
+                                                            sQLitePreparedStatement2.bindInteger(2, num2.intValue());
+                                                            sQLitePreparedStatement2.bindLong(3, j3);
+                                                            if (z3) {
+                                                                sQLitePreparedStatement2.bindLong(4, longValue2);
+                                                            }
+                                                            sQLitePreparedStatement2.step();
+                                                            nativeByteBuffer2.reuse();
+                                                        }
+                                                        sQLiteCursor7.dispose();
+                                                        i17++;
+                                                        i16 = i4;
+                                                        executeFast4 = sQLitePreparedStatement;
+                                                        kp6Var2 = kp6Var;
+                                                        m2 = i;
+                                                        arrayList4 = arrayList;
+                                                        i15 = i3;
+                                                        size2 = i5;
+                                                    } else {
+                                                        sQLiteCursor7 = queryFinalized2;
+                                                    }
+                                                } else {
+                                                    sQLiteCursor7 = queryFinalized2;
+                                                    i3 = i15;
+                                                }
+                                                i4 = i16;
+                                                arrayList = arrayList4;
+                                                i5 = size2;
+                                                sQLiteCursor7.dispose();
+                                                i17++;
+                                                i16 = i4;
+                                                executeFast4 = sQLitePreparedStatement;
+                                                kp6Var2 = kp6Var;
+                                                m2 = i;
+                                                arrayList4 = arrayList;
+                                                i15 = i3;
+                                                size2 = i5;
+                                            } catch (Exception e5) {
+                                                e = e5;
+                                                sQLiteCursor7 = queryFinalized2;
+                                                sQLiteCursor3 = sQLiteCursor7;
+                                                z = true;
+                                                en7Var.p(e, z);
+                                                if (sQLiteCursor3 != null) {
+                                                }
+                                            } catch (Throwable th4) {
+                                                th = th4;
+                                                sQLiteCursor7 = queryFinalized2;
+                                                sQLiteCursor3 = sQLiteCursor7;
+                                                if (sQLiteCursor3 != null) {
+                                                    sQLiteCursor3.dispose();
+                                                }
+                                                throw th;
+                                            }
+                                        } catch (Exception e6) {
+                                            e = e6;
+                                        } catch (Throwable th5) {
+                                            th = th5;
+                                        }
+                                    }
+                                    i16++;
+                                    sQLiteCursor6 = sQLiteCursor7;
+                                    executeFast3 = sQLitePreparedStatement8;
+                                    kp6Var2 = kp6Var2;
+                                    arrayList4 = arrayList4;
+                                } catch (Exception e7) {
+                                    e = e7;
+                                    sQLiteCursor3 = sQLiteCursor6;
+                                } catch (Throwable th6) {
+                                    th = th6;
+                                    sQLiteCursor3 = sQLiteCursor6;
+                                }
+                            }
+                            i15++;
+                            sQLiteCursor5 = sQLiteCursor6;
+                            kp6Var2 = kp6Var2;
+                        } catch (Exception e8) {
+                            e = e8;
+                            sQLiteCursor3 = sQLiteCursor5;
+                        } catch (Throwable th7) {
+                            th = th7;
+                            sQLiteCursor3 = sQLiteCursor5;
+                        }
+                    }
+                    SQLitePreparedStatement sQLitePreparedStatement9 = executeFast4;
+                    executeFast3.dispose();
+                    sQLitePreparedStatement9.dispose();
+                    en7Var.b.commitTransaction();
+                    sQLiteCursor3 = sQLiteCursor5;
                 }
-                jh7Var.e(false);
+                if (sQLiteCursor3 != null) {
+                    sQLiteCursor3.dispose();
+                }
+            } catch (Throwable th8) {
+                th = th8;
             }
+        } catch (Exception e9) {
+            e = e9;
         }
     }
 
-    public final void l(boolean z) {
-        vh7 vh7Var = this.g0;
-        TLRPC.User user = vh7Var.n;
-        yg7 yg7Var = vh7Var.d;
-        TLRPC.Chat chat = vh7Var.r;
-        ch7 ch7Var = this.c;
-        int i = this.a;
-        if (i == 1) {
-            wg7 wg7Var = yg7Var.b;
-            ch7Var.b(on6.G(wg7Var == null ? 0 : wg7Var.g.size(), "PreviewForwardMessagesCount", new Object[0]), z);
-            ch7Var.a(!yg7Var.h ? yg7Var.m ? user != null ? on6.a0("ForwardPreviewSendersNameVisible", null, 2131750533, gz2.m(0, user.first_name, user.last_name)) : (!dg2.T(chat) || chat.megagroup) ? on6.M0(2131750531, null) : on6.M0(2131750532, null) : user != null ? on6.a0("ForwardPreviewSendersNameVisible", null, 2131750533, gz2.m(0, user.first_name, user.last_name)) : (!dg2.T(chat) || chat.megagroup) ? on6.M0(2131750534, null) : on6.M0(2131750535, null) : !yg7Var.k ? user != null ? on6.a0("ForwardPreviewSendersNameVisible", null, 2131750533, gz2.m(0, user.first_name, user.last_name)) : (!dg2.T(chat) || chat.megagroup) ? on6.M0(2131750531, null) : on6.M0(2131750532, null) : user != null ? on6.a0("ForwardPreviewSendersNameHidden", null, 2131750536, gz2.m(0, user.first_name, user.last_name)) : (!dg2.T(chat) || chat.megagroup) ? on6.M0(2131750534, null) : on6.M0(2131750535, null), z);
+    private final void m() {
+        PhotoViewer photoViewer = (PhotoViewer) this.b;
+        String str = (String) this.d;
+        xv6 xv6Var = (xv6) this.e;
+        Drawable[] drawableArr = PhotoViewer.f9;
+        long j = this.c;
+        qhc qhcVar = new qhc(photoViewer, str, xv6Var, j);
+        if (photoViewer.E2) {
+            Bitmap createBitmap = Bitmap.createBitmap(photoViewer.D2.getWidth(), photoViewer.D2.getHeight(), Bitmap.Config.ARGB_8888);
+            bm.B0(photoViewer.D2, createBitmap, new b08(qhcVar, createBitmap, (byte) 29));
+            return;
+        }
+        TextureView textureView = photoViewer.C2;
+        Bitmap bitmap = textureView.getBitmap(textureView.getWidth(), photoViewer.C2.getHeight());
+        if (bitmap == null) {
+            qhcVar.a(pia.r(xv6Var.I, j, null, true));
         } else {
-            if (i != 0) {
-                if (i == 2) {
-                    ch7Var.b(on6.M0(2131748230, null), z);
-                    ch7Var.a(on6.M0(2131748231, null), z);
+            qhcVar.a(bitmap);
+        }
+    }
+
+    /* JADX WARN: Can't wrap try/catch for region: R(3:(3:9|10|12)|6|7) */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x0131, code lost:
+    
+        r0 = e;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x010f, code lost:
+    
+        r6 = r9;
+        r5 = true;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x014f  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        gh9 gh9Var;
+        e2a e2aVar;
+        j95 j95Var;
+        byte b;
+        byte[] decrypt_message_for_one;
+        SerializedData serializedData;
+        TL_wallet.mnemonic_decryptedKeyPart mnemonic_decryptedkeypart;
+        byte b2;
+        byte[] bArr;
+        byte[] bArr2;
+        byte b3;
+        char c;
+        SQLiteCursor sQLiteCursor;
+        boolean z;
+        SQLiteDatabase sQLiteDatabase;
+        long j;
+        NativeByteBuffer byteBufferValue;
+        boolean z2 = false;
+        switch (this.a) {
+            case 0:
+                pk7 pk7Var = (pk7) this.b;
+                cqc cqcVar = (cqc) this.d;
+                TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) this.e;
+                long j2 = this.c;
+                if (cqcVar != null) {
+                    cqcVar.a(tL_messages_invitedUsers);
+                    return;
+                } else {
+                    dk.f(pk7Var.currentAccount, pk7Var.M0(Long.valueOf(j2)), tL_messages_invitedUsers);
+                    return;
+                }
+            case 1:
+                pk7 pk7Var2 = (pk7) this.b;
+                TLRPC.TL_help_promoData tL_help_promoData = (TLRPC.TL_help_promoData) this.d;
+                TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) this.e;
+                long j3 = this.c;
+                kp6 kp6Var = pk7Var2.U;
+                ConcurrentHashMap concurrentHashMap = pk7Var2.S;
+                ConcurrentHashMap concurrentHashMap2 = pk7Var2.R;
+                pk7Var2.m4(tL_help_promoData.users, false);
+                pk7Var2.f4(tL_help_promoData.chats, false);
+                pk7Var2.m4(tL_messages_peerDialogs.users, false);
+                pk7Var2.f4(tL_messages_peerDialogs.chats, false);
+                TLRPC.Dialog dialog = pk7Var2.s2;
+                if (dialog != null) {
+                    long j4 = dialog.id;
+                    if (j4 < 0) {
+                        TLRPC.Chat M0 = pk7Var2.M0(Long.valueOf(-j4));
+                        if (bf2.r0(M0) || M0.restricted) {
+                            pk7Var2.t4(pk7Var2.s2);
+                        }
+                    } else {
+                        pk7Var2.t4(dialog);
+                    }
+                }
+                TLRPC.Dialog dialog2 = tL_messages_peerDialogs.dialogs.get(0);
+                pk7Var2.s2 = dialog2;
+                dialog2.id = j3;
+                dialog2.folder_id = 0;
+                if (qi3.x(dialog2)) {
+                    LongSparseIntArray longSparseIntArray = pk7Var2.R0;
+                    TLRPC.Dialog dialog3 = pk7Var2.s2;
+                    longSparseIntArray.put(-dialog3.id, dialog3.pts);
+                }
+                Integer num = (Integer) concurrentHashMap2.get(Long.valueOf(pk7Var2.s2.id));
+                if (num == null) {
+                    num = r12;
+                }
+                concurrentHashMap2.put(Long.valueOf(pk7Var2.s2.id), Integer.valueOf(Math.max(num.intValue(), pk7Var2.s2.read_inbox_max_id)));
+                Integer num2 = (Integer) concurrentHashMap.get(Long.valueOf(pk7Var2.s2.id));
+                concurrentHashMap.put(Long.valueOf(pk7Var2.s2.id), Integer.valueOf(Math.max((num2 != null ? num2 : 0).intValue(), pk7Var2.s2.read_outbox_max_id)));
+                pk7Var2.T.k(j3, pk7Var2.s2);
+                if (!tL_messages_peerDialogs.messages.isEmpty()) {
+                    kp6 kp6Var2 = new kp6();
+                    kp6 kp6Var3 = new kp6();
+                    for (int i = 0; i < tL_messages_peerDialogs.users.size(); i++) {
+                        TLRPC.User user = tL_messages_peerDialogs.users.get(i);
+                        kp6Var2.k(user.id, user);
+                    }
+                    for (int i2 = 0; i2 < tL_messages_peerDialogs.chats.size(); i2++) {
+                        TLRPC.Chat chat = tL_messages_peerDialogs.chats.get(i2);
+                        kp6Var3.k(chat.id, chat);
+                    }
+                    fc7 fc7Var = new fc7(pk7Var2.currentAccount, tL_messages_peerDialogs.messages.get(0), kp6Var2, kp6Var3, false, true);
+                    ArrayList arrayList = (ArrayList) kp6Var.f(j3);
+                    if (arrayList == null) {
+                        arrayList = new ArrayList(1);
+                    }
+                    if (arrayList.size() > 0 && arrayList.get(0) != null && ((fc7) arrayList.get(0)).F2() && ((fc7) arrayList.get(0)).h1() != fc7Var.h1()) {
+                        arrayList.clear();
+                    }
+                    arrayList.add(fc7Var);
+                    kp6Var.k(j3, arrayList);
+                    TLRPC.Dialog dialog4 = pk7Var2.s2;
+                    if (dialog4.last_message_date == 0) {
+                        dialog4.last_message_date = fc7Var.k.date;
+                    }
+                    pk7Var2.l4.d(j3);
+                }
+                pk7Var2.k5(null);
+                pk7Var2.getNotificationCenter().k(3, Boolean.TRUE);
+                return;
+            case 2:
+                q40 q40Var = (q40) this.b;
+                n40 n40Var = (n40) this.d;
+                long j5 = this.c;
+                byte[] bArr3 = (byte[]) this.e;
+                if (q40Var.G == 7) {
+                    long length = n40Var.b.length();
+                    q40Var.a(n40Var, length);
+                    synchronized (q40Var.l) {
+                        if (n40Var.d && !n40Var.e) {
+                            n40Var.e = true;
+                            q40Var.k.execute(new f40(q40Var, n40Var, length, j5, (byte) 1));
+                            q40Var.C = new t30(n40Var.b, j5, bArr3);
+                            q40Var.u(8);
+                            a57 a57Var = q40Var.f;
+                            t30 t30Var = q40Var.C;
+                            MediaController mediaController = ((gv6) a57Var.b).a;
+                            ConcurrentHashMap concurrentHashMap3 = MediaController.K1;
+                            mediaController.o(t30Var);
+                            q40Var.c();
+                            q40Var.v();
+                            q40Var.m("completed");
+                        }
+                    }
                     return;
                 }
                 return;
-            }
-            if (yg7Var.d == null || !yg7Var.a.j) {
-                ch7Var.b(on6.M0(2131748227, null), z);
-                ch7Var.a(yg7Var.a.j ? on6.M0(2131748228, null) : "", z);
-            } else {
-                ch7Var.b(on6.M0(2131746488, null), z);
-                ch7Var.a(on6.M0(2131746487, null), z);
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        if (this.a == 0) {
-            cm.e0(this.f, new gp3(this, (byte) 29));
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        k();
-        this.f0 = true;
-        this.O = true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        j();
-        this.O = false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        boolean z = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
-        vh7 vh7Var = this.g0;
-        vh7Var.w = z;
-        this.d0 = 0;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0);
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.s;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.measure(i, makeMeasureSpec);
-        int i3 = this.d0;
-        int measuredHeight = actionBarPopupWindow$ActionBarPopupWindowLayout.getMeasuredHeight();
-        Rect rect = this.U;
-        this.d0 = Math.max(i3, measuredHeight + rect.top + rect.bottom);
-        ((ViewGroup.MarginLayoutParams) this.f.getLayoutParams()).topMargin = a.getCurrentActionBarHeight();
-        boolean z2 = vh7Var.w;
-        bb1 bb1Var = this.b;
-        if (z2) {
-            bb1Var.getLayoutParams().height = -1;
-            ((ViewGroup.MarginLayoutParams) bb1Var.getLayoutParams()).topMargin = cm.M(8.0f);
-            ((ViewGroup.MarginLayoutParams) bb1Var.getLayoutParams()).bottomMargin = cm.M(8.0f);
-            bb1Var.getLayoutParams().width = (int) Math.min(View.MeasureSpec.getSize(i), Math.max(cm.M(340.0f), View.MeasureSpec.getSize(i) * 0.6f));
-            actionBarPopupWindow$ActionBarPopupWindowLayout.getLayoutParams().height = -1;
-        } else {
-            ((ViewGroup.MarginLayoutParams) bb1Var.getLayoutParams()).topMargin = 0;
-            ((ViewGroup.MarginLayoutParams) bb1Var.getLayoutParams()).bottomMargin = 0;
-            bb1Var.getLayoutParams().height = (View.MeasureSpec.getSize(i2) - cm.M(6.0f)) - this.d0;
-            if (bb1Var.getLayoutParams().height < View.MeasureSpec.getSize(i2) * 0.5f) {
-                bb1Var.getLayoutParams().height = (int) (View.MeasureSpec.getSize(i2) * 0.5f);
-            }
-            bb1Var.getLayoutParams().width = -1;
-            actionBarPopupWindow$ActionBarPopupWindowLayout.getLayoutParams().height = View.MeasureSpec.getSize(i2) - bb1Var.getLayoutParams().height;
-        }
-        int size = (View.MeasureSpec.getSize(i2) + View.MeasureSpec.getSize(i)) << 16;
-        if (this.e0 != size) {
-            for (int i4 = 0; i4 < this.r.f.size(); i4++) {
-                ug7 ug7Var = (ug7) this.r.f.get(i4);
-                ug7Var.d2 = vh7Var.w ? bb1Var.getLayoutParams().width : View.MeasureSpec.getSize(i) - cm.M(16.0f);
-                ug7Var.S1 = false;
-                ug7Var.M1 = true;
-                ks ksVar = this.n;
-                if (ksVar != null) {
-                    ksVar.f();
+            case 3:
+                o11 o11Var = (o11) this.b;
+                ArrayList arrayList2 = (ArrayList) this.d;
+                j01 j01Var = (j01) this.e;
+                long j6 = this.c;
+                if (arrayList2 != null && (gh9Var = o11Var.f) != null && (e2aVar = ((k2a) gh9Var.b).d) != null) {
+                    e2aVar.onStreamChannels(arrayList2);
                 }
-            }
-            this.O = true;
+                j01Var.a(j6);
+                return;
+            case 4:
+                ((CameraController) this.b).lambda$finishRecordingVideo$15((File) this.d, (Bitmap) this.e, this.c);
+                return;
+            case 5:
+                u22 u22Var = (u22) this.b;
+                long j7 = this.c;
+                zv1 zv1Var = (zv1) this.d;
+                k0c k0cVar = (k0c) this.e;
+                Context context = u22Var.getContext();
+                int i3 = u22Var.N2;
+                te7 te7Var = zv1Var.z5;
+                if (te7Var == null) {
+                    te7Var = te7.a();
+                }
+                new se7(context, i3, j7, te7Var, zv1Var, k0cVar, 0, new nx1(u22Var, zv1Var, (byte) 3)).show();
+                return;
+            case 6:
+                ie2 ie2Var = (ie2) this.b;
+                fc7 fc7Var2 = (fc7) this.d;
+                long j8 = this.c;
+                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) this.e;
+                boolean q3 = fc7Var2.q3();
+                zv1 zv1Var2 = ie2Var.a;
+                jib.a(zv1Var2.getCurrentAccount(), j8, fc7Var2, storyItem);
+                ArrayList arrayList3 = new ArrayList();
+                fc7Var2.M1 = true;
+                arrayList3.add(fc7Var2);
+                zv1Var2.getMessagesStorage().a.b(new jc2(ie2Var, arrayList3, (byte) 6));
+                if (!q3 && fc7Var2.q3() && fc7Var2.D == 24) {
+                    zv1Var2.gd(arrayList3, true);
+                    return;
+                } else {
+                    zv1Var2.gd(arrayList3, false);
+                    return;
+                }
+            case 7:
+                om3 om3Var = (om3) this.b;
+                vj7 vj7Var = (vj7) this.d;
+                TLRPC.Dialog dialog5 = (TLRPC.Dialog) this.e;
+                long j9 = this.c;
+                int i4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                if (vj7Var != null) {
+                    LongSparseIntArray longSparseIntArray2 = vj7Var.j;
+                    if (om3Var.I3(dialog5)) {
+                        int size = longSparseIntArray2.size();
+                        for (int i5 = 0; i5 < size; i5++) {
+                            i4 = Math.min(i4, longSparseIntArray2.valueAt(i5));
+                        }
+                        i4 -= om3Var.Q2;
+                    }
+                }
+                int i6 = i4;
+                TLRPC.EncryptedChat a1 = qi3.B(j9) ? om3Var.getMessagesController().a1(Integer.valueOf((int) (4294967295L & j9))) : null;
+                UndoView w3 = om3Var.w3();
+                if (w3 != null) {
+                    if (om3Var.I3(dialog5)) {
+                        om3Var.M4(j9, false, vj7Var, i6, true);
+                        w3.k(0L, 79, 1, 1600, null, null);
+                    } else {
+                        om3Var.M4(j9, true, vj7Var, i6, true);
+                        w3.k(0L, 78, 1, 1600, null, null);
+                        if (vj7Var != null) {
+                            ArrayList arrayList4 = vj7Var.h;
+                            if (a1 != null) {
+                                if (!arrayList4.contains(Long.valueOf(a1.user_id))) {
+                                    vj7Var.h.add(Long.valueOf(a1.user_id));
+                                }
+                            } else if (!arrayList4.contains(Long.valueOf(j9))) {
+                                vj7Var.h.add(Long.valueOf(j9));
+                            }
+                        }
+                    }
+                    if (vj7Var != null) {
+                        kj4.A0(vj7Var, vj7Var.g, vj7Var.b, vj7Var.c, vj7Var.n, vj7Var.m, vj7Var.h, vj7Var.i, vj7Var.j, false, false, true, true, false, om3Var, null);
+                    }
+                    om3Var.getMessagesController().A4(om3Var.Y2, 0L, null);
+                    om3Var.q5(true);
+                    if (om3Var.f0 != null) {
+                        int i7 = 0;
+                        while (true) {
+                            nm3[] nm3VarArr = om3Var.f0;
+                            if (i7 < nm3VarArr.length) {
+                                nm3VarArr[i7].d.I = false;
+                                i7++;
+                            }
+                        }
+                    }
+                    int i8 = pk7.w5;
+                    om3Var.H5(196608, true);
+                    return;
+                }
+                return;
+            case 8:
+                c cVar = (c) this.b;
+                TL_wallet.encryptedSecretPhrasePart[] encryptedsecretphrasepartArr = (TL_wallet.encryptedSecretPhrasePart[]) this.d;
+                long j10 = this.c;
+                p pVar = (p) this.e;
+                int i9 = 0;
+                byte[] bArr4 = null;
+                while (true) {
+                    try {
+                        if (i9 < encryptedsecretphrasepartArr.length) {
+                            byte[] copyOfRange = Arrays.copyOfRange(encryptedsecretphrasepartArr[i9].data, 0, 32);
+                            byte[] bArr5 = encryptedsecretphrasepartArr[i9].data;
+                            byte[] copyOfRange2 = Arrays.copyOfRange(bArr5, 32, bArr5.length);
+                            long key_from_public_key = ConferenceCall.key_from_public_key(copyOfRange);
+                            decrypt_message_for_one = ConferenceCall.decrypt_message_for_one(ConferenceCall.key_from_ecdh(j10, key_from_public_key), copyOfRange2);
+                            ConferenceCall.key_destroy(key_from_public_key);
+                            serializedData = new SerializedData(decrypt_message_for_one);
+                            try {
+                                mnemonic_decryptedkeypart = TL_wallet.mnemonic_decryptedKeyPart.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+                                if (mnemonic_decryptedkeypart != null) {
+                                    try {
+                                        byte[] bArr6 = mnemonic_decryptedkeypart.share;
+                                        if (bArr6 != null) {
+                                            if (bArr4 == null) {
+                                                bArr4 = (byte[]) bArr6.clone();
+                                            } else if (bArr6.length != bArr4.length) {
+                                                c.o("getSecretPhrase: part " + i9 + " has length " + mnemonic_decryptedkeypart.share.length + " while other had " + bArr4.length);
+                                                pVar.a(null, "WALLET_PART_SHARE_UNEQUAL_LENGHTS");
+                                                byte[] bArr7 = mnemonic_decryptedkeypart.share;
+                                                if (bArr7 != null) {
+                                                    b = 0;
+                                                    Arrays.fill(bArr7, (byte) 0);
+                                                } else {
+                                                    b = 0;
+                                                }
+                                                Arrays.fill(decrypt_message_for_one, b);
+                                                serializedData.cleanup();
+                                            } else {
+                                                for (int i10 = 0; i10 < bArr4.length; i10++) {
+                                                    bArr4[i10] = (byte) (bArr4[i10] ^ mnemonic_decryptedkeypart.share[i10]);
+                                                }
+                                            }
+                                            byte[] bArr8 = mnemonic_decryptedkeypart.share;
+                                            if (bArr8 != null) {
+                                                b3 = 0;
+                                                Arrays.fill(bArr8, (byte) 0);
+                                            } else {
+                                                b3 = 0;
+                                            }
+                                            Arrays.fill(decrypt_message_for_one, b3);
+                                            serializedData.cleanup();
+                                            i9++;
+                                        }
+                                    } catch (Throwable th) {
+                                        th = th;
+                                        if (mnemonic_decryptedkeypart == null || (bArr = mnemonic_decryptedkeypart.share) == null) {
+                                            b2 = 0;
+                                        } else {
+                                            b2 = 0;
+                                            Arrays.fill(bArr, (byte) 0);
+                                        }
+                                        Arrays.fill(decrypt_message_for_one, b2);
+                                        serializedData.cleanup();
+                                        throw th;
+                                    }
+                                }
+                            } catch (Throwable th2) {
+                                th = th2;
+                                mnemonic_decryptedkeypart = null;
+                            }
+                        } else if (bArr4 == null) {
+                            c.o("getSecretPhrase: no parts???");
+                            pVar.a(null, "WALLET_NO_PARTS");
+                            if (bArr4 == null) {
+                                return;
+                            } else {
+                                b = 0;
+                            }
+                        } else {
+                            j95Var = new j95(bArr4);
+                            try {
+                                Arrays.fill(bArr4, (byte) 0);
+                                byte[] secretPhraseToPublicKey = WalletEngine2.secretPhraseToPublicKey(j95Var);
+                                TL_wallet.WalletState walletState = cVar.e;
+                                byte[] bArr9 = walletState instanceof TL_wallet.TL_walletState ? ((TL_wallet.TL_walletState) walletState).public_key : null;
+                                if (secretPhraseToPublicKey != null && bArr9 != null && Arrays.equals(secretPhraseToPublicKey, bArr9)) {
+                                    Arrays.fill(bArr4, (byte) 0);
+                                    c.V("getSecretPhrase, received the phrase!");
+                                    pVar.a(j95Var, null);
+                                    return;
+                                }
+                                c.o("getSecretPhrase: mnemonic public key doesn't match one from server: server=" + Utilities.f(bArr9) + " derived=" + Utilities.f(secretPhraseToPublicKey));
+                                j95Var.close();
+                                pVar.a(null, "WALLET_WORDS_DONT_MATCH");
+                                b = 0;
+                            } catch (Throwable th3) {
+                                th = th3;
+                                if (j95Var != null) {
+                                    try {
+                                        j95Var.close();
+                                    } finally {
+                                        if (bArr4 != null) {
+                                            Arrays.fill(bArr4, (byte) 0);
+                                        }
+                                    }
+                                }
+                                pVar.a(null, th.getMessage() == null ? "NULL_ERROR" : th.getMessage());
+                                c.p("getSecretPhrase: encryption error", th);
+                                if (bArr4 != null) {
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            }
+                        }
+                    } catch (Throwable th4) {
+                        th = th4;
+                        j95Var = null;
+                    }
+                }
+                c.o("getSecretPhrase: couldn't decrypt " + i9 + " part");
+                pVar.a(null, "WALLET_PART_" + i9 + "_CANT_DECRYPT");
+                if (mnemonic_decryptedkeypart == null || (bArr2 = mnemonic_decryptedkeypart.share) == null) {
+                    b = 0;
+                } else {
+                    b = 0;
+                    Arrays.fill(bArr2, (byte) 0);
+                }
+                Arrays.fill(decrypt_message_for_one, b);
+                serializedData.cleanup();
+                if (bArr4 != null) {
+                    Arrays.fill(bArr4, b);
+                    return;
+                }
+                return;
+            case 9:
+                y95 y95Var = (y95) this.b;
+                cqc cqcVar2 = (cqc) this.d;
+                long j11 = this.c;
+                String str = (String) this.e;
+                if (cqcVar2 != null) {
+                    if (j11 != y95Var.l()) {
+                        str = "STORAGE_CANCELED";
+                    }
+                    cqcVar2.a(str);
+                    return;
+                }
+                return;
+            case 10:
+                y95 y95Var2 = (y95) this.b;
+                j95 j95Var2 = (j95) this.e;
+                try {
+                    new ohc((Object) y95Var2, this.d, this.c, (byte) 4).a(j95Var2);
+                    if (j95Var2 != null) {
+                        return;
+                    } else {
+                        return;
+                    }
+                } finally {
+                    if (j95Var2 != null) {
+                        j95Var2.close();
+                    }
+                }
+            case 11:
+                jg5 jg5Var = (jg5) this.b;
+                long j12 = this.c;
+                de[] deVarArr = (de[]) this.d;
+                TLRPC.User user2 = (TLRPC.User) this.e;
+                ze2 ze2Var = jg5Var.P2;
+                if (ze2Var == null || jg5Var.h2) {
+                    return;
+                }
+                ze2Var.a(j12);
+                jg5Var.z0(true);
+                pk5 pk5Var = jg5Var.u3;
+                if (pk5Var != null) {
+                    pk5Var.dismiss();
+                }
+                try {
+                    deVarArr[0].dismiss();
+                } catch (Throwable unused) {
+                }
+                deVarArr[0] = null;
+                jg5Var.Y0().k(0L, 34, user2, jg5Var.O2, null, null);
+                return;
+            case 12:
+                TLObject tLObject = (TLObject) this.d;
+                pk7 pk7Var3 = (pk7) this.b;
+                long j13 = this.c;
+                sz5 sz5Var = (sz5) this.e;
+                String str2 = LaunchActivity.G1;
+                if (!(tLObject instanceof TL_stories.TL_stories_peerStories)) {
+                    sz5Var.run();
+                    return;
+                }
+                TL_stories.TL_stories_peerStories tL_stories_peerStories = (TL_stories.TL_stories_peerStories) tLObject;
+                pk7Var3.m4(tL_stories_peerStories.users, false);
+                pk7Var3.Q1().c0(j13, tL_stories_peerStories.stories);
+                sz5Var.run();
+                return;
+            case 13:
+                z86 z86Var = (z86) this.b;
+                LaunchActivity launchActivity = z86Var.h;
+                String str3 = (String) this.d;
+                long j14 = this.c;
+                e eVar = (e) this.e;
+                if (str3 != null) {
+                    k5 a = k5.a(launchActivity.P);
+                    int i11 = a.a;
+                    long j15 = -j14;
+                    if (pk7.u1(i11).g1(j15, false, null) != null) {
+                        TLRPC.Chat M02 = pk7.u1(i11).M0(Long.valueOf(j15));
+                        pk7.u1(i11).l1(j14);
+                        syc.l(M02, null, false, Boolean.valueOf(!r1.b.rtmp_stream), launchActivity, eVar, a);
+                        return;
+                    }
+                    TLRPC.ChatFull N0 = pk7.u1(i11).N0(j15);
+                    if (N0 != null) {
+                        if (N0.call != null) {
+                            pk7.u1(i11).g1(j15, true, new y86(z86Var, a, j14, eVar, (byte) 0));
+                            return;
+                        } else {
+                            if (eVar.getParentActivity() != null) {
+                                xu2.u(null, 2131748824, j41.b0(eVar), R.raw.linkbroken, 36);
+                                return;
+                            }
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
+            case 14:
+                uz6 uz6Var = (uz6) this.b;
+                r5c r5cVar = (r5c) this.d;
+                long j16 = this.c;
+                ArrayList arrayList5 = (ArrayList) this.e;
+                s5c.a(r5cVar);
+                uz6Var.getNotificationCenter().k(58, Long.valueOf(j16), arrayList5, null);
+                return;
+            case 15:
+                pk7 pk7Var4 = (pk7) this.b;
+                long j17 = this.c;
+                ArrayList arrayList6 = (ArrayList) this.d;
+                TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) this.e;
+                pk7Var4.T0.e(j17);
+                if (arrayList6 != null) {
+                    c = 0;
+                    pk7Var4.C5(0, -j17, arrayList6);
+                    pk7Var4.getNotificationCenter().k(3, new Object[0]);
+                } else {
+                    c = 0;
+                }
+                xw7 notificationCenter = pk7Var4.getNotificationCenter();
+                Long valueOf = Long.valueOf(j17);
+                Long valueOf2 = Long.valueOf(tL_channels_channelParticipant.participant.inviter_id);
+                Object[] objArr = new Object[2];
+                objArr[c] = valueOf;
+                objArr[1] = valueOf2;
+                notificationCenter.k(xw7.v1, objArr);
+                return;
+            case 16:
+                a();
+                return;
+            case 17:
+                b();
+                return;
+            case 18:
+                c();
+                return;
+            case 19:
+                d();
+                return;
+            case 20:
+                e();
+                return;
+            case 21:
+                f();
+                return;
+            case 22:
+                g();
+                return;
+            case 23:
+                h();
+                return;
+            case 24:
+                i();
+                return;
+            case 25:
+                j();
+                return;
+            case 26:
+                k();
+                return;
+            case 27:
+                l();
+                return;
+            case 28:
+                m();
+                return;
+            default:
+                bc9 bc9Var = (bc9) this.b;
+                en7 en7Var = (en7) this.d;
+                long j18 = this.c;
+                Runnable runnable = (Runnable) this.e;
+                ArrayList arrayList7 = new ArrayList();
+                ArrayList arrayList8 = new ArrayList();
+                ArrayList arrayList9 = new ArrayList();
+                try {
+                    SQLiteDatabase sQLiteDatabase2 = en7Var.b;
+                    SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT topic_id, name, order_value, count FROM business_replies ORDER BY order_value ASC", new Object[0]);
+                    while (queryFinalized.next()) {
+                        try {
+                            try {
+                                ac9 ac9Var = new ac9();
+                                ac9Var.a = queryFinalized.intValue(0);
+                                ac9Var.b = queryFinalized.stringValue(1);
+                                ac9Var.c = queryFinalized.intValue(2);
+                                ac9Var.f = queryFinalized.intValue(3);
+                                arrayList7.add(ac9Var);
+                            } catch (Exception e) {
+                                e = e;
+                                z = true;
+                                sQLiteCursor = queryFinalized;
+                                try {
+                                    zf4.g(e, z);
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    bm.g3(new ht7((Object) bc9Var, (Object) arrayList8, (Object) arrayList9, (Object) arrayList7, (Object) runnable, (byte) 18));
+                                    return;
+                                } catch (Throwable th5) {
+                                    th = th5;
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    throw th;
+                                }
+                            }
+                        } catch (Throwable th6) {
+                            th = th6;
+                            sQLiteCursor = queryFinalized;
+                            if (sQLiteCursor != null) {
+                            }
+                            throw th;
+                        }
+                    }
+                    queryFinalized.dispose();
+                    ArrayList arrayList10 = new ArrayList();
+                    ArrayList arrayList11 = new ArrayList();
+                    int i12 = 0;
+                    while (i12 < arrayList7.size()) {
+                        ac9 ac9Var2 = (ac9) arrayList7.get(i12);
+                        boolean z3 = z2;
+                        int i13 = i12;
+                        Object[] objArr2 = new Object[1];
+                        objArr2[z3 ? 1 : 0] = Integer.valueOf(ac9Var2.a);
+                        queryFinalized = sQLiteDatabase2.queryFinalized("SELECT data, send_state, mid, date, topic_id, ttl FROM quick_replies_messages WHERE topic_id = ? ORDER BY mid ASC", objArr2);
+                        if (!queryFinalized.next() || (byteBufferValue = queryFinalized.byteBufferValue(z3 ? 1 : 0)) == null) {
+                            sQLiteDatabase = sQLiteDatabase2;
+                            j = j18;
+                        } else {
+                            TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(z3), z3);
+                            sQLiteDatabase = sQLiteDatabase2;
+                            TLdeserialize.send_state = queryFinalized.intValue(1);
+                            TLdeserialize.readAttachPath(byteBufferValue, j18);
+                            byteBufferValue.reuse();
+                            TLdeserialize.id = queryFinalized.intValue(2);
+                            TLdeserialize.date = queryFinalized.intValue(3);
+                            TLdeserialize.flags |= TLObject.FLAG_30;
+                            TLdeserialize.quick_reply_shortcut_id = queryFinalized.intValue(4);
+                            TLdeserialize.ttl = queryFinalized.intValue(5);
+                            en7.d(TLdeserialize, arrayList10, arrayList11, null);
+                            j = j18;
+                            fc7 fc7Var3 = new fc7(bc9Var.a, TLdeserialize, false, true);
+                            ac9Var2.e = fc7Var3;
+                            ac9Var2.d = TLdeserialize.id;
+                            fc7Var3.s0(false);
+                            ac9Var2.e.l(ac9Var2.a, ac9Var2.b);
+                        }
+                        queryFinalized.dispose();
+                        i12 = i13 + 1;
+                        sQLiteDatabase2 = sQLiteDatabase;
+                        j18 = j;
+                        z2 = false;
+                    }
+                    if (!arrayList11.isEmpty()) {
+                        en7Var.R(TextUtils.join(",", arrayList11), arrayList9);
+                    }
+                    if (!arrayList10.isEmpty()) {
+                        en7Var.m0(arrayList10, arrayList8, false);
+                    }
+                    queryFinalized.dispose();
+                } catch (Exception e2) {
+                    e = e2;
+                    z = true;
+                    sQLiteCursor = null;
+                } catch (Throwable th7) {
+                    th = th7;
+                    sQLiteCursor = null;
+                }
+                bm.g3(new ht7((Object) bc9Var, (Object) arrayList8, (Object) arrayList9, (Object) arrayList7, (Object) runnable, (byte) 18));
+                return;
         }
-        this.e0 = size;
-        super.onMeasure(i, i2);
+    }
+
+    public /* synthetic */ ph7(Object obj, long j, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = j;
+        this.d = obj2;
+        this.e = obj3;
+    }
+
+    public /* synthetic */ ph7(Object obj, Object obj2, long j, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.c = j;
+        this.e = obj3;
+    }
+
+    public /* synthetic */ ph7(Object obj, Object obj2, Object obj3, long j, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.c = j;
+    }
+
+    public /* synthetic */ ph7(TLObject tLObject, pk7 pk7Var, long j, sz5 sz5Var) {
+        this.a = (byte) 12;
+        this.d = tLObject;
+        this.b = pk7Var;
+        this.c = j;
+        this.e = sz5Var;
     }
 }

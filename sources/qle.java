@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class qle implements j58 {
-    public static final qle a = new qle();
+import com.google.android.gms.common.api.Status;
 
-    static {
-        cyb.w(cyb.m(pyd.class, cyb.q(cyb.m(pyd.class, new ixd(1)), 2)));
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class qle implements cp9 {
+    public final Status a;
+    public final int b;
+
+    public qle(Status status, int i) {
+        this.a = status;
+        this.b = i;
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // cp9
+    public final Status a() {
+        return this.a;
     }
 }

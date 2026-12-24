@@ -1,50 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class y06 extends el2 {
-    public final o51 s;
-    public yk2 w;
-    public long x;
-    public volatile boolean y;
+import android.content.Context;
+import android.view.View;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-    public y06(ib3 ib3Var, ob3 ob3Var, ew4 ew4Var, int i, Object obj, o51 o51Var) {
-        super(ib3Var, ob3Var, 2, ew4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
-        this.s = o51Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class y06 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public final /* synthetic */ g16 U;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y06(g16 g16Var, Context context, k0c k0cVar, int i) {
+        super(R.drawable.popup_fixed_alert4, i, k0cVar, context);
+        this.U = g16Var;
     }
 
-    @Override // nm6
-    public final void a() {
-        if (this.x == 0) {
-            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        g16 g16Var = this.U;
+        if (this == g16Var.H && (i3 = g16Var.p0) > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(Math.min(i3, View.MeasureSpec.getSize(i2)), View.MeasureSpec.getMode(i2));
         }
-        try {
-            ob3 b = this.b.b(this.x);
-            sjb sjbVar = this.r;
-            tf3 tf3Var = new tf3(sjbVar, b.e, sjbVar.open(b));
-            while (!this.y) {
-                try {
-                    int b2 = this.s.a.b(tf3Var, o51.s);
-                    boolean z = false;
-                    nif.q(b2 != 1);
-                    if (b2 == 0) {
-                        z = true;
-                    }
-                    if (!z) {
-                        break;
-                    }
-                } finally {
-                    this.x = tf3Var.d - this.b.e;
-                    this.s.a();
-                }
-            }
-        } finally {
-            o3f.a(this.r);
-        }
-    }
-
-    @Override // nm6
-    public final void g() {
-        this.y = true;
+        super.onMeasure(i, i2);
     }
 }

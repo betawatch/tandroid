@@ -1,30 +1,24 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class iob extends ImageReceiver {
-    public final /* synthetic */ Runnable[] Q1;
-    public final /* synthetic */ kx0 R1;
+public final class iob extends rp5 {
+    public final /* synthetic */ qob a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iob(Runnable[] runnableArr, kx0 kx0Var) {
-        super(null);
-        this.Q1 = runnableArr;
-        this.R1 = kx0Var;
+    public iob(qob qobVar, Context context) {
+        super(context);
+        this.a = qobVar;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean g0(Drawable drawable, String str, int i, boolean z, int i2) {
-        boolean g0 = super.g0(drawable, str, i, z, i2);
-        Runnable runnable = this.Q1[0];
-        if (runnable != null) {
-            cm.r(runnable);
-            ((hob) this.R1.d).run();
+    @Override // rp5, android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        k40 k40Var = this.a.G0;
+        if (k40Var != null) {
+            k40Var.m();
         }
-        cm.f3(new ibb(this, (byte) 18));
-        return g0;
     }
 }

@@ -1,49 +1,89 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
+import android.graphics.Rect;
+import android.graphics.SurfaceTexture;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class wo8 extends FrameLayout {
-    private Path a;
-    public final float[] b;
-    public final RectF c;
-    public final Paint d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public interface wo8 {
+    boolean C();
 
-    public wo8(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new float[8];
-        this.c = new RectF();
-        this.d = new Paint(1);
-    }
+    boolean E(boolean z, float f, y9a y9aVar);
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.c;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        float[] fArr = this.b;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float M = cm.M(4.0f);
-        fArr[7] = M;
-        fArr[6] = M;
-        fArr[5] = M;
-        fArr[4] = M;
-        this.a.reset();
-        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
-        this.a.close();
-        Paint paint = this.d;
-        paint.setColor(2130706432);
-        canvas.drawPath(this.a, paint);
-    }
+    boolean F();
+
+    void H(Rect rect);
+
+    View J(LaunchActivity launchActivity);
+
+    void L(View view);
+
+    void M(View view);
+
+    View O();
+
+    boolean P();
+
+    void R(ap8 ap8Var);
+
+    int S();
+
+    void V();
+
+    int X();
+
+    void Y(float f);
+
+    boolean a0();
+
+    boolean b0();
+
+    void c();
+
+    void d(long j);
+
+    qq8 d0();
+
+    boolean f0();
+
+    void g0();
+
+    long getDuration();
+
+    void h0(View view);
+
+    boolean i();
+
+    void j();
+
+    long k();
+
+    void k0();
+
+    void l(View view);
+
+    int n();
+
+    int n0();
+
+    float o0();
+
+    void p(SurfaceTexture surfaceTexture, Bitmap bitmap);
+
+    void q0(int i, ArrayList arrayList);
+
+    void s0(Canvas canvas, int i, int i2);
+
+    boolean t();
+
+    boolean w0();
+
+    boolean x0();
+
+    void z0(int i);
 }

@@ -1,24 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.animation.TimeInterpolator;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class lc1 extends qc1 {
-    public final /* synthetic */ mc1 l0;
+public final /* synthetic */ class lc1 implements TimeInterpolator {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lc1(mc1 mc1Var, int i) {
-        super(i);
-        this.l0 = mc1Var;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void finishFragment() {
-        setFinishing(true);
-        this.l0.dismiss();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void removeSelfFromStack() {
-        this.l0.dismiss();
+    @Override // android.animation.TimeInterpolator
+    public final float getInterpolation(float f) {
+        switch (this.a) {
+            case 0:
+                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
+            default:
+                return f;
+        }
     }
 }

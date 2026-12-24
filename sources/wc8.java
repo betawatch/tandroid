@@ -1,37 +1,60 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class wc8 implements Serializable {
-    public final Object a;
-    public final Object b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class wc8 extends d6 {
+    public final /* synthetic */ p a;
 
-    public wc8(Object obj, Object obj2) {
-        this.a = obj;
-        this.b = obj2;
+    public wc8(p pVar) {
+        this.a = pVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // d6
+    public final void b(int i) {
+        p pVar = this.a;
+        if (i == -1) {
+            if (pVar.Q0) {
+                return;
+            }
+            pVar.finishFragment();
+            return;
         }
-        if (!(obj instanceof wc8)) {
-            return false;
+        if (i != 1 || pVar.Q0) {
+            return;
         }
-        wc8 wc8Var = (wc8) obj;
-        return j36.a(this.a, wc8Var.a) && j36.a(this.b, wc8Var.b);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        Object obj2 = this.b;
-        return hashCode + (obj2 != null ? obj2.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
+        if (pVar.v0 != 3) {
+            bm.x1(pVar.getParentActivity().getCurrentFocus());
+        }
+        byte b = pVar.v0;
+        if (b == 0) {
+            pVar.K0(true);
+            pVar.G0();
+            return;
+        }
+        int i2 = 0;
+        if (b == 1) {
+            while (true) {
+                jd9[] jd9VarArr = pVar.h;
+                if (i2 >= jd9VarArr.length) {
+                    break;
+                }
+                if (jd9VarArr[i2].b.f) {
+                    pVar.H0 = pVar.F0.shipping_options.get(i2);
+                    break;
+                }
+                i2++;
+            }
+            pVar.i0();
+            return;
+        }
+        if (b == 2) {
+            pVar.E0();
+        } else if (b == 3) {
+            pVar.a0();
+        } else if (b == 6) {
+            pVar.H0(false);
+        }
     }
 }

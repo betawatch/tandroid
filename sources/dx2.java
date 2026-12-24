@@ -1,70 +1,97 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import java.io.Serializable;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class dx2 implements Runnable {
+public final /* synthetic */ class dx2 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Serializable e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ yx2 b;
 
-    public /* synthetic */ dx2(int i, int i2, int i3, Serializable serializable, Object obj, byte b) {
+    public /* synthetic */ dx2(yx2 yx2Var, byte b) {
         this.a = b;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = serializable;
-        this.f = obj;
+        this.b = yx2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        int i = this.d;
-        int i2 = this.c;
-        int i3 = this.b;
+        final byte b2 = 1;
+        final yx2 yx2Var = this.b;
         switch (b) {
             case 0:
-                ConnectionsManager.lambda$onCaptchaCheck$28(i3, i2, i, (String) obj2, (String) obj);
+                bm.g3(new Runnable() { // from class: gx2
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        yx2 yx2Var2 = yx2Var;
+                        switch (b3) {
+                            case 0:
+                                if (tL_error2 == null) {
+                                    yx2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
+                                    yx2Var2.H = (byte) 2;
+                                } else {
+                                    yx2Var2.H = (byte) 0;
+                                }
+                                yx2Var2.getNotificationCenter().k(50, new Object[0]);
+                                break;
+                            default:
+                                if (tL_error2 == null) {
+                                    yx2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
+                                    yx2Var2.G = (byte) 2;
+                                } else {
+                                    yx2Var2.G = (byte) 0;
+                                }
+                                yx2Var2.getNotificationCenter().k(50, new Object[0]);
+                                break;
+                        }
+                    }
+                });
                 break;
-            default:
-                Bitmap[] bitmapArr = (Bitmap[]) obj2;
-                yvc yvcVar = (yvc) obj;
-                Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                Path path = new Path();
-                RectF rectF = new RectF();
-                rectF.set(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
-                float f = i;
-                path.addRoundRect(rectF, f, f, Path.Direction.CW);
-                canvas.clipPath(path);
-                for (int i4 = 0; i4 < bitmapArr.length; i4++) {
-                    if (bitmapArr[i4] != null) {
-                        canvas.save();
-                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
-                        float max = Math.max(createBitmap.getWidth() / bitmapArr[i4].getWidth(), createBitmap.getHeight() / bitmapArr[i4].getHeight());
-                        canvas.scale(max, max);
-                        canvas.translate((-bitmapArr[i4].getWidth()) / 2.0f, (-bitmapArr[i4].getHeight()) / 2.0f);
-                        canvas.drawBitmap(bitmapArr[i4], 0.0f, 0.0f, (Paint) null);
-                        canvas.restore();
-                        cm.z2(bitmapArr[i4]);
+            case 1:
+                if (tLObject != null) {
+                    TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
+                    if (tL_help_inviteText.message.length() != 0) {
+                        bm.g3(new ch2(yx2Var, tL_help_inviteText, b2));
+                        break;
                     }
                 }
-                Utilities.stackBlurBitmap(createBitmap, 1);
-                cm.f3(new ik8(yvcVar, createBitmap, (byte) 22));
+                break;
+            default:
+                final byte b3 = 0;
+                bm.g3(new Runnable() { // from class: gx2
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        TLRPC.TL_error tL_error2 = tL_error;
+                        yx2 yx2Var2 = yx2Var;
+                        switch (b32) {
+                            case 0:
+                                if (tL_error2 == null) {
+                                    yx2Var2.I = ((TLRPC.TL_accountDaysTTL) tLObject2).days;
+                                    yx2Var2.H = (byte) 2;
+                                } else {
+                                    yx2Var2.H = (byte) 0;
+                                }
+                                yx2Var2.getNotificationCenter().k(50, new Object[0]);
+                                break;
+                            default:
+                                if (tL_error2 == null) {
+                                    yx2Var2.Y = (TLRPC.GlobalPrivacySettings) tLObject2;
+                                    yx2Var2.G = (byte) 2;
+                                } else {
+                                    yx2Var2.G = (byte) 0;
+                                }
+                                yx2Var2.getNotificationCenter().k(50, new Object[0]);
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

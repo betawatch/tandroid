@@ -1,35 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class sb8 extends ia8 {
-    private Path s3;
-    public final /* synthetic */ vsb t3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sb8(vsb vsbVar, Context context) {
-        super(context);
-        this.t3 = vsbVar;
-        this.s3 = new Path();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class sb8 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.t3.getBarView();
-        RectF rectF = cm.P;
-        rectF.set(cm.X1(r0.h1, barView.getLeft() - getLeft(), 0), cm.X1(r0.h1, barView.getTop() - getTop(), 0), cm.X1(r0.h1, barView.getRight() - getLeft(), getWidth()), cm.X1(r0.h1, barView.getBottom() - getTop(), getHeight()));
-        this.s3.rewind();
-        this.s3.addRoundRect(rectF, cm.M(32.0f), cm.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.s3);
-        super.draw(canvas);
-        canvas.restore();
+    public static String a(vz0 vz0Var, String str) {
+        dy2 parent = vz0Var.getParent();
+        ArrayList arrayList = ((ii0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            vz0 vz0Var2 = (vz0) obj;
+            if (vz0Var2.getType().equals(vz0Var.getType())) {
+                if (vz0Var2 == vz0Var) {
+                    break;
+                }
+                i++;
+            }
+        }
+        String concat = String.format("/%s[%d]", vz0Var.getType(), Integer.valueOf(i)).concat(str);
+        return parent instanceof vz0 ? a((vz0) parent, concat) : concat;
     }
 }

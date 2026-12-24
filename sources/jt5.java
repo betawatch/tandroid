@@ -1,55 +1,91 @@
 // default package
 
-import java.util.regex.Pattern;
+import java.io.File;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class jt5 extends x1 {
-    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
-    public final Pattern b;
-    public final it5 a = new it5();
-    public boolean c = false;
-    public rd d = new rd((byte) 1);
+public final /* synthetic */ class jt5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fu5 b;
+    public final /* synthetic */ String c;
 
-    public jt5(Pattern pattern) {
-        this.b = pattern;
+    public /* synthetic */ jt5(fu5 fu5Var, String str, byte b) {
+        this.a = b;
+        this.b = fu5Var;
+        this.c = str;
     }
 
-    @Override // x1
-    public final void a(CharSequence charSequence) {
-        rd rdVar = this.d;
-        StringBuilder sb = (StringBuilder) rdVar.c;
-        if (rdVar.b != 0) {
-            sb.append('\n');
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        fu5 fu5Var = this.b;
+        switch (b) {
+            case 0:
+                tt5 tt5Var = (tt5) fu5Var.g.get(str);
+                if (tt5Var != null) {
+                    au5 au5Var = tt5Var.t;
+                    if (au5Var != null) {
+                        au5 au5Var2 = new au5(fu5Var, au5Var.a, au5Var.c);
+                        tt5Var.t = au5Var2;
+                        fu5Var.n.add(au5Var2);
+                    }
+                    fu5Var.R(false);
+                    break;
+                }
+                break;
+            case 1:
+                tt5 tt5Var2 = (tt5) fu5Var.g.get(str);
+                if (tt5Var2 != null) {
+                    st5 st5Var = tt5Var2.s;
+                    if (st5Var != null) {
+                        st5 st5Var2 = new st5(fu5Var, st5Var.a);
+                        tt5Var2.s = st5Var2;
+                        fu5Var.o.add(st5Var2);
+                    }
+                    fu5Var.Q(false);
+                    break;
+                }
+                break;
+            case 2:
+                tt5 tt5Var3 = (tt5) fu5Var.g.get(str);
+                if (tt5Var3 != null) {
+                    tt5Var3.c(null, null);
+                    break;
+                }
+                break;
+            case 3:
+                fu5Var.w.remove(str);
+                break;
+            default:
+                String x = fu5.x(str, "jpg");
+                String str2 = Utilities.a(str) + "." + x;
+                File file = new File(uf4.B(4), str2);
+                if (!file.exists()) {
+                    gu5 g = gu5.g(str);
+                    tt5 tt5Var4 = new tt5(fu5Var);
+                    tt5Var4.m = 1;
+                    tt5Var4.d = Utilities.a(str);
+                    tt5Var4.f = null;
+                    tt5Var4.i = g;
+                    tt5Var4.g = x;
+                    tt5Var4.j = null;
+                    byte b2 = g.p;
+                    if (b2 != 0) {
+                        tt5Var4.l = b2;
+                    }
+                    tt5Var4.e = str2;
+                    fu5Var.g.put(str2, tt5Var4);
+                    tt5Var4.q = new File(uf4.B(4), ho4.o(Utilities.a(g.g), "_temp.jpg"));
+                    tt5Var4.p = file;
+                    st5 st5Var3 = new st5(fu5Var, tt5Var4);
+                    tt5Var4.s = st5Var3;
+                    fu5Var.o.add(st5Var3);
+                    fu5Var.Q(false);
+                    break;
+                }
+                break;
         }
-        sb.append(charSequence);
-        rdVar.b++;
-        Pattern pattern = this.b;
-        if (pattern == null || !pattern.matcher(charSequence).find()) {
-            return;
-        }
-        this.c = true;
-    }
-
-    @Override // x1
-    public final void d() {
-        this.a.g = ((StringBuilder) this.d.c).toString();
-        this.d = null;
-    }
-
-    @Override // x1
-    public final hm0 e() {
-        return this.a;
-    }
-
-    @Override // x1
-    public final fo2 h(bv3 bv3Var) {
-        if (this.c) {
-            return null;
-        }
-        if (bv3Var.h && this.b == null) {
-            return null;
-        }
-        return fo2.a(bv3Var.b);
     }
 }

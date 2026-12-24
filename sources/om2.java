@@ -1,43 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.util.Log;
-
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
 public final class om2 {
-    public static final bp j = new bp("ClearcutLogger.API", new g36(10), new zo());
-    public final Context a;
+    public final String a;
     public final String b;
-    public final int c;
-    public final String d;
-    public final int e;
-    public final hxe f;
-    public final di4 g;
-    public final ipf h;
-    public final oxf i;
 
-    public om2(Context context) {
-        di4 di4Var = new di4(context, j, null, new en2((byte) 14));
-        ipf ipfVar = ipf.c;
-        oxf oxfVar = new oxf(context);
-        this.e = -1;
-        hxe hxeVar = hxe.b;
-        this.f = hxeVar;
-        this.a = context;
-        this.b = context.getPackageName();
-        int i = 0;
-        try {
-            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.wtf("ClearcutLogger", "This can't happen.", e);
+    public om2(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof om2)) {
+            return false;
         }
-        this.c = i;
-        this.e = -1;
-        this.d = "VISION";
-        this.g = di4Var;
-        this.h = ipfVar;
-        this.f = hxeVar;
-        this.i = oxfVar;
+        om2 om2Var = (om2) obj;
+        return this.a.equals(om2Var.a) && this.b.equals(om2Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

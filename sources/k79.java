@@ -1,54 +1,57 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_fragment;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class k79 extends db1 implements g46 {
+    public final boolean a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class k79 extends ClickableSpan {
-    public final /* synthetic */ TLRPC.TL_username a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ s79 c;
-
-    public k79(s79 s79Var, TLRPC.TL_username tL_username, String str) {
-        this.c = s79Var;
-        this.a = tL_username;
-        this.b = str;
+    public k79(Object obj, Class cls, String str, String str2, int i) {
+        super(obj, cls, str, str2, (i & 1) == 1);
+        this.a = false;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        TLRPC.TL_username tL_username = this.a;
-        boolean z = tL_username.editable;
-        ProfileActivity profileActivity = this.c.f;
-        if (!z) {
-            if (profileActivity.r5 != this) {
-                profileActivity.O3(this);
-                TL_fragment.TL_getCollectibleInfo tL_getCollectibleInfo = new TL_fragment.TL_getCollectibleInfo();
-                TL_fragment.TL_inputCollectibleUsername tL_inputCollectibleUsername = new TL_fragment.TL_inputCollectibleUsername();
-                tL_inputCollectibleUsername.username = tL_username.username;
-                tL_getCollectibleInfo.collectible = tL_inputCollectibleUsername;
-                profileActivity.getConnectionsManager().bindRequestToGuid(profileActivity.getConnectionsManager().sendRequest(tL_getCollectibleInfo, new ym7(this, tL_username, (byte) 16)), profileActivity.getClassGuid());
-                return;
-            }
-            return;
+    @Override // db1
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final g46 getReflected() {
+        if (this.a) {
+            gic.g("Kotlin reflection is not yet supported for synthetic Java properties. Please follow/upvote https://youtrack.jetbrains.com/issue/KT-55980");
+            return null;
         }
-        profileActivity.O3(null);
-        String str = profileActivity.getMessagesController().S2 + "/" + this.b;
-        TLRPC.Chat chat = profileActivity.I2;
-        if (chat == null || !chat.noforwards) {
-            cm.g(str);
-            profileActivity.P.j(56, 0L, null);
+        d46 compute = compute();
+        if (compute != this) {
+            return (g46) compute;
         }
+        throw new m03("Kotlin reflection implementation is not found at runtime. Make sure you have kotlin-reflect.jar in the classpath");
     }
 
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setUnderlineText(false);
-        textPaint.setColor(textPaint.linkColor);
+    @Override // db1
+    public final d46 compute() {
+        return this.a ? this : super.compute();
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof k79) {
+            k79 k79Var = (k79) obj;
+            return getOwner().equals(k79Var.getOwner()) && getName().equals(k79Var.getName()) && getSignature().equals(k79Var.getSignature()) && ry5.a(getBoundReceiver(), k79Var.getBoundReceiver());
+        }
+        if (obj instanceof g46) {
+            return obj.equals(compute());
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return getSignature().hashCode() + ((getName().hashCode() + (getOwner().hashCode() * 31)) * 31);
+    }
+
+    public final String toString() {
+        d46 compute = compute();
+        if (compute != this) {
+            return compute.toString();
+        }
+        return "property " + getName() + " (Kotlin reflection is not available)";
     }
 }

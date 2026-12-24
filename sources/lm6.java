@@ -1,19 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class lm6 {
-    public final byte a;
-    public final long b;
+import android.content.Context;
+import org.telegram.ui.PasscodeActivity;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lm6(int i, long j) {
-        this.a = i;
-        this.b = j;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class lm6 extends lm2 {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ Object n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lm6(byte b, Context context, Object obj) {
+        super(context);
+        this.h = b;
+        this.n = obj;
     }
 
-    public final boolean a() {
-        byte b = this.a;
-        return b == 0 || b == 1;
+    @Override // lm2
+    public final void a() {
+        byte b = this.h;
+        Object obj = this.n;
+        switch (b) {
+            case 0:
+                ((nm6) obj).h(null);
+                break;
+            case 1:
+                ((gn6) obj).h(null);
+                break;
+            case 2:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                if (!passcodeActivity.F) {
+                    postDelayed(new a58(this, (byte) 3), 260L);
+                    break;
+                } else {
+                    passcodeActivity.v0();
+                    break;
+                }
+            default:
+                ((lkc) obj).D0();
+                break;
+        }
     }
 }

@@ -1,26 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Random;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class rb4 {
-    public final char a;
-    public final String b;
-    public final byte c;
-    public final int d;
+public final class rb4 extends s3 {
+    public final qb4 b = new qb4((byte) 0);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rb4(String str, int i, int i2) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = -1;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public rb4(int i, int i2, int i3, String str) {
-        this.b = str;
-        this.a = i;
-        this.c = i2;
-        this.d = i3;
+    @Override // s3
+    public final Random a() {
+        Object obj = this.b.get();
+        obj.getClass();
+        return (Random) obj;
     }
 }

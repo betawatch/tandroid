@@ -1,30 +1,54 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class xy3 {
-    public static final xy3 a;
-    public static final xy3 b;
-    public static final xy3 c;
-    public static final /* synthetic */ xy3[] d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xy3 implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b04 b;
 
-    static {
-        xy3 xy3Var = new xy3("NONE", 0);
-        a = xy3Var;
-        xy3 xy3Var2 = new xy3("VERTICAL", 1);
-        b = xy3Var2;
-        xy3 xy3Var3 = new xy3("FULL", 2);
-        c = xy3Var3;
-        d = new xy3[]{xy3Var, xy3Var2, xy3Var3};
+    public /* synthetic */ xy3(b04 b04Var, byte b) {
+        this.a = b;
+        this.b = b04Var;
     }
 
-    public static xy3 valueOf(String str) {
-        return (xy3) Enum.valueOf(xy3.class, str);
-    }
-
-    public static xy3[] values() {
-        return (xy3[]) d.clone();
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        b04 b04Var = this.b;
+        Integer num = (Integer) obj;
+        switch (b) {
+            case 0:
+                iy0 iy0Var = b04Var.c;
+                boolean z = b04Var.q1;
+                boolean z2 = b04Var.d;
+                if (z != z2) {
+                    b04Var.q1 = z2;
+                    iy0Var.clearAnimation();
+                    float f = 0.0f;
+                    if (b04Var.d) {
+                        int i = bm.q.y;
+                        int i2 = b04Var.e;
+                        f = Math.min(0.0f, Math.max(((i - i2) * 0.3f) - b04Var.t1, (-i2) / 3.0f));
+                    }
+                    iy0Var.animate().translationY(f).setDuration(250L).setInterpolator(kb.w).start();
+                    break;
+                }
+                break;
+            case 1:
+                ks1 ks1Var = b04Var.l1;
+                if (!ks1Var.s() && ks1Var.getCurrentPosition() != num.intValue()) {
+                    ks1Var.E(num.intValue());
+                    a04 a04Var = b04Var.m1;
+                    a04Var.G = num.intValue();
+                    a04Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                int intValue = num.intValue();
+                int i3 = b04.y1;
+                b04Var.D0(intValue);
+                break;
+        }
     }
 }

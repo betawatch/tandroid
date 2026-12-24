@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class zff implements j58 {
-    public static final zff a = new zff();
+public interface zff {
+    boolean a(Object obj);
 
-    static {
-        cyb.w(cyb.n(i8e.class, mke.h(cyb.n(i8e.class, new d6e(1)), 2)));
-    }
+    void b(Object obj);
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+    void c(Object obj, byte[] bArr, int i, int i2, ytd ytdVar);
+
+    void d(p6f p6fVar, p6f p6fVar2);
+
+    boolean e(p6f p6fVar, p6f p6fVar2);
+
+    int f(p6f p6fVar);
+
+    void g(Object obj, dgd dgdVar);
+
+    Object zza();
+
+    int zzb(Object obj);
 }

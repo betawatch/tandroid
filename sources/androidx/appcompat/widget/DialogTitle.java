@@ -6,14 +6,14 @@ import android.content.res.TypedArray;
 import android.text.Layout;
 import android.util.AttributeSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class DialogTitle extends tr {
+public class DialogTitle extends sr {
     public DialogTitle(Context context) {
         super(context, null);
     }
 
-    @Override // tr, android.widget.TextView, android.view.View
+    @Override // sr, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         int lineCount;
         super.onMeasure(i, i2);
@@ -23,7 +23,7 @@ public class DialogTitle extends tr {
         }
         setSingleLine(false);
         setMaxLines(2);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(null, wh9.w, R.attr.textAppearanceMedium, R.style.TextAppearance.Medium);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(null, wc9.w, R.attr.textAppearanceMedium, R.style.TextAppearance.Medium);
         int dimensionPixelSize = obtainStyledAttributes.getDimensionPixelSize(0, 0);
         if (dimensionPixelSize != 0) {
             setTextSize(0, dimensionPixelSize);

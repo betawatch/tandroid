@@ -8,34 +8,34 @@ import androidx.core.content.FileProvider;
 import java.io.File;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public class ApplicationLoaderImpl extends a {
     @Override // org.telegram.messenger.a
     public final boolean u(Activity activity, TLRPC.Document document) {
         boolean z = false;
         try {
-            kj4.s(null, document);
-            kj4.H(ztc.w0);
-            File L = kj4.L(document, null, true, true);
-            z = L.exists();
+            uf4.t(null, document);
+            uf4.I(znc.t0);
+            File M = uf4.M(document, null, true, true);
+            z = M.exists();
             if (z) {
                 Intent intent = new Intent("android.intent.action.VIEW");
                 intent.setFlags(1);
                 if (Build.VERSION.SDK_INT >= 24) {
                     a.d();
-                    intent.setDataAndType(FileProvider.c(activity, "org.telegram.messenger.beta.provider", L), "application/vnd.android.package-archive");
+                    intent.setDataAndType(FileProvider.c(activity, "org.telegram.messenger.beta.provider", M), "application/vnd.android.package-archive");
                 } else {
-                    intent.setDataAndType(Uri.fromFile(L), "application/vnd.android.package-archive");
+                    intent.setDataAndType(Uri.fromFile(M), "application/vnd.android.package-archive");
                 }
                 try {
                     activity.startActivityForResult(intent, 500);
                 } catch (Exception e) {
-                    pj4.g(e, true);
+                    zf4.g(e, true);
                 }
             }
         } catch (Exception e2) {
-            pj4.g(e2, true);
+            zf4.g(e2, true);
         }
         return z;
     }

@@ -2,134 +2,152 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.text.StaticLayout;
 import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class ia8 extends bn9 {
-    public static final Paint o3;
-    public static final Paint p3;
-    private static Path q3;
-    public static final Paint r3;
-    public final Paint j3;
-    public final Paint k3;
-    public int l3;
-    public jm8 m3;
-    public lx2 n3;
+public final class ia8 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public StaticLayout b;
+    public float c;
+    public final /* synthetic */ EditTextBoldCursor d;
 
-    static {
-        Paint paint = new Paint(1);
-        o3 = paint;
-        Paint paint2 = new Paint(1);
-        p3 = paint2;
-        paint.setColor(-2013265920);
-        paint2.setColor(-1996488705);
-        q3 = new Path();
-        r3 = new Paint(1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ia8(Context context, EditTextBoldCursor editTextBoldCursor, byte b) {
+        super(context);
+        this.a = b;
+        this.d = editTextBoldCursor;
     }
 
-    public ia8(Context context) {
-        super(context, null);
-        this.j3 = new Paint(1);
-        Paint paint = new Paint(1);
-        this.k3 = paint;
-        this.l3 = -1;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cm.M(2.0f));
-        setPadding(cm.M(8.0f), cm.M(8.0f), cm.M(8.0f), cm.M(8.0f));
-        setLayoutManager(new tg5(7));
-        setAdapter(new ga8(this, context));
-        setOverScrollMode(2);
-        setOnItemClickListener(new qo4(this, (byte) 15));
-    }
-
-    public static void G1(Canvas canvas, RectF rectF, int i) {
-        float f = rectF.left;
-        while (f <= rectF.right) {
-            float f2 = rectF.top;
-            while (f2 <= rectF.bottom) {
-                float f3 = i;
-                float f4 = f + f3;
-                float f5 = f2 + f3;
-                Paint paint = o3;
-                Canvas canvas2 = canvas;
-                canvas2.drawRect(f, f2, f4, f5, paint);
-                float f6 = i << 1;
-                float f7 = f + f6;
-                Paint paint2 = p3;
-                float f8 = f2;
-                canvas2.drawRect(f4, f8, f7, f5, paint2);
-                float f9 = f8 + f6;
-                canvas2.drawRect(f4, f5, f7, f9, paint);
-                canvas2.drawRect(f, f5, f4, f9, paint2);
-                canvas = canvas2;
-                f2 = f9;
-            }
-            f += i << 1;
-            canvas = canvas;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.d;
+        switch (b) {
+            case 0:
+                if (this.b != null) {
+                    canvas.save();
+                    canvas.translate(bm.M(21.0f) + this.c, editTextBoldCursor.getLineY() + bm.M(3.0f));
+                    this.b.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            case 1:
+                if (this.b != null) {
+                    canvas.save();
+                    canvas.translate(bm.M(21.0f) + this.c, editTextBoldCursor.getLineY() + bm.M(3.0f));
+                    this.b.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                if (this.b != null) {
+                    canvas.save();
+                    canvas.translate(bm.M(21.0f) + this.c, editTextBoldCursor.getLineY() + bm.M(3.0f));
+                    this.b.draw(canvas);
+                    canvas.restore();
+                    break;
+                }
+                break;
         }
     }
 
-    public static void H1(float f, float f2, float f3, int i, Canvas canvas) {
-        Paint paint = r3;
-        paint.setColor(i);
-        if (paint.getAlpha() == 255) {
-            canvas.drawCircle(f, f2, f3, paint);
-            return;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.d;
+        int i3 = 0;
+        switch (b) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i) - bm.M(34.0f);
+                StaticLayout p = editTextBoldCursor.p(size);
+                this.b = p;
+                if (p != null) {
+                    int lineCount = p.getLineCount();
+                    if (lineCount > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((this.b.getLineBottom(lineCount - 1) - this.b.getLineBottom(0)) + bm.M(64.0f), TLObject.FLAG_30);
+                    }
+                    if (wi6.a0) {
+                        float f = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount) {
+                                if (this.b.getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f = Math.max(f, this.b.getLineWidth(i3));
+                                    if (i3 == lineCount - 1) {
+                                        this.c = size - f;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                break;
+            case 1:
+                int size2 = View.MeasureSpec.getSize(i) - bm.M(34.0f);
+                StaticLayout p2 = editTextBoldCursor.p(size2);
+                this.b = p2;
+                if (p2 != null) {
+                    int lineCount2 = p2.getLineCount();
+                    if (lineCount2 > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((this.b.getLineBottom(lineCount2 - 1) - this.b.getLineBottom(0)) + bm.M(64.0f), TLObject.FLAG_30);
+                    }
+                    if (wi6.a0) {
+                        float f2 = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount2) {
+                                if (this.b.getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f2 = Math.max(f2, this.b.getLineWidth(i3));
+                                    if (i3 == lineCount2 - 1) {
+                                        this.c = size2 - f2;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                break;
+            default:
+                int size3 = View.MeasureSpec.getSize(i) - bm.M(34.0f);
+                StaticLayout p3 = editTextBoldCursor.p(size3);
+                this.b = p3;
+                if (p3 != null) {
+                    int lineCount3 = p3.getLineCount();
+                    if (lineCount3 > 1) {
+                        i2 = View.MeasureSpec.makeMeasureSpec((this.b.getLineBottom(lineCount3 - 1) - this.b.getLineBottom(0)) + bm.M(64.0f), TLObject.FLAG_30);
+                    }
+                    if (wi6.a0) {
+                        float f3 = 0.0f;
+                        while (true) {
+                            if (i3 < lineCount3) {
+                                if (this.b.getLineLeft(i3) != 0.0f) {
+                                    this.c = 0.0f;
+                                } else {
+                                    f3 = Math.max(f3, this.b.getLineWidth(i3));
+                                    if (i3 == lineCount3 - 1) {
+                                        this.c = size3 - f3;
+                                    }
+                                    i3++;
+                                }
+                            }
+                        }
+                    }
+                }
+                super.onMeasure(i, i2);
+                break;
         }
-        RectF rectF = cm.P;
-        rectF.set(f - f3, f2 - f3, f + f3, f2 + f3);
-        paint.setAlpha(v18.d4);
-        canvas.drawArc(rectF, -45.0f, -180.0f, true, paint);
-        q3.rewind();
-        q3.moveTo(rectF.centerX(), rectF.centerY());
-        q3.lineTo((float) (((rectF.width() / 2.0f) * 6.123233995736766E-17d) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-        q3.moveTo(rectF.centerX(), rectF.centerY());
-        q3.lineTo((float) (((rectF.width() / 2.0f) * (-1.8369701987210297E-16d)) + rectF.centerX()), (float) (((rectF.height() / 2.0f) * (-1.0d)) + rectF.centerY()));
-        q3.addArc(rectF, -45.0f, 180.0f);
-        canvas.save();
-        canvas.clipPath(q3);
-        G1(canvas, rectF, cm.M(4.0f));
-        canvas.restore();
-        paint.setColor(i);
-        canvas.drawArc(rectF, -45.0f, 180.0f, true, paint);
-    }
-
-    public final void I1(boolean z, float f) {
-        float interpolation = z ? i83.g.getInterpolation(f) : i83.i.getInterpolation(f);
-        float childCount = 1.0f / (getChildCount() - 1);
-        for (int i = 0; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            if (i == 0) {
-                childAt.setAlpha(interpolation == 1.0f ? 1.0f : 0.0f);
-            } else {
-                float f2 = i * childCount;
-                float min = Math.min(interpolation, f2) / f2;
-                childAt.setScaleX(min);
-                childAt.setScaleY(min);
-            }
-        }
-        invalidate();
-    }
-
-    public int getSelectedColorIndex() {
-        return this.l3;
-    }
-
-    public void setColorListener(lx2 lx2Var) {
-        this.n3 = lx2Var;
-    }
-
-    public void setColorPalette(jm8 jm8Var) {
-        this.m3 = jm8Var;
-        getAdapter().f();
-    }
-
-    public void setSelectedColorIndex(int i) {
-        this.l3 = i;
-        getAdapter().f();
     }
 }

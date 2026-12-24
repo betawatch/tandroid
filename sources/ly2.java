@@ -1,148 +1,166 @@
 // default package
 
-import android.accounts.Account;
-import android.accounts.AccountManager;
-import android.provider.ContactsContract;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.content.ClipData;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.ContentInfo;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ly2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gz2 b;
+public final class ly2 implements ky2, ny2 {
+    public static ly2 g;
+    public final /* synthetic */ byte a = 0;
+    public Object b;
+    public byte c;
+    public boolean d;
+    public Object e;
+    public Object f;
 
-    public /* synthetic */ ly2(gz2 gz2Var, byte b) {
-        this.a = b;
-        this.b = gz2Var;
+    public ly2(ly2 ly2Var) {
+        ClipData clipData = (ClipData) ly2Var.b;
+        clipData.getClass();
+        this.b = clipData;
+        byte b = ly2Var.c;
+        if (b < 0) {
+            Locale locale = Locale.US;
+            vi6.i("source is out of range of [0, 5] (too low)");
+            throw null;
+        }
+        if (b > 5) {
+            Locale locale2 = Locale.US;
+            vi6.i("source is out of range of [0, 5] (too high)");
+            throw null;
+        }
+        this.c = b;
+        this.d = ly2Var.d;
+        this.e = (Uri) ly2Var.e;
+        this.f = (Bundle) ly2Var.f;
     }
 
-    private final void a() {
-        gz2 gz2Var = this.b;
-        if (gz2Var.i0.isEmpty() && !gz2Var.h) {
-            gz2Var.A(0L, true);
-            return;
+    public static synchronized ly2 g(Context context) {
+        ly2 ly2Var;
+        synchronized (ly2.class) {
+            ly2Var = g;
+            if (ly2Var == null) {
+                ly2Var = new ly2(context);
+                g = ly2Var;
+            }
         }
-        synchronized (gz2Var.c) {
-            gz2Var.b = false;
+        return ly2Var;
+    }
+
+    @Override // ny2
+    public final int a() {
+        return this.d ? 1 : 0;
+    }
+
+    @Override // ny2
+    public final ClipData b() {
+        return (ClipData) this.b;
+    }
+
+    @Override // ky2
+    public final oy2 build() {
+        return new oy2(new ly2(this));
+    }
+
+    @Override // ky2
+    public final void c(Uri uri) {
+        this.e = uri;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // ky2
+    public final void d(int i) {
+        this.d = i;
+    }
+
+    @Override // ny2
+    public final ContentInfo e() {
+        return null;
+    }
+
+    @Override // ny2
+    public final int f() {
+        return this.c;
+    }
+
+    public final int h() {
+        byte b;
+        synchronized (this.f) {
+            b = this.c;
+        }
+        return b;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void i(int i) {
+        CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.e;
+        Iterator it = copyOnWriteArrayList.iterator();
+        while (it.hasNext()) {
+            bt7 bt7Var = (bt7) it.next();
+            if (bt7Var.a.get() == null) {
+                copyOnWriteArrayList.remove(bt7Var);
+            }
+        }
+        synchronized (this.f) {
+            if (this.d && this.c == i) {
+                return;
+            }
+            this.d = true;
+            this.c = i;
+            Iterator it2 = ((CopyOnWriteArrayList) this.e).iterator();
+            while (it2.hasNext()) {
+                bt7 bt7Var2 = (bt7) it2.next();
+                bt7Var2.b.execute(new hb7(bt7Var2, (byte) 11));
+            }
         }
     }
 
-    private final void b() {
-        gz2 gz2Var = this.b;
-        synchronized (gz2Var.c) {
-            gz2Var.b = false;
-        }
-        gz2Var.getNotificationCenter().k(v18.N, new Object[0]);
+    @Override // ky2
+    public final void setExtras(Bundle bundle) {
+        this.f = bundle;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z = true;
-        byte b = 0;
+    public final String toString() {
+        String str;
         switch (this.a) {
-            case 0:
-                gz2 gz2Var = this.b;
-                AccountManager accountManager = AccountManager.get(a.b);
-                try {
-                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
-                    for (int i = 0; i < accountsByType.length; i++) {
-                        Account account = accountsByType[i];
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < 4) {
-                                TLRPC.User f = ztc.h(i2).f();
-                                if (f != null) {
-                                    if (account.name.equals("" + f.id)) {
-                                        if (i2 == gz2Var.currentAccount) {
-                                            gz2Var.a = account;
-                                        }
-                                    }
-                                }
-                                i2++;
-                            } else {
-                                try {
-                                    accountManager.removeAccount(accountsByType[i], null, null);
-                                } catch (Exception unused) {
-                                }
-                            }
-                        }
-                    }
-                } catch (Throwable unused2) {
-                }
-                if (gz2Var.getUserConfig().o()) {
-                    synchronized (gz2Var.c) {
-                        if (!gz2Var.b) {
-                            gz2Var.b = true;
-                            Utilities.d.b(new ly2(gz2Var, (byte) 5));
-                        }
-                    }
-                    if (gz2Var.a == null) {
-                        try {
-                            Account account2 = new Account("" + gz2Var.getUserConfig().e(), "org.telegram.messenger");
-                            gz2Var.a = account2;
-                            accountManager.addAccountExplicitly(account2, "", null);
-                            return;
-                        } catch (Exception unused3) {
-                            return;
-                        }
-                    }
-                    return;
-                }
-                return;
             case 1:
-                gz2 gz2Var2 = this.b;
-                if (g31.a) {
-                    pj4.b("force import contacts");
+                Uri uri = (Uri) this.e;
+                StringBuilder sb = new StringBuilder("ContentInfoCompat{clip=");
+                sb.append(((ClipData) this.b).getDescription());
+                sb.append(", source=");
+                byte b = this.c;
+                sb.append(b != 0 ? b != 1 ? b != 2 ? b != 3 ? b != 4 ? b != 5 ? String.valueOf((int) b) : "SOURCE_PROCESS_TEXT" : "SOURCE_AUTOFILL" : "SOURCE_DRAG_AND_DROP" : "SOURCE_INPUT_METHOD" : "SOURCE_CLIPBOARD" : "SOURCE_APP");
+                sb.append(", flags=");
+                boolean z = this.d;
+                sb.append(z ? "FLAG_CONVERT_TO_PLAIN_TEXT" : String.valueOf(z ? 1 : 0));
+                if (uri == null) {
+                    str = "";
+                } else {
+                    str = ", hasLinkUri(" + uri.toString().length() + ")";
                 }
-                gz2Var2.F(new HashMap(), true, true, true, true, false, false);
-                return;
-            case 2:
-                this.b.A(0L, false);
-                return;
-            case 3:
-                gz2 gz2Var3 = this.b;
-                if (gz2Var3.e()) {
-                    if (g31.a) {
-                        pj4.b("detected contacts change");
-                    }
-                    gz2Var3.F(gz2.q(gz2Var3.c0), true, false, true, false, true, false);
-                    return;
-                }
-                return;
-            case 4:
-                gz2 gz2Var4 = this.b;
-                gz2Var4.s = false;
-                gz2Var4.q0 = 0;
-                return;
-            case 5:
-                a();
-                return;
-            case 6:
-                gz2 gz2Var5 = this.b;
-                try {
-                    if (gz2.w()) {
-                        a.b.getContentResolver().registerContentObserver(ContactsContract.Contacts.CONTENT_URI, true, new ez2(gz2Var5));
-                        return;
-                    }
-                    return;
-                } catch (Throwable unused4) {
-                    return;
-                }
-            case 7:
-                b();
-                return;
-            case 8:
-                sr7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.b(new tq7(messagesStorage, z, b));
-                return;
+                sb.append(str);
+                return o40.l(sb, ((Bundle) this.f) != null ? ", hasExtras" : "", "}");
             default:
-                gz2 gz2Var6 = this.b;
-                gz2Var6.n = true;
-                gz2Var6.getNotificationCenter().k(25, new Object[0]);
-                return;
+                return super.toString();
         }
+    }
+
+    public ly2(Context context) {
+        Executor a = af0.a();
+        this.b = a;
+        this.e = new CopyOnWriteArrayList();
+        this.f = new Object();
+        this.c = (byte) 0;
+        a.execute(new im7(this, context, (byte) 6));
+    }
+
+    public /* synthetic */ ly2() {
     }
 }

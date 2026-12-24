@@ -1,11 +1,22 @@
 // default package
 
-import java.util.ArrayList;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class fo7 extends Exception {
+    public final byte a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class fo7 {
-    public boolean a;
-    public final ArrayList b = new ArrayList();
-    public int c;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fo7(String str, Throwable th) {
+        super(str, th);
+        raf.g(str, "Provided message must not be empty.");
+        this.a = (byte) 13;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public fo7(String str, int i) {
+        super(str);
+        raf.g(str, "Provided message must not be empty.");
+        this.a = i;
+    }
 }

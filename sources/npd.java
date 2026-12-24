@@ -1,136 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Handler;
-import android.os.HandlerThread;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.RemoteException;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class npd {
-    public static final HashMap o = new HashMap();
-    public final Context a;
-    public final wqd b;
-    public final String c;
-    public boolean g;
-    public final Intent h;
-    public final erd i;
-    public wpa m;
-    public IInterface n;
-    public final ArrayList d = new ArrayList();
-    public final HashSet e = new HashSet();
-    public final Object f = new Object();
-    public final ard k = new IBinder.DeathRecipient() { // from class: ard
-        @Override // android.os.IBinder.DeathRecipient
-        public final void binderDied() {
-            npd npdVar = npd.this;
-            int i = 0;
-            npdVar.b.b("reportBinderDeath", new Object[0]);
-            if (npdVar.j.get() != null) {
-                nhc.g();
-                return;
-            }
-            npdVar.b.b("%s : Binder has died.", npdVar.c);
-            ArrayList arrayList = npdVar.d;
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((yqd) obj).a(new RemoteException(String.valueOf(npdVar.c).concat(" : Binder has died.")));
-            }
-            npdVar.d.clear();
-            synchronized (npdVar.f) {
-                npdVar.e();
-            }
+public final class npd extends k65 {
+    @Override // rh0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-    };
-    public final AtomicInteger l = new AtomicInteger(0);
-    public final WeakReference j = new WeakReference(null);
-
-    /* JADX WARN: Type inference failed for: r0v3, types: [ard] */
-    public npd(Context context, wqd wqdVar, String str, Intent intent, erd erdVar) {
-        this.a = context;
-        this.b = wqdVar;
-        this.c = str;
-        this.h = intent;
-        this.i = erdVar;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch");
+        return queryLocalInterface instanceof mod ? (mod) queryLocalInterface : new mod(iBinder);
     }
 
-    public static void b(npd npdVar, yqd yqdVar) {
-        IInterface iInterface = npdVar.n;
-        wqd wqdVar = npdVar.b;
-        ArrayList arrayList = npdVar.d;
-        int i = 0;
-        if (iInterface != null || npdVar.g) {
-            if (!npdVar.g) {
-                yqdVar.run();
-                return;
-            } else {
-                wqdVar.b("Waiting to bind to the service.", new Object[0]);
-                arrayList.add(yqdVar);
-                return;
-            }
-        }
-        wqdVar.b("Initiate binding to the service.", new Object[0]);
-        arrayList.add(yqdVar);
-        wpa wpaVar = new wpa(npdVar, (byte) 1);
-        npdVar.m = wpaVar;
-        npdVar.g = true;
-        if (npdVar.a.bindService(npdVar.h, wpaVar, 1)) {
-            return;
-        }
-        wqdVar.b("Failed to bind to the service.", new Object[0]);
-        npdVar.g = false;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((yqd) obj).a(new opd("Failed to bind to the service."));
-        }
-        arrayList.clear();
+    @Override // rh0
+    public final int i() {
+        return 12600000;
     }
 
-    public final Handler a() {
-        Handler handler;
-        HashMap hashMap = o;
-        synchronized (hashMap) {
-            if (!hashMap.containsKey(this.c)) {
-                HandlerThread handlerThread = new HandlerThread(this.c, 10);
-                handlerThread.start();
-                hashMap.put(this.c, new Handler(handlerThread.getLooper()));
-            }
-            handler = (Handler) hashMap.get(this.c);
-        }
-        return handler;
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearch";
     }
 
-    public final void c(yqd yqdVar, TaskCompletionSource taskCompletionSource) {
-        a().post(new crd(this, yqdVar.c(), taskCompletionSource, yqdVar));
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE";
     }
 
-    public final void d(TaskCompletionSource taskCompletionSource) {
-        synchronized (this.f) {
-            this.e.remove(taskCompletionSource);
-        }
-        a().post(new mpd(this, (byte) 1));
-    }
-
-    public final void e() {
-        HashSet hashSet = this.e;
-        Iterator it = hashSet.iterator();
-        while (it.hasNext()) {
-            ((TaskCompletionSource) it.next()).trySetException(new RemoteException(String.valueOf(this.c).concat(" : Binder has died.")));
-        }
-        hashSet.clear();
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

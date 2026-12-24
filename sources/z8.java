@@ -3,9 +3,9 @@
 import android.view.View;
 import androidx.appcompat.view.menu.ActionMenuItemView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class z8 extends ow4 {
+public final class z8 extends ss4 {
     public final /* synthetic */ byte s = 0;
     public final /* synthetic */ View w;
 
@@ -15,20 +15,20 @@ public final class z8 extends ow4 {
         this.w = actionMenuItemView;
     }
 
-    @Override // ow4
-    public final u1b b() {
+    @Override // ss4
+    public final sva b() {
         b9 b9Var;
         byte b = this.s;
         View view = this.w;
         switch (b) {
             case 0:
                 a9 a9Var = ((ActionMenuItemView) view).y;
-                if (a9Var == null || (b9Var = ((c9) a9Var).a.N) == null) {
+                if (a9Var == null || (b9Var = ((c9) a9Var).a.K) == null) {
                     return null;
                 }
                 return b9Var.a();
             default:
-                b9 b9Var2 = ((d9) view).d.M;
+                b9 b9Var2 = ((d9) view).d.J;
                 if (b9Var2 != null) {
                     return b9Var2.a();
                 }
@@ -36,16 +36,16 @@ public final class z8 extends ow4 {
         }
     }
 
-    @Override // ow4
+    @Override // ss4
     public final boolean c() {
-        u1b b;
+        sva b;
         byte b2 = this.s;
         View view = this.w;
         switch (b2) {
             case 0:
                 ActionMenuItemView actionMenuItemView = (ActionMenuItemView) view;
-                ce7 ce7Var = actionMenuItemView.w;
-                if (ce7Var == null || !ce7Var.a(actionMenuItemView.n) || (b = b()) == null || !b.a()) {
+                o97 o97Var = actionMenuItemView.w;
+                if (o97Var == null || !o97Var.a(actionMenuItemView.n) || (b = b()) == null || !b.a()) {
                 }
                 break;
             default:
@@ -55,15 +55,15 @@ public final class z8 extends ow4 {
         return true;
     }
 
-    @Override // ow4
+    @Override // ss4
     public final boolean d() {
         switch (this.s) {
             case 1:
                 e9 e9Var = ((d9) this.w).d;
-                if (e9Var.O != null) {
+                if (e9Var.L != null) {
                     return false;
                 }
-                e9Var.d();
+                e9Var.e();
                 return true;
             default:
                 return super.d();

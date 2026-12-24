@@ -1,167 +1,158 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.util.SparseArray;
-import android.view.Surface;
-import java.util.List;
-import java.util.concurrent.Executor;
+import android.os.Bundle;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class v3b implements dzc {
-    public final Context a;
-    public final ryc b;
-    public final rp2 c;
-    public final czc d;
-    public final Executor e;
-    public final boolean f;
-    public tyc g;
-    public dyb h;
-    public uz5 i;
-    public boolean j;
-    public volatile boolean k;
-    public int l;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class v3b implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ o6b b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ TLRPC.TL_error f;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ Object n;
 
-    public v3b(Context context, ryc rycVar, rp2 rp2Var, czc czcVar, Executor executor, boolean z) {
-        this.a = context;
-        this.b = rycVar;
-        this.c = rp2Var;
-        this.d = czcVar;
-        this.e = executor;
-        xu4 xu4Var = uz5.b;
-        this.i = hp9.e;
-        this.f = z;
-        this.l = -1;
+    public /* synthetic */ v3b(o6b o6bVar, de deVar, TLObject tLObject, long j, long j2, long j3, TLRPC.TL_error tL_error) {
+        this.b = o6bVar;
+        this.n = deVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.h = j3;
+        this.f = tL_error;
     }
 
-    @Override // dzc
-    public final void d() {
-        tyc tycVar = this.g;
-        tycVar.getClass();
-        wi3 wi3Var = (wi3) tycVar;
-        yq9 yq9Var = wi3Var.v;
-        if (yq9Var == null) {
-            nhc.i("Replaying when enableReplayableCache is set to false");
-        } else {
-            if (yq9Var.j == 0) {
-                return;
-            }
-            wi3Var.g.f(new oi3(wi3Var, (byte) 0), true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                o6b o6bVar = this.b;
+                de deVar = (de) this.n;
+                TLObject tLObject = this.c;
+                long j = this.d;
+                long j2 = this.e;
+                long j3 = this.h;
+                TLRPC.TL_error tL_error = this.f;
+                o6bVar.getClass();
+                deVar.b(400L);
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+                        if (tL_error == null) {
+                            o6bVar.j().t(wi6.M0(2131743356, null), null).k(false);
+                            break;
+                        } else {
+                            o6bVar.j().t(j41.W(tL_error.text), null).k(false);
+                            break;
+                        }
+                    } else {
+                        o6bVar.dismiss();
+                        a9b.v(o6bVar.a, false).M(j);
+                        if (j < 0) {
+                            Bundle bundle = new Bundle();
+                            bundle.putLong("chat_id", -j);
+                            bundle.putBoolean("start_from_monetization", true);
+                            pdb pdbVar = new pdb(bundle);
+                            pu0.g(o6bVar.a).h(j, true);
+                            pu0.g(o6bVar.a).l(j);
+                            pdbVar.whenFullyVisible(new fr9(pdbVar, j3, (byte) 4));
+                            T.presentFragment(pdbVar);
+                            break;
+                        } else {
+                            TLRPC.UserFull a2 = pk7.u1(o6bVar.a).a2(j2);
+                            if (a2 != null) {
+                                int max = Math.max(0, a2.stargifts_count - 1);
+                                a2.stargifts_count = max;
+                                if (max <= 0) {
+                                    a2.flags2 &= -257;
+                                }
+                            }
+                            a9b.v(o6bVar.a, false).L();
+                            a9b.v(o6bVar.a, false).Q(true);
+                            if (!(T instanceof fbb)) {
+                                fbb fbbVar = new fbb();
+                                fbbVar.whenFullyVisible(new fr9(fbbVar, j3, (byte) 3));
+                                T.presentFragment(fbbVar);
+                                break;
+                            } else {
+                                j41.b0(T).I(R.raw.stars_topup, wi6.M0(2131750133, null), wi6.H(',', "Gift2Converted", (int) j3)).k(true);
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            default:
+                o6b o6bVar2 = this.b;
+                TLObject tLObject2 = this.c;
+                long j4 = this.d;
+                long j5 = this.e;
+                cqc cqcVar = (cqc) this.n;
+                TLRPC.TL_error tL_error2 = this.f;
+                long j6 = this.h;
+                if (!(tLObject2 instanceof TLRPC.TL_payments_paymentResult)) {
+                    if (tL_error2 != null && "BALANCE_TOO_LOW".equals(tL_error2.text)) {
+                        if (!pk7.u1(o6bVar2.a).l5()) {
+                            o6bVar2.b2.setLoading(false);
+                            a9b.d0(o6bVar2.getContext(), o6bVar2.H0);
+                            break;
+                        } else {
+                            a9b v = a9b.v(o6bVar2.a, false);
+                            w40 w40Var = new w40(o6bVar2, j6, j4, cqcVar, (byte) 15);
+                            v.e = false;
+                            v.n(w40Var, false, true);
+                            v.e = true;
+                            break;
+                        }
+                    } else {
+                        cqcVar.a(tL_error2);
+                        o6bVar2.j().g0(tL_error2, false);
+                        break;
+                    }
+                } else {
+                    TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject2;
+                    pk7.u1(o6bVar2.a).m4(tL_payments_paymentResult.updates.users, false);
+                    pk7.u1(o6bVar2.a).f4(tL_payments_paymentResult.updates.chats, false);
+                    a9b.v(o6bVar2.a, false).Q(false);
+                    a9b.v(o6bVar2.a, false).M(j4);
+                    a9b.v(o6bVar2.a, false).M(j5);
+                    a9b.v(o6bVar2.a, false).L();
+                    cqcVar.a(null);
+                    e T2 = LaunchActivity.T();
+                    if (T2 != null) {
+                        if (j4 < 0 || j5 < 0) {
+                            b41 I = j41.b0(T2).I(R.raw.forward, wi6.M0(2131749797, null), bm.W2(wi6.a0(null, null, 2131749798, o6bVar2.r1(), qi3.s(j4))));
+                            I.u = true;
+                            I.j();
+                        } else {
+                            zv1 fa = zv1.fa(j4);
+                            fa.whenFullyVisible(new e4b(o6bVar2, fa, j4, (byte) 1));
+                            T2.presentFragment(fa);
+                        }
+                    }
+                    Utilities.d.b(new f4b(o6bVar2, tL_payments_paymentResult, b));
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // dzc
-    public final boolean f(int i) {
-        this.g.getClass();
-        return ((wi3) this.g).g();
-    }
-
-    @Override // dzc
-    public final void flush() {
-        this.g.getClass();
-        ((wi3) this.g).e();
-    }
-
-    @Override // dzc
-    public final int g(int i) {
-        this.g.getClass();
-        pu2 pu2Var = (pu2) ((wi3) this.g).f.j;
-        if (pu2Var != null) {
-            return pu2Var.g();
-        }
-        return 0;
-    }
-
-    @Override // dzc
-    public final void h(List list) {
-        this.i = uz5.q(list);
-    }
-
-    @Override // dzc
-    public final void i(int i) {
-        nif.q(this.g == null && !this.j);
-        nif.p("This VideoGraph supports only one input.", this.l == -1);
-        this.l = i;
-        tyc a = this.b.a(this.a, this.c, this.f, new mk2(this));
-        this.g = a;
-        dyb dybVar = this.h;
-        if (dybVar != null) {
-            ((wi3) a).j(dybVar);
-        }
-    }
-
-    @Override // dzc
-    public final Surface j(int i) {
-        this.g.getClass();
-        SparseArray sparseArray = (SparseArray) ((wi3) this.g).f.h;
-        String str = ovc.a;
-        nif.q(sparseArray.indexOfKey(1) >= 0);
-        return ((s16) sparseArray.get(1)).a.f();
-    }
-
-    @Override // dzc
-    public final void k(long j) {
-        this.g.getClass();
-        wi3 wi3Var = (wi3) this.g;
-        nif.p("Calling this method is not allowed when renderFramesAutomatically is enabled", !wi3Var.j);
-        wi3Var.g.g(new hi3(wi3Var, j, (byte) 1));
-    }
-
-    @Override // dzc
-    public final void l(int i, int i2, ew4 ew4Var, List list, long j) {
-        this.g.getClass();
-        tyc tycVar = this.g;
-        sz5 sz5Var = new sz5(4);
-        sz5Var.d(list);
-        sz5Var.d(this.i);
-        ((wi3) tycVar).h(i2, j, ew4Var, sz5Var.g());
-    }
-
-    @Override // dzc
-    public final void m(jsf jsfVar) {
-        nif.e("SingleInputVideoGraph does not use VideoCompositor, and therefore cannot apply VideoCompositorSettings", jsfVar.equals(jsf.e));
-    }
-
-    @Override // dzc
-    public final boolean n(int i, Bitmap bitmap, gx2 gx2Var) {
-        this.g.getClass();
-        return ((wi3) this.g).f(bitmap, gx2Var);
-    }
-
-    @Override // dzc
-    public final boolean o() {
-        return this.k;
-    }
-
-    @Override // dzc
-    public final void p(dyb dybVar) {
-        this.h = dybVar;
-        tyc tycVar = this.g;
-        if (tycVar != null) {
-            ((wi3) tycVar).j(dybVar);
-        }
-    }
-
-    @Override // dzc
-    public final void q(int i) {
-        this.g.getClass();
-        ((wi3) this.g).k();
-    }
-
-    @Override // dzc
-    public final void release() {
-        if (this.j) {
-            return;
-        }
-        tyc tycVar = this.g;
-        if (tycVar != null) {
-            ((wi3) tycVar).i();
-        }
-        this.j = true;
-    }
-
-    @Override // dzc
-    public final void e() {
+    public /* synthetic */ v3b(o6b o6bVar, TLObject tLObject, long j, long j2, cqc cqcVar, TLRPC.TL_error tL_error, long j3) {
+        this.b = o6bVar;
+        this.c = tLObject;
+        this.d = j;
+        this.e = j2;
+        this.n = cqcVar;
+        this.f = tL_error;
+        this.h = j3;
     }
 }

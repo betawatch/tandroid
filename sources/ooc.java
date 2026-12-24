@@ -1,30 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ooc implements k4b {
-    public int a;
-    public boolean b;
-    public final /* synthetic */ poc c;
+public final /* synthetic */ class ooc implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ toc b;
 
-    public ooc(poc pocVar) {
-        this.c = pocVar;
+    public /* synthetic */ ooc(toc tocVar, byte b) {
+        this.a = b;
+        this.b = tocVar;
     }
 
-    @Override // k4b
-    public final void Q(int i, boolean z) {
-        if (this.a == i && this.b == z) {
-            return;
-        }
-        this.a = i;
-        this.b = z;
-        if (i > cm.M(20.0f)) {
-            poc pocVar = this.c;
-            if (pocVar.b0) {
-                return;
-            }
-            pocVar.i0.s0 = false;
-            pocVar.b0 = true;
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        toc tocVar = this.b;
+        switch (b) {
+            case 0:
+                ((Boolean) obj).getClass();
+                tocVar.dismiss();
+                break;
+            default:
+                tocVar.e2 = (String) obj;
+                uva uvaVar = tocVar.l2;
+                bm.r(uvaVar);
+                bm.h3(uvaVar, 350L);
+                break;
         }
     }
 }

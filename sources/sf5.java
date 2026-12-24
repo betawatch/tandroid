@@ -1,48 +1,57 @@
 // default package
 
-import org.json.JSONObject;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class sf5 {
-    public final TL_wallet.tonConnectSession a;
-    public final int b;
-    public final int c;
-    public final String d;
-    public final String e;
-    public final vf5 f;
-    public final byte[] g;
-    public final String h;
-    public final String i;
-    public final String j;
-    public final String k;
-    public final int l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
-    public boolean p;
-    public boolean q;
-    public Runnable r;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class sf5 extends si9 {
+    public final /* synthetic */ jg5 a;
 
-    public sf5(TL_wallet.tonConnectPending tonconnectpending, TL_wallet.tonConnectRequest tonconnectrequest, JSONObject jSONObject, String str, byte[] bArr) {
-        this.a = tonconnectpending.session;
-        this.b = tonconnectrequest.msg_id;
-        this.c = tonconnectrequest.expires;
-        tonconnectrequest.body.clone();
-        this.i = tonconnectrequest.trace_id;
-        this.d = jSONObject.getString("id");
-        this.e = jSONObject.optString("method");
-        int optInt = jSONObject.optInt("errorCode", -1);
-        this.l = optInt;
-        String str2 = null;
-        this.j = jSONObject.optString("errorMessage", null);
-        this.f = (optInt >= 0 || !jSONObject.has("transaction")) ? null : new vf5(jSONObject.getJSONObject("transaction"));
-        if (optInt < 0 && jSONObject.has("data")) {
-            str2 = jSONObject.getJSONObject("data").toString();
+    public sf5(jg5 jg5Var) {
+        this.a = jg5Var;
+    }
+
+    @Override // si9
+    public final void a(RecyclerView recyclerView, int i) {
+        lh9 lh9Var;
+        jg5 jg5Var = this.a;
+        rf5 rf5Var = jg5Var.F1;
+        if (i != 0) {
+            jn5 jn5Var = jg5Var.b2;
+            if (jn5Var != null) {
+                jn5Var.a();
+            }
+            jn5 jn5Var2 = jg5Var.c2;
+            if (jn5Var2 != null) {
+                jn5Var2.a();
+                return;
+            }
+            return;
         }
-        this.k = str2;
-        this.h = str;
-        this.g = (byte[]) bArr.clone();
+        float M = jg5Var.o2 - bm.M(74.0f);
+        rf5Var.getChildAt(0);
+        if (M + jg5Var.r0 >= a.getCurrentActionBarHeight() || !rf5Var.canScrollVertically(1) || (lh9Var = (lh9) rf5Var.N(0)) == null) {
+            return;
+        }
+        View view = lh9Var.a;
+        if (view.getTop() > 0) {
+            rf5Var.C0(0, view.getTop(), null);
+        }
+    }
+
+    @Override // si9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ze2 ze2Var;
+        jg5 jg5Var = this.a;
+        if (jg5Var.F1.getChildCount() <= 0 || (ze2Var = jg5Var.P2) == null) {
+            return;
+        }
+        if (!ze2Var.u && !ze2Var.t && jg5Var.N1.M0() > jg5Var.E1.G - 5) {
+            jg5Var.P2.l(false);
+        }
+        jg5Var.B1();
+        jg5Var.b.invalidate();
     }
 }

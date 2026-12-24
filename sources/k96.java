@@ -1,97 +1,46 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import java.util.WeakHashMap;
+import android.content.ComponentName;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public class k96 {
-    public final View a;
-    public View b;
-    public final yvc c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final Rect h = new Rect();
-    public final xm1 i;
-    public final hf5 j;
-    public int k;
-    public int l;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public enum k96 {
+    h("DefaultIcon", R.drawable.icon_background_sa, R.mipmap.icon_foreground_sa, 2131754222, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF39("VintageIcon", R.drawable.icon_6_background_sa, R.mipmap.icon_6_foreground_sa, 2131754218, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF59("AquaIcon", R.drawable.icon_4_background_sa, R.mipmap.icon_foreground_sa, 2131754224, false),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF79("PremiumIcon", R.drawable.icon_3_background_sa, R.mipmap.icon_3_foreground_sa, 2131754220, true),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF99("TurboIcon", R.drawable.icon_5_background_sa, R.mipmap.icon_5_foreground_sa, 2131754219, true),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF119("NoxIcon", R.mipmap.icon_2_background_sa, R.mipmap.icon_foreground_sa, 2131754221, true);
 
-    public k96(View view, boolean z, yvc yvcVar) {
-        xm1 xm1Var = new xm1(this, (byte) 7);
-        this.i = xm1Var;
-        hf5 hf5Var = new hf5(this, (byte) 1);
-        this.j = hf5Var;
-        this.a = view;
-        this.c = yvcVar;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            view.getViewTreeObserver().addOnGlobalLayoutListener(hf5Var);
-            view.addOnLayoutChangeListener(xm1Var);
-        }
-        view.addOnAttachStateChangeListener(new j96(this, z, view));
+    public final String a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final boolean e;
+    public ComponentName f;
+
+    k96(String str, int i, int i2, int i3, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = z;
     }
 
-    public final void a() {
-        if (this.e) {
-            if (this.l < cm.M(20.0f) + cm.n) {
-                return;
-            } else {
-                this.e = false;
-            }
+    public final ComponentName a(Context context) {
+        ComponentName componentName = this.f;
+        if (componentName != null) {
+            return componentName;
         }
-        yvc yvcVar = this.c;
-        if (yvcVar != null) {
-            yvcVar.a(Integer.valueOf(this.l));
-        }
-    }
-
-    public void b(boolean z) {
-        this.d = z;
-        d();
-    }
-
-    public final boolean c() {
-        return this.l > cm.M(20.0f) + cm.n || this.e;
-    }
-
-    public final void d() {
-        int height;
-        if (this.d) {
-            return;
-        }
-        boolean z = this.f;
-        View view = this.a;
-        if (z) {
-            View view2 = this.b;
-            if (view2 != null) {
-                view = view2;
-            }
-            WeakHashMap weakHashMap = c2d.a;
-            cod a = v1d.a(view);
-            height = a != null ? a.a.f(8).d : 0;
-            this.l = height;
-        } else {
-            Rect rect = this.h;
-            view.getWindowVisibleDisplayFrame(rect);
-            View view3 = this.b;
-            if (view3 != null) {
-                view = view3;
-            }
-            height = view.getHeight() - rect.bottom;
-            this.l = height;
-        }
-        if (this.g) {
-            height = Math.max(0, height - cm.n);
-            this.l = height;
-        }
-        boolean z2 = this.k != height;
-        this.k = height;
-        if (z2) {
-            a();
-        }
+        ComponentName componentName2 = new ComponentName(context.getPackageName(), "org.telegram.messenger." + this.a);
+        this.f = componentName2;
+        return componentName2;
     }
 }

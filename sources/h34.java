@@ -1,53 +1,63 @@
 // default package
 
-import android.os.Bundle;
-import android.text.Editable;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-import android.view.inputmethod.InputConnectionWrapper;
-import android.widget.EditText;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class h34 {
+    public final int a;
+    public final long b;
+    public final long c;
+    public boolean e;
+    public final /* synthetic */ byte g;
+    public final /* synthetic */ tw7 h;
+    public boolean d = false;
+    public long f = -1;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class h34 extends InputConnectionWrapper {
-    public final EditText a;
-    public final c5g b;
+    public h34(tw7 tw7Var, int i, long j, long j2, byte b) {
+        this.g = b;
+        this.h = tw7Var;
+        this.a = i;
+        this.b = j;
+        this.c = j2;
+    }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h34(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
-        super(inputConnection, false);
-        c5g c5gVar = new c5g((byte) 19);
-        this.a = editText;
-        this.b = c5gVar;
-        if (c34.j != null) {
-            c34 a = c34.a();
-            if (a.b() != 1 || editorInfo == null) {
-                return;
-            }
-            if (editorInfo.extras == null) {
-                editorInfo.extras = new Bundle();
-            }
-            ok okVar = a.e;
-            okVar.getClass();
-            Bundle bundle = editorInfo.extras;
-            is7 is7Var = (is7) ((zpa) okVar.c).b;
-            int a2 = is7Var.a(4);
-            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? is7Var.b.getInt(a2 + is7Var.a) : 0);
-            editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
+    public final void a() {
+        boolean z;
+        byte b = this.g;
+        tw7 tw7Var = this.h;
+        switch (b) {
+            case 0:
+                n54 n54Var = (n54) tw7Var;
+                if (n54Var.u1 == null || n54Var.getVisibility() != 0 || !n54Var.L0) {
+                    z = false;
+                    break;
+                } else {
+                    z = true;
+                    break;
+                }
+                break;
+            default:
+                z = ((b97) tw7Var).N();
+                break;
         }
+        this.d = z;
+        if (z) {
+            return;
+        }
+        if (this.e) {
+            pk7.u1(this.a).S4(2, 0, this.b, this.c, null);
+        }
+        this.f = -1L;
     }
 
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean deleteSurroundingText(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        return yk2.G(this, editableText, i, i2, false) || super.deleteSurroundingText(i, i2);
-    }
-
-    @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean deleteSurroundingTextInCodePoints(int i, int i2) {
-        Editable editableText = this.a.getEditableText();
-        this.b.getClass();
-        return yk2.G(this, editableText, i, i2, true) || super.deleteSurroundingTextInCodePoints(i, i2);
+    public final void b() {
+        if (this.d) {
+            if (this.f == -1) {
+                this.f = System.currentTimeMillis();
+            } else if (System.currentTimeMillis() - this.f > 2000) {
+                this.e = true;
+                this.f = System.currentTimeMillis();
+                pk7.u1(this.a).S4(10, 0, this.b, this.c, null);
+            }
+        }
     }
 }

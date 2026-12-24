@@ -1,8 +1,6 @@
 // default package
 
-import android.R;
-
-/* loaded from: classes.dex */
-public abstract class vh9 {
-    public static final int[] a = {R.attr.minWidth, R.attr.minHeight, org.telegram.messenger.beta.R.attr.externalRouteEnabledDrawable, org.telegram.messenger.beta.R.attr.externalRouteEnabledDrawableStatic, org.telegram.messenger.beta.R.attr.mediaRouteButtonTint};
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public interface vh9 {
 }

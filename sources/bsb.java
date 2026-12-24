@@ -1,38 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class bsb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qtb b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class bsb implements zrb {
+    public static final u50 d = new u50(7);
+    public final Object a = new Object();
+    public volatile zrb b;
+    public Object c;
 
-    public /* synthetic */ bsb(qtb qtbVar, boolean z, byte b) {
-        this.a = b;
-        this.b = qtbVar;
-        this.c = z;
+    public bsb(zrb zrbVar) {
+        this.b = zrbVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        qtb qtbVar = this.b;
-        switch (b) {
-            case 0:
-                qtbVar.V = null;
-                qtbVar.e = false;
-                qtbVar.p(z);
-                break;
-            case 1:
-                qtbVar.d(z);
-                break;
-            default:
-                if (!z) {
-                    qtbVar.N0.b(false, false);
-                    break;
+    @Override // zrb
+    public final Object get() {
+        zrb zrbVar = this.b;
+        u50 u50Var = d;
+        if (zrbVar != u50Var) {
+            synchronized (this.a) {
+                if (this.b != u50Var) {
+                    Object obj = this.b.get();
+                    this.c = obj;
+                    this.b = u50Var;
+                    return obj;
                 }
-                break;
+            }
         }
+        return this.c;
+    }
+
+    public final String toString() {
+        Object obj = this.b;
+        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
+        }
+        sb.append(obj);
+        sb.append(")");
+        return sb.toString();
     }
 }

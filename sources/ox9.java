@@ -1,50 +1,106 @@
 // default package
 
-import android.view.View;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ox9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ky9 b;
-    public final /* synthetic */ mm0 c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ox9 extends z2 implements RandomAccess {
+    public final Object[] a;
+    public final int b;
+    public int c;
+    public int d;
 
-    public /* synthetic */ ox9(ky9 ky9Var, mm0 mm0Var, byte b) {
-        this.a = b;
-        this.b = ky9Var;
-        this.c = mm0Var;
+    public ox9(int i, Object[] objArr) {
+        this.a = objArr;
+        if (i < 0) {
+            ila.j(nu9.k(i, "ring buffer filled size should not be negative but it is "));
+            throw null;
+        }
+        if (i <= objArr.length) {
+            this.b = objArr.length;
+            this.d = i;
+        } else {
+            StringBuilder m = nu9.m(i, "ring buffer filled size: ", " cannot be larger than the buffer size: ");
+            m.append(objArr.length);
+            throw new IllegalArgumentException(m.toString().toString());
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mm0 mm0Var = this.c;
-        ky9 ky9Var = this.b;
-        switch (b) {
-            case 0:
-                View J1 = ky9Var.J1(mm0Var);
-                if (J1 instanceof g2a) {
-                    g2a g2aVar = (g2a) J1;
-                    g2aVar.A();
-                    g2aVar.getEditText().setSelection(0);
-                    break;
-                }
-                break;
-            case 1:
-                ky9Var.g3(mm0Var);
-                break;
-            case 2:
-                ky9Var.g3(mm0Var);
-                break;
-            case 3:
-                ky9Var.h3(mm0Var);
-                break;
-            case 4:
-                ky9Var.g3(mm0Var);
-                break;
-            default:
-                ky9Var.g3(mm0Var);
-                break;
+    @Override // z2
+    public final int c() {
+        return this.d;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        int i2 = this.d;
+        if (i < 0 || i >= i2) {
+            xu3.e(o40.i(i, i2, "index: ", ", size: "));
+            return null;
         }
+        return this.a[(this.c + i) % this.b];
+    }
+
+    public final void i() {
+        if (20 > this.d) {
+            throw new IllegalArgumentException(("n shouldn't be greater than the buffer size: n = 20, size = " + this.d).toString());
+        }
+        int i = this.c;
+        int i2 = this.b;
+        int i3 = (i + 20) % i2;
+        Object[] objArr = this.a;
+        if (i > i3) {
+            Arrays.fill(objArr, i, i2, (Object) null);
+            Arrays.fill(objArr, 0, i3, (Object) null);
+        } else {
+            Arrays.fill(objArr, i, i3, (Object) null);
+        }
+        this.c = i3;
+        this.d -= 20;
+    }
+
+    @Override // z2, java.util.List, java.util.Collection, java.lang.Iterable
+    public final Iterator iterator() {
+        return new nx9(this);
+    }
+
+    @Override // z2, java.util.List, java.util.Collection
+    public final Object[] toArray(Object[] objArr) {
+        Object[] objArr2;
+        objArr.getClass();
+        int length = objArr.length;
+        int i = this.d;
+        if (length < i) {
+            objArr = Arrays.copyOf(objArr, i);
+        }
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = 0;
+        int i5 = 0;
+        while (true) {
+            objArr2 = this.a;
+            if (i5 >= i2 || i3 >= this.b) {
+                break;
+            }
+            objArr[i5] = objArr2[i3];
+            i5++;
+            i3++;
+        }
+        while (i5 < i2) {
+            objArr[i5] = objArr2[i4];
+            i5++;
+            i4++;
+        }
+        if (i2 < objArr.length) {
+            objArr[i2] = null;
+        }
+        return objArr;
+    }
+
+    @Override // z2, java.util.List, java.util.Collection
+    public final Object[] toArray() {
+        return toArray(new Object[c()]);
     }
 }

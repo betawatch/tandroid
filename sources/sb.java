@@ -1,9 +1,9 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tlgen.TLMethod_bots_updateStarRefProgram;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sb implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,33 +21,33 @@ public final /* synthetic */ class sb implements Runnable {
         fc fcVar = this.b;
         switch (b) {
             case 0:
-                l21.u(fcVar.getParentActivity(), on6.M0((fcVar.c0 || fcVar.e0.end_date != 0) ? 2131754299 : 2131754312, null));
+                s11.u(fcVar.getParentActivity(), wi6.M0((fcVar.Z || fcVar.b0.end_date != 0) ? 2131754299 : 2131754312, null));
                 break;
             case 1:
-                fcVar.Z.g(fcVar.e0.end_date != 0 ? yja.f((r3 - fcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
-                if (fcVar.e0.end_date != 0 && fcVar.h0) {
-                    cm.g3(fcVar.b0, 1000L);
+                fcVar.W.g(fcVar.b0.end_date != 0 ? aea.f((r3 - fcVar.getConnectionsManager().getCurrentTime()) * 1000) : null, true);
+                if (fcVar.b0.end_date != 0 && fcVar.e0) {
+                    bm.h3(fcVar.Y, 1000L);
                     break;
                 }
                 break;
             default:
-                TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
-                updatestarrefprogram.bot = fcVar.getMessagesController().o1(fcVar.V);
-                TL_payments.starRefProgram starrefprogram = fcVar.e0;
-                updatestarrefprogram.commission_permille = starrefprogram.commission_permille;
+                TLMethod_bots_updateStarRefProgram tLMethod_bots_updateStarRefProgram = new TLMethod_bots_updateStarRefProgram();
+                tLMethod_bots_updateStarRefProgram.bot = fcVar.getMessagesController().q1(fcVar.S);
+                TL_payments.starRefProgram starrefprogram = fcVar.b0;
+                tLMethod_bots_updateStarRefProgram.commission_permille = starrefprogram.commission_permille;
                 int i = starrefprogram.duration_months;
-                updatestarrefprogram.duration_months = i;
-                int i2 = updatestarrefprogram.flags;
+                tLMethod_bots_updateStarRefProgram.duration_months = i;
+                int i2 = tLMethod_bots_updateStarRefProgram.flags;
                 if (i > 0) {
-                    updatestarrefprogram.flags = i2 | 1;
+                    tLMethod_bots_updateStarRefProgram.flags = i2 | 1;
                     starrefprogram.duration_months = i | 1;
                 } else {
-                    updatestarrefprogram.flags = i2 & (-2);
+                    tLMethod_bots_updateStarRefProgram.flags = i2 & (-2);
                     starrefprogram.duration_months = i & (-2);
                 }
-                ee eeVar = new ee(3, null, fcVar.getParentActivity());
-                eeVar.r(150L);
-                fcVar.getConnectionsManager().sendRequest(updatestarrefprogram, new tb(fcVar, eeVar, b2));
+                de deVar = new de(3, null, fcVar.getParentActivity());
+                deVar.r(150L);
+                fcVar.getConnectionsManager().sendRequest(tLMethod_bots_updateStarRefProgram, new tb(fcVar, deVar, b2));
                 break;
         }
     }

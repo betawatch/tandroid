@@ -1,31 +1,41 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class s90 extends wi0 {
-    public final ArrayList a;
+public final class s90 extends s13 {
+    public final String a;
+    public final byte[] b;
 
-    public s90(ArrayList arrayList) {
-        this.a = arrayList;
+    public s90(String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof wi0)) {
+        if (!(obj instanceof s13)) {
             return false;
         }
-        return this.a.equals(((s90) ((wi0) obj)).a);
+        s13 s13Var = (s13) obj;
+        s90 s90Var = (s90) s13Var;
+        if (!this.a.equals(s90Var.a)) {
+            return false;
+        }
+        if (s13Var instanceof s90) {
+            s90Var = (s90) s13Var;
+        }
+        return Arrays.equals(this.b, s90Var.b);
     }
 
     public final int hashCode() {
-        return 1000003 ^ this.a.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return "BatchedLogRequest{logRequests=" + this.a + "}";
+        return "File{filename=" + this.a + ", contents=" + Arrays.toString(this.b) + "}";
     }
 }

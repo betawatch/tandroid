@@ -1,38 +1,57 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fy5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gy5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+public final class fy5 implements Iterable {
+    public static final fy5 d = new fy5(1, 0, 1);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public /* synthetic */ fy5(gy5 gy5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = gy5Var;
-        this.c = j;
-        this.d = j2;
+    public fy5(int i, int i2, int i3) {
+        if (i3 == 0) {
+            vi6.i("Step must be non-zero.");
+            throw null;
+        }
+        if (i3 == Integer.MIN_VALUE) {
+            vi6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
+            throw null;
+        }
+        this.a = i;
+        this.b = jbf.a(i, i2, i3);
+        this.c = i3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                gy5 gy5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = gy5Var.i.u;
-                String str = gy5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                cm.f3(new fy5(gy5Var, j, j2, (byte) 1));
-                break;
-            default:
-                gy5 gy5Var2 = this.b;
-                v18.f(gy5Var2.h).k(v18.Z1, gy5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
-                break;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof fy5)) {
+            return false;
         }
+        if (isEmpty() && ((fy5) obj).isEmpty()) {
+            return true;
+        }
+        fy5 fy5Var = (fy5) obj;
+        return this.a == fy5Var.a && this.b == fy5Var.b;
+    }
+
+    public final int hashCode() {
+        if (isEmpty()) {
+            return -1;
+        }
+        return (this.a * 31) + this.b;
+    }
+
+    public final boolean isEmpty() {
+        return this.a > this.b;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new ey5(this.a, this.b, this.c);
+    }
+
+    public final String toString() {
+        return this.a + ".." + this.b;
     }
 }

@@ -1,49 +1,54 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
+import android.os.Build;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m22 implements vvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+public final class m22 extends ou4 {
+    public final u22 L;
 
-    public /* synthetic */ m22(KeyEvent.Callback callback, byte b) {
-        this.a = b;
-        this.b = callback;
+    public m22(u22 u22Var, k0c k0cVar, Context context) {
+        super(context, k0cVar);
+        this.L = u22Var;
     }
 
-    @Override // vvc
-    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
-        byte b = this.a;
-        KeyEvent.Callback callback = this.b;
-        switch (b) {
-            case 0:
-                d42 d42Var = (d42) callback;
-                CharSequence charSequence = (CharSequence) obj;
-                d32 d32Var = d42Var.b2;
-                d32Var.setText(charSequence);
-                d32Var.A(charSequence.length(), charSequence.length());
-                d42Var.H0();
-                break;
-            case 1:
-                d42 d42Var2 = (d42) callback;
-                CharSequence charSequence2 = (CharSequence) obj;
-                a32 a32Var = d42Var2.Q1;
-                a32Var.setText(charSequence2);
-                a32Var.A(charSequence2.length(), charSequence2.length());
-                d42Var2.H0();
-                break;
-            default:
-                yd1 yd1Var = (yd1) callback;
-                od1 od1Var = yd1Var.f;
-                od1Var.setText((CharSequence) obj);
-                od1Var.l();
-                od1Var.m(true);
-                md1 md1Var = yd1Var.g0;
-                cm.r(md1Var);
-                md1Var.run();
-                break;
+    public final boolean h() {
+        n7 n7Var = this.r;
+        boolean isFocused = n7Var.isFocused();
+        u22 u22Var = this.L;
+        boolean z = isFocused && u22Var.G;
+        if (n7Var.length() == 0 && !z) {
+            u22Var.getClass();
+            if (!n7Var.hasFocus()) {
+                return false;
+            }
+            if (Build.VERSION.SDK_INT < 28) {
+                u22Var.c.requestFocus();
+                return false;
+            }
+            n7Var.clearFocus();
+            return false;
         }
+        if (n7Var.length() > 0) {
+            n7Var.setText("");
+        }
+        u22Var.j(n7Var);
+        if (!n7Var.hasFocus()) {
+            return true;
+        }
+        if (Build.VERSION.SDK_INT < 28) {
+            u22Var.c.requestFocus();
+            return true;
+        }
+        n7Var.clearFocus();
+        return true;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        this.L.A0(this.r, true);
+        return super.onInterceptTouchEvent(motionEvent);
     }
 }

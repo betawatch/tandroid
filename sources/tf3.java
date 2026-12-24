@@ -1,227 +1,61 @@
 // default package
 
-import java.io.EOFException;
-import java.io.InterruptedIOException;
-import java.util.Arrays;
-import org.telegram.tgnet.TLObject;
+import android.os.Build;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class tf3 implements qe4 {
-    public final ab3 b;
-    public final long c;
-    public long d;
-    public int f;
-    public int h;
-    public byte[] e = new byte[65536];
-    public final byte[] a = new byte[TLObject.FLAG_12];
+public final /* synthetic */ class tf3 implements cu8 {
+    public final /* synthetic */ eg3 a;
+    public final /* synthetic */ zf3 b;
 
-    static {
-        h57.a("media3.extractor");
+    public /* synthetic */ tf3(eg3 eg3Var, zf3 zf3Var) {
+        this.a = eg3Var;
+        this.b = zf3Var;
     }
 
-    public tf3(ab3 ab3Var, long j, long j2) {
-        this.b = ab3Var;
-        this.d = j;
-        this.c = j2;
-    }
-
-    public final boolean a(int i, boolean z) {
-        b(i);
-        int i2 = this.h - this.f;
-        while (i2 < i) {
-            tf3 tf3Var = this;
-            int i3 = i;
-            boolean z2 = z;
-            i2 = tf3Var.d(this.e, this.f, i3, i2, z2);
-            if (i2 == -1) {
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0064, code lost:
+    
+        if (r7.b != false) goto L37;
+     */
+    @Override // cu8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean apply(Object obj) {
+        Boolean bool;
+        d0b d0bVar;
+        is4 is4Var = (is4) obj;
+        eg3 eg3Var = this.a;
+        eg3Var.getClass();
+        if (this.b.A0 && ((bool = eg3Var.k) == null || !bool.booleanValue())) {
+            int i = is4Var.N;
+            if (i != -1 && i > 2) {
+                String str = is4Var.t;
+                if (str != null) {
+                    switch (str) {
+                        case "audio/eac3-joc":
+                        case "audio/ac3":
+                        case "audio/ac4":
+                        case "audio/eac3":
+                            if (Build.VERSION.SDK_INT >= 32) {
+                                d0b d0bVar2 = eg3Var.i;
+                                if (d0bVar2 != null) {
+                                    break;
+                                }
+                            }
+                            break;
+                        default:
+                            if (Build.VERSION.SDK_INT >= 32 || (d0bVar = eg3Var.i) == null || !d0bVar.b || !d0bVar.c() || !eg3Var.i.d() || !eg3Var.i.a(eg3Var.j, is4Var)) {
+                                return false;
+                            }
+                            break;
+                    }
+                }
+                if (Build.VERSION.SDK_INT >= 32) {
+                }
                 return false;
             }
-            tf3Var.h = tf3Var.f + i2;
-            this = tf3Var;
-            i = i3;
-            z = z2;
         }
-        this.f += i;
         return true;
-    }
-
-    public final void b(int i) {
-        int i2 = this.f + i;
-        byte[] bArr = this.e;
-        if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, ovc.j(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
-        }
-    }
-
-    public final int c(int i, int i2, byte[] bArr) {
-        tf3 tf3Var;
-        int min;
-        b(i2);
-        int i3 = this.h;
-        int i4 = this.f;
-        int i5 = i3 - i4;
-        if (i5 == 0) {
-            tf3Var = this;
-            min = tf3Var.d(this.e, i4, i2, 0, true);
-            if (min == -1) {
-                return -1;
-            }
-            tf3Var.h += min;
-        } else {
-            tf3Var = this;
-            min = Math.min(i2, i5);
-        }
-        System.arraycopy(tf3Var.e, tf3Var.f, bArr, i, min);
-        tf3Var.f += min;
-        return min;
-    }
-
-    public final int d(byte[] bArr, int i, int i2, int i3, boolean z) {
-        if (Thread.interrupted()) {
-            throw new InterruptedIOException();
-        }
-        int read = this.b.read(bArr, i + i3, i2 - i3);
-        if (read != -1) {
-            return i3 + read;
-        }
-        if (i3 == 0 && z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
-
-    @Override // qe4
-    public final void e(int i, int i2, byte[] bArr) {
-        l(bArr, i, i2, false);
-    }
-
-    @Override // qe4
-    public final boolean f(byte[] bArr, int i, int i2, boolean z) {
-        int min;
-        int i3 = this.h;
-        if (i3 == 0) {
-            min = 0;
-        } else {
-            min = Math.min(i3, i2);
-            System.arraycopy(this.e, 0, bArr, i, min);
-            i(min);
-        }
-        int i4 = min;
-        while (i4 < i2 && i4 != -1) {
-            i4 = d(bArr, i, i2, i4, z);
-        }
-        if (i4 != -1) {
-            this.d += i4;
-        }
-        return i4 != -1;
-    }
-
-    public final int g(int i) {
-        tf3 tf3Var;
-        int min = Math.min(this.h, i);
-        i(min);
-        if (min == 0) {
-            byte[] bArr = this.a;
-            tf3Var = this;
-            min = tf3Var.d(bArr, 0, Math.min(i, bArr.length), 0, true);
-        } else {
-            tf3Var = this;
-        }
-        if (min != -1) {
-            tf3Var.d += min;
-        }
-        return min;
-    }
-
-    @Override // qe4
-    public final long getLength() {
-        return this.c;
-    }
-
-    @Override // qe4
-    public final long getPosition() {
-        return this.d;
-    }
-
-    public final boolean h(int i, boolean z) {
-        int min = Math.min(this.h, i);
-        i(min);
-        int i2 = min;
-        while (i2 < i && i2 != -1) {
-            byte[] bArr = this.a;
-            i2 = d(bArr, -i2, Math.min(i, bArr.length + i2), i2, z);
-        }
-        if (i2 != -1) {
-            this.d += i2;
-        }
-        return i2 != -1;
-    }
-
-    public final void i(int i) {
-        int i2 = this.h - i;
-        this.h = i2;
-        this.f = 0;
-        byte[] bArr = this.e;
-        byte[] bArr2 = i2 < bArr.length - TLObject.FLAG_19 ? new byte[65536 + i2] : bArr;
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        this.e = bArr2;
-    }
-
-    @Override // qe4
-    public final boolean l(byte[] bArr, int i, int i2, boolean z) {
-        if (!a(i2, z)) {
-            return false;
-        }
-        System.arraycopy(this.e, this.f - i2, bArr, i, i2);
-        return true;
-    }
-
-    @Override // qe4
-    public final long m() {
-        return this.d + this.f;
-    }
-
-    @Override // qe4
-    public final void n(int i) {
-        a(i, false);
-    }
-
-    @Override // ab3
-    public final int read(byte[] bArr, int i, int i2) {
-        tf3 tf3Var;
-        int i3 = this.h;
-        int i4 = 0;
-        if (i3 != 0) {
-            int min = Math.min(i3, i2);
-            System.arraycopy(this.e, 0, bArr, i, min);
-            i(min);
-            i4 = min;
-        }
-        if (i4 == 0) {
-            tf3Var = this;
-            i4 = tf3Var.d(bArr, i, i2, 0, true);
-        } else {
-            tf3Var = this;
-        }
-        if (i4 != -1) {
-            tf3Var.d += i4;
-        }
-        return i4;
-    }
-
-    @Override // qe4
-    public final void readFully(byte[] bArr, int i, int i2) {
-        f(bArr, i, i2, false);
-    }
-
-    @Override // qe4
-    public final void t() {
-        this.f = 0;
-    }
-
-    @Override // qe4
-    public final void v(int i) {
-        h(i, false);
     }
 }

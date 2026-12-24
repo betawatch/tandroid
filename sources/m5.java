@@ -3,31 +3,31 @@
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m5 implements pm9 {
+public final /* synthetic */ class m5 implements ph9 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ m5(byte b) {
         this.a = b;
     }
 
-    @Override // pm9
-    public final void d(int i, View view) {
+    @Override // ph9
+    public final void e(int i, View view) {
         switch (this.a) {
             case 0:
                 break;
             case 1:
-                if (view instanceof a40) {
-                    ((a40) view).a();
+                if (view instanceof q30) {
+                    ((q30) view).a();
                     break;
                 }
                 break;
             default:
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                if (view instanceof mn8) {
-                    mn8 mn8Var = (mn8) view;
-                    mn8Var.y.c(mn8Var);
+                boolean z = ChatAttachAlertPhotoLayout.Q1;
+                if (view instanceof li8) {
+                    li8 li8Var = (li8) view;
+                    li8Var.y.c(li8Var);
                     break;
                 }
                 break;

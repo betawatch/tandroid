@@ -1,17 +1,23 @@
 // default package
 
-import android.view.MotionEvent;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface hv6 {
-    ca5 E();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class hv6 implements Runnable {
+    public final /* synthetic */ MediaController a;
 
-    void J();
+    public hv6(MediaController mediaController) {
+        this.a = mediaController;
+    }
 
-    boolean d0(MotionEvent motionEvent, boolean z);
-
-    ca5 k();
-
-    void x();
+    @Override // java.lang.Runnable
+    public final void run() {
+        MediaController mediaController = this.a;
+        fc7 fc7Var = mediaController.v0;
+        if (fc7Var == null) {
+            return;
+        }
+        uf4.I(fc7Var.K1).e0(mediaController.v0.I0(), true, false);
+    }
 }

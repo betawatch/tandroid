@@ -1,26 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class j90 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+public final class j90 extends ks2 {
+    public final eb0 a;
 
-    public final float a(long j) {
-        if (j < this.d) {
-            return 0.0f;
+    public j90(eb0 eb0Var) {
+        js2 js2Var = js2.a;
+        this.a = eb0Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        long j2 = this.f;
-        if (j2 < 0 || j < j2) {
-            return tj6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
+        if (!(obj instanceof ks2)) {
+            return false;
         }
-        float f = this.g;
-        return (tj6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+        if (!this.a.equals(((j90) ((ks2) obj)).a)) {
+            return false;
+        }
+        Object obj2 = js2.a;
+        return obj2.equals(obj2);
+    }
+
+    public final int hashCode() {
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ js2.a.hashCode();
+    }
+
+    public final String toString() {
+        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + js2.a + "}";
     }
 }

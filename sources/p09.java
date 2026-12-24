@@ -1,113 +1,52 @@
 // default package
 
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.Shader;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public class p09 {
-    public final f6c a;
-    public LinearGradient d;
-    public final int g;
-    public final int h;
-    public final int i;
-    public final int j;
-    public boolean m;
-    public boolean n;
-    public float b = 0.5f;
-    public float c = 0.5f;
-    public final Matrix e = new Matrix();
-    public final Paint f = new Paint(1);
-    public final int[] l = new int[5];
-    public float o = 1.0f;
-    public float p = 1.5f;
-    public float q = 0.0f;
-    public final int k = -1;
+public final class p09 implements q7, i80 {
+    public final /* synthetic */ ProfileActivity a;
 
-    public p09(int i, int i2, int i3, int i4, f6c f6cVar) {
-        this.a = f6cVar;
-        this.g = i;
-        this.h = i2;
-        this.i = i3;
-        this.j = i4;
+    public /* synthetic */ p09(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    public final void a() {
-        LinearGradient linearGradient;
-        int b = b(this.g);
-        int b2 = b(this.h);
-        int i = this.i;
-        int b3 = i < 0 ? 0 : b(i);
-        int i2 = this.j;
-        int b4 = i2 < 0 ? 0 : b(i2);
-        int i3 = this.k;
-        int b5 = i3 < 0 ? 0 : b(i3);
-        LinearGradient linearGradient2 = this.d;
-        int[] iArr = this.l;
-        if (linearGradient2 != null && iArr[0] == b && iArr[1] == b2 && iArr[2] == b3 && iArr[3] == b4 && iArr[4] == b5) {
+    @Override // i80
+    public final void I() {
+        this.a.presentFragment(new f80());
+        dismiss();
+    }
+
+    @Override // q7
+    public final void N() {
+        RectF rectF = ProfileActivity.g7;
+        g5a.d(new ys8(this.a, (byte) 5));
+    }
+
+    @Override // i80
+    public final void dismiss() {
+        this.a.T0.U(null, null);
+    }
+
+    @Override // i80
+    public final void j(int i, int i2) {
+        RectF rectF = ProfileActivity.g7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().Y4(i, a);
+        if (profileActivity.w2 == null && profileActivity.v2 == null) {
             return;
         }
-        iArr[0] = b;
-        iArr[1] = b2;
-        iArr[2] = b3;
-        iArr[3] = b4;
-        iArr[4] = b5;
-        if (b3 == 0) {
-            linearGradient = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1]}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient;
-        } else if (b4 == 0) {
-            LinearGradient linearGradient3 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2]}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient3;
-            linearGradient = linearGradient3;
-        } else if (b5 == 0) {
-            LinearGradient linearGradient4 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3]}, new float[]{0.0f, 0.5f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient4;
-            linearGradient = linearGradient4;
-        } else {
-            LinearGradient linearGradient5 = new LinearGradient(0.0f, this.o * 100.0f, this.p * 100.0f, this.q * 100.0f, new int[]{iArr[0], iArr[1], iArr[2], iArr[3], iArr[4]}, new float[]{0.0f, 0.425f, 0.655f, 0.78f, 1.0f}, Shader.TileMode.CLAMP);
-            this.d = linearGradient5;
-            linearGradient = linearGradient5;
-        }
-        linearGradient.setLocalMatrix(this.e);
-        this.f.setShader(this.d);
+        UndoView undoView = profileActivity.M;
+        TLRPC.User Z1 = profileActivity.getMessagesController().Z1(Long.valueOf(a));
+        TLRPC.UserFull userFull = profileActivity.w2;
+        undoView.k(a, i2, Z1, Integer.valueOf(userFull != null ? userFull.ttl_period : profileActivity.v2.ttl_period), null, null);
     }
 
-    public final int b(int i) {
-        int c = c(i);
-        if (!this.n) {
-            return c;
-        }
-        return Color.argb(Color.alpha(c), Color.red(c) - 15, Color.green(c) - 15, Color.blue(c) - 15);
-    }
-
-    public int c(int i) {
-        return j6c.u0(i, this.a);
-    }
-
-    public final void d(int i, float f, int i2, int i3, float f2, int i4) {
-        a();
-        boolean z = this.m;
-        Matrix matrix = this.e;
-        int i5 = i4 - i2;
-        if (z) {
-            matrix.reset();
-            matrix.postScale((i3 - i) / 100.0f, i5 / 100.0f, this.b * 100.0f, this.c * 100.0f);
-            matrix.postTranslate(f, f2);
-            this.d.setLocalMatrix(matrix);
-            return;
-        }
-        a();
-        matrix.reset();
-        matrix.postScale((i3 - i) / 100.0f, (i5 << 1) / 100.0f, 75.0f, 50.0f);
-        matrix.postTranslate(f, (-r9) + f2);
-        this.d.setLocalMatrix(matrix);
-    }
-
-    public final void e(RectF rectF) {
-        d((int) rectF.left, 0.0f, (int) rectF.top, (int) rectF.right, 0.0f, (int) rectF.bottom);
+    @Override // q7
+    public final void e() {
     }
 }

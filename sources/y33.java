@@ -1,244 +1,210 @@
 // default package
 
-import android.app.ActivityManager;
+import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.hardware.SensorManager;
-import android.os.Environment;
-import android.os.StatFs;
-import android.util.Log;
-import j$.util.DesugarCollections;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Locale;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_phone_createConferenceCall;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class y33 {
-    public static final HashMap f;
-    public static final String g;
-    public final Context a;
-    public final dx5 b;
-    public final es c;
-    public final lu4 d;
-    public final le1 e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class y33 extends sz0 {
+    public final FrameLayout O1;
+    public final l61 P1;
+    public final l61 Q1;
+    public final ArrayList R1;
+    public final HashSet S1;
+    public boolean T1;
+    public jmc U1;
 
-    static {
-        HashMap hashMap = new HashMap();
-        f = hashMap;
-        fr1.p(5, hashMap, "armeabi", 6, "armeabi-v7a");
-        fr1.p(9, hashMap, "arm64-v8a", 0, "x86");
-        hashMap.put("x86_64", 1);
-        Locale locale = Locale.US;
-        g = "Crashlytics Android SDK/20.1.1";
-    }
-
-    public y33(Context context, dx5 dx5Var, es esVar, lu4 lu4Var, le1 le1Var) {
-        this.a = context;
-        this.b = dx5Var;
-        this.c = esVar;
-        this.d = lu4Var;
-        this.e = le1Var;
-    }
-
-    public static sa0 c(zjd zjdVar, int i) {
-        String str = (String) zjdVar.c;
-        String str2 = (String) zjdVar.b;
-        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) zjdVar.d;
-        int i2 = 0;
-        if (stackTraceElementArr == null) {
-            stackTraceElementArr = new StackTraceElement[0];
-        }
-        zjd zjdVar2 = (zjd) zjdVar.e;
-        if (i >= 8) {
-            zjd zjdVar3 = zjdVar2;
-            while (zjdVar3 != null) {
-                zjdVar3 = (zjd) zjdVar3.e;
-                i2++;
-            }
-        }
-        int i3 = i2;
-        List d = d(stackTraceElementArr, 4);
-        if (d == null) {
-            ild.c("Null frames");
-            return null;
-        }
-        byte b = (byte) (0 | 1);
-        sa0 c = (zjdVar2 == null || i3 != 0) ? null : c(zjdVar2, i + 1);
-        if (b == 1) {
-            return new sa0(str, str2, d, c, i3);
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((b & 1) == 0) {
-            sb.append(" overflowCount");
-        }
-        wzb.b(xv2.o("Missing required properties:", sb));
-        return null;
-    }
-
-    public static List d(StackTraceElement[] stackTraceElementArr, int i) {
+    public y33(Activity activity, HashSet hashSet) {
+        super((Context) activity, (e) null, false, false, (k0c) new n83());
         ArrayList arrayList = new ArrayList();
-        for (StackTraceElement stackTraceElement : stackTraceElementArr) {
-            va0 va0Var = new va0();
-            va0Var.e = i;
-            va0Var.f = (byte) (va0Var.f | 4);
-            long j = 0;
-            long max = stackTraceElement.isNativeMethod() ? Math.max(stackTraceElement.getLineNumber(), 0L) : 0L;
-            String str = stackTraceElement.getClassName() + "." + stackTraceElement.getMethodName();
-            String fileName = stackTraceElement.getFileName();
-            if (!stackTraceElement.isNativeMethod() && stackTraceElement.getLineNumber() > 0) {
-                j = stackTraceElement.getLineNumber();
+        this.R1 = arrayList;
+        HashSet hashSet2 = new HashSet();
+        this.S1 = hashSet2;
+        arrayList.addAll(hashSet);
+        hashSet2.addAll(hashSet);
+        H(p0c.b5);
+        final byte b = 0;
+        this.r = false;
+        FrameLayout frameLayout = new FrameLayout(activity);
+        this.O1 = frameLayout;
+        final byte b2 = 1;
+        LinearLayout k = xu2.k(activity, 1);
+        frameLayout.addView(k, n6f.e(-1, -1, xw7.D1));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageResource(R.drawable.ic_close_white);
+        imageView.setColorFilter(new PorterDuffColorFilter(-8090220, PorterDuff.Mode.SRC_IN));
+        frameLayout.addView(imageView, n6f.d(24, 24.0f, 53, 0.0f, 14.0f, 14.0f, 0.0f));
+        bdf.a(imageView);
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: x33
+            public final /* synthetic */ y33 b;
+
+            {
+                this.b = this;
             }
-            va0Var.a = max;
-            byte b = (byte) (va0Var.f | 1);
-            va0Var.b = str;
-            va0Var.c = fileName;
-            va0Var.d = j;
-            va0Var.f = (byte) (b | 2);
-            arrayList.add(va0Var.a());
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                y33 y33Var = this.b;
+                switch (b3) {
+                    case 0:
+                        y33Var.dismiss();
+                        break;
+                    case 1:
+                        y33Var.U0(false);
+                        break;
+                    default:
+                        y33Var.U0(true);
+                        break;
+                }
+            }
+        });
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        int M = bm.M(80.0f);
+        int i = p0c.xi;
+        ShapeDrawable I = p0c.I(M, p0c.u0(i, this.H0));
+        n1c M2 = r1c.M(i);
+        k0c k0cVar = this.H0;
+        frameLayout2.setBackground(I);
+        r1c.j(frameLayout2, I, M2, null, k0cVar);
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(R.drawable.filled_calls_users);
+        frameLayout2.addView(imageView2, n6f.e(56, 56, 17));
+        k.addView(frameLayout2, n6f.t(80, 80, 1, 2, 21, 2, 13));
+        int i2 = p0c.A6;
+        ud6 a = sef.a(activity, 20.0f, i2, true, this.H0);
+        a.setText(wi6.M0(2131749155, null));
+        a.setGravity(17);
+        k.addView(a, n6f.t(-1, -2, 1, 2, 0, 2, 4));
+        ud6 a2 = sef.a(activity, 14.0f, i2, false, this.H0);
+        a2.setText(bm.W2(wi6.M0(2131749156, null)));
+        a2.setGravity(17);
+        a2.setMaxWidth(in5.a(a2.getText(), a2.getPaint()));
+        k.addView(a2, n6f.t(-1, -2, 1, 2, 0, 2, 23));
+        jmc jmcVar = this.U1;
+        if (jmcVar != null) {
+            jmcVar.O(false);
         }
-        return DesugarCollections.unmodifiableList(arrayList);
+        qe3 qe3Var = new qe3();
+        qe3Var.m = false;
+        qe3Var.C = false;
+        qe3Var.o(a73.h);
+        qe3Var.n(350L);
+        this.j1.setItemAnimator(qe3Var);
+        this.j1.setOnItemClickListener(new uv2(this, (byte) 6));
+        FrameLayout frameLayout3 = new FrameLayout(activity);
+        LinearLayout k2 = xu2.k(activity, 0);
+        k2.setPadding(bm.M(14.0f) + this.s0, bm.M(14.0f), bm.M(14.0f) + this.s0, bm.M(14.0f));
+        frameLayout3.addView(k2, n6f.e(-1, -2, 87));
+        l61 l61Var = new l61(this.H0, activity, true);
+        this.P1 = l61Var;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "x  ");
+        spannableStringBuilder.setSpan(new gp2(R.drawable.profile_phone, 0), 0, 1, 33);
+        spannableStringBuilder.append((CharSequence) wi6.M0(2131749153, null));
+        l61Var.i(spannableStringBuilder, false, true);
+        k2.addView(l61Var, n6f.q(-1, 48, 1.0f, xw7.D1, 0, 0, 6, 0));
+        l61Var.setOnClickListener(new View.OnClickListener(this) { // from class: x33
+            public final /* synthetic */ y33 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                y33 y33Var = this.b;
+                switch (b3) {
+                    case 0:
+                        y33Var.dismiss();
+                        break;
+                    case 1:
+                        y33Var.U0(false);
+                        break;
+                    default:
+                        y33Var.U0(true);
+                        break;
+                }
+            }
+        });
+        l61 l61Var2 = new l61(this.H0, activity, true);
+        this.Q1 = l61Var2;
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+        spannableStringBuilder2.append((CharSequence) "x  ");
+        spannableStringBuilder2.setSpan(new gp2(R.drawable.profile_video, 0), 0, 1, 33);
+        spannableStringBuilder2.append((CharSequence) wi6.M0(2131749154, null));
+        l61Var2.i(spannableStringBuilder2, false, true);
+        k2.addView(l61Var2, n6f.q(-1, 48, 1.0f, xw7.D1, 6, 0, 0, 0));
+        final byte b3 = 2;
+        l61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: x33
+            public final /* synthetic */ y33 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b32 = b3;
+                y33 y33Var = this.b;
+                switch (b32) {
+                    case 0:
+                        y33Var.dismiss();
+                        break;
+                    case 1:
+                        y33Var.U0(false);
+                        break;
+                    default:
+                        y33Var.U0(true);
+                        break;
+                }
+            }
+        });
+        this.b.addView(frameLayout3, n6f.e(-1, -2, 87));
+        bi9 bi9Var = this.j1;
+        int i3 = this.s0;
+        bi9Var.setPadding(i3, 0, i3, bm.M(76.0f));
     }
 
-    public static ta0 e() {
-        return new ta0(0L, "0", "0");
+    @Override // sz0
+    public final ai9 C0(bi9 bi9Var) {
+        jmc jmcVar = new jmc(bi9Var, getContext(), this.a, 0, true, new ka2(this, (byte) 14), this.H0);
+        this.U1 = jmcVar;
+        return jmcVar;
     }
 
-    public final List a() {
-        byte b = (byte) (((byte) (0 | 1)) | 2);
-        es esVar = this.c;
-        String str = esVar.e;
-        if (str == null) {
-            ild.c("Null name");
-            return null;
-        }
-        String str2 = esVar.b;
-        if (b == 3) {
-            return Collections.singletonList(new ra0(str, str2, 0L, 0L));
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((b & 1) == 0) {
-            sb.append(" baseAddress");
-        }
-        if ((b & 2) == 0) {
-            sb.append(" size");
-        }
-        wzb.b(xv2.o("Missing required properties:", sb));
-        return null;
+    @Override // sz0
+    public final CharSequence F0() {
+        return wi6.M0(2131749155, null);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0050  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005a A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x0077  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00a3  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final za0 b(int i) {
-        boolean z;
-        Float f2;
-        long j;
-        Intent registerReceiver;
-        int intExtra;
-        int intExtra2;
-        Context context = this.a;
-        boolean z2 = false;
-        try {
-            registerReceiver = context.registerReceiver(null, new IntentFilter("android.intent.action.BATTERY_CHANGED"));
-        } catch (IllegalStateException e) {
-            e = e;
-            z = false;
+    public final void U0(boolean z) {
+        if (this.T1) {
+            return;
         }
-        if (registerReceiver != null) {
-            int intExtra3 = registerReceiver.getIntExtra("status", -1);
-            z = intExtra3 != -1 && (intExtra3 == 2 || intExtra3 == 5);
-            try {
-                intExtra = registerReceiver.getIntExtra("level", -1);
-                intExtra2 = registerReceiver.getIntExtra("scale", -1);
-            } catch (IllegalStateException e2) {
-                e = e2;
-                Log.e("FirebaseCrashlytics", "An error occurred getting battery state.", e);
-                f2 = null;
-                if (f2 != null) {
-                }
-                if (z) {
-                }
-                if (!yq2.h()) {
-                }
-                long a = yq2.a(context);
-                ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
-                ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo);
-                j = a - memoryInfo.availMem;
-                if (j <= 0) {
-                }
-                long blockSize = new StatFs(Environment.getDataDirectory().getPath()).getBlockSize();
-                ya0 ya0Var = new ya0();
-                ya0Var.a = r5;
-                ya0Var.b = r0;
-                byte b = (byte) (ya0Var.g | 1);
-                ya0Var.c = z2;
-                ya0Var.d = i;
-                ya0Var.e = j;
-                ya0Var.f = (r6.getBlockCount() * blockSize) - (blockSize * r6.getAvailableBlocks());
-                ya0Var.g = (byte) (((byte) (((byte) (((byte) (b | 2)) | 4)) | 8)) | 16);
-                return ya0Var.a();
-            }
-            if (intExtra != -1 && intExtra2 != -1) {
-                f2 = Float.valueOf(intExtra / intExtra2);
-                Double valueOf = f2 != null ? Double.valueOf(f2.doubleValue()) : null;
-                int i2 = (z || f2 == null) ? 1 : ((double) f2.floatValue()) < 0.99d ? 2 : 3;
-                if (!yq2.h() && ((SensorManager) context.getSystemService("sensor")).getDefaultSensor(8) != null) {
-                    z2 = true;
-                }
-                long a2 = yq2.a(context);
-                ActivityManager.MemoryInfo memoryInfo2 = new ActivityManager.MemoryInfo();
-                ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo2);
-                j = a2 - memoryInfo2.availMem;
-                if (j <= 0) {
-                    j = 0;
-                }
-                long blockSize2 = new StatFs(Environment.getDataDirectory().getPath()).getBlockSize();
-                ya0 ya0Var2 = new ya0();
-                ya0Var2.a = valueOf;
-                ya0Var2.b = i2;
-                byte b2 = (byte) (ya0Var2.g | 1);
-                ya0Var2.c = z2;
-                ya0Var2.d = i;
-                ya0Var2.e = j;
-                ya0Var2.f = (r6.getBlockCount() * blockSize2) - (blockSize2 * r6.getAvailableBlocks());
-                ya0Var2.g = (byte) (((byte) (((byte) (((byte) (b2 | 2)) | 4)) | 8)) | 16);
-                return ya0Var2.a();
-            }
-        } else {
-            z = false;
-        }
-        f2 = null;
-        if (f2 != null) {
-        }
-        if (z) {
-        }
-        if (!yq2.h()) {
-            z2 = true;
-        }
-        long a22 = yq2.a(context);
-        ActivityManager.MemoryInfo memoryInfo22 = new ActivityManager.MemoryInfo();
-        ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo22);
-        j = a22 - memoryInfo22.availMem;
-        if (j <= 0) {
-        }
-        long blockSize22 = new StatFs(Environment.getDataDirectory().getPath()).getBlockSize();
-        ya0 ya0Var22 = new ya0();
-        ya0Var22.a = valueOf;
-        ya0Var22.b = i2;
-        byte b22 = (byte) (ya0Var22.g | 1);
-        ya0Var22.c = z2;
-        ya0Var22.d = i;
-        ya0Var22.e = j;
-        ya0Var22.f = (r6.getBlockCount() * blockSize22) - (blockSize22 * r6.getAvailableBlocks());
-        ya0Var22.g = (byte) (((byte) (((byte) (((byte) (b22 | 2)) | 4)) | 8)) | 16);
-        return ya0Var22.a();
+        this.T1 = true;
+        l61 l61Var = z ? this.Q1 : this.P1;
+        l61Var.setLoading(true);
+        HashSet hashSet = new HashSet();
+        hashSet.addAll(this.S1);
+        TLMethod_phone_createConferenceCall tLMethod_phone_createConferenceCall = new TLMethod_phone_createConferenceCall();
+        tLMethod_phone_createConferenceCall.random_id = Utilities.b.nextInt();
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_phone_createConferenceCall, new bk1((Object) this, (Object) l61Var, z, (Object) hashSet, (byte) 3));
     }
 }

@@ -1,25 +1,56 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ije {
-    public static final ije b;
-    public static final ije c;
-    public final CancellationException a;
+public abstract class ije implements Cloneable {
+    public final gle a;
+    public gle b;
 
-    static {
-        if (zuf.d) {
-            c = null;
-            b = null;
-        } else {
-            c = new ije(null);
-            b = new ije(null);
+    public ije(gle gleVar) {
+        this.a = gleVar;
+        if (gleVar.m()) {
+            vi6.i("Default instance must be immutable.");
+            throw null;
         }
+        this.b = (gle) gleVar.d(4);
     }
 
-    public ije(CancellationException cancellationException) {
-        this.a = cancellationException;
+    public final gle a() {
+        boolean m = this.b.m();
+        gle gleVar = this.b;
+        if (m) {
+            gleVar.getClass();
+            lte.c.a(gleVar.getClass()).zzf(gleVar);
+            gleVar.j();
+            gleVar = this.b;
+        }
+        gleVar.getClass();
+        if (gle.c(gleVar, true)) {
+            return gleVar;
+        }
+        throw new xwe();
+    }
+
+    public final void b() {
+        if (this.b.m()) {
+            return;
+        }
+        gle gleVar = (gle) this.a.d(4);
+        lte.c.a(gleVar.getClass()).zzg(gleVar, this.b);
+        this.b = gleVar;
+    }
+
+    public final Object clone() {
+        ije ijeVar = (ije) this.a.d(5);
+        boolean m = this.b.m();
+        gle gleVar = this.b;
+        if (m) {
+            gleVar.getClass();
+            lte.c.a(gleVar.getClass()).zzf(gleVar);
+            gleVar.j();
+            gleVar = this.b;
+        }
+        ijeVar.b = gleVar;
+        return ijeVar;
     }
 }

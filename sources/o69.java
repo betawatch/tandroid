@@ -1,21 +1,33 @@
 // default package
 
-import org.telegram.ui.ProfileActivity;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class o69 extends zha {
-    public final /* synthetic */ ProfileActivity e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class o69 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
+    public final /* synthetic */ TL_wallet.card c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o69(ProfileActivity profileActivity, n69 n69Var) {
-        super(n69Var);
-        this.e = profileActivity;
+    public /* synthetic */ o69(e eVar, TL_wallet.card cardVar, byte b) {
+        this.a = b;
+        this.b = eVar;
+        this.c = cardVar;
     }
 
-    @Override // zha, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.n6 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_wallet.card cardVar = this.c;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                eVar.presentFragment(new e8d(eVar.getCurrentAccount(), cardVar.address));
+                break;
+            default:
+                eVar.presentFragment(new e8d(eVar.getCurrentAccount(), cardVar.address));
+                break;
+        }
     }
 }

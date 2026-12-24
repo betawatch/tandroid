@@ -1,40 +1,14 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class otd implements am8 {
-    public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ bm8 c;
+public final class otd {
+    public final LinkedHashSet a = new LinkedHashSet();
+    public final m37 b;
 
-    public otd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, bm8 bm8Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = bm8Var;
-    }
-
-    @Override // am8
-    public final void a(Status status) {
-        if (!status.b()) {
-            this.b.setException(nce.a(status));
-            return;
-        }
-        BasePendingResult basePendingResult = this.a;
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        mif.j("Result has already been consumed.", !basePendingResult.j);
-        try {
-            if (!basePendingResult.d.await(0L, timeUnit)) {
-                basePendingResult.e(Status.n);
-            }
-        } catch (InterruptedException unused) {
-            basePendingResult.e(Status.f);
-        }
-        mif.j("Result is not ready.", basePendingResult.g());
-        this.b.setResult(this.c.d(basePendingResult.j()));
+    public otd(m37 m37Var) {
+        this.b = m37Var;
     }
 }

@@ -1,22 +1,37 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface wv5 {
-    void a(float f);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class wv5 extends dv5 {
+    @Override // ev5
+    public final /* bridge */ /* synthetic */ ev5 a(Object obj) {
+        f(obj);
+        return this;
+    }
 
-    void b(ActionBarLayout actionBarLayout, boolean z);
+    public final void f(Object obj) {
+        obj.getClass();
+        c(obj);
+    }
 
-    void e(int[] iArr);
-
-    boolean h(e eVar, ActionBarLayout actionBarLayout);
-
-    boolean j();
-
-    boolean k(ActionBarLayout actionBarLayout);
-
-    boolean l(ActionBarLayout actionBarLayout, xv5 xv5Var);
+    public final xv5 g() {
+        int i = this.b;
+        if (i == 0) {
+            int i2 = xv5.c;
+            return nk9.s;
+        }
+        Object[] objArr = this.a;
+        if (i != 1) {
+            xv5 p = xv5.p(i, objArr);
+            this.b = p.size();
+            this.c = true;
+            return p;
+        }
+        Object obj = objArr[0];
+        Objects.requireNonNull(obj);
+        int i3 = xv5.c;
+        return new hya(obj);
+    }
 }

@@ -1,20 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class tfd implements yvc {
-    public final /* synthetic */ vfd a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ long c;
-
-    public /* synthetic */ tfd(vfd vfdVar, boolean z, long j) {
-        this.a = vfdVar;
-        this.b = z;
-        this.c = j;
-    }
-
-    @Override // yvc
-    public final void a(Object obj) {
-        this.a.q0(this.c, (String) obj, this.b);
-    }
+public final class tfd {
+    public float c;
+    public float a = Float.MAX_VALUE;
+    public float b = -3.4028235E38f;
+    public final StringBuilder d = new StringBuilder();
+    public final ArrayList e = new ArrayList();
 }

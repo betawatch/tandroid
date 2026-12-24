@@ -1,45 +1,68 @@
 // default package
 
-import android.net.Uri;
-import androidx.core.content.FileProvider;
-import java.io.File;
-import java.io.IOException;
-import java.util.HashMap;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
 public final class yj4 {
-    public final String a;
-    public final HashMap b = new HashMap();
+    public int a;
+    public CharSequence b;
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final /* synthetic */ ck4 h;
 
-    public yj4(String str) {
-        this.a = str;
+    public yj4(ck4 ck4Var, int i, CharSequence charSequence, boolean z) {
+        this.h = ck4Var;
+        this.a = i;
+        this.b = charSequence;
+        this.g = z;
     }
 
-    public final File a(Uri uri) {
-        String encodedPath = uri.getEncodedPath();
-        int indexOf = encodedPath.indexOf(47, 1);
-        if (indexOf == -1) {
-            nn6.j(uri, "Unable to find path from root: ");
-            return null;
-        }
-        String decode = Uri.decode(encodedPath.substring(1, indexOf));
-        String decode2 = Uri.decode(encodedPath.substring(indexOf + 1));
-        File file = (File) this.b.get(decode);
-        if (file == null) {
-            nn6.j(uri, "Unable to find configured root for ");
-            return null;
-        }
-        File file2 = new File(file, decode2);
-        try {
-            File canonicalFile = file2.getCanonicalFile();
-            if (FileProvider.e(canonicalFile.getPath()).startsWith(FileProvider.e(file.getPath()).concat("/"))) {
-                return canonicalFile;
+    public final int a(boolean z) {
+        int i;
+        int i2;
+        CharSequence charSequence = this.b;
+        ck4 ck4Var = this.h;
+        int ceil = (int) Math.ceil(in5.h(charSequence, ck4Var.b));
+        this.c = ceil;
+        int i3 = 0;
+        if (z) {
+            i = ck4Var.K.c0(this.a);
+            if (i < 0) {
+                i = 0;
             }
-            throw new SecurityException("Resolved path jumped beyond configured root");
-        } catch (IOException unused) {
-            nn6.j(file2, "Failed to resolve canonical path for ");
-            return null;
+            if (z) {
+                this.d = i;
+            }
+        } else {
+            i = this.d;
         }
+        if (i > 0) {
+            i2 = bm.M(-2.0f) + bm.M(10.0f) + Math.max(bm.M(7.333f), (int) Math.ceil(ck4Var.c.measureText(String.format("%d", Integer.valueOf(i)))));
+        } else {
+            if (!this.e && ck4Var.n) {
+                i3 = bm.M(12.333f);
+            }
+            i2 = i3;
+        }
+        return Math.max(bm.M(16.0f), ceil + i2);
+    }
+
+    public final void b(String str) {
+        TextPaint textPaint = this.h.b;
+        if (TextUtils.equals(this.b, str)) {
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+        this.b = spannableStringBuilder;
+        CharSequence m = sy3.m(spannableStringBuilder, textPaint.getFontMetricsInt(), false, null, 0);
+        this.b = m;
+        this.b = fc7.M5(m, null, textPaint.getFontMetricsInt(), false);
+        this.g = false;
     }
 }

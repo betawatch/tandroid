@@ -1,72 +1,21 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class p2a implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final /* synthetic */ q2a e;
+public final class p2a {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final int b;
 
-    public p2a(q2a q2aVar) {
-        this.e = q2aVar;
-        this.c = q2aVar.d;
-        this.d = q2aVar.c;
+    static {
+        String str = spc.a;
+        c = "0";
+        d = "1";
     }
 
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
-        }
-        q2a q2aVar = this.e;
-        Object[] objArr = q2aVar.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % q2aVar.b;
-        this.c = i - 1;
-        return true;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        byte b = this.a;
-        if (b == 0) {
-            return a();
-        }
-        if (b == 1) {
-            return true;
-        }
-        if (b == 2) {
-            return false;
-        }
-        nn6.k("hasNext called when the iterator is in the FAILED state.");
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        }
-        if (b == 2 || !a()) {
-            wd5.o();
-            return null;
-        }
-        this.a = (byte) 0;
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    public p2a(String str, int i) {
+        this.a = str;
+        this.b = i;
     }
 }

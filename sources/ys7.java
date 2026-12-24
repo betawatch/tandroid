@@ -1,47 +1,67 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class ys7 implements Closeable, df6 {
-    public static final pa5 e = new pa5("MobileVisionBase", "");
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final tu6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
+public final class ys7 {
+    public static final SparseArray a;
+    public static final /* synthetic */ ys7[] b;
 
-    public ys7(tu6 tu6Var, Executor executor) {
-        this.b = tu6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) tu6Var.b).incrementAndGet();
-        tu6Var.a(executor, r1e.a, cancellationTokenSource.getToken()).addOnFailureListener(e4g.f);
+    /* JADX INFO: Fake field, exist only in values array */
+    ys7 EF0;
+
+    static {
+        ys7 ys7Var = new ys7("MOBILE", 0);
+        ys7 ys7Var2 = new ys7("WIFI", 1);
+        ys7 ys7Var3 = new ys7("MOBILE_MMS", 2);
+        ys7 ys7Var4 = new ys7("MOBILE_SUPL", 3);
+        ys7 ys7Var5 = new ys7("MOBILE_DUN", 4);
+        ys7 ys7Var6 = new ys7("MOBILE_HIPRI", 5);
+        ys7 ys7Var7 = new ys7("WIMAX", 6);
+        ys7 ys7Var8 = new ys7("BLUETOOTH", 7);
+        ys7 ys7Var9 = new ys7("DUMMY", 8);
+        ys7 ys7Var10 = new ys7("ETHERNET", 9);
+        ys7 ys7Var11 = new ys7("MOBILE_FOTA", 10);
+        ys7 ys7Var12 = new ys7("MOBILE_IMS", 11);
+        ys7 ys7Var13 = new ys7("MOBILE_CBS", 12);
+        ys7 ys7Var14 = new ys7("WIFI_P2P", 13);
+        ys7 ys7Var15 = new ys7("MOBILE_IA", 14);
+        ys7 ys7Var16 = new ys7("MOBILE_EMERGENCY", 15);
+        ys7 ys7Var17 = new ys7("PROXY", 16);
+        ys7 ys7Var18 = new ys7("VPN", 17);
+        ys7 ys7Var19 = new ys7("NONE", 18);
+        b = new ys7[]{ys7Var, ys7Var2, ys7Var3, ys7Var4, ys7Var5, ys7Var6, ys7Var7, ys7Var8, ys7Var9, ys7Var10, ys7Var11, ys7Var12, ys7Var13, ys7Var14, ys7Var15, ys7Var16, ys7Var17, ys7Var18, ys7Var19};
+        SparseArray sparseArray = new SparseArray();
+        a = sparseArray;
+        sparseArray.put(0, ys7Var);
+        sparseArray.put(1, ys7Var2);
+        sparseArray.put(2, ys7Var3);
+        sparseArray.put(3, ys7Var4);
+        sparseArray.put(4, ys7Var5);
+        sparseArray.put(5, ys7Var6);
+        sparseArray.put(6, ys7Var7);
+        sparseArray.put(7, ys7Var8);
+        sparseArray.put(8, ys7Var9);
+        sparseArray.put(9, ys7Var10);
+        sparseArray.put(10, ys7Var11);
+        sparseArray.put(11, ys7Var12);
+        sparseArray.put(12, ys7Var13);
+        sparseArray.put(13, ys7Var14);
+        sparseArray.put(14, ys7Var15);
+        sparseArray.put(15, ys7Var16);
+        sparseArray.put(16, ys7Var17);
+        sparseArray.put(17, ys7Var18);
+        sparseArray.put(-1, ys7Var19);
     }
 
-    public final synchronized Task c(q16 q16Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new us7("This detector is already closed!", 14));
-        }
-        if (q16Var.b < 32 || q16Var.c < 32) {
-            return Tasks.forException(new us7("InputImage width and height should be at least 32!", 3));
-        }
-        return this.b.a(this.d, new r1b(this, q16Var), this.c.getToken());
+    public static ys7 valueOf(String str) {
+        return (ys7) Enum.valueOf(ys7.class, str);
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @z68(ue6.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.t(this.d);
-        }
+    public static ys7[] values() {
+        return (ys7[]) b.clone();
     }
 }

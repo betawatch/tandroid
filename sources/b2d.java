@@ -1,40 +1,48 @@
 // default package
 
-import android.util.SparseArray;
-import android.view.View;
-import android.view.ViewGroup;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class b2d {
-    public static final ArrayList d = new ArrayList();
-    public WeakHashMap a;
-    public SparseArray b;
-    public WeakReference c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b2d implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d2d b;
 
-    public final View a(View view) {
-        int size;
-        WeakHashMap weakHashMap = this.a;
-        if (weakHashMap != null && weakHashMap.containsKey(view)) {
-            if (view instanceof ViewGroup) {
-                ViewGroup viewGroup = (ViewGroup) view;
-                for (int childCount = viewGroup.getChildCount() - 1; childCount >= 0; childCount--) {
-                    View a = a(viewGroup.getChildAt(childCount));
-                    if (a != null) {
-                        return a;
-                    }
+    public /* synthetic */ b2d(d2d d2dVar, byte b) {
+        this.a = b;
+        this.b = d2dVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        byte b2 = 2;
+        d2d d2dVar = this.b;
+        switch (b) {
+            case 0:
+                d2dVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d2dVar.k.invalidate();
+                if (d2dVar.n > 1.0f && d2dVar.r == null) {
+                    ValueAnimator ofInt = ValueAnimator.ofInt(bm.M(12.0f), 0);
+                    d2dVar.r = ofInt;
+                    ofInt.addUpdateListener(new b2d(d2dVar, b2));
+                    d2dVar.r.setDuration(350 - valueAnimator.getCurrentPlayTime());
+                    d2dVar.r.start();
+                    break;
                 }
-            }
-            ArrayList arrayList = (ArrayList) view.getTag(R.id.tag_unhandled_key_listeners);
-            if (arrayList != null && arrayList.size() - 1 >= 0) {
-                arrayList.get(size).getClass();
-                nhc.g();
-            }
+                break;
+            case 1:
+                d2dVar.m = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                d2dVar.k.invalidate();
+                break;
+            default:
+                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                if (d2dVar.i <= d2dVar.o / 2) {
+                    intValue = -intValue;
+                }
+                d2dVar.p = intValue;
+                d2dVar.k.invalidate();
+                break;
         }
-        return null;
     }
 }

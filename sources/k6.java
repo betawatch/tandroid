@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.graphics.drawable.Drawable;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class k6 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -22,11 +22,11 @@ public final class k6 extends AnimatorListenerAdapter {
         ActionBarLayout actionBarLayout = this.b;
         switch (b) {
             case 0:
-                Drawable drawable = ActionBarLayout.z1;
+                Drawable drawable = ActionBarLayout.w1;
                 actionBarLayout.D(false);
                 break;
             default:
-                Drawable drawable2 = ActionBarLayout.z1;
+                Drawable drawable2 = ActionBarLayout.w1;
                 actionBarLayout.D(false);
                 break;
         }
@@ -36,7 +36,7 @@ public final class k6 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                this.b.F0 = System.currentTimeMillis();
+                this.b.C0 = System.currentTimeMillis();
                 break;
             default:
                 super.onAnimationStart(animator);

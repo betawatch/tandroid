@@ -1,91 +1,25 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ab4 implements cs7 {
-    public static final ew4 g;
-    public static final ew4 h;
-    public final String a;
-    public final String b;
-    public final long c;
-    public final long d;
-    public final byte[] e;
-    public int f;
+public interface ab4 extends p93 {
+    void b(int i, int i2, byte[] bArr);
 
-    static {
-        dw4 dw4Var = new dw4();
-        dw4Var.s = ns7.n("application/id3");
-        g = new ew4(dw4Var);
-        dw4 dw4Var2 = new dw4();
-        dw4Var2.s = ns7.n("application/x-scte35");
-        h = new ew4(dw4Var2);
-    }
+    boolean c(byte[] bArr, int i, int i2, boolean z);
 
-    public ab4(String str, String str2, long j, long j2, byte[] bArr) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.d = j2;
-        this.e = bArr;
-    }
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    @Override // cs7
-    public final ew4 a() {
-        String str = this.a;
-        str.getClass();
-        switch (str) {
-            case "urn:scte:scte35:2014:bin":
-                return h;
-            case "https://aomedia.org/emsg/ID3":
-            case "https://developer.apple.com/streaming/emsg-id3":
-                return g;
-            default:
-                return null;
-        }
-    }
+    long e();
 
-    @Override // cs7
-    public final byte[] c() {
-        if (a() != null) {
-            return this.e;
-        }
-        return null;
-    }
+    void f(int i);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ab4.class != obj.getClass()) {
-            return false;
-        }
-        ab4 ab4Var = (ab4) obj;
-        return this.c == ab4Var.c && this.d == ab4Var.d && Objects.equals(this.a, ab4Var.a) && this.b.equals(ab4Var.b) && Arrays.equals(this.e, ab4Var.e);
-    }
+    long getLength();
 
-    public final int hashCode() {
-        int i = this.f;
-        if (i != 0) {
-            return i;
-        }
-        String str = this.a;
-        int k = xv2.k((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.b);
-        long j = this.c;
-        int i2 = (k + ((int) (j ^ (j >>> 32)))) * 31;
-        long j2 = this.d;
-        int hashCode = Arrays.hashCode(this.e) + ((i2 + ((int) (j2 ^ (j2 >>> 32)))) * 31);
-        this.f = hashCode;
-        return hashCode;
-    }
+    long getPosition();
 
-    public final String toString() {
-        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
-    }
+    void i();
 
-    @Override // cs7
-    public final void b(m57 m57Var) {
-    }
+    void j(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

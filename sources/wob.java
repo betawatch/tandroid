@@ -1,43 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wob implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xob b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class wob implements yd0 {
+    public final is4 a;
 
-    public /* synthetic */ wob(xob xobVar, byte b) {
-        this.a = b;
-        this.b = xobVar;
+    public wob(is4 is4Var) {
+        this.a = is4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xob xobVar = this.b;
-        switch (b) {
-            case 0:
-                yob yobVar = xobVar.v;
-                yobVar.s = 0;
-                yobVar.requestLayout();
-                zob zobVar = yobVar.O;
-                zobVar.L(zobVar.getWidth(), zobVar.getHeight());
-                zobVar.requestLayout();
-                break;
-            case 1:
-                yob yobVar2 = xobVar.v;
-                yobVar2.s = 0;
-                yobVar2.requestLayout();
-                zob zobVar2 = yobVar2.O;
-                zobVar2.L(zobVar2.getWidth(), zobVar2.getHeight());
-                zobVar2.requestLayout();
-                break;
-            case 2:
-                xobVar.v.post(new wob(xobVar, (byte) 3));
-                break;
-            default:
-                xobVar.v.y = true;
-                break;
-        }
+    @Override // yd0
+    public final int getType() {
+        return 1718776947;
     }
 }

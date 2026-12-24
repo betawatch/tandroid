@@ -1,13 +1,23 @@
 // default package
 
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_startHistoryImport;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class fia extends TLRPC.Document {
-    public final CharSequence a;
+public final class fia implements RequestDelegate {
+    public final /* synthetic */ TLMethod_messages_startHistoryImport a;
+    public final /* synthetic */ gia b;
 
-    public fia(CharSequence charSequence) {
-        this.a = charSequence;
+    public fia(gia giaVar, TLMethod_messages_startHistoryImport tLMethod_messages_startHistoryImport) {
+        this.b = giaVar;
+        this.a = tLMethod_messages_startHistoryImport;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.g3(new za9(this, tL_error, this.a, (byte) 24));
     }
 }

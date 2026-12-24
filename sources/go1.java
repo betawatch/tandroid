@@ -1,45 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class go1 implements Runnable {
+public final /* synthetic */ class go1 implements xm7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ cba b;
+    public final /* synthetic */ zv1 b;
 
-    public /* synthetic */ go1(cba cbaVar, byte b) {
+    public /* synthetic */ go1(zv1 zv1Var, byte b) {
         this.a = b;
-        this.b = cbaVar;
+        this.b = zv1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // xm7
+    public final void a(int i) {
         byte b = this.a;
-        cba cbaVar = this.b;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                if (!cbaVar.Q) {
-                    cbaVar.Q = true;
-                    cbaVar.a(new go1(cbaVar, (byte) 2), false);
-                    cbaVar.s.invalidate();
+                if (zv1Var.getParentActivity() != null && zv1Var.fragmentView != null && i > 0) {
+                    j41.b0(zv1Var).m(i41.r, i, 0, 0, zv1Var.Ia).j();
                     break;
                 }
                 break;
             case 1:
-                cbaVar.dismiss();
-                break;
-            case 2:
-                cbaVar.getClass();
-                cm.f3(new go1(cbaVar, (byte) 4));
-                break;
-            case 3:
-                cm.f3(new go1(cbaVar, (byte) 5));
-                break;
-            case 4:
-                cbaVar.c();
-                break;
+                zv1 zv1Var2 = this.b;
+                if (i != 0) {
+                    zv1Var2.k(i, 0, false, 0, true, 0);
+                    break;
+                } else {
+                    zv1Var2.F6 = false;
+                    zv1Var2.V9();
+                    break;
+                }
             default:
-                cbaVar.b();
-                break;
+                if (i != 0) {
+                    zv1Var.finishFragment();
+                    break;
+                } else {
+                    zv1Var.Ed(true);
+                    break;
+                }
         }
     }
 }

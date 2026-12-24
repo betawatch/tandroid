@@ -1,7 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface h94 {
-    h94 a(Class cls, j58 j58Var);
+public final /* synthetic */ class h94 implements gf6, y67 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ h94(int i, pq8 pq8Var, pq8 pq8Var2) {
+        this.a = i;
+        this.b = pq8Var;
+        this.c = pq8Var2;
+    }
+
+    @Override // y67
+    public final void a(g47 g47Var, int i) {
+        ((c77) this.b).S(g47Var, i, this.a, (z67) this.c);
+    }
+
+    @Override // gf6
+    public final void invoke(Object obj) {
+        pq8 pq8Var = (pq8) this.b;
+        pq8 pq8Var2 = (pq8) this.c;
+        oq8 oq8Var = (oq8) obj;
+        byte b = this.a;
+        oq8Var.i(b);
+        oq8Var.A(b, pq8Var, pq8Var2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ h94(c77 c77Var, int i, z67 z67Var) {
+        this.b = c77Var;
+        this.a = i;
+        this.c = z67Var;
+    }
 }

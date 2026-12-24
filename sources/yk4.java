@@ -1,66 +1,233 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Iterator;
-import java.util.LinkedList;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class yk4 extends y1 {
-    public static final /* synthetic */ br4 d;
-    public static final /* synthetic */ br4 e;
-    public String a;
-    public long b;
-    public LinkedList c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class yk4 extends ry0 implements tw7 {
+    public static final /* synthetic */ int s1 = 0;
+    public int h1;
+    public final cv i1;
+    public final o82 j1;
+    public final TextView k1;
+    public AnimatorSet l1;
+    public final View m1;
+    public int n1;
+    public boolean o1;
+    public uv2 p1;
+    public final ArrayList q1;
+    public final ArrayList r1;
 
-    static {
-        ff4 ff4Var = new ff4(yk4.class, "FileTypeBox.java");
-        d = ff4Var.e(ff4Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
-        ff4Var.e(ff4Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
-        ff4Var.e(ff4Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
-        e = ff4Var.e(ff4Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
-        ff4Var.e(ff4Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
-        ff4Var.e(ff4Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yk4(om3 om3Var, ArrayList arrayList) {
+        super(om3Var.getParentActivity(), false);
+        byte b = 0;
+        F();
+        this.r1 = arrayList;
+        this.q1 = new ArrayList(om3Var.getMessagesController().I0);
+        int i = 0;
+        while (i < this.q1.size()) {
+            if (((vj7) this.q1.get(i)).d()) {
+                this.q1.remove(i);
+                i--;
+            }
+            i++;
+        }
+        Activity parentActivity = om3Var.getParentActivity();
+        qc2 qc2Var = new qc2(this, parentActivity);
+        this.b = qc2Var;
+        qc2Var.setWillNotDraw(false);
+        ViewGroup viewGroup = this.b;
+        int i2 = this.s0;
+        viewGroup.setPadding(i2, 0, i2, 0);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, bm.i1(), 51);
+        layoutParams.topMargin = bm.M(48.0f);
+        View view = new View(parentActivity);
+        this.m1 = view;
+        r1c.h(p0c.P5, null, view);
+        view.setAlpha(0.0f);
+        view.setVisibility(4);
+        view.setTag(1);
+        this.b.addView(view, layoutParams);
+        cv cvVar = new cv((byte) 20, (Context) parentActivity, (Object) this);
+        this.i1 = cvVar;
+        cvVar.setTag(14);
+        getContext();
+        cvVar.setLayoutManager(new cc6(1, false));
+        o82 o82Var = new o82(this, parentActivity, (byte) 4);
+        this.j1 = o82Var;
+        cvVar.setAdapter(o82Var);
+        cvVar.setVerticalScrollBarEnabled(false);
+        cvVar.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
+        cvVar.setClipToPadding(false);
+        r1c.l(cvVar, 21, p0c.u5, null);
+        cvVar.setOnScrollListener(new zq2(this, (byte) 13));
+        cvVar.setOnItemClickListener(new wk4(this, b));
+        this.b.addView(cvVar, n6f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(parentActivity);
+        this.k1 = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        r1c.X(textView, p0c.d5, null);
+        textView.setTextSize(1, 20.0f);
+        r1c.G(textView, p0c.e5, null);
+        r1c.C(textView, p0c.f5, null);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+        textView.setGravity(16);
+        textView.setText(wi6.M0(2131750749, null));
+        textView.setTypeface(bm.o());
+        this.b.addView(textView, n6f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
+        xw7.e().b(this, xw7.q4);
     }
 
-    @Override // y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        this.a = dcf.b(byteBuffer);
-        this.b = dcf.g(byteBuffer);
-        int remaining = byteBuffer.remaining() / 4;
-        this.c = new LinkedList();
-        for (int i = 0; i < remaining; i++) {
-            this.c.add(dcf.b(byteBuffer));
+    public static ArrayList z0(e eVar, vj7 vj7Var, ArrayList arrayList, boolean z, boolean z2) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            long longValue = ((Long) arrayList.get(i)).longValue();
+            if (qi3.B(longValue)) {
+                TLRPC.EncryptedChat a1 = eVar.getMessagesController().a1(Integer.valueOf((int) (longValue & 4294967295L)));
+                if (a1 != null) {
+                    longValue = a1.user_id;
+                    if (arrayList2.contains(Long.valueOf(longValue))) {
+                        continue;
+                    }
+                } else {
+                    continue;
+                }
+            }
+            if (vj7Var != null) {
+                if (z) {
+                    if (vj7Var.h.contains(Long.valueOf(longValue))) {
+                        continue;
+                    }
+                } else if (vj7Var.i.contains(Long.valueOf(longValue))) {
+                    continue;
+                }
+            }
+            arrayList2.add(Long.valueOf(longValue));
+            if (z2) {
+                break;
+            }
+        }
+        return arrayList2;
+    }
+
+    @Override // ry0
+    public final boolean A() {
+        return false;
+    }
+
+    public final void A0(boolean z) {
+        Integer num;
+        View view = this.m1;
+        Object tag = view.getTag();
+        if (z) {
+            if (tag == null) {
+                return;
+            } else {
+                num = null;
+            }
+        } else if (tag != null) {
+            return;
+        } else {
+            num = 1;
+        }
+        view.setTag(num);
+        byte b = 0;
+        if (z) {
+            view.setVisibility(0);
+        }
+        AnimatorSet animatorSet = this.l1;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.l1 = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, z ? 1.0f : 0.0f));
+        this.l1.setDuration(150L);
+        this.l1.addListener(new xk4(b, this, z));
+        this.l1.start();
+    }
+
+    public final void B0() {
+        cv cvVar = this.i1;
+        int childCount = cvVar.getChildCount();
+        View view = this.m1;
+        TextView textView = this.k1;
+        if (childCount <= 0) {
+            int paddingTop = cvVar.getPaddingTop();
+            this.n1 = paddingTop;
+            cvVar.setTopGlowOffset(paddingTop);
+            textView.setTranslationY(this.n1);
+            view.setTranslationY(this.n1);
+            this.b.invalidate();
+            return;
+        }
+        int i = 0;
+        View childAt = cvVar.getChildAt(0);
+        lh9 lh9Var = (lh9) cvVar.J(childAt);
+        int top = childAt.getTop();
+        if (top < 0 || lh9Var == null || lh9Var.b() != 0) {
+            A0(true);
+        } else {
+            A0(false);
+            i = top;
+        }
+        if (this.n1 != i) {
+            this.n1 = i;
+            cvVar.setTopGlowOffset(i);
+            textView.setTranslationY(this.n1);
+            view.setTranslationY(this.n1);
+            this.b.invalidate();
         }
     }
 
-    @Override // y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        byteBuffer.put(h56.d(this.a));
-        byteBuffer.putInt((int) this.b);
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            byteBuffer.put(h56.d((String) it.next()));
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == xw7.q4) {
+            bm.e0(this.i1, new hn0((byte) 11));
         }
     }
 
-    @Override // y1
-    public final long getContentSize() {
-        return (this.c.size() << 2) + 8;
+    @Override // ry0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        xw7.e().n(this, xw7.q4);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
-        fr1.q(ff4.b(d, this, this));
-        sb.append(this.a);
-        sb.append(";minorVersion=");
-        fr1.q(ff4.b(e, this, this));
-        sb.append(this.b);
-        for (String str : this.c) {
-            sb.append(";compatibleBrand=");
-            sb.append(str);
+    @Override // ry0
+    public final void l0() {
+        super.l0();
+        cv cvVar = this.i1;
+        if (cvVar != null) {
+            try {
+                int u0 = p0c.u0(p0c.xi, this.H0);
+                if (u0 != this.h1) {
+                    this.h1 = u0;
+                    for (int i = 0; i < cvVar.getChildCount(); i++) {
+                        View childAt = cvVar.getChildAt(i);
+                        if ((childAt instanceof ly0) && ((ly0) childAt).getTextView() != null) {
+                            ((ly0) childAt).getTextView().setEmojiColor(u0);
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
         }
-        sb.append("]");
-        return sb.toString();
     }
 }

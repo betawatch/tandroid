@@ -1,17 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class wx3 {
-    public final int a;
-    public final boolean b;
-    public final byte[] c;
-    public final byte[] d;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.view.inputmethod.EditorInfo;
 
-    public wx3(int i, boolean z, byte[] bArr, byte[] bArr2) {
-        this.a = i;
-        this.b = z;
-        this.c = bArr;
-        this.d = bArr2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class wx3 {
+    public static final String[] a = new String[0];
+
+    public static String[] a(EditorInfo editorInfo) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            String[] strArr = editorInfo.contentMimeTypes;
+            if (strArr != null) {
+                return strArr;
+            }
+        } else {
+            Bundle bundle = editorInfo.extras;
+            if (bundle != null) {
+                String[] stringArray = bundle.getStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
+                if (stringArray == null) {
+                    stringArray = editorInfo.extras.getStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES");
+                }
+                if (stringArray != null) {
+                    return stringArray;
+                }
+            }
+        }
+        return a;
+    }
+
+    public static void b(EditorInfo editorInfo, String[] strArr) {
+        if (Build.VERSION.SDK_INT >= 25) {
+            editorInfo.contentMimeTypes = strArr;
+            return;
+        }
+        Bundle bundle = editorInfo.extras;
+        if (bundle == null) {
+            bundle = new Bundle();
+            editorInfo.extras = bundle;
+        }
+        bundle.putStringArray("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
+        editorInfo.extras.putStringArray("android.support.v13.view.inputmethod.EditorInfoCompat.CONTENT_MIME_TYPES", strArr);
+    }
+
+    public static void c(EditorInfo editorInfo, CharSequence charSequence, int i, int i2) {
+        if (editorInfo.extras == null) {
+            editorInfo.extras = new Bundle();
+        }
+        editorInfo.extras.putCharSequence("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SURROUNDING_TEXT", charSequence != null ? new SpannableStringBuilder(charSequence) : null);
+        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_HEAD", i);
+        editorInfo.extras.putInt("androidx.core.view.inputmethod.EditorInfoCompat.CONTENT_SELECTION_END", i2);
     }
 }

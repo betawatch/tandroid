@@ -1,36 +1,133 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class zw9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ky9 b;
-    public final /* synthetic */ int c;
+import android.text.Editable;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public /* synthetic */ zw9(ky9 ky9Var, int i, byte b) {
-        this.a = b;
-        this.b = ky9Var;
-        this.c = i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class zw9 implements vq9 {
+    public final /* synthetic */ dx9 a;
+
+    public zw9(dx9 dx9Var) {
+        this.a = dx9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        ky9 ky9Var = this.b;
-        switch (b) {
-            case 0:
-                ky9Var.l4(i);
-                break;
-            case 1:
-                ky9Var.k4(i);
-                break;
-            case 2:
-                ky9Var.m4(i);
-                break;
-            default:
-                ky9Var.scrollBy(0, i);
-                break;
+    @Override // vq9
+    public final boolean E0(wq9 wq9Var) {
+        wq9 wq9Var2 = this.a.f;
+        wq9Var2.P();
+        wq9Var2.setSelection(wq9Var2.length());
+        return true;
+    }
+
+    @Override // vq9
+    public final void H1(Editable editable) {
+        dx9 dx9Var = this.a;
+        if (dx9Var.y != null) {
+            dx9Var.v();
+            ax9 ax9Var = dx9Var.E;
+            if (ax9Var != null) {
+                ht9 ht9Var = ((rs9) ax9Var).a;
+                wr9 wr9Var = ht9Var.R3;
+                if (wr9Var != null) {
+                    wr9Var.g();
+                }
+                ht9Var.p3.onContentChanged();
+            }
+            TL_iv.PageBlock pageBlock = dx9Var.y.b;
+            if (pageBlock instanceof TL_iv.pageBlockPullquote) {
+                dx9Var.invalidate();
+                return;
+            }
+            if (pageBlock instanceof TL_iv.pageBlockBlockquote) {
+                dx9Var.invalidate();
+                int measuredWidth = dx9Var.getMeasuredWidth();
+                if (measuredWidth > 0) {
+                    if (dx9Var.e(measuredWidth, dx9Var.getPaddingBottom() + dx9Var.h.getMeasuredHeight() + dx9Var.b.getMeasuredHeight() + dx9Var.getPaddingTop()) == dx9Var.P) {
+                        return;
+                    }
+                }
+                dx9Var.requestLayout();
+            }
         }
+    }
+
+    @Override // vq9
+    public final void J(wq9 wq9Var, int i, int i2) {
+        ax9 ax9Var;
+        qyb textSelectionHelper;
+        dx9 dx9Var = this.a;
+        if (dx9Var.n || i == i2 || (ax9Var = dx9Var.E) == null || (textSelectionHelper = ((rs9) ax9Var).a.getTextSelectionHelper()) == null) {
+            return;
+        }
+        wq9Var.post(new n01((Object) this, (Object) wq9Var, i2, (Object) textSelectionHelper, i, (byte) 7));
+    }
+
+    @Override // vq9
+    public final boolean S(wq9 wq9Var) {
+        return false;
+    }
+
+    @Override // vq9
+    public final void T1(wq9 wq9Var) {
+        vl0 vl0Var;
+        dx9 dx9Var = this.a;
+        ax9 ax9Var = dx9Var.E;
+        if (ax9Var == null || (vl0Var = dx9Var.y) == null) {
+            return;
+        }
+        ((rs9) ax9Var).a.b4(vl0Var);
+    }
+
+    @Override // vq9
+    public final boolean b2(boolean z) {
+        return false;
+    }
+
+    @Override // vq9
+    public final void d(wq9 wq9Var) {
+        ax9 ax9Var = this.a.E;
+        if (ax9Var != null) {
+            ht9 ht9Var = ((rs9) ax9Var).a;
+            ht9Var.q4(wq9Var);
+            ht9Var.p3.x(wq9Var, true);
+        }
+    }
+
+    @Override // vq9
+    public final void i1(CharSequence charSequence) {
+        ax9 ax9Var = this.a.E;
+        if (ax9Var != null) {
+            rs9 rs9Var = (rs9) ax9Var;
+            if (charSequence == null || charSequence.length() <= 0) {
+                return;
+            }
+            rs9Var.a.C4(charSequence.toString());
+        }
+    }
+
+    @Override // vq9
+    public final boolean m() {
+        dx9 dx9Var = this.a;
+        ax9 ax9Var = dx9Var.E;
+        if (ax9Var == null || dx9Var.y == null) {
+            return false;
+        }
+        return ((rs9) ax9Var).a.d5();
+    }
+
+    @Override // vq9
+    public final void y(int i, int i2) {
+        wr9 wr9Var;
+        dx9 dx9Var = this.a;
+        ax9 ax9Var = dx9Var.E;
+        if (ax9Var == null || dx9Var.y == null || (wr9Var = ((rs9) ax9Var).a.R3) == null) {
+            return;
+        }
+        wr9Var.f(i, i2);
+    }
+
+    @Override // vq9
+    public final void F0() {
     }
 }

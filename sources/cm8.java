@@ -1,151 +1,311 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.nio.ByteBuffer;
-import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class cm8 extends gkd {
-    public static final byte[] e = {0, 0, -1, -1};
-    public int c;
-    public rd d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class cm8 implements dz2 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ fsc b;
+    public final /* synthetic */ xv6 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ boolean h;
+    public final /* synthetic */ PhotoViewer n;
 
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static byte[] a(byte[] bArr) {
-        boolean o0;
-        boolean z;
-        int i;
-        int i2;
-        rd rdVar = new rd(bArr.length + 1, (byte) 3);
-        rdVar.t0(bArr);
-        int[] iArr = new int[1];
-        boolean[] zArr = new boolean[1];
-        do {
-            o0 = rdVar.o0(iArr[0]);
-            int i3 = iArr[0];
-            iArr[0] = i3 + 1;
-            if (o0) {
-                int i4 = i3 / 8;
-                ((ByteBuffer) rdVar.c).put(i4, (byte) (rdVar.l0(i4) & (~(1 << (i3 % 8)))));
-            }
-            int u0 = rdVar.u0(iArr, 2);
-            if (u0 == 0) {
-                int i5 = ((iArr[0] + 7) & (-8)) / 8;
-                int l0 = (rdVar.l0(i5) & 255) + ((rdVar.l0(i5 + 1) & 255) << 8);
-                iArr[0] = ((i5 + 4) + l0) << 3;
-                if (l0 == 0) {
-                    z = true;
-                    i = rdVar.b;
-                    i2 = iArr[0];
-                    if (i <= i2 / 8) {
-                        o0 = true;
-                    }
-                    if (o0 && z) {
-                        zArr[0] = true;
-                    }
-                }
-            } else if (u0 == 1) {
-                rr4 rr4Var = rr4.e;
-                mr4 mr4Var = mr4.e;
-                while (true) {
-                    int q = rr4Var.q(rdVar, iArr);
-                    if (q == 256) {
-                        break;
-                    }
-                    if (q < 0 || q > 255) {
-                        ej3.e(rdVar, iArr, q);
-                        ej3.c(rdVar, iArr, mr4Var);
-                    }
-                }
-            } else {
-                if (u0 != 2) {
-                    throw new p50(String.format("[%s] Bad compression type '11' at the bit index '%d'.", cm8.class.getSimpleName(), Integer.valueOf(iArr[0])));
-                }
-                jr[] jrVarArr = new jr[2];
-                ej3.d(rdVar, iArr, jrVarArr);
-                jr jrVar = jrVarArr[0];
-                jr jrVar2 = jrVarArr[1];
-                while (true) {
-                    int q2 = jrVar.q(rdVar, iArr);
-                    if (q2 == 256) {
-                        break;
-                    }
-                    if (q2 < 0 || q2 > 255) {
-                        ej3.e(rdVar, iArr, q2);
-                        ej3.c(rdVar, iArr, jrVar2);
-                    }
-                }
-            }
-            z = false;
-            i = rdVar.b;
-            i2 = iArr[0];
-            if (i <= i2 / 8) {
-            }
-            if (o0) {
-                zArr[0] = true;
-            }
-        } while (!o0);
-        if (zArr[0]) {
-            return rdVar.x0(0, wz8.g(i2, 1, 8, -3));
-        }
-        int i6 = i2 % 8;
-        if (i6 == 0 || i6 == 6 || i6 == 7) {
-            rdVar.s0(0);
-        }
-        int i7 = iArr[0];
-        iArr[0] = i7 + 3;
-        return rdVar.x0(0, ((i7 + 2) / 8) + 1);
+    public cm8(PhotoViewer photoViewer, String str, fsc fscVar, xv6 xv6Var, boolean z, int i, int i2, boolean z2) {
+        this.n = photoViewer;
+        this.a = str;
+        this.b = fscVar;
+        this.c = xv6Var;
+        this.d = z;
+        this.e = i;
+        this.f = i2;
+        this.h = z2;
     }
 
-    public final byte[] b(byte[] bArr) {
-        int i = this.c;
-        if (i != 32768 && bArr.length >= i) {
-            return bArr;
+    @Override // dz2
+    public final boolean B() {
+        return false;
+    }
+
+    @Override // dz2
+    public final boolean C(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // dz2
+    public final String E(boolean z) {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean H() {
+        return false;
+    }
+
+    @Override // dz2
+    public final g16 I(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean M() {
+        return this.n.A7 != null;
+    }
+
+    @Override // dz2
+    public final boolean R(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // dz2
+    public final void S(String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.D7 = true;
+        x();
+        photoViewer.o5.p(this.a, this.b, str, null, true, 0L, null, null, photoViewer.u0(), this.c.c, null, null);
+    }
+
+    @Override // dz2
+    public final Boolean T(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean U() {
+        return true;
+    }
+
+    @Override // dz2
+    public final long a() {
+        return this.n.D5;
+    }
+
+    @Override // dz2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // dz2
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // dz2
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // dz2
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // dz2
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // dz2
+    public final void i(CharSequence charSequence, String str, nx1 nx1Var) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.D7 = true;
+        x();
+        photoViewer.o5.p(this.a, this.b, str, charSequence, false, 0L, null, null, photoViewer.u0(), this.c.c, nx1Var, null);
+    }
+
+    @Override // dz2
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // dz2
+    public final boolean k(int i) {
+        return false;
+    }
+
+    @Override // dz2
+    public final void m(String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.D7 = true;
+        x();
+        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, null, null, photoViewer.u0(), this.c.c, null, photoViewer.E7);
+    }
+
+    @Override // dz2
+    public final boolean o() {
+        return true;
+    }
+
+    @Override // dz2
+    public final void t(TLRPC.StickerSet stickerSet, String str) {
+        PhotoViewer photoViewer = this.n;
+        photoViewer.D7 = true;
+        x();
+        photoViewer.o5.p(this.a, this.b, str, null, false, 0L, stickerSet, photoViewer.A7, photoViewer.u0(), this.c.c, null, null);
+    }
+
+    @Override // dz2
+    public final boolean u() {
+        qn8 qn8Var;
+        TLRPC.Chat chat;
+        PhotoViewer photoViewer = this.n;
+        zv1 zv1Var = photoViewer.k4;
+        if ((zv1Var == null || (chat = zv1Var.e) == null || bf2.t(chat)) && (qn8Var = photoViewer.d) != null) {
+            return (qn8Var.Q() && photoViewer.k4 == null) ? false : true;
         }
-        try {
-            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-            Deflater deflater = new Deflater(-1, true);
-            DeflaterOutputStream deflaterOutputStream = new DeflaterOutputStream(byteArrayOutputStream, deflater);
-            deflaterOutputStream.write(bArr, 0, bArr.length);
-            deflaterOutputStream.close();
-            deflater.end();
-            return a(byteArrayOutputStream.toByteArray());
-        } catch (Exception e2) {
-            throw new fkd(42, y40.i("Failed to compress the message: ", e2.getMessage()), e2);
+        return false;
+    }
+
+    @Override // dz2
+    public final void w(String str) {
+        PhotoViewer photoViewer = this.n;
+        qn8 qn8Var = photoViewer.d;
+        if (qn8Var != null) {
+            boolean Q = qn8Var.Q();
+            xv6 xv6Var = this.c;
+            if (Q) {
+                if (photoViewer.k4 == null) {
+                    return;
+                }
+                photoViewer.D7 = true;
+                x();
+                photoViewer.o5.p(this.a, this.b, str, null, false, photoViewer.k4.a(), null, null, photoViewer.u0(), xv6Var.c, null, null);
+                return;
+            }
+            photoViewer.D7 = true;
+            x();
+            xv6Var.h = this.a;
+            photoViewer.d.L(photoViewer.O4, this.b, this.d, this.e, this.f, this.h);
+            xw7.f(znc.t0).m(xw7.y3, Boolean.TRUE);
         }
     }
 
-    public final byte[] c(byte[] bArr) {
-        rd rdVar = new rd(bArr.length + 4, (byte) 3);
-        rdVar.t0(bArr);
-        rdVar.t0(e);
-        rd rdVar2 = this.d;
-        if (rdVar2 == null) {
-            rdVar2 = new rd(0, (byte) 3);
-            this.d = rdVar2;
-        }
-        int i = rdVar2.b;
-        try {
-            dj3.a(rdVar, rdVar2);
-            rd rdVar3 = this.d;
-            byte[] x0 = rdVar3.x0(i, rdVar3.b);
-            rd rdVar4 = this.d;
-            if (((ByteBuffer) rdVar4.c).capacity() > 0) {
-                int i2 = rdVar4.b;
-                byte[] x02 = rdVar4.x0(i2, i2);
-                ByteBuffer wrap = ByteBuffer.wrap(x02);
-                rdVar4.c = wrap;
-                wrap.position(x02.length);
-                rdVar4.b = x02.length;
+    public final void x() {
+        fz2 e = fz2.e();
+        ImageReceiver imageReceiver = e.A;
+        xv6 xv6Var = this.c;
+        if (xv6Var.c != null) {
+            try {
+                new File(xv6Var.c).delete();
+            } catch (Exception e2) {
+                zf4.g(e2, true);
             }
-            return x0;
-        } catch (Exception e2) {
-            throw new fkd(43, y40.i("Failed to decompress the message: ", e2.getMessage()), e2);
+            xv6Var.c = null;
         }
+        Bitmap createBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        imageReceiver.setAlpha(1.0f);
+        imageReceiver.g0(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
+        imageReceiver.g(canvas);
+        if (e.C != null) {
+            canvas.save();
+            canvas.scale(createBitmap.getWidth() / e.C.getWidth(), createBitmap.getHeight() / e.C.getHeight());
+            e.C.setAlpha(1.0f);
+            Path path = new Path();
+            path.rewind();
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, e.C.getWidth(), e.C.getHeight());
+            path.addRoundRect(rectF, e.C.getWidth() / 8.0f, e.C.getHeight() / 8.0f, Path.Direction.CW);
+            canvas.clipPath(path);
+            e.C.draw(canvas);
+            canvas.restore();
+        }
+        Drawable[] drawableArr = PhotoViewer.f9;
+        PhotoViewer photoViewer = this.n;
+        TLRPC.PhotoSize W = fu5.W(createBitmap, photoViewer.e0(), 512.0f, 512.0f, 83);
+        uf4.I(photoViewer.U);
+        xv6Var.c = uf4.M(W, null, true, true).toString();
+    }
+
+    @Override // dz2
+    public final fc7 y() {
+        return null;
+    }
+
+    @Override // dz2
+    public final boolean z() {
+        return this.n.E7 != null;
+    }
+
+    @Override // dz2
+    public final void N() {
+    }
+
+    @Override // dz2
+    public final void P() {
+    }
+
+    @Override // dz2
+    public final void q() {
+    }
+
+    @Override // dz2
+    public final void r() {
+    }
+
+    @Override // dz2
+    public final void A(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void D(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void G(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void K(iia iiaVar) {
+    }
+
+    @Override // dz2
+    public final void n(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void p(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void s(TLRPC.Document document) {
+    }
+
+    @Override // dz2
+    public final void L(Object obj, Object obj2) {
+    }
+
+    @Override // dz2
+    public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // dz2
+    public final void v(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // dz2
+    public final void l(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

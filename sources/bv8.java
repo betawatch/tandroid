@@ -1,55 +1,69 @@
 // default package
 
-import java.util.Locale;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class bv8 {
-    public static final bv8 d = new bv8(1.0f);
-    public static final String e;
-    public static final String f;
-    public final float a;
-    public final float b;
-    public final int c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class bv8 extends FrameLayout {
+    public final /* synthetic */ byte a = 1;
+    public final cv8 b;
 
-    static {
-        String str = ovc.a;
-        e = "0";
-        f = "1";
+    public bv8(Context context, k0c k0cVar) {
+        super(context);
+        LinearLayout linearLayout = new LinearLayout(context);
+        addView(linearLayout, n6f.e(-1, -2, 80));
+        linearLayout.setOrientation(1);
+        TextView textView = new TextView(context);
+        r1c.Y(textView, r1c.g(p0c.A6, 100), k0cVar);
+        textView.setTextSize(1, 13.0f);
+        nu9.q(textView, 17, null, 2131743333);
+        linearLayout.addView(textView, n6f.t(-1, -2, 0, 16, 17, 17, 16));
+        cv8 cv8Var = new cv8(k0cVar, context, false);
+        this.b = cv8Var;
+        String M0 = wi6.M0(2131743334, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) "d ").setSpan(new gp2(0, context.getDrawable(R.drawable.msg_premium_normal)), 0, 1, 0);
+        spannableStringBuilder.append((CharSequence) M0);
+        cv8Var.n.setText(spannableStringBuilder);
+        linearLayout.addView(cv8Var, n6f.t(-1, 48, 0, 16, 0, 16, 16));
     }
 
-    public bv8(float f2, float f3) {
-        nif.f(f2 > 0.0f);
-        nif.f(f3 > 0.0f);
-        this.a = f2;
-        this.b = f3;
-        this.c = Math.round(f2 * 1000.0f);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        av8 av8Var;
+        av8 av8Var2;
+        switch (this.a) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setClassName("android.widget.Button");
+                cv8 cv8Var = this.b;
+                CharSequence text = (!cv8Var.w || (av8Var2 = cv8Var.r) == null) ? null : av8Var2.getText();
+                if (text == null && (av8Var = cv8Var.n) != null) {
+                    text = av8Var.getText();
+                }
+                if (text != null) {
+                    accessibilityNodeInfo.setText(text);
+                    if (getContentDescription() == null) {
+                        accessibilityNodeInfo.setContentDescription(text);
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                break;
         }
-        if (obj != null && bv8.class == obj.getClass()) {
-            bv8 bv8Var = (bv8) obj;
-            if (this.a == bv8Var.a && this.b == bv8Var.b) {
-                return true;
-            }
-        }
-        return false;
     }
 
-    public final int hashCode() {
-        return Float.floatToRawIntBits(this.b) + ((Float.floatToRawIntBits(this.a) + 527) * 31);
-    }
-
-    public final String toString() {
-        Object[] objArr = {Float.valueOf(this.a), Float.valueOf(this.b)};
-        String str = ovc.a;
-        return String.format(Locale.US, "PlaybackParameters(speed=%.2f, pitch=%.2f)", objArr);
-    }
-
-    public bv8(float f2) {
-        this(f2, 1.0f);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bv8(cv8 cv8Var, Context context) {
+        super(context);
+        this.b = cv8Var;
     }
 }

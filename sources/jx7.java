@@ -1,54 +1,27 @@
 // default package
 
-import java.io.Serializable;
+import android.media.AudioAttributes;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class jx7 extends f98 implements Serializable {
-    public static final jx7 b = new jx7(0);
-    public static final jx7 c = new jx7(1);
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ jx7(byte b2) {
-        this.a = b2;
+public abstract class jx7 {
+    public static AudioAttributes a(AudioAttributes.Builder builder) {
+        return builder.build();
     }
 
-    @Override // f98
-    public final f98 a() {
-        switch (this.a) {
-            case 0:
-                return c;
-            default:
-                return b;
-        }
+    public static AudioAttributes.Builder b() {
+        return new AudioAttributes.Builder();
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                Comparable comparable = (Comparable) obj;
-                Comparable comparable2 = (Comparable) obj2;
-                comparable.getClass();
-                comparable2.getClass();
-                return comparable.compareTo(comparable2);
-            default:
-                Comparable comparable3 = (Comparable) obj;
-                Comparable comparable4 = (Comparable) obj2;
-                comparable3.getClass();
-                if (comparable3 == comparable4) {
-                    return 0;
-                }
-                return comparable4.compareTo(comparable3);
-        }
+    public static AudioAttributes.Builder c(AudioAttributes.Builder builder, int i) {
+        return builder.setContentType(i);
     }
 
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                return "Ordering.natural()";
-            default:
-                return "Ordering.natural().reverse()";
-        }
+    public static AudioAttributes.Builder d(AudioAttributes.Builder builder, int i) {
+        return builder.setLegacyStreamType(i);
+    }
+
+    public static AudioAttributes.Builder e(AudioAttributes.Builder builder, int i) {
+        return builder.setUsage(i);
     }
 }

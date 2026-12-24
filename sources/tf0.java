@@ -1,38 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tf0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ u25 b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class tf0 extends sw5 {
+    public final /* synthetic */ byte e;
 
-    public /* synthetic */ tf0(u25 u25Var, Object obj, byte b) {
-        this.a = b;
-        this.b = u25Var;
-        this.c = obj;
+    @Override // sw5
+    public final jq6 b() {
+        switch (this.e) {
+            case 0:
+                int i = this.d + 1;
+                this.d = i;
+                dt6 dt6Var = this.a;
+                dt6Var.g = i;
+                if (dt6Var.d() != '[') {
+                    return null;
+                }
+                this.d++;
+                exb e = e("![");
+                dt6 dt6Var2 = this.a;
+                g01 g01Var = dt6Var2.i;
+                g01 g01Var2 = new g01(e, i, g01Var, dt6Var2.h, true);
+                if (g01Var != null) {
+                    g01Var.d = true;
+                }
+                dt6Var2.i = g01Var2;
+                return e;
+            default:
+                int i2 = this.d;
+                this.d = i2 + 1;
+                exb e2 = e("[");
+                dt6 dt6Var3 = this.a;
+                g01 g01Var3 = dt6Var3.i;
+                g01 g01Var4 = new g01(e2, i2, g01Var3, dt6Var3.h, false);
+                if (g01Var3 != null) {
+                    g01Var3.d = true;
+                }
+                dt6Var3.i = g01Var4;
+                return e2;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Object obj = this.c;
-        u25 u25Var = this.b;
-        switch (b) {
+    @Override // sw5
+    public final char c() {
+        switch (this.e) {
             case 0:
-                if (u25Var.a == 0) {
-                    u25Var.t(obj);
-                    break;
-                }
-                break;
+                return '!';
             default:
-                int i = u25Var.a - 1;
-                u25Var.a = i;
-                if (i == 0) {
-                    u25Var.t(obj);
-                    break;
-                }
-                break;
+                return '[';
         }
     }
 }

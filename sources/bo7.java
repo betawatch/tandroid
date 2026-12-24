@@ -1,64 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class bo7 implements r18 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ to7 e;
-    public final /* synthetic */ ep7 f;
+public final class bo7 {
+    public final ko7 a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final /* synthetic */ ue3 e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public bo7(ep7 ep7Var, int i, int i2, int i3, long j, to7 to7Var) {
-        this.f = ep7Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = to7Var;
+    public bo7(ue3 ue3Var, ko7 ko7Var, int i, int i2, int i3) {
+        this.e = ue3Var;
+        this.a = ko7Var;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // r18
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = v18.H;
-        to7 to7Var = this.e;
-        int i4 = this.a;
-        ep7 ep7Var = this.f;
-        int i5 = v18.G;
-        if (i != i5 || ((Integer) objArr[0]).intValue() != i4) {
-            if (i == i3 && ((Integer) objArr[0]).intValue() == i4) {
-                ep7Var.getNotificationCenter().n(this, i5);
-                ep7Var.getNotificationCenter().n(this, i3);
-                if (to7Var != null) {
-                    to7Var.a();
-                    return;
-                }
-                return;
-            }
-            return;
+    public final int a() {
+        ko7 ko7Var = this.a;
+        ko7 ko7Var2 = ko7.h;
+        int i = this.d;
+        if (ko7Var != ko7Var2) {
+            return i;
         }
-        int intValue = ((Integer) objArr[1]).intValue();
-        boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
-        boolean booleanValue2 = ((Boolean) objArr[3]).booleanValue();
-        int intValue2 = ((Integer) objArr[4]).intValue();
-        byte b = this.b;
-        if (intValue >= b / 2 || booleanValue2 || !booleanValue) {
-            ep7Var.getNotificationCenter().n(this, i5);
-            ep7Var.getNotificationCenter().n(this, i3);
-            if (to7Var != null) {
-                to7Var.i(booleanValue);
-                return;
-            }
-            return;
-        }
-        int i6 = this.c;
-        long j = this.d;
-        if (i6 != 0) {
-            ep7Var.h3(j, 0L, false, b, i6, 0, false, 0, this.a, 3, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+        sl4 sl4Var = (sl4) this.e.d;
+        zv3 zv3Var = (zv3) sl4Var.c;
+        String str = (String) sl4Var.b;
+        int i2 = this.b;
+        return str.substring(i2, i + i2).getBytes(zv3Var.a[this.c].charset()).length;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        ko7 ko7Var = this.a;
+        sb.append(ko7Var);
+        sb.append('(');
+        sl4 sl4Var = (sl4) this.e.d;
+        if (ko7Var == ko7.n) {
+            zv3 zv3Var = (zv3) sl4Var.c;
+            sb.append(zv3Var.a[this.c].charset().displayName());
         } else {
-            ep7Var.h3(j, 0L, false, b, i6, 0, false, 0, this.a, 2, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
+            String str = (String) sl4Var.b;
+            int i = this.d;
+            int i2 = this.b;
+            String substring = str.substring(i2, i + i2);
+            StringBuilder sb2 = new StringBuilder();
+            for (int i3 = 0; i3 < substring.length(); i3++) {
+                if (substring.charAt(i3) < ' ' || substring.charAt(i3) > '~') {
+                    sb2.append('.');
+                } else {
+                    sb2.append(substring.charAt(i3));
+                }
+            }
+            sb.append(sb2.toString());
         }
+        sb.append(')');
+        return sb.toString();
     }
 }

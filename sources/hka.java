@@ -1,42 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class hka extends tca {
-    public gka f;
-    public final /* synthetic */ uka h;
+public final class hka implements View.OnClickListener {
+    public final /* synthetic */ c02 a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ jka c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hka(uka ukaVar, Context context, y93 y93Var) {
-        super(context, 13.0f, y93Var);
-        this.h = ukaVar;
+    public hka(jka jkaVar, c02 c02Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = jkaVar;
+        this.a = c02Var;
+        this.b = tL_authorization;
     }
 
-    @Override // tca
-    public final void a(String str) {
-        gka gkaVar = this.f;
-        if (gkaVar != null) {
-            cm.r(gkaVar);
-        }
-        this.f = new gka(this, str, (byte) 0);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        gka gkaVar2 = this.f;
-        if (isEmpty) {
-            gkaVar2.run();
-        } else {
-            cm.g3(gkaVar2, 300L);
-        }
-        if (this.f != null) {
-            uka ukaVar = this.h;
-            if (ukaVar.U) {
-                return;
-            }
-            ukaVar.U = true;
-            ukaVar.x.E();
-            ukaVar.y.g1(0, -ukaVar.r.getPaddingTop());
-        }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ((Switch) this.a.f).c(!r3.h, true);
+        this.b.call_requests_disabled = !r3.h;
+        this.c.A0();
     }
 }

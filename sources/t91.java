@@ -1,33 +1,22 @@
 // default package
 
-import j$.util.Objects;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class t91 extends na {
-    public w81 c;
-    public f91 d;
-
-    public final boolean equals(Object obj) {
-        f91 f91Var;
-        f91 f91Var2;
-        w81 w81Var;
-        w81 w81Var2;
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && t91.class == obj.getClass()) {
-            t91 t91Var = (t91) obj;
-            int i = this.a;
-            if (i == t91Var.a) {
-                if (i == 1 && (w81Var = this.c) != null && (w81Var2 = t91Var.c) != null) {
-                    return w81Var.a == w81Var2.a;
-                }
-                if (i == 2 && (f91Var = this.d) != null && (f91Var2 = t91Var.d) != null) {
-                    return Objects.equals(f91Var.a, f91Var2.a);
-                }
-            }
-        }
-        return false;
-    }
+public final class t91 {
+    public fc7 a;
+    public ArrayList b;
+    public int c;
+    public boolean f;
+    public int h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float d = 1.0f;
+    public float e = 1.0f;
+    public boolean g = true;
 }

@@ -1,63 +1,39 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ljc implements df4, wvc, xvc {
-    public final /* synthetic */ ekc a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ljc {
+    public final String a;
+    public final int b;
+    public final short c;
+    public int d;
+    public String e;
 
-    public /* synthetic */ ljc(ekc ekcVar) {
-        this.a = ekcVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public ljc(int i, int i2, int i3) {
+        this.a = i != Integer.MIN_VALUE ? xr1.q(i, "/") : "";
+        this.b = i2;
+        this.c = i3;
+        this.d = TLObject.FLAG_31;
+        this.e = "";
     }
 
-    @Override // df4
-    public final void L(int i, float f, float f2, ef4 ef4Var) {
-        this.a.e();
+    public final void a() {
+        int i = this.d;
+        this.d = i == Integer.MIN_VALUE ? this.b : i + this.c;
+        this.e = this.a + this.d;
     }
 
-    @Override // xvc
-    public final Boolean e(zqc zqcVar, View view, Integer num, Float f, Float f2) {
-        ekc ekcVar = this.a;
-        boolean z = false;
-        if (!ekcVar.N.o3 && !ekcVar.y.o3) {
-            Object obj = zqcVar.H;
-            if (obj instanceof TLRPC.TL_forumTopic) {
-                z = ekcVar.l((TLRPC.TL_forumTopic) obj, view, false);
-            }
-        }
-        return Boolean.valueOf(z);
-    }
-
-    @Override // wvc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        zqc zqcVar = (zqc) obj;
-        ekc ekcVar = this.a;
-        if (ekcVar.n) {
-            rvc rvcVar = ekcVar.m0;
-            if (rvcVar != null) {
-                rvcVar.a(Long.valueOf(zqcVar.C), Boolean.FALSE);
-                return;
-            }
+    public final void b() {
+        if (this.d != Integer.MIN_VALUE) {
             return;
         }
-        if (zqcVar.C == -2) {
-            Runnable runnable = ekcVar.l0;
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        rvc rvcVar2 = ekcVar.k0;
-        if (rvcVar2 != null) {
-            rvcVar2.a(Integer.valueOf(zqcVar.d), Boolean.FALSE);
-        }
+        cub.b("generateNewId() must be called before retrieving ids.");
     }
 
-    @Override // df4
-    public final void z0(float f, int i) {
+    public ljc(int i, int i2) {
+        this(TLObject.FLAG_31, i, i2);
     }
 }

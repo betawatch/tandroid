@@ -1,262 +1,102 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rnc implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class rnc extends ReplacementSpan {
+    public View a;
+    public float d;
+    public boolean e;
+    public long f;
+    public boolean n;
+    public boolean r;
+    public int b = 1;
+    public int c = 2;
+    public final a73 h = new a73(0.0f, 0.5f, 0.5f, 1.0f);
 
-    public /* synthetic */ rnc(PhotoViewer photoViewer, String str, p07 p07Var, long j) {
-        this.a = (byte) 7;
-        this.c = photoViewer;
-        this.e = str;
-        this.d = p07Var;
-        this.b = j;
+    public static CharSequence a(TextView textView, String str) {
+        int i;
+        int i2;
+        SpannableStringBuilder spannableStringBuilder = null;
+        int i3 = 0;
+        while (i3 < str.length()) {
+            if (str.charAt(i3) == 8230) {
+                i2 = 1;
+            } else {
+                if (str.charAt(i3) == '.' && (i = i3 + 2) < str.length() && str.charAt(i3 + 1) == '.' && str.charAt(i) == '.') {
+                    i2 = 3;
+                }
+                i3++;
+            }
+            if (spannableStringBuilder == null) {
+                spannableStringBuilder = new SpannableStringBuilder(str);
+            }
+            rnc rncVar = new rnc();
+            rncVar.a = textView;
+            rncVar.n = false;
+            spannableStringBuilder.setSpan(rncVar, i3, i3 + i2, 33);
+            i3 += i2 - 1;
+            i3++;
+        }
+        return spannableStringBuilder == null ? str : spannableStringBuilder;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        Object obj4 = this.c;
-        switch (b) {
-            case 0:
-                boc bocVar = (boc) obj4;
-                ug7 ug7Var = (ug7) obj3;
-                String str = (String) obj2;
-                TLRPC.TL_textWithEntities tL_textWithEntities = (TLRPC.TL_textWithEntities) obj;
-                TLRPC.Message message = ug7Var.k;
-                message.translatedSummaryLanguage = tL_textWithEntities != null ? str : null;
-                message.translatedSummaryText = tL_textWithEntities;
-                if (tL_textWithEntities == null) {
-                    message.summarizedOpen = false;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float f2;
+        TextPaint textPaint = (TextPaint) paint;
+        float measureText = paint.measureText("…") / 3.0f;
+        float f3 = -(this.r ? textPaint.getFontMetrics().ascent : textPaint.getFontMetrics().top);
+        float f4 = (textPaint.getFontMetrics().bottom - textPaint.getFontMetrics().top) * (this.n ? 0.05f : 0.0365f);
+        float f5 = f3 - f4;
+        if (!this.e) {
+            float f6 = this.d + 0.053333335f;
+            this.d = f6;
+            if (f6 > 1.0f) {
+                this.d = 0.0f;
+                int i6 = this.b - 1;
+                this.b = i6;
+                this.c--;
+                if (i6 < 0) {
+                    this.b = 1;
+                    this.c = 2;
+                    this.e = true;
+                    this.f = System.currentTimeMillis();
                 }
-                bocVar.getMessagesStorage().c2(j, ug7Var.k);
-                v18.f(bocVar.currentAccount).k(v18.O1, ug7Var, Boolean.TRUE);
-                break;
-            case 1:
-                ((ic2) obj4).n0((ee) obj3, (TL_stories.TL_premium_boostsStatus) obj2, this.b, (cj1) obj);
-                break;
-            case 2:
-                zl3 zl3Var = (zl3) obj4;
-                yl3 yl3Var = (yl3) obj2;
-                ((ee) obj3).dismiss();
-                if (((Boolean) obj).booleanValue()) {
-                    qtb D = qtb.D(zl3Var.i0.getParentActivity(), zl3Var.f);
-                    D.R = j;
-                    htb htbVar = D.g1;
-                    if (htbVar != null) {
-                        htbVar.setDialogId(j);
-                    }
-                    D.Q = false;
-                    D.R(mtb.c(yl3Var));
-                    break;
+            }
+        } else if (System.currentTimeMillis() - this.f > 1000) {
+            this.e = false;
+        }
+        for (int i7 = 0; i7 < 3; i7++) {
+            float f7 = measureText / 2.0f;
+            float f8 = (i7 * measureText) + f + f7;
+            if (i7 == this.b) {
+                f8 = bm.V1(f8, xu2.f(measureText, i7 + 1, f, f7), this.d);
+                float f9 = this.d;
+                f2 = bm.V1(f5, f5 - f7, this.h.getInterpolation(f9 < 0.5f ? f9 / 0.5f : ho4.y(f9, 0.5f, 0.5f, 1.0f)));
+            } else {
+                if (i7 == this.c) {
+                    f8 = bm.V1(f8, xu2.f(measureText, i7 - 1, f, f7), this.d);
                 }
-                break;
-            case 3:
-                e[] eVarArr = (e[]) obj2;
-                ((ee) obj3).dismiss();
-                bp3 bp3Var = ((yn3) obj4).b;
-                bp3Var.getMessagesController().c3(Long.valueOf(j), null, 32);
-                vo3 vo3Var = bp3Var.H2;
-                bp3Var.removeSelfFromStack();
-                if (eVarArr[1] != null) {
-                    eVarArr[0].removeSelfFromStack();
-                    eVarArr[1].finishFragment();
-                } else {
-                    eVarArr[0].finishFragment();
-                }
-                if (vo3Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    arrayList.add(rr7.a(-j, 0L));
-                    vo3Var.t(bp3Var, arrayList, null, false, bp3Var.O2, bp3Var.P2, bp3Var.Q2, null);
-                    break;
-                }
-                break;
-            case 4:
-                bf4 bf4Var = (bf4) obj4;
-                ArrayList arrayList2 = (ArrayList) obj3;
-                HashMap hashMap = (HashMap) obj2;
-                ArrayList arrayList3 = (ArrayList) obj;
-                TLRPC.TL_getFactCheck tL_getFactCheck = new TLRPC.TL_getFactCheck();
-                int i = bf4Var.a;
-                tL_getFactCheck.peer = ep7.s1(i).j1(j);
-                ArrayList arrayList4 = new ArrayList();
-                int i2 = 0;
-                for (int i3 = 0; i3 < arrayList3.size(); i3++) {
-                    af4 af4Var = (af4) arrayList2.get(i3);
-                    TLRPC.TL_factCheck tL_factCheck = (TLRPC.TL_factCheck) arrayList3.get(i3);
-                    if (tL_factCheck == null) {
-                        arrayList4.add(af4Var);
-                        tL_getFactCheck.msg_id.add(Integer.valueOf(af4Var.a));
-                    } else {
-                        bf4Var.d.remove(af4Var);
-                        yvc yvcVar = (yvc) hashMap.get(af4Var);
-                        if (yvcVar != null) {
-                            yvcVar.a(tL_factCheck);
-                            i2++;
-                        }
-                    }
-                }
-                if (i2 > 0) {
-                    v18.f(i).k(v18.E3, new Object[0]);
-                }
-                if (!tL_getFactCheck.msg_id.isEmpty()) {
-                    ConnectionsManager.getInstance(i).sendRequest(tL_getFactCheck, new xv0((Object) bf4Var, (Object) tL_getFactCheck, (Object) arrayList4, (Object) hashMap, (byte) 5));
-                    break;
-                }
-                break;
-            case 5:
-                i75 i75Var = (i75) obj3;
-                k21 k21Var = (k21) obj;
-                k21Var.d();
-                i75Var.h1(j, new hw0(obj4, (Object) k21Var, obj2, (Object) i75Var, (byte) 11));
-                break;
-            case 6:
-                ep7 ep7Var = (ep7) obj4;
-                boolean[] zArr = (boolean[]) obj3;
-                d00 d00Var = (d00) obj2;
-                e S = LaunchActivity.S();
-                if (((Boolean) obj).booleanValue()) {
-                    ep7Var.S4.add(Long.valueOf(j));
-                    ep7Var.T4(true);
-                    if (S != null) {
-                        d51.b0(S).P(R.raw.chats_infotip, cm.G2(cm.Q2(on6.M0(2131745172, null), -1, 2, new sh0(S, (byte) 5), null), true)).k(true);
-                    }
-                    zArr[0] = true;
-                    d00Var.run();
-                    break;
-                } else if (S != null) {
-                    d51.b0(S).I(R.raw.error, on6.M0(2131754296, null), on6.M0(2131754297, null)).j();
-                    break;
-                }
-                break;
-            case 7:
-                PhotoViewer photoViewer = (PhotoViewer) obj4;
-                String str2 = (String) obj2;
-                p07 p07Var = (p07) obj3;
-                Bitmap bitmap = (Bitmap) obj;
-                Drawable[] drawableArr = PhotoViewer.i9;
-                if (bitmap == null) {
-                    cm.f3(new hp8(photoViewer, (byte) 15));
-                    break;
-                } else {
-                    try {
-                        FileOutputStream fileOutputStream = new FileOutputStream(new File(str2));
-                        bitmap.compress(Bitmap.CompressFormat.JPEG, 90, fileOutputStream);
-                        fileOutputStream.close();
-                        Bitmap createBitmap = Bitmap.createBitmap(cm.M(26.0f), cm.M(26.0f), Bitmap.Config.ARGB_8888);
-                        Canvas canvas = new Canvas(createBitmap);
-                        Paint paint = new Paint(3);
-                        canvas.translate(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f);
-                        float max = Math.max(createBitmap.getWidth() / bitmap.getWidth(), createBitmap.getHeight() / bitmap.getHeight());
-                        canvas.scale(max, max);
-                        canvas.drawBitmap(bitmap, (-bitmap.getWidth()) / 2.0f, (-bitmap.getHeight()) / 2.0f, paint);
-                        cm.f3(new lm7((Object) photoViewer, (Object) p07Var, this.b, (Object) str2, (Object) createBitmap, (byte) 12));
-                        break;
-                    } catch (Exception e) {
-                        pj4.g(e, true);
-                        cm.f3(new hp8(photoViewer, (byte) 16));
-                        return;
-                    }
-                }
-            case 8:
-                pcb pcbVar = (pcb) obj4;
-                pcbVar.e2.setLoading(false);
-                ig6 ig6Var = new ig6(26, pcbVar.a, pcbVar.K0, pcbVar.getContext(), new nw0(pcbVar, (byte) 14));
-                ig6Var.m1((cj1) obj);
-                ig6Var.l1((TL_stories.TL_premium_boostsStatus) obj3, true);
-                ig6Var.n1(j);
-                TLRPC.Chat M0 = ((ep7) obj2).M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    ig6Var.K2 = new ro0(pcbVar, M0);
-                }
-                ig6Var.show();
-                break;
-            case 9:
-                vnb vnbVar = (vnb) obj4;
-                yvc yvcVar2 = (yvc) obj3;
-                ep7 ep7Var2 = (ep7) obj2;
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) obj;
-                if (tL_premium_boostsStatus == null) {
-                    yvcVar2.a(Boolean.FALSE);
-                    break;
-                } else {
-                    dj1 G0 = ep7Var2.G0();
-                    long j2 = this.b;
-                    G0.b(j2, tL_premium_boostsStatus, new rnc((Object) vnbVar, (Object) yvcVar2, j2, (Object) tL_premium_boostsStatus, (byte) 10));
-                    yvcVar2.a(Boolean.FALSE);
-                    break;
-                }
-            default:
-                vnb vnbVar2 = (vnb) obj4;
-                yvc yvcVar3 = (yvc) obj3;
-                TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = (TL_stories.TL_premium_boostsStatus) obj2;
-                cj1 cj1Var = (cj1) obj;
-                if (cj1Var == null) {
-                    yvcVar3.a(Boolean.FALSE);
-                    break;
-                } else {
-                    e Q = LaunchActivity.Q();
-                    hw9 hw9Var = vnbVar2.i(j) ? new hw9(vnbVar2, j, (byte) 8) : null;
-                    int i4 = ig6.Q2;
-                    if (Q != null && Q.getContext() != null) {
-                        ig6 ig6Var2 = new ig6(18, Q.getCurrentAccount(), Q.getResourceProvider(), Q.getContext(), Q);
-                        ig6Var2.m1(cj1Var);
-                        ig6Var2.l1(tL_premium_boostsStatus2, true);
-                        ig6Var2.n1(j);
-                        ig6Var2.K2 = hw9Var;
-                        ig6Var2.show();
-                    }
-                    yvcVar3.a(Boolean.FALSE);
-                    break;
-                }
-                break;
+                f2 = f5;
+            }
+            canvas.drawCircle(f8, f2, f4, paint);
+        }
+        View view = this.a;
+        if (view != null) {
+            view.invalidate();
         }
     }
 
-    public /* synthetic */ rnc(Object obj, Object obj2, long j, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.b = j;
-        this.e = obj3;
-    }
-
-    public /* synthetic */ rnc(Object obj, Object obj2, Object obj3, long j, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = j;
-    }
-
-    public /* synthetic */ rnc(Object obj, long j, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = j;
-        this.d = obj2;
-        this.e = obj3;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) paint.measureText("…");
     }
 }

@@ -1,38 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dqb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ iqb b;
+import android.os.SystemClock;
 
-    public /* synthetic */ dqb(iqb iqbVar, byte b) {
-        this.a = b;
-        this.b = iqbVar;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class dqb {
+    public final int a;
+    public int b;
+    public boolean c;
+    public long d;
+    public final /* synthetic */ za0 e;
+
+    public dqb(za0 za0Var, int i) {
+        this.e = za0Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        iqb iqbVar = this.b;
-        switch (b) {
-            case 0:
-                iqbVar.b();
-                break;
-            case 1:
-                cm.f3(new dqb(iqbVar, (byte) 0));
-                break;
-            case 2:
-                iqbVar.dismiss();
-                break;
-            default:
-                nx9 nx9Var = iqbVar.L;
-                if (nx9Var != null) {
-                    nx9Var.a(null);
-                    iqbVar.L = null;
-                }
-                iqbVar.dismiss();
-                break;
+    public final void a() {
+        za0 za0Var = this.e;
+        ktb ktbVar = (ktb) za0Var.f;
+        o94 o94Var = (o94) za0Var.a;
+        int v0 = o94Var.v0();
+        if (!o94Var.s() || o94Var.h() == 1 || o94Var.h() == 4 || v0 == 0 || v0 == 1) {
+            if (this.c) {
+                ktbVar.g(4);
+            }
+            this.c = false;
+            return;
         }
+        ((itb) za0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.c;
+        int i = this.a;
+        if (z && this.b == v0) {
+            if (elapsedRealtime - this.d >= i) {
+                ((j94) za0Var.c).a.t1(new a94(2, new eqb(4, i), 1003));
+                return;
+            }
+            return;
+        }
+        this.c = true;
+        this.d = elapsedRealtime;
+        this.b = v0;
+        ktbVar.g(4);
+        ktbVar.a.sendEmptyMessageDelayed(4, i);
     }
 }

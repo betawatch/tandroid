@@ -1,41 +1,80 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.voip.VoIPService;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class n6d implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ ArrayList e;
-    public final /* synthetic */ String f;
+    public final /* synthetic */ x6d b;
 
-    public /* synthetic */ n6d(VoIPService voIPService, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str, byte b) {
+    public /* synthetic */ n6d(x6d x6dVar, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = arrayList;
-        this.d = arrayList2;
-        this.e = arrayList3;
-        this.f = str;
+        this.b = x6dVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        l6d j;
         byte b = this.a;
-        String str = this.f;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        ArrayList arrayList3 = this.c;
-        VoIPService voIPService = this.b;
+        x6d x6dVar = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startConferenceGroupCall$50(arrayList3, arrayList2, arrayList, str);
+                x6dVar.t0 = false;
+                x6dVar.h0 = null;
+                x6dVar.h0();
+                break;
+            case 1:
+                x6dVar.R();
+                break;
+            case 2:
+                w6d w6dVar = x6dVar.h0;
+                if (w6dVar != null && !x6dVar.n0) {
+                    if (!x6dVar.v0) {
+                        if (x6dVar.q0 && (j = x6dVar.j(w6dVar)) != null) {
+                            x6dVar.T(j);
+                            break;
+                        }
+                    } else {
+                        x6dVar.o0 = true;
+                        x6dVar.i0 = w6dVar;
+                        x6dVar.C0 = Float.NaN;
+                        x6dVar.F0 = Float.NaN;
+                        x6dVar.D0 = 0.0f;
+                        x6dVar.M0 = false;
+                        x6dVar.E0 = w6dVar.i.b;
+                        w6dVar.q.a(0.0f);
+                        w6d w6dVar2 = x6dVar.h0;
+                        v6d v6dVar = w6dVar2.l;
+                        v6dVar.d = 260.0f;
+                        v6dVar.e = 0.58f;
+                        v6dVar.b = 1.0f;
+                        long j2 = x6dVar.O0 + 1;
+                        x6dVar.O0 = j2;
+                        w6dVar2.I = j2;
+                        hm hmVar = w6dVar2.c;
+                        hmVar.v0 = true;
+                        hmVar.u0(false);
+                        x6dVar.performHapticFeedback(0);
+                        x6dVar.h0();
+                        break;
+                    }
+                }
                 break;
             default:
-                voIPService.lambda$startConferenceGroupCall$42(arrayList3, arrayList2, arrayList, str);
+                if (x6dVar.r0 && x6dVar.h0 != null) {
+                    x6dVar.r0 = false;
+                    x6dVar.q0 = true;
+                    x6dVar.removeCallbacks(x6dVar.C1);
+                    ((ak6) x6dVar.d.b).R();
+                    x6dVar.getParent().requestDisallowInterceptTouchEvent(true);
+                    x6dVar.performHapticFeedback(4);
+                    l6d j3 = x6dVar.j(x6dVar.h0);
+                    if (j3 != null) {
+                        j3.o();
+                        j3.animate().scaleX(0.94f).scaleY(0.94f).setDuration(100L).start();
+                    }
+                    x6dVar.h0();
+                    break;
+                }
                 break;
         }
     }

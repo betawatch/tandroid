@@ -1,22 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.media.MediaCodec;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ju6 extends c4 {
-    public static final Parcelable.Creator<ju6> CREATOR = new s7f((byte) 10);
-    public String a;
-    public ku6 b;
-    public iac c;
+public class ju6 extends gc3 {
+    public final int a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.k(parcel, 3, this.b, i);
-        hkf.k(parcel, 5, this.c, i);
-        hkf.s(parcel, r);
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ju6(IllegalStateException illegalStateException, ku6 ku6Var) {
+        super(r0.toString(), illegalStateException);
+        int i;
+        StringBuilder sb = new StringBuilder("Decoder failed: ");
+        sb.append(ku6Var == null ? null : ku6Var.a);
+        if (illegalStateException instanceof MediaCodec.CodecException) {
+            MediaCodec.CodecException codecException = (MediaCodec.CodecException) illegalStateException;
+            codecException.getDiagnosticInfo();
+            i = codecException.getErrorCode();
+        } else {
+            i = 0;
+        }
+        this.a = i;
     }
 }

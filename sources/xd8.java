@@ -1,49 +1,34 @@
 // default package
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class xd8 implements ActionMode.Callback {
+public final /* synthetic */ class xd8 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ he8 b;
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+    public /* synthetic */ xd8(he8 he8Var, byte b) {
+        this.a = b;
+        this.b = he8Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        return false;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+        he8 he8Var = this.b;
+        switch (b) {
+            case 0:
+                if (he8Var.H) {
+                    he8Var.b.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                he8Var.h();
+                break;
+            default:
+                int i = he8.r0;
+                he8Var.h();
+                break;
+        }
     }
 }

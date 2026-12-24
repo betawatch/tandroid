@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class i8 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -41,7 +41,7 @@ public final class i8 extends AnimatorListenerAdapter {
                 }
                 int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
                 for (int i2 = 0; i2 < itemsCount; i2++) {
-                    View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.P.getChildAt(i2);
+                    View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i2);
                     if (!(childAt instanceof l8)) {
                         childAt.setAlpha(childAt.isEnabled() ? 1.0f : 0.5f);
                     }

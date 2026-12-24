@@ -1,91 +1,87 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Process;
-import android.os.SystemClock;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
 import java.util.ArrayList;
-import java.util.concurrent.CountDownLatch;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class iu3 extends Thread {
-    public volatile Handler a;
-    public final Object b = new Object();
-    public ArrayList c = new ArrayList();
-    public final CountDownLatch d = new CountDownLatch(1);
-    public final int e = -1000;
+public final class iu3 implements Comparator, Parcelable {
+    public static final Parcelable.Creator<iu3> CREATOR = new m41(15);
+    public final hu3[] a;
+    public int b;
+    public final String c;
+    public final int d;
 
-    public iu3(String str) {
-        setName(str);
-        start();
+    public iu3(Parcel parcel) {
+        this.c = parcel.readString();
+        hu3[] hu3VarArr = (hu3[]) parcel.createTypedArray(hu3.CREATOR);
+        String str = spc.a;
+        this.a = hu3VarArr;
+        this.d = hu3VarArr.length;
     }
 
-    public final void a(Runnable runnable) {
-        Handler handler = this.a;
-        if (handler != null) {
-            handler.removeCallbacks(runnable);
-            return;
-        }
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                this.a.removeCallbacks(runnable);
-                return;
-            }
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                if (((hu3) this.c.get(size)).b == runnable) {
-                    this.c.remove(size);
-                }
-            }
-        }
+    public final iu3 a(String str) {
+        return Objects.equals(this.c, str) ? this : new iu3(str, false, this.a);
     }
 
-    public final void b(Runnable runnable) {
-        SystemClock.elapsedRealtime();
-        c(runnable, 0L);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        hu3 hu3Var = (hu3) obj;
+        hu3 hu3Var2 = (hu3) obj2;
+        UUID uuid = x61.b;
+        return uuid.equals(hu3Var.b) ? uuid.equals(hu3Var2.b) ? 0 : 1 : hu3Var.b.compareTo(hu3Var2.b);
     }
 
-    public final boolean c(Runnable runnable, long j) {
-        Handler handler = this.a;
-        if (handler != null) {
-            return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-        }
-        long max = Math.max(0L, j) + SystemClock.uptimeMillis();
-        synchronized (this.b) {
-            ArrayList arrayList = this.c;
-            if (arrayList == null) {
-                return this.a.postAtTime(runnable, max);
-            }
-            arrayList.add(new hu3(0, max, runnable));
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (this == obj) {
             return true;
         }
+        if (obj != null && iu3.class == obj.getClass()) {
+            iu3 iu3Var = (iu3) obj;
+            if (Objects.equals(this.c, iu3Var.c) && Arrays.equals(this.a, iu3Var.a)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        Looper.prepare();
-        Handler handler = new Handler(Looper.myLooper(), new gu3());
-        synchronized (this.b) {
-            for (int i = 0; i < this.c.size(); i++) {
-                hu3 hu3Var = (hu3) this.c.get(i);
-                boolean z = hu3Var.a;
-                if (!z) {
-                    handler.postAtTime(hu3Var.b, hu3Var.c);
-                } else if (z) {
-                    handler.postAtFrontOfQueue(hu3Var.b);
-                } else {
-                    handler.sendMessageAtTime(null, hu3Var.c);
-                }
-            }
-            this.c = null;
-            this.a = handler;
+    public final int hashCode() {
+        int i = this.b;
+        if (i != 0) {
+            return i;
         }
-        this.d.countDown();
-        int i2 = this.e;
-        if (i2 != -1000) {
-            Process.setThreadPriority(i2);
-        }
-        Looper.loop();
+        String str = this.c;
+        int hashCode = ((str == null ? 0 : str.hashCode()) * 31) + Arrays.hashCode(this.a);
+        this.b = hashCode;
+        return hashCode;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.c);
+        parcel.writeTypedArray(this.a, 0);
+    }
+
+    public iu3(String str, boolean z, hu3... hu3VarArr) {
+        this.c = str;
+        hu3VarArr = z ? (hu3[]) hu3VarArr.clone() : hu3VarArr;
+        this.a = hu3VarArr;
+        this.d = hu3VarArr.length;
+        Arrays.sort(hu3VarArr, this);
+    }
+
+    public iu3(String str, ArrayList arrayList) {
+        this(str, false, (hu3[]) arrayList.toArray(new hu3[0]));
     }
 }

@@ -1,68 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.Components.FragmentContextView;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class mx4 extends t30 {
-    public final /* synthetic */ byte H;
-    public final /* synthetic */ Context I;
-    public final /* synthetic */ FragmentContextView J;
+public final /* synthetic */ class mx4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nx4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mx4(FragmentContextView fragmentContextView, Context context, Context context2, byte b) {
-        super(context);
-        this.H = b;
-        this.J = fragmentContextView;
-        this.I = context2;
+    public /* synthetic */ mx4(nx4 nx4Var, byte b) {
+        this.a = b;
+        this.b = nx4Var;
     }
 
-    @Override // t30
-    public final TextView a() {
-        byte b = this.H;
-        FragmentContextView fragmentContextView = this.J;
-        Context context = this.I;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nx4 nx4Var = this.b;
         switch (b) {
             case 0:
-                TextView textView = new TextView(context);
-                textView.setMaxLines(1);
-                textView.setLines(1);
-                textView.setSingleLine(true);
-                textView.setEllipsize(TextUtils.TruncateAt.END);
-                textView.setTextSize(1, 15.0f);
-                textView.setGravity(19);
-                f6c f6cVar = fragmentContextView.t0;
-                int i = fragmentContextView.a0;
-                if (i == 0 || i == 2) {
-                    textView.setGravity(19);
-                    textView.setTypeface(Typeface.DEFAULT);
-                    textView.setTextSize(1, 15.0f);
-                } else if (i == 4) {
-                    textView.setGravity(51);
-                    m7c.X(textView, j6c.n7, f6cVar);
-                    textView.setTypeface(cm.o());
-                    textView.setTextSize(1, 15.0f);
-                } else if (i == 1 || i == 3) {
-                    textView.setGravity(19);
-                    m7c.X(textView, j6c.u7, f6cVar);
-                    textView.setTypeface(cm.o());
-                    textView.setTextSize(1, 14.0f);
+                if (nx4Var.d.K == nx4Var) {
+                    nx4Var.d.a0 = false;
+                    nx4Var.d.b0 = null;
+                    nx4Var.d.h();
+                    break;
                 }
-                return textView;
+                break;
             default:
-                TextView textView2 = new TextView(context);
-                textView2.setMaxLines(1);
-                textView2.setLines(1);
-                textView2.setSingleLine(true);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity(3);
-                textView2.setTextSize(1, 13.0f);
-                m7c.X(textView2, j6c.r7, fragmentContextView.t0);
-                return textView2;
+                if (nx4Var.d.K == nx4Var && !nx4Var.b) {
+                    nx4Var.d.a0 = true;
+                    Runnable runnable = nx4Var.d.b0;
+                    nx4Var.d.b0 = null;
+                    if (runnable != null) {
+                        runnable.run();
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

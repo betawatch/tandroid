@@ -1,21 +1,87 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class uv5 extends xv5 {
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ vv5 e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class uv5 extends ActionBarLayout {
-    public final /* synthetic */ l0 C1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uv5(Activity activity, l0 l0Var) {
-        super(activity, false);
-        this.C1 = l0Var;
+    public /* synthetic */ uv5(vv5 vv5Var, byte b) {
+        this.d = b;
+        this.e = vv5Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.ActionBarLayout, aw5
-    public final jz0 getBottomSheet() {
-        return ((jz0[]) this.C1.b)[0];
+    @Override // fv5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        byte b = this.d;
+        vv5 vv5Var = this.e;
+        switch (b) {
+            case 0:
+                if (obj instanceof i08) {
+                    i08 i08Var = (i08) obj;
+                    if (i08Var.a() > 0) {
+                        if (((mk9) vv5Var).e.b(i08Var.a) == i08Var.a()) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return ((mk9) vv5Var).contains(obj);
+        }
+    }
+
+    @Override // xv5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        switch (this.d) {
+            case 0:
+                return this.e.hashCode();
+            default:
+                return super.hashCode();
+        }
+    }
+
+    @Override // fv5
+    public final int i(int i, Object[] objArr) {
+        return c().i(i, objArr);
+    }
+
+    @Override // fv5
+    public final boolean m() {
+        switch (this.d) {
+            case 0:
+                return false;
+            default:
+                return true;
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n, reason: merged with bridge method [inline-methods] */
+    public final xmc iterator() {
+        return c().listIterator(0);
+    }
+
+    @Override // xv5
+    public final lv5 r() {
+        return new jw5(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.d;
+        vv5 vv5Var = this.e;
+        switch (b) {
+            case 0:
+                mk9 mk9Var = (mk9) vv5Var;
+                uv5 uv5Var = mk9Var.h;
+                if (uv5Var == null) {
+                    uv5Var = new uv5(mk9Var, (byte) 1);
+                    mk9Var.h = uv5Var;
+                }
+                return uv5Var.size();
+            default:
+                return ((mk9) vv5Var).e.c;
+        }
     }
 }

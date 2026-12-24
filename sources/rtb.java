@@ -1,69 +1,26 @@
 // default package
 
-import android.animation.ValueAnimator;
-import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rtb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kub b;
-
-    public /* synthetic */ rtb(kub kubVar, byte b) {
-        this.a = b;
-        this.b = kubVar;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class rtb {
+    public static TL_keyboard.ButtonTypeProto a(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        if (keyboardButtonProto == null) {
+            return null;
+        }
+        TL_keyboard.ButtonTypeProto type = keyboardButtonProto.getType();
+        if (cls.isInstance(type)) {
+            return (TL_keyboard.ButtonTypeProto) cls.cast(type);
+        }
+        return null;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        kub kubVar = this.b;
-        switch (b) {
-            case 0:
-                kubVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kubVar.l();
-                ytb ytbVar = kubVar.s;
-                if (ytbVar != null) {
-                    ytbVar.invalidate();
-                }
-                wl6 wl6Var = kubVar.E0;
-                if (wl6Var != null) {
-                    wl6Var.F((1.0f - kubVar.Z) * kubVar.Y);
-                    break;
-                }
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kubVar.Y = floatValue;
-                ztb ztbVar = kubVar.w;
-                if (ztbVar != null && floatValue > 0.6f && wt5.c && ztbVar.a) {
-                    ztbVar.a(false);
-                }
-                wl6 wl6Var2 = kubVar.E0;
-                if (wl6Var2 != null) {
-                    wl6Var2.F((1.0f - kubVar.Z) * kubVar.Y);
-                }
-                kubVar.l();
-                ytb ytbVar2 = kubVar.s;
-                if (ytbVar2 != null) {
-                    ytbVar2.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                kubVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kubVar.h0 = Utilities.i(kubVar.d0 / cm.M(200.0f), 1.0f, 0.0f);
-                aub aubVar = kubVar.r0;
-                xl8 currentPeerView = aubVar == null ? null : aubVar.getCurrentPeerView();
-                if (currentPeerView != null) {
-                    currentPeerView.invalidate();
-                    break;
-                }
-                break;
-            default:
-                kubVar.i0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                kubVar.w.invalidate();
-                break;
-        }
+    public static boolean b(TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
+        return c(keyboardButtonProto, TL_keyboard.TL_inlineButtonTypeWebView.class) || c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+    }
+
+    public static boolean c(TL_keyboard.KeyboardButtonProto keyboardButtonProto, Class cls) {
+        return a(keyboardButtonProto, cls) != null;
     }
 }

@@ -1,41 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class x4b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z4b b;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
 
-    public /* synthetic */ x4b(z4b z4bVar, byte b) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class x4b extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o6b b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ x4b(o6b o6bVar, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = z4bVar;
+        this.b = o6bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         byte b = this.a;
-        z4b z4bVar = this.b;
+        o6b o6bVar = this.b;
         switch (b) {
             case 0:
-                z4bVar.X0 = false;
-                if (!z4bVar.a1 && z4bVar.Y0) {
-                    z4bVar.y(true);
+                if (o6bVar.Z2.c(0)) {
                     break;
                 }
                 break;
             case 1:
-                z4bVar.X0 = false;
+                if (o6bVar.Z2.c(1)) {
+                    break;
+                }
                 break;
             case 2:
-                z4bVar.a1 = false;
-                if (!z4bVar.X0 && z4bVar.Y0) {
-                    z4bVar.y(true);
+                if (o6bVar.Z2.c(2)) {
                     break;
                 }
                 break;
             default:
-                z4bVar.a1 = false;
+                if (o6bVar.Z2.c(3)) {
+                    break;
+                }
                 break;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

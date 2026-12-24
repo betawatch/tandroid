@@ -1,36 +1,42 @@
 // default package
 
-import android.hardware.Sensor;
-import android.hardware.SensorEvent;
-import android.hardware.SensorEventListener;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class cg9 implements SensorEventListener {
-    public final /* synthetic */ hg9 a;
-
-    public cg9(hg9 hg9Var) {
-        this.a = hg9Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class cg9 implements x21 {
+    @Override // x21
+    public final boolean a() {
+        return true;
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onSensorChanged(SensorEvent sensorEvent) {
-        float[] fArr = sensorEvent.values;
-        float f = fArr[0];
-        hg9 hg9Var = this.a;
-        hg9Var.L6 = f;
-        float f2 = fArr[1];
-        hg9Var.M6 = f2;
-        float f3 = fArr[2];
-        if (hg9Var.P6) {
-            return;
-        }
-        hg9Var.N6 = f;
-        hg9Var.O6 = f2;
-        hg9Var.P6 = true;
+    @Override // x21
+    public final boolean d() {
+        return true;
     }
 
-    @Override // android.hardware.SensorEventListener
-    public final void onAccuracyChanged(Sensor sensor, int i) {
+    @Override // x21
+    public final int e(int i) {
+        return 0;
+    }
+
+    @Override // x21
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override // x21
+    public final int h(int i) {
+        return bm.m;
+    }
+
+    @Override // x21
+    public final void b(float f) {
+    }
+
+    @Override // x21
+    public final void c(b41 b41Var) {
+    }
+
+    @Override // x21
+    public final void g(b41 b41Var) {
     }
 }

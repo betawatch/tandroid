@@ -1,183 +1,176 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Date;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.os.ParcelFileDescriptor;
+import android.system.ErrnoException;
+import android.system.Os;
+import android.system.OsConstants;
+import android.util.Log;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class pkc extends g2 {
-    public static final /* synthetic */ br4 I;
-    public static final /* synthetic */ br4 J;
-    public static final /* synthetic */ br4 K;
-    public static final /* synthetic */ br4 L;
-    public static final /* synthetic */ br4 M;
-    public static final /* synthetic */ br4 N;
-    public static final /* synthetic */ br4 O;
-    public static final /* synthetic */ br4 P;
-    public static final /* synthetic */ br4 Q;
-    public static final /* synthetic */ br4 R;
-    public static final /* synthetic */ br4 S;
-    public static final /* synthetic */ br4 T;
-    public static final /* synthetic */ br4 U;
-    public static final /* synthetic */ br4 V;
-    public static final /* synthetic */ br4 W;
-    public static final /* synthetic */ br4 X;
-    public static final /* synthetic */ br4 Y;
-    public static final /* synthetic */ br4 Z;
-    public static final /* synthetic */ br4 a0;
-    public static final /* synthetic */ br4 b0;
-    public static final /* synthetic */ br4 c0;
-    public static final /* synthetic */ br4 d0;
-    public static final /* synthetic */ br4 e0;
-    public static final /* synthetic */ br4 f0;
-    public double H;
-    public Date e;
-    public Date f;
-    public long h;
-    public long n;
-    public int r;
-    public int s;
-    public float w;
-    public dy6 x;
-    public double y;
+public class pkc extends ogf {
+    public static Class a = null;
+    public static Constructor b = null;
+    public static Method c = null;
+    public static Method d = null;
+    public static boolean e = false;
 
-    static {
-        ff4 ff4Var = new ff4(pkc.class, "TrackHeaderBox.java");
-        I = ff4Var.e(ff4Var.d("getCreationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.util.Date"));
-        J = ff4Var.e(ff4Var.d("getModificationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.util.Date"));
-        R = ff4Var.e(ff4Var.d("getContent", "com.coremedia.iso.boxes.TrackHeaderBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
-        S = ff4Var.e(ff4Var.d("toString", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "java.lang.String"));
-        T = ff4Var.e(ff4Var.d("setCreationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "java.util.Date", "creationTime", "void"));
-        U = ff4Var.e(ff4Var.d("setModificationTime", "com.coremedia.iso.boxes.TrackHeaderBox", "java.util.Date", "modificationTime", "void"));
-        V = ff4Var.e(ff4Var.d("setTrackId", "com.coremedia.iso.boxes.TrackHeaderBox", "long", "trackId", "void"));
-        W = ff4Var.e(ff4Var.d("setDuration", "com.coremedia.iso.boxes.TrackHeaderBox", "long", "duration", "void"));
-        X = ff4Var.e(ff4Var.d("setLayer", "com.coremedia.iso.boxes.TrackHeaderBox", "int", "layer", "void"));
-        Y = ff4Var.e(ff4Var.d("setAlternateGroup", "com.coremedia.iso.boxes.TrackHeaderBox", "int", "alternateGroup", "void"));
-        Z = ff4Var.e(ff4Var.d("setVolume", "com.coremedia.iso.boxes.TrackHeaderBox", "float", "volume", "void"));
-        a0 = ff4Var.e(ff4Var.d("setMatrix", "com.coremedia.iso.boxes.TrackHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
-        K = ff4Var.e(ff4Var.d("getTrackId", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "long"));
-        b0 = ff4Var.e(ff4Var.d("setWidth", "com.coremedia.iso.boxes.TrackHeaderBox", "double", "width", "void"));
-        c0 = ff4Var.e(ff4Var.d("setHeight", "com.coremedia.iso.boxes.TrackHeaderBox", "double", "height", "void"));
-        ff4Var.e(ff4Var.d("isEnabled", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        ff4Var.e(ff4Var.d("isInMovie", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        ff4Var.e(ff4Var.d("isInPreview", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        ff4Var.e(ff4Var.d("isInPoster", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "boolean"));
-        d0 = ff4Var.e(ff4Var.d("setEnabled", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "enabled", "void"));
-        e0 = ff4Var.e(ff4Var.d("setInMovie", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inMovie", "void"));
-        f0 = ff4Var.e(ff4Var.d("setInPreview", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inPreview", "void"));
-        ff4Var.e(ff4Var.d("setInPoster", "com.coremedia.iso.boxes.TrackHeaderBox", "boolean", "inPoster", "void"));
-        L = ff4Var.e(ff4Var.d("getDuration", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "long"));
-        M = ff4Var.e(ff4Var.d("getLayer", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "int"));
-        N = ff4Var.e(ff4Var.d("getAlternateGroup", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "int"));
-        O = ff4Var.e(ff4Var.d("getVolume", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "float"));
-        ff4Var.e(ff4Var.d("getMatrix", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
-        P = ff4Var.e(ff4Var.d("getWidth", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "double"));
-        Q = ff4Var.e(ff4Var.d("getHeight", "com.coremedia.iso.boxes.TrackHeaderBox", "", "", "double"));
+    public static boolean f(Object obj, String str, int i, boolean z) {
+        g();
+        try {
+            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e2) {
+            cub.c(e2);
+            return false;
+        }
     }
 
-    @Override // g2, y1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        f(byteBuffer);
-        if (e() == 1) {
-            this.e = t3f.b(dcf.h(byteBuffer));
-            this.f = t3f.b(dcf.h(byteBuffer));
-            this.h = dcf.g(byteBuffer);
-            dcf.g(byteBuffer);
-            long j = byteBuffer.getLong();
-            this.n = j;
-            if (j < -1) {
-                cq4.i("The tracks duration is bigger than Long.MAX_VALUE");
-                return;
+    public static void g() {
+        Method method;
+        Class<?> cls;
+        Method method2;
+        if (e) {
+            return;
+        }
+        e = true;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e2) {
+            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
+            method = null;
+            cls = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
+    }
+
+    @Override // ogf
+    public Typeface a(Context context, as4 as4Var, Resources resources, int i) {
+        g();
+        try {
+            Object newInstance = b.newInstance(null);
+            for (bs4 bs4Var : as4Var.a) {
+                File c2 = pgf.c(context);
+                if (c2 == null) {
+                    return null;
+                }
+                try {
+                    if (pgf.a(c2, resources, bs4Var.f) && f(newInstance, c2.getPath(), bs4Var.b, bs4Var.c)) {
+                        c2.delete();
+                    }
+                } catch (RuntimeException unused) {
+                } catch (Throwable th) {
+                    c2.delete();
+                    throw th;
+                }
+                c2.delete();
+                return null;
             }
-        } else {
-            this.e = t3f.b(dcf.g(byteBuffer));
-            this.f = t3f.b(dcf.g(byteBuffer));
-            this.h = dcf.g(byteBuffer);
-            dcf.g(byteBuffer);
-            this.n = dcf.g(byteBuffer);
+            g();
+            try {
+                Object newInstance2 = Array.newInstance((Class<?>) a, 1);
+                Array.set(newInstance2, 0, newInstance);
+                return (Typeface) d.invoke(null, newInstance2);
+            } catch (IllegalAccessException | InvocationTargetException e2) {
+                cub.c(e2);
+                return null;
+            }
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
+            cub.c(e3);
+            return null;
         }
-        dcf.g(byteBuffer);
-        dcf.g(byteBuffer);
-        this.r = dcf.f(byteBuffer);
-        this.s = dcf.f(byteBuffer);
-        this.w = dcf.e(byteBuffer);
-        dcf.f(byteBuffer);
-        this.x = dy6.a(byteBuffer);
-        this.y = dcf.d(byteBuffer);
-        this.H = dcf.d(byteBuffer);
     }
 
-    @Override // g2, y1
-    public final void getContent(ByteBuffer byteBuffer) {
-        zpa c = ff4.c(R, this, this, byteBuffer);
-        as9.a().getClass();
-        as9.b(c);
-        i(byteBuffer);
-        int e = e();
-        Date date = this.e;
-        if (e == 1) {
-            byteBuffer.putLong(t3f.a(date));
-            byteBuffer.putLong(t3f.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt(0);
-            byteBuffer.putLong(this.n);
-        } else {
-            byteBuffer.putInt((int) t3f.a(date));
-            byteBuffer.putInt((int) t3f.a(this.f));
-            byteBuffer.putInt((int) this.h);
-            byteBuffer.putInt(0);
-            byteBuffer.putInt((int) this.n);
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    @Override // ogf
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public Typeface b(Context context, es4[] es4VarArr, int i) {
+        File file;
+        File c2;
+        Typeface createFromFile;
+        String readlink;
+        if (es4VarArr.length >= 1) {
+            try {
+                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(ogf.e(es4VarArr, i).a, "r", null);
+                if (openFileDescriptor != null) {
+                    try {
+                        try {
+                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
+                        } finally {
+                        }
+                    } catch (ErrnoException unused) {
+                    }
+                    try {
+                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
+                            file = new File(readlink);
+                            if (file == null && file.canRead()) {
+                                Typeface createFromFile2 = Typeface.createFromFile(file);
+                                openFileDescriptor.close();
+                                return createFromFile2;
+                            }
+                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                            c2 = pgf.c(context);
+                            if (c2 != null) {
+                                try {
+                                } catch (RuntimeException unused2) {
+                                } catch (Throwable th) {
+                                    c2.delete();
+                                    throw th;
+                                }
+                                if (pgf.b(c2, fileInputStream)) {
+                                    createFromFile = Typeface.createFromFile(c2.getPath());
+                                    c2.delete();
+                                    fileInputStream.close();
+                                    openFileDescriptor.close();
+                                    return createFromFile;
+                                }
+                                c2.delete();
+                            }
+                            createFromFile = null;
+                            fileInputStream.close();
+                            openFileDescriptor.close();
+                            return createFromFile;
+                        }
+                        c2 = pgf.c(context);
+                        if (c2 != null) {
+                        }
+                        createFromFile = null;
+                        fileInputStream.close();
+                        openFileDescriptor.close();
+                        return createFromFile;
+                    } finally {
+                    }
+                    file = null;
+                    if (file == null) {
+                    }
+                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                } else if (openFileDescriptor != null) {
+                    openFileDescriptor.close();
+                    return null;
+                }
+            } catch (IOException unused3) {
+            }
         }
-        byteBuffer.putInt(0);
-        byteBuffer.putInt(0);
-        hcf.d(this.r, byteBuffer);
-        hcf.d(this.s, byteBuffer);
-        hcf.c(byteBuffer, this.w);
-        hcf.d(0, byteBuffer);
-        this.x.b(byteBuffer);
-        hcf.b(byteBuffer, this.y);
-        hcf.b(byteBuffer, this.H);
-    }
-
-    @Override // y1
-    public final long getContentSize() {
-        return (e() == 1 ? 36L : 24L) + 60;
-    }
-
-    public final String toString() {
-        zpa b = ff4.b(S, this, this);
-        as9.a().getClass();
-        as9.b(b);
-        StringBuilder sb = new StringBuilder("TrackHeaderBox[creationTime=");
-        fr1.q(ff4.b(I, this, this));
-        sb.append(this.e);
-        sb.append(";modificationTime=");
-        fr1.q(ff4.b(J, this, this));
-        sb.append(this.f);
-        sb.append(";trackId=");
-        fr1.q(ff4.b(K, this, this));
-        sb.append(this.h);
-        sb.append(";duration=");
-        fr1.q(ff4.b(L, this, this));
-        sb.append(this.n);
-        sb.append(";layer=");
-        fr1.q(ff4.b(M, this, this));
-        sb.append(this.r);
-        sb.append(";alternateGroup=");
-        fr1.q(ff4.b(N, this, this));
-        sb.append(this.s);
-        sb.append(";volume=");
-        fr1.q(ff4.b(O, this, this));
-        sb.append(this.w);
-        sb.append(";matrix=");
-        sb.append(this.x);
-        sb.append(";width=");
-        fr1.q(ff4.b(P, this, this));
-        sb.append(this.y);
-        sb.append(";height=");
-        fr1.q(ff4.b(Q, this, this));
-        sb.append(this.H);
-        sb.append("]");
-        return sb.toString();
+        return null;
     }
 }

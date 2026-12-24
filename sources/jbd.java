@@ -1,37 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class jbd extends hcd {
-    public final /* synthetic */ vbd q0;
+public final /* synthetic */ class jbd implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tu b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jbd(vbd vbdVar, Context context) {
-        super(context);
-        this.q0 = vbdVar;
+    public /* synthetic */ jbd(tu tuVar, byte b) {
+        this.a = b;
+        this.b = tuVar;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        vbd vbdVar = this.q0;
-        if (vbdVar.r <= 0 || getMeasuredHeight() <= vbdVar.r) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        tu tuVar = this.b;
+        switch (b) {
+            case 0:
+                boolean z = tuVar.a0;
+                cu0 cu0Var = tuVar.c0;
+                if (!z) {
+                    cu0Var.clearFocus();
+                    bm.x1(cu0Var);
+                    break;
+                } else {
+                    cu0Var.requestFocus();
+                    bm.I3(cu0Var);
+                    break;
+                }
+            default:
+                tuVar.B0 = true;
+                if (tuVar.getParent() != null) {
+                    tuVar.getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                try {
+                    tuVar.performHapticFeedback(0, 1);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
         }
-        int paddingRight = getPaddingRight() + getPaddingLeft();
-        int paddingBottom = getPaddingBottom() + getPaddingTop();
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, vbdVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
-    }
-
-    @Override // hcd
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        vbd vbdVar = this.q0;
-        vbdVar.k1(vbdVar.I0);
-        vbdVar.l1(fArr);
     }
 }

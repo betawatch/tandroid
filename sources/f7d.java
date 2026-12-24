@@ -1,138 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
+import android.widget.TextView;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class f7d extends View {
-    public StaticLayout a;
-    public final RectF b;
-    public final Paint c;
-    public final Paint d;
-    public String e;
-    public final TextPaint f;
-    public int h;
-    public boolean n;
-    public final Drawable r;
-    public final m6d s;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class f7d extends xkc {
+    public static final /* synthetic */ int b = 0;
 
-    public f7d(Activity activity) {
-        super(activity);
-        this.b = new RectF();
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        TextPaint textPaint = new TextPaint(1);
-        this.f = textPaint;
-        this.h = 4;
-        this.n = false;
-        this.s = new m6d(this, (byte) 4);
-        textPaint.setTextSize(cm.M(15.0f));
-        textPaint.setColor(-1);
-        paint.setColor(lq2.o(-1, v18.F3));
-        paint2.setColor(lq2.o(-1, v18.m1));
-        Drawable drawable = activity.getDrawable(R.drawable.calls_decline);
-        this.r = drawable;
-        drawable.setBounds(0, 0, cm.M(24.0f), cm.M(24.0f));
+    static {
+        xkc.h(new f7d());
     }
 
-    public final void a() {
-        m6d m6dVar = this.s;
-        removeCallbacks(m6dVar);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
-        }
-        String h0 = cm.h0((int) (sharedInstance.getCallDuration() / 1000), true, false);
-        String str = this.e;
-        if (str == null || !str.equals(h0)) {
-            this.e = h0;
-            if (this.a == null) {
-                requestLayout();
-            }
-            String str2 = this.e;
-            TextPaint textPaint = this.f;
-            this.a = new StaticLayout(str2, textPaint, (int) textPaint.measureText(str2), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        postDelayed(m6dVar, 300L);
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        StaticLayout staticLayout = this.a;
-        int i = 0;
-        int M = staticLayout == null ? 0 : cm.M(21.0f) + staticLayout.getWidth();
-        canvas.save();
-        canvas.translate((getMeasuredWidth() - M) / 2.0f, 0.0f);
-        canvas.save();
-        if (this.n) {
-            canvas.translate(-cm.M(7.0f), -cm.M(3.0f));
-            this.r.draw(canvas);
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        g7d g7dVar = (g7d) view;
+        String charSequence = ykcVar.m.toString();
+        long j = ykcVar.C;
+        int i = ykcVar.A;
+        boolean z2 = ykcVar.r;
+        TextView textView = g7dVar.c;
+        TextView textView2 = g7dVar.b;
+        textView2.setText(b7d.a0(charSequence));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (j < 0) {
+            spannableStringBuilder.append((CharSequence) wi6.M0(2131748448, null));
+            spannableStringBuilder.setSpan(new fi6(bm.M(35.0f), textView), 0, spannableStringBuilder.length(), 33);
         } else {
-            canvas.translate(0.0f, (getMeasuredHeight() - cm.M(11.0f)) / 2.0f);
-            while (i < 4) {
-                int i2 = i + 1;
-                Paint paint = i2 > this.h ? this.d : this.c;
-                float f = i;
-                float O = cm.O(4.16f) * f;
-                float O2 = cm.O(2.75f) * (3 - i);
-                float O3 = cm.O(2.75f) + (cm.O(4.16f) * f);
-                float M2 = cm.M(11.0f);
-                RectF rectF = this.b;
-                rectF.set(O, O2, O3, M2);
-                canvas.drawRoundRect(rectF, cm.O(0.7f), cm.O(0.7f), paint);
-                i = i2;
-            }
+            spannableStringBuilder.append((CharSequence) c.y(j, false));
         }
-        canvas.restore();
-        if (staticLayout != null) {
-            canvas.translate(cm.M(21.0f), 0.0f);
-            staticLayout.draw(canvas);
+        if (i > 0) {
+            spannableStringBuilder = new SpannableStringBuilder(wi6.V(null, null, 2131742501, spannableStringBuilder, wi6.Q(i)));
         }
-        canvas.restore();
+        textView.setText(spannableStringBuilder);
+        textView2.setAlpha(z2 ? 0.5f : 1.0f);
+        textView.setAlpha(z2 ? 0.5f : 1.0f);
+        g7dVar.d.setAlpha(z2 ? 0.5f : 1.0f);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        StaticLayout staticLayout = this.a;
-        if (staticLayout != null) {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), staticLayout.getHeight());
-        } else {
-            setMeasuredDimension(View.MeasureSpec.getSize(i), cm.M(15.0f));
-        }
-    }
-
-    public void setSignalBarCount(int i) {
-        this.h = i;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public void setVisibility(int i) {
-        if (getVisibility() != i) {
-            if (i == 0) {
-                this.e = "00:00";
-                String str = this.e;
-                TextPaint textPaint = this.f;
-                this.a = new StaticLayout(str, textPaint, (int) textPaint.measureText(str), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-                a();
-            } else {
-                this.e = null;
-                this.a = null;
-            }
-        }
-        super.setVisibility(i);
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new g7d(context, k0cVar);
     }
 }

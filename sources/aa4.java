@@ -1,33 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
+import java.util.List;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
 public interface aa4 {
-    void A(ca4 ca4Var);
+    boolean a(int i, long j);
 
-    void B(boolean z);
+    void b(long j, long j2, long j3, List list, du6[] du6VarArr);
 
-    void C();
+    sec c();
 
-    void d(boolean z);
+    int d();
 
-    void e(boolean z);
+    int e(is4 is4Var);
+
+    void enable();
 
     void f();
 
-    void g();
+    boolean g(long j, bk2 bk2Var, List list);
 
-    boolean i(ca4 ca4Var);
+    void h(boolean z);
 
-    void j(boolean z);
+    is4 i(int i);
 
-    boolean o();
+    int j(int i);
 
-    boolean p();
+    int k(long j, List list);
 
-    void u(float f, float f2, float[] fArr);
+    void l();
 
-    int[] v(ca4 ca4Var);
+    int length();
 
-    void x();
+    int m();
+
+    is4 n();
+
+    int o();
+
+    boolean p(int i, long j);
+
+    void q(float f);
+
+    Object r();
+
+    void s();
+
+    void t();
+
+    int u(int i);
 }

@@ -1,112 +1,136 @@
 // default package
 
-import android.os.Environment;
-import android.provider.MediaStore;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
 public final class t25 {
-    public static volatile t25 n;
-    public static final mk2 o = new mk2((byte) 2);
-    public final u25 b;
-    public p25 d;
-    public boolean e;
-    public boolean f;
-    public boolean i;
-    public boolean j;
-    public final o01 l;
-    public volatile boolean m;
-    public final ju3 a = new ju3("galleryStore", 10);
-    public final ArrayList c = new ArrayList();
-    public int g = -1;
-    public final ArrayList h = new ArrayList();
-    public final cp4 k = new cp4(this, 14);
+    public final TLRPC.TL_premiumGiftOption a;
+    public final TLRPC.TL_premiumGiftCodeOption b;
+    public final TLRPC.TL_premiumGiftOption c;
+    public final TLRPC.TL_premiumGiftCodeOption d;
+    public int e;
+    public long f;
+    public long g;
+    public jz8 h;
 
-    public t25() {
-        String str;
-        o01 o01Var = new o01();
-        o01Var.a = -1L;
-        o01Var.b = -4611686018427387904L;
-        this.l = o01Var;
-        try {
-            str = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM).getAbsolutePath() + "/Camera/";
-        } catch (Exception e) {
-            pj4.g(e, true);
-            str = null;
-        }
-        this.b = new u25(new hc7(a.b), new o25(on6.M0(2131754284, null), on6.M0(2131754277, null), on6.M0(2131754272, null), on6.M0(2131748873, null), o), str);
+    public t25(TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption, TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2) {
+        this.a = null;
+        this.b = tL_premiumGiftCodeOption;
+        this.c = null;
+        this.d = vu8.B(tL_premiumGiftCodeOption2) ? tL_premiumGiftCodeOption2 : null;
     }
 
-    public static t25 a() {
-        t25 t25Var;
-        t25 t25Var2 = n;
-        if (t25Var2 != null) {
-            return t25Var2;
+    public final String a() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption == null) {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+            if (tL_premiumGiftCodeOption != null && (l21.b() || tL_premiumGiftCodeOption.store_product == null)) {
+                return tL_premiumGiftCodeOption.currency;
+            }
+        } else if (l21.b() || tL_premiumGiftOption.store_product == null) {
+            return tL_premiumGiftOption.currency;
         }
-        synchronized (t25.class) {
-            t25Var = n;
-            if (t25Var == null) {
-                t25Var = new t25();
-                n = t25Var;
+        jz8 jz8Var = this.h;
+        return jz8Var == null ? "" : jz8Var.a().c;
+    }
+
+    public final int b() {
+        if (this.e == 0) {
+            if (f() == 0) {
+                return 0;
+            }
+            if (this.g != 0) {
+                int f = (int) ((1.0d - (f() / this.g)) * 100.0d);
+                this.e = f;
+                if (f == 0) {
+                    this.e = -1;
+                }
             }
         }
-        return t25Var;
+        return this.e;
     }
 
-    public final void b(int i) {
-        int i2 = 1;
-        this.e = true;
-        if (!this.j) {
-            this.j = true;
-            r83 r83Var = new r83(this, (byte) 1);
-            try {
-                a.b.getContentResolver().registerContentObserver(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, true, r83Var);
-                a.b.getContentResolver().registerContentObserver(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, r83Var);
-            } catch (Exception e) {
-                pj4.g(e, true);
+    public final String c() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption;
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption;
+        if (l21.b() || (((tL_premiumGiftOption = this.a) != null && tL_premiumGiftOption.store_product == null) || ((tL_premiumGiftCodeOption = this.b) != null && tL_premiumGiftCodeOption.store_product == null))) {
+            return mj0.h().e(e(), a());
+        }
+        if (this.h == null) {
+            return "";
+        }
+        mj0.h();
+        return mj0.f(a(), 6, e(), false);
+    }
+
+    public final int d() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.months;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.months;
+        }
+        return 1;
+    }
+
+    public final long e() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption == null) {
+            TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+            if (tL_premiumGiftCodeOption != null && (l21.b() || tL_premiumGiftCodeOption.store_product == null)) {
+                return tL_premiumGiftCodeOption.amount;
+            }
+        } else if (l21.b() || tL_premiumGiftOption.store_product == null) {
+            return tL_premiumGiftOption.amount;
+        }
+        jz8 jz8Var = this.h;
+        if (jz8Var == null) {
+            return 0L;
+        }
+        return jz8Var.a().b;
+    }
+
+    public final long f() {
+        if (this.f == 0) {
+            long e = e();
+            if (e != 0) {
+                this.f = e / d();
             }
         }
-        if (this.d == null && !this.f) {
-            i2 = 2;
-        }
-        d(i2, i);
+        return this.f;
     }
 
-    public final void c(s25 s25Var) {
-        this.c.remove(s25Var);
+    public final long g() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.c;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.amount;
+        }
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.d;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.amount;
+        }
+        return 0L;
     }
 
-    public final void d(int i, int i2) {
-        if (i2 != 0) {
-            Integer valueOf = Integer.valueOf(i2);
-            ArrayList arrayList = this.h;
-            if (!arrayList.contains(valueOf)) {
-                arrayList.add(Integer.valueOf(i2));
-            }
+    public final String h() {
+        TLRPC.TL_premiumGiftOption tL_premiumGiftOption = this.a;
+        if (tL_premiumGiftOption != null) {
+            return tL_premiumGiftOption.store_product;
         }
-        this.g = Math.max(this.g, i);
-        if (this.f) {
-            return;
+        TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = this.b;
+        if (tL_premiumGiftCodeOption != null) {
+            return tL_premiumGiftCodeOption.store_product;
         }
-        e();
+        return null;
     }
 
-    public final void e() {
-        int i = this.g;
-        if (i < 0) {
-            return;
-        }
-        this.g = -1;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
-        }
-        arrayList.clear();
-        this.f = true;
-        this.a.postRunnable(new tj7((Object) this, i, (Object) this.d, this.c.toArray(new s25[0]), (Object) iArr, (byte) 15));
+    public t25(TLRPC.TL_premiumGiftOption tL_premiumGiftOption) {
+        this.a = tL_premiumGiftOption;
+        this.b = null;
+        this.c = null;
+        this.d = null;
     }
 }

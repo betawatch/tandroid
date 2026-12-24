@@ -1,45 +1,45 @@
 // default package
 
-import android.view.View;
-import android.widget.RelativeLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PopupNotificationActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class oy8 extends RelativeLayout {
-    public final /* synthetic */ PopupNotificationActivity a;
+public final class oy8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sy8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oy8(PopupNotificationActivity popupNotificationActivity, PopupNotificationActivity popupNotificationActivity2) {
-        super(popupNotificationActivity2);
-        this.a = popupNotificationActivity;
+    public /* synthetic */ oy8(sy8 sy8Var, byte b) {
+        this.a = b;
+        this.b = sy8Var;
     }
 
-    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            View childAt = getChildAt(i5);
-            if (childAt.getTag() instanceof String) {
-                int left = childAt.getLeft();
-                PopupNotificationActivity popupNotificationActivity = this.a;
-                childAt.layout(left, cm.M(3.0f) + popupNotificationActivity.b.getTop(), childAt.getRight(), popupNotificationActivity.b.getBottom());
-            }
-        }
-    }
-
-    @Override // android.widget.RelativeLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        PopupNotificationActivity popupNotificationActivity = this.a;
-        int measuredWidth = popupNotificationActivity.b.getMeasuredWidth();
-        int measuredHeight = popupNotificationActivity.b.getMeasuredHeight();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            if (childAt.getTag() instanceof String) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight - cm.M(3.0f), TLObject.FLAG_30));
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        sy8 sy8Var = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                if (sy8Var.getParent() != null) {
+                    ((ViewGroup) sy8Var.getParent()).removeView(sy8Var);
+                    break;
+                }
+                break;
+            case 1:
+                if (sy8Var.getParent() != null) {
+                    ((ViewGroup) sy8Var.getParent()).removeView(sy8Var);
+                    break;
+                }
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                if (sy8Var.getParent() != null) {
+                    ((ViewGroup) sy8Var.getParent()).removeView(sy8Var);
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,23 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ez7 extends jh4 {
-    public final /* synthetic */ int I;
-    public final /* synthetic */ ap0 J;
+public final /* synthetic */ class ez7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fz7 b;
+    public final /* synthetic */ String c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ez7(ap0 ap0Var, Context context, kz7 kz7Var, f6c f6cVar, do7 do7Var, int i) {
-        super(context, kz7Var, f6cVar, do7Var);
-        this.J = ap0Var;
-        this.I = i;
+    public /* synthetic */ ez7(fz7 fz7Var, String str, byte b) {
+        this.a = b;
+        this.b = fz7Var;
+        this.c = str;
     }
 
-    @Override // jh4, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !((pz7) this.J.c).e1(this.I) && super.onInterceptTouchEvent(motionEvent);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                fz7 fz7Var = this.b;
+                String str = this.c;
+                fz7Var.getClass();
+                bm.g3(new ez7(fz7Var, str, r1));
+                break;
+            default:
+                fz7 fz7Var2 = this.b;
+                String str2 = this.c;
+                m6a m6aVar = fz7Var2.h;
+                int i = fz7Var2.n.s;
+                m6aVar.g(str2, true, (i == 1 || i == 3) ? (byte) 0 : (byte) 1, true, false, 0L, false, 0, 0);
+                Utilities.g.b(new ki7((Object) fz7Var2, (Object) str2, new ArrayList(fz7Var2.n.x), (byte) 23));
+                break;
+        }
     }
 }

@@ -1,50 +1,44 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class mx1 extends FrameLayout {
-    public ld a;
-    public kx1 b;
-    public boolean c;
+public final /* synthetic */ class mx1 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ tw7 c;
 
-    public final void a(kx1 kx1Var, FrameLayout.LayoutParams layoutParams) {
-        if (this.b == null) {
-            this.b = kx1Var;
-            kx1Var.setVisibility(8);
-            addView(kx1Var, layoutParams);
+    public /* synthetic */ mx1(tw7 tw7Var, boolean z, byte b) {
+        this.a = b;
+        this.c = tw7Var;
+        this.b = z;
+    }
+
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        boolean z = this.b;
+        tw7 tw7Var = this.c;
+        switch (b) {
+            case 0:
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) tw7Var;
+                int i = ChatActivityEnterView.V7;
+                boolean z2 = qc.b(chatActivityEnterView.R, chatActivityEnterView.m()) != null;
+                if (z2 || z) {
+                    bm.h3(new ww1(chatActivityEnterView, z2, (byte) 0), 180L);
+                    break;
+                }
+            default:
+                xnb xnbVar = (xnb) tw7Var;
+                xnbVar.B2 = false;
+                xnbVar.Y0.x(7, true);
+                if (z) {
+                    xnbVar.p(true);
+                    break;
+                }
+                break;
         }
-    }
-
-    public final void b(ld ldVar, FrameLayout.LayoutParams layoutParams) {
-        if (this.a == null) {
-            this.a = ldVar;
-            addView(ldVar, layoutParams);
-        }
-    }
-
-    public kx1 getEditView() {
-        return this.b;
-    }
-
-    public View getReplyView() {
-        return this.a;
-    }
-
-    public void setEditMode(boolean z) {
-        this.c = z;
-        this.a.setVisibility(z ? 8 : 0);
-        this.b.setVisibility(z ? 0 : 8);
-    }
-
-    public void setEditSuggestionMode(boolean z) {
-        setEditMode(z);
-        if (z) {
-            this.a.setVisibility(0);
-        }
-        this.b.a[0].setOnlyIconMode(z);
-        this.b.a[1].setOnlyIconMode(z);
     }
 }

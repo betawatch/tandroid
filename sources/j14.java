@@ -1,156 +1,97 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.text.style.ImageSpan;
-import j$.util.Objects;
+import android.content.Context;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class j14 extends ImageSpan {
-    public Paint.FontMetricsInt a;
-    public float b;
-    public int c;
-    public String d;
-    public boolean e;
-    public int f;
-    public boolean h;
-    public float n;
-    public float r;
+public abstract class j14 implements tw7 {
+    public final ArrayList a;
+    public ArrayList b;
+    public ArrayList[] c;
+    public final int d;
+    public boolean e = false;
+    public final /* synthetic */ l14 f;
 
-    public static void a(Paint.FontMetricsInt fontMetricsInt, int i) {
-        int i2 = fontMetricsInt.descent;
-        int i3 = fontMetricsInt.ascent;
-        int i4 = i2 - i3;
-        if (i <= i4) {
-            return;
-        }
-        int i5 = i - i4;
-        int i6 = (i5 + 1) / 2;
-        int i7 = i3 - i6;
-        fontMetricsInt.ascent = i7;
-        fontMetricsInt.descent = i2 + (i5 - i6);
-        fontMetricsInt.top = Math.min(fontMetricsInt.top, i7);
-        fontMetricsInt.bottom = Math.max(fontMetricsInt.bottom, fontMetricsInt.descent);
+    public j14(l14 l14Var, int i, ArrayList arrayList) {
+        this.f = l14Var;
+        this.d = i;
+        this.a = arrayList == null ? new ArrayList() : arrayList;
     }
 
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z;
-        this.n = ny6.b(this.b, this.c, 2.0f, f);
-        this.r = ((i5 - i3) / 2.0f) + i3;
-        boolean z2 = true;
-        this.h = true;
-        if (paint.getAlpha() == 255 || !m14.n) {
-            z = false;
-        } else {
-            getDrawable().setAlpha(paint.getAlpha());
-            z = true;
-        }
-        float f2 = m14.m;
-        int i6 = this.c;
-        float f3 = f2 - ((i6 - (this.b * i6)) / 2.0f);
-        if (f3 != 0.0f) {
-            canvas.save();
-            canvas.translate(0.0f, f3);
-        } else {
-            z2 = false;
-        }
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        if (z2) {
-            canvas.restore();
-        }
-        if (z) {
-            getDrawable().setAlpha(v18.d4);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && j14.class == obj.getClass()) {
-            j14 j14Var = (j14) obj;
-            if (Float.compare(this.b, j14Var.b) == 0 && this.c == j14Var.c && Objects.equals(this.d, j14Var.d)) {
-                return true;
+    public final void a(int i, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        ArrayList<Long> arrayList;
+        if (i >= 0) {
+            ArrayList[] arrayListArr = this.c;
+            if (i < arrayListArr.length) {
+                if (tL_messages_stickerSet == null || tL_messages_stickerSet.documents == null) {
+                    arrayListArr[i] = new ArrayList(12);
+                    for (int i2 = 0; i2 < 12; i2++) {
+                        this.c[i].add(null);
+                    }
+                    return;
+                }
+                arrayListArr[i] = new ArrayList();
+                for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
+                    if (document == null) {
+                        this.c[i].add(null);
+                    } else {
+                        u34 u34Var = new u34();
+                        long j = document.id;
+                        for (int i4 = 0; i4 < tL_messages_stickerSet.packs.size() && ((arrayList = tL_messages_stickerSet.packs.get(i4).documents) == null || !arrayList.contains(Long.valueOf(j))); i4++) {
+                        }
+                        u34Var.a = tL_messages_stickerSet;
+                        u34Var.b = document.id;
+                        this.c[i].add(u34Var);
+                        if (this.f.x1) {
+                            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                            if (this.c[i].size() >= ((stickerSet == null || stickerSet.emojis) ? 16 : 10)) {
+                                return;
+                            }
+                        } else {
+                            continue;
+                        }
+                    }
+                }
             }
         }
-        return false;
     }
 
-    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        Paint.FontMetricsInt fontMetricsInt2 = fontMetricsInt;
-        boolean z = this.e && fontMetricsInt2 != null;
-        if (z) {
-            i3 = fontMetricsInt2.top;
-            i4 = fontMetricsInt2.ascent;
-            i5 = fontMetricsInt2.descent;
-            i6 = fontMetricsInt2.bottom;
-            i7 = fontMetricsInt2.leading;
-        } else {
-            i3 = 0;
-            i4 = 0;
-            i5 = 0;
-            i6 = 0;
-            i7 = 0;
-        }
-        if (fontMetricsInt2 == null) {
-            fontMetricsInt2 = new Paint.FontMetricsInt();
-        }
-        Paint.FontMetricsInt fontMetricsInt3 = fontMetricsInt2;
-        int i8 = (int) (this.b * this.c);
-        Paint.FontMetricsInt fontMetricsInt4 = this.a;
-        if (fontMetricsInt4 != null) {
-            fontMetricsInt3.ascent = fontMetricsInt4.ascent;
-            fontMetricsInt3.descent = fontMetricsInt4.descent;
-            fontMetricsInt3.top = fontMetricsInt4.top;
-            fontMetricsInt3.bottom = fontMetricsInt4.bottom;
-            if (getDrawable() != null) {
-                getDrawable().setBounds(0, 0, i8, i8);
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TLRPC.StickerSet stickerSet;
+        if (i == xw7.D0) {
+            for (int i3 = 0; i3 < this.b.size(); i3++) {
+                if (this.b.get(i3) == null) {
+                    uz6 e0 = uz6.e0(this.d);
+                    ArrayList arrayList = this.a;
+                    TLRPC.TL_messages_stickerSet o0 = e0.o0((TLRPC.InputStickerSet) arrayList.get(i3), true);
+                    if (this.b.size() == 1 && o0 != null && (stickerSet = o0.set) != null && !stickerSet.emojis) {
+                        l14 l14Var = this.f;
+                        l14Var.dismiss();
+                        Context context = l14Var.getContext();
+                        e eVar = l14Var.i1;
+                        TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
+                        e eVar2 = l14Var.i1;
+                        new ngb(context, eVar, inputStickerSet, null, eVar2 instanceof zv1 ? ((zv1) eVar2).b0 : null, l14Var.H0).show();
+                        return;
+                    }
+                    this.b.set(i3, o0);
+                    if (o0 != null) {
+                        a(i3, o0);
+                    }
+                }
             }
-            if (z) {
-                fontMetricsInt3.top = i3;
-                fontMetricsInt3.ascent = i4;
-                fontMetricsInt3.descent = i5;
-                fontMetricsInt3.bottom = i6;
-                fontMetricsInt3.leading = i7;
-                a(fontMetricsInt3, this.f);
+            l14 l14Var2 = ((y04) this).h;
+            l14Var2.E0();
+            ex exVar = l14Var2.m1;
+            if (exVar == null || exVar.getAdapter() == null) {
+                return;
             }
-            return i8;
+            exVar.getAdapter().f();
         }
-        int size = super.getSize(paint, charSequence, i, i2, fontMetricsInt3);
-        int M = cm.M(8.0f);
-        int M2 = cm.M(10.0f);
-        int i9 = (-M2) - M;
-        fontMetricsInt3.top = i9;
-        int i10 = M2 - M;
-        fontMetricsInt3.bottom = i10;
-        fontMetricsInt3.ascent = i9;
-        fontMetricsInt3.leading = 0;
-        fontMetricsInt3.descent = i10;
-        if (z) {
-            fontMetricsInt3.top = i3;
-            fontMetricsInt3.ascent = i4;
-            fontMetricsInt3.descent = i5;
-            fontMetricsInt3.bottom = i6;
-            fontMetricsInt3.leading = i7;
-            a(fontMetricsInt3, this.f);
-        }
-        return size;
-    }
-
-    @Override // android.text.style.ReplacementSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        if (getDrawable() instanceof i14) {
-            ((i14) getDrawable()).b = textPaint.getColor() & 285212671;
-        }
-        super.updateDrawState(textPaint);
     }
 }

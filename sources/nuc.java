@@ -1,69 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nuc implements Runnable {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nuc implements NativeLifecycleLock.NativePointerRunnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tuc b;
+    public final /* synthetic */ VideoTrack b;
+    public final /* synthetic */ VideoSink c;
 
-    public /* synthetic */ nuc(tuc tucVar, byte b) {
+    public /* synthetic */ nuc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
         this.a = b;
-        this.b = tucVar;
+        this.b = videoTrack;
+        this.c = videoSink;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
         byte b = this.a;
-        tuc tucVar = this.b;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
         switch (b) {
             case 0:
-                tucVar.X0(true);
-                break;
-            case 1:
-                tucVar.X1.setVisibility(8);
-                break;
-            case 2:
-                tucVar.T0();
-                tucVar.b1(true, false);
-                break;
-            case 3:
-                vu7 vu7Var = tucVar.T1;
-                vu7Var.b.s(on6.M0(2131745440, null), true);
-                break;
-            case 4:
-                vu7 vu7Var2 = tucVar.T1;
-                vu7Var2.b.s(on6.M0(2131749382, null), true);
-                break;
-            case 5:
-                tucVar.T0();
-                tucVar.b1(true, false);
-                break;
-            case 6:
-                tucVar.X1.setVisibility(8);
-                break;
-            case 7:
-                ArrayList arrayList = tucVar.c2;
-                if (arrayList.isEmpty()) {
-                    arrayList.addAll(l47.d0(tucVar.a).m1);
-                    tucVar.a1(true, true);
-                    break;
-                }
-                break;
-            case 8:
-                tucVar.T0();
-                tucVar.b1(true, false);
-                break;
-            case 9:
-                tucVar.a1(true, true);
-                break;
-            case 10:
-                tucVar.dismiss();
+                videoTrack.lambda$removeSink$1(videoSink, j);
                 break;
             default:
-                tucVar.T0();
-                tucVar.b1(true, false);
+                videoTrack.lambda$addSink$0(videoSink, j);
                 break;
         }
     }

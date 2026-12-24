@@ -1,32 +1,83 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
+import android.graphics.Point;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class j91 implements pm9 {
-    public final /* synthetic */ bn9 a;
-    public final /* synthetic */ k91 b;
+public final class j91 extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public int b;
+    public final /* synthetic */ tw7 c;
 
-    public j91(k91 k91Var, bn9 bn9Var) {
-        this.b = k91Var;
-        this.a = bn9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ j91(tw7 tw7Var, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.c = tw7Var;
+        this.b = -1;
     }
 
-    @Override // pm9
-    public final void d(int i, View view) {
-        aa1 aa1Var = this.b.f;
-        bn9 bn9Var = this.a;
-        l91 l91Var = (l91) bn9Var.getAdapter();
-        t91 t91Var = (t91) l91Var.e.get(i);
-        if (view instanceof p0b) {
-            int i2 = aa1.K;
-            aa1Var.c(t91Var, (v91) l91Var, bn9Var);
-        } else {
-            p91 p91Var = aa1Var.J;
-            if (p91Var != null) {
-                p91Var.e(t91Var.c, t91Var.d, false);
-            }
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        byte b = this.a;
+        tw7 tw7Var = this.c;
+        switch (b) {
+            case 0:
+                super.onLayout(z, i, i2, i3, i4);
+                int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
+                if (this.b != measuredWidth) {
+                    this.b = measuredWidth;
+                    ((v91) tw7Var).M.f();
+                    break;
+                }
+                break;
+            case 1:
+                super.onLayout(z, i, i2, i3, i4);
+                int i5 = i4 - i2;
+                int i6 = this.b;
+                if (i6 != -1 && Math.abs(i6 - i5) > bm.M(20.0f)) {
+                    ((xf2) tw7Var).b.E0(r1.W - 1);
+                }
+                this.b = i5;
+                break;
+            default:
+                super.onLayout(z, i, i2, i3, i4);
+                Point point = bm.q;
+                int i7 = point.x + point.y;
+                int i8 = this.b;
+                if (i8 > 0 && i8 != i7) {
+                    setVisibility(8);
+                    qh5 qh5Var = (qh5) tw7Var;
+                    qh5Var.y = false;
+                    qh5Var.a();
+                }
+                this.b = i7;
+                break;
         }
+    }
+
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        switch (this.a) {
+            case 2:
+                super.setVisibility(i);
+                if (i == 8) {
+                    this.b = -1;
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public j91(v91 v91Var, Context context) {
+        super(context);
+        this.a = (byte) 0;
+        this.c = v91Var;
     }
 }

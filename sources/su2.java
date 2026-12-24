@@ -1,44 +1,30 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class su2 extends pu2 {
-    public final yta d;
-    public final yta e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class su2 extends ju2 {
+    public long d;
+    public long e;
+    public long f;
 
-    public su2() {
-        super((byte) 0);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.d = new yta(tileMode);
-        this.e = new yta(tileMode);
+    public final tu2 u(wu2 wu2Var) {
+        long j = this.d;
+        r(j >= this.e && j <= this.f, Long.valueOf(j));
+        final long j2 = this.d;
+        tu2 tu2Var = new tu2(s(), new LongSupplier() { // from class: ru2
+            @Override // java.util.function.LongSupplier
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(wu2Var, tu2Var);
+        return tu2Var;
     }
 
-    @Override // chd
-    public final void v(Canvas canvas, qgd qgdVar) {
-        Paint paint = (Paint) this.a;
-        boolean r = r(qgdVar.k, qgdVar);
-        Bitmap bitmap = qgdVar.h;
-        yta ytaVar = this.d;
-        boolean c = r | ytaVar.c(bitmap);
-        Bitmap d = qgdVar.d();
-        yta ytaVar2 = this.e;
-        boolean c2 = c | ytaVar2.c(d);
-        BitmapShader bitmapShader = ytaVar.d;
-        Matrix matrix = qgdVar.c;
-        bitmapShader.setLocalMatrix(matrix);
-        ytaVar2.d.setLocalMatrix(matrix);
-        if (c2 || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(ytaVar.d, new ComposeShader(ytaVar2.d, ((yta) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
-        }
-        c(canvas, qgdVar);
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

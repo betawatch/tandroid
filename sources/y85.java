@@ -1,7 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import org.telegram.ui.PasscodeActivity;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public interface y85 {
-    int h();
+public final class y85 extends PasscodeActivity {
+    public final /* synthetic */ boolean[] X;
+    public final /* synthetic */ cqc Y;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public y85(boolean[] zArr, cqc cqcVar) {
+        super(3);
+        this.X = zArr;
+        this.Y = cqcVar;
+    }
+
+    @Override // org.telegram.ui.PasscodeActivity, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.X[0]) {
+            return;
+        }
+        this.Y.a("PASSCODE_FAILED");
+    }
 }

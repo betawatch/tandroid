@@ -1,162 +1,123 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class bk9 extends sn9 {
-    public boolean a;
-    public boolean b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final /* synthetic */ hk9 e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class bk9 extends k37 implements xj9 {
+    public final String a;
+    public final String b;
+    public boolean c;
+    public int d = -1;
+    public int e;
+    public wj9 f;
+    public int g;
+    public final /* synthetic */ ck9 h;
 
-    public bk9(hk9 hk9Var) {
-        this.e = hk9Var;
+    public bk9(ck9 ck9Var, String str, String str2) {
+        this.h = ck9Var;
+        this.a = str;
+        this.b = str2;
     }
 
-    public static ValueAnimator c(float f, float f2, lx2 lx2Var, Runnable runnable) {
-        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration((long) (Math.abs(f2 - f) * 150.0f));
-        duration.addUpdateListener(new v79(lx2Var, (byte) 11));
-        duration.addListener(new t79((Object) runnable, (byte) 5));
-        duration.start();
-        return duration;
+    @Override // xj9
+    public final int a() {
+        return this.g;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // sn9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        hk9 hk9Var = this.e;
-        zi2 zi2Var = hk9Var.d0;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
-        final byte b = 1;
-        boolean z = zi2Var.K0() != 0;
-        if (z != this.a) {
-            ValueAnimator valueAnimator = this.c;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
+    @Override // xj9
+    public final void b(wj9 wj9Var) {
+        this.f = wj9Var;
+        int i = wj9Var.e;
+        wj9Var.e = i + 1;
+        Bundle bundle = new Bundle();
+        bundle.putString("routeId", this.a);
+        bundle.putString("routeGroupId", this.b);
+        int i2 = wj9Var.d;
+        wj9Var.d = i2 + 1;
+        wj9Var.b(3, i2, i, null, bundle);
+        this.g = i;
+        if (this.c) {
+            wj9Var.a(i);
+            int i3 = this.d;
+            if (i3 >= 0) {
+                wj9Var.c(this.g, i3);
+                this.d = -1;
             }
-            float f = hk9Var.r;
-            float f2 = z ? 1.0f : 0.0f;
-            final Object[] objArr3 = objArr2 == true ? 1 : 0;
-            lx2 lx2Var = new lx2(this) { // from class: zj9
-                public final /* synthetic */ bk9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // lx2
-                public final void accept(Object obj) {
-                    byte b2 = objArr3;
-                    bk9 bk9Var = this.b;
-                    Float f3 = (Float) obj;
-                    switch (b2) {
-                        case 0:
-                            hk9 hk9Var2 = bk9Var.e;
-                            Paint paint = hk9Var2.h;
-                            float floatValue = f3.floatValue();
-                            hk9Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            hk9Var2.invalidate();
-                            break;
-                        default:
-                            hk9 hk9Var3 = bk9Var.e;
-                            Paint paint2 = hk9Var3.n;
-                            float floatValue2 = f3.floatValue();
-                            hk9Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            hk9Var3.invalidate();
-                            break;
-                    }
-                }
-            };
-            final Object[] objArr4 = objArr == true ? 1 : 0;
-            this.c = c(f, f2, lx2Var, new Runnable(this) { // from class: ak9
-                public final /* synthetic */ bk9 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = objArr4;
-                    bk9 bk9Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            bk9Var.c = null;
-                            break;
-                        default:
-                            bk9Var.d = null;
-                            break;
-                    }
-                }
-            });
-            this.a = z;
+            int i4 = this.e;
+            if (i4 != 0) {
+                wj9Var.d(this.g, i4);
+                this.e = 0;
+            }
         }
-        boolean z2 = zi2Var.M0() != hk9Var.e0.b() - 1;
-        if (z2 != this.b) {
-            ValueAnimator valueAnimator2 = this.d;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-            }
-            this.d = c(hk9Var.s, z2 ? 1.0f : 0.0f, new lx2(this) { // from class: zj9
-                public final /* synthetic */ bk9 b;
+    }
 
-                {
-                    this.b = this;
-                }
+    @Override // xj9
+    public final void c() {
+        wj9 wj9Var = this.f;
+        if (wj9Var != null) {
+            int i = this.g;
+            int i2 = wj9Var.d;
+            wj9Var.d = i2 + 1;
+            wj9Var.b(4, i2, i, null, null);
+            this.f = null;
+            this.g = 0;
+        }
+    }
 
-                @Override // lx2
-                public final void accept(Object obj) {
-                    byte b2 = b;
-                    bk9 bk9Var = this.b;
-                    Float f3 = (Float) obj;
-                    switch (b2) {
-                        case 0:
-                            hk9 hk9Var2 = bk9Var.e;
-                            Paint paint = hk9Var2.h;
-                            float floatValue = f3.floatValue();
-                            hk9Var2.r = floatValue;
-                            paint.setAlpha((int) (floatValue * 255.0f));
-                            hk9Var2.invalidate();
-                            break;
-                        default:
-                            hk9 hk9Var3 = bk9Var.e;
-                            Paint paint2 = hk9Var3.n;
-                            float floatValue2 = f3.floatValue();
-                            hk9Var3.s = floatValue2;
-                            paint2.setAlpha((int) (floatValue2 * 255.0f));
-                            hk9Var3.invalidate();
-                            break;
-                    }
-                }
-            }, new Runnable(this) { // from class: ak9
-                public final /* synthetic */ bk9 b;
+    @Override // k37
+    public final void d() {
+        ck9 ck9Var = this.h;
+        ck9Var.w.remove(this);
+        c();
+        ck9Var.r();
+    }
 
-                {
-                    this.b = this;
-                }
+    @Override // k37
+    public final void e() {
+        this.c = true;
+        wj9 wj9Var = this.f;
+        if (wj9Var != null) {
+            wj9Var.a(this.g);
+        }
+    }
 
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = b;
-                    bk9 bk9Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            bk9Var.c = null;
-                            break;
-                        default:
-                            bk9Var.d = null;
-                            break;
-                    }
-                }
-            });
-            this.b = z2;
+    @Override // k37
+    public final void f(int i) {
+        wj9 wj9Var = this.f;
+        if (wj9Var != null) {
+            wj9Var.c(this.g, i);
+        } else {
+            this.d = i;
+            this.e = 0;
+        }
+    }
+
+    @Override // k37
+    public final void g() {
+        h(0);
+    }
+
+    @Override // k37
+    public final void h(int i) {
+        this.c = false;
+        wj9 wj9Var = this.f;
+        if (wj9Var != null) {
+            int i2 = this.g;
+            Bundle j = j47.j(i, "unselectReason");
+            int i3 = wj9Var.d;
+            wj9Var.d = i3 + 1;
+            wj9Var.b(6, i3, i2, null, j);
+        }
+    }
+
+    @Override // k37
+    public final void i(int i) {
+        wj9 wj9Var = this.f;
+        if (wj9Var != null) {
+            wj9Var.d(this.g, i);
+        } else {
+            this.e += i;
         }
     }
 }

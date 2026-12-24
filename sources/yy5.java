@@ -1,14 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class yy5 {
-    public static final yy5 c = new yy5(-9223372036854775807L, -9223372036854775807L);
-    public final long a;
-    public final long b;
-
-    public yy5(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
+public final class yy5 extends zy5 {
 }

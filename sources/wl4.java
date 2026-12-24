@@ -1,74 +1,76 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.hardware.fingerprint.FingerprintManager;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class wl4 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ EditTextBoldCursor c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class wl4 extends FingerprintManager.AuthenticationCallback {
+    public final /* synthetic */ mnd a;
 
-    public /* synthetic */ wl4(EditTextBoldCursor editTextBoldCursor, byte b) {
-        this.a = b;
-        this.c = editTextBoldCursor;
+    public wl4(mnd mndVar) {
+        this.a = mndVar;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.c;
-        switch (b) {
-            case 0:
-                if (!this.b && editable.length() > 32) {
-                    this.b = true;
-                    editable.delete(32, editable.length());
-                    cm.C3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    this.b = false;
-                    break;
-                }
-                break;
-            default:
-                if (!this.b && editable.length() > 40) {
-                    this.b = true;
-                    editable.delete(40, editable.length());
-                    cm.C3(editTextBoldCursor);
-                    try {
-                        editTextBoldCursor.performHapticFeedback(3, 2);
-                    } catch (Exception unused2) {
-                    }
-                    this.b = false;
-                    break;
-                }
-                break;
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        ((e60) this.a.b).c.a(i, charSequence);
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationFailed() {
+        WeakReference weakReference = ((e60) this.a.b).c.a;
+        if (weakReference.get() == null || !((vk0) weakReference.get()).l) {
+            return;
+        }
+        vk0 vk0Var = (vk0) weakReference.get();
+        hr7 hr7Var = vk0Var.s;
+        if (hr7Var == null) {
+            hr7Var = new hr7();
+            vk0Var.s = hr7Var;
+        }
+        vk0.f(hr7Var, Boolean.TRUE);
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        WeakReference weakReference = ((e60) this.a.b).c.a;
+        if (weakReference.get() != null) {
+            vk0 vk0Var = (vk0) weakReference.get();
+            hr7 hr7Var = vk0Var.r;
+            if (hr7Var == null) {
+                hr7Var = new hr7();
+                vk0Var.r = hr7Var;
+            }
+            vk0.f(hr7Var, charSequence);
         }
     }
 
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    private final void a(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        mnd mndVar = this.a;
+        ue3 f = xl4.f(xl4.b(authenticationResult));
+        mndVar.getClass();
+        qk0 qk0Var = null;
+        if (f != null) {
+            Cipher cipher = (Cipher) f.c;
+            if (cipher != null) {
+                qk0Var = new qk0(cipher);
+            } else {
+                Signature signature = (Signature) f.b;
+                if (signature != null) {
+                    qk0Var = new qk0(signature);
+                } else {
+                    Mac mac = (Mac) f.d;
+                    if (mac != null) {
+                        qk0Var = new qk0(mac);
+                    }
+                }
+            }
+        }
+        ((e60) mndVar.b).c.b(new pk0(qk0Var, 2));
     }
 }

@@ -1,12 +1,55 @@
 // default package
 
-import android.R;
+import android.view.View;
 
-/* loaded from: classes.dex */
-public abstract class th9 {
-    public static final int[] a = {R.attr.color, R.attr.alpha, R.attr.lStar, org.telegram.messenger.beta.R.attr.alpha, org.telegram.messenger.beta.R.attr.lStar};
-    public static final int[] b = {org.telegram.messenger.beta.R.attr.fontProviderAuthority, org.telegram.messenger.beta.R.attr.fontProviderCerts, org.telegram.messenger.beta.R.attr.fontProviderFallbackQuery, org.telegram.messenger.beta.R.attr.fontProviderFetchStrategy, org.telegram.messenger.beta.R.attr.fontProviderFetchTimeout, org.telegram.messenger.beta.R.attr.fontProviderPackage, org.telegram.messenger.beta.R.attr.fontProviderQuery, org.telegram.messenger.beta.R.attr.fontProviderSystemFontFamily};
-    public static final int[] c = {R.attr.font, R.attr.fontWeight, R.attr.fontStyle, R.attr.ttcIndex, R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.font, org.telegram.messenger.beta.R.attr.fontStyle, org.telegram.messenger.beta.R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.fontWeight, org.telegram.messenger.beta.R.attr.ttcIndex};
-    public static final int[] d = {R.attr.startColor, R.attr.endColor, R.attr.type, R.attr.centerX, R.attr.centerY, R.attr.gradientRadius, R.attr.tileMode, R.attr.centerColor, R.attr.startX, R.attr.startY, R.attr.endX, R.attr.endY};
-    public static final int[] e = {R.attr.color, R.attr.offset};
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class th9 implements Runnable {
+    public final /* synthetic */ View a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ uh9 e;
+
+    public th9(uh9 uh9Var, View view, int i, float f, float f2) {
+        this.e = uh9Var;
+        this.a = view;
+        this.b = i;
+        this.c = f;
+        this.d = f2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        h16 h16Var = this.e.b;
+        bi9 bi9Var = (bi9) h16Var.b;
+        if (this == bi9Var.R1) {
+            bi9Var.R1 = null;
+        }
+        View view = this.a;
+        if (view != null) {
+            bi9Var.s1(view, 0.0f, 0.0f, false);
+            if (((bi9) h16Var.b).Q1) {
+                return;
+            }
+            try {
+                view.playSoundEffect(0);
+            } catch (Exception unused) {
+            }
+            view.sendAccessibilityEvent(1);
+            int i = this.b;
+            if (i != -1) {
+                bi9 bi9Var2 = (bi9) h16Var.b;
+                ph9 ph9Var = bi9Var2.U0;
+                if (ph9Var != null) {
+                    ph9Var.e(i, view);
+                    return;
+                }
+                qh9 qh9Var = bi9Var2.V0;
+                if (qh9Var != null) {
+                    qh9Var.f(this.c - view.getX(), this.d - view.getY(), i, view);
+                }
+            }
+        }
+    }
 }

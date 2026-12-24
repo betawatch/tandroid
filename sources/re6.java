@@ -1,120 +1,127 @@
 // default package
 
-import android.util.Log;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Properties;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.WindowManager;
+import android.widget.AdapterView;
+import androidx.appcompat.view.menu.ExpandedMenuView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class re6 {
-    public static final pa5 b = new pa5("LibraryVersion", "");
-    public static final re6 c = new re6();
-    public final ConcurrentHashMap a = new ConcurrentHashMap();
+public final class re6 implements ja7, AdapterView.OnItemClickListener {
+    public Context a;
+    public LayoutInflater b;
+    public p97 c;
+    public ExpandedMenuView d;
+    public ia7 e;
+    public qe6 f;
 
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00ec  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x00f1  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String a(String str) {
-        IOException e;
-        String str2;
-        InputStream inputStream;
-        pa5 pa5Var = b;
-        mif.g(str, "Please provide a valid libraryName");
-        ConcurrentHashMap concurrentHashMap = this.a;
-        if (concurrentHashMap.containsKey(str)) {
-            return (String) concurrentHashMap.get(str);
+    public re6(ContextWrapper contextWrapper) {
+        this.a = contextWrapper;
+        this.b = LayoutInflater.from(contextWrapper);
+    }
+
+    @Override // ja7
+    public final boolean b(nqb nqbVar) {
+        boolean hasVisibleItems = nqbVar.hasVisibleItems();
+        Context context = nqbVar.a;
+        if (!hasVisibleItems) {
+            return false;
         }
-        Properties properties = new Properties();
-        InputStream inputStream2 = null;
-        r6 = null;
-        String str3 = null;
-        inputStream2 = null;
-        try {
-            try {
-                inputStream = re6.class.getResourceAsStream("/" + str + ".properties");
-            } catch (IOException e2) {
-                e = e2;
-                str2 = null;
-            }
-        } catch (Throwable th) {
-            th = th;
+        q97 q97Var = new q97();
+        q97Var.a = nqbVar;
+        qd qdVar = new qd(context, (byte) 0);
+        bd bdVar = (bd) qdVar.c;
+        re6 re6Var = new re6(bdVar.a);
+        q97Var.c = re6Var;
+        re6Var.e = q97Var;
+        nqbVar.b(re6Var, context);
+        re6 re6Var2 = q97Var.c;
+        qe6 qe6Var = re6Var2.f;
+        if (qe6Var == null) {
+            qe6Var = new qe6(re6Var2);
+            re6Var2.f = qe6Var;
         }
-        try {
-            if (inputStream != null) {
-                properties.load(inputStream);
-                str3 = properties.getProperty("version", null);
-                StringBuilder sb = new StringBuilder(String.valueOf(str).length() + 12 + String.valueOf(str3).length());
-                sb.append(str);
-                sb.append(" version is ");
-                sb.append(str3);
-                String sb2 = sb.toString();
-                if (Log.isLoggable(pa5Var.b, 2)) {
-                    String str4 = pa5Var.c;
-                    if (str4 != null) {
-                        sb2 = str4.concat(sb2);
-                    }
-                    Log.v("LibraryVersion", sb2);
-                }
-            } else {
-                StringBuilder sb3 = new StringBuilder(String.valueOf(str).length() + 43);
-                sb3.append("Failed to get app version for libraryName: ");
-                sb3.append(str);
-                String sb4 = sb3.toString();
-                if (Log.isLoggable(pa5Var.b, 5)) {
-                    String str5 = pa5Var.c;
-                    if (str5 != null) {
-                        sb4 = str5.concat(sb4);
-                    }
-                    Log.w("LibraryVersion", sb4);
-                }
-            }
-        } catch (IOException e3) {
-            e = e3;
-            inputStream2 = inputStream;
-            str2 = null;
-            StringBuilder sb5 = new StringBuilder(String.valueOf(str).length() + 43);
-            sb5.append("Failed to get app version for libraryName: ");
-            sb5.append(str);
-            String sb6 = sb5.toString();
-            if (Log.isLoggable(pa5Var.b, 6)) {
-                String str6 = pa5Var.c;
-                if (str6 != null) {
-                    sb6 = str6.concat(sb6);
-                }
-                Log.e("LibraryVersion", sb6, e);
-            }
-            InputStream inputStream3 = inputStream2;
-            str3 = str2;
-            inputStream = inputStream3;
-            if (inputStream != null) {
-            }
-            if (str3 == null) {
-            }
-            concurrentHashMap.put(str, str3);
-            return str3;
-        } catch (Throwable th2) {
-            th = th2;
-            inputStream2 = inputStream;
-            if (inputStream2 != null) {
-                ibf.a(inputStream2);
-            }
-            throw th;
+        bdVar.i = qe6Var;
+        bdVar.j = q97Var;
+        View view = nqbVar.o;
+        if (view != null) {
+            bdVar.e = view;
+        } else {
+            bdVar.c = nqbVar.n;
+            bdVar.d = nqbVar.m;
         }
-        if (inputStream != null) {
-            ibf.a(inputStream);
+        bdVar.h = q97Var;
+        ee a0 = qdVar.a0();
+        q97Var.b = a0;
+        a0.setOnDismissListener(q97Var);
+        WindowManager.LayoutParams attributes = q97Var.b.getWindow().getAttributes();
+        attributes.type = 1003;
+        attributes.flags |= 131072;
+        q97Var.b.show();
+        ia7 ia7Var = this.e;
+        if (ia7Var == null) {
+            return true;
         }
-        if (str3 == null) {
-            if (Log.isLoggable(pa5Var.b, 3)) {
-                String str7 = pa5Var.c;
-                Log.d("LibraryVersion", str7 != null ? str7.concat(".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used") : ".properties file is dropped during release process. Failure to read app version is expected during Google internal testing where locally-built libraries are used");
+        ia7Var.g0(nqbVar);
+        return true;
+    }
+
+    @Override // ja7
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // ja7
+    public final boolean d(t97 t97Var) {
+        return false;
+    }
+
+    @Override // ja7
+    public final void g(p97 p97Var, boolean z) {
+        ia7 ia7Var = this.e;
+        if (ia7Var != null) {
+            ia7Var.g(p97Var, z);
+        }
+    }
+
+    @Override // ja7
+    public final void h(ia7 ia7Var) {
+        throw null;
+    }
+
+    @Override // ja7
+    public final boolean i(t97 t97Var) {
+        return false;
+    }
+
+    @Override // ja7
+    public final void j() {
+        qe6 qe6Var = this.f;
+        if (qe6Var != null) {
+            qe6Var.notifyDataSetChanged();
+        }
+    }
+
+    @Override // ja7
+    public final void k(Context context, p97 p97Var) {
+        if (this.a != null) {
+            this.a = context;
+            if (this.b == null) {
+                this.b = LayoutInflater.from(context);
             }
-            str3 = "UNKNOWN";
         }
-        concurrentHashMap.put(str, str3);
-        return str3;
+        this.c = p97Var;
+        qe6 qe6Var = this.f;
+        if (qe6Var != null) {
+            qe6Var.notifyDataSetChanged();
+        }
+    }
+
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        this.c.q(this.f.getItem(i), this, 0);
     }
 }

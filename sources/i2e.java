@@ -1,61 +1,49 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class i2e implements Iterator {
-    public final /* synthetic */ byte a;
-    public Iterator b;
+public final class i2e implements q3e {
+    public final byte a;
 
-    public i2e(Iterator it, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                break;
-            default:
-                it.getClass();
-                this.b = it;
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public i2e(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-        }
-        return this.b.hasNext();
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return q3e.class;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        switch (this.a) {
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return (String) this.b.next();
+        if (!(obj instanceof q3e)) {
+            return false;
+        }
+        q3e q3eVar = (q3e) obj;
+        return this.a == q3eVar.zza() && k3e.a.equals(q3eVar.zzb());
     }
 
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                this.b.remove();
-                return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (k3e.a.hashCode() ^ 2041407134);
     }
 
-    public i2e(e7g e7gVar) {
-        this.a = (byte) 4;
-        this.b = e7gVar.a.iterator();
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + k3e.a + ')';
+    }
+
+    @Override // q3e
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // q3e
+    public final k3e zzb() {
+        return k3e.a;
     }
 }

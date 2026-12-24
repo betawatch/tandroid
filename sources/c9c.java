@@ -1,11 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class c9c {
-    public final /* synthetic */ d9c a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum c9c extends t9c {
+    public c9c() {
+        super("BeforeDoctypePublicIdentifier", 55);
+    }
 
-    public c9c(d9c d9cVar) {
-        this.a = d9cVar;
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        char d = rl1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        if (d == '\"') {
+            d7cVar.c = t9c.u0;
+            return;
+        }
+        if (d == '\'') {
+            d7cVar.c = t9c.v0;
+            return;
+        }
+        o7c o7cVar = t9c.a;
+        if (d == '>') {
+            d7cVar.m(this);
+            d7cVar.j();
+            d7cVar.c = o7cVar;
+        } else if (d != 65535) {
+            d7cVar.m(this);
+            d7cVar.c = t9c.D0;
+        } else {
+            d7cVar.l(this);
+            d7cVar.j();
+            d7cVar.c = o7cVar;
+        }
     }
 }

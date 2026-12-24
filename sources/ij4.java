@@ -1,136 +1,93 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ij4 {
-    public final /* synthetic */ Object a;
-    public final /* synthetic */ TLRPC.Document b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ kj4 e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public class ij4 extends ReplacementSpan {
+    public final TextPaint a;
+    public final Paint b;
+    public StaticLayout c;
+    public float d;
+    public float e;
+    public int f;
+    public final int h;
+    public boolean n;
+    public int r;
+    public k0c s;
+    public String w;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ij4(kj4 kj4Var, Object obj, TLRPC.Document document, String str, int i) {
-        this.e = kj4Var;
-        this.a = obj;
-        this.b = document;
-        this.c = str;
-        this.d = i;
+    public ij4(int i) {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        this.h = i;
+        textPaint.setTypeface(bm.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(bm.M(i < 0 ? 12.0f : i));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004b, code lost:
-    
-        if (r6 > r8) goto L22;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(ui4 ui4Var, long j, long j2) {
-        int i;
-        zx5 zx5Var = this.e.I;
-        if (zx5Var != null) {
-            py5 py5Var = zx5Var.b;
-            String str = this.c;
-            py5Var.u.put(str, new long[]{j, j2});
-            if (!py5Var.h.isEmpty() && (i = ui4Var.J) > 0) {
-                long j3 = i;
-                if (ui4Var.a0 > j3) {
-                    ArrayList arrayList = ui4Var.M;
-                    if (arrayList != null) {
-                        long j4 = Long.MAX_VALUE;
-                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                            try {
-                                j4 = Math.min(j4, ((si4) arrayList.get(i2)).a);
-                            } catch (Throwable th) {
-                                pj4.g(th, true);
-                            }
-                        }
-                    }
-                    py5Var.s.b(new dn4((Object) zx5Var, (Object) str, (Object) ui4Var, (byte) 24));
-                }
-            }
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j5 = ui4Var.L;
-            if (j5 == 0 || j5 < elapsedRealtime - 500 || j == 0) {
-                ui4Var.L = elapsedRealtime;
-                cm.f3(new e50(zx5Var.a, j, j2, str));
-            }
+    public final void a() {
+        if (this.c == null) {
+            StaticLayout staticLayout = new StaticLayout(this.w, this.a, bm.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            this.c = staticLayout;
+            this.d = staticLayout.getLineWidth(0);
+            this.e = this.c.getHeight();
         }
     }
 
-    public final void b(ui4 ui4Var, int i) {
-        int i2;
-        Object obj = this.a;
-        kj4 kj4Var = this.e;
-        ConcurrentHashMap concurrentHashMap = kj4Var.x;
-        String str = this.c;
-        concurrentHashMap.remove(str);
-        kj4.N.c(new l43(kj4Var, ui4Var.e1, ui4Var, (byte) 25), 0L);
-        zx5 zx5Var = kj4Var.I;
-        if (zx5Var != null) {
-            zx5Var.b.u.remove(str);
-            i2 = i;
-            cm.f3(new cs1((Object) zx5Var, (Object) str, i2, zx5Var.a, (byte) 6));
-        } else {
-            i2 = i;
+    @Override // android.text.style.ReplacementSpan
+    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        a();
+        if (this.n) {
+            this.f = p0c.u0(this.r, this.s);
         }
-        if (this.b == null || !(obj instanceof ug7) || i2 != 0) {
-            if (i2 == -1) {
-                LaunchActivity.E(2);
-            }
-        } else {
-            bw3 downloadController = kj4Var.getDownloadController();
-            ug7 ug7Var = (ug7) obj;
-            downloadController.getClass();
-            cm.f3(new ir7((Object) downloadController, (Object) ug7Var, i2, (byte) 22));
-            downloadController.getMessagesStorage().a.b(new wv3(downloadController, ug7Var, (byte) 0));
+        int i6 = this.f;
+        if (i6 == 0) {
+            i6 = paint.getColor();
         }
+        Paint paint2 = this.b;
+        paint2.setColor(i6);
+        int i7 = bm.B(i6) > 0.721f ? -16777216 : -1;
+        TextPaint textPaint = this.a;
+        textPaint.setColor(i7);
+        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
+        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
+        float M = f + bm.M(2.0f);
+        float M2 = (i4 - this.e) + bm.M(1.0f);
+        RectF rectF = bm.P;
+        rectF.set(M, M2, this.d + M, this.e + M2);
+        float M3 = bm.M(4.4f);
+        rectF.inset(bm.M(-4.0f), bm.M(this.h == 8 ? -3.66f : -2.33f));
+        canvas.drawRoundRect(rectF, M3, M3, paint2);
+        canvas.save();
+        canvas.translate(M, M2);
+        this.c.draw(canvas);
+        canvas.restore();
     }
 
-    public final void c(ui4 ui4Var, File file) {
-        Object obj = this.a;
-        kj4 kj4Var = this.e;
-        byte b = 25;
-        if (!ui4Var.y && ui4Var.z) {
-            kj4.N.c(new l43(kj4Var, ui4Var.e1, ui4Var, b), 0L);
-            return;
-        }
-        wj4 F = kj4.F(obj);
-        if (F != null) {
-            xj4 xj4Var = kj4Var.getFileLoader().d;
-            xj4Var.getClass();
-            if (file != null) {
-                xj4Var.i(new l43(xj4Var, file, F, (byte) 26));
-            }
-        }
-        if (obj instanceof ug7) {
-            ug7 ug7Var = (ug7) obj;
-            if (this.b != null && ug7Var.P) {
-                bw3 downloadController = kj4Var.getDownloadController();
-                downloadController.getClass();
-                if (ug7Var.F0() != null) {
-                    cm.f3(new yv3(downloadController, ug7Var.F0(), ug7Var, (byte) 1));
-                }
-            }
-        }
-        if (!ui4Var.y) {
-            kj4Var.x.remove(this.c);
-            zx5 zx5Var = kj4Var.I;
-            if (zx5Var != null) {
-                String str = this.c;
-                Object obj2 = this.a;
-                byte b2 = this.d;
-                zx5Var.b.u.remove(str);
-                cm.f3(new t72(zx5Var, file, str, zx5Var.a, obj2, b2));
-            }
-        }
-        kj4.N.c(new l43(kj4Var, ui4Var.e1, ui4Var, b), 0L);
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        a();
+        return (int) (bm.M(10.0f) + this.d);
+    }
+
+    public ij4() {
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.w = "NEW";
+        textPaint.setTypeface(bm.o());
+        paint.setStyle(Paint.Style.FILL);
+        textPaint.setTextSize(bm.M(10.0f));
     }
 }

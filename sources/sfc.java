@@ -1,101 +1,58 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.text.TextPaint;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sfc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tfc b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+public final class sfc extends Drawable {
+    public final cd9 a;
+    public int b;
+    public final TextPaint c;
 
-    public /* synthetic */ sfc(tfc tfcVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = tfcVar;
-        this.c = str;
-        this.d = i;
+    public sfc(TextPaint textPaint) {
+        ko koVar = new ko(this, (byte) 12);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        cd9 cd9Var = new cd9(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
+        this.a = cd9Var;
+        cd9Var.setCallback(koVar);
+        cd9Var.G(1);
+        cd9Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
+        cd9Var.F(true);
+        cd9Var.start();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0097 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00a6 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                tfc tfcVar = this.b;
-                String str = this.c;
-                int i = this.d;
-                tfcVar.getClass();
-                Utilities.g.b(new sfc(tfcVar, str, i, (byte) 1));
-                break;
-            default:
-                tfc tfcVar2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                ufc ufcVar = tfcVar2.h;
-                ArrayList arrayList = ufcVar.f;
-                String lowerCase = str2.trim().toLowerCase();
-                String str3 = null;
-                if (lowerCase.length() == 0) {
-                    cm.f3(new qta((Object) tfcVar2, i2, (Object) str3, (Object) str3, (byte) 17));
-                    break;
-                } else {
-                    boolean z = false;
-                    String S0 = on6.D0().S0(lowerCase, true, false);
-                    if (!lowerCase.equals(S0) && S0.length() != 0) {
-                        str3 = S0;
-                    }
-                    int i3 = (str3 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i3];
-                    strArr[0] = lowerCase;
-                    if (str3 != null) {
-                        strArr[1] = str3;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i4 = 0;
-                    while (i4 < arrayList.size()) {
-                        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i4);
-                        int i5 = z ? 1 : 0;
-                        int i6 = i5;
-                        boolean z2 = z;
-                        while (true) {
-                            if (i5 >= 2) {
-                                break;
-                            }
-                            String K = i5 == 0 ? chat.title : dg2.K(chat, z2);
-                            if (K != null) {
-                                String lowerCase2 = K.toLowerCase();
-                                for (int i7 = z2; i7 < i3; i7++) {
-                                    String str4 = strArr[i7];
-                                    if (lowerCase2.startsWith(str4) || le9.t(" ", str4, lowerCase2)) {
-                                        i6 = 1;
-                                        if (i6 == 0) {
-                                            arrayList2.add(chat);
-                                            arrayList3.add((String) ufcVar.h.get(i4));
-                                        }
-                                    }
-                                }
-                                if (i6 == 0) {
-                                }
-                            }
-                            i5++;
-                            z2 = 0;
-                        }
-                        i4++;
-                        z = false;
-                    }
-                    cm.f3(new qta((Object) tfcVar2, i2, (Object) arrayList2, (Object) arrayList3, (byte) 17));
-                    break;
-                }
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        cd9 cd9Var = this.a;
+        if (color != i) {
+            cd9Var.a0 = true;
+            cd9Var.M(color, "Comp 1");
+            cd9Var.j();
+            cd9Var.F(true);
+            cd9Var.R(0L);
+            this.b = color;
         }
+        cd9Var.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

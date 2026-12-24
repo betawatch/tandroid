@@ -1,200 +1,74 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class xq9 extends Drawable implements Animator.AnimatorListener {
-    public final Context a;
-    public ColorFilter b;
-    public Drawable d;
-    public Drawable e;
-    public ValueAnimator f;
-    public boolean r;
-    public int c = 0;
-    public float h = 1.0f;
-    public final ArrayList n = new ArrayList();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xq9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sr9 b;
+    public final /* synthetic */ vl0 c;
 
-    public xq9(Context context) {
-        this.a = context;
+    public /* synthetic */ xq9(sr9 sr9Var, vl0 vl0Var, byte b) {
+        this.a = b;
+        this.b = sr9Var;
+        this.c = vl0Var;
     }
 
-    public final void a(int i, boolean z) {
-        if (this.c == i) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        vl0 vl0Var = this.c;
+        sr9 sr9Var = this.b;
+        switch (b) {
+            case 0:
+                View K1 = sr9Var.Q.K1(vl0Var);
+                boolean z = K1 instanceof yt9;
+                ht9 ht9Var = sr9Var.Q;
+                if (!z) {
+                    ht9Var.g3.O(false);
+                    break;
+                } else {
+                    ((yt9) K1).g(vl0Var, ht9Var.getMapDelegate());
+                    break;
+                }
+            case 1:
+                ht9 ht9Var2 = sr9Var.Q;
+                ArrayList arrayList = ht9.A4;
+                TL_iv.pageBlockPullquote pageblockpullquote = new TL_iv.pageBlockPullquote();
+                pageblockpullquote.caption = new TL_iv.textEmpty();
+                ht9Var2.f5(this.c, pageblockpullquote, 0, 0, false, false);
+                break;
+            case 2:
+                sr9Var.Q.g5(vl0Var, new TL_iv.pageBlockPreformatted());
+                break;
+            case 3:
+                sr9Var.Q.g5(vl0Var, new TL_iv.pageBlockFooter());
+                break;
+            case 4:
+                sr9Var.Q.g5(vl0Var, new TL_iv.pageBlockParagraph());
+                break;
+            case 5:
+                ht9 ht9Var3 = sr9Var.Q;
+                ArrayList arrayList2 = ht9.A4;
+                TL_iv.pageBlockBlockquote pageblockblockquote = new TL_iv.pageBlockBlockquote();
+                pageblockblockquote.caption = new TL_iv.textEmpty();
+                ht9Var3.f5(this.c, pageblockblockquote, 0, 0, false, false);
+                break;
+            case 6:
+                sr9Var.Q.h5(vl0Var, 0);
+                break;
+            case 7:
+                sr9Var.Q.h5(vl0Var, 1);
+                break;
+            case 8:
+                sr9Var.Q.h5(vl0Var, 2);
+                break;
+            default:
+                sr9Var.Q.h5(vl0Var, 3);
+                break;
         }
-        b(this.a.getDrawable(i).mutate(), z);
-        this.c = i;
-    }
-
-    public final void b(Drawable drawable, boolean z) {
-        if (drawable == null) {
-            this.d = null;
-            this.e = null;
-            invalidateSelf();
-            return;
-        }
-        if (getBounds() == null || getBounds().isEmpty()) {
-            z = false;
-        }
-        Drawable drawable2 = this.d;
-        if (drawable == drawable2) {
-            drawable2.setColorFilter(this.b);
-            return;
-        }
-        this.c = 0;
-        this.e = drawable2;
-        this.d = drawable;
-        drawable.setColorFilter(this.b);
-        c(this.d, getBounds());
-        c(this.e, getBounds());
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            this.f.cancel();
-        }
-        if (!z) {
-            this.h = 1.0f;
-            this.e = null;
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.f = ofFloat;
-        ofFloat.addUpdateListener(new v79(this, (byte) 13));
-        this.f.addListener(this);
-        this.f.setDuration(150L);
-        this.f.start();
-    }
-
-    public final void c(Drawable drawable, Rect rect) {
-        int height;
-        int intrinsicHeight;
-        int width;
-        int intrinsicWidth;
-        if (drawable == null) {
-            return;
-        }
-        if (this.r) {
-            drawable.setBounds(rect);
-            return;
-        }
-        if (drawable.getIntrinsicHeight() < 0) {
-            height = rect.top;
-            intrinsicHeight = rect.bottom;
-        } else {
-            height = ((rect.height() - drawable.getIntrinsicHeight()) / 2) + rect.top;
-            intrinsicHeight = drawable.getIntrinsicHeight() + height;
-        }
-        if (drawable.getIntrinsicWidth() < 0) {
-            width = rect.left;
-            intrinsicWidth = rect.right;
-        } else {
-            width = ((rect.width() - drawable.getIntrinsicWidth()) / 2) + rect.left;
-            intrinsicWidth = drawable.getIntrinsicWidth() + width;
-        }
-        drawable.setBounds(width, height, intrinsicWidth, intrinsicHeight);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        if (this.h == 1.0f || this.d == null) {
-            Drawable drawable = this.d;
-            if (drawable != null) {
-                drawable.setAlpha(v18.d4);
-                this.d.draw(canvas);
-            }
-        } else {
-            canvas.save();
-            float f = this.h;
-            canvas.scale(f, f, centerX, centerY);
-            this.d.setAlpha((int) (this.h * 255.0f));
-            this.d.draw(canvas);
-            canvas.restore();
-        }
-        float f2 = this.h;
-        if (f2 == 1.0f || this.e == null) {
-            Drawable drawable2 = this.e;
-            if (drawable2 != null) {
-                drawable2.setAlpha(v18.d4);
-                this.e.draw(canvas);
-                return;
-            }
-            return;
-        }
-        float f3 = 1.0f - f2;
-        canvas.save();
-        canvas.scale(f3, f3, centerX, centerY);
-        this.e.setAlpha((int) (f3 * 255.0f));
-        this.e.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        ArrayList arrayList = this.n;
-        if (arrayList != null) {
-            for (int i = 0; i < arrayList.size(); i++) {
-                ((View) arrayList.get(i)).invalidate();
-            }
-        }
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.e = null;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        c(this.d, rect);
-        c(this.e, rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b = colorFilter;
-        Drawable drawable = this.d;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
-        }
-        Drawable drawable2 = this.e;
-        if (drawable2 != null) {
-            drawable2.setColorFilter(colorFilter);
-        }
-        invalidateSelf();
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationRepeat(Animator animator) {
-    }
-
-    @Override // android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
     }
 }

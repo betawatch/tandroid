@@ -1,14 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Collections;
+import java.util.List;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum yec extends lfc {
-    public yec() {
-        super("Rawtext", 4);
+public final class yec {
+    public static final String c;
+    public static final String d;
+    public final sec a;
+    public final lv5 b;
+
+    static {
+        String str = spc.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        lfc.d(vccVar, qm1Var, this, lfc.y);
+    public yec(sec secVar, List list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= secVar.a)) {
+            throw new IndexOutOfBoundsException();
+        }
+        this.a = secVar;
+        this.b = lv5.q(list);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && yec.class == obj.getClass()) {
+            yec yecVar = (yec) obj;
+            if (this.a.equals(yecVar.a) && this.b.equals(yecVar.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.b.hashCode() * 31) + this.a.hashCode();
+    }
+
+    public yec(sec secVar, int i) {
+        this(secVar, lv5.u(Integer.valueOf(i)));
     }
 }

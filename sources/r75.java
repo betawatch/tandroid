@@ -1,208 +1,330 @@
 // default package
 
+import android.app.Activity;
 import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.text.TextUtils;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public class r75 extends ht2 {
-    public y2c c;
-    public y2c d;
-    public final hn e;
-    private Path f;
-    private final Path h;
-    public final Paint n;
-    public final Paint r;
-    public final float s;
-    public qhb w;
-    public boolean x;
-    public int y;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class r75 extends ws7 {
+    public boolean d0;
+    public boolean e0;
+    public boolean f0;
+    public boolean g0;
+    public final Paint h0;
+    public Boolean i0;
+    public final /* synthetic */ s75 j0;
 
-    public r75(View view, float f) {
-        super(view);
-        this.e = new hn(new cp4(this, (byte) 23), 320L, i83.h, 0);
-        this.f = new Path();
-        this.h = new Path();
-        Paint paint = new Paint(1);
-        this.n = paint;
-        Paint paint2 = new Paint(1);
-        this.r = paint2;
-        this.y = -1;
-        Path path = this.f;
-        this.s = f;
-        d(path, f, false);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        ((Paint) this.b).setColor(-698031);
-        ((Paint) this.b).setPathEffect(new CornerPathEffect(cm.M(2.33f)));
-        paint2.setColor(0);
-        paint2.setStyle(Paint.Style.STROKE);
-        paint2.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStrokeCap(Paint.Cap.ROUND);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r75(s75 s75Var, Activity activity) {
+        super(activity);
+        this.j0 = s75Var;
+        new Paint(1);
+        this.h0 = new Paint(1);
     }
 
-    public static void d(Path path, float f, final boolean z) {
-        zvc zvcVar = new zvc() { // from class: q75
-            @Override // zvc
-            public final Object a(Object obj) {
-                Float f2 = (Float) obj;
-                return Float.valueOf(z ? 48.0f - f2.floatValue() : f2.floatValue());
-            }
-        };
-        path.rewind();
-        float f2 = f * 24.5f;
-        path.moveTo(nk4.j((Float) zvcVar.a(Float.valueOf(46.83f)), f), cm.M(f2));
-        path.lineTo(nk4.j((Float) zvcVar.a(Float.valueOf(23.5f)), f), cm.M(1.17f * f));
-        path.cubicTo(nk4.j((Float) zvcVar.a(Float.valueOf(22.75f)), f), cm.M(0.42f * f), nk4.j((Float) zvcVar.a(Float.valueOf(21.73f)), f), 0.0f, nk4.j((Float) zvcVar.a(Float.valueOf(20.68f)), f), 0.0f);
-        float f3 = f * 0.05f;
-        path.cubicTo(nk4.j((Float) zvcVar.a(Float.valueOf(19.62f)), f), 0.0f, nk4.j((Float) zvcVar.a(Float.valueOf(2.73f)), f), cm.M(f3), nk4.j((Float) zvcVar.a(Float.valueOf(1.55f)), f), cm.M(f3));
-        path.cubicTo(nk4.j((Float) zvcVar.a(Float.valueOf(0.36f)), f), cm.M(f3), nk4.j((Float) zvcVar.a(Float.valueOf(-0.23f)), f), cm.M(1.4885f * f), nk4.j((Float) zvcVar.a(Float.valueOf(0.6f)), f), cm.M(2.32f * f));
-        path.lineTo(nk4.j((Float) zvcVar.a(Float.valueOf(45.72f)), f), cm.M(47.44f * f));
-        float j = nk4.j((Float) zvcVar.a(Float.valueOf(46.56f)), f);
-        float M = cm.M(48.28f * f);
-        Float valueOf = Float.valueOf(48.0f);
-        path.cubicTo(j, M, nk4.j((Float) zvcVar.a(valueOf), f), cm.M(47.68f * f), nk4.j((Float) zvcVar.a(valueOf), f), cm.M(46.5f * f));
-        path.cubicTo(nk4.j((Float) zvcVar.a(valueOf), f), cm.M(45.31f * f), nk4.j((Float) zvcVar.a(valueOf), f), cm.M(28.38f * f), nk4.j((Float) zvcVar.a(valueOf), f), cm.M(27.32f * f));
-        path.cubicTo(nk4.j((Float) zvcVar.a(valueOf), f), cm.M(26.26f * f), nk4.j((Float) zvcVar.a(Float.valueOf(47.5f)), f), cm.M(25.24f * f), nk4.j((Float) zvcVar.a(Float.valueOf(46.82f)), f), cm.M(f2));
-        path.close();
-    }
-
-    public final void c(Canvas canvas, y2c y2cVar, float f) {
-        canvas.save();
-        canvas.translate(f, f);
-        float width = (getBounds().width() / 2.0f) + cm.M(this.x ? -7.0f : 6.0f);
-        float height = (getBounds().height() / 2.0f) - cm.M(this.x ? 5.0f : 6.0f);
-        canvas.rotate(this.x ? -45.0f : 45.0f, width, height);
-        float min = Math.min(1.0f, cm.M(40.0f) / y2cVar.c);
-        canvas.scale(min, min, width, height);
-        y2cVar.c(width - (y2cVar.j() / 2.0f), height + cm.M(1.0f), 1.0f, this.y, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        canvas.save();
-        canvas.translate(getBounds().right - cm.M(48.0f), getBounds().top);
-        Paint paint = this.r;
-        if (paint.getAlpha() > 0) {
-            paint.setStrokeWidth(cm.M(1.33f) << 1);
-            canvas.drawPath(this.f, paint);
+    private void setLightStatusBar(int i) {
+        boolean z = bm.B(i) >= 0.721f;
+        Boolean bool = this.i0;
+        if (bool == null || bool.booleanValue() != z) {
+            View view = this.j0.fragmentView;
+            this.i0 = Boolean.valueOf(z);
+            bm.q3(view, z);
         }
-        canvas.drawPath(this.f, (Paint) this.b);
-        qhb qhbVar = this.w;
-        float f = this.s;
-        if (qhbVar != null) {
-            float f2 = f * 48.0f;
-            canvas2 = canvas;
-            canvas2.saveLayer(0.0f, 0.0f, cm.M(f2), cm.M(f2), null);
-            this.w.f(0, 0, cm.M(48.0f), cm.M(48.0f));
-            this.w.d();
-            this.w.a(canvas2, -1);
-            this.h.set(this.f);
-            this.h.toggleInverseFillType();
-            canvas2.drawPath(this.h, this.n);
-            canvas2.restore();
-            invalidateSelf();
-        } else {
-            canvas2 = canvas;
-        }
-        if (this.c != null) {
-            hn hnVar = this.e;
-            float e = hnVar.e(false, 1.0f);
-            if (!hnVar.i) {
-                this.d = null;
-            }
-            canvas2.save();
-            if (this.d == null || !hnVar.i) {
-                c(canvas2, this.c, 0.0f);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        a aVar;
+        k0c k0cVar;
+        tr5 tr5Var;
+        a aVar2;
+        s75 s75Var = this.j0;
+        Paint paint = s75Var.L;
+        is0 is0Var = s75Var.E;
+        if (!s75Var.f) {
+            boolean z = s75Var.h;
+            float f = s75Var.n;
+            if (z) {
+                float f2 = f + 0.016f;
+                s75Var.n = f2;
+                if (f2 > 3.0f) {
+                    s75Var.h = false;
+                }
             } else {
-                canvas2.clipPath(this.f);
-                float M = cm.M(f * 64.0f);
-                c(canvas2, this.d, M * e);
-                c(canvas2, this.c, (1.0f - e) * (-M));
+                float f3 = f - 0.016f;
+                s75Var.n = f3;
+                if (f3 < 1.0f) {
+                    s75Var.h = true;
+                }
             }
-            canvas2.restore();
         }
-        canvas2.restore();
-    }
-
-    public final void e(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, boolean z, boolean z2) {
-        float f;
-        float f2;
-        Paint paint = (Paint) this.b;
-        if (stargiftattributebackdrop == null) {
-            paint.setShader(null);
+        s75Var.r = (s75Var.c.getLayoutManager() != null ? s75Var.c.getLayoutManager().m(0) : null) == null ? 0 : Math.round(s75Var.r0() + r3.getBottom());
+        FrameLayout q0 = s75Var.q0();
+        int M = bm.M(16.0f) + q0.getBottom();
+        float f4 = 1.0f - ((s75Var.r - M) / (s75Var.K - M));
+        s75Var.w = f4;
+        s75Var.w = Utilities.i(f4, 1.0f, 0.0f);
+        int M2 = bm.M(16.0f) + q0.getBottom();
+        int i = s75Var.r;
+        if (i < M2) {
+            s75Var.r = M2;
+            i = M2;
+        }
+        float f5 = s75Var.y;
+        s75Var.y = 0.0f;
+        if (i < bm.M(30.0f) + M2) {
+            s75Var.y = ((bm.M(30.0f) + M2) - s75Var.r) / bm.M(30.0f);
+        }
+        if (s75Var.I) {
+            s75Var.y = 1.0f;
+            s75Var.w = 1.0f;
+        }
+        if (f5 != s75Var.y) {
+            s75Var.c.invalidate();
+        }
+        s75Var.u0(s75Var.w);
+        int measuredHeight = q0.getMeasuredHeight();
+        int i2 = s75Var.r;
+        int measuredHeight2 = is0Var.getMeasuredHeight();
+        ud6 ud6Var = (ud6) is0Var.c;
+        FrameLayout frameLayout = (FrameLayout) is0Var.e;
+        TextView textView = (TextView) is0Var.b;
+        FrameLayout frameLayout2 = (FrameLayout) is0Var.d;
+        float max = Math.max((((((measuredHeight - s75Var.J) - textView.getMeasuredHeight()) / 2.0f) + s75Var.J) - is0Var.getTop()) - textView.getTop(), bm.M(16.0f) + (i2 - ((measuredHeight2 + measuredHeight) - s75Var.J)));
+        is0Var.setTranslationY(max);
+        frameLayout2.setTranslationY(((-max) / 4.0f) + bm.M(16.0f) + bm.M(16.0f));
+        float f6 = s75Var.w;
+        float z2 = ho4.z(1.0f, f6, 0.4f, 0.6f);
+        float f7 = 1.0f - (f6 > 0.5f ? (f6 - 0.5f) / 0.5f : 0.0f);
+        frameLayout2.setScaleX(z2);
+        frameLayout2.setScaleY(z2);
+        frameLayout2.setAlpha(f7);
+        frameLayout.setAlpha(f7);
+        ud6Var.setAlpha(f7);
+        if (s75Var.A0()) {
+            int i3 = f7 > 0.0f ? 0 : 4;
+            frameLayout2.setVisibility(i3);
+            frameLayout.setVisibility(i3);
+            ud6Var.setVisibility(i3);
+        }
+        s75Var.e.setAlpha(1.0f - s75Var.w);
+        s75Var.e.setTranslationY((frameLayout2.getY() + is0Var.getY()) - bm.M(30.0f));
+        float M3 = bm.M(72.0f) - textView.getLeft();
+        float f8 = s75Var.w;
+        textView.setTranslationX(s75Var.A0() ? 0.0f : (1.0f - a73.h.getInterpolation(1.0f - (f8 > 0.3f ? (f8 - 0.3f) / 0.7f : 0.0f))) * M3);
+        if (!s75Var.f) {
+            invalidate();
+        }
+        s75Var.a.d(0, (-getMeasuredWidth()) * 0.1f * s75Var.n, 0, getMeasuredWidth(), 0.0f, getMeasuredHeight());
+        if (s75Var.N) {
+            int themedColor = s75Var.getThemedColor(p0c.U6);
+            Paint paint2 = this.h0;
+            paint2.setColor(themedColor);
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint2);
+        } else {
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), s75Var.a.f);
+        }
+        int f9 = fp2.f(f7, s75Var.getThemedColor(p0c.d5), s75Var.getThemedColor(s75Var.N ? p0c.A6 : p0c.Ck));
+        aVar = ((e) s75Var).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) s75Var).actionBar;
+            aVar2.getBackButton().setColorFilter(f9);
+        }
+        textView.setTextColor(f9);
+        paint.setAlpha((int) ((1.0f - f7) * 255.0f));
+        s75Var.t0(paint.getAlpha() > 0);
+        int i4 = p0c.Bk;
+        k0cVar = ((e) s75Var).resourceProvider;
+        setLightStatusBar(p0c.s(p0c.u0(i4, k0cVar), paint.getColor()));
+        if (!s75Var.A0()) {
+            canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), q0.getMeasuredHeight(), paint);
+        }
+        super.dispatchDraw(canvas);
+        if (f7 > 0.01f || !s75Var.n0()) {
             return;
         }
-        boolean z3 = this.x ? !z : z;
-        float M = cm.M(48.0f);
-        float M2 = cm.M(48.0f);
-        int i = stargiftattributebackdrop.center_color | (-16777216);
-        float f3 = -0.1f;
-        float f4 = 0.05f;
-        if (z3) {
-            f = -0.15f;
-            f2 = 0.07f;
+        tr5Var = ((e) s75Var).parentLayout;
+        ((ActionBarLayout) tr5Var).n(canvas, xw7.d4, q0.getMeasuredHeight());
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        Layout layout;
+        float f;
+        a aVar2;
+        s75 s75Var = this.j0;
+        if (s75Var.A0()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        aVar = ((e) s75Var).actionBar;
+        if (aVar != null) {
+            aVar2 = ((e) s75Var).actionBar;
+            ImageView backButton = aVar2.getBackButton();
+            if (backButton != null && backButton.getVisibility() == 0) {
+                if (motionEvent.getAction() == 0) {
+                    RectF rectF = bm.P;
+                    if (rwc.c(backButton, this, rectF) && rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                        this.g0 = true;
+                    }
+                }
+                if (this.g0) {
+                    boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+                    if (motionEvent.getAction() != 1 && motionEvent.getAction() != 3) {
+                        return dispatchTouchEvent;
+                    }
+                    this.g0 = false;
+                    return dispatchTouchEvent;
+                }
+            }
+        }
+        is0 is0Var = s75Var.E;
+        float x = is0Var.getX();
+        FrameLayout frameLayout = (FrameLayout) is0Var.e;
+        FrameLayout frameLayout2 = (FrameLayout) is0Var.d;
+        ud6 ud6Var = (ud6) is0Var.c;
+        float x2 = ud6Var.getX() + x;
+        float y = ud6Var.getY() + is0Var.getY();
+        RectF rectF2 = bm.P;
+        rectF2.set(x2, y, ud6Var.getMeasuredWidth() + x2, ud6Var.getMeasuredHeight() + y);
+        if ((!rectF2.contains(motionEvent.getX(), motionEvent.getY()) && !this.e0) || s75Var.c.J1 || (layout = ud6Var.getLayout()) == null) {
+            f = 1.0f;
         } else {
-            f = -0.1f;
-            f2 = 0.05f;
+            CharSequence text = layout.getText();
+            f = 1.0f;
+            if (text instanceof Spanned) {
+                Spanned spanned = (Spanned) text;
+                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spanned.getSpans(0, spanned.length(), ClickableSpan.class);
+                if (clickableSpanArr != null && clickableSpanArr.length > 0 && s75Var.y < 1.0f) {
+                    motionEvent.offsetLocation(-x2, -y);
+                    if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+                        this.e0 = true;
+                    } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        this.e0 = false;
+                    }
+                    ud6Var.dispatchTouchEvent(motionEvent);
+                    return true;
+                }
+            }
         }
-        float f5 = 0.0f;
-        int a = j6c.a(f2, f - (z2 ? 0.125f : 0.0f), i);
-        int i2 = stargiftattributebackdrop.edge_color | (-16777216);
-        if (z3) {
-            f3 = -0.15f;
-            f4 = 0.07f;
+        float x3 = frameLayout2.getX() + is0Var.getX();
+        float y2 = frameLayout2.getY() + is0Var.getY();
+        boolean isClickable = frameLayout2.isClickable();
+        rectF2.set(x3, y2, frameLayout2.getMeasuredWidth() + x3, frameLayout2.getMeasuredHeight() + y2);
+        if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.d0) && !s75Var.c.J1 && isClickable && s75Var.y < f) {
+            motionEvent.offsetLocation(-x3, -y2);
+            if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+                this.d0 = true;
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.d0 = false;
+            }
+            frameLayout2.dispatchTouchEvent(motionEvent);
+            return true;
         }
-        int[] iArr = {a, j6c.a(f4, f3 - (z2 ? 0.125f : 0.0f), i2)};
-        float f6 = 1.0f;
-        if (!z3) {
-            f5 = 1.0f;
-            f6 = 0.0f;
+        float x4 = frameLayout.getX() + is0Var.getX();
+        float y3 = frameLayout.getY() + is0Var.getY();
+        rectF2.set(x4, y3, frameLayout.getMeasuredWidth() + x4, frameLayout.getMeasuredHeight() + y3);
+        if ((rectF2.contains(motionEvent.getX(), motionEvent.getY()) || this.f0) && !s75Var.c.J1 && s75Var.y < f) {
+            motionEvent.offsetLocation(-x4, -y3);
+            if (motionEvent.getAction() == 0) {
+                this.f0 = true;
+            } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                this.f0 = false;
+            }
+            frameLayout.dispatchTouchEvent(motionEvent);
+            if (this.f0) {
+                return true;
+            }
         }
-        paint.setShader(new LinearGradient(0.0f, 0.0f, M, M2, iArr, new float[]{f6, f5}, Shader.TileMode.CLAMP));
+        return super.dispatchTouchEvent(motionEvent);
     }
 
-    public final void f(int i) {
-        Paint paint = (Paint) this.b;
-        paint.setShader(null);
-        paint.setColor(i);
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        s75 s75Var = this.j0;
+        if (view != s75Var.s0() || s75Var.A0()) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        canvas.clipRect(0, s75Var.q0().getBottom(), getMeasuredWidth(), getMeasuredHeight());
+        super.drawChild(canvas, view, j);
+        canvas.restore();
+        return true;
     }
 
-    public final void g() {
-        Path path = this.f;
-        this.x = true;
-        d(path, this.s, true);
-    }
-
-    public final void h(int i, String str, boolean z) {
-        this.d = null;
-        this.e.e(true, 1.0f);
-        this.c = new y2c(str, i, z ? cm.o() : null);
-        invalidateSelf();
-    }
-
-    public final void i(int i, String str) {
-        y2c y2cVar = this.c;
-        if (y2cVar == null) {
-            h(i, str, true);
-        } else {
-            if (TextUtils.equals(y2cVar.i(), str)) {
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0037  */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
+    @Override // ws7, android.widget.FrameLayout, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onMeasure(int i, int i2) {
+        tr5 tr5Var;
+        int i3;
+        int i4;
+        cc6 cc6Var;
+        tr5 tr5Var2;
+        s75 s75Var = this.j0;
+        is0 is0Var = s75Var.E;
+        s75Var.I = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
+        tr5Var = ((e) s75Var).parentLayout;
+        if (tr5Var != null) {
+            tr5Var2 = ((e) s75Var).parentLayout;
+            if (((ActionBarLayout) tr5Var2).T0) {
+                i3 = 0;
+                s75Var.J = i3;
+                is0Var.measure(i, 0);
+                ViewGroup.LayoutParams layoutParams = s75Var.e.getLayoutParams();
+                i4 = s75Var.F;
+                if (i4 <= 0) {
+                    i4 = is0Var.getMeasuredHeight();
+                }
+                layoutParams.height = i4;
+                cc6Var = s75Var.G;
+                if (cc6Var instanceof qh4) {
+                    qh4 qh4Var = (qh4) cc6Var;
+                    qh4Var.M = s75Var.q0().getMeasuredHeight();
+                    qh4Var.o1();
+                    ((qh4) s75Var.G).S = 0;
+                }
+                super.onMeasure(i, i2);
+                if (((getMeasuredWidth() + getMeasuredHeight()) << 16) == 0) {
+                    s75Var.x0();
+                    return;
+                }
                 return;
             }
-            this.d = this.c;
-            this.c = new y2c(str, i, cm.o());
-            this.e.e(true, 0.0f);
-            invalidateSelf();
+        }
+        i3 = bm.m;
+        s75Var.J = i3;
+        is0Var.measure(i, 0);
+        ViewGroup.LayoutParams layoutParams2 = s75Var.e.getLayoutParams();
+        i4 = s75Var.F;
+        if (i4 <= 0) {
+        }
+        layoutParams2.height = i4;
+        cc6Var = s75Var.G;
+        if (cc6Var instanceof qh4) {
+        }
+        super.onMeasure(i, i2);
+        if (((getMeasuredWidth() + getMeasuredHeight()) << 16) == 0) {
         }
     }
 }

@@ -1,59 +1,62 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.Timer;
+import java.util.TimerTask;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class w03 extends jh0 {
-    private final i13 _context;
-    private transient v03 intercepted;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class w03 extends TimerTask {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public w03(v03 v03Var) {
-        this(v03Var, v03Var != null ? v03Var.getContext() : null);
+    public /* synthetic */ w03(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // v03
-    public i13 getContext() {
-        i13 i13Var = this._context;
-        i13Var.getClass();
-        return i13Var;
-    }
-
-    public final v03 intercepted() {
-        v03 v03Var = this.intercepted;
-        if (v03Var != null) {
-            return v03Var;
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                try {
+                    ((Timer) ((t42) this.c).h).cancel();
+                    ((t42) this.c).h = null;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                }
+                Utilities.g.b(new qy2((t42) this.c, (String) this.b, (byte) 1));
+                return;
+            case 1:
+                dz5 dz5Var = (dz5) this.c;
+                try {
+                    dz5Var.f.cancel();
+                    dz5Var.f = null;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                }
+                bm.g3(new cz5(this, (String) this.b, (byte) 0));
+                return;
+            case 2:
+                synchronized (((MediaController) this.c).r1) {
+                    bm.g3(new xo6((Object) this, this.b, (byte) 9));
+                }
+                return;
+            default:
+                f6a f6aVar = (f6a) this.c;
+                try {
+                    f6aVar.n.cancel();
+                    f6aVar.n = null;
+                } catch (Exception e3) {
+                    zf4.g(e3, true);
+                }
+                String str = (String) this.b;
+                f6aVar.getClass();
+                bm.g3(new ay9(f6aVar, str, (byte) 11));
+                return;
         }
-        l13 l13Var = (l13) getContext().get(uq5.a);
-        v03 nu3Var = l13Var != null ? new nu3(l13Var, this) : this;
-        this.intercepted = nu3Var;
-        return nu3Var;
-    }
-
-    @Override // jh0
-    public void releaseIntercepted() {
-        Unsafe unsafe;
-        long j;
-        v03 v03Var = this.intercepted;
-        if (v03Var != null && v03Var != this) {
-            g13 g13Var = getContext().get(uq5.a);
-            g13Var.getClass();
-            nu3 nu3Var = (nu3) v03Var;
-            do {
-                unsafe = ey.a;
-                j = nu3.n;
-            } while (unsafe.getObjectVolatile(nu3Var, j) == hd8.b);
-            Object objectVolatile = unsafe.getObjectVolatile(nu3Var, j);
-            ad1 ad1Var = objectVolatile instanceof ad1 ? (ad1) objectVolatile : null;
-            if (ad1Var != null) {
-                ad1Var.n();
-            }
-        }
-        this.intercepted = nt2.b;
-    }
-
-    public w03(v03 v03Var, i13 i13Var) {
-        super(v03Var);
-        this._context = i13Var;
     }
 }

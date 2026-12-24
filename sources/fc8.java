@@ -1,51 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class fc8 extends FrameLayout {
-    Path a;
-    public final /* synthetic */ gc8 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class fc8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fc8(gc8 gc8Var, Context context) {
-        super(context);
-        this.b = gc8Var;
-        this.a = new Path();
+    public /* synthetic */ fc8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        gc8 gc8Var = this.b;
-        if (gc8Var.h != null) {
-            if (gc8Var.f) {
-                if (view == gc8Var.d) {
-                    f = gc8Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 0:
+                pVar.f[0].requestFocus();
+                bm.I3(pVar.f[0]);
+                break;
+            case 1:
+                if (pVar.e0 != null) {
+                    pVar.B0();
+                    pVar.e0 = null;
+                    break;
                 }
-            } else if (view == gc8Var.c) {
-                f = 1.0f - gc8Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
+                break;
+            case 2:
+                pVar.i0();
+                break;
+            default:
+                pVar.getMessagesController().e4 = null;
+                if (pVar.g1 == 3 && !pVar.isFinishing()) {
+                    pVar.g1 = 4;
+                    id8 id8Var = pVar.a1;
+                    if (id8Var != null) {
+                        id8Var.c(4);
+                    }
+                    pVar.finishFragment();
+                    break;
+                } else if (pVar.g1 == 1 && !pVar.isFinishing()) {
+                    pVar.finishFragment();
+                    break;
+                }
+                break;
         }
-        return super.drawChild(canvas, view, j);
     }
 }

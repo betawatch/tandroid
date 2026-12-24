@@ -3,37 +3,33 @@ package com.google.android.gms.vision.clearcut;
 import android.content.Context;
 import android.util.Log;
 import java.io.IOException;
-import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class VisionClearcutLogger {
-    private final om2 zza;
+    private final ll2 zza;
     private boolean zzb = true;
 
     public VisionClearcutLogger(Context context) {
-        this.zza = new om2(context);
+        this.zza = new ll2(context);
     }
 
-    public final void zza(int i, yre yreVar) {
-        saf safVar;
-        yreVar.getClass();
+    public final void zza(int i, ble bleVar) {
+        t3f t3fVar;
+        bleVar.getClass();
         try {
-            int h = yreVar.h();
+            int h = bleVar.h();
             byte[] bArr = new byte[h];
-            m9f m9fVar = new m9f(h, bArr);
-            fmf fmfVar = fmf.c;
-            fmfVar.getClass();
-            xmf a = fmfVar.a(yreVar.getClass());
-            l2f l2fVar = m9fVar.a;
-            if (l2fVar == null) {
-                l2fVar = new l2f();
-                Charset charset = hef.a;
-                l2fVar.a = m9fVar;
-                m9fVar.a = l2fVar;
+            n2f n2fVar = new n2f(h, bArr);
+            hff hffVar = hff.c;
+            hffVar.getClass();
+            zff a = hffVar.a(bleVar.getClass());
+            dgd dgdVar = n2fVar.a;
+            if (dgdVar == null) {
+                dgdVar = new dgd(n2fVar);
             }
-            a.c(yreVar, l2fVar);
-            if (m9fVar.e() != 0) {
+            a.g(bleVar, dgdVar);
+            if (n2fVar.e() != 0) {
                 throw new IllegalStateException("Did not write as much data as expected.");
             }
             if (i < 0 || i > 3) {
@@ -46,40 +42,40 @@ public class VisionClearcutLogger {
             }
             try {
                 if (this.zzb) {
-                    om2 om2Var = this.zza;
-                    om2Var.getClass();
-                    ag0 ag0Var = new ag0(om2Var, bArr);
-                    ((u2f) ag0Var.e).c = i;
-                    ag0Var.d();
+                    ll2 ll2Var = this.zza;
+                    ll2Var.getClass();
+                    pf0 pf0Var = new pf0(ll2Var, bArr);
+                    ((vve) pf0Var.e).c = i;
+                    pf0Var.a();
                     return;
                 }
-                xre k = yre.k();
+                ale k = ble.k();
                 try {
-                    saf safVar2 = saf.b;
-                    if (safVar2 == null) {
-                        synchronized (saf.class) {
-                            safVar = saf.b;
-                            if (safVar == null) {
-                                safVar = ncf.a();
-                                saf.b = safVar;
+                    t3f t3fVar2 = t3f.b;
+                    if (t3fVar2 == null) {
+                        synchronized (t3f.class) {
+                            t3fVar = t3f.b;
+                            if (t3fVar == null) {
+                                t3fVar = o5f.a();
+                                t3f.b = t3fVar;
                             }
                         }
-                        safVar2 = safVar;
+                        t3fVar2 = t3fVar;
                     }
-                    k.c(bArr, h, safVar2);
+                    k.c(bArr, h, t3fVar2);
                     String obj = k.toString();
                     if (Log.isLoggable("Vision", 6)) {
                         Log.e("Vision", "Would have logged:\n" + obj);
                     }
                 } catch (Exception e) {
-                    sdf.a(e, "Parsing error", new Object[0]);
+                    p5f.a(e, "Parsing error", new Object[0]);
                 }
             } catch (Exception e2) {
-                gqe.a.a(e2);
-                sdf.a(e2, "Failed to log", new Object[0]);
+                jje.a.b(e2);
+                p5f.a(e2, "Failed to log", new Object[0]);
             }
         } catch (IOException e3) {
-            String name = yre.class.getName();
+            String name = ble.class.getName();
             StringBuilder sb = new StringBuilder(name.length() + 72);
             sb.append("Serializing ");
             sb.append(name);

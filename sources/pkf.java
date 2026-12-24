@@ -1,17 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.SortedSet;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class pkf {
-    public static final bga a(Object obj) {
-        if (obj != dj3.a) {
-            return (bga) obj;
+    public static boolean a(Comparator comparator, Collection collection) {
+        Object obj;
+        comparator.getClass();
+        collection.getClass();
+        if (collection instanceof SortedSet) {
+            obj = ((SortedSet) collection).comparator();
+            if (obj == null) {
+                obj = i4e.b;
+            }
+        } else {
+            if (!(collection instanceof b3e)) {
+                return false;
+            }
+            obj = ((b3e) collection).s;
         }
-        wzb.b("Does not contain segment");
-        return null;
-    }
-
-    public static final boolean b(Object obj) {
-        return obj == dj3.a;
+        return comparator.equals(obj);
     }
 }

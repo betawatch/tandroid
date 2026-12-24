@@ -1,32 +1,35 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hz6 implements lz6 {
+public final /* synthetic */ class hz6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ ew4 c;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ zg0 d;
 
-    public /* synthetic */ hz6(Context context, ew4 ew4Var, byte b) {
+    public /* synthetic */ hz6(zg0 zg0Var, boolean z, long j, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = ew4Var;
+        this.d = zg0Var;
+        this.b = z;
+        this.c = j;
     }
 
-    @Override // lz6
-    public final int a(Object obj) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        ew4 ew4Var = this.c;
-        Context context = this.b;
-        dz6 dz6Var = (dz6) obj;
+        zg0 zg0Var = this.d;
         switch (b) {
             case 0:
-                String str = dz6Var.b;
-                return ((str.equals(ew4Var.t) || str.equals(mz6.c(ew4Var))) && dz6Var.c(context, ew4Var, false) && dz6Var.d(ew4Var)) ? 1 : 0;
+                bm.g3(new s71((uz6) zg0Var, tLObject, this.b, this.c, (byte) 4));
+                break;
             default:
-                return dz6Var.e(context, ew4Var) ? 1 : 0;
+                bm.g3(new s71((pk7) zg0Var, tLObject, this.b, this.c, (byte) 6));
+                break;
         }
     }
 }

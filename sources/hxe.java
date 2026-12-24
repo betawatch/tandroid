@@ -1,17 +1,15 @@
 // default package
 
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum hxe {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    hxe(int i) {
-        this.a = i;
+public abstract class hxe {
+    public boolean a(int i, int i2) {
+        return true;
     }
+
+    public abstract boolean b(int i, int i2);
+
+    public abstract int c();
+
+    public abstract int d();
 }

@@ -1,93 +1,126 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lj5 implements wd, t76 {
-    public final /* synthetic */ sj5 a;
+public final /* synthetic */ class lj5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nj5 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ lj5(sj5 sj5Var) {
-        this.a = sj5Var;
+    public /* synthetic */ lj5(nj5 nj5Var, String str, byte b) {
+        this.a = b;
+        this.b = nj5Var;
+        this.c = str;
     }
 
-    @Override // t76
-    public final void a(TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3) {
-        rk5 rk5Var = this.a.b;
-        bg2 bg2Var = rk5Var.S2;
-        k5 k5Var = rk5Var.m1;
-        if (bg2Var != null) {
-            boolean z4 = inputPeer instanceof TLRPC.TL_inputPeerUser;
-            TLObject X1 = z4 ? ep7.s1(k5Var.a).X1(Long.valueOf(inputPeer.user_id)) : inputPeer instanceof TLRPC.TL_inputPeerChat ? ep7.s1(k5Var.a).M0(Long.valueOf(inputPeer.chat_id)) : ep7.s1(k5Var.a).M0(Long.valueOf(inputPeer.channel_id));
-            if (!rk5Var.S2.k()) {
-                if (VoIPService.getSharedInstance() == null || !z) {
-                    return;
-                }
-                VoIPService.getSharedInstance().setGroupCallPeer(inputPeer);
-                rk5Var.u2 = X1;
-                return;
-            }
-            rk5Var.X0().k(0L, 37, X1, rk5Var.R2, null, null);
-            if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                TLRPC.TL_peerChannel tL_peerChannel = new TLRPC.TL_peerChannel();
-                rk5Var.t2 = tL_peerChannel;
-                tL_peerChannel.channel_id = inputPeer.channel_id;
-            } else if (z4) {
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                rk5Var.t2 = tL_peerUser;
-                tL_peerUser.user_id = inputPeer.user_id;
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
-                rk5Var.t2 = tL_peerChat;
-                tL_peerChat.chat_id = inputPeer.chat_id;
-            }
-            rk5Var.Q2 = inputPeer;
-            TLRPC.ChatFull N0 = ep7.s1(k5Var.a).N0(rk5Var.U0());
-            if (N0 != null) {
-                N0.groupcall_default_join_as = rk5Var.t2;
-                boolean z5 = N0 instanceof TLRPC.TL_chatFull;
-                int i = N0.flags;
-                if (z5) {
-                    N0.flags = i | 32768;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r15v1, types: [wi6] */
+    /* JADX WARN: Type inference failed for: r3v0 */
+    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r3v4 */
+    /* JADX WARN: Type inference failed for: r9v1 */
+    /* JADX WARN: Type inference failed for: r9v2 */
+    /* JADX WARN: Type inference failed for: r9v5 */
+    /* JADX WARN: Type inference failed for: r9v7 */
+    @Override // java.lang.Runnable
+    public final void run() {
+        String K;
+        String str;
+        ?? r3 = 0;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                nj5 nj5Var = this.b;
+                String str2 = this.c;
+                nj5Var.getClass();
+                bm.g3(new lj5(nj5Var, str2, b));
+                break;
+            case 1:
+                nj5 nj5Var2 = this.b;
+                String str3 = this.c;
+                m6a m6aVar = nj5Var2.f;
+                pj5 pj5Var = nj5Var2.J;
+                m6aVar.g(str3, true, pj5Var.P || pj5Var.Q, true, false, 0L, false, 0, 0);
+                wr3 wr3Var = Utilities.g;
+                lj5 lj5Var = new lj5(nj5Var2, str3, (byte) 2);
+                nj5Var2.h = lj5Var;
+                wr3Var.b(lj5Var);
+                break;
+            default:
+                nj5 nj5Var3 = this.b;
+                String str4 = this.c;
+                ArrayList arrayList = nj5Var3.r;
+                String lowerCase = str4.trim().toLowerCase();
+                if (!lowerCase.isEmpty()) {
+                    String S0 = wi6.D0().S0(lowerCase, true, false);
+                    if (lowerCase.equals(S0) || S0.isEmpty()) {
+                        S0 = null;
+                    }
+                    int i = (S0 != null ? 1 : 0) + 1;
+                    String[] strArr = new String[i];
+                    strArr[0] = lowerCase;
+                    if (S0 != null) {
+                        strArr[1] = S0;
+                    }
+                    ArrayList arrayList2 = new ArrayList();
+                    ArrayList arrayList3 = new ArrayList();
+                    int i2 = 0;
+                    while (i2 < arrayList.size()) {
+                        TLObject tLObject = (TLObject) arrayList.get(i2);
+                        boolean z = tLObject instanceof TLRPC.User;
+                        if (z) {
+                            TLRPC.User user = (TLRPC.User) tLObject;
+                            str = yx2.m(r3, user.first_name, user.last_name).toLowerCase();
+                            K = moc.p(user);
+                        } else if (tLObject instanceof TLRPC.Chat) {
+                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                            String str5 = chat.title;
+                            K = bf2.K(chat, r3);
+                            str = str5;
+                        } else {
+                            i2++;
+                            r3 = 0;
+                        }
+                        String S02 = wi6.D0().S0(str, true, r3);
+                        if (str.equals(S02)) {
+                            S02 = null;
+                        }
+                        boolean z2 = r3;
+                        int i3 = r3;
+                        while (true) {
+                            if (i3 < i) {
+                                String str6 = strArr[i3];
+                                ?? r9 = (str.startsWith(str6) || nu9.t(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || nu9.t(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
+                                if (r9 != 0) {
+                                    if (r9 != 1) {
+                                        arrayList3.add(bm.s0(o40.j("@", K), null, "@" + str6));
+                                    } else if (z) {
+                                        TLRPC.User user2 = (TLRPC.User) tLObject;
+                                        arrayList3.add(bm.s0(user2.first_name, user2.last_name, str6));
+                                    } else if (tLObject instanceof TLRPC.Chat) {
+                                        arrayList3.add(bm.s0(((TLRPC.Chat) tLObject).title, null, str6));
+                                    }
+                                    arrayList2.add(tLObject);
+                                } else {
+                                    z2 = r9;
+                                    i3++;
+                                }
+                            }
+                        }
+                        i2++;
+                        r3 = 0;
+                    }
+                    bm.g3(new ui4(nj5Var3, arrayList2, arrayList3, (byte) 23));
+                    break;
                 } else {
-                    N0.flags = i | 67108864;
+                    bm.g3(new ui4(nj5Var3, new ArrayList(), new ArrayList(), (byte) 23));
+                    break;
                 }
-            }
-            TL_phone.saveDefaultGroupCallJoinAs savedefaultgroupcalljoinas = new TL_phone.saveDefaultGroupCallJoinAs();
-            savedefaultgroupcalljoinas.peer = ep7.l1(rk5Var.R2);
-            savedefaultgroupcalljoinas.join_as = inputPeer;
-            ConnectionsManager.getInstance(k5Var.a).sendRequest(savedefaultgroupcalljoinas, new hi2((byte) 0));
-            rk5Var.z1();
         }
-    }
-
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        sj5 sj5Var = this.a;
-        rk5 rk5Var = sj5Var.b;
-        bg2 bg2Var = rk5Var.S2;
-        k5 k5Var = rk5Var.m1;
-        if (bg2Var.k()) {
-            int i2 = k5Var.a;
-            int i3 = k5Var.a;
-            TLRPC.ChatFull N0 = ep7.s1(i2).N0(rk5Var.U0());
-            if (N0 != null) {
-                N0.flags &= -2097153;
-                N0.call = null;
-                v18.f(i3).k(v18.x2, Long.valueOf(rk5Var.U0()), Long.valueOf(rk5Var.S2.b.id), Boolean.FALSE);
-            }
-            TL_phone.discardGroupCall discardgroupcall = new TL_phone.discardGroupCall();
-            bg2 bg2Var2 = rk5Var.S2;
-            discardgroupcall.call = bg2Var2.h(bg2Var2.a);
-            ConnectionsManager.getInstance(i3).sendRequest(discardgroupcall, new ic5(sj5Var, (byte) 2));
-        } else if (VoIPService.getSharedInstance() != null) {
-            VoIPService.getSharedInstance().hangUp(1);
-        }
-        rk5Var.dismiss();
-        v18.e().k(v18.w2, new Object[0]);
     }
 }

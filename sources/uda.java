@@ -1,24 +1,38 @@
 // default package
 
-import android.app.Activity;
+import android.view.KeyEvent;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class uda extends iq5 {
-    public final /* synthetic */ io3 i0;
+public final class uda implements View.OnKeyListener {
+    public boolean a;
+    public final /* synthetic */ HashSet b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ xda d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uda(io3 io3Var, bn9 bn9Var, Activity activity, int i) {
-        super(bn9Var, activity, i);
-        this.i0 = io3Var;
+    public uda(xda xdaVar, HashSet hashSet, Runnable runnable) {
+        this.d = xdaVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
-    @Override // ksc
-    public final void O(boolean z) {
-        super.O(z);
-        qda qdaVar = this.i0.y0;
-        qdaVar.e(false, z);
-        qdaVar.d.setText(on6.M0(2131747777, null));
-        qdaVar.e.setVisibility(8);
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        xda xdaVar = this.d;
+        ArrayList arrayList = xdaVar.e;
+        if (i == 67) {
+            if (keyEvent.getAction() == 0) {
+                this.a = xdaVar.b.length() == 0;
+                return false;
+            }
+            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                xdaVar.a((wj5) o40.h(1, arrayList), this.b, this.c);
+                return true;
+            }
+        }
+        return false;
     }
 }

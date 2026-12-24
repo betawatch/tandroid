@@ -1,40 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class bac implements cs7 {
-    public final long a;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public bac(long j) {
-        this.a = j;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class bac extends ai9 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public aac e;
+    public int f;
+    public final /* synthetic */ cac h;
+
+    public bac(cac cacVar) {
+        this.h = cacVar;
     }
 
-    @Override // cs7
-    public final ew4 a() {
-        return null;
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return true;
     }
 
-    @Override // cs7
-    public final byte[] c() {
-        return null;
+    @Override // gi9
+    public final int b() {
+        return this.c.size();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && bac.class == obj.getClass() && this.a == ((bac) obj).a;
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        xj5 xj5Var = (xj5) cj9Var.a;
+        xj5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
+        xj5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
     }
 
-    public final int hashCode() {
-        return tef.b(this.a) + 527;
-    }
-
-    public final String toString() {
-        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
-    }
-
-    @Override // cs7
-    public final void b(m57 m57Var) {
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        return new lh9(new xj5(viewGroup.getContext(), 1, 0, false));
     }
 }

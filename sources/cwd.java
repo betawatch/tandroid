@@ -1,30 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import com.google.android.gms.common.api.Status;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class cwd extends j5g {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class cwd implements cp9 {
+    public final /* synthetic */ byte a;
+    public final Status b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cwd(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public /* synthetic */ cwd(Status status, byte b) {
+        this.a = b;
+        this.b = status;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        suf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // cp9
+    public final Status a() {
+        byte b = this.a;
+        return this.b;
     }
 }

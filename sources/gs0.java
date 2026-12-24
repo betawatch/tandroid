@@ -1,42 +1,25 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class gs0 extends fs0 {
-    public final TL_keyboard.KeyboardInlineButton a;
+public final class gs0 extends ks0 {
+    public final /* synthetic */ ls0 s;
 
-    public gs0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
-        this.a = keyboardInlineButton;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gs0(ls0 ls0Var, Context context) {
+        super(ls0Var, context);
+        this.s = ls0Var;
     }
 
-    @Override // fs0
-    public final int a() {
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
-        if (keyboardButtonStyle == null) {
-            return 1;
+    @Override // ks0, gi9
+    public final void f() {
+        super.f();
+        teb tebVar = this.s.s;
+        if (tebVar != null) {
+            lhb lhbVar = this.e;
+            tebVar.e(lhbVar != null && lhbVar.C, true);
         }
-        if (keyboardButtonStyle.bg_success) {
-            return 3;
-        }
-        if (keyboardButtonStyle.bg_danger) {
-            return 4;
-        }
-        return keyboardButtonStyle.bg_primary ? 2 : 1;
-    }
-
-    @Override // fs0
-    public final long b() {
-        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
-        if (keyboardButtonStyle != null) {
-            return keyboardButtonStyle.icon;
-        }
-        return 0L;
-    }
-
-    @Override // fs0
-    public final String d() {
-        return this.a.text;
     }
 }

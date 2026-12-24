@@ -1,33 +1,27 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Point;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class xx0 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ty0 b;
+public final class xx0 extends gq0 {
+    public final /* synthetic */ by0 s;
 
-    public /* synthetic */ xx0(ty0 ty0Var, byte b) {
-        this.a = b;
-        this.b = ty0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public xx0(by0 by0Var, Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        this.s = by0Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        ty0 ty0Var = this.b;
-        switch (b) {
-            case 0:
-                ix0 webView = ty0Var.H.getWebView();
-                if (webView != null) {
-                    webView.reload();
-                    break;
-                }
-                break;
-            default:
-                ty0Var.w();
-                break;
+    @Override // gq0, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (!this.s.f0 && bm.S1() && !bm.E && !bm.R1()) {
+            Point point = bm.q;
+            i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point.x, point.y) * 0.8f), TLObject.FLAG_30);
         }
+        super.onMeasure(i, i2);
     }
 }

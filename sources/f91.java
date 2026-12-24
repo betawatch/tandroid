@@ -1,20 +1,19 @@
 // default package
 
-import java.io.File;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class f91 {
-    public final File a;
-    public long b;
-    public long c;
-    public byte d;
-    public q06 e;
-    public ug7 f;
-    public int g;
-    public int h;
+public final class f91 extends FrameLayout {
+    public final bi9 a;
 
-    public f91(File file) {
-        this.a = file;
+    public f91(bi9 bi9Var, Context context) {
+        super(context);
+        this.a = bi9Var;
+        setClipChildren(false);
+        setClipToPadding(false);
+        setLayoutParams(new FrameLayout.LayoutParams(-1, -1));
+        addView(bi9Var, new FrameLayout.LayoutParams(-1, -1));
     }
 }

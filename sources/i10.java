@@ -1,28 +1,69 @@
 // default package
 
-import android.media.AudioDeviceCallback;
-import android.media.AudioDeviceInfo;
+import android.media.AudioManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class i10 extends AudioDeviceCallback {
-    public final /* synthetic */ k10 a;
+public final /* synthetic */ class i10 implements AudioManager.OnAudioFocusChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public i10(k10 k10Var) {
-        this.a = k10Var;
+    public /* synthetic */ i10(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // android.media.AudioDeviceCallback
-    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
-        this.a.o();
-    }
-
-    @Override // android.media.AudioDeviceCallback
-    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
-        k10 k10Var = this.a;
-        if (ovc.m(audioDeviceInfoArr, (AudioDeviceInfo) k10Var.s)) {
-            k10Var.s = null;
+    @Override // android.media.AudioManager.OnAudioFocusChangeListener
+    public final void onAudioFocusChange(int i) {
+        z00 z00Var;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                k10 k10Var = (k10) obj;
+                k10Var.getClass();
+                if (i != -3 && i != -2) {
+                    if (i == -1) {
+                        y94 y94Var = k10Var.c;
+                        if (y94Var != null) {
+                            y94Var.h.b(33, -1, 0).b();
+                        }
+                        k10Var.a();
+                        k10Var.b(1);
+                        break;
+                    } else if (i == 1) {
+                        k10Var.b(2);
+                        y94 y94Var2 = k10Var.c;
+                        if (y94Var2 != null) {
+                            y94Var2.h.b(33, 1, 0).b();
+                            break;
+                        }
+                    } else {
+                        vu8.q(i, "Unknown focus change type: ", "AudioFocusManager");
+                        break;
+                    }
+                } else if (i != -2 && ((z00Var = k10Var.d) == null || z00Var.a != 1)) {
+                    k10Var.b(4);
+                    break;
+                } else {
+                    y94 y94Var3 = k10Var.c;
+                    if (y94Var3 != null) {
+                        y94Var3.h.b(33, 0, 0).b();
+                    }
+                    k10Var.b(3);
+                    break;
+                }
+                break;
+            default:
+                MediaController mediaController = (MediaController) obj;
+                ConcurrentHashMap concurrentHashMap = MediaController.K1;
+                if (i != 1) {
+                    mediaController.W = false;
+                    break;
+                }
+                break;
         }
-        k10Var.o();
     }
 }

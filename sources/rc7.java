@@ -1,58 +1,36 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class rc7 extends cd7 {
-    public final /* synthetic */ byte E = 0;
-    public final /* synthetic */ Object F;
+public final /* synthetic */ class rc7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bd7 b;
+    public final /* synthetic */ Context c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rc7(nw0 nw0Var, nw0 nw0Var2, FrameLayout frameLayout, long j) {
-        super(nw0Var2, frameLayout, j, true);
-        this.F = nw0Var;
+    public /* synthetic */ rc7(bd7 bd7Var, Context context, byte b) {
+        this.a = b;
+        this.b = bd7Var;
+        this.c = context;
     }
 
-    @Override // cd7
-    public final void f(String str, boolean z, boolean z2) {
-        a aVar;
-        byte b = this.E;
-        Object obj = this.F;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Context context = this.c;
+        bd7 bd7Var = this.b;
         switch (b) {
             case 0:
-                if (!z2) {
-                    super.f(str, z, z2);
-                    break;
-                } else {
-                    aVar = ((e) ((nw0) obj)).actionBar;
-                    aVar.setSearchFieldText("");
-                    break;
-                }
+                bd7Var.d0.a(false);
+                bm.g3(new rc7(bd7Var, context, (byte) 1));
+                break;
             default:
-                w12 w12Var = (w12) obj;
-                rkb rkbVar = w12Var.P1;
-                if (!this.e.isEmpty()) {
-                    if (!z2) {
-                        super.f(str, z, z2);
-                        break;
-                    } else {
-                        w12Var.u1.O.setText("");
-                        break;
-                    }
-                } else if (rkbVar.getVisibility() != 4) {
-                    rkbVar.setVisibility(4);
+                if (bm.G1(context)) {
+                    new lv8(43, bd7Var.d0.G, context).show();
                     break;
                 }
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rc7(w12 w12Var, e eVar, az0 az0Var, long j) {
-        super(eVar, az0Var, j, false);
-        this.F = w12Var;
     }
 }

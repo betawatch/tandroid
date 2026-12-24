@@ -1,32 +1,12 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class a3a extends ax4 implements qw4 {
+    public static final a3a a = new a3a(3, kq4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class a3a extends ViewOutlineProvider {
-    public final /* synthetic */ byte a = 1;
-    public float b;
-
-    public a3a(int i) {
-        this.b = i;
-    }
-
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        switch (this.a) {
-            case 0:
-                outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), cm.O(this.b));
-                break;
-            default:
-                outline.setRoundRect(view.getPaddingLeft(), view.getPaddingTop(), view.getMeasuredWidth() - view.getPaddingRight(), view.getMeasuredHeight() - view.getPaddingBottom(), this.b);
-                break;
-        }
-    }
-
-    public a3a(float f) {
-        this.b = f;
+    @Override // qw4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        return ((kq4) obj).c(obj2, (nz2) obj3);
     }
 }

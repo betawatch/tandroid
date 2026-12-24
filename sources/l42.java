@@ -1,38 +1,62 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.io.File;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class l42 extends yqc {
-    static {
-        yqc.h(new l42());
+public final /* synthetic */ class l42 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b52 b;
+
+    public /* synthetic */ l42(b52 b52Var, byte b) {
+        this.a = b;
+        this.b = b52Var;
     }
 
-    public static zqc i(CharSequence charSequence, String str) {
-        zqc M = zqc.M(l42.class);
-        M.m = str;
-        M.n = charSequence;
-        return M;
-    }
-
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        m42 m42Var = (m42) view;
-        CharSequence charSequence = zqcVar.m;
-        CharSequence charSequence2 = zqcVar.n;
-        m42Var.b.setText(charSequence);
-        m42Var.c.setText(charSequence2);
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new m42(context, f6cVar);
-    }
-
-    @Override // yqc
-    public final boolean f() {
-        return false;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        b52 b52Var = this.b;
+        u42 u42Var = (u42) obj;
+        u42 u42Var2 = (u42) obj2;
+        switch (b) {
+            case 0:
+                File file = u42Var.f;
+                if (file != null) {
+                    if (u42Var2.f == null) {
+                        return 1;
+                    }
+                    boolean isDirectory = file.isDirectory();
+                    if (isDirectory != u42Var2.f.isDirectory()) {
+                        if (!isDirectory) {
+                            return 1;
+                        }
+                    } else {
+                        if (isDirectory || b52Var.q0) {
+                            return u42Var.f.getName().compareToIgnoreCase(u42Var2.f.getName());
+                        }
+                        long lastModified = u42Var.f.lastModified();
+                        long lastModified2 = u42Var2.f.lastModified();
+                        if (lastModified == lastModified2) {
+                            return 0;
+                        }
+                        if (lastModified <= lastModified2) {
+                            return 1;
+                        }
+                    }
+                }
+                return -1;
+            default:
+                if (b52Var.q0) {
+                    return u42Var.f.getName().compareToIgnoreCase(u42Var2.f.getName());
+                }
+                long lastModified3 = u42Var.f.lastModified();
+                long lastModified4 = u42Var2.f.lastModified();
+                if (lastModified3 == lastModified4) {
+                    return 0;
+                }
+                return lastModified3 > lastModified4 ? -1 : 1;
+        }
     }
 }

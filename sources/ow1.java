@@ -1,293 +1,295 @@
 // default package
 
-import android.graphics.Typeface;
+import android.app.Activity;
 import android.text.TextUtils;
-import java.util.ArrayList;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ow1 {
-    public ug7 a;
-    public int b;
-    public int c;
-    public byte[] e;
-    public boolean f;
-    public boolean h;
-    public String i;
-    public ArrayList j;
-    public TLRPC.TodoItem k;
-    public TLRPC.PollAnswer l;
-    public boolean m;
-    public ArrayList n;
-    public int o;
-    public boolean g = false;
-    public int d = -1;
+public final /* synthetic */ class ow1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivityEnterView b;
 
-    public ow1(int i, int i2, ug7 ug7Var) {
-        TLRPC.Message message;
-        this.a = ug7Var;
-        this.b = i;
-        this.c = i2;
+    public /* synthetic */ ow1(ChatActivityEnterView chatActivityEnterView, byte b) {
+        this.a = b;
+        this.b = chatActivityEnterView;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0060, code lost:
+    
+        if (r5.getVisibility() == 0) goto L30;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        oc ocVar;
+        ty1 ty1Var;
+        byte b = this.a;
         boolean z = false;
-        if (ug7Var != null && (message = ug7Var.k) != null && message.rich_message != null) {
-            z = true;
-        }
-        this.m = z;
-        f();
-    }
-
-    public static ow1 b(int i, int i2, ug7 ug7Var) {
-        if (ug7Var == null) {
-            return null;
-        }
-        ug7.B0(ug7Var.k);
-        return new ow1(i, i2, ug7Var);
-    }
-
-    public static ow1 c(ug7 ug7Var) {
-        TLRPC.Message message = ug7Var.k;
-        if (message == null) {
-            return null;
-        }
-        if (message.message == null && (message == null || message.rich_message == null)) {
-            return null;
-        }
-        return b(0, Math.min(ep7.s1(ug7Var.K1).q4.X1.f(), d(ug7Var)), ug7Var);
-    }
-
-    public static int d(ug7 ug7Var) {
-        CharSequence charSequence;
-        TLRPC.Message message = ug7Var.k;
-        if (message == null) {
-            return 0;
-        }
-        if (message == null || message.rich_message == null) {
-            String str = message.message;
-            if (str == null) {
-                return 0;
-            }
-            return str.length();
-        }
-        d1a d1aVar = ug7Var.y2;
-        if (d1aVar == null || (charSequence = d1aVar.q) == null) {
-            return 0;
-        }
-        return charSequence.length();
-    }
-
-    public final void a(ug7 ug7Var) {
-        String str;
-        int i;
-        int i2;
-        TL_iv.RichMessage richMessage;
-        boolean z = this.m;
-        TLRPC.Message message = ug7Var.k;
-        if (z) {
-            if (message == null || (richMessage = message.rich_message) == null) {
-                pj4.d("ReplyQuote.checkEdit: rich message is null");
-                this.f = false;
-                return;
-            }
-            this.a = ug7Var;
-            String str2 = this.i;
-            if (str2 != null && !TextUtils.isEmpty(str2)) {
-                ArrayList e = h1a.e(richMessage);
-                StringBuilder sb = new StringBuilder();
-                int i3 = 0;
-                while (true) {
-                    if (i3 >= e.size()) {
+        ChatActivityEnterView chatActivityEnterView = this.b;
+        switch (b) {
+            case 0:
+                int i = ChatActivityEnterView.V7;
+                chatActivityEnterView.a4 = false;
+                chatActivityEnterView.p1();
+                break;
+            case 1:
+                int i2 = ChatActivityEnterView.V7;
+                if (!chatActivityEnterView.N2 && chatActivityEnterView.F()) {
+                    chatActivityEnterView.m1();
+                    break;
+                }
+                break;
+            case 2:
+                int i3 = ChatActivityEnterView.V7;
+                chatActivityEnterView.e2(false);
+                break;
+            case 3:
+                int i4 = ChatActivityEnterView.V7;
+                bm.x1(chatActivityEnterView);
+                int i5 = chatActivityEnterView.R;
+                long j = chatActivityEnterView.F3;
+                String str = chatActivityEnterView.j0;
+                String str2 = chatActivityEnterView.k0;
+                zv1 zv1Var = chatActivityEnterView.E3;
+                sdd b2 = sdd.b(i5, j, j, str, str2, 2, 0, zv1Var != null ? zv1Var.i7() : 0L, null, false, null, null, 0, false, false);
+                LaunchActivity launchActivity = LaunchActivity.L1;
+                if (launchActivity != null && launchActivity.P() != null && LaunchActivity.L1.P().l(b2) != null) {
+                    lq0 lq0Var = chatActivityEnterView.m0;
+                    if (lq0Var != null) {
+                        lq0Var.setOpened(false);
                         break;
                     }
-                    if (i3 > 0) {
-                        sb.append('\n');
-                    }
-                    h1a.b((TL_iv.RichText) e.get(i3), sb, null);
-                    i3++;
-                }
-                if (sb.indexOf(str2) >= 0) {
-                    int[] f = h1a.c(ug7Var) ? h1a.f(ug7Var, this.i, this.o) : null;
-                    h1a k = f != null ? h1a.k(f[0], f[1], ug7Var) : null;
-                    if (k != null) {
-                        this.b = f[0];
-                        this.c = f[1];
-                        e(k.b, k.a);
+                } else if (!jd6.r(chatActivityEnterView.k0)) {
+                    TLRPC.User Z1 = pk7.u1(chatActivityEnterView.R).Z1(Long.valueOf(chatActivityEnterView.F3));
+                    String G1 = pk7.u1(chatActivityEnterView.R).G1(Z1 != null ? Z1.restriction_reason : null);
+                    if (!TextUtils.isEmpty(G1)) {
+                        pk7.u1(chatActivityEnterView.R);
+                        pk7.i5(G1, zv1Var);
+                        break;
                     } else {
-                        this.b = -1;
-                        this.c = -1;
+                        by0 by0Var = new by0(chatActivityEnterView.getContext(), chatActivityEnterView.K4);
+                        by0Var.B(false);
+                        by0Var.C0 = true;
+                        by0Var.m0 = chatActivityEnterView.D3;
+                        by0Var.x(zv1Var, b2);
+                        by0Var.show();
+                        lq0 lq0Var2 = chatActivityEnterView.m0;
+                        if (lq0Var2 != null) {
+                            lq0Var2.setOpened(false);
+                            break;
+                        }
                     }
-                    this.f = false;
-                    return;
+                } else {
+                    r11 r11Var = new r11();
+                    r11Var.c = new ow1(chatActivityEnterView, (byte) 15);
+                    s11.m(chatActivityEnterView.getContext(), chatActivityEnterView.k0, false, false, r11Var);
+                    break;
                 }
-            }
-            this.b = 0;
-            this.c = Math.min(ep7.s1(ug7Var.K1).q4.X1.f(), d(ug7Var));
-            this.f = true;
-            return;
-        }
-        if (message == null || (str = message.message) == null) {
-            pj4.d("ReplyQuote.checkEdit: message is null");
-            this.f = false;
-            return;
-        }
-        int i4 = this.c;
-        if (i4 < this.b || i4 > str.length() || this.b > ug7Var.k.message.length() || (i = this.b) < 0 || (i2 = this.c) < 0) {
-            pj4.d("ReplyQuote.checkEdit: start/end are invalid (" + this.b + ", " + this.c + ", len=" + ug7Var.k.message.length() + ")");
-            this.f = false;
-            return;
-        }
-        if (TextUtils.equals(this.i, ug7Var.k.message.substring(i, i2))) {
-            this.a = ug7Var;
-            f();
-            this.f = false;
-            return;
-        }
-        int indexOf = ug7Var.k.message.indexOf(this.i);
-        if (indexOf >= 0) {
-            this.a = ug7Var;
-            this.c = (this.c - this.b) + indexOf;
-            this.b = indexOf;
-            f();
-            this.f = false;
-            return;
-        }
-        this.a = ug7Var;
-        this.b = 0;
-        this.c = ug7Var.k.message.length();
-        f();
-        this.f = true;
-    }
-
-    public final void e(int i, ArrayList arrayList) {
-        this.n = arrayList;
-        this.o = i;
-        if (arrayList == null || arrayList.isEmpty()) {
-            this.n = null;
-            this.i = null;
-            this.j = null;
-        } else {
-            ArrayList arrayList2 = new ArrayList();
-            this.j = arrayList2;
-            this.i = h1a.h(arrayList, arrayList2);
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v12, types: [org.telegram.tgnet.TLRPC$TL_messageEntitySpoiler] */
-    /* JADX WARN: Type inference failed for: r5v13, types: [org.telegram.tgnet.TLRPC$TL_messageEntityStrike] */
-    /* JADX WARN: Type inference failed for: r5v14, types: [org.telegram.tgnet.TLRPC$TL_messageEntityUnderline] */
-    /* JADX WARN: Type inference failed for: r5v15, types: [org.telegram.tgnet.TLRPC$TL_messageEntityItalic] */
-    /* JADX WARN: Type inference failed for: r5v17, types: [org.telegram.tgnet.TLRPC$TL_messageEntityBold] */
-    public final void f() {
-        TLRPC.Message message;
-        String str;
-        int i;
-        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji;
-        int i2;
-        if (this.m) {
-            int i3 = this.b;
-            if (i3 < 0 || (i2 = this.c) < 0) {
-                return;
-            }
-            h1a k = h1a.k(i3, i2, this.a);
-            if (k != null) {
-                e(k.b, k.a);
-                return;
-            }
-            pj4.d("ReplyQuote: failed to build a rich quote (" + this.b + ", " + this.c + ")");
-            e(0, null);
-            return;
-        }
-        ug7 ug7Var = this.a;
-        if (ug7Var == null || (message = ug7Var.k) == null || (str = message.message) == null) {
-            pj4.d("ReplyQuote: message is null");
-            return;
-        }
-        if (this.g) {
-            TLRPC.TodoItem Z = ug7.Z(this.d, ug7Var);
-            if (Z == null) {
-                pj4.d("ReplyQuote: todo task is not found");
-                return;
-            } else {
-                this.k = Z;
-                return;
-            }
-        }
-        if (this.h) {
-            TLRPC.PollAnswer X = ug7.X(ug7Var, this.e);
-            if (X == null) {
-                pj4.d("ReplyQuote: poll item is not found");
-                return;
-            } else {
-                this.l = X;
-                return;
-            }
-        }
-        int i4 = this.c;
-        if (i4 < this.b || i4 > str.length() || this.b > this.a.k.message.length() || (i = this.b) < 0 || this.c < 0) {
-            pj4.d("ReplyQuote: start/end are invalid (" + this.b + ", " + this.c + ", len=" + this.a.k.message.length() + ")");
-            return;
-        }
-        String str2 = this.a.k.message;
-        int max = Math.max(0, i);
-        while (max < this.c && Character.isWhitespace(str2.charAt(max))) {
-            max++;
-        }
-        int min = Math.min(this.c, str2.length());
-        while (min > max && Character.isWhitespace(str2.charAt(min - 1))) {
-            min--;
-        }
-        if (max == min) {
-            pj4.d("ReplyQuote: message is full of whitespace");
-            return;
-        }
-        this.i = this.a.k.message.substring(max, min);
-        ArrayList arrayList = this.j;
-        if (arrayList != null) {
-            arrayList.clear();
-        }
-        ArrayList<TLRPC.MessageEntity> arrayList2 = this.a.k.entities;
-        if (arrayList2 == null || arrayList2.isEmpty()) {
-            return;
-        }
-        for (int i5 = 0; i5 < this.a.k.entities.size(); i5++) {
-            TLRPC.MessageEntity messageEntity = this.a.k.entities.get(i5);
-            int i6 = messageEntity.offset;
-            int i7 = messageEntity.length + i6;
-            Typeface typeface = cm.a;
-            if (Math.max(max, min) >= Math.min(i6, i7) && Math.max(i6, i7) >= Math.min(max, min)) {
-                if (messageEntity instanceof TLRPC.TL_messageEntityBold) {
-                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityBold();
-                } else if (messageEntity instanceof TLRPC.TL_messageEntityItalic) {
-                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityItalic();
-                } else if (messageEntity instanceof TLRPC.TL_messageEntityUnderline) {
-                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityUnderline();
-                } else if (messageEntity instanceof TLRPC.TL_messageEntityStrike) {
-                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityStrike();
-                } else if (messageEntity instanceof TLRPC.TL_messageEntitySpoiler) {
-                    tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntitySpoiler();
-                } else if (messageEntity instanceof TLRPC.TL_messageEntityCustomEmoji) {
-                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji2 = new TLRPC.TL_messageEntityCustomEmoji();
-                    TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji3 = (TLRPC.TL_messageEntityCustomEmoji) messageEntity;
-                    tL_messageEntityCustomEmoji2.document_id = tL_messageEntityCustomEmoji3.document_id;
-                    tL_messageEntityCustomEmoji2.document = tL_messageEntityCustomEmoji3.document;
-                    tL_messageEntityCustomEmoji = tL_messageEntityCustomEmoji2;
+                break;
+            case 4:
+                int i6 = ChatActivityEnterView.V7;
+                if (chatActivityEnterView.m0 != null && !ndf.b(chatActivityEnterView.R, chatActivityEnterView.F3)) {
+                    chatActivityEnterView.m0.setOpened(false);
+                    break;
                 }
-                int i8 = messageEntity.offset;
-                int i9 = i8 - max;
-                int i10 = (i8 + messageEntity.length) - max;
-                if ((i9 >= 0 || i10 >= 0) && (i9 <= min || i10 <= min)) {
-                    tL_messageEntityCustomEmoji.offset = Math.max(0, i9);
-                    tL_messageEntityCustomEmoji.length = Math.min(i10, min - max) - tL_messageEntityCustomEmoji.offset;
-                    ArrayList arrayList3 = this.j;
-                    if (arrayList3 == null) {
-                        arrayList3 = new ArrayList();
-                        this.j = arrayList3;
+                break;
+            case 5:
+                int i7 = ChatActivityEnterView.V7;
+                cy1 cy1Var = chatActivityEnterView.K0;
+                if (cy1Var != null) {
+                    cy1Var.setIconDimmed(chatActivityEnterView.J1 && chatActivityEnterView.T1 && !chatActivityEnterView.u3 && !chatActivityEnterView.v1());
+                    break;
+                }
+                break;
+            case 6:
+                int i8 = ChatActivityEnterView.V7;
+                xz1 xz1Var = chatActivityEnterView.O3;
+                if (xz1Var != null) {
+                    xz1Var.I0();
+                    break;
+                }
+                break;
+            case 7:
+                int i9 = ChatActivityEnterView.V7;
+                fe7 fe7Var = chatActivityEnterView.M0;
+                if (fe7Var != null) {
+                    fe7Var.f(chatActivityEnterView.n6);
+                    chatActivityEnterView.M0 = null;
+                    break;
+                }
+                break;
+            case 8:
+                int i10 = ChatActivityEnterView.V7;
+                chatActivityEnterView.A0(true);
+                break;
+            case 9:
+                int i11 = ChatActivityEnterView.V7;
+                chatActivityEnterView.P2();
+                break;
+            case 10:
+                int i12 = ChatActivityEnterView.V7;
+                chatActivityEnterView.H1();
+                break;
+            case 11:
+                int i13 = ChatActivityEnterView.V7;
+                ey1 ey1Var = chatActivityEnterView.X6;
+                if (chatActivityEnterView.T6 == 1 && !chatActivityEnterView.N2) {
+                    chatActivityEnterView.T6 = (byte) 2;
+                    if (chatActivityEnterView.u3) {
+                        chatActivityEnterView.p0();
+                        chatActivityEnterView.V6 = 0;
+                        bm.r(ey1Var);
+                        bm.h3(ey1Var, 150L);
+                        break;
                     }
-                    arrayList3.add(tL_messageEntityCustomEmoji);
                 }
-            }
+                break;
+            case 12:
+                int i14 = ChatActivityEnterView.V7;
+                ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
+                if (recordCircle != null) {
+                    recordCircle.i();
+                    break;
+                }
+                break;
+            case 13:
+                int i15 = ChatActivityEnterView.V7;
+                ChatActivityEnterView.RecordCircle recordCircle2 = chatActivityEnterView.C2;
+                if (recordCircle2 != null) {
+                    recordCircle2.i();
+                    break;
+                }
+                break;
+            case 14:
+                int i16 = ChatActivityEnterView.V7;
+                zv1 zv1Var2 = chatActivityEnterView.E3;
+                if (zv1Var2 != null) {
+                    zv1Var2.presentFragment(new PremiumPreviewFragment(0, "caption_limit"));
+                    break;
+                }
+                break;
+            case 15:
+                int i17 = ChatActivityEnterView.V7;
+                bm.g3(new ow1(chatActivityEnterView, (byte) 22));
+                break;
+            case 16:
+                int i18 = ChatActivityEnterView.V7;
+                chatActivityEnterView.q0.callOnClick();
+                break;
+            case 17:
+                int i19 = ChatActivityEnterView.V7;
+                chatActivityEnterView.q0.callOnClick();
+                break;
+            case 18:
+                int i20 = ChatActivityEnterView.V7;
+                ty1 ty1Var2 = chatActivityEnterView.F0;
+                if (ty1Var2 != null) {
+                    ty1Var2.setText("");
+                    break;
+                }
+                break;
+            case 19:
+                int i21 = ChatActivityEnterView.V7;
+                ty1 ty1Var3 = chatActivityEnterView.F0;
+                if (ty1Var3 != null) {
+                    ty1Var3.setText("");
+                }
+                chatActivityEnterView.Q(true);
+                break;
+            case 20:
+                int i22 = ChatActivityEnterView.V7;
+                if (chatActivityEnterView.A6 && (ocVar = chatActivityEnterView.x6) != null) {
+                    ocVar.e(false);
+                    break;
+                }
+                break;
+            case 21:
+                chatActivityEnterView.E1();
+                break;
+            case 22:
+                int i23 = ChatActivityEnterView.V7;
+                lq0 lq0Var3 = chatActivityEnterView.m0;
+                if (lq0Var3 != null) {
+                    lq0Var3.setOpened(false);
+                    break;
+                }
+                break;
+            case 23:
+                int i24 = ChatActivityEnterView.V7;
+                if (chatActivityEnterView.G1 == tq3.J) {
+                    tq3 tq3Var = chatActivityEnterView.y6;
+                    long j2 = tq3Var.e;
+                    chatActivityEnterView.F1 = j2 != 0 ? j2 + tq3Var.a : 0L;
+                    break;
+                }
+                break;
+            case 24:
+                int i25 = ChatActivityEnterView.V7;
+                chatActivityEnterView.F1 = 0L;
+                chatActivityEnterView.G1 = null;
+                break;
+            case 25:
+                int i26 = ChatActivityEnterView.V7;
+                if (!chatActivityEnterView.N2) {
+                    chatActivityEnterView.Q(true);
+                    break;
+                }
+                break;
+            case 26:
+                int i27 = ChatActivityEnterView.V7;
+                chatActivityEnterView.H2 = null;
+                if (bm.S1()) {
+                    Activity activity = chatActivityEnterView.D3;
+                    if (activity instanceof LaunchActivity) {
+                        ActionBarLayout actionBarLayout = ((LaunchActivity) activity).q0;
+                        ViewGroup view = actionBarLayout != null ? actionBarLayout.getView() : null;
+                        if (view != null) {
+                            break;
+                        }
+                    }
+                }
+                z = true;
+                if (!chatActivityEnterView.Y2 && z && (ty1Var = chatActivityEnterView.F0) != null) {
+                    try {
+                        ty1Var.requestFocus();
+                        break;
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            case 27:
+                int i28 = ChatActivityEnterView.V7;
+                mz1 mz1Var = chatActivityEnterView.V0;
+                if (mz1Var != null) {
+                    if (chatActivityEnterView.G7 == null) {
+                        mz1Var.getLayoutParams().height = chatActivityEnterView.s4;
+                    }
+                    chatActivityEnterView.V0.setLayerType(0, null);
+                    break;
+                }
+                break;
+            case 28:
+                int i29 = ChatActivityEnterView.V7;
+                zv1 zv1Var3 = chatActivityEnterView.E3;
+                if (zv1Var3 != null && !chatActivityEnterView.N2) {
+                    chatActivityEnterView.B2(zv1Var3.e, zv1Var3.v8);
+                    break;
+                }
+                break;
+            default:
+                int i30 = ChatActivityEnterView.V7;
+                chatActivityEnterView.J2();
+                break;
         }
     }
 }

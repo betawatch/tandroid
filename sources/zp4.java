@@ -1,29 +1,48 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import android.view.animation.Animation;
+import android.view.animation.Transformation;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class zp4 extends BroadcastReceiver {
-    public static final AtomicReference b = new AtomicReference();
-    public final Context a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class zp4 extends Animation {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ gq4 e;
 
-    public zp4(Context context) {
-        this.a = context;
+    public /* synthetic */ zp4(gq4 gq4Var, float f, float f2, int i, byte b) {
+        this.a = b;
+        this.e = gq4Var;
+        this.b = f;
+        this.c = f2;
+        this.d = i;
     }
 
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        synchronized (aq4.k) {
-            Iterator it = ((kt) aq4.l.values()).iterator();
-            while (it.hasNext()) {
-                ((aq4) it.next()).e();
-            }
+    @Override // android.view.animation.Animation
+    public final void applyTransformation(float f, Transformation transformation) {
+        byte b = this.a;
+        int i = this.d;
+        gq4 gq4Var = this.e;
+        float f2 = this.c;
+        float f3 = this.b;
+        switch (b) {
+            case 0:
+                float z = ho4.z(f2, f3, f, f3);
+                gq4Var.getClass();
+                gq4Var.i.setX(z + (gq4Var.f.getWidth() - i));
+                float f4 = 1.0f - f;
+                gq4Var.l.setAlpha(f4);
+                gq4Var.j.setAlpha(f4);
+                break;
+            default:
+                float z2 = ho4.z(f2, f3, f, f3);
+                gq4Var.getClass();
+                gq4Var.i.setX(z2 + (gq4Var.f.getWidth() - i));
+                gq4Var.l.setAlpha(f);
+                gq4Var.j.setAlpha(f);
+                break;
         }
-        this.a.unregisterReceiver(this);
     }
 }

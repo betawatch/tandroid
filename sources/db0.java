@@ -1,37 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class db0 extends q33 {
-    public final String a;
-    public final String b;
+public final class db0 extends xa4 {
+    public final Integer a;
 
-    public db0(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public db0(Integer num) {
+        this.a = num;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof q33) {
-            db0 db0Var = (db0) ((q33) obj);
-            if (this.a.equals(db0Var.a) && this.b.equals(db0Var.b)) {
-                return true;
-            }
+        if (!(obj instanceof xa4)) {
+            return false;
         }
-        return false;
+        Integer num = this.a;
+        db0 db0Var = (db0) ((xa4) obj);
+        return num == null ? db0Var.a == null : num.equals(db0Var.a);
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        Integer num = this.a;
+        return 1000003 ^ (num == null ? 0 : num.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("RolloutVariant{rolloutId=");
-        sb.append(this.a);
-        sb.append(", variantId=");
-        return y40.k(sb, this.b, "}");
+        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
     }
 }

@@ -1,26 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.hardware.biometrics.BiometricManager;
-import android.hardware.biometrics.BiometricPrompt;
-import java.lang.reflect.Method;
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class xk0 {
-    public static int a(BiometricManager biometricManager) {
-        return biometricManager.canAuthenticate();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class xk0 extends TLObject {
+    public static final /* synthetic */ int b = 0;
+    public ArrayList a = new ArrayList();
+
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(z);
+        if (readInt32 != 481674261) {
+            if (z) {
+                throw new RuntimeException(String.format("wrong Vector magic, got %x", Integer.valueOf(readInt32)));
+            }
+        } else {
+            int readInt322 = inputSerializedData.readInt32(z);
+            for (int i = 0; i < readInt322; i++) {
+                this.a.add(TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z));
+            }
+        }
     }
 
-    public static BiometricManager b(Context context) {
-        return (BiometricManager) context.getSystemService(BiometricManager.class);
-    }
-
-    public static Method c() {
-        try {
-            return BiometricManager.class.getMethod("canAuthenticate", BiometricPrompt.CryptoObject.class);
-        } catch (NoSuchMethodException unused) {
-            return null;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(TL_account.contactBirthdays.constructor);
+        outputSerializedData.writeInt32(Vector.constructor);
+        int size = this.a.size();
+        outputSerializedData.writeInt32(size);
+        for (int i = 0; i < size; i++) {
+            ((TL_account.TL_contactBirthday) this.a.get(i)).serializeToStream(outputSerializedData);
         }
     }
 }

@@ -1,9 +1,10 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface he6 extends List {
-    Object a();
+public abstract class he6 extends ql0 {
+    @Override // jq6
+    public void a(t4e t4eVar) {
+        t4eVar.k(this);
+    }
 }

@@ -1,50 +1,33 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class c74 extends x98 {
-    public final /* synthetic */ i84 c;
+public interface c74 {
+    void A(e74 e74Var);
 
-    public c74(i84 i84Var) {
-        this.c = i84Var;
-    }
+    void B(boolean z);
 
-    @Override // x98
-    public final void a(z2d z2dVar, Object obj) {
-        z2dVar.removeView((View) obj);
-    }
+    void C();
 
-    @Override // x98
-    public final int b() {
-        return this.c.e.size();
-    }
+    void d(boolean z);
 
-    @Override // x98
-    public final CharSequence d(int i) {
-        if (i == 0) {
-            return on6.M0(2131751155, null);
-        }
-        if (i == 1) {
-            return on6.M0(2131754875, null);
-        }
-        if (i != 2) {
-            return null;
-        }
-        return on6.M0(2131754751, null);
-    }
+    void e(boolean z);
 
-    @Override // x98
-    public final Object e(z2d z2dVar, int i) {
-        FrameLayout frameLayout = ((e84) this.c.e.get(i)).b;
-        z2dVar.addView(frameLayout);
-        return frameLayout;
-    }
+    void f();
 
-    @Override // x98
-    public final boolean f(View view, Object obj) {
-        return view == obj;
-    }
+    void g();
+
+    boolean i(e74 e74Var);
+
+    void j(boolean z);
+
+    boolean o();
+
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(e74 e74Var);
+
+    void x();
 }

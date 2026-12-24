@@ -1,57 +1,45 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class mf2 extends hb2 {
-    @Override // hn1
-    public final void d0(ug7 ug7Var, boolean z) {
-        super.d0(ug7Var, z || (ug7Var != null && ug7Var.D == 21));
+public final class mf2 extends mf0 {
+    Path H;
+    public final /* synthetic */ d1b I;
+    public final /* synthetic */ nf2 J;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mf2(nf2 nf2Var, Context context, d1b d1bVar) {
+        super(context);
+        this.J = nf2Var;
+        this.I = d1bVar;
+        this.H = new Path();
     }
 
-    @Override // hb2, ib2, hn1
-    public ImageReceiver getAvatarImage() {
-        return null;
-    }
-
-    @Override // hb2, ib2, hn1, tv5
-    public float getCheckBoxTranslation() {
-        return 0.0f;
-    }
-
-    @Override // hb2, ib2, hn1
-    public mg7 getCurrentPosition() {
-        return null;
-    }
-
-    @Override // hn1
-    public ed2 getItemType() {
-        return ed2.J;
-    }
-
-    @Override // hb2, ib2, hn1
-    public int getLayoutHeight() {
-        return getMeasuredHeight();
-    }
-
-    @Override // hb2, ib2, hn1, tv5
-    public float getSlidingOffsetX() {
-        return 0.0f;
-    }
-
-    @Override // hb2
-    public final y61 l0() {
-        return new f18(this, getCurrentAccount(), getResourcesProvider());
-    }
-
-    @Override // hb2, ib2, hn1, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ug7 messageObject = getMessageObject();
-        if (messageObject == null || messageObject.D != 21) {
-            return;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        if (this.J.h) {
+            this.H.rewind();
+            RectF rectF = bm.P;
+            ImageReceiver imageReceiver = this.a;
+            rectF.set(imageReceiver.L0, imageReceiver.M0, imageReceiver.v(), this.a.w());
+            this.H.addRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.H);
+            int p = fp2.p(-1, 82);
+            d1b d1bVar = this.I;
+            d1bVar.h(p);
+            ImageReceiver imageReceiver2 = this.a;
+            d1bVar.setBounds((int) imageReceiver2.L0, (int) imageReceiver2.M0, (int) imageReceiver2.v(), (int) this.a.w());
+            d1bVar.draw(canvas);
+            invalidate();
+            canvas.restore();
         }
-        super.d0(messageObject, true);
     }
 }

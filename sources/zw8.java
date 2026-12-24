@@ -1,49 +1,115 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class zw8 extends Drawable {
-    public final w2a a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class zw8 extends FrameLayout {
+    public final int a;
     public int b;
-    public int c = v18.d4;
+    public final m91 c;
+    public final FrameLayout d;
+    public final bjb e;
+    public boolean f;
+    public boolean h;
 
-    public zw8(f6c f6cVar) {
-        int u0 = j6c.u0(j6c.c6, f6cVar);
-        this.b = u0;
-        this.a = j6c.V(u0, 0, 0);
+    public zw8(Activity activity, int i, n83 n83Var) {
+        super(activity);
+        this.b = 1;
+        this.f = false;
+        this.h = false;
+        this.a = i;
+        TLRPC.User f = znc.h(i).f();
+        m91 m91Var = new m91(this, getContext());
+        this.c = m91Var;
+        sg8 sg8Var = new sg8(getContext(), null);
+        vc0 vc0Var = sg8Var.a;
+        vc0Var.getAvatarDrawable().q(f);
+        vc0Var.g(f, vc0Var.getAvatarDrawable());
+        String r = moc.r(f);
+        og0 og0Var = sg8Var.b;
+        og0Var.l(sy3.m(r, og0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
+        sg8Var.b(wi6.M0(2131745587, null), false);
+        m91Var.addView(sg8Var, n6f.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());
+        imageView.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        m91Var.addView(imageView, n6f.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
+        addView(m91Var, n6f.c(-2.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.d = frameLayout;
+        bjb bjbVar = new bjb(getContext(), n83Var);
+        this.e = bjbVar;
+        bjbVar.s0 = true;
+        bjbVar.setTranslationY(bm.M(8.0f));
+        frameLayout.addView(bjbVar, n6f.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(R.drawable.msg_share);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout.addView(imageView2, n6f.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        frameLayout2.setBackground(p0c.Z(bm.M(22.0f), fp2.p(-16777216, xw7.G1)));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 18.0f);
+        textView.setTextColor(1694498815);
+        textView.setText(wi6.M0(2131745845, null));
+        frameLayout2.addView(textView, n6f.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
+        ImageView imageView3 = new ImageView(activity);
+        imageView3.setImageResource(R.drawable.input_attach);
+        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout2.addView(imageView3, n6f.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
+        frameLayout.addView(frameLayout2, n6f.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
+        addView(frameLayout, n6f.c(-1.0f, -1));
+        m91Var.setAlpha(0.0f);
+        frameLayout.setAlpha(0.0f);
+        setImportantForAccessibility(4);
     }
 
-    public abstract void a(int i);
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.c;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        this.a.setBounds(rect);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        if (this.c != i) {
-            this.c = i;
-            a(i);
+    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
+        View view;
+        if (z) {
+            if (this.f == z2) {
+                return;
+            }
+            this.f = z2;
+            view = this.c;
+        } else {
+            if (this.h == z2) {
+                return;
+            }
+            this.h = z2;
+            view = this.d;
+        }
+        view.clearAnimation();
+        view.animate().alpha(z2 ? z ? 0.5f : 0.2f : 0.0f).start();
+        if (frameLayout != null) {
+            frameLayout.clearAnimation();
+            frameLayout.animate().alpha(z2 ? 0.0f : 1.0f).start();
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final void b(CharSequence charSequence) {
+        this.e.b0.b(bn.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

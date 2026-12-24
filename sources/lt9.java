@@ -1,45 +1,62 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class lt9 {
-    private volatile AtomicReferenceArray<Object> array;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class lt9 extends HorizontalScrollView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FrameLayout b;
 
-    public lt9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lt9(FrameLayout frameLayout, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = frameLayout;
     }
 
-    public final int a() {
-        return this.array.length();
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                int mode = View.MeasureSpec.getMode(i);
+                if (mode != 1073741824) {
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+                    int measuredWidth = getMeasuredWidth();
+                    int i3 = ((mt9) this.b).L;
+                    if (mode == Integer.MIN_VALUE) {
+                        i3 = Math.min(i3, View.MeasureSpec.getSize(i));
+                    }
+                    setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
+                    break;
+                } else {
+                    super.onMeasure(i, i2);
+                    break;
+                }
+            default:
+                super.onMeasure(i, i2);
+                break;
+        }
     }
 
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
+    @Override // android.view.View
+    public final void onScrollChanged(int i, int i2, int i3, int i4) {
+        qyb textSelectionHelper;
+        switch (this.a) {
+            case 1:
+                super.onScrollChanged(i, i2, i3, i4);
+                ps9 ps9Var = ((qw9) this.b).F;
+                if (ps9Var != null && (textSelectionHelper = ps9Var.a.getTextSelectionHelper()) != null && textSelectionHelper.w()) {
+                    textSelectionHelper.v();
+                }
+                invalidate();
+                break;
+            default:
+                super.onScrollChanged(i, i2, i3, i4);
+                break;
         }
-        return null;
-    }
-
-    public final void c(int i, n13 n13Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, n13Var);
-            return;
-        }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, n13Var);
-        this.array = atomicReferenceArray2;
     }
 }

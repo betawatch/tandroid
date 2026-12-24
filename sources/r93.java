@@ -1,63 +1,43 @@
 // default package
 
-import java.io.Serializable;
+import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class r93 implements Comparable, Serializable {
-    public final Comparable a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r93 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ DataSettingsActivity b;
 
-    public r93(Comparable comparable) {
-        this.a = comparable;
+    public /* synthetic */ r93(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
     }
 
-    @Override // java.lang.Comparable
-    /* renamed from: a, reason: merged with bridge method [inline-methods] */
-    public int compareTo(r93 r93Var) {
-        if (r93Var == p93.d) {
-            return 1;
-        }
-        if (r93Var == p93.c) {
-            return -1;
-        }
-        Comparable comparable = r93Var.a;
-        int i = mi9.c;
-        int compareTo = this.a.compareTo(comparable);
-        return compareTo != 0 ? compareTo : Boolean.compare(this instanceof q93, r93Var instanceof q93);
-    }
-
-    public void b(StringBuilder sb) {
-        sb.append('(');
-        sb.append(this.a);
-    }
-
-    public void c(StringBuilder sb) {
-        sb.append(this.a);
-        sb.append(']');
-    }
-
-    public Comparable d() {
-        return this.a;
-    }
-
-    public boolean e(Comparable comparable) {
-        int i = mi9.c;
-        return this.a.compareTo(comparable) < 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof r93) {
-            try {
-                if (compareTo((r93) obj) == 0) {
-                    return true;
+    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().H(true);
+                break;
+            case 1:
+                dataSettingsActivity.X = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.t0(r9 == true ? 1 : 0);
+                    break;
                 }
-            } catch (ClassCastException unused) {
-            }
+                break;
+            default:
+                i81.k0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                r93 r93Var = new r93(dataSettingsActivity2, b2);
+                bm.h3(r93Var, 100L);
+                i81.d0(new ohc((Object) dataSettingsActivity2, (Object) r93Var, System.currentTimeMillis(), (byte) 1));
+                break;
         }
-        return false;
-    }
-
-    public int hashCode() {
-        return ~this.a.hashCode();
     }
 }

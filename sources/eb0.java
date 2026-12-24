@@ -1,24 +1,22 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class eb0 extends s33 {
-    public final List a;
+public final class eb0 extends ya4 {
+    public final db0 a;
 
-    public eb0(List list) {
-        this.a = list;
+    public eb0(db0 db0Var) {
+        this.a = db0Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof s33)) {
+        if (!(obj instanceof ya4)) {
             return false;
         }
-        return this.a.equals(((eb0) ((s33) obj)).a);
+        return this.a.equals(((eb0) ((ya4) obj)).a);
     }
 
     public final int hashCode() {
@@ -26,6 +24,6 @@ public final class eb0 extends s33 {
     }
 
     public final String toString() {
-        return "RolloutsState{rolloutAssignments=" + this.a + "}";
+        return "ExternalPrivacyContext{prequest=" + this.a + "}";
     }
 }

@@ -1,56 +1,14 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class gq5 {
-    public final int c;
-    public xac e;
-    public boolean f;
-    public int g;
-    public int h;
-    public TLRPC.Peer i;
-    public String k;
-    public int l;
-    public int m;
-    public boolean n;
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public int d = -1;
-    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int a;
+    public int b;
+    public byte c;
+    public boolean d;
 
-    public gq5(int i) {
-        this.c = i;
-    }
-
-    public final void a() {
-        if (this.d >= 0) {
-            ConnectionsManager.getInstance(this.c).cancelRequest(this.d, true);
-            this.d = -1;
-        }
-        xac xacVar = this.e;
-        if (xacVar != null) {
-            xacVar.run();
-            this.e = null;
-        }
-        this.a.clear();
-        this.b.clear();
-        this.g = 0;
-        this.h = 0;
-        this.i = null;
-        this.j = 2147483637;
-        this.k = null;
-        this.l = 0;
-        this.m = 0;
-        this.n = false;
-    }
-
-    public final int b() {
-        int i = this.l >= this.a.size() - 1 ? 0 : 1;
-        return this.l > 0 ? i | 2 : i;
+    public final String toString() {
+        return String.format("%s[version=%s, totalTagSize=%d]", gq5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
     }
 }

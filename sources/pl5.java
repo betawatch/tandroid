@@ -1,11 +1,10 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class pl5 extends AnimatorListenerAdapter {
+public final class pl5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ rl5 b;
 
@@ -14,38 +13,30 @@ public final class pl5 extends AnimatorListenerAdapter {
         this.b = rl5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        hw1 hw1Var;
+        cv cvVar;
         byte b = this.a;
         rl5 rl5Var = this.b;
         switch (b) {
             case 0:
-                rl5Var.I = false;
-                rl5Var.invalidate();
-                break;
-            case 1:
-                ql5 ql5Var = rl5Var.e0;
-                float f = rl5Var.c0 ? 0.0f : 1.0f;
-                rl5Var.d0 = f;
-                ql5Var.setAlpha(f);
-                ql5Var.setVisibility(rl5Var.c0 ? 8 : 0);
-                rl5Var.a.invalidate();
-                break;
-            case 2:
-                super.onAnimationEnd(animator);
-                rl5Var.K0 = null;
-                nl5 nl5Var = rl5Var.a;
-                nl5Var.setRotationY(0.0f);
-                if (!rl5Var.L0) {
-                    nl5Var.d.a();
-                    break;
-                }
-                break;
-            case 3:
-                rl5Var.I = false;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rl5Var.x = floatValue;
+                rl5Var.e.setTranslationY(floatValue * bm.M(48.0f));
+                rl5Var.e.setPadding(0, 0, 0, (int) (rl5Var.x * bm.M(48.0f)));
                 break;
             default:
-                rl5Var.I = false;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rl5Var.F = floatValue2;
+                rl5Var.n.setScaleX(bm.V1(0.95f, 1.0f, floatValue2));
+                rl5Var.n.setScaleY(bm.V1(0.95f, 1.0f, rl5Var.F));
+                ls1 ls1Var = rl5Var.f;
+                if (ls1Var != null && (hw1Var = ls1Var.a) != null && (cvVar = hw1Var.b4) != null) {
+                    cvVar.setScaleX(bm.V1(1.0f, 0.95f, rl5Var.F));
+                    rl5Var.f.a.b4.setScaleY(bm.V1(1.0f, 0.95f, rl5Var.F));
+                }
+                rl5Var.h.setAlpha(rl5Var.F);
                 break;
         }
     }

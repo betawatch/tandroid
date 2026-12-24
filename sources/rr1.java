@@ -1,23 +1,92 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class rr1 extends h44 {
-    public final /* synthetic */ zw1 P1;
+public final class rr1 implements View.OnTouchListener {
+    public View a;
+    public o8 b;
+    public final Rect c = new Rect();
+    public boolean d;
+    public boolean e;
+    public final oz4 f;
+    public final int[] h;
+    public View n;
+    public float r;
+    public float s;
+    public final /* synthetic */ ImageView w;
+    public final /* synthetic */ zv1 x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rr1(zw1 zw1Var, e eVar, Activity activity, f6c f6cVar, ArrayList arrayList) {
-        super(eVar, activity, f6cVar, arrayList);
-        this.P1 = zw1Var;
+    public rr1(zv1 zv1Var, ImageView imageView) {
+        this.x = zv1Var;
+        this.w = imageView;
+        oz4 oz4Var = new oz4((Context) null, new pr4((Object) this, (byte) 13));
+        this.f = oz4Var;
+        this.h = new int[2];
+        oz4Var.v = true;
     }
 
-    @Override // h44, jz0, android.app.Dialog, android.content.DialogInterface, uh0
-    public final void dismiss() {
-        super.dismiss();
-        this.P1.E6(false, true, 0.0f);
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        View view2;
+        this.a = view;
+        if (motionEvent.getAction() == 0) {
+            this.r = motionEvent.getX();
+            this.s = motionEvent.getY();
+            this.e = false;
+        }
+        this.f.a(motionEvent);
+        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
+            View view3 = this.a;
+            int[] iArr = this.h;
+            view3.getLocationOnScreen(iArr);
+            float x = motionEvent.getX() + iArr[0];
+            float y = motionEvent.getY() + iArr[1];
+            this.b.getContentView().getLocationOnScreen(iArr);
+            float f = x - iArr[0];
+            float f2 = y - iArr[1];
+            this.n = null;
+            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
+            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
+                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
+                Rect rect = this.c;
+                childAt.getHitRect(rect);
+                childAt.getTag();
+                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
+                    if (rect.contains((int) f, (int) f2)) {
+                        childAt.setPressed(true);
+                        childAt.setSelected(true);
+                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
+                        this.n = childAt;
+                    } else {
+                        childAt.setPressed(false);
+                        childAt.setSelected(false);
+                    }
+                }
+            }
+        }
+        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > bm.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > bm.e * 2.0f) {
+            this.e = true;
+            this.a.setPressed(false);
+            this.a.setSelected(false);
+        }
+        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
+            View view4 = this.n;
+            if (view4 != null) {
+                view4.callOnClick();
+                this.d = true;
+                return true;
+            }
+            if (this.b == null && (view2 = this.a) != null) {
+                view2.callOnClick();
+            }
+        }
+        return true;
     }
 }

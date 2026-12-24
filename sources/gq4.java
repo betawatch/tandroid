@@ -1,311 +1,649 @@
 // default package
 
+import android.R;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
-import android.text.TextUtils;
-import android.util.JsonReader;
-import android.util.Log;
-import com.google.android.gms.tasks.Tasks;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.nio.charset.Charset;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.concurrent.ExecutionException;
-import java.util.regex.Pattern;
-import java.util.zip.GZIPOutputStream;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.graphics.Point;
+import android.graphics.PorterDuff;
+import android.graphics.Rect;
+import android.graphics.Region;
+import android.graphics.drawable.AnimatedVectorDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.util.Property;
+import android.util.Size;
+import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AnimationSet;
+import android.view.animation.AnimationUtils;
+import android.view.animation.Interpolator;
+import android.widget.AdapterView;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
 public final class gq4 {
-    public static final Pattern d = Pattern.compile("[0-9]+s");
-    public static final Charset e = Charset.forName("UTF-8");
+    public final Rect A = new Rect();
+    public final Point B = new Point();
+    public final int[] C = new int[2];
+    public final Region D = new Region();
+    public final int E;
+    public boolean F;
+    public boolean G;
+    public final Size H;
+    public Size I;
+    public Size J;
+    public MenuItem.OnMenuItemClickListener K;
+    public final h6 L;
+    public boolean M;
+    public boolean N;
+    public int O;
+    public int P;
+    public final /* synthetic */ iq4 Q;
     public final Context a;
-    public final vc9 b;
-    public final xf1 c;
+    public final View b;
+    public final PopupWindow c;
+    public final int d;
+    public final int e;
+    public final RelativeLayout f;
+    public final d1c g;
+    public final eq4 h;
+    public final FrameLayout i;
+    public final View j;
+    public final bq4 k;
+    public final TextView l;
+    public final Drawable m;
+    public final Drawable n;
+    public final AnimatedVectorDrawable o;
+    public final AnimatedVectorDrawable p;
+    public final fq4 q;
+    public final dq4 r;
+    public final Interpolator s;
+    public final Interpolator t;
+    public final Interpolator u;
+    public final AnimatorSet v;
+    public final AnimatorSet w;
+    public final AnimatorSet x;
+    public final AnimationSet y;
+    public final AnimationSet z;
 
-    public gq4(Context context, vc9 vc9Var) {
+    public gq4(iq4 iq4Var, Context context, View view) {
+        byte b;
+        float f;
+        int i;
+        int i2;
+        int u0;
+        this.Q = iq4Var;
+        new gx3(this, (byte) 7);
+        this.F = true;
+        this.L = new h6(this, (byte) 6);
+        this.P = -4;
+        this.b = view;
         this.a = context;
-        this.b = vc9Var;
-        xf1 xf1Var = new xf1();
-        bt7 bt7Var = bt7.H;
-        if (bt7Var == null) {
-            Pattern pattern = cwc.b;
-            bt7Var = new bt7();
-            bt7.H = bt7Var;
+        k0c k0cVar = iq4Var.n;
+        int i3 = iq4Var.i;
+        RelativeLayout relativeLayout = new RelativeLayout(context);
+        ViewGroup.MarginLayoutParams marginLayoutParams = new ViewGroup.MarginLayoutParams(-2, -2);
+        int M = bm.M(20.0f);
+        marginLayoutParams.rightMargin = M;
+        marginLayoutParams.topMargin = M;
+        marginLayoutParams.leftMargin = M;
+        marginLayoutParams.bottomMargin = M;
+        relativeLayout.setLayoutParams(marginLayoutParams);
+        relativeLayout.setElevation(bm.M(1.0f));
+        relativeLayout.setFocusable(true);
+        relativeLayout.setFocusableInTouchMode(true);
+        sm0 sm0Var = iq4Var.o;
+        byte b2 = 19;
+        if (sm0Var != null) {
+            qm0 c = sm0Var.c(relativeLayout, null, true);
+            vm0 vm0Var = new vm0(k0cVar);
+            f = 1.0f;
+            vm0Var.e = new sz(b2);
+            vm0Var.f(687865855, 687865855);
+            vm0Var.e(352321535, 352321535);
+            float O = bm.O(0.6666667f);
+            b = 6;
+            float O2 = bm.O(0.6666667f);
+            vm0Var.f = O;
+            vm0Var.h = O2;
+            c.q(vm0Var);
+            c.s(bm.M(12.0f));
+            relativeLayout.setBackground(c);
+        } else {
+            b = 6;
+            f = 1.0f;
+            GradientDrawable gradientDrawable = new GradientDrawable();
+            gradientDrawable.setShape(0);
+            float M2 = bm.M(12.0f);
+            gradientDrawable.setCornerRadii(new float[]{M2, M2, M2, M2, M2, M2, M2, M2});
+            if (i3 == 0) {
+                i = p0c.b5;
+            } else {
+                if (i3 == 2) {
+                    gradientDrawable.setColor(-115203550);
+                } else if (i3 == 1) {
+                    i = p0c.X5;
+                }
+                i = -1;
+            }
+            if (i >= 0) {
+                gradientDrawable.setColor(-1);
+            }
+            relativeLayout.setBackground(gradientDrawable);
+            if (i >= 0) {
+                r1c.x(relativeLayout, gradientDrawable, i, k0cVar, PorterDuff.Mode.SRC_IN);
+            }
         }
-        cwc cwcVar = cwc.c;
-        if (cwcVar == null) {
-            cwcVar = new cwc(bt7Var);
-            cwc.c = cwcVar;
+        relativeLayout.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
+        relativeLayout.setClipToOutline(true);
+        this.f = relativeLayout;
+        h7 h7Var = new h7(relativeLayout.getContext());
+        PopupWindow popupWindow = new PopupWindow(h7Var);
+        popupWindow.setClippingEnabled(false);
+        popupWindow.setAnimationStyle(0);
+        popupWindow.setBackgroundDrawable(new ColorDrawable(0));
+        popupWindow.setSplitTouchEnabled(true);
+        relativeLayout.setLayoutParams(new ViewGroup.LayoutParams(-2, -2));
+        h7Var.addView(relativeLayout);
+        this.c = popupWindow;
+        this.d = bm.M(16.0f);
+        this.e = bm.M(8.0f);
+        this.E = bm.M(48.0f);
+        int M3 = bm.M(8.0f);
+        this.r = new dq4();
+        this.s = AnimationUtils.loadInterpolator(context, R.interpolator.fast_out_slow_in);
+        this.t = AnimationUtils.loadInterpolator(context, R.interpolator.linear_out_slow_in);
+        this.u = AnimationUtils.loadInterpolator(context, R.interpolator.fast_out_linear_in);
+        Drawable mutate = context.getDrawable(org.telegram.messenger.beta.R.drawable.ft_avd_tooverflow).mutate();
+        this.m = mutate;
+        mutate.setAutoMirrored(true);
+        Drawable mutate2 = context.getDrawable(org.telegram.messenger.beta.R.drawable.ft_avd_toarrow).mutate();
+        this.n = mutate2;
+        mutate2.setAutoMirrored(true);
+        AnimatedVectorDrawable animatedVectorDrawable = (AnimatedVectorDrawable) context.getDrawable(org.telegram.messenger.beta.R.drawable.ft_avd_toarrow_animation).mutate();
+        this.o = animatedVectorDrawable;
+        animatedVectorDrawable.setAutoMirrored(true);
+        AnimatedVectorDrawable animatedVectorDrawable2 = (AnimatedVectorDrawable) context.getDrawable(org.telegram.messenger.beta.R.drawable.ft_avd_tooverflow_animation).mutate();
+        this.p = animatedVectorDrawable2;
+        animatedVectorDrawable2.setAutoMirrored(true);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.i = frameLayout;
+        bq4 bq4Var = new bq4(this, context);
+        this.k = bq4Var;
+        bq4Var.setLayoutParams(new ViewGroup.LayoutParams(bm.M(56.0f), bm.M(48.0f)));
+        bq4Var.setPaddingRelative(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), bm.M(12.0f));
+        bq4Var.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        bq4Var.setImageDrawable(mutate2);
+        TextView textView = new TextView(context);
+        this.l = textView;
+        ho4.u(16.0f, 2131753742, 1, textView, null);
+        textView.setAlpha(0.0f);
+        View view2 = new View(context);
+        this.j = view2;
+        if (i3 == 0) {
+            int i4 = p0c.d5;
+            int u02 = p0c.u0(i4, k0cVar);
+            int i5 = p0c.c6;
+            i2 = M3;
+            tx9 d0 = p0c.d0(p0c.u0(i5, k0cVar), 1, -1);
+            n1c M4 = r1c.M(i5);
+            bq4Var.setBackground(d0);
+            r1c.j(bq4Var, d0, null, M4, k0cVar);
+            tx9 d02 = p0c.d0(p0c.u0(i5, k0cVar), 2, -1);
+            n1c M5 = r1c.M(i5);
+            frameLayout.setBackground(d02);
+            r1c.j(frameLayout, d02, null, M5, k0cVar);
+            r1c.i(view2, r1c.K(0.4f, i4), k0cVar);
+            u0 = u02;
+        } else {
+            i2 = M3;
+            if (i3 == 2) {
+                bq4Var.setBackground(p0c.d0(553648127, 1, -1));
+                frameLayout.setBackground(p0c.d0(553648127, 2, -1));
+                view2.setBackgroundColor(553648127);
+                u0 = -328966;
+            } else {
+                u0 = p0c.u0(p0c.A6, k0cVar);
+                int i6 = p0c.c6;
+                tx9 d03 = p0c.d0(p0c.u0(i6, k0cVar), 1, -1);
+                n1c M6 = r1c.M(i6);
+                bq4Var.setBackground(d03);
+                r1c.j(bq4Var, d03, null, M6, k0cVar);
+                tx9 d04 = p0c.d0(p0c.u0(i6, k0cVar), 2, -1);
+                n1c M7 = r1c.M(i6);
+                frameLayout.setBackground(d04);
+                r1c.j(frameLayout, d04, null, M7, k0cVar);
+                r1c.h(p0c.X6, k0cVar, view2);
+            }
         }
-        xf1Var.c = cwcVar;
-        this.c = xf1Var;
-    }
-
-    public static URL a(String str) {
-        try {
-            return new URL("https://firebaseinstallations.googleapis.com/v1/".concat(str));
-        } catch (MalformedURLException e2) {
-            throw new kq4(e2.getMessage());
+        mutate2.setTint(u0);
+        mutate.setTint(u0);
+        animatedVectorDrawable.setTint(u0);
+        animatedVectorDrawable2.setTint(u0);
+        textView.setTextColor(u0);
+        if (i3 != 2) {
+            int i7 = i3 == 0 ? p0c.d5 : p0c.A6;
+            r1c.X(textView, i7, k0cVar);
+            PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+            r1c.x(bq4Var, mutate2, i7, k0cVar, mode);
+            r1c.x(bq4Var, mutate, i7, k0cVar, mode);
+            r1c.x(bq4Var, animatedVectorDrawable, i7, k0cVar, mode);
+            r1c.x(bq4Var, animatedVectorDrawable2, i7, k0cVar, mode);
         }
-    }
-
-    public static void b(HttpURLConnection httpURLConnection, String str, String str2, String str3) {
-        InputStream errorStream = httpURLConnection.getErrorStream();
-        String str4 = null;
-        if (errorStream != null) {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(errorStream, e));
-            try {
-                StringBuilder sb = new StringBuilder();
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
+        bq4Var.setOnClickListener(new wp4(this, (byte) 2));
+        frameLayout.addView(bq4Var, n6f.e(-2, -2, 19));
+        frameLayout.addView(textView, n6f.d(-1, -2.0f, 19, 56.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(view2, n6f.a(-1.0f, f / bm.p, 55));
+        bq4Var.measure(0, 0);
+        this.H = new Size(bq4Var.getMeasuredWidth(), bq4Var.getMeasuredHeight());
+        this.g = new d1c(b, context, this);
+        this.q = new fq4(this, context, i2);
+        final eq4 eq4Var = new eq4(this);
+        eq4Var.setLayoutParams(new ViewGroup.LayoutParams(-1, -1));
+        eq4Var.setDivider(null);
+        eq4Var.setDividerHeight(0);
+        aq4 aq4Var = new aq4(this, context);
+        eq4Var.setPadding(0, bm.M(4.0f), 0, bm.M(2.0f));
+        eq4Var.setClipToPadding(false);
+        eq4Var.setAdapter((ListAdapter) aq4Var);
+        eq4Var.setOnItemClickListener(new AdapterView.OnItemClickListener() { // from class: xp4
+            @Override // android.widget.AdapterView.OnItemClickListener
+            public final void onItemClick(AdapterView adapterView, View view3, int i8, long j) {
+                MenuItem menuItem = (MenuItem) eq4Var.getAdapter().getItem(i8);
+                gq4 gq4Var = gq4.this;
+                iq4 iq4Var2 = gq4Var.Q;
+                if (iq4Var2.j == null || !iq4.r.contains(Integer.valueOf(menuItem.getItemId()))) {
+                    MenuItem.OnMenuItemClickListener onMenuItemClickListener = gq4Var.K;
+                    if (onMenuItemClickListener != null) {
+                        onMenuItemClickListener.onMenuItemClick(menuItem);
+                        return;
                     }
-                    sb.append(readLine);
-                    sb.append('\n');
+                    return;
                 }
-                str4 = String.format("Error when communicating with the Firebase Installations server API. HTTP response: [%d %s: %s]", Integer.valueOf(httpURLConnection.getResponseCode()), httpURLConnection.getResponseMessage(), sb);
-            } catch (IOException unused) {
-            } catch (Throwable th) {
-                try {
-                    bufferedReader.close();
-                } catch (IOException unused2) {
-                }
-                throw th;
+                int i9 = -gq4Var.P;
+                gq4Var.P = i9;
+                bm.E3(i9, view3, null);
+                cy0.E.a();
+                iq4Var2.j.run();
             }
-            try {
-                bufferedReader.close();
-            } catch (IOException unused3) {
-            }
+        });
+        this.h = eq4Var;
+        byte b3 = 1;
+        he heVar = new he(this, b3);
+        AnimationSet animationSet = new AnimationSet(true);
+        this.y = animationSet;
+        animationSet.setAnimationListener(heVar);
+        AnimationSet animationSet2 = new AnimationSet(true);
+        this.z = animationSet2;
+        animationSet2.setAnimationListener(heVar);
+        AnimatorSet animatorSet = new AnimatorSet();
+        animatorSet.playTogether(ObjectAnimator.ofFloat(relativeLayout, (Property<RelativeLayout, Float>) View.ALPHA, 0.0f, 1.0f).setDuration(150L));
+        this.v = animatorSet;
+        this.w = iq4.a(relativeLayout, xw7.f2, new cq4(this, (byte) 0));
+        this.x = iq4.a(relativeLayout, 0, new cq4(this, b3));
+    }
+
+    public static void l(View view, int i, int i2) {
+        view.setMinimumWidth(i);
+        view.setMinimumHeight(i2);
+        ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
+        if (layoutParams == null) {
+            layoutParams = new ViewGroup.LayoutParams(0, 0);
         }
-        if (TextUtils.isEmpty(str4)) {
+        layoutParams.width = i;
+        layoutParams.height = i2;
+        view.setLayoutParams(layoutParams);
+    }
+
+    public static void m(View view, Size size) {
+        l(view, size.getWidth(), size.getHeight());
+    }
+
+    public final int a(int i) {
+        int max = Math.max(2, i);
+        eq4 eq4Var = this.h;
+        int min = Math.min(4, Math.min(max, eq4Var.getCount()));
+        int count = eq4Var.getCount();
+        int i2 = this.E;
+        return this.H.getHeight() + (min * i2) + (min < count ? (int) (i2 * 0.5f) : 0);
+    }
+
+    public final void b() {
+        this.f.clearAnimation();
+        this.g.animate().cancel();
+        this.h.animate().cancel();
+        this.o.stop();
+        this.p.stop();
+    }
+
+    public final int c() {
+        int i = this.O;
+        return i < 150 ? xw7.d3 : i > 300 ? xw7.W4 : xw7.Y3;
+    }
+
+    public final boolean d() {
+        AnimationSet animationSet = this.y;
+        boolean z = animationSet.hasStarted() && !animationSet.hasEnded();
+        AnimationSet animationSet2 = this.z;
+        return z || (animationSet2.hasStarted() && !animationSet2.hasEnded());
+    }
+
+    public final boolean e() {
+        return (this.F || this.G) ? false : true;
+    }
+
+    public final void f() {
+        boolean z = this.N;
+        Interpolator interpolator = this.t;
+        eq4 eq4Var = this.h;
+        d1c d1cVar = this.g;
+        dq4 dq4Var = this.r;
+        Interpolator interpolator2 = this.s;
+        FrameLayout frameLayout = this.i;
+        RelativeLayout relativeLayout = this.f;
+        bq4 bq4Var = this.k;
+        if (z) {
+            AnimatedVectorDrawable animatedVectorDrawable = this.p;
+            bq4Var.setImageDrawable(animatedVectorDrawable);
+            animatedVectorDrawable.start();
+            int width = this.J.getWidth();
+            int width2 = relativeLayout.getWidth();
+            float x = relativeLayout.getX();
+            yp4 yp4Var = new yp4(this, width, width2, x, relativeLayout.getWidth() + x, (byte) 3);
+            byte b = 0;
+            yp4 yp4Var2 = new yp4(this, this.J.getHeight(), relativeLayout.getHeight(), relativeLayout.getY() + relativeLayout.getHeight(), b);
+            float x2 = frameLayout.getX();
+            zp4 zp4Var = new zp4(this, x2, (width2 + x2) - bq4Var.getWidth(), width2, b);
+            yp4Var.setInterpolator(interpolator2);
+            yp4Var.setDuration(c());
+            yp4Var2.setInterpolator(dq4Var);
+            yp4Var2.setDuration(c());
+            zp4Var.setInterpolator(interpolator2);
+            zp4Var.setDuration(c());
+            AnimationSet animationSet = this.z;
+            animationSet.getAnimations().clear();
+            animationSet.addAnimation(yp4Var);
+            animationSet.addAnimation(yp4Var2);
+            animationSet.addAnimation(zp4Var);
+            relativeLayout.startAnimation(animationSet);
+            this.N = false;
+            n();
+            d1cVar.animate().alpha(1.0f).withLayer().setInterpolator(this.u).setDuration(100L).start();
+            eq4Var.animate().alpha(0.0f).withLayer().setInterpolator(interpolator).setDuration(150L).start();
             return;
         }
-        Log.w("Firebase-Installations", str4);
-        Log.w("Firebase-Installations", y40.j("Firebase options used while communicating with Firebase server APIs: ", str2, ", ", str3, TextUtils.isEmpty(str) ? "" : y40.i(", ", str)));
+        AnimatedVectorDrawable animatedVectorDrawable2 = this.o;
+        bq4Var.setImageDrawable(animatedVectorDrawable2);
+        animatedVectorDrawable2.start();
+        int width3 = this.I.getWidth();
+        int height = this.I.getHeight();
+        int width4 = relativeLayout.getWidth();
+        int height2 = relativeLayout.getHeight();
+        float y = relativeLayout.getY();
+        float x3 = relativeLayout.getX();
+        yp4 yp4Var3 = new yp4(this, width3, width4, x3, x3 + relativeLayout.getWidth(), (byte) 1);
+        yp4 yp4Var4 = new yp4(this, height, height2, y, (byte) 2);
+        float x4 = frameLayout.getX();
+        zp4 zp4Var2 = new zp4(this, x4, bq4Var.getWidth() + (x4 - width3), width4, (byte) 1);
+        yp4Var3.setInterpolator(dq4Var);
+        yp4Var3.setDuration(c());
+        yp4Var4.setInterpolator(interpolator2);
+        yp4Var4.setDuration(c());
+        zp4Var2.setInterpolator(interpolator2);
+        zp4Var2.setDuration(c());
+        AnimationSet animationSet2 = this.y;
+        animationSet2.getAnimations().clear();
+        animationSet2.addAnimation(yp4Var3);
+        animationSet2.addAnimation(yp4Var4);
+        animationSet2.addAnimation(zp4Var2);
+        relativeLayout.startAnimation(animationSet2);
+        this.N = true;
+        n();
+        d1cVar.animate().alpha(0.0f).withLayer().setInterpolator(interpolator).setDuration(250L).start();
+        RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) frameLayout.getLayoutParams();
+        layoutParams.width = eq4Var.getWidth();
+        frameLayout.setLayoutParams(layoutParams);
+        eq4Var.setAlpha(1.0f);
     }
 
-    public static long d(String str) {
-        mif.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
-        if (str == null || str.length() == 0) {
-            return 0L;
+    public final void g() {
+        if (this.M) {
+            RelativeLayout relativeLayout = this.f;
+            this.g.setY(relativeLayout.getHeight() - this.J.getHeight());
+            int height = relativeLayout.getHeight();
+            this.i.setY(height - r2.getHeight());
+            this.h.setY(relativeLayout.getHeight() - this.I.getHeight());
         }
-        return Long.parseLong(str.substring(0, str.length() - 1));
     }
 
-    public static sb0 e(HttpURLConnection httpURLConnection) {
-        InputStream inputStream = httpURLConnection.getInputStream();
-        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
-        byte b = (byte) (0 | 1);
-        jsonReader.beginObject();
-        long j = 0;
-        String str = null;
-        String str2 = null;
-        String str3 = null;
-        String str4 = null;
-        mc0 mc0Var = null;
-        while (jsonReader.hasNext()) {
-            String nextName = jsonReader.nextName();
-            if (nextName.equals("name")) {
-                str2 = jsonReader.nextString();
-            } else if (nextName.equals("fid")) {
-                str3 = jsonReader.nextString();
-            } else if (nextName.equals("refreshToken")) {
-                str4 = jsonReader.nextString();
-            } else if (nextName.equals("authToken")) {
-                jsonReader.beginObject();
-                while (jsonReader.hasNext()) {
-                    String nextName2 = jsonReader.nextName();
-                    if (nextName2.equals("token")) {
-                        str = jsonReader.nextString();
-                    } else if (nextName2.equals("expiresIn")) {
-                        j = d(jsonReader.nextString());
-                        b = (byte) (b | 1);
-                    } else {
-                        jsonReader.skipValue();
-                    }
-                }
-                if (b != 1) {
-                    wzb.b("Missing required properties: tokenExpirationTimestamp");
-                    return null;
-                }
-                mc0Var = new mc0(str, j, 0);
-                jsonReader.endObject();
+    public final void h() {
+        RelativeLayout relativeLayout = this.f;
+        relativeLayout.removeAllViews();
+        if (this.I != null) {
+            relativeLayout.addView(this.h);
+        }
+        relativeLayout.addView(this.g);
+        if (this.I != null) {
+            relativeLayout.addView(this.i);
+        }
+        k();
+        j();
+    }
+
+    public final void i(Rect rect) {
+        View view = this.b;
+        Rect rect2 = this.A;
+        view.getWindowVisibleDisplayFrame(rect2);
+        int centerX = rect.centerX();
+        PopupWindow popupWindow = this.c;
+        int min = Math.min(centerX - (popupWindow.getWidth() / 2), rect2.right - popupWindow.getWidth());
+        int i = rect.top;
+        int i2 = rect2.top;
+        int i3 = i - i2;
+        int i4 = rect2.bottom;
+        int i5 = rect.bottom;
+        int i6 = i4 - i5;
+        int i7 = this.e;
+        int i8 = i7 << 1;
+        int i9 = this.E;
+        int i10 = i9 + i8;
+        if (this.I != null) {
+            int a = a(2) + i8;
+            int i11 = (rect2.bottom - rect.top) + i10;
+            int i12 = (rect.bottom - rect2.top) + i10;
+            if (i3 >= a) {
+                o(i3 - i8);
+                i5 = rect.top - popupWindow.getHeight();
+                this.M = true;
+            } else if (i3 >= i10 && i11 >= a) {
+                o(i11 - i8);
+                i5 = rect.top - i10;
+                this.M = false;
+            } else if (i6 >= a) {
+                o(i6 - i8);
+                i5 = rect.bottom;
+                this.M = false;
+            } else if (i6 < i10 || rect2.height() < a) {
+                o(rect2.height() - i8);
+                i5 = rect2.top;
+                this.M = false;
             } else {
-                jsonReader.skipValue();
+                o(i12 - i8);
+                i5 = (rect.bottom + i10) - popupWindow.getHeight();
+                this.M = true;
             }
+        } else if (i3 >= i10) {
+            i5 = i - i10;
+        } else if (i6 < i10) {
+            i5 = i6 >= i9 ? i5 - i7 : Math.max(i2, i - i10);
         }
-        jsonReader.endObject();
-        jsonReader.close();
-        inputStream.close();
-        return new sb0(str2, str3, str4, mc0Var, 1);
+        View rootView = view.getRootView();
+        int[] iArr = this.C;
+        rootView.getLocationOnScreen(iArr);
+        int i13 = iArr[0];
+        int i14 = iArr[1];
+        view.getRootView().getLocationInWindow(iArr);
+        this.B.set(Math.max(0, min - (i13 - iArr[0])), Math.max(0, i5 - (i14 - iArr[1])));
     }
 
-    public static mc0 f(HttpURLConnection httpURLConnection) {
-        InputStream inputStream = httpURLConnection.getInputStream();
-        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
-        byte b = (byte) (0 | 1);
-        jsonReader.beginObject();
-        long j = 0;
-        String str = null;
-        while (jsonReader.hasNext()) {
-            String nextName = jsonReader.nextName();
-            if (nextName.equals("token")) {
-                str = jsonReader.nextString();
-            } else if (nextName.equals("expiresIn")) {
-                j = d(jsonReader.nextString());
-                b = (byte) (b | 1);
-            } else {
-                jsonReader.skipValue();
+    public final void j() {
+        int width;
+        int height;
+        if (this.N) {
+            width = this.I.getWidth();
+            height = this.I.getHeight();
+        } else {
+            width = this.J.getWidth();
+            height = this.J.getHeight();
+        }
+        RelativeLayout relativeLayout = this.f;
+        this.D.set((int) relativeLayout.getX(), (int) relativeLayout.getY(), ((int) relativeLayout.getX()) + width, ((int) relativeLayout.getY()) + height);
+    }
+
+    public final void k() {
+        FrameLayout frameLayout = this.i;
+        frameLayout.setEnabled(true);
+        eq4 eq4Var = this.h;
+        eq4Var.awakenScrollBars();
+        boolean z = this.N;
+        PopupWindow popupWindow = this.c;
+        bq4 bq4Var = this.k;
+        int i = this.d;
+        Size size = this.H;
+        int i2 = this.e;
+        RelativeLayout relativeLayout = this.f;
+        d1c d1cVar = this.g;
+        if (z) {
+            m(relativeLayout, this.I);
+            d1cVar.setAlpha(0.0f);
+            d1cVar.setVisibility(4);
+            eq4Var.setAlpha(1.0f);
+            eq4Var.setVisibility(0);
+            bq4Var.setImageDrawable(this.m);
+            frameLayout.setContentDescription(wi6.M0(2131754834, null));
+            relativeLayout.setX((popupWindow.getWidth() - r3.getWidth()) - i);
+            d1cVar.setX(-relativeLayout.getX());
+            frameLayout.setX(0.0f);
+            eq4Var.setX(0.0f);
+            if (this.M) {
+                relativeLayout.setY(i2);
+                d1cVar.setY(r3.getHeight() - relativeLayout.getHeight());
+                frameLayout.setY(r3.getHeight() - size.getHeight());
+                eq4Var.setY(0.0f);
+                return;
             }
-        }
-        jsonReader.endObject();
-        jsonReader.close();
-        inputStream.close();
-        if (b == 1) {
-            return new mc0(str, j, 1);
-        }
-        wzb.b("Missing required properties: tokenExpirationTimestamp");
-        return null;
-    }
-
-    public static void g(HttpURLConnection httpURLConnection, String str, String str2) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("fid", str);
-            jSONObject.put("appId", str2);
-            jSONObject.put("authVersion", "FIS_v2");
-            jSONObject.put("sdkVersion", "a:19.1.2");
-            i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
-        } catch (JSONException e2) {
-            ffa.o(e2);
-        }
-    }
-
-    public static void h(HttpURLConnection httpURLConnection) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("sdkVersion", "a:19.1.2");
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("installation", jSONObject);
-            i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
-        } catch (JSONException e2) {
-            ffa.o(e2);
-        }
-    }
-
-    public static void i(HttpURLConnection httpURLConnection, byte[] bArr) {
-        OutputStream outputStream = httpURLConnection.getOutputStream();
-        if (outputStream == null) {
-            nn6.o("Cannot send request to FIS servers. No OutputStream available.");
+            relativeLayout.setY(i2);
+            d1cVar.setY(0.0f);
+            frameLayout.setY(0.0f);
+            eq4Var.setY(size.getHeight());
             return;
         }
-        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(outputStream);
-        try {
-            gZIPOutputStream.write(bArr);
-        } finally {
-            try {
-                gZIPOutputStream.close();
-                outputStream.close();
-            } catch (IOException unused) {
+        m(relativeLayout, this.J);
+        d1cVar.setAlpha(1.0f);
+        d1cVar.setVisibility(0);
+        eq4Var.setAlpha(0.0f);
+        eq4Var.setVisibility(4);
+        bq4Var.setImageDrawable(this.n);
+        frameLayout.setContentDescription(wi6.M0(2131754834, null));
+        if (this.I == null) {
+            relativeLayout.setX(i);
+            relativeLayout.setY(i2);
+            d1cVar.setX(0.0f);
+            d1cVar.setY(0.0f);
+            return;
+        }
+        relativeLayout.setX((popupWindow.getWidth() - r3.getWidth()) - i);
+        d1cVar.setX(0.0f);
+        frameLayout.setX(r3.getWidth() - size.getWidth());
+        eq4Var.setX(r3.getWidth() - this.I.getWidth());
+        if (this.M) {
+            relativeLayout.setY((this.I.getHeight() + i2) - r3.getHeight());
+            d1cVar.setY(0.0f);
+            frameLayout.setY(0.0f);
+            eq4Var.setY(r3.getHeight() - this.I.getHeight());
+            return;
+        }
+        relativeLayout.setY(i2);
+        d1cVar.setY(0.0f);
+        frameLayout.setY(0.0f);
+        eq4Var.setY(size.getHeight());
+    }
+
+    public final void n() {
+        boolean z = this.N;
+        bq4 bq4Var = this.k;
+        FrameLayout frameLayout = this.i;
+        if (z) {
+            frameLayout.setClickable(true);
+            frameLayout.setOnClickListener(new wp4(this, (byte) 0));
+            bq4Var.setClickable(false);
+            bq4Var.setOnClickListener(null);
+            return;
+        }
+        frameLayout.setClickable(false);
+        frameLayout.setOnClickListener(null);
+        bq4Var.setClickable(true);
+        bq4Var.setOnClickListener(new wp4(this, (byte) 1));
+    }
+
+    public final void o(int i) {
+        if (this.I != null) {
+            int a = a((i - this.H.getHeight()) / this.E);
+            if (this.I.getHeight() != a) {
+                this.I = new Size(this.I.getWidth(), a);
             }
+            m(this.h, this.I);
+            boolean z = this.N;
+            RelativeLayout relativeLayout = this.f;
+            if (z) {
+                m(relativeLayout, this.I);
+                if (this.M) {
+                    float height = this.I.getHeight() - a;
+                    relativeLayout.setY(relativeLayout.getY() + height);
+                    FrameLayout frameLayout = this.i;
+                    frameLayout.setY(frameLayout.getY() - height);
+                }
+            } else {
+                m(relativeLayout, this.J);
+            }
+            p();
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00a0 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00b9 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final HttpURLConnection c(URL url, String str) {
-        PackageInfo c;
-        Signature[] signatureArr;
-        byte[] bArr;
-        MessageDigest messageDigest;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
-            httpURLConnection.setConnectTimeout(10000);
-            httpURLConnection.setUseCaches(false);
-            httpURLConnection.setReadTimeout(10000);
-            httpURLConnection.addRequestProperty("Content-Type", "application/json");
-            httpURLConnection.addRequestProperty("Accept", "application/json");
-            httpURLConnection.addRequestProperty("Content-Encoding", "gzip");
-            httpURLConnection.addRequestProperty("Cache-Control", "no-cache");
-            Context context = this.a;
-            httpURLConnection.addRequestProperty("X-Android-Package", context.getPackageName());
-            vq5 vq5Var = (vq5) this.b.get();
-            if (vq5Var != null) {
-                try {
-                    httpURLConnection.addRequestProperty("x-firebase-client", (String) Tasks.await(((yf3) vq5Var).b()));
-                } catch (InterruptedException e2) {
-                    Thread.currentThread().interrupt();
-                    Log.w("ContentValues", "Failed to get heartbeats header", e2);
-                } catch (ExecutionException e3) {
-                    Log.w("ContentValues", "Failed to get heartbeats header", e3);
-                }
-            }
-            String str2 = null;
-            try {
-                c = wod.a(context).c(64, context.getPackageName());
-                signatureArr = c.signatures;
-            } catch (PackageManager.NameNotFoundException e4) {
-                Log.e("ContentValues", "No such package: " + context.getPackageName(), e4);
-            }
-            if (signatureArr != null && signatureArr.length == 1) {
-                int i = 0;
-                while (true) {
-                    if (i >= 2) {
-                        messageDigest = null;
-                        break;
-                    }
-                    try {
-                        messageDigest = MessageDigest.getInstance("SHA1");
-                    } catch (NoSuchAlgorithmException unused) {
-                    }
-                    if (messageDigest != null) {
-                        break;
-                    }
-                    i++;
-                }
-                if (messageDigest != null) {
-                    bArr = messageDigest.digest(c.signatures[0].toByteArray());
-                    if (bArr != null) {
-                        Log.e("ContentValues", "Could not get fingerprint hash for package: " + context.getPackageName());
-                    } else {
-                        int length = bArr.length;
-                        StringBuilder sb = new StringBuilder(length << 1);
-                        for (int i2 = 0; i2 < length; i2++) {
-                            char[] cArr = k0e.a;
-                            sb.append(cArr[(bArr[i2] & 240) >>> 4]);
-                            sb.append(cArr[bArr[i2] & 15]);
-                        }
-                        str2 = sb.toString();
-                    }
-                    httpURLConnection.addRequestProperty("X-Android-Cert", str2);
-                    httpURLConnection.addRequestProperty("x-goog-api-key", str);
-                    return httpURLConnection;
-                }
-            }
-            bArr = null;
-            if (bArr != null) {
-            }
-            httpURLConnection.addRequestProperty("X-Android-Cert", str2);
-            httpURLConnection.addRequestProperty("x-goog-api-key", str);
-            return httpURLConnection;
-        } catch (IOException unused2) {
-            throw new kq4("Firebase Installations Service is unavailable. Please try again later.");
+    public final void p() {
+        int i;
+        Size size = this.J;
+        int i2 = 0;
+        if (size != null) {
+            i2 = Math.max(0, size.getWidth());
+            i = Math.max(0, this.J.getHeight());
+        } else {
+            i = 0;
         }
+        Size size2 = this.I;
+        if (size2 != null) {
+            i2 = Math.max(i2, size2.getWidth());
+            i = Math.max(i, this.I.getHeight());
+        }
+        int i3 = i2 + (this.d << 1);
+        PopupWindow popupWindow = this.c;
+        popupWindow.setWidth(i3);
+        popupWindow.setHeight(i + (this.e << 1));
+        Size size3 = this.J;
+        if (size3 == null || this.I == null) {
+            return;
+        }
+        int width = size3.getWidth() - this.I.getWidth();
+        int height = this.I.getHeight() - this.J.getHeight();
+        this.O = (int) (Math.sqrt((height * height) + (width * width)) / this.f.getContext().getResources().getDisplayMetrics().density);
     }
 }

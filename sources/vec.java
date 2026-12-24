@@ -1,38 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum vec extends lfc {
-    public vec() {
-        super("DoctypePublicIdentifier_doubleQuoted", 56);
+public final class vec {
+    public final byte a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public vec(int i, int i2, int i3, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        mcc mccVar = vccVar.m;
-        char d = qm1Var.d();
-        if (d == 0) {
-            vccVar.m(this);
-            mccVar.f.append((char) 65533);
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (d == '\"') {
-            vccVar.c = lfc.z0;
-            return;
+        if (obj == null || vec.class != obj.getClass()) {
+            return false;
         }
-        gdc gdcVar = lfc.a;
-        if (d == '>') {
-            vccVar.m(this);
-            vccVar.j();
-            vccVar.c = gdcVar;
-        } else {
-            if (d != 65535) {
-                mccVar.f.append(d);
-                return;
-            }
-            vccVar.l(this);
-            vccVar.j();
-            vccVar.c = gdcVar;
-        }
+        vec vecVar = (vec) obj;
+        return this.a == vecVar.a && this.c == vecVar.c && this.d == vecVar.d && Arrays.equals(this.b, vecVar.b);
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + (this.a * 31)) * 31) + this.c) * 31) + this.d;
     }
 }

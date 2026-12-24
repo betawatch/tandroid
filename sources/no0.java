@@ -1,37 +1,44 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class no0 implements yvc {
+public final /* synthetic */ class no0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ AtomicBoolean b;
-    public final /* synthetic */ k21 c;
+    public final /* synthetic */ TLRPC.Chat b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ cqc e;
 
-    public /* synthetic */ no0(AtomicBoolean atomicBoolean, k21 k21Var, byte b) {
+    public /* synthetic */ no0(TLRPC.Chat chat, int i, ArrayList arrayList, cqc cqcVar, byte b) {
         this.a = b;
-        this.b = atomicBoolean;
-        this.c = k21Var;
+        this.b = chat;
+        this.c = i;
+        this.d = arrayList;
+        this.e = cqcVar;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        k21 k21Var = this.c;
-        AtomicBoolean atomicBoolean = this.b;
+        cqc cqcVar = this.e;
+        ArrayList arrayList = this.d;
+        int i = this.c;
+        TLRPC.Chat chat = this.b;
         switch (b) {
             case 0:
-                if (!atomicBoolean.get()) {
-                    k21Var.b();
-                    break;
+                if (chat == null) {
+                    vo0.o(i, arrayList);
                 }
+                cqcVar.a(arrayList);
                 break;
             default:
-                if (!atomicBoolean.get() && k21Var != null) {
-                    k21Var.b();
-                    break;
+                if (chat == null) {
+                    vo0.o(i, arrayList);
                 }
+                cqcVar.a(arrayList);
                 break;
         }
     }

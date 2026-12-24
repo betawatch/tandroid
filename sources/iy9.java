@@ -1,37 +1,33 @@
 // default package
 
-import android.view.View;
+import android.hardware.camera2.CameraCharacteristics;
+import android.util.Range;
+import android.util.Size;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public interface iy9 {
-    void D(mm0 mm0Var);
+public final class iy9 {
+    public final String a;
+    public final vz9 b;
+    public final CameraCharacteristics c;
+    public final Size d;
+    public final int e;
+    public final wz9 f;
+    public final xz9 g;
+    public final Range h;
+    public final kq i;
+    public final float j;
 
-    void E(int i);
-
-    void J(jy9 jy9Var, View view);
-
-    void K();
-
-    y56 Q(View view);
-
-    void R();
-
-    void S(hy9 hy9Var, View view);
-
-    boolean b(float f);
-
-    void d(g2a g2aVar, String str);
-
-    void m(int i);
-
-    void n();
-
-    void onContentChanged();
-
-    void r();
-
-    void x(yv9 yv9Var, boolean z);
-
-    void y();
+    public iy9(String str, vz9 vz9Var, CameraCharacteristics cameraCharacteristics, Size size, int i, wz9 wz9Var, xz9 xz9Var, Range range, kq kqVar, float f) {
+        this.a = str;
+        this.b = vz9Var;
+        this.c = cameraCharacteristics;
+        this.d = size;
+        this.e = i;
+        this.f = wz9Var;
+        this.g = xz9Var;
+        this.h = range;
+        this.i = kqVar;
+        this.j = f;
+    }
 }

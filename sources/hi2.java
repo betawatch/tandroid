@@ -1,69 +1,48 @@
 // default package
 
-import android.graphics.RectF;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hi2 implements RequestDelegate {
+public final /* synthetic */ class hi2 implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ ii2 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ hi2(byte b) {
+    public /* synthetic */ hi2(ii2 ii2Var, String str, byte b) {
         this.a = b;
+        this.b = ii2Var;
+        this.c = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        hp1 hp1Var;
         byte b = 1;
         switch (this.a) {
             case 0:
-                break;
-            case 1:
-                cm.f3(new vc((byte) 10));
-                break;
-            case 2:
-                cm.f3(new cl1(tL_error, b));
-                break;
-            case 3:
-                cm.f3(new rk7(tLObject, b));
-                break;
-            case 4:
-                RectF rectF = ProfileActivity.v7;
-                break;
-            case 5:
-                cm.f3(new vc((byte) 10));
-                break;
-            case 6:
-                cm.f3(new vc((byte) 10));
-                break;
-            case 7:
-                cm.f3(new vc((byte) 10));
-                break;
-            case 8:
-                cm.f3(new vc((byte) 10));
-                break;
-            case 9:
-                cm.f3(new vc((byte) 10));
-                break;
-            case 10:
-                cm.f3(new vc((byte) 10));
-                break;
-            case 11:
-                cm.f3(new vc((byte) 10));
-                break;
-            case 12:
-                VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);
+                ii2 ii2Var = this.b;
+                ii2Var.getClass();
+                bm.g3(new hi2(ii2Var, this.c, b));
                 break;
             default:
-                VoIPService.lambda$callFailed$111(tLObject, tL_error);
+                ii2 ii2Var2 = this.b;
+                ii2Var2.n = null;
+                ji2 ji2Var = ii2Var2.E;
+                TLRPC.Chat chat = ji2Var.n;
+                int i = ji2Var.e1;
+                ArrayList arrayList = (bf2.T(chat) || ji2Var.r == null) ? null : new ArrayList(ji2Var.r.participants.participants);
+                ArrayList arrayList2 = i == 1 ? new ArrayList(ji2Var.getContactsController().f0) : null;
+                String str = this.c;
+                if (arrayList == null && arrayList2 == null) {
+                    ii2Var2.s = false;
+                    hp1Var = null;
+                } else {
+                    hp1Var = new hp1(ii2Var2, str, arrayList, arrayList2, (byte) 11);
+                }
+                ii2Var2.h.h(str, i != 0, false, true, false, false, bf2.T(ji2Var.n) ? ji2Var.N : 0L, false, ji2Var.O, 1, 0L, hp1Var);
                 break;
         }
-    }
-
-    private final void a(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

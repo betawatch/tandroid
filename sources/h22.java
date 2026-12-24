@@ -1,40 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h22 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class h22 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d42 b;
+    public final /* synthetic */ i22 b;
 
-    public /* synthetic */ h22(d42 d42Var, byte b) {
+    public /* synthetic */ h22(i22 i22Var, byte b) {
         this.a = b;
-        this.b = d42Var;
+        this.b = i22Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    public final void a(Canvas canvas, RectF rectF) {
         byte b = this.a;
-        d42 d42Var = this.b;
+        i22 i22Var = this.b;
         switch (b) {
             case 0:
-                d42Var.P1.invalidate();
+                i22Var.g(canvas, rectF);
                 break;
             case 1:
-                ((Float) valueAnimator.getAnimatedValue()).getClass();
-                d42Var.F();
-                d42Var.b.invalidate();
-                break;
-            case 2:
-                d42Var.C3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                d42Var.E(d42Var.r3.a);
-                break;
-            case 3:
-                d42Var.w1();
+                bi9 bi9Var = (bi9) i22Var.y;
+                int width = bi9Var.getWidth();
+                int height = bi9Var.getHeight();
+                if ((bi9Var.getParent() instanceof ViewGroup) && ((ViewGroup) bi9Var.getParent()).getClipChildren()) {
+                    canvas.clipRect(0, 0, width, height);
+                }
+                if (bi9Var.getClipToPadding()) {
+                    canvas.clipRect(bi9Var.getPaddingLeft(), bi9Var.getPaddingTop(), width - bi9Var.getPaddingRight(), height - bi9Var.getPaddingBottom());
+                }
+                bi9Var.e(canvas, rectF);
                 break;
             default:
-                d42Var.w1();
+                i22Var.f(canvas, rectF);
                 break;
         }
     }

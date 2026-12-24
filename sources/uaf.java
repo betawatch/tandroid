@@ -1,24 +1,125 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class uaf {
-    public static Object a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() != 0) {
-            return creator.createFromParcel(parcel);
+    public static String a(int i, int i2, String str) {
+        if (i < 0) {
+            return ydf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
+        if (i2 >= 0) {
+            return ydf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        vi6.i(nu9.k(i2, "negative size: "));
         return null;
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable, int i) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, i);
+    public static void b(int i, int i2, String str, boolean z) {
+        if (z) {
+            return;
         }
+        vi6.i(ydf.a(str, Integer.valueOf(i), Integer.valueOf(i2)));
+    }
+
+    public static void c(int i, String str, boolean z) {
+        if (z) {
+            return;
+        }
+        vi6.i(ydf.a(str, Integer.valueOf(i)));
+    }
+
+    public static void d(long j, String str, boolean z) {
+        if (z) {
+            return;
+        }
+        vi6.i(ydf.a(str, Long.valueOf(j)));
+    }
+
+    public static void e(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        vi6.i(str);
+    }
+
+    public static void f(boolean z) {
+        if (z) {
+            return;
+        }
+        ze8.h();
+    }
+
+    public static void g(boolean z, String str, long j, long j2) {
+        if (z) {
+            return;
+        }
+        vi6.i(ydf.a(str, Long.valueOf(j), Long.valueOf(j2)));
+    }
+
+    public static void h(boolean z, String str, Comparable comparable) {
+        if (z) {
+            return;
+        }
+        vi6.i(ydf.a(str, comparable));
+    }
+
+    public static void i(boolean z, String str, Object obj, Comparable comparable) {
+        if (z) {
+            return;
+        }
+        vi6.i(ydf.a(str, obj, comparable));
+    }
+
+    public static void j(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = ydf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    vi6.i(nu9.k(i2, "negative size: "));
+                    return;
+                }
+                a = ydf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
+    }
+
+    public static void k(Object obj) {
+        obj.getClass();
+    }
+
+    public static void l(Object obj, String str) {
+        if (obj != null) {
+            return;
+        }
+        hed.f(str);
+    }
+
+    public static void m(int i, int i2) {
+        if (i < 0 || i > i2) {
+            xu3.e(a(i, i2, "index"));
+        }
+    }
+
+    public static void n(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? a(i, i3, "start index") : (i2 < 0 || i2 > i3) ? a(i2, i3, "end index") : ydf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
+    }
+
+    public static void o(String str, boolean z) {
+        if (z) {
+            return;
+        }
+        cub.b(str);
+    }
+
+    public static void p(boolean z) {
+        if (z) {
+            return;
+        }
+        cub.a();
     }
 }

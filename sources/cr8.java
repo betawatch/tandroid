@@ -1,311 +1,136 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.ViewGroup;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class cr8 implements l03 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ byc b;
-    public final /* synthetic */ p07 c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ PhotoViewer n;
+public final class cr8 extends wdb {
+    public boolean a = false;
+    public final Paint b = new Paint(1);
+    public final int c = znc.t0;
+    public long d = 0;
+    public boolean e = false;
+    public final RectF f = new RectF();
+    public float g;
+    public final boolean h;
+    public final k0c i;
 
-    public cr8(PhotoViewer photoViewer, String str, byc bycVar, p07 p07Var, boolean z, int i, int i2, boolean z2) {
-        this.n = photoViewer;
-        this.a = str;
-        this.b = bycVar;
-        this.c = p07Var;
-        this.d = z;
-        this.e = i;
-        this.f = i2;
-        this.h = z2;
+    public cr8(k0c k0cVar, boolean z) {
+        this.h = z;
+        this.i = k0cVar;
     }
 
-    @Override // l03
-    public final void A(String str) {
-        PhotoViewer photoViewer = this.n;
-        ps8 ps8Var = photoViewer.d;
-        if (ps8Var != null) {
-            boolean Q = ps8Var.Q();
-            p07 p07Var = this.c;
-            if (Q) {
-                if (photoViewer.n4 == null) {
-                    return;
-                }
-                photoViewer.G7 = true;
-                c();
-                photoViewer.r5.p(this.a, this.b, str, null, false, photoViewer.n4.a(), null, null, photoViewer.s0(), p07Var.c, null, null);
+    @Override // wdb
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // wdb
+    public final void d() {
+        this.d = System.currentTimeMillis();
+        this.e = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M = bm.M(10.0f);
+        int M2 = ((bm.M(18.0f) - M) / 2) + getBounds().top;
+        if (!this.a) {
+            M2 += bm.M(1.0f);
+        }
+        int i = M2;
+        boolean z = this.h;
+        int u0 = p0c.u0(z ? p0c.j9 : p0c.ja, this.i);
+        Paint paint = this.b;
+        paint.setColor(u0);
+        RectF rectF = this.f;
+        rectF.set(0.0f, i, M, i + M);
+        float f = this.g;
+        float f2 = 0.5f;
+        int e = (int) (f < 0.5f ? nu9.e(f, 0.5f, 1.0f, 35.0f) : ((f - 0.5f) * 35.0f) / 0.5f);
+        int i2 = 0;
+        while (i2 < 3) {
+            float M3 = bm.M(9.2f) + (bm.M(5.0f) * i2);
+            float M4 = bm.M(5.0f);
+            float f3 = f2;
+            float f4 = this.g;
+            float f5 = M3 - (M4 * f4);
+            if (i2 == 2) {
+                paint.setAlpha(Math.min(xw7.d4, (int) ((f4 * 255.0f) / f3)));
+            } else if (i2 != 0) {
+                paint.setAlpha(xw7.d4);
+            } else if (f4 > f3) {
+                paint.setAlpha((int) ((1.0f - ((f4 - f3) / f3)) * 255.0f));
+            } else {
+                paint.setAlpha(xw7.d4);
+            }
+            canvas.drawCircle(f5, (M / 2) + i, bm.M(1.2f), paint);
+            i2++;
+            f2 = f3;
+        }
+        paint.setAlpha(xw7.d4);
+        canvas.drawArc(rectF, e, 360 - (e << 1), true, paint);
+        paint.setColor(p0c.v0(null, z ? p0c.X5 : p0c.m8, false));
+        canvas.drawCircle(bm.M(4.0f), ((M / 2) + i) - bm.M(2.0f), bm.M(1.0f), paint);
+        f();
+    }
+
+    @Override // wdb
+    public final void e() {
+        this.g = 0.0f;
+        this.e = false;
+    }
+
+    public final void f() {
+        if (this.e) {
+            if (xw7.f(this.c).g()) {
+                bm.h3(new zm8(this, (byte) 11), 100L);
                 return;
             }
-            photoViewer.G7 = true;
-            c();
-            p07Var.h = this.a;
-            photoViewer.d.L(photoViewer.R4, this.b, this.d, this.e, this.f, this.h);
-            v18.f(ztc.w0).m(v18.v3, Boolean.TRUE);
-        }
-    }
-
-    @Override // l03
-    public final ug7 B() {
-        return null;
-    }
-
-    @Override // l03
-    public final boolean D() {
-        return this.n.H7 != null;
-    }
-
-    @Override // l03
-    public final boolean F() {
-        return false;
-    }
-
-    @Override // l03
-    public final boolean G(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // l03
-    public final String I(boolean z) {
-        return null;
-    }
-
-    @Override // l03
-    public final boolean K() {
-        return false;
-    }
-
-    @Override // l03
-    public final y56 N(ViewGroup viewGroup) {
-        return null;
-    }
-
-    @Override // l03
-    public final boolean Q() {
-        return this.n.D7 != null;
-    }
-
-    @Override // l03
-    public final boolean U(TLRPC.Document document) {
-        return false;
-    }
-
-    @Override // l03
-    public final void V(String str) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.G7 = true;
-        c();
-        photoViewer.r5.p(this.a, this.b, str, null, true, 0L, null, null, photoViewer.s0(), this.c.c, null, null);
-    }
-
-    @Override // l03
-    public final Boolean W(TLRPC.Document document) {
-        return null;
-    }
-
-    @Override // l03
-    public final boolean X() {
-        return true;
-    }
-
-    @Override // l03
-    public final long a() {
-        return this.n.G5;
-    }
-
-    @Override // l03
-    public final boolean b() {
-        return false;
-    }
-
-    public final void c() {
-        n03 e = n03.e();
-        ImageReceiver imageReceiver = e.A;
-        p07 p07Var = this.c;
-        if (p07Var.c != null) {
-            try {
-                new File(p07Var.c).delete();
-            } catch (Exception e2) {
-                pj4.g(e2, true);
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.d;
+            this.d = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
             }
-            p07Var.c = null;
+            float f = this.g;
+            if (f >= 1.0f) {
+                f = 0.0f;
+                this.g = 0.0f;
+            }
+            float f2 = (j / 300.0f) + f;
+            this.g = f2;
+            if (f2 > 1.0f) {
+                this.g = 1.0f;
+            }
+            a();
         }
-        Bitmap createBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        imageReceiver.setAlpha(1.0f);
-        imageReceiver.h0(0.0f, 0.0f, createBitmap.getWidth(), createBitmap.getHeight());
-        imageReceiver.g(canvas);
-        if (e.C != null) {
-            canvas.save();
-            canvas.scale(createBitmap.getWidth() / e.C.getWidth(), createBitmap.getHeight() / e.C.getHeight());
-            e.C.setAlpha(1.0f);
-            Path path = new Path();
-            path.rewind();
-            RectF rectF = cm.P;
-            rectF.set(0.0f, 0.0f, e.C.getWidth(), e.C.getHeight());
-            path.addRoundRect(rectF, e.C.getWidth() / 8.0f, e.C.getHeight() / 8.0f, Path.Direction.CW);
-            canvas.clipPath(path);
-            e.C.draw(canvas);
-            canvas.restore();
-        }
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.n;
-        TLRPC.PhotoSize W = py5.W(createBitmap, photoViewer.d0(), 512.0f, 512.0f, 83);
-        kj4.H(photoViewer.X);
-        p07Var.c = kj4.L(W, null, true, true).toString();
     }
 
-    @Override // l03
-    public final boolean d() {
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(18.0f);
     }
 
-    @Override // l03
-    public final TLRPC.TL_messageMediaPoll e() {
-        return null;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(20.0f);
     }
 
-    @Override // l03
-    public final boolean f(TLRPC.Document document) {
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // l03
-    public final boolean h() {
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    @Override // l03
-    public final TLRPC.PollAnswer j() {
-        return null;
-    }
-
-    @Override // l03
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // l03
-    public final void m(CharSequence charSequence, String str, py1 py1Var) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.G7 = true;
-        c();
-        photoViewer.r5.p(this.a, this.b, str, charSequence, false, 0L, null, null, photoViewer.s0(), this.c.c, py1Var, null);
-    }
-
-    @Override // l03
-    public final boolean n() {
-        return false;
-    }
-
-    @Override // l03
-    public final boolean o(int i) {
-        return false;
-    }
-
-    @Override // l03
-    public final void q(String str) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.G7 = true;
-        c();
-        photoViewer.r5.p(this.a, this.b, str, null, false, 0L, null, null, photoViewer.s0(), this.c.c, null, photoViewer.H7);
-    }
-
-    @Override // l03
-    public final boolean s() {
-        return true;
-    }
-
-    @Override // l03
-    public final void x(TLRPC.StickerSet stickerSet, String str) {
-        PhotoViewer photoViewer = this.n;
-        photoViewer.G7 = true;
-        c();
-        photoViewer.r5.p(this.a, this.b, str, null, false, 0L, stickerSet, photoViewer.D7, photoViewer.s0(), this.c.c, null, null);
-    }
-
-    @Override // l03
-    public final boolean y() {
-        ps8 ps8Var;
-        TLRPC.Chat chat;
-        PhotoViewer photoViewer = this.n;
-        zw1 zw1Var = photoViewer.n4;
-        if ((zw1Var == null || (chat = zw1Var.e) == null || dg2.t(chat)) && (ps8Var = photoViewer.d) != null) {
-            return (ps8Var.Q() && photoViewer.n4 == null) ? false : true;
-        }
-        return false;
-    }
-
-    @Override // l03
-    public final void R() {
-    }
-
-    @Override // l03
-    public final void S() {
-    }
-
-    @Override // l03
-    public final void u() {
-    }
-
-    @Override // l03
-    public final void v() {
-    }
-
-    @Override // l03
-    public final void E(TLRPC.Document document) {
-    }
-
-    @Override // l03
-    public final void H(TLRPC.Document document) {
-    }
-
-    @Override // l03
-    public final void J(TLRPC.Document document) {
-    }
-
-    @Override // l03
-    public final void O(goa goaVar) {
-    }
-
-    @Override // l03
-    public final void r(TLRPC.Document document) {
-    }
-
-    @Override // l03
-    public final void t(TLRPC.Document document) {
-    }
-
-    @Override // l03
-    public final void w(TLRPC.Document document) {
-    }
-
-    @Override // l03
-    public final void P(Object obj, Object obj2) {
-    }
-
-    @Override // l03
-    public final void T(TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // l03
-    public final void z(Object obj, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // l03
-    public final void p(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

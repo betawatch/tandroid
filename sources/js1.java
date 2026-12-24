@@ -1,25 +1,40 @@
 // default package
 
-import android.app.Activity;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class js1 extends h44 {
-    public final /* synthetic */ zw1 P1;
+public final class js1 extends FragmentContextView {
+    public final /* synthetic */ byte X0;
+    public final /* synthetic */ zv1 Y0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public js1(zw1 zw1Var, e eVar, Activity activity, f6c f6cVar, ArrayList arrayList) {
-        super(eVar, activity, f6cVar, arrayList);
-        this.P1 = zw1Var;
+    public js1(zv1 zv1Var, Context context, zv1 zv1Var2, k0c k0cVar, byte b) {
+        super(context, zv1Var2, null, true, k0cVar);
+        this.X0 = b;
+        switch (b) {
+            case 1:
+                this.Y0 = zv1Var;
+                super(context, zv1Var2, null, false, k0cVar);
+                break;
+            default:
+                this.Y0 = zv1Var;
+                break;
+        }
     }
 
-    @Override // h44, jz0, android.app.Dialog, android.content.DialogInterface, uh0
-    public final void dismiss() {
-        super.dismiss();
-        zw1 zw1Var = this.P1;
-        zw1Var.getClass();
-        zw1Var.E6(false, true, 0.0f);
+    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
+    public final void setVisibility(int i) {
+        byte b = this.X0;
+        zv1 zv1Var = this.Y0;
+        switch (b) {
+            case 0:
+                zv1Var.c1.j(zv1Var.q2, i == 0, true);
+                break;
+            default:
+                zv1Var.c1.j(zv1Var.o2, i == 0, true);
+                break;
+        }
     }
 }

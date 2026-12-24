@@ -1,30 +1,19 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class rhe {
-    public static a31 a(int i, y21 y21Var, int i2) {
-        int i3 = i2 & 2;
-        y21 y21Var2 = y21.a;
-        if (i3 != 0) {
-            y21Var = y21Var2;
+public final class rhe implements m08 {
+    public static final rhe a = new rhe();
+
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == -2) {
-            if (y21Var != y21Var2) {
-                return new lw2(1, y21Var);
-            }
-            eh1.p.getClass();
-            return new a31(dh1.b);
-        }
-        if (i != -1) {
-            return i != 0 ? i != Integer.MAX_VALUE ? y21Var == y21Var2 ? new a31(i) : new lw2(i, y21Var) : new a31(ConnectionsManager.DEFAULT_DATACENTER_ID) : y21Var == y21Var2 ? new a31(0) : new lw2(1, y21Var);
-        }
-        if (y21Var == y21Var2) {
-            return new lw2(1, y21.b);
-        }
-        nn6.k("CONFLATED capacity cannot be used with non-default onBufferOverflow");
-        return null;
+        throw null;
     }
 }

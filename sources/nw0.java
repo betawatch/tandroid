@@ -1,563 +1,384 @@
 // default package
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.Context;
-import android.content.ContextWrapper;
-import android.graphics.Paint;
-import android.os.Bundle;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Message;
+import android.text.TextUtils;
+import android.webkit.GeolocationPermissions;
+import android.webkit.JsPromptResult;
+import android.webkit.JsResult;
+import android.webkit.PermissionRequest;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebView;
 import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.WeakHashMap;
-import java.util.regex.Pattern;
+import java.util.HashMap;
 import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class nw0 extends e {
-    public final /* synthetic */ byte a;
-    public Object b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class nw0 extends WebChromeClient {
+    public de a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ qw0 e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nw0(long j) {
-        super(null);
-        this.a = (byte) 6;
-        this.b = new rc7(this, this, getLayoutContainer(), j);
+    public nw0(qw0 qw0Var, Context context, boolean z, long j) {
+        this.e = qw0Var;
+        this.b = context;
+        this.c = z;
+        this.d = j;
     }
 
-    public static void h0(LinearLayout linearLayout, TextView textView, TextView textView2, float f) {
-        int i = textView != null ? textView.getPaint().getFontMetricsInt().descent : 0;
-        int i2 = -textView2.getPaint().getFontMetricsInt().ascent;
-        LinearLayout.LayoutParams r = zdf.r(-2, -2, 1);
-        r.topMargin = (Math.round(cm.O(f)) - i) - i2;
-        linearLayout.addView(textView2, r);
+    @Override // android.webkit.WebChromeClient
+    public final Bitmap getDefaultVideoPoster() {
+        return Bitmap.createBitmap(10, 10, Bitmap.Config.ARGB_8888);
     }
 
-    public static e j0(e eVar) {
-        if (!(eVar instanceof zw1)) {
-            return eVar;
+    @Override // android.webkit.WebChromeClient
+    public final void onCloseWindow(WebView webView) {
+        yv0 yv0Var;
+        qw0 qw0Var = this.e;
+        qw0Var.b("onCloseWindow " + webView);
+        vw0 vw0Var = qw0Var.R;
+        if (vw0Var == null || (yv0Var = vw0Var.c) == null) {
+            Runnable runnable = qw0Var.V;
+            if (runnable != null) {
+                runnable.run();
+                qw0Var.V = null;
+            }
+        } else {
+            yv0Var.z();
         }
-        Bundle arguments = eVar.getArguments();
-        if (arguments == null) {
-            return eVar;
-        }
-        long j = arguments.getLong("user_id", 0L);
-        if (j != 777000 && j != 489000) {
-            return eVar;
-        }
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        return (sharedInstance == null || sharedInstance.isHangingUp() || sharedInstance.getCallState() == 15) ? eVar : new nw0((Bundle) null);
+        super.onCloseWindow(webView);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        switch (this.a) {
-            case 6:
-                this.actionBar.setAllowOverlayTitle(true);
-                this.actionBar.setActionBarMenuOnItemClick(new t36(this, (byte) 9));
-                this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-                a aVar = this.actionBar;
-                rc7 rc7Var = (rc7) this.b;
-                aVar.setTitle(on6.M0(rc7Var.a ? 2131743956 : 2131748317, null));
-                t7 a = this.actionBar.w().a(0, R.drawable.outline_header_search);
-                a.N();
-                a.L = new i30(this, (byte) 16);
-                a.setSearchFieldHint(on6.M0(2131745440, null));
-                a.setVisibility(8);
-                e eVar = rc7Var.g;
-                if (rc7Var.m == null) {
-                    FrameLayout frameLayout = new FrameLayout(eVar.getParentActivity());
-                    rc7Var.m = frameLayout;
-                    m7c.h(j6c.U6, eVar.getResourceProvider(), frameLayout);
-                    js4 b = rc7Var.b();
-                    rc7Var.q = b;
-                    rc7Var.m.addView(b, -1, -1);
-                    rkb c = rc7Var.c();
-                    rc7Var.o = c;
-                    rc7Var.m.addView(c, -1, -1);
-                    rkb a2 = rc7Var.a();
-                    rc7Var.n = a2;
-                    rc7Var.m.addView(a2, zdf.c(-1.0f, -1));
-                    eVar.getParentActivity();
-                    ug6 ug6Var = new ug6();
-                    bn9 bn9Var = new bn9(eVar.getParentActivity(), null);
-                    rc7Var.p = bn9Var;
-                    bn9Var.setAdapter(rc7Var.f);
-                    rc7Var.p.y1();
-                    rc7Var.p.setLayoutManager(ug6Var);
-                    rc7Var.p.setOnItemClickListener(new qo4(rc7Var, (byte) 12));
-                    rc7Var.p.setOnScrollListener(rc7Var.D);
-                    m7c.J(rc7Var.p, j6c.c6, eVar.getResourceProvider());
-                    rc7Var.m.addView(rc7Var.p, -1, -1);
-                    pg3 pg3Var = new pg3();
-                    pg3Var.n(350L);
-                    pg3Var.o(i83.h);
-                    pg3Var.C = false;
-                    pg3Var.m = false;
-                    rc7Var.p.setItemAnimator(pg3Var);
+    @Override // android.webkit.WebChromeClient
+    public final boolean onCreateWindow(WebView webView, boolean z, boolean z2, Message message) {
+        e T;
+        String str = "onCreateWindow isDialog=" + z + " isUserGesture=" + z2 + " resultMsg=" + message;
+        qw0 qw0Var = this.e;
+        qw0Var.b(str);
+        String url = qw0Var.getUrl();
+        if (!pk7.u1(znc.t0).T2()) {
+            WebView webView2 = new WebView(webView.getContext());
+            webView2.setWebViewClient(new mw0(this, webView2));
+            ((WebView.WebViewTransport) message.obj).setWebView(webView2);
+            message.sendToTarget();
+            return true;
+        }
+        if (qw0Var.R == null || (T = LaunchActivity.T()) == null) {
+            return false;
+        }
+        if (T.getParentLayout() instanceof ActionBarLayout) {
+            T = ((ActionBarLayout) T.getParentLayout()).getSheetFragment();
+        }
+        o createArticleViewer = T.createArticleViewer(true);
+        if (createArticleViewer.v0 != null) {
+            int i = 0;
+            while (true) {
+                m[] mVarArr = createArticleViewer.v0;
+                if (i >= mVarArr.length) {
+                    break;
                 }
-                FrameLayout frameLayout2 = rc7Var.m;
-                a aVar2 = this.actionBar;
-                bn9 bn9Var2 = rc7Var.p;
-                aVar2.getClass();
-                aVar2.H(bn9Var2, j6c.U6, j6c.m8);
-                rc7Var.e();
-                this.fragmentView = frameLayout2;
-                return frameLayout2;
-            case 7:
-                this.hasOwnBackground = true;
-                this.actionBar.setAddToContainer(false);
-                View view = new View(context);
-                view.setBackgroundColor(0);
-                return view;
-            case 11:
-                this.b = new w84(getParentActivity().getWindow(), new ffa((byte) 0));
-                this.actionBar.setAddToContainer(false);
-                this.hasOwnBackground = true;
-                gfa gfaVar = new gfa(context);
-                LinearLayout linearLayout = new LinearLayout(context);
-                linearLayout.setOrientation(1);
-                linearLayout.setGravity(1);
-                linearLayout.addView(new hfa(context), zdf.r(72, 80, 1));
-                TextView i0 = i0(20, context, true);
-                i0.setText(on6.M0(2131745282, null));
-                h0(linearLayout, null, i0, 41.8f);
-                TextView i02 = i0(14, context, false);
-                i02.setText(on6.M0(2131745283, null));
-                h0(linearLayout, i0, i02, 36.0f);
-                TextView i03 = i0(14, context, false);
-                i03.setText(on6.M0(2131745285, null));
-                h0(linearLayout, i02, i03, 35.0f);
-                TextView i04 = i0(14, context, false);
-                i04.setText(on6.M0(2131745281, null));
-                h0(linearLayout, i03, i04, 35.0f);
-                TextView i05 = i0(14, context, true);
-                i05.setText(on6.M0(2131745284, null));
-                h0(linearLayout, i04, i05, 35.0f);
-                FrameLayout frameLayout3 = new FrameLayout(context);
-                frameLayout3.addView(linearLayout, zdf.d(-1, -2.0f, 17, 24.0f, 0.0f, 24.0f, 0.0f));
-                gfaVar.addView(frameLayout3, zdf.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 64.0f));
-                f71 f71Var = new f71(getResourceProvider(), context, true);
-                f71Var.f();
-                f71Var.i(on6.M0(2131745286, null), false, true);
-                f71Var.setOnClickListener(new b19(this, (byte) 24));
-                gfaVar.addView(f71Var, zdf.d(-1, 48.0f, 80, 22.0f, 0.0f, 22.0f, 16.0f));
-                dp9 dp9Var = new dp9((Object) gfaVar, (byte) 25);
-                WeakHashMap weakHashMap = c2d.a;
-                u1d.i(gfaVar, dp9Var);
-                this.fragmentView = gfaVar;
-                return gfaVar;
-            default:
-                return super.createView(context);
+                m mVar = mVarArr[i];
+                if (mVar != null) {
+                    mVar.f.setOpener(qw0Var);
+                }
+                i++;
+            }
         }
+        qw0 qw0Var2 = null;
+        createArticleViewer.L(null, null, null, null);
+        m mVar2 = createArticleViewer.v0[0];
+        if (mVar2 != null && mVar2.e()) {
+            if (createArticleViewer.v0[0].getWebView() == null) {
+                createArticleViewer.v0[0].f.a();
+            }
+            qw0Var2 = createArticleViewer.v0[0].getWebView();
+        }
+        if (!TextUtils.isEmpty(url)) {
+            qw0Var2.E = url;
+        }
+        qw0Var.b("onCreateWindow: newWebView=" + qw0Var2);
+        if (qw0Var2 == null) {
+            createArticleViewer.l(true, true);
+            return false;
+        }
+        ((WebView.WebViewTransport) message.obj).setWebView(qw0Var2);
+        message.sendToTarget();
+        return true;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean drawEdgeNavigationBar() {
-        switch (this.a) {
-            case 11:
-                return false;
-            default:
-                return super.drawEdgeNavigationBar();
+    @Override // android.webkit.WebChromeClient
+    public final void onGeolocationPermissionsHidePrompt() {
+        de deVar = this.a;
+        qw0 qw0Var = this.e;
+        if (deVar == null) {
+            qw0Var.b("onGeolocationPermissionsHidePrompt: no dialog");
+            return;
         }
+        qw0Var.b("onGeolocationPermissionsHidePrompt: dialog.dismiss");
+        this.a.dismiss();
+        this.a = null;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final Context getContext() {
-        switch (this.a) {
-            case 2:
-                return ((vz3) this.b).a.getContext();
-            case 8:
-                return ((ic8) this.b).getContext();
-            case 12:
-                return ((fka) this.b).b.getContext();
-            case 14:
-                return ((pcb) this.b).getContext();
-            default:
-                return super.getContext();
+    @Override // android.webkit.WebChromeClient
+    public final void onGeolocationPermissionsShowPrompt(String str, GeolocationPermissions.Callback callback) {
+        qw0 qw0Var = this.e;
+        vw0 vw0Var = qw0Var.R;
+        byte b = 0;
+        if (vw0Var == null || vw0Var.a0 == null) {
+            qw0Var.b("onGeolocationPermissionsShowPrompt: no container");
+            callback.invoke(str, false, false);
+            return;
         }
+        qw0Var.b("onGeolocationPermissionsShowPrompt " + str);
+        boolean z = this.c;
+        String r = z ? moc.r(qw0Var.R.V) : bm.L0(qw0Var.getUrl(), false);
+        vw0 vw0Var2 = qw0Var.R;
+        de W = dk.W(vw0Var2.a0, vw0Var2.e, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, R.raw.permission_request_location, wi6.a0(null, null, z ? 2131752878 : 2131742280, r), wi6.a0(null, null, z ? 2131752877 : 2131742279, r), new hw0(this, callback, str, b));
+        this.a = W;
+        W.show();
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final int getCurrentAccount() {
-        switch (this.a) {
-            case 2:
-                return this.currentAccount;
-            case 3:
-            case 6:
-            case 7:
-            case 9:
-            case 11:
-            case 13:
-            default:
-                return super.getCurrentAccount();
-            case 4:
-                return this.currentAccount;
-            case 5:
-                return ((a74) this.b).K.g1;
-            case 8:
-                return this.currentAccount;
-            case 10:
-                return this.currentAccount;
-            case 12:
-                return this.currentAccount;
-            case 14:
-                return this.currentAccount;
-        }
+    @Override // android.webkit.WebChromeClient
+    public final boolean onJsAlert(WebView webView, String str, String str2, JsResult jsResult) {
+        boolean[] zArr = {false};
+        vw0 vw0Var = this.e.R;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vw0Var == null ? null : vw0Var.e, this.b);
+        String k = this.c ? qi3.k(znc.t0, this.d) : wi6.a0(null, null, 2131742276, str);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = k;
+        deVar.U = str2;
+        alertDialog$Builder.j(wi6.M0(2131747424, null), new jw0(zArr, jsResult, (byte) 2));
+        deVar.setOnDismissListener(new kw0(zArr, jsResult, (byte) 1));
+        alertDialog$Builder.o();
+        return true;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final xy3 getEdgeToEdgeSupportMode() {
-        switch (this.a) {
-            case 11:
-                return xy3.c;
-            default:
-                return super.getEdgeToEdgeSupportMode();
-        }
+    @Override // android.webkit.WebChromeClient
+    public final boolean onJsConfirm(WebView webView, String str, String str2, JsResult jsResult) {
+        byte b = 1;
+        byte b2 = 0;
+        boolean[] zArr = {false};
+        vw0 vw0Var = this.e.R;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vw0Var == null ? null : vw0Var.e, this.b);
+        String k = this.c ? qi3.k(znc.t0, this.d) : wi6.a0(null, null, 2131742276, str);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = k;
+        deVar.U = str2;
+        alertDialog$Builder.g(wi6.M0(2131752564, null), new jw0(zArr, jsResult, b2));
+        alertDialog$Builder.j(wi6.M0(2131747424, null), new jw0(zArr, jsResult, b));
+        deVar.setOnDismissListener(new kw0(zArr, jsResult, (byte) 0));
+        alertDialog$Builder.o();
+        return true;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View getFragmentView() {
-        switch (this.a) {
-            case 4:
-                h44 h44Var = ((d44) this.b).y;
-                Pattern pattern = h44.O1;
-                return h44Var.b;
-            case 5:
-                return ((a74) this.b).K.r;
-            case 10:
-                return ((z09) this.b).b;
-            default:
-                return super.getFragmentView();
-        }
+    @Override // android.webkit.WebChromeClient
+    public final boolean onJsPrompt(WebView webView, String str, String str2, String str3, JsPromptResult jsPromptResult) {
+        vw0 vw0Var = this.e.R;
+        k0c k0cVar = vw0Var == null ? null : vw0Var.e;
+        byte b = 0;
+        boolean[] zArr = {false};
+        Context context = this.b;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
+        String k = this.c ? qi3.k(znc.t0, this.d) : wi6.a0(null, null, 2131742276, str);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = k;
+        deVar.U = str2;
+        zw3 zw3Var = new zw3(context, k0cVar);
+        zw3Var.s0 = true;
+        zw3Var.setTextSize(1, 18.0f);
+        r1c.X(zw3Var, p0c.d5, k0cVar);
+        r1c.l(zw3Var, 34, p0c.Gi, k0cVar);
+        zw3Var.setFocusable(true);
+        zw3Var.setInputType(147457);
+        r1c.F(zw3Var, p0c.e6, p0c.f6, p0c.j7, k0cVar);
+        zw3Var.setImeOptions(6);
+        zw3Var.setBackgroundDrawable(null);
+        zw3Var.setPadding(0, bm.M(6.0f), 0, bm.M(6.0f));
+        zw3Var.setText(str3);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.addView(zw3Var, n6f.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        alertDialog$Builder.b();
+        alertDialog$Builder.n(linearLayout);
+        deVar.a = bm.M(292.0f);
+        alertDialog$Builder.g(wi6.M0(2131752564, null), new o(zArr, jsPromptResult, (byte) 26));
+        alertDialog$Builder.j(wi6.M0(2131747424, null), new cf(zArr, (Object) jsPromptResult, (Object) zw3Var, (byte) 6));
+        alertDialog$Builder.i(new bg(zArr, jsPromptResult, (byte) 8));
+        deVar.P = new iw0(zw3Var, b);
+        zw3Var.setOnEditorActionListener(new lw0(zArr, jsPromptResult, zw3Var, alertDialog$Builder.o()));
+        bm.g3(new ys0(zw3Var, (byte) 3));
+        return true;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final FrameLayout getLayoutContainer() {
-        switch (this.a) {
-            case 4:
-                h44 h44Var = ((d44) this.b).y;
-                Pattern pattern = h44.O1;
-                return (FrameLayout) h44Var.b;
-            case 5:
-                return ((a74) this.b).K.r;
-            case 10:
-                return ((z09) this.b).G2;
-            default:
-                return super.getLayoutContainer();
+    @Override // android.webkit.WebChromeClient
+    public final void onPermissionRequest(PermissionRequest permissionRequest) {
+        de deVar = this.a;
+        if (deVar != null) {
+            deVar.dismiss();
+            this.a = null;
         }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e, n26
-    public final Activity getParentActivity() {
-        switch (this.a) {
-            case 0:
-                return ((nx0) this.b).d0;
-            case 1:
-                return ((e) this.b).getParentActivity();
-            case 2:
-                for (Context context = getContext(); context instanceof ContextWrapper; context = ((ContextWrapper) context).getBaseContext()) {
-                    if (context instanceof Activity) {
-                        return (Activity) context;
+        qw0 qw0Var = this.e;
+        if (qw0Var.R == null) {
+            qw0Var.b("onPermissionRequest: no container");
+            permissionRequest.deny();
+            return;
+        }
+        qw0Var.b("onPermissionRequest " + permissionRequest);
+        byte b = 0;
+        boolean z = this.c;
+        String r = z ? moc.r(qw0Var.R.V) : bm.L0(qw0Var.getUrl(), false);
+        String[] resources = permissionRequest.getResources();
+        byte b2 = 1;
+        if (resources.length != 1) {
+            if (resources.length == 2) {
+                if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[0]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[0])) {
+                    if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[1]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[1])) {
+                        vw0 vw0Var = qw0Var.R;
+                        de W = dk.W(vw0Var.a0, vw0Var.e, new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, R.raw.permission_request_camera, wi6.a0(null, null, z ? 2131752883 : 2131742284, r), wi6.a0(null, null, z ? 2131752882 : 2131742283, r), new gw0(this, permissionRequest, resources, b));
+                        this.a = W;
+                        W.show();
+                        return;
                     }
+                    return;
                 }
-                return null;
-            case 3:
-                return LaunchActivity.L1;
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 11:
-            case 12:
-            default:
-                return super.getParentActivity();
-            case 8:
-                return cm.X(((ic8) this.b).getContext());
-            case 9:
-                Activity X = cm.X(((xl8) this.b).getContext());
-                return X == null ? LaunchActivity.L1 : X;
-            case 10:
-                e eVar = ((z09) this.b).n2;
-                if (eVar != null) {
-                    return eVar.getParentActivity();
-                }
-                return null;
-            case 13:
-                wla wlaVar = (wla) this.b;
-                Activity ownerActivity = wlaVar.getOwnerActivity();
-                if (ownerActivity == null) {
-                    ownerActivity = LaunchActivity.L1;
-                }
-                return ownerActivity == null ? cm.X(wlaVar.getContext()) : ownerActivity;
-            case 14:
-                for (Context context2 = ((pcb) this.b).getContext(); context2 instanceof ContextWrapper; context2 = ((ContextWrapper) context2).getBaseContext()) {
-                    if (context2 instanceof Activity) {
-                        return (Activity) context2;
-                    }
-                }
-                return null;
+                return;
+            }
+            return;
+        }
+        String str = resources[0];
+        vw0 vw0Var2 = qw0Var.R;
+        if (vw0Var2.a0 == null) {
+            permissionRequest.deny();
+            return;
+        }
+        if (vw0Var2.Q0 != null) {
+            permissionRequest.grant(resources);
+            return;
+        }
+        str.getClass();
+        if (str.equals("android.webkit.resource.VIDEO_CAPTURE")) {
+            vw0 vw0Var3 = qw0Var.R;
+            de W2 = dk.W(vw0Var3.a0, vw0Var3.e, new String[]{"android.permission.CAMERA"}, R.raw.permission_request_camera, wi6.a0(null, null, z ? 2131752881 : 2131742282, r), wi6.a0(null, null, z ? 2131752880 : 2131742281, r), new fw0(this, permissionRequest, str, b2));
+            this.a = W2;
+            W2.show();
+            return;
+        }
+        if (str.equals("android.webkit.resource.AUDIO_CAPTURE")) {
+            vw0 vw0Var4 = qw0Var.R;
+            de W3 = dk.W(vw0Var4.a0, vw0Var4.e, new String[]{"android.permission.RECORD_AUDIO"}, R.raw.permission_request_microphone, wi6.a0(null, null, z ? 2131752876 : 2131742278, r), wi6.a0(null, null, z ? 2131752875 : 2131742277, r), new fw0(this, permissionRequest, str, b));
+            this.a = W3;
+            W3.show();
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final f6c getResourceProvider() {
-        switch (this.a) {
-            case 0:
-                return new mw0(((nx0) this.b).e, (byte) 0);
-            case 1:
-                return new yv5((f6c) new y93());
-            case 2:
-            case 6:
-            case 7:
-            case 10:
-            case 11:
-            default:
-                return super.getResourceProvider();
-            case 3:
-                return new mw0(((xb8) this.b).K0, (byte) 1);
-            case 4:
-                h44 h44Var = ((d44) this.b).y;
-                Pattern pattern = h44.O1;
-                return h44Var.K0;
-            case 5:
-                return ((a74) this.b).K.d2;
-            case 8:
-                return ((ic8) this.b).k1;
-            case 9:
-                return new mw0(((xl8) this.b).f0, (byte) 3);
-            case 12:
-                return ((fka) this.b).b.s;
-            case 13:
-                return ((wla) this.b).K0;
+    @Override // android.webkit.WebChromeClient
+    public final void onPermissionRequestCanceled(PermissionRequest permissionRequest) {
+        de deVar = this.a;
+        qw0 qw0Var = this.e;
+        if (deVar == null) {
+            qw0Var.b("onPermissionRequestCanceled: no dialog");
+            return;
         }
+        qw0Var.b("onPermissionRequestCanceled: dialog.dismiss");
+        this.a.dismiss();
+        this.a = null;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final Dialog getVisibleDialog() {
-        switch (this.a) {
-            case 2:
-                return new uz3(this, ((vz3) this.b).a.getContext());
-            default:
-                return super.getVisibleDialog();
+    @Override // android.webkit.WebChromeClient
+    public final void onProgressChanged(WebView webView, int i) {
+        qw0 qw0Var = this.e;
+        vw0 vw0Var = qw0Var.R;
+        if (vw0Var == null || vw0Var.x == null) {
+            qw0Var.b("onProgressChanged " + i + "%: no container");
+            return;
         }
+        qw0Var.b("onProgressChanged " + i + "%");
+        qw0Var.R.x.accept(Float.valueOf(((float) i) / 100.0f));
     }
 
-    public final TextView i0(int i, Context context, boolean z) {
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, i);
-        textView.setTextColor(getThemedColor(j6c.A6));
+    @Override // android.webkit.WebChromeClient
+    public final void onReceivedIcon(WebView webView, Bitmap bitmap) {
+        String str;
+        qw0 qw0Var = this.e;
+        HashMap hashMap = qw0Var.Q;
+        if (bitmap == null) {
+            str = "null";
+        } else {
+            str = bitmap.getWidth() + "x" + bitmap.getHeight();
+        }
+        qw0Var.b("onReceivedIcon favicon=".concat(str));
+        if (bitmap != null && (!TextUtils.equals(qw0Var.getUrl(), qw0Var.M) || qw0Var.P == null || bitmap.getWidth() > qw0Var.P.getWidth())) {
+            qw0Var.P = bitmap;
+            qw0Var.M = qw0Var.getUrl();
+            qw0Var.N = true;
+            qw0Var.e();
+        }
+        Bitmap bitmap2 = (Bitmap) hashMap.get(qw0Var.getUrl());
+        if (bitmap != null && (bitmap2 == null || bitmap2.getWidth() < bitmap.getWidth())) {
+            hashMap.put(qw0Var.getUrl(), bitmap);
+        }
+        super.onReceivedIcon(webView, bitmap);
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onReceivedTitle(WebView webView, String str) {
+        qw0 qw0Var = this.e;
+        qw0Var.b("onReceivedTitle title=" + str);
+        if (!qw0Var.h) {
+            qw0Var.K = true;
+            qw0Var.L = str;
+        }
+        vw0 vw0Var = qw0Var.R;
+        if (vw0Var != null) {
+            vw0Var.F();
+        }
+        super.onReceivedTitle(webView, str);
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final void onReceivedTouchIconUrl(WebView webView, String str, boolean z) {
+        this.e.b("onReceivedTouchIconUrl url=" + str + " precomposed=" + z);
+        super.onReceivedTouchIconUrl(webView, str, z);
+    }
+
+    @Override // android.webkit.WebChromeClient
+    public final boolean onShowFileChooser(WebView webView, ValueCallback valueCallback, WebChromeClient.FileChooserParams fileChooserParams) {
+        qw0 qw0Var = this.e;
+        Activity X = bm.X(qw0Var.getContext());
+        if (X == null) {
+            qw0Var.b("onShowFileChooser: no activity, false");
+            return false;
+        }
+        vw0 vw0Var = qw0Var.R;
+        if (vw0Var == null) {
+            qw0Var.b("onShowFileChooser: no container, false");
+            return false;
+        }
+        ValueCallback valueCallback2 = vw0Var.y;
+        if (valueCallback2 != null) {
+            valueCallback2.onReceiveValue(null);
+        }
+        qw0Var.R.y = valueCallback;
+        boolean z = fileChooserParams.getMode() == 1;
+        Intent createIntent = fileChooserParams.createIntent();
         if (z) {
-            textView.setTypeface(cm.o());
+            createIntent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
         }
-        textView.setGravity(1);
-        textView.setIncludeFontPadding(false);
-        Paint.FontMetricsInt fontMetricsInt = textView.getPaint().getFontMetricsInt();
-        textView.setLineSpacing(cm.M(19.0f) - (fontMetricsInt.descent - fontMetricsInt.ascent), 1.0f);
-        return textView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        switch (this.a) {
-            case 0:
-            case 1:
-            case 3:
-            case 9:
-                return false;
-            case 11:
-                return !j6c.I.o();
-            default:
-                return super.isLightStatusBar();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        switch (this.a) {
-            case 11:
-                return true;
-            default:
-                return super.isSupportEdgeToEdge();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onBackPressed(boolean z) {
-        switch (this.a) {
-            case 6:
-                bd7 bd7Var = ((rc7) this.b).s;
-                if (bd7Var == null) {
-                    return true;
-                }
-                if (!z) {
-                    return false;
-                }
-                bd7Var.e(false);
-                return false;
-            default:
-                return super.onBackPressed(z);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        switch (this.a) {
-            case 11:
-                super.onFragmentDestroy();
-                w84 w84Var = (w84) this.b;
-                if (w84Var != null) {
-                    w84Var.h();
-                    break;
-                }
-                break;
-            default:
-                super.onFragmentDestroy();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onPause() {
-        switch (this.a) {
-            case 11:
-                super.onPause();
-                w84 w84Var = (w84) this.b;
-                if (w84Var != null) {
-                    w84Var.h();
-                    break;
-                }
-                break;
-            default:
-                super.onPause();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        switch (this.a) {
-            case 11:
-                super.onResume();
-                w84 w84Var = (w84) this.b;
-                if (w84Var != null) {
-                    w84Var.a();
-                    break;
-                }
-                break;
-            default:
-                super.onResume();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        switch (this.a) {
-            case 7:
-                if (z && z2) {
-                    ((m98) this.b).dismiss();
-                    break;
-                }
-                break;
-            default:
-                super.onTransitionAnimationEnd(z, z2);
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean presentFragment(e eVar) {
-        switch (this.a) {
-            case 1:
-                return false;
-            case 8:
-                e Q = LaunchActivity.Q();
-                if (Q == null) {
-                    return false;
-                }
-                vh0 vh0Var = new vh0();
-                vh0Var.a = true;
-                Q.showAsSheet(eVar, vh0Var);
-                return true;
-            case 9:
-                kub kubVar = ((xl8) this.b).n0;
-                if (kubVar != null) {
-                    kubVar.L(eVar);
-                }
-                return true;
-            default:
-                return super.presentFragment(eVar);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Dialog showDialog(Dialog dialog) {
-        switch (this.a) {
-            case 0:
-                dialog.show();
-                return dialog;
-            case 3:
-                dialog.show();
-                return dialog;
-            case 9:
-                kub kubVar = ((xl8) this.b).n0;
-                if (kubVar != null) {
-                    kubVar.t(dialog);
-                } else if (dialog != null) {
-                    dialog.show();
-                }
-                return dialog;
-            case 10:
-                dialog.show();
-                return dialog;
-            case 14:
-                dialog.show();
-                return dialog;
-            default:
-                return super.showDialog(dialog);
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nw0(Object obj, byte b) {
-        super(null);
-        this.a = b;
-        this.b = obj;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nw0(Bundle bundle) {
-        super(bundle);
-        this.a = (byte) 11;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nw0(e eVar) {
-        super(null);
-        this.a = (byte) 1;
-        this.b = eVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nw0(xb8 xb8Var) {
-        super(null);
-        this.a = (byte) 3;
-        this.b = xb8Var;
-        this.currentAccount = xb8Var.a;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nw0(nx0 nx0Var) {
-        super(null);
-        this.a = (byte) 0;
-        this.b = nx0Var;
-        this.currentAccount = nx0Var.Q;
+        X.startActivityForResult(createIntent, 3000);
+        qw0Var.b("onShowFileChooser: true");
+        return true;
     }
 }

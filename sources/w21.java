@@ -1,53 +1,75 @@
 // default package
 
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class w21 {
-    private int flags;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class w21 extends f31 {
+    private v21 button;
+    private int childrenMeasuredWidth;
+    k0c resourcesProvider;
+    public u31 timerView;
+    private boolean wrapWidth;
 
-    public final void addFlag(int i) {
-        this.flags |= i;
+    public w21(Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        this.resourcesProvider = k0cVar;
     }
 
-    public void clear() {
-        this.flags = 0;
+    public v21 getButton() {
+        return this.button;
     }
 
-    public final void clearFlag(int i) {
-        this.flags &= ~i;
+    @Override // android.view.ViewGroup
+    public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
+        v21 v21Var = this.button;
+        if (v21Var != null && view != v21Var) {
+            i2 = xr1.k(12.0f, v21Var.getMeasuredWidth(), i2);
+        }
+        super.measureChildWithMargins(view, i, i2, i3, i4);
+        if (view != this.button) {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            this.childrenMeasuredWidth = Math.max(this.childrenMeasuredWidth, view.getMeasuredWidth() + marginLayoutParams.leftMargin + marginLayoutParams.rightMargin);
+        }
     }
 
-    public final boolean getFlag(int i) {
-        return (this.flags & i) == i;
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        this.childrenMeasuredWidth = 0;
+        if (this.wrapWidth) {
+            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
+        }
+        super.onMeasure(i, i2);
+        if (this.button == null || View.MeasureSpec.getMode(i) != Integer.MIN_VALUE) {
+            return;
+        }
+        setMeasuredDimension(this.button.getMeasuredWidth() + this.childrenMeasuredWidth, getMeasuredHeight());
     }
 
-    public final boolean hasSupplementalData() {
-        return getFlag(TLObject.FLAG_28);
+    public void setButton(v21 v21Var) {
+        v21 v21Var2 = this.button;
+        if (v21Var2 != null) {
+            removeCallback(v21Var2);
+            removeView(this.button);
+        }
+        this.button = v21Var;
+        if (v21Var != null) {
+            addCallback(v21Var);
+            addView(v21Var, 0, n6f.h(-2.0f, -2.0f, 8388629));
+        }
     }
 
-    public final boolean isEndOfStream() {
-        return getFlag(4);
+    public void setTimer() {
+        u31 u31Var = new u31(getContext(), this.resourcesProvider);
+        this.timerView = u31Var;
+        u31Var.b = 5000L;
+        addView(u31Var, n6f.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    public final boolean isFirstSample() {
-        return getFlag(TLObject.FLAG_27);
-    }
-
-    public final boolean isKeyFrame() {
-        return getFlag(1);
-    }
-
-    public final boolean isLastSample() {
-        return getFlag(TLObject.FLAG_29);
-    }
-
-    public final boolean notDependedOn() {
-        return getFlag(67108864);
-    }
-
-    public final void setFlags(int i) {
-        this.flags = i;
+    public void setWrapWidth() {
+        this.wrapWidth = true;
     }
 }

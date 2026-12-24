@@ -1,35 +1,38 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.UndoView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class wu1 extends x75 {
-    public final /* synthetic */ zw1 l1;
+public final /* synthetic */ class wu1 implements xm7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wu1(zw1 zw1Var, Activity activity, e eVar) {
-        super(activity, eVar);
-        this.l1 = zw1Var;
+    public /* synthetic */ wu1(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // x75
-    public final void x0() {
-        zw1 zw1Var = this.l1;
-        zw1Var.o6();
-        UndoView undoView = zw1Var.Q3;
-        if (undoView == null) {
-            return;
+    @Override // xm7
+    public final void a(int i) {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.Document document = (TLRPC.Document) obj;
+                zv1 zv1Var = ((jv1) obj2).a;
+                if (i > 0 && zv1Var.getParentActivity() != null && zv1Var.fragmentView != null) {
+                    j41.b0(zv1Var).m(fc7.T3(document) ? i41.H : i41.J, i, 0, 0, zv1Var.Ia).j();
+                    break;
+                }
+                break;
+            default:
+                ((int[]) obj2)[0] = i;
+                ((le2) obj).run();
+                break;
         }
-        undoView.j(75, 0L, null);
-        zw1Var.getMessagesController().w4(zw1Var.o6, "CONVERT_GIGAGROUP");
-    }
-
-    @Override // x75
-    public final void y0() {
-        zw1 zw1Var = this.l1;
-        zw1Var.getMessagesController().Q(zw1Var.getParentActivity(), zw1Var.e, zw1Var, new wf1(this, (byte) 9));
     }
 }

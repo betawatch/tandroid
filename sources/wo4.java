@@ -1,16 +1,43 @@
 // default package
 
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class wo4 extends FrameLayout {
-    public ei9 a;
+public final class wo4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yo4 b;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    public /* synthetic */ wo4(yo4 yo4Var, byte b) {
+        this.a = b;
+        this.b = yo4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yo4 yo4Var = this.b;
+        switch (b) {
+            case 0:
+                View view = yo4Var.m;
+                if (view.getWindowVisibility() == 0 && view.isShown()) {
+                    xo4 xo4Var = yo4Var.s;
+                    xo4Var.getClass();
+                    System.currentTimeMillis();
+                    xo4Var.c = false;
+                    yo4Var.s.a();
+                    break;
+                }
+                break;
+            default:
+                View view2 = yo4Var.m;
+                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
+                    xo4 xo4Var2 = yo4Var.s;
+                    xo4Var2.b = false;
+                    xo4Var2.a();
+                    break;
+                }
+                break;
+        }
     }
 }

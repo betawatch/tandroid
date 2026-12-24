@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class v69 extends vo6 {
-    public final /* synthetic */ byte a1;
+import j$.util.Objects;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ v69(int i, byte b) {
-        super(i);
-        this.a1 = b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class v69 {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final String e;
+
+    public v69(String str, String str2, String str3, String str4, String str5) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
     }
 
-    @Override // vo6
-    public final boolean q0() {
-        byte b = this.a1;
-        return true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof v69)) {
+            return false;
+        }
+        v69 v69Var = (v69) obj;
+        return Objects.equals(this.a, v69Var.a) && Objects.equals(this.b, v69Var.b) && Objects.equals(this.c, v69Var.c) && Objects.equals(this.d, v69Var.d) && Objects.equals(this.e, v69Var.e);
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.b;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.d;
+        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
+        String str5 = this.e;
+        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
     }
 }

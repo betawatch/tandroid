@@ -1,103 +1,36 @@
 // default package
 
-import android.text.Editable;
-import android.text.Html;
-import java.util.ArrayDeque;
-import org.xml.sax.Attributes;
-import org.xml.sax.ContentHandler;
-import org.xml.sax.Locator;
-import org.xml.sax.XMLReader;
+import j$.util.function.BiConsumer$-CC;
+import java.util.List;
+import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class b13 implements Html.TagHandler, ContentHandler {
-    public ContentHandler a;
-    public Editable b;
-    public final ArrayDeque c = new ArrayDeque();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b13 implements BiConsumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sz0 b;
 
-    public b13(ipf ipfVar) {
+    public /* synthetic */ b13(sz0 sz0Var, byte b) {
+        this.a = b;
+        this.b = sz0Var;
     }
 
-    public static String a(String str, Attributes attributes) {
-        int length = attributes.getLength();
-        for (int i = 0; i < length; i++) {
-            if (str.equals(attributes.getLocalName(i))) {
-                return attributes.getValue(i);
-            }
-        }
-        return null;
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void characters(char[] cArr, int i, int i2) {
-        this.a.characters(cArr, i, i2);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endDocument() {
-        this.a.endDocument();
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endElement(String str, String str2, String str3) {
-        if (!((Boolean) this.c.removeLast()).booleanValue()) {
-            this.a.endElement(str, str2, str3);
-        }
-        ipf.j4(false, str2, this.b, null);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void endPrefixMapping(String str) {
-        this.a.endPrefixMapping(str);
-    }
-
-    @Override // android.text.Html.TagHandler
-    public final void handleTag(boolean z, String str, Editable editable, XMLReader xMLReader) {
-        if (this.a == null) {
-            this.b = editable;
-            this.a = xMLReader.getContentHandler();
-            xMLReader.setContentHandler(this);
-            this.c.addLast(Boolean.FALSE);
+    @Override // java.util.function.BiConsumer
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        sz0 sz0Var = this.b;
+        switch (b) {
+            case 0:
+                ((f13) sz0Var).S1.addAll((List) obj2);
+                break;
+            default:
+                ((pda) sz0Var).b2.addAll((List) obj2);
+                break;
         }
     }
 
-    @Override // org.xml.sax.ContentHandler
-    public final void ignorableWhitespace(char[] cArr, int i, int i2) {
-        this.a.ignorableWhitespace(cArr, i, i2);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void processingInstruction(String str, String str2) {
-        this.a.processingInstruction(str, str2);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void setDocumentLocator(Locator locator) {
-        this.a.setDocumentLocator(locator);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void skippedEntity(String str) {
-        this.a.skippedEntity(str);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void startDocument() {
-        this.a.startDocument();
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void startElement(String str, String str2, String str3, Attributes attributes) {
-        boolean j4 = ipf.j4(true, str2, this.b, attributes);
-        this.c.addLast(Boolean.valueOf(j4));
-        if (j4) {
-            return;
-        }
-        this.a.startElement(str, str2, str3, attributes);
-    }
-
-    @Override // org.xml.sax.ContentHandler
-    public final void startPrefixMapping(String str, String str2) {
-        this.a.startPrefixMapping(str, str2);
+    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$-CC.$default$andThen(this, biConsumer);
     }
 }

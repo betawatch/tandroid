@@ -1,14 +1,37 @@
 // default package
 
-import android.graphics.Canvas;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class yc7 extends md0 {
-    @Override // md0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.T.getRealCount() > 1) {
-            super.onDraw(canvas);
+public final class yc7 implements ph9 {
+    public final /* synthetic */ bd7 a;
+
+    public yc7(bd7 bd7Var) {
+        this.a = bd7Var;
+    }
+
+    @Override // ph9
+    public final void e(int i, View view) {
+        bd7 bd7Var = this.a;
+        if (bd7Var.a != 1 || bd7Var.r.f.size() <= 1) {
+            return;
         }
+        int i1 = ((fc7) bd7Var.r.f.get(i)).i1();
+        boolean z = bd7Var.r.g.get(i1, false);
+        boolean z2 = !z;
+        if (bd7Var.r.g.size() == 1 && z) {
+            return;
+        }
+        hc7 hc7Var = bd7Var.r;
+        if (z) {
+            hc7Var.g.delete(i1);
+        } else {
+            hc7Var.g.put(i1, z2);
+        }
+        if (view instanceof yd2) {
+            ((yd2) view).z3(z2, z2, true);
+        }
+        bd7Var.l(true);
     }
 }

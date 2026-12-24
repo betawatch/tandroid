@@ -1,52 +1,149 @@
 // default package
 
 import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_getCommonChats;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class zsa extends LinearLayout implements c6c {
-    public final f6c a;
-    public final mi6 b;
-    public final mi6 c;
-    public final f71 d;
-    public final f71 e;
+public final class zsa extends ai9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public boolean e;
+    public boolean f;
+    public boolean h;
+    public int n;
+    public final /* synthetic */ kua r;
 
-    public zsa(Context context, f6c f6cVar) {
-        super(context);
-        this.a = f6cVar;
-        setOrientation(1);
-        int i = j6c.A6;
-        mi6 a = ymf.a(context, 15.0f, i, true, f6cVar);
-        this.b = a;
-        a.setGravity(17);
-        addView(a, zdf.t(-1, -2, 55, 32, 20, 32, 0));
-        mi6 a2 = ymf.a(context, 13.0f, i, false, f6cVar);
-        this.c = a2;
-        a2.setGravity(17);
-        addView(a2, zdf.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        f71 f = cyb.f(24, f6cVar, context, true);
-        this.d = f;
-        f71 f2 = cyb.f(24, f6cVar, context, true);
-        this.e = f2;
-        linearLayout.addView(f, zdf.q(0, 42, 1.0f, v18.w1, 0, 0, 12, 0));
-        linearLayout.addView(f2, zdf.q(0, 42, 1.0f, v18.w1, 0, 0, 0, 0));
-        addView(linearLayout, zdf.t(-1, -2, 55, 24, 18, 24, 16));
+    public zsa(kua kuaVar, Context context) {
+        this.r = kuaVar;
+        this.c = context;
     }
 
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(j6c.A6));
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        int i = cj9Var.f;
+        return i == 14 || i == 25;
     }
 
-    @Override // c6c
-    public final void updateColors() {
-        int i = j6c.A6;
-        f6c f6cVar = this.a;
-        this.b.setTextColor(j6c.u0(i, f6cVar));
-        this.c.setTextColor(j6c.u0(i, f6cVar));
+    public final void E(long j) {
+        e eVar = this.r.h1;
+        if (this.e) {
+            return;
+        }
+        TLMethod_messages_getCommonChats tLMethod_messages_getCommonChats = new TLMethod_messages_getCommonChats();
+        TLRPC.InputUser q1 = eVar.getMessagesController().q1(F());
+        tLMethod_messages_getCommonChats.user_id = q1;
+        if (q1 instanceof TLRPC.TL_inputUserEmpty) {
+            return;
+        }
+        tLMethod_messages_getCommonChats.limit = 100;
+        tLMethod_messages_getCommonChats.max_id = j;
+        this.e = true;
+        f();
+        this.n = eVar.getConnectionsManager().sendRequest(tLMethod_messages_getCommonChats, new mca(this, (byte) 1));
+        eVar.getConnectionsManager().bindRequestToGuid(this.n, eVar.getClassGuid());
+    }
+
+    public final long F() {
+        kua kuaVar = this.r;
+        long j = kuaVar.Z0;
+        return qi3.B(j) ? kuaVar.h1.getMessagesController().a1(Integer.valueOf((int) (j & 4294967295L))).user_id : j;
+    }
+
+    public final boolean G() {
+        TLRPC.User Z1;
+        return (this.d.isEmpty() || (Z1 = this.r.h1.getMessagesController().Z1(Long.valueOf(F()))) == null || Z1.bot || Z1.self || moc.z(Z1)) ? false : true;
+    }
+
+    @Override // gi9
+    public final int b() {
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty() && !this.e) {
+            return 1;
+        }
+        int size = arrayList.size();
+        if (arrayList.isEmpty()) {
+            return size;
+        }
+        if (G()) {
+            size++;
+        }
+        return !this.h ? size + 1 : size;
+    }
+
+    @Override // gi9
+    public final int d(int i) {
+        ArrayList arrayList = this.d;
+        if (arrayList.isEmpty() && !this.e) {
+            return 15;
+        }
+        if (G()) {
+            if (i == 0) {
+                return 25;
+            }
+            i--;
+        }
+        return i < arrayList.size() ? 14 : 16;
+    }
+
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        int i2 = cj9Var.f;
+        View view = cj9Var.a;
+        if (i2 != 14) {
+            if (i2 == 25 && (view instanceof uq6)) {
+                ((uq6) view).b(R.drawable.msg_groups_create, 5, wi6.a0(null, null, 2131751701, moc.k(this.r.h1.getMessagesController().Z1(Long.valueOf(F())), true)), true);
+                return;
+            }
+            return;
+        }
+        if (view instanceof d69) {
+            d69 d69Var = (d69) view;
+            if (G()) {
+                i--;
+            }
+            ArrayList arrayList = this.d;
+            d69Var.x((TLRPC.Chat) arrayList.get(i), null, null, null, false, false);
+            d69Var.M = (i == arrayList.size() - 1 && this.h) ? false : true;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        d69 d69Var;
+        kua kuaVar = this.r;
+        k0c k0cVar = kuaVar.r1;
+        Context context = this.c;
+        if (i == 14) {
+            d69 d69Var2 = new d69(context, k0cVar);
+            d69Var2.F0 = true;
+            d69Var = d69Var2;
+        } else {
+            if (i == 15) {
+                wi G = kua.G(6, kuaVar.Z0, k0cVar, context);
+                G.setLayoutParams(new oi9(-1, -1));
+                return new lh9(G);
+            }
+            if (i != 25) {
+                po4 po4Var = new po4(context, k0cVar);
+                po4Var.setIsSingleCell(true);
+                po4Var.x = false;
+                po4Var.setViewType(1);
+                d69Var = po4Var;
+            } else {
+                uq6 uq6Var = new uq6(context, k0cVar);
+                uq6Var.a(p0c.p6, p0c.o6);
+                uq6Var.setTextLeft(bm.C);
+                d69Var = uq6Var;
+            }
+        }
+        return j47.h(d69Var, d69Var, -1, -2);
     }
 }

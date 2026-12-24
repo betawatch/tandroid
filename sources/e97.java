@@ -1,61 +1,90 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.RemoteCallbackList;
-import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public class e97 {
-    public final MediaSession a;
-    public final d97 b;
-    public final n97 c;
-    public final Bundle e;
-    public fv8 g;
-    public ArrayList h;
-    public p57 i;
-    public byte j;
-    public int k;
-    public b97 l;
-    public oa7 m;
-    public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class e97 extends ma4 {
+    public final jya X;
+    public final /* synthetic */ l97 Y;
 
-    public e97(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
-        this.a = a;
-        d97 d97Var = new d97(this);
-        this.b = d97Var;
-        this.c = new n97(a.getSessionToken(), d97Var);
-        this.e = bundle;
-        a.setFlags(3);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public e97(l97 l97Var) {
+        super(100, false);
+        this.Y = l97Var;
+        this.X = new jya();
     }
 
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str);
-    }
-
-    public final b97 b() {
-        b97 b97Var;
-        synchronized (this.d) {
-            b97Var = this.l;
+    @Override // ma4
+    public final jya B1(int i) {
+        TLRPC.PhotoSize y;
+        b97 b97Var = this.Y.f;
+        jya jyaVar = this.X;
+        int i2 = 0;
+        jyaVar.c = false;
+        if (i == 0) {
+            jyaVar.a = this.m;
+            jyaVar.b = r0.e.h;
+            jyaVar.c = true;
+            return jyaVar;
         }
-        return b97Var;
+        int i3 = i - 1;
+        if (b97Var.I() == null && b97Var.V == null) {
+            i = i3;
+        }
+        jyaVar.a = 0.0f;
+        jyaVar.b = 0.0f;
+        Object J = b97Var.J(i);
+        if (J instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) J;
+            TLRPC.Document document = botInlineResult.document;
+            if (document != null) {
+                TLRPC.PhotoSize y2 = uf4.y(document.thumbs, 90, false, null, false);
+                jyaVar.a = y2 != null ? y2.w : 100.0f;
+                jyaVar.b = y2 != null ? y2.h : 100.0f;
+                while (i2 < botInlineResult.document.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute = botInlineResult.document.attributes.get(i2);
+                    if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                        jyaVar.a = documentAttribute.w;
+                        jyaVar.b = documentAttribute.h;
+                        return jyaVar;
+                    }
+                    i2++;
+                }
+            } else if (botInlineResult.content != null) {
+                while (i2 < botInlineResult.content.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute2 = botInlineResult.content.attributes.get(i2);
+                    if ((documentAttribute2 instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute2 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        jyaVar.a = documentAttribute2.w;
+                        jyaVar.b = documentAttribute2.h;
+                        return jyaVar;
+                    }
+                    i2++;
+                }
+            } else if (botInlineResult.thumb != null) {
+                while (i2 < botInlineResult.thumb.attributes.size()) {
+                    TLRPC.DocumentAttribute documentAttribute3 = botInlineResult.thumb.attributes.get(i2);
+                    if ((documentAttribute3 instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute3 instanceof TLRPC.TL_documentAttributeVideo)) {
+                        jyaVar.a = documentAttribute3.w;
+                        jyaVar.b = documentAttribute3.h;
+                        return jyaVar;
+                    }
+                    i2++;
+                }
+            } else {
+                TLRPC.Photo photo = botInlineResult.photo;
+                if (photo != null && (y = uf4.y(photo.sizes, bm.b1(false), false, null, false)) != null) {
+                    jyaVar.a = y.w;
+                    jyaVar.b = y.h;
+                }
+            }
+        }
+        return jyaVar;
     }
 
-    public oa7 c() {
-        oa7 oa7Var;
-        synchronized (this.d) {
-            oa7Var = this.m;
-        }
-        return oa7Var;
-    }
-
-    public void d(oa7 oa7Var) {
-        synchronized (this.d) {
-            this.m = oa7Var;
-        }
+    @Override // ni9
+    public final int z() {
+        b97 b97Var = this.Y.f;
+        return (b97Var.I() == null && b97Var.V == null) ? A() : A() - 1;
     }
 }

@@ -1,114 +1,131 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+import android.graphics.Rect;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class yl1 extends bga {
-    public final a31 g;
-    public final /* synthetic */ AtomicReferenceArray h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yl1 implements View.OnLayoutChangeListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public yl1(long j, yl1 yl1Var, a31 a31Var, int i) {
-        super(j, yl1Var, i);
-        this.g = a31Var;
-        this.h = new AtomicReferenceArray(c31.b << 1);
+    public /* synthetic */ yl1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // bga
-    public final int g() {
-        return c31.b;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
-    
-        n(r5, null);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
-    
-        if (r0 == false) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
-    
-        r2.getClass();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
-    
-        return;
-     */
-    @Override // bga
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h(int i, i13 i13Var) {
-        int i2 = c31.b;
-        boolean z = i >= i2;
-        if (z) {
-            i -= i2;
-        }
-        this.h.get(i << 1);
-        while (true) {
-            Object l = l(i);
-            boolean z2 = l instanceof n9d;
-            a31 a31Var = this.g;
-            if (z2 || (l instanceof o9d)) {
-                if (k(i, l, z ? c31.j : c31.k)) {
-                    n(i, null);
-                    m(i, !z);
-                    if (z) {
-                        a31Var.getClass();
-                        return;
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        byte b = this.a;
+        byte b2 = 1;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                zl1 zl1Var = (zl1) obj;
+                zl1Var.c.setPivotX(r4.getMeasuredWidth() * 0.7f);
+                zl1Var.b.setPivotX(r3.getMeasuredWidth() * 0.7f);
+                break;
+            case 1:
+                view.post((di7) obj);
+                break;
+            case 2:
+                ((zv1) obj).Vc();
+                break;
+            case 3:
+                ez ezVar = ((u22) obj).b;
+                if (ezVar != null) {
+                    if (i != i5 || i2 != i6 || i3 != i7 || i4 != i8) {
+                        ezVar.requestLayout();
+                        break;
                     }
-                    return;
                 }
-            } else {
-                if (l == c31.j || l == c31.k) {
+                break;
+            case 4:
+                e35 e35Var = (e35) obj;
+                if (i4 - i2 != i8 - i6) {
+                    bm.g3(new u25(e35Var, (byte) 2));
                     break;
                 }
-                if (l != c31.g && l != c31.f) {
-                    if (l == c31.i || l == c31.d || l == c31.l) {
-                        return;
-                    }
-                    wd5.j(l, "unexpected state: ");
-                    return;
+                break;
+            case 5:
+                y73 y73Var = (y73) obj;
+                if (i4 - i2 != i8 - i6) {
+                    y73Var.post(new ya5(y73Var, (byte) 18));
+                    break;
                 }
-            }
+                break;
+            case 6:
+                g16 g16Var = (g16) obj;
+                if (g16Var.G()) {
+                    g16Var.R();
+                    break;
+                }
+                break;
+            case 7:
+                ((r46) obj).d();
+                break;
+            case 8:
+                ((za9) obj).run();
+                break;
+            case 9:
+                ((ky9) obj).c0();
+                break;
+            case 10:
+                ((bna) obj).q0();
+                break;
+            case 11:
+                kua kuaVar = (kua) obj;
+                if (i4 - i2 != i8 - i6 && kuaVar.A1 != 0) {
+                    view.post(new qqa(kuaVar, b2));
+                    break;
+                }
+                break;
+            case 12:
+                qfb qfbVar = (qfb) obj;
+                cc9 cc9Var = qfbVar.h;
+                if (cc9Var != null && cc9Var.getLayout() != null) {
+                    qfbVar.G = cc9Var.getLayout().getLineWidth(0);
+                    break;
+                }
+                break;
+            case 13:
+                dpc dpcVar = (dpc) obj;
+                if (i4 - i2 != i8 - i6) {
+                    bm.g3(new yoc(dpcVar, b2));
+                    break;
+                }
+                break;
+            case 14:
+                x6d x6dVar = (x6d) obj;
+                if (i3 - i != i7 - i5 || i4 - i2 != i8 - i6) {
+                    Iterator it = x6dVar.f.values().iterator();
+                    while (it.hasNext()) {
+                        ((w6d) it.next()).K = false;
+                    }
+                    x6dVar.h0();
+                    break;
+                }
+                break;
+            default:
+                b7d b7dVar = (b7d) obj;
+                if (i4 - i2 < i8 - i6) {
+                    ArrayList arrayList = b7dVar.w;
+                    int size = arrayList.size();
+                    int i9 = 0;
+                    while (i9 < size) {
+                        Object obj2 = arrayList.get(i9);
+                        i9++;
+                        h9d h9dVar = (h9d) obj2;
+                        if (h9dVar.hasFocus()) {
+                            h9dVar.requestRectangleOnScreen(new Rect(0, 0, h9dVar.getWidth(), h9dVar.getHeight()), true);
+                            break;
+                        }
+                    }
+                    break;
+                }
+                break;
         }
-    }
-
-    public final boolean k(int i, Object obj, Object obj2) {
-        AtomicReferenceArray atomicReferenceArray;
-        int i2 = (i << 1) + 1;
-        do {
-            atomicReferenceArray = this.h;
-            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
-                return true;
-            }
-        } while (atomicReferenceArray.get(i2) == obj);
-        return false;
-    }
-
-    public final Object l(int i) {
-        return this.h.get((i << 1) + 1);
-    }
-
-    public final void m(int i, boolean z) {
-        if (z) {
-            a31 a31Var = this.g;
-            a31Var.getClass();
-            a31Var.F((this.d * c31.b) + i);
-        }
-        i();
-    }
-
-    public final void n(int i, Object obj) {
-        this.h.set(i << 1, obj);
-    }
-
-    public final void o(int i, cv3 cv3Var) {
-        this.h.set((i << 1) + 1, cv3Var);
     }
 }

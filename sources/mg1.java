@@ -1,104 +1,70 @@
 // default package
 
-import android.opengl.EGLDisplay;
-import android.util.SparseArray;
-import j$.util.Objects;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Executor;
+import j$.util.function.Function$-CC;
+import java.util.List;
+import java.util.function.Function;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mg1 implements oyc {
+public final /* synthetic */ class mg1 implements Function {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
 
-    public /* synthetic */ mg1(Object obj, Object obj2, byte b) {
+    public /* synthetic */ mg1(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = obj2;
     }
 
-    @Override // oyc
-    public final void run() {
-        switch (this.a) {
+    public final /* synthetic */ Function andThen(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$andThen(this, function);
+    }
+
+    @Override // java.util.function.Function
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
             case 0:
-                ((k85) ((p97) this.b).b).d((l85) this.c);
-                return;
-            case 1:
-                ((wi3) this.b).b((vi3) this.c, true);
-                return;
-            case 2:
-                oe4 oe4Var = (oe4) this.b;
-                if (((lh3) this.c) == oe4Var.e) {
-                    oe4Var.y++;
-                    oe4Var.w();
-                    return;
+                fh1 fh1Var = (fh1) obj2;
+                Long l = (Long) obj;
+                if (l.longValue() >= 0) {
+                    return moc.l(fh1Var.getMessagesController().Z1(l));
                 }
-                return;
-            case 3:
-                mp4 mp4Var = (mp4) this.b;
-                dyb dybVar = (dyb) this.c;
-                if (mp4Var.o != null || Objects.equals(mp4Var.z, dybVar)) {
-                    return;
+                TLRPC.Chat M0 = fh1Var.getMessagesController().M0(Long.valueOf(-l.longValue()));
+                if (M0 != null) {
+                    return M0.title;
                 }
-                dyb dybVar2 = mp4Var.z;
-                if (dybVar2 != null && (dybVar == null || !dybVar2.a.equals(dybVar.a))) {
-                    Executor executor = mp4Var.i;
-                    EGLDisplay eGLDisplay = mp4Var.d;
-                    if (mp4Var.B != null) {
-                        try {
-                            try {
-                                lh3 lh3Var = mp4Var.s;
-                                if (lh3Var != null) {
-                                    lh3Var.release();
-                                    mp4Var.s = null;
-                                }
-                                c0e.m(eGLDisplay, mp4Var.e, mp4Var.f, 1, 1);
-                                c0e.l(eGLDisplay, mp4Var.B);
-                            } catch (kyc e) {
-                                executor.execute(new hm4(mp4Var, e, (byte) 10));
-                            } catch (n85 e2) {
-                                executor.execute(new hm4(mp4Var, e2, (byte) 9));
-                            }
-                        } finally {
-                            mp4Var.B = null;
-                        }
-                    }
-                }
-                dyb dybVar3 = mp4Var.z;
-                mp4Var.y = (dybVar3 != null && dybVar != null && dybVar3.b == dybVar.b && dybVar3.c == dybVar.c && dybVar3.d == dybVar.d) ? false : true;
-                mp4Var.z = dybVar;
-                return;
-            case 4:
-                sw6 sw6Var = (sw6) this.b;
-                pac pacVar = (pac) this.c;
-                ((k85) sw6Var.d).c((e85) sw6Var.c, pacVar.a, pacVar.b);
-                return;
-            case 5:
-                x2c x2cVar = (x2c) this.b;
-                l85 l85Var = (l85) this.c;
-                rv7 rv7Var = x2cVar.e;
-                rv7Var.getClass();
-                int i = l85Var.a;
-                c0e.j();
-                uv7 uv7Var = rv7Var.a;
-                SparseArray sparseArray = uv7Var.j;
-                String str = ovc.a;
-                nif.q(sparseArray.indexOfKey(i) >= 0);
-                sv7 sv7Var = (sv7) sparseArray.get(i);
-                sv7Var.a.a(sv7Var.b);
-                sparseArray.remove(i);
-                uv7Var.b();
-                return;
+                return null;
             default:
-                pyc pycVar = (pyc) this.b;
-                CountDownLatch countDownLatch = (CountDownLatch) this.c;
-                synchronized (pycVar.e) {
-                    pycVar.g = false;
+                ca0 ca0Var = (ca0) obj2;
+                v13 v13Var = (v13) obj;
+                ba0 a = ca0Var.a();
+                ea0 ea0Var = ca0Var.c;
+                da0 a2 = ea0Var.a();
+                fa0 fa0Var = ea0Var.a;
+                List list = fa0Var.a;
+                ha0 ha0Var = fa0Var.b;
+                q13 q13Var = fa0Var.c;
+                ia0 ia0Var = fa0Var.e;
+                List list2 = fa0Var.f;
+                if (list2 != null) {
+                    a2.a = new fa0(list, ha0Var, q13Var, v13Var, ia0Var, list2);
+                    a.c = a2.a();
+                    return a.a();
                 }
-                countDownLatch.countDown();
-                return;
+                StringBuilder sb = new StringBuilder();
+                if (list2 == null) {
+                    sb.append(" binaries");
+                }
+                cub.b(xu2.m("Missing required properties:", sb));
+                return null;
         }
+    }
+
+    public final /* synthetic */ Function compose(Function function) {
+        byte b = this.a;
+        return Function$-CC.$default$compose(this, function);
     }
 }

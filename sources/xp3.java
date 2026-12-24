@@ -1,41 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xp3 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class xp3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zp3 b;
+    public final /* synthetic */ cq3 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ xp3(zp3 zp3Var, byte b) {
+    public /* synthetic */ xp3(cq3 cq3Var, String str, byte b) {
         this.a = b;
-        this.b = zp3Var;
+        this.b = cq3Var;
+        this.c = str;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        zp3 zp3Var = this.b;
+        String str = this.c;
+        cq3 cq3Var = this.b;
         switch (b) {
             case 0:
-                zp3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zp3Var.requestLayout();
-                lx2 lx2Var = zp3Var.c;
-                if (lx2Var != null) {
-                    lx2Var.accept(Float.valueOf(zp3Var.a));
-                    break;
-                }
+                cq3Var.D(str);
                 break;
             default:
-                zp3Var.getClass();
-                zp3Var.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zp3Var.requestLayout();
-                lx2 lx2Var2 = zp3Var.c;
-                if (lx2Var2 != null) {
-                    lx2Var2.accept(Float.valueOf(zp3Var.a));
-                    break;
-                }
+                cq3Var.L = str;
+                vo3 vo3Var = new vo3(qgc.B0(qgc.G0(str, null, null)), 0L, null, false);
+                vo3Var.e = str;
+                vo3Var.f = R.drawable.outline_ai_translate2;
+                cq3Var.c(vo3Var);
                 break;
         }
     }

@@ -1,169 +1,234 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.ImageView;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* loaded from: classes.dex */
-public final class kd4 extends c4 {
-    public static final Parcelable.Creator<kd4> CREATOR = new roe((byte) 23);
-    public final String a;
-    public final byte[] b;
-    public final byte[][] c;
-    public final byte[][] d;
-    public final byte[][] e;
-    public final byte[][] f;
-    public final int[] h;
-    public final byte[][] n;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kd4 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public kd4(String str, byte[] bArr, byte[][] bArr2, byte[][] bArr3, byte[][] bArr4, byte[][] bArr5, int[] iArr, byte[][] bArr6) {
-        this.a = str;
-        this.b = bArr;
-        this.c = bArr2;
-        this.d = bArr3;
-        this.e = bArr4;
-        this.f = bArr5;
-        this.h = iArr;
-        this.n = bArr6;
+    public /* synthetic */ kd4(g16 g16Var, RectF rectF) {
+        this.a = (byte) 25;
+        this.b = g16Var;
     }
 
-    public static List b(int[] iArr) {
-        if (iArr == null) {
-            return Collections.EMPTY_LIST;
-        }
-        ArrayList arrayList = new ArrayList(iArr.length);
-        int length = iArr.length;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
         int i = 0;
-        while (i < length) {
-            i = ny6.e(iArr[i], i, 1, arrayList);
-        }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static List c(byte[][] bArr) {
-        if (bArr == null) {
-            return Collections.EMPTY_LIST;
-        }
-        ArrayList arrayList = new ArrayList(bArr.length);
-        for (byte[] bArr2 : bArr) {
-            arrayList.add(Base64.encodeToString(bArr2, 3));
-        }
-        Collections.sort(arrayList);
-        return arrayList;
-    }
-
-    public static void d(StringBuilder sb, String str, byte[][] bArr) {
-        String str2;
-        sb.append(str);
-        sb.append("=");
-        if (bArr == null) {
-            str2 = "null";
-        } else {
-            sb.append("(");
-            int length = bArr.length;
-            boolean z = true;
-            int i = 0;
-            while (i < length) {
-                byte[] bArr2 = bArr[i];
-                if (!z) {
-                    sb.append(", ");
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                sd4 sd4Var = (sd4) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                while (i < sd4Var.getChildCount()) {
+                    sd4Var.getChildAt(i).setAlpha(floatValue);
+                    i++;
                 }
-                sb.append("'");
-                sb.append(Base64.encodeToString(bArr2, 3));
-                sb.append("'");
-                i++;
-                z = false;
-            }
-            str2 = ")";
-        }
-        sb.append(str2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof kd4) {
-            kd4 kd4Var = (kd4) obj;
-            if (bwf.a(this.a, kd4Var.a) && Arrays.equals(this.b, kd4Var.b) && bwf.a(c(this.c), c(kd4Var.c)) && bwf.a(c(this.d), c(kd4Var.d)) && bwf.a(c(this.e), c(kd4Var.e)) && bwf.a(c(this.f), c(kd4Var.f)) && bwf.a(b(this.h), b(kd4Var.h)) && bwf.a(c(this.n), c(kd4Var.n))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final String toString() {
-        String sb;
-        StringBuilder l = y40.l("ExperimentTokens", "(");
-        String str = this.a;
-        if (str == null) {
-            sb = "null";
-        } else {
-            StringBuilder sb2 = new StringBuilder(String.valueOf(str).length() + 2);
-            sb2.append("'");
-            sb2.append(str);
-            sb2.append("'");
-            sb = sb2.toString();
-        }
-        l.append(sb);
-        l.append(", direct=");
-        byte[] bArr = this.b;
-        if (bArr == null) {
-            l.append("null");
-        } else {
-            l.append("'");
-            l.append(Base64.encodeToString(bArr, 3));
-            l.append("'");
-        }
-        l.append(", ");
-        d(l, "GAIA", this.c);
-        l.append(", ");
-        d(l, "PSEUDO", this.d);
-        l.append(", ");
-        d(l, "ALWAYS", this.e);
-        l.append(", ");
-        d(l, "OTHER", this.f);
-        l.append(", ");
-        l.append("weak");
-        l.append("=");
-        int[] iArr = this.h;
-        if (iArr == null) {
-            l.append("null");
-        } else {
-            l.append("(");
-            int length = iArr.length;
-            boolean z = true;
-            int i = 0;
-            while (i < length) {
-                int i2 = iArr[i];
-                if (!z) {
-                    l.append(", ");
+                break;
+            case 1:
+                sd4 sd4Var2 = (sd4) ((ld4) obj).d;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                sd4Var2.I = floatValue2;
+                float min = Math.min(1.0f, floatValue2 * 1.4f);
+                while (i < sd4Var2.getChildCount()) {
+                    sd4Var2.getChildAt(i).setAlpha(min);
+                    sd4Var2.getChildAt(i).setTranslationY((1.0f - sd4Var2.I) * bm.M(6.0f));
+                    i++;
                 }
-                l.append(i2);
-                i++;
-                z = false;
-            }
-            l.append(")");
+                sd4Var2.requestLayout();
+                break;
+            case 2:
+                nd4 nd4Var = (nd4) obj;
+                nd4Var.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nd4Var.b();
+                nd4Var.invalidate();
+                break;
+            case 3:
+                ej4 ej4Var = (ej4) obj;
+                ej4Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ej4Var.invalidate();
+                break;
+            case 4:
+                ((ck4) obj).f(valueAnimator);
+                break;
+            case 5:
+                ck4 ck4Var = ((uj4) obj).F;
+                ck4Var.G.invalidate();
+                ck4Var.invalidate();
+                break;
+            case 6:
+                bl4 bl4Var = (bl4) obj;
+                bl4Var.getClass();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ImageView imageView = bl4Var.c;
+                imageView.setAlpha(floatValue3);
+                float f = (floatValue3 * 0.5f) + 0.5f;
+                imageView.setScaleX(f);
+                imageView.setScaleY(f);
+                View view = bl4Var.f;
+                float f2 = 1.0f - floatValue3;
+                view.setAlpha(f2);
+                float f3 = (f2 * 0.5f) + 0.5f;
+                view.setScaleX(f3);
+                view.setScaleY(f3);
+                break;
+            case 7:
+                no4 no4Var = (no4) obj;
+                no4Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                no4Var.i();
+                break;
+            case 8:
+                oo4 oo4Var = (oo4) obj;
+                oo4Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                oo4Var.invalidate();
+                break;
+            case 9:
+                ((tp4) obj).o.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 10:
+                ((py4) obj).h1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 11:
+                a15 a15Var = (a15) obj;
+                a15Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                a15Var.invalidate();
+                break;
+            case 12:
+                p15 p15Var = (p15) obj;
+                p15Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p15Var.invalidateSelf();
+                break;
+            case 13:
+                c25 c25Var = (c25) obj;
+                c25Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c25Var.invalidate();
+                mn4 mn4Var = c25Var.x;
+                if (mn4Var != null) {
+                    mn4Var.run();
+                    break;
+                }
+                break;
+            case 14:
+                jg5 jg5Var = (jg5) obj;
+                jg5Var.K2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jg5Var.F1(true);
+                jg5Var.k1.invalidate();
+                jg5Var.F1.invalidate();
+                break;
+            case 15:
+                wf5 wf5Var = (wf5) obj;
+                wf5Var.h = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                wf5Var.a.invalidate();
+                break;
+            case 16:
+                zf5 zf5Var = (zf5) obj;
+                zf5Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jg5 jg5Var2 = zf5Var.L;
+                jg5Var2.F1.invalidate();
+                jg5Var2.P3.invalidate();
+                jg5Var2.b.invalidate();
+                jg5Var2.B1();
+                break;
+            case 17:
+                qh5 qh5Var = (qh5) obj;
+                oh5 oh5Var = qh5Var.a;
+                if (!qh5Var.H) {
+                    float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                    qh5Var.d0 = floatValue4;
+                    qh5Var.W.setPinnedProgress(floatValue4);
+                    oh5Var.setScaleX(1.0f - (qh5Var.d0 * 0.6f));
+                    oh5Var.setScaleY(1.0f - (qh5Var.d0 * 0.6f));
+                    if (qh5Var.Y) {
+                        qh5Var.j();
+                        break;
+                    }
+                }
+                break;
+            case 18:
+                xh5 xh5Var = (xh5) obj;
+                xh5Var.r = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                xh5Var.d();
+                break;
+            case 19:
+                xj5 xj5Var = (xj5) obj;
+                mf0 mf0Var = xj5Var.a;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f4 = xj5Var.I ? 1.0f - (0.18f * floatValue5) : 0.82f + (0.18f * floatValue5);
+                mf0Var.setScaleX(f4);
+                mf0Var.setScaleY(f4);
+                if (!xj5Var.I) {
+                    floatValue5 = 1.0f - floatValue5;
+                }
+                xj5Var.J = floatValue5;
+                xj5Var.invalidate();
+                break;
+            case 20:
+                in5 in5Var = (in5) obj;
+                in5Var.A0 = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                in5Var.invalidate();
+                break;
+            case 21:
+                wu5 wu5Var = (wu5) obj;
+                wu5Var.getClass();
+                wu5Var.i = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 22:
+                k06 k06Var = (k06) obj;
+                k06Var.X1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k06Var.b.invalidate();
+                break;
+            case 23:
+                k06 k06Var2 = ((j06) obj).e;
+                k06Var2.a2 = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                k06Var2.b.invalidate();
+                break;
+            case 24:
+                ((c16) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 25:
+                g16 g16Var = (g16) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                c16 c16Var = g16Var.E;
+                if (c16Var != null) {
+                    c16Var.setProgress(floatValue6);
+                }
+                g16Var.y(floatValue6);
+                break;
+            case 26:
+                n36 n36Var = (n36) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                n36Var.s = floatValue7;
+                n36Var.d(floatValue7);
+                break;
+            case 27:
+                LimitPreviewView limitPreviewView = (LimitPreviewView) obj;
+                int i2 = LimitPreviewView.p0;
+                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                limitPreviewView.c0 = floatValue8 < 0.5f ? (floatValue8 / 0.5f) * (-7.0f) : (1.0f - ((floatValue8 - 0.5f) / 0.5f)) * (-7.0f);
+                break;
+            case 28:
+                ag6 ag6Var = (ag6) obj;
+                ag6Var.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ag6Var.invalidateSelf();
+                break;
+            default:
+                kf8 kf8Var = (kf8) obj;
+                float floatValue9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kf8Var.c.setAlpha(floatValue9);
+                kf8Var.a.setAlpha(bm.V1(0.0f, 0.5f, floatValue9));
+                kf8Var.invalidate();
+                break;
         }
-        l.append(", ");
-        d(l, "directs", this.n);
-        l.append(")");
-        return l.toString();
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.c(parcel, 3, this.b);
-        hkf.d(parcel, 4, this.c);
-        hkf.d(parcel, 5, this.d);
-        hkf.d(parcel, 6, this.e);
-        hkf.d(parcel, 7, this.f);
-        hkf.g(parcel, 8, this.h);
-        hkf.d(parcel, 9, this.n);
-        hkf.s(parcel, r);
+    public /* synthetic */ kd4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

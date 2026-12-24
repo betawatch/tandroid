@@ -1,27 +1,46 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class hj9 extends bn9 {
-    public final /* synthetic */ pj9 j3;
+public final class hj9 extends FrameLayout {
+    public View a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hj9(pj9 pj9Var, Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        this.j3 = pj9Var;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        View view = this.a;
+        if (view == null) {
+            ViewParent parent = getParent();
+            while (true) {
+                if (!(parent instanceof View)) {
+                    view = null;
+                    break;
+                } else {
+                    if (parent instanceof RecyclerView) {
+                        view = (RecyclerView) parent;
+                        break;
+                    }
+                    parent = parent.getParent();
+                }
+            }
+        }
+        int max = view != null ? Math.max(0, (view.getMeasuredHeight() - view.getPaddingTop()) - view.getPaddingBottom()) : 0;
+        if (max > 0) {
+            i2 = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        pj9 pj9Var = this.j3;
-        of7 of7Var = pj9Var.N;
-        if (of7Var != null) {
-            of7Var.measure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), 0));
+    public void setViewportView(View view) {
+        if (this.a == view) {
+            return;
         }
-        super.onMeasure(i, i2);
-        pj9Var.f();
+        this.a = view;
+        requestLayout();
     }
 }

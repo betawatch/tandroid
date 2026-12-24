@@ -1,38 +1,136 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.PremiumPreviewFragment;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.RectF;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class d19 extends iia {
-    public final /* synthetic */ tm7 i2;
-    public final /* synthetic */ zha[] j2;
-    public final /* synthetic */ PremiumPreviewFragment k2;
+public final class d19 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d19(PremiumPreviewFragment premiumPreviewFragment, PremiumPreviewFragment premiumPreviewFragment2, Activity activity, Integer num, int i, f6c f6cVar, int i2, tm7 tm7Var, zha[] zhaVarArr) {
-        super(premiumPreviewFragment2, activity, true, num, i, true, f6cVar, i2);
-        this.k2 = premiumPreviewFragment;
-        this.i2 = tm7Var;
-        this.j2 = zhaVarArr;
+    public /* synthetic */ d19(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // iia
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
-    }
-
-    @Override // iia
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        this.i2.a(l, num);
-        zha zhaVar = this.j2[0];
-        if (zhaVar != null) {
-            this.k2.y0 = null;
-            zhaVar.dismiss();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 1:
+                profileActivity.Y5 = null;
+                break;
+            case 4:
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        x45 x45Var;
+        a aVar;
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                x45Var = ((e) profileActivity).glassEngine;
+                x45Var.g();
+                aVar = ((e) profileActivity).actionBar;
+                aVar.J(profileActivity.q2 ? 1090519039 : profileActivity.t6 != null ? 553648127 : p0c.u0(p0c.Z7, profileActivity.A0), false);
+                z09 z09Var = profileActivity.f0;
+                ImageReceiver imageReceiver = z09Var.V;
+                fn l = imageReceiver.l();
+                if (l != null) {
+                    l.w(z09Var);
+                }
+                imageReceiver.f();
+                iu5 iu5Var = z09Var.a0;
+                if (iu5Var != null) {
+                    iu5Var.a();
+                    z09Var.a0 = null;
+                }
+                z09Var.W = 0.0f;
+                z09Var.invalidate();
+                profileActivity.I0 = false;
+                profileActivity.v4(false);
+                break;
+            case 1:
+                if (profileActivity.Y5 != null && !profileActivity.b6) {
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    profileActivity.Z5 = animatorSet;
+                    animatorSet.playTogether(ObjectAnimator.ofFloat(profileActivity, profileActivity.q5, 1.0f));
+                    profileActivity.Z5.setDuration(100L);
+                    profileActivity.Z5.addListener(new t58(this, (byte) 29));
+                    profileActivity.Z5.start();
+                }
+                profileActivity.v4(false);
+                profileActivity.Y5 = null;
+                break;
+            case 2:
+                super.onAnimationEnd(animator);
+                RectF rectF = ProfileActivity.g7;
+                profileActivity.b3(true);
+                break;
+            case 3:
+                AnimatorSet animatorSet2 = profileActivity.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    profileActivity.w = null;
+                    break;
+                }
+                break;
+            case 4:
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+                profileActivity.k2.removeListener(this);
+                profileActivity.d1.setBackgroundColor(-16777216);
+                profileActivity.Y.setVisibility(8);
+                profileActivity.o0.setVisibility(0);
+                profileActivity.o0.setAlpha(1.0f);
+                break;
+            case 5:
+                profileActivity.k2.removeListener(this);
+                profileActivity.o0.setVisibility(8);
+                profileActivity.o0.setAlpha(1.0f);
+                break;
+            default:
+                profileActivity.x0 = null;
+                profileActivity.fragmentView.invalidate();
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            case 4:
+                RectF rectF = ProfileActivity.g7;
+                ProfileActivity profileActivity = this.b;
+                profileActivity.G3(false);
+                profileActivity.o0.setAnimatedFileMaybe(profileActivity.f0.getImageReceiver().l());
+                profileActivity.o0.L();
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    private final void a(Animator animator) {
     }
 }

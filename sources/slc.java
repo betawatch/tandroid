@@ -1,82 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Looper;
-import androidx.media3.effect.DefaultVideoFrameProcessor$Factory$Builder;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class slc {
-    public static final hp9 n;
-    public final Context a;
-    public String b;
-    public qlc c;
-    public final hp9 d;
-    public final boolean e;
-    public final short f;
-    public bk6 g;
-    public final pvf h;
-    public final ui3 i;
-    public final pf3 j;
-    public final ah3 k;
-    public Looper l;
-    public final zk0 m;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class slc implements cqc {
+    public final /* synthetic */ byte a;
 
-    static {
-        Integer valueOf = Integer.valueOf(v18.J2);
-        Integer valueOf2 = Integer.valueOf(v18.s4);
-        xu4 xu4Var = uz5.b;
-        Object[] objArr = {0, 90, valueOf, valueOf2};
-        ygf.a(4, objArr);
-        n = uz5.o(4, objArr);
-    }
-
-    /* JADX WARN: Type inference failed for: r1v2, types: [int, short] */
-    public slc(Context context) {
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.f = ulc.u;
-        xu4 xu4Var = uz5.b;
-        hp9 hp9Var = hp9.e;
-        this.h = new pvf((byte) 17);
-        this.i = new DefaultVideoFrameProcessor$Factory$Builder().build();
-        this.j = new pf3(new n51(applicationContext));
-        this.k = new ah3((byte) 0);
-        Looper B = ovc.B();
-        this.l = B;
-        this.g = new bk6(B);
-        if (Build.VERSION.SDK_INT >= 35) {
-            this.e = true;
-            this.m = new zk0(context, false);
+    @Override // cqc
+    public final void a(Object obj) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                View view = (View) obj;
+                if (view instanceof jdc) {
+                    ((jdc) view).a(true);
+                    break;
+                }
+                break;
         }
-        this.d = n;
-    }
-
-    public final ulc a() {
-        jr a;
-        qlc qlcVar = this.c;
-        if (qlcVar == null) {
-            a = new jr();
-            a.a = -1;
-        } else {
-            a = qlcVar.a();
-        }
-        String str = this.b;
-        if (str != null) {
-            a.t(str);
-        }
-        qlc e = a.e();
-        this.c = e;
-        String str2 = e.b;
-        ah3 ah3Var = this.k;
-        if (str2 != null) {
-            nif.s(((l06) ah3Var.a).a(ns7.h(str2)).contains(str2), "Unsupported sample MIME type %s", str2);
-        }
-        String str3 = this.c.c;
-        if (str3 != null) {
-            nif.s(((l06) ah3Var.a).a(ns7.h(str3)).contains(str3), "Unsupported sample MIME type %s", str3);
-        }
-        return new ulc(this.a, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.j, ah3Var, this.l, this.m);
     }
 }

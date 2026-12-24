@@ -1,15 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public interface lmd {
-    void b(boolean z);
+import android.os.Bundle;
 
-    void d();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class lmd implements q65, r65 {
+    public final ap a;
+    public final boolean b;
+    public vkd c;
 
-    void h();
+    public lmd(ap apVar, boolean z) {
+        this.a = apVar;
+        this.b = z;
+    }
 
-    void j();
+    @Override // q65
+    public final void onConnected(Bundle bundle) {
+        raf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnected(bundle);
+    }
 
-    void setCursor(String str);
+    @Override // r65
+    public final void onConnectionFailed(kv2 kv2Var) {
+        ap apVar = this.a;
+        boolean z = this.b;
+        raf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        vkd vkdVar = this.c;
+        vkdVar.a.lock();
+        try {
+            vkdVar.m.q(kv2Var, apVar, z);
+        } finally {
+            vkdVar.a.unlock();
+        }
+    }
+
+    @Override // q65
+    public final void onConnectionSuspended(int i) {
+        raf.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
+        this.c.onConnectionSuspended(i);
+    }
 }

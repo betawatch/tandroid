@@ -1,38 +1,40 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i implements TextView.OnEditorActionListener {
+public final /* synthetic */ class i implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditTextBoldCursor b;
+    public final /* synthetic */ j41 b;
 
-    public /* synthetic */ i(EditTextBoldCursor editTextBoldCursor, byte b) {
+    public /* synthetic */ i(j41 j41Var, byte b) {
         this.a = b;
-        this.b = editTextBoldCursor;
+        this.b = j41Var;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        EditTextBoldCursor editTextBoldCursor = this.b;
+        j41 j41Var = this.b;
         switch (b) {
             case 0:
-                if (i == 3) {
-                    cm.w1(editTextBoldCursor);
-                    break;
-                }
+                new lv8(42, j41Var.c, j41Var.X()).show();
                 break;
             default:
-                if (i == 3) {
-                    cm.w1(editTextBoldCursor);
-                    break;
+                if (LaunchActivity.T() != null) {
+                    if (j41Var == null) {
+                        j41Var = j41.b0(LaunchActivity.T());
+                    }
+                    if (j41Var != null) {
+                        b41 I = j41Var.I(R.raw.msg_antispam, wi6.M0(2131745812, null), wi6.M0(2131745775, null));
+                        I.j = 5000;
+                        I.j();
+                        break;
+                    }
                 }
                 break;
         }
-        return true;
     }
 }

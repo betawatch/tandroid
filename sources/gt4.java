@@ -1,38 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class gt4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nt4 b;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Handler;
+import android.view.View;
+import android.view.Window;
 
-    public /* synthetic */ gt4(nt4 nt4Var, byte b) {
-        this.a = b;
-        this.b = nt4Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class gt4 extends r1f implements mvc, ma6, p4a, lu4 {
+    public final Activity a;
+    public final Context b;
+    public final Handler c;
+    public final iu4 d;
+    public final /* synthetic */ ht4 e;
+
+    public gt4(ht4 ht4Var) {
+        this.e = ht4Var;
+        Handler handler = new Handler();
+        this.a = ht4Var;
+        this.b = ht4Var;
+        this.c = handler;
+        this.d = new iu4();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nt4 nt4Var = this.b;
-        switch (b) {
-            case 0:
-                nt4Var.t();
-                if (nt4Var.b.g()) {
-                    cm.g3(this, 500L);
-                    break;
-                }
-                break;
-            default:
-                if (!nt4Var.b.A()) {
-                    nt4Var.y = false;
-                    nt4Var.q(false);
-                    nt4Var.A = false;
-                    break;
-                } else {
-                    cm.g3(this, 1500L);
-                    break;
-                }
-        }
+    @Override // r1f
+    public final View b(int i) {
+        return this.e.findViewById(i);
+    }
+
+    @Override // r1f
+    public final boolean c() {
+        Window window = this.e.getWindow();
+        return (window == null || window.peekDecorView() == null) ? false : true;
+    }
+
+    @Override // mvc
+    public final lvc f() {
+        return this.e.f();
+    }
+
+    @Override // p4a
+    public final op g() {
+        return (op) this.e.e.d;
+    }
+
+    @Override // ma6
+    public final oa6 m() {
+        return this.e.L;
+    }
+
+    @Override // lu4
+    public final void a() {
     }
 }

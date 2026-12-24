@@ -1,139 +1,170 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.os.RemoteException;
+import android.util.Log;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class l37 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l47 b;
-    public final /* synthetic */ boolean c;
+public abstract class l37 {
+    public final Context a;
+    public boolean b;
+    public boolean c;
+    public final Object d;
+    public final Object e;
+    public Object f;
+    public Object h;
+    public Object n;
 
-    public /* synthetic */ l37(l47 l47Var, boolean z, byte b) {
-        this.a = b;
-        this.b = l47Var;
-        this.c = z;
+    public l37(Context context, gm3 gm3Var) {
+        this.e = new d1(this, (byte) 10);
+        if (context == null) {
+            vi6.i("context must not be null");
+            throw null;
+        }
+        this.a = context;
+        if (gm3Var == null) {
+            this.d = new gm3((Object) new ComponentName(context, getClass()), (byte) 21);
+        } else {
+            this.d = gm3Var;
+        }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00b9  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Throwable th;
-        int i;
-        ArrayList arrayList;
-        long j;
-        int i2;
-        boolean z;
-        int i3;
-        switch (this.a) {
-            case 0:
-                l47 l47Var = this.b;
-                boolean[] zArr = l47Var.A0;
-                boolean z2 = this.c;
-                zArr[z2 ? 1 : 0] = false;
-                l47Var.B0[z2 ? 1 : 0] = true;
-                return;
-            default:
-                l47 l47Var2 = this.b;
-                boolean z3 = this.c;
-                ArrayList arrayList2 = new ArrayList();
-                SQLiteCursor sQLiteCursor = null;
-                r5 = null;
-                r5 = null;
-                ArrayList arrayList3 = null;
-                long j2 = 0;
-                try {
-                    SQLiteDatabase sQLiteDatabase = l47Var2.getMessagesStorage().b;
-                    StringBuilder sb = new StringBuilder("SELECT data, unread, date, hash, premium FROM stickers_featured WHERE emoji = ");
-                    sb.append(z3 ? 1 : 0);
-                    sb.append(" AND id = ");
-                    sb.append(z3 ? 2 : 1);
-                    SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized(sb.toString(), new Object[0]);
-                    try {
-                        if (queryFinalized.next()) {
-                            NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                            if (byteBufferValue != null) {
-                                arrayList = new ArrayList();
-                                try {
-                                    int readInt32 = byteBufferValue.readInt32(false);
-                                    for (int i4 = 0; i4 < readInt32; i4++) {
-                                        arrayList.add(TLRPC.StickerSetCovered.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false));
-                                    }
-                                    byteBufferValue.reuse();
-                                    arrayList3 = arrayList;
-                                } catch (Throwable th2) {
-                                    th = th2;
-                                    i = 0;
-                                    sQLiteCursor = queryFinalized;
-                                    try {
-                                        pj4.g(th, true);
-                                        if (sQLiteCursor != null) {
-                                            sQLiteCursor.dispose();
-                                        }
-                                        i2 = i;
-                                        arrayList3 = arrayList;
-                                        j = j2;
-                                        z = 0;
-                                        l47Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
-                                        return;
-                                    } finally {
-                                    }
-                                }
-                            }
-                            NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
-                            if (byteBufferValue2 != null) {
-                                int readInt322 = byteBufferValue2.readInt32(false);
-                                for (int i5 = 0; i5 < readInt322; i5++) {
-                                    arrayList2.add(Long.valueOf(byteBufferValue2.readInt64(false)));
-                                }
-                                byteBufferValue2.reuse();
-                            }
-                            int intValue = queryFinalized.intValue(2);
-                            try {
-                                j2 = queryFinalized.longValue(3);
-                                r1 = intValue;
-                                i3 = queryFinalized.intValue(4) == 1 ? 1 : 0;
-                            } catch (Throwable th3) {
-                                i = intValue;
-                                th = th3;
-                                arrayList = arrayList3;
-                                sQLiteCursor = queryFinalized;
-                                pj4.g(th, true);
-                                if (sQLiteCursor != null) {
-                                }
-                                i2 = i;
-                                arrayList3 = arrayList;
-                                j = j2;
-                                z = 0;
-                                l47Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
-                                return;
-                            }
-                        } else {
-                            i3 = 0;
-                        }
-                        queryFinalized.dispose();
-                        i2 = r1;
-                        j = j2;
-                        z = i3;
-                    } catch (Throwable th4) {
-                        th = th4;
-                        i = 0;
-                    }
-                } catch (Throwable th5) {
-                    th = th5;
-                    i = 0;
-                    arrayList = null;
-                }
-                l47Var2.v1(z3, arrayList3, arrayList2, z, true, i2, j);
-                return;
+    public j37 c(String str) {
+        if (str != null) {
+            return null;
         }
+        vi6.i("initialMemberRouteId cannot be null.");
+        return null;
+    }
+
+    public abstract k37 d(String str);
+
+    public k37 e(String str, String str2) {
+        if (str == null) {
+            vi6.i("routeId cannot be null");
+            return null;
+        }
+        if (str2 != null) {
+            return d(str);
+        }
+        vi6.i("routeGroupId cannot be null");
+        return null;
+    }
+
+    public abstract void f(q27 q27Var);
+
+    public final void g(ds4 ds4Var) {
+        u37.b();
+        if (((ds4) this.n) != ds4Var) {
+            this.n = ds4Var;
+            if (this.c) {
+                return;
+            }
+            this.c = true;
+            ((d1) this.e).sendEmptyMessage(1);
+        }
+    }
+
+    public final void h(q27 q27Var) {
+        u37.b();
+        if (Objects.equals((q27) this.h, q27Var)) {
+            return;
+        }
+        this.h = q27Var;
+        if (this.b) {
+            return;
+        }
+        this.b = true;
+        ((d1) this.e).sendEmptyMessage(2);
+    }
+
+    public abstract Object i(xv3 xv3Var, Context context);
+
+    public abstract void j();
+
+    public final boolean k() {
+        return m() != null;
+    }
+
+    public final void l() {
+        synchronized (this.d) {
+            if (this.n == null) {
+                return;
+            }
+            try {
+                j();
+            } catch (RemoteException e) {
+                Log.e((String) this.e, "Could not finalize native handle", e);
+            }
+        }
+    }
+
+    public final Object m() {
+        xv3 xv3Var;
+        synchronized (this.d) {
+            Object obj = this.n;
+            if (obj != null) {
+                return obj;
+            }
+            try {
+                xv3Var = xv3.c(this.a, xv3.c, (String) this.f);
+            } catch (uv3 unused) {
+                String concat = "com.google.android.gms.vision.".concat((String) this.h);
+                if (Log.isLoggable("Vision", 3)) {
+                    Log.d("Vision", "Cannot load thick client module, fall back to load optional module ".concat(concat));
+                }
+                try {
+                    xv3Var = xv3.c(this.a, xv3.b, concat);
+                } catch (uv3 e) {
+                    p5f.a(e, "Error loading optional module %s", concat);
+                    if (!this.b) {
+                        String str = (String) this.h;
+                        if (Log.isLoggable("Vision", 3)) {
+                            Log.d("Vision", "Broadcasting download intent for dependency ".concat(str));
+                        }
+                        String str2 = (String) this.h;
+                        Intent intent = new Intent();
+                        intent.setClassName("com.google.android.gms", "com.google.android.gms.vision.DependencyBroadcastReceiverProxy");
+                        intent.putExtra("com.google.android.gms.vision.DEPENDENCIES", str2);
+                        intent.setAction("com.google.android.gms.vision.DEPENDENCY");
+                        this.a.sendBroadcast(intent);
+                        this.b = true;
+                    }
+                    xv3Var = null;
+                }
+            }
+            if (xv3Var != null) {
+                try {
+                    this.n = i(xv3Var, this.a);
+                } catch (RemoteException | uv3 e2) {
+                    Log.e((String) this.e, "Error creating remote native handle", e2);
+                }
+            }
+            boolean z = this.c;
+            Object obj2 = this.n;
+            if (z) {
+                if (obj2 != null) {
+                    Log.w((String) this.e, "Native handle is now available.");
+                }
+            } else if (obj2 == null) {
+                Log.w((String) this.e, "Native handle not yet available. Reverting to no-op handle.");
+                this.c = true;
+            }
+            return this.n;
+        }
+    }
+
+    public l37(Context context, String str, String str2) {
+        this.d = new Object();
+        this.b = false;
+        this.c = false;
+        this.a = context;
+        this.e = str;
+        this.f = str2.length() != 0 ? "com.google.android.gms.vision.dynamite.".concat(str2) : new String("com.google.android.gms.vision.dynamite.");
+        this.h = str2;
     }
 }

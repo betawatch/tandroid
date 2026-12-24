@@ -4,98 +4,98 @@ import android.content.Context;
 import android.net.Uri;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class l extends nx0 {
-    public final /* synthetic */ m X0;
+public final class l extends vw0 {
+    public final /* synthetic */ m U0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public l(m mVar, Context context, int i) {
         super(i, null, context, false);
-        this.X0 = mVar;
+        this.U0 = mVar;
     }
 
-    @Override // nx0
+    @Override // vw0
     public final void B(boolean z, String str) {
-        m mVar = this.X0;
+        m mVar = this.U0;
         if (z) {
             if (mVar.r == null) {
-                hx hxVar = mVar.e;
-                bx bxVar = new bx(mVar.getContext());
-                mVar.r = bxVar;
-                hxVar.addView(bxVar, zdf.c(-1.0f, -1));
-                mVar.r.h.setOnClickListener(new j1(mVar, (byte) 12));
-                cm.W3(mVar.r, mVar.n, 1.0f, true, false);
+                fx fxVar = mVar.e;
+                zw zwVar = new zw(mVar.getContext());
+                mVar.r = zwVar;
+                fxVar.addView(zwVar, n6f.c(-1.0f, -1));
+                mVar.r.h.setOnClickListener(new k1(mVar, (byte) 12));
+                bm.X3(mVar.r, mVar.n, 1.0f, true, false);
             }
-            bx bxVar2 = mVar.r;
+            zw zwVar2 = mVar.r;
             String url = getWebView() != null ? getWebView().getUrl() : null;
-            TextView textView = bxVar2.e;
-            bxVar2.d.setText(on6.M0(2131742341, null));
-            String r = nx0.r(url);
-            textView.setText(m14.m(cm.V2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? on6.M0(2131742344, null) : on6.a0(null, null, 2131742342, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
-            bxVar2.f.setText(str);
-            bx bxVar3 = mVar.r;
-            int i = j6c.yl;
-            bxVar3.b(cm.B(j6c.v0(null, i, false)) <= 0.721f, false);
-            m7c.h(i, null, mVar.r);
+            TextView textView = zwVar2.e;
+            zwVar2.d.setText(wi6.M0(2131742296, null));
+            String r = vw0.r(url);
+            textView.setText(sy3.m(bm.W2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? wi6.M0(2131742299, null) : wi6.a0(null, null, 2131742297, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            zwVar2.f.setText(str);
+            zw zwVar3 = mVar.r;
+            int i = p0c.yl;
+            zwVar3.b(bm.B(p0c.v0(null, i, false)) <= 0.721f, false);
+            r1c.h(i, null, mVar.r);
         }
-        bx bxVar4 = mVar.r;
+        zw zwVar4 = mVar.r;
         mVar.n = z;
-        cm.W3(bxVar4, z, 1.0f, true, false);
+        bm.X3(zwVar4, z, 1.0f, true, false);
         invalidate();
     }
 
-    @Override // nx0
+    @Override // vw0
     public final void F() {
-        this.X0.P.g0(true);
+        this.U0.M.g0(true);
     }
 
-    @Override // nx0
+    @Override // vw0
     public final void G(boolean z, boolean z2) {
-        m mVar = this.X0;
+        m mVar = this.U0;
         mVar.s = !z;
         mVar.w = !z2;
-        o oVar = mVar.P;
+        o oVar = mVar.M;
         oVar.g0(true);
-        if (mVar == oVar.y0[0]) {
-            vu vuVar = oVar.l0;
-            if (vuVar.d0 || vuVar.a0) {
+        if (mVar == oVar.v0[0]) {
+            tu tuVar = oVar.i0;
+            if (tuVar.a0 || tuVar.U) {
                 return;
             }
-            ArticleViewer$WindowView articleViewer$WindowView = oVar.j0;
+            ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
             if (articleViewer$WindowView.e || articleViewer$WindowView.f) {
                 return;
             }
-            if (oVar.G() || oVar.h0.size() > 1) {
-                oVar.l0.Q.c(true, (mVar.s || oVar.h0.size() > 1) ? 0.0f : 1.0f);
-                oVar.l0.setBackButtonCached(mVar.s || oVar.h0.size() > 1);
-                oVar.l0.T.a();
+            if (oVar.G() || oVar.e0.size() > 1) {
+                oVar.i0.N.c(true, (mVar.s || oVar.e0.size() > 1) ? 0.0f : 1.0f);
+                oVar.i0.setBackButtonCached(mVar.s || oVar.e0.size() > 1);
+                oVar.i0.Q.a();
             } else {
-                oVar.l0.setBackButtonCached(false);
-                oVar.l0.T.a();
+                oVar.i0.setBackButtonCached(false);
+                oVar.i0.Q.a();
             }
-            oVar.l0.setHasForward(mVar.w);
-            vu vuVar2 = oVar.l0;
-            m mVar2 = oVar.y0[0];
-            vuVar2.setIsTonsite(mVar2 != null && mVar2.d());
-            vu vuVar3 = oVar.l0;
-            m mVar3 = oVar.y0[0];
-            vuVar3.setIsLocal(mVar3 != null && mVar3.c());
+            oVar.i0.setHasForward(mVar.w);
+            tu tuVar2 = oVar.i0;
+            m mVar2 = oVar.v0[0];
+            tuVar2.setIsTonsite(mVar2 != null && mVar2.d());
+            tu tuVar3 = oVar.i0;
+            m mVar3 = oVar.v0[0];
+            tuVar3.setIsLocal(mVar3 != null && mVar3.c());
         }
     }
 
-    @Override // nx0
-    public final void H(ix0 ix0Var) {
-        this.X0.e.setWebView(ix0Var);
+    @Override // vw0
+    public final void H(qw0 qw0Var) {
+        this.U0.e.setWebView(qw0Var);
     }
 
-    @Override // nx0
+    @Override // vw0
     public final void S(String str, boolean z) {
-        djd djdVar;
-        m mVar = this.X0;
-        o oVar = mVar.P;
-        if (oVar.l0 != null && mVar == oVar.y0[0] && (djdVar = mVar.I) != null && djdVar.b() == null) {
-            mVar.I.d(getWebView());
+        bcd bcdVar;
+        m mVar = this.U0;
+        o oVar = mVar.M;
+        if (oVar.i0 != null && mVar == oVar.v0[0] && (bcdVar = mVar.F) != null && bcdVar.b() == null) {
+            mVar.F.d(getWebView());
         }
         super.S(str, z);
     }

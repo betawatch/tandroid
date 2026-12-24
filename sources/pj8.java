@@ -1,128 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class pj8 extends FrameLayout {
-    public int H;
-    public int I;
-    public zi8 J;
-    public hn0 K;
-    public hn0 L;
-    public boolean M;
-    private Path N;
-    public int O;
-    public final ev a;
-    public final ug6 b;
-    public final ks c;
-    public int d;
-    public final hn e;
-    public final ArrayList f;
-    public bj8 h;
-    public final RectF n;
-    public final RectF r;
-    public final RectF s;
-    public final Paint w;
-    public final Paint x;
-    public int y;
+public interface pj8 {
+    boolean d();
 
-    public pj8(Context context, f6c f6cVar) {
-        super(context);
-        this.f = new ArrayList();
-        this.n = new RectF();
-        this.r = new RectF();
-        this.s = new RectF();
-        this.w = new Paint(1);
-        this.x = new Paint(1);
-        this.N = new Path();
-        this.O = TLObject.FLAG_31;
-        ev evVar = new ev(this, context, f6cVar, (byte) 28);
-        this.a = evVar;
-        evVar.setClipToPadding(false);
-        evVar.setClipChildren(false);
-        evVar.setPadding(cm.M(4.0f), cm.M(4.0f), cm.M(4.0f), cm.M(4.0f));
-        evVar.setOverScrollMode(2);
-        evVar.setHorizontalScrollBarEnabled(false);
-        evVar.setItemAnimator(null);
-        ug6 ug6Var = new ug6(0, false);
-        this.b = ug6Var;
-        evVar.setLayoutManager(ug6Var);
-        ks ksVar = new ks(this, (byte) 6);
-        this.c = ksVar;
-        evVar.setAdapter(ksVar);
-        evVar.setOnItemClickListener(new qo4(this, (byte) 18));
-        addView(evVar, zdf.e(-1, -1, v18.D1));
-        setHorizontalScrollBarEnabled(false);
-        setClipToPadding(false);
-        setClipChildren(false);
-        this.e = new hn(evVar, 0L, 320L, i83.h);
-    }
+    void h();
 
-    public final void a(int i, boolean z) {
-        int i2 = this.d;
-        this.d = i;
-        if (!z) {
-            this.e.e(true, i);
-        }
-        b(i2);
-        if (i != i2) {
-            b(i);
-        }
-        ArrayList arrayList = this.f;
-        boolean isEmpty = arrayList.isEmpty();
-        ev evVar = this.a;
-        if (!isEmpty) {
-            int j = Utilities.j(i, arrayList.size() - 1, 0);
-            if (z) {
-                evVar.E0(j);
-            } else {
-                evVar.B0(j);
-            }
-        }
-        evVar.invalidate();
-    }
+    void k(Editable editable);
 
-    public final void b(int i) {
-        View m = this.b.m(i);
-        if (m instanceof TextView) {
-            ((TextView) m).setTextColor(i == this.d ? this.I : this.H);
-            m.invalidate();
-        }
-    }
+    void m();
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        rw3.g(this.K, 0, 0, getWidth(), getHeight());
-        rw3.g(this.L, 0, 0, getWidth(), getHeight());
-        (this.M ? this.L : this.K).draw(canvas);
-        canvas.save();
-        canvas.clipPath(this.N);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        int M = cm.M(3.0f);
-        this.N.rewind();
-        float f = M;
-        this.N.addRoundRect(f, f, i - M, i2 - M, cm.M(18.0f) - M, cm.M(18.0f) - M, Path.Direction.CW);
-    }
+    void q(int i, boolean z, boolean z2);
 }

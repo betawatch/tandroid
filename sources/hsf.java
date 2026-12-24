@@ -1,55 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class hsf {
-    public static String a(g3e g3eVar) {
-        String str;
-        StringBuilder sb = new StringBuilder(g3eVar.size());
-        for (int i = 0; i < g3eVar.size(); i++) {
-            int j = g3eVar.j(i);
-            if (j == 34) {
-                str = "\\\"";
-            } else if (j == 39) {
-                str = "\\'";
-            } else if (j != 92) {
-                switch (j) {
-                    case 7:
-                        str = "\\a";
-                        break;
-                    case 8:
-                        str = "\\b";
-                        break;
-                    case 9:
-                        str = "\\t";
-                        break;
-                    case 10:
-                        str = "\\n";
-                        break;
-                    case 11:
-                        str = "\\v";
-                        break;
-                    case 12:
-                        str = "\\f";
-                        break;
-                    case 13:
-                        str = "\\r";
-                        break;
-                    default:
-                        if (j < 32 || j > 126) {
-                            sb.append('\\');
-                            sb.append((char) (((j >>> 6) & 3) + 48));
-                            sb.append((char) (((j >>> 3) & 7) + 48));
-                            j = (j & 7) + 48;
-                        }
-                        sb.append((char) j);
-                        continue;
-                }
-            } else {
-                str = "\\\\";
-            }
-            sb.append(str);
-        }
-        return sb.toString();
+public final class hsf extends c4 {
+    public static final Parcelable.Creator<hsf> CREATOR = new ejf((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.m(parcel, 1, this.a);
+        ucf.g(parcel, 2, this.b);
+        ucf.k(parcel, 3, this.c, i);
+        ucf.c(parcel, 4, this.d);
+        ucf.s(parcel, r);
     }
 }

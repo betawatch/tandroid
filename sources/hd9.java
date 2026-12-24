@@ -1,262 +1,242 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ProxyListActivity;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class hd9 extends FrameLayout implements c6c {
-    public final TextView a;
-    public final TextView b;
-    public final ImageView c;
-    public gwa d;
-    public Drawable e;
-    public final ck2 f;
-    public boolean h;
-    public boolean n;
-    public int r;
-    public final /* synthetic */ ProxyListActivity s;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class hd9 {
+    public static DecelerateInterpolator y;
+    public final View i;
+    public boolean k;
+    public boolean l;
+    public Drawable m;
+    public Drawable n;
+    public final Paint p;
+    public boolean s;
+    public long a = 0;
+    public float b = 0.0f;
+    public float c = 0.0f;
+    public float d = 0.0f;
+    public long e = 0;
+    public float f = 0.0f;
+    public final RectF g = new RectF();
+    public final RectF h = new RectF();
+    public float j = 1.0f;
+    public int o = -1;
+    public int q = bm.M(4.0f);
+    public Paint r = null;
+    public float t = 3000.0f;
+    private final Path u = new Path();
+    public final Matrix v = new Matrix();
+    public final PathMeasure w = new PathMeasure();
+    private final Path x = new Path();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hd9(ProxyListActivity proxyListActivity, Context context) {
-        super(context);
-        this.s = proxyListActivity;
-        TextView textView = new TextView(context);
-        this.a = textView;
-        m7c.X(textView, j6c.A6, null);
-        wz8.x(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-        textView.setEllipsize(truncateAt);
-        textView.setGravity((on6.a0 ? 5 : 3) | 16);
-        boolean z = on6.a0;
-        addView(textView, zdf.d(-2, -2.0f, (z ? 5 : 3) | 48, z ? 56 : 21, 10.0f, z ? 21 : 56, 0.0f));
-        TextView textView2 = new TextView(context);
-        this.b = textView2;
-        textView2.setTextSize(1, 13.0f);
-        textView2.setGravity(on6.a0 ? 5 : 3);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setCompoundDrawablePadding(cm.M(6.0f));
-        textView2.setEllipsize(truncateAt);
-        textView2.setPadding(0, 0, 0, 0);
-        boolean z2 = on6.a0;
-        addView(textView2, zdf.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 56 : 21, 35.0f, z2 ? 21 : 56, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setImageResource(R.drawable.msg_info);
-        m7c.s(imageView, j6c.u6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setContentDescription(on6.M0(2131751294, null));
-        addView(imageView, zdf.d(48, 48.0f, (on6.a0 ? 3 : 5) | 48, 8.0f, 8.0f, 8.0f, 0.0f));
-        imageView.setOnClickListener(new b19(this, (byte) 9));
-        ck2 ck2Var = new ck2(21, null, context);
-        this.f = ck2Var;
-        ck2Var.b(j6c.c7, j6c.a7, j6c.e7);
-        ck2Var.setDrawBackgroundAsArc(14);
-        ck2Var.setVisibility(8);
-        addView(ck2Var, zdf.d(24, 24.0f, (on6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 8.0f, 0.0f));
-        setWillNotDraw(false);
+    public hd9(View view) {
+        if (y == null) {
+            y = new DecelerateInterpolator();
+        }
+        Paint paint = new Paint(1);
+        this.p = paint;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        Paint.Cap cap = Paint.Cap.ROUND;
+        paint.setStrokeCap(cap);
+        paint.setStrokeWidth(bm.M(3.0f));
+        Paint paint2 = new Paint(1);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(cap);
+        paint2.setStrokeWidth(bm.M(2.0f));
+        new Paint(1);
+        this.i = view;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.n == z && z2) {
-            return;
+    public final void a(Canvas canvas) {
+        Paint paint;
+        Drawable drawable = this.n;
+        RectF rectF = this.g;
+        if (drawable != null) {
+            drawable.setAlpha((int) (this.j * 255.0f * 1.0f));
+            this.n.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.n.draw(canvas);
         }
-        this.n = z;
-        float M = on6.a0 ? -cm.M(32.0f) : cm.M(32.0f);
-        float f = 0.0f;
-        float f2 = 1.0f;
-        if (z2) {
-            if (z) {
-                f2 = 0.0f;
-                f = 1.0f;
+        Drawable drawable2 = this.m;
+        if (drawable2 != null) {
+            if (this.n != null) {
+                drawable2.setAlpha((int) ho4.f(1.0f, this.j, 255.0f, 1.0f));
+            } else {
+                drawable2.setAlpha(xw7.d4);
             }
-            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
-            duration.setInterpolator(i83.f);
-            duration.addUpdateListener(new to1(this, M, (byte) 8));
-            duration.addListener(new ro4((byte) 25, this, z));
-            duration.start();
+            this.m.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+            this.m.draw(canvas);
+        }
+        if (!this.k && !this.l) {
+            g(false);
             return;
         }
-        if (!z) {
-            M = 0.0f;
+        Paint paint2 = this.r;
+        if (paint2 != null) {
+            paint = paint2;
+        } else {
+            int i = this.o;
+            Paint paint3 = this.p;
+            paint3.setColor(i);
+            if (this.l) {
+                paint3.setAlpha((int) (this.j * 255.0f * 1.0f));
+            } else {
+                paint3.setAlpha(xw7.d4);
+            }
+            paint = paint3;
         }
-        this.a.setTranslationX(M);
-        this.b.setTranslationX(M);
-        ImageView imageView = this.c;
-        imageView.setTranslationX(M);
-        boolean z3 = on6.a0;
-        int M2 = cm.M(32.0f);
-        if (!z3) {
-            M2 = -M2;
-        }
-        ck2 ck2Var = this.f;
-        ck2Var.setTranslationX(M2 + M);
-        imageView.setVisibility(z ? 8 : 0);
-        imageView.setAlpha(1.0f);
-        imageView.setScaleX(1.0f);
-        imageView.setScaleY(1.0f);
-        ck2Var.setVisibility(z ? 0 : 8);
-        ck2Var.setAlpha(1.0f);
-        ck2Var.setScaleX(1.0f);
-        ck2Var.setScaleY(1.0f);
+        float f = rectF.left;
+        float f2 = this.q;
+        float f3 = rectF.top + f2;
+        float f4 = rectF.right - f2;
+        float f5 = rectF.bottom - f2;
+        RectF rectF2 = this.h;
+        rectF2.set(f + f2, f3, f4, f5);
+        b(this.b - 90.0f, Math.max(4.0f, this.f * 360.0f), canvas, paint, rectF2);
+        g(true);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00e7  */
-    /* JADX WARN: Removed duplicated region for block: B:15:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b() {
-        int i;
-        Drawable drawable;
-        gwa gwaVar = hwa.x1;
-        gwa gwaVar2 = this.d;
-        TextView textView = this.b;
-        if (gwaVar == gwaVar2) {
-            ProxyListActivity proxyListActivity = this.s;
-            if (proxyListActivity.d) {
-                int i2 = proxyListActivity.c;
-                if (i2 == 3 || i2 == 5) {
-                    i = j6c.m6;
-                    if (gwaVar2.b != 0) {
-                        textView.setText(on6.M0(2131751771, null) + ", " + on6.a0("Ping", null, 2131746842, Long.valueOf(this.d.b)));
-                    } else {
-                        textView.setText(on6.M0(2131751771, null));
-                    }
-                    gwa gwaVar3 = this.d;
-                    if (!gwaVar3.c && !gwaVar3.d) {
-                        gwaVar3.e = 0L;
-                    }
-                } else {
-                    i = j6c.t6;
-                    textView.setText(on6.M0(2131751768, null));
+    public final void b(float f, float f2, Canvas canvas, Paint paint, RectF rectF) {
+        if (!this.s) {
+            canvas.drawArc(rectF, f, f2, false, paint);
+            return;
+        }
+        float height = rectF.height() * 0.32f;
+        if (Math.abs(f2) == 360.0f) {
+            canvas.drawRoundRect(rectF, height, height, paint);
+            return;
+        }
+        float f3 = ((((int) f) / 90) * 90) + 90;
+        float f4 = (-199.0f) + f3;
+        float f5 = ((f + f2) - f4) / 360.0f;
+        this.u.rewind();
+        this.u.addRoundRect(rectF, height, height, Path.Direction.CW);
+        Matrix matrix = this.v;
+        matrix.reset();
+        matrix.postRotate(f3, rectF.centerX(), rectF.centerY());
+        this.u.transform(matrix);
+        Path path = this.u;
+        PathMeasure pathMeasure = this.w;
+        pathMeasure.setPath(path, false);
+        float length = pathMeasure.getLength();
+        this.x.reset();
+        pathMeasure.getSegment(((f - f4) / 360.0f) * length, length * f5, this.x, true);
+        this.x.rLineTo(0.0f, 0.0f);
+        canvas.drawPath(this.x, paint);
+        if (f5 > 1.0f) {
+            b(f + 90.0f, f2 - 90.0f, canvas, paint, rectF);
+        }
+    }
+
+    public final void c() {
+        int M = bm.M(2.0f);
+        RectF rectF = this.g;
+        int i = ((int) rectF.left) - M;
+        int i2 = ((int) rectF.top) - M;
+        int i3 = M << 1;
+        this.i.invalidate(i, i2, ((int) rectF.right) + i3, ((int) rectF.bottom) + i3);
+    }
+
+    public final void d(Drawable drawable, boolean z, boolean z2) {
+        Drawable drawable2;
+        this.a = System.currentTimeMillis();
+        if (!z2 || (drawable2 = this.m) == drawable) {
+            this.n = null;
+            this.l = false;
+        } else {
+            this.n = drawable2;
+            this.l = this.k;
+            this.j = 1.0f;
+            e(z2, 1.0f);
+        }
+        this.k = z;
+        this.m = drawable;
+        if (z2) {
+            c();
+        } else {
+            this.i.invalidate();
+        }
+    }
+
+    public final void e(boolean z, float f) {
+        if (f != 1.0f && this.j != 0.0f && this.n != null) {
+            this.j = 0.0f;
+            this.n = null;
+        }
+        if (z) {
+            float f2 = this.f;
+            if (f2 > f) {
+                this.f = f;
+                f2 = f;
+            }
+            this.d = f2;
+        } else {
+            this.f = f;
+            this.d = f;
+        }
+        this.c = f;
+        this.e = 0L;
+        c();
+    }
+
+    public final void f(int i, int i2, int i3, int i4) {
+        this.g.set(i, i2, i3, i4);
+    }
+
+    public final void g(boolean z) {
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.a;
+        this.a = currentTimeMillis;
+        if (!z) {
+            if (this.n != null) {
+                float f = this.j - (j / 200.0f);
+                this.j = f;
+                if (f <= 0.0f) {
+                    this.j = 0.0f;
+                    this.n = null;
                 }
-                this.r = j6c.v0(null, i, false);
-                textView.setTag(Integer.valueOf(i));
-                textView.setTextColor(this.r);
-                drawable = this.e;
-                if (drawable == null) {
-                    drawable.setColorFilter(new PorterDuffColorFilter(this.r, PorterDuff.Mode.MULTIPLY));
-                    return;
-                }
+                c();
                 return;
             }
-        }
-        if (gwaVar2.c) {
-            textView.setText(on6.M0(2131752100, null));
-            i = j6c.t6;
-        } else if (gwaVar2.d) {
-            if (gwaVar2.b != 0) {
-                textView.setText(on6.M0(2131753747, null) + ", " + on6.a0("Ping", null, 2131746842, Long.valueOf(this.d.b)));
-            } else {
-                textView.setText(on6.M0(2131753747, null));
-            }
-            i = j6c.q6;
-        } else {
-            textView.setText(on6.M0(2131743435, null));
-            i = j6c.j7;
-        }
-        this.r = j6c.v0(null, i, false);
-        textView.setTag(Integer.valueOf(i));
-        textView.setTextColor(this.r);
-        drawable = this.e;
-        if (drawable == null) {
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        b();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(on6.a0 ? 0.0f : cm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (on6.a0 ? cm.M(20.0f) : 0), getMeasuredHeight() - 1, j6c.h0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(64.0f) + 1, TLObject.FLAG_30));
-    }
-
-    public void setChecked(boolean z) {
-        TextView textView = this.b;
-        if (!z) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, (Drawable) null, (Drawable) null);
             return;
         }
-        Drawable drawable = this.e;
-        if (drawable == null) {
-            drawable = getResources().getDrawable(R.drawable.proxy_check).mutate();
-            this.e = drawable;
-        }
-        if (drawable != null) {
-            drawable.setColorFilter(new PorterDuffColorFilter(this.r, PorterDuff.Mode.MULTIPLY));
-        }
-        boolean z2 = on6.a0;
-        Drawable drawable2 = this.e;
-        if (z2) {
-            textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, drawable2, (Drawable) null);
-        } else {
-            textView.setCompoundDrawablesWithIntrinsicBounds(drawable2, (Drawable) null, (Drawable) null, (Drawable) null);
-        }
-    }
-
-    public void setProxy(gwa gwaVar) {
-        String str;
-        jd9 jd9Var = gwaVar.a;
-        if (jd9Var.a == 3) {
-            str = y40.k(new StringBuilder(), jd9Var.b, " (WEB)");
-        } else {
-            str = jd9Var.b + ":" + gwaVar.a.c;
-        }
-        this.a.setText(str);
-        this.d = gwaVar;
-    }
-
-    public void setValue(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    @Override // c6c
-    public final void updateColors() {
-        int v0;
-        TextView textView = this.b;
-        if (textView != null) {
-            try {
-                if (!(textView.getTag() instanceof Integer) || (v0 = j6c.v0(null, ((Integer) textView.getTag()).intValue(), false)) == this.r) {
-                    return;
+        if (this.f != 1.0f) {
+            this.b = ((360 * j) / this.t) + this.b;
+            float f2 = this.c;
+            float f3 = this.d;
+            float f4 = f2 - f3;
+            if (f4 > 0.0f) {
+                long j2 = this.e + j;
+                this.e = j2;
+                if (j2 >= 300) {
+                    this.f = f2;
+                    this.d = f2;
+                    this.e = 0L;
+                } else {
+                    this.f = (y.getInterpolation(j2 / 300.0f) * f4) + f3;
                 }
-                this.r = v0;
-                textView.setTextColor(v0);
-                Drawable drawable = this.e;
-                if (drawable != null) {
-                    drawable.setColorFilter(new PorterDuffColorFilter(this.r, PorterDuff.Mode.MULTIPLY));
-                }
-            } catch (Exception e) {
-                pj4.g(e, true);
             }
+            c();
         }
-    }
-
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
+        if (this.f < 1.0f || this.n == null) {
+            return;
+        }
+        float f5 = this.j - (j / 200.0f);
+        this.j = f5;
+        if (f5 <= 0.0f) {
+            this.j = 0.0f;
+            this.n = null;
+        }
+        c();
     }
 }

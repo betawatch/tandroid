@@ -1,22 +1,26 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.Components.ClippingImageView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class aya extends ClippingImageView {
-    public final /* synthetic */ txa V;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class aya extends oz2 {
+    public Object a;
+    public or7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ dya d;
+    public int e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aya(Context context, txa txaVar) {
-        super(context);
-        this.V = txaVar;
+    public aya(dya dyaVar, nz2 nz2Var) {
+        super(nz2Var);
+        this.d = dyaVar;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        super.invalidate();
-        this.V.invalidate();
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.c(null, this);
     }
 }

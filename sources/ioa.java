@@ -1,88 +1,62 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ioa extends koa {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ hoa g;
+    public final /* synthetic */ loa h;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ioa {
-    public String e;
-    public String f;
-    public String g;
-    public long h;
-    public long i;
-    public int j;
-    public double k;
-    public long l;
-    public long m;
-    public final /* synthetic */ noa o;
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final ArrayList d = new ArrayList();
-    public int n = ConnectionsManager.DEFAULT_DATACENTER_ID;
-
-    public ioa(noa noaVar) {
-        this.o = noaVar;
+    public /* synthetic */ ioa(loa loaVar, hoa hoaVar, byte b) {
+        this.f = b;
+        this.h = loaVar;
+        this.g = hoaVar;
     }
 
-    public final void a(String str, long j, float f) {
-        this.b.put(str, Float.valueOf(f));
-        Long valueOf = Long.valueOf(j);
-        HashMap hashMap = this.c;
-        hashMap.put(str, valueOf);
-        this.i = 0L;
-        Iterator it = hashMap.entrySet().iterator();
-        while (it.hasNext()) {
-            this.i = ((Long) ((Map.Entry) it.next()).getValue()).longValue() + this.i;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j2 = this.i;
-        if (j2 != this.m) {
-            if (elapsedRealtime != this.l) {
-                double d = (j2 - r0) / ((elapsedRealtime - r2) / 1000.0d);
-                double d2 = this.k;
-                if (d2 == 0.0d) {
-                    this.k = d;
-                } else {
-                    d = (d * 0.01d) + (0.99d * d2);
-                    this.k = d;
-                }
-                this.n = (int) (((this.h - j2) * 1000) / d);
-                this.m = j2;
-                this.l = elapsedRealtime;
-            }
-        }
-        int i = (int) ((j2 / this.h) * 100.0f);
-        if (this.j != i) {
-            this.j = i;
-            this.o.getNotificationCenter().k(v18.y1, this.e);
+    @Override // koa
+    public final void a() {
+        byte b = this.f;
+        loa loaVar = this.h;
+        switch (b) {
+            case 0:
+                coa coaVar = loaVar.h;
+                float f = coaVar.i;
+                float f2 = coaVar.j;
+                this.d = f;
+                this.e = f2;
+                break;
+            default:
+                coa coaVar2 = loaVar.h;
+                float f3 = coaVar2.d;
+                float f4 = coaVar2.e;
+                this.d = f3;
+                this.e = f4;
+                break;
         }
     }
 
-    public final void b() {
-        TLRPC.TL_stickers_createStickerSet tL_stickers_createStickerSet = new TLRPC.TL_stickers_createStickerSet();
-        tL_stickers_createStickerSet.user_id = new TLRPC.TL_inputUserSelf();
-        tL_stickers_createStickerSet.title = this.f;
-        tL_stickers_createStickerSet.short_name = this.e;
-        String str = this.g;
-        if (str != null) {
-            tL_stickers_createStickerSet.software = str;
-            tL_stickers_createStickerSet.flags |= 8;
+    @Override // koa
+    public final void b(float f, float f2) {
+        byte b = this.f;
+        hoa hoaVar = this.g;
+        loa loaVar = this.h;
+        switch (b) {
+            case 0:
+                coa coaVar = loaVar.h;
+                coaVar.i = f;
+                coaVar.j = f2;
+                this.d = f;
+                this.e = f2;
+                hoaVar.a();
+                break;
+            default:
+                coa coaVar2 = loaVar.h;
+                coaVar2.d = f;
+                coaVar2.e = f2;
+                this.d = f;
+                this.e = f2;
+                hoaVar.a();
+                break;
         }
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            TLRPC.TL_inputStickerSetItem tL_inputStickerSetItem = ((goa) arrayList.get(i)).f;
-            if (tL_inputStickerSetItem != null) {
-                tL_stickers_createStickerSet.stickers.add(tL_inputStickerSetItem);
-            }
-        }
-        this.o.getConnectionsManager().sendRequest(tL_stickers_createStickerSet, new hoa(this, tL_stickers_createStickerSet));
     }
 }

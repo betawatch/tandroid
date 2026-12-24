@@ -1,42 +1,26 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q32 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r32 b;
+public final class q32 extends dc6 {
+    public final /* synthetic */ r32 r;
 
-    public /* synthetic */ q32(r32 r32Var, byte b) {
-        this.a = b;
-        this.b = r32Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public q32(r32 r32Var, Context context) {
+        super(context);
+        this.r = r32Var;
     }
 
-    public final void a(Canvas canvas, RectF rectF) {
-        byte b = this.a;
-        r32 r32Var = this.b;
-        switch (b) {
-            case 0:
-                r32Var.g(canvas, rectF);
-                break;
-            case 1:
-                bn9 bn9Var = (bn9) r32Var.y;
-                int width = bn9Var.getWidth();
-                int height = bn9Var.getHeight();
-                if ((bn9Var.getParent() instanceof ViewGroup) && ((ViewGroup) bn9Var.getParent()).getClipChildren()) {
-                    canvas.clipRect(0, 0, width, height);
-                }
-                if (bn9Var.getClipToPadding()) {
-                    canvas.clipRect(bn9Var.getPaddingLeft(), bn9Var.getPaddingTop(), width - bn9Var.getPaddingRight(), height - bn9Var.getPaddingBottom());
-                }
-                bn9Var.e(canvas, rectF);
-                break;
-            default:
-                r32Var.f(canvas, rectF);
-                break;
-        }
+    @Override // dc6
+    public final int k(int i, View view) {
+        return nu9.f(7.0f, ((t32) this.r.R).J.getPaddingTop(), super.k(i, view));
+    }
+
+    @Override // dc6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

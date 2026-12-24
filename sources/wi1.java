@@ -1,45 +1,82 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.ViewParent;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wi1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zi1 b;
+public final class wi1 extends FrameLayout implements h0c {
+    public final k0c a;
+    public final f1c b;
+    public final cc6 c;
+    public final int d;
+    public int e;
 
-    public /* synthetic */ wi1(zi1 zi1Var, byte b) {
-        this.a = b;
-        this.b = zi1Var;
+    public wi1(int i, k0c k0cVar, Activity activity) {
+        super(activity);
+        this.d = i;
+        this.a = k0cVar;
+        f1c f1cVar = new f1c(activity, k0cVar, (byte) 1);
+        this.b = f1cVar;
+        f1cVar.setPadding(bm.M(6.0f), bm.M(5.0f), bm.M(6.0f), 0);
+        f1cVar.setClipToPadding(false);
+        f1cVar.setAdapter(new ui1(this, activity, k0cVar, i));
+        cc6 cc6Var = new cc6();
+        this.c = cc6Var;
+        cc6Var.i1(0);
+        f1cVar.setLayoutManager(cc6Var);
+        addView(f1cVar, n6f.c(-1.0f, -1));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zi1 zi1Var = this.b;
-        switch (b) {
-            case 0:
-                CountDownLatch countDownLatch = new CountDownLatch(2);
-                zi1Var.a(countDownLatch, null);
-                zi1Var.b(countDownLatch, null);
-                try {
-                    countDownLatch.await();
-                } catch (InterruptedException unused) {
+    public final void a(int i, boolean z) {
+        gk7 gk7Var = pk7.u1(this.d).H3;
+        int i2 = 0;
+        if (gk7Var != null) {
+            ArrayList arrayList = gk7Var.c;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= arrayList.size()) {
+                    break;
                 }
-                cm.f3(new wi1(zi1Var, (byte) 3));
-                break;
-            case 1:
-                zi1Var.K = false;
-                zi1Var.d(true);
-                break;
-            case 2:
-                zi1Var.K = false;
-                zi1Var.d(true);
-                break;
-            default:
-                zi1Var.K = false;
-                zi1Var.d(true);
-                break;
+                if (((fk7) arrayList.get(i3)).c == i) {
+                    i2 = i3;
+                    break;
+                }
+                i3++;
+            }
         }
+        if (i2 != this.e) {
+            this.e = i2;
+            if (!z) {
+                this.c.g1(i2, (bm.q.x - bm.M(56.0f)) / 2);
+            }
+            bm.e0(this.b, new va((byte) 1, this, z));
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (getParent() != null) {
+            ViewParent parent = getParent();
+            boolean z = true;
+            if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                z = false;
+            }
+            parent.requestDisallowInterceptTouchEvent(z);
+        }
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        bm.e0(this.b, new y0(this, pk7.u1(this.d).H3, (byte) 16));
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

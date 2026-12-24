@@ -1,22 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.view.View;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class us7 extends Exception {
-    public final byte a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public us7(String str, Throwable th) {
-        super(str, th);
-        mif.g(str, "Provided message must not be empty.");
-        this.a = (byte) 13;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public us7(String str, int i) {
-        super(str);
-        mif.g(str, "Provided message must not be empty.");
-        this.a = i;
-    }
+public interface us7 extends ts7 {
+    void l(View view, int i, int i2, int i3, int i4, int i5, int[] iArr);
 }

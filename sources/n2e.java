@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class n2e extends q2e {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ q2e r;
+public final class n2e implements m08 {
+    public static final n2e a = new n2e();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n2e(q2e q2eVar, int i, int i2) {
-        super((byte) 1);
-        this.r = q2eVar;
-        this.h = i;
-        this.n = i2;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
     }
 
-    @Override // dzd
-    public final int g() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        pwf.a(i, this.n);
-        return this.r.get(i + this.h);
-    }
-
-    @Override // dzd
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override // dzd
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // q2e, java.util.List
-    /* renamed from: l */
-    public final q2e subList(int i, int i2) {
-        pwf.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

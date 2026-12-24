@@ -1,31 +1,51 @@
 // default package
 
-import android.os.Binder;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class zpd extends Binder implements IInterface {
-    public zpd(String str) {
-        attachInterface(this, str);
+public final class zpd extends fqd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ fqd w;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zpd(fqd fqdVar, int i, int i2) {
+        super((byte) 3);
+        this.w = fqdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public abstract boolean a(int i, Parcel parcel, Parcel parcel2, int i2);
-
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i <= 16777215) {
-            parcel.enforceInterface(getInterfaceDescriptor());
-        } else if (super.onTransact(i, parcel, parcel2, i2)) {
-            return true;
-        }
-        return a(i, parcel, parcel2, i2);
+    @Override // java.util.List
+    public final Object get(int i) {
+        onf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    @Override // oid
+    public final Object[] r() {
+        return this.w.r();
+    }
+
+    @Override // oid
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // oid
+    public final int t() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override // fqd, java.util.List
+    /* renamed from: z */
+    public final fqd subList(int i, int i2) {
+        onf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

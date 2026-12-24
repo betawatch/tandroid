@@ -1,90 +1,235 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.util.SparseIntArray;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class rr5 {
-    public static final rr5 d;
-    public static final rr5 e;
-    public static final rr5 f;
-    public static final rr5 h;
-    public static final rr5 n;
-    public static final rr5 r;
-    public static final rr5 s;
-    public static final rr5 w;
-    public static final rr5 x;
-    public static final /* synthetic */ rr5[] y;
-    public final String a;
-    public final byte b;
-    public final float c;
+public class rr5 implements k0c {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public Object c;
 
-    static {
-        rr5 rr5Var = new rr5("RoundHint2", 0, "needShowRoundHint2", 3, 0.2f);
-        d = rr5Var;
-        rr5 rr5Var2 = new rr5("RoundHintChannel2", 1, "needShowRoundHintChannel2", 3, 0.2f);
-        e = rr5Var2;
-        rr5 rr5Var3 = new rr5("ChannelSuggestHint", 2, "channelsuggesthint", 3, 0.2f);
-        f = rr5Var3;
-        rr5 rr5Var4 = new rr5("ChannelGiftHint", 3, "channelgifthint", 3, 0.2f);
-        h = rr5Var4;
-        rr5 rr5Var5 = new rr5("GroupEmojiPackHintShown", 4, "groupEmojiPackShownHint", 1, 1.0f);
-        n = rr5Var5;
-        rr5 rr5Var6 = new rr5("AccountSwitchHint", 5, "accountswitchhint", 3, 1.0f);
-        r = rr5Var6;
-        rr5 rr5Var7 = new rr5("GiftMessageHint", 6, "giftMessaheHint", 3, 1.0f);
-        s = rr5Var7;
-        rr5 rr5Var8 = new rr5("PlaybackSpeedHint", 7, "playbackspeedhint", 3, 0.2f);
-        w = rr5Var8;
-        rr5 rr5Var9 = new rr5();
-        x = rr5Var9;
-        y = new rr5[]{rr5Var, rr5Var2, rr5Var3, rr5Var4, rr5Var5, rr5Var6, rr5Var7, rr5Var8, rr5Var9};
+    public rr5(k0c k0cVar) {
+        this.a = (byte) 2;
+        this.b = new SparseIntArray();
+        this.c = k0cVar;
+        k();
     }
 
-    public rr5() {
-        this.a = "hints_controller_" + this;
-        this.b = (byte) 3;
-        this.c = 1.0f;
-    }
-
-    public static rr5 valueOf(String str) {
-        return (rr5) Enum.valueOf(rr5.class, str);
-    }
-
-    public static rr5[] values() {
-        return (rr5[]) y.clone();
-    }
-
-    public final void a() {
-        ep7.e1().edit().putInt(this.a, this.b).apply();
-    }
-
-    public final void b() {
-        SharedPreferences e1 = ep7.e1();
-        String str = this.a;
-        ep7.e1().edit().putInt(str, e1.getInt(str, 0) + 1).apply();
-    }
-
-    public final boolean c() {
-        if (ep7.e1().getInt(this.a, 0) < this.b) {
-            float f2 = this.c;
-            if (f2 >= 1.0f) {
+    @Override // k0c
+    public final boolean a() {
+        switch (this.a) {
+            case 0:
+            default:
+                return p0c.I.o();
+            case 1:
                 return true;
-            }
-            if (f2 > 0.0f && Utilities.c.nextFloat() < f2) {
-                return true;
-            }
         }
-        return false;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public rr5(String str, int i, String str2, int i2, float f2) {
-        this.a = str2;
-        this.b = i2;
-        this.c = f2;
+    @Override // k0c
+    public final ColorFilter b() {
+        switch (this.a) {
+            case 0:
+                return p0c.p3;
+            case 1:
+                PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) this.b;
+                if (porterDuffColorFilter != null) {
+                    return porterDuffColorFilter;
+                }
+                PorterDuffColorFilter porterDuffColorFilter2 = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
+                this.b = porterDuffColorFilter2;
+                return porterDuffColorFilter2;
+            default:
+                k0c k0cVar = (k0c) this.c;
+                return k0cVar == null ? p0c.p3 : k0cVar.b();
+        }
+    }
+
+    @Override // k0c
+    public final Paint c(String str) {
+        switch (this.a) {
+            case 0:
+                return p0c.V0(str);
+            case 1:
+                return ((n83) this.c).c(str);
+            default:
+                k0c k0cVar = (k0c) this.c;
+                return k0cVar == null ? p0c.V0(str) : k0cVar.c(str);
+        }
+    }
+
+    @Override // k0c
+    public final uja d() {
+        switch (this.a) {
+            case 0:
+                return p0c.X;
+            case 1:
+                return ((n83) this.c).d();
+            default:
+                return p0c.M0((k0c) this.c);
+        }
+    }
+
+    @Override // k0c
+    public final boolean e() {
+        byte b = this.a;
+        return hqa.B0;
+    }
+
+    @Override // k0c
+    public final int f(int i) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return h(i);
+            default:
+                k0c k0cVar = (k0c) this.c;
+                return k0cVar == null ? p0c.v0(null, i, false) : k0cVar.f(i);
+        }
+    }
+
+    @Override // k0c
+    public final boolean g() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return false;
+            default:
+                k0c k0cVar = (k0c) this.c;
+                return k0cVar == null ? p0c.X.e() : k0cVar.g();
+        }
+    }
+
+    @Override // k0c
+    public final Drawable getDrawable(String str) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return null;
+            default:
+                k0c k0cVar = (k0c) this.c;
+                return k0cVar == null ? p0c.Q0(str) : k0cVar.getDrawable(str);
+        }
+    }
+
+    @Override // k0c
+    public final int h(int i) {
+        switch (this.a) {
+            case 0:
+                SparseIntArray sparseIntArray = (SparseIntArray) this.b;
+                int indexOfKey = sparseIntArray.indexOfKey(i);
+                return indexOfKey >= 0 ? sparseIntArray.valueAt(indexOfKey) : p0c.t0(i);
+            case 1:
+                if (i == p0c.A8) {
+                    return -14145495;
+                }
+                if (i != p0c.y8) {
+                    if (i == p0c.b5) {
+                        return -14737633;
+                    }
+                    if (i == p0c.d5) {
+                        return -592138;
+                    }
+                    if (i == p0c.l5) {
+                        return -8553091;
+                    }
+                    if (i == p0c.tf) {
+                        return -16777216;
+                    }
+                    if (i == p0c.wf) {
+                        return -1610612736;
+                    }
+                    if (i == p0c.zf || i == p0c.Df || i == p0c.yf) {
+                        return -9539985;
+                    }
+                    if (i != p0c.A6) {
+                        int i2 = p0c.vi;
+                        if (i == i2) {
+                            return -11754001;
+                        }
+                        if (i == p0c.c6) {
+                            return 536870911;
+                        }
+                        if (i != p0c.oi && i != p0c.ni && i != p0c.pi) {
+                            if (i == p0c.qi) {
+                                return 352321535;
+                            }
+                            if (i == p0c.vf || i == i2) {
+                                return -7895161;
+                            }
+                            if (i == p0c.uf) {
+                                return 780633991;
+                            }
+                            if (i == p0c.U6) {
+                                return -15921907;
+                            }
+                            n83 n83Var = (n83) this.c;
+                            return n83Var != null ? n83Var.h(i) : p0c.v0(null, i, false);
+                        }
+                    }
+                }
+                return -1;
+            default:
+                SparseIntArray sparseIntArray2 = (SparseIntArray) this.b;
+                int indexOfKey2 = sparseIntArray2.indexOfKey(i);
+                if (indexOfKey2 >= 0) {
+                    return sparseIntArray2.valueAt(indexOfKey2);
+                }
+                k0c k0cVar = (k0c) this.c;
+                return k0cVar == null ? p0c.v0(null, i, false) : k0cVar.h(i);
+        }
+    }
+
+    @Override // k0c
+    public final void i(int i, int i2) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                break;
+            default:
+                k0c k0cVar = (k0c) this.c;
+                if (k0cVar != null) {
+                    k0cVar.i(i, i2);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // k0c
+    public final int j(int i) {
+        switch (this.a) {
+            case 0:
+                return ((SparseIntArray) this.b).get(i);
+            case 1:
+                return h(i);
+            default:
+                k0c k0cVar = (k0c) this.c;
+                return k0cVar == null ? p0c.v0(null, i, false) : k0cVar.j(i);
+        }
+    }
+
+    public /* synthetic */ rr5() {
+        this.a = (byte) 0;
+    }
+
+    public rr5(n83 n83Var) {
+        this.a = (byte) 1;
+        this.c = n83Var;
+    }
+
+    public void k() {
+    }
+
+    private final void l(int i, int i2) {
+    }
+
+    private final void m(int i, int i2) {
     }
 }

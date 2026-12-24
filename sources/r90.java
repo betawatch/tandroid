@@ -1,42 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class r90 {
-    public final int a;
-    public final long b;
+import java.util.List;
 
-    public r90(int i, long j) {
-        if (i == 0) {
-            ild.c("Null status");
-            throw null;
-        }
-        this.a = i;
-        this.b = j;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class r90 extends t13 {
+    public final List a;
+    public final String b;
+
+    public r90(String str, List list) {
+        this.a = list;
+        this.b = str;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof r90)) {
+        if (!(obj instanceof t13)) {
             return false;
         }
-        r90 r90Var = (r90) obj;
-        return wz8.c(this.a, r90Var.a) && this.b == r90Var.b;
+        r90 r90Var = (r90) ((t13) obj);
+        if (!this.a.equals(r90Var.a)) {
+            return false;
+        }
+        String str = r90Var.b;
+        String str2 = this.b;
+        return str2 == null ? str == null : str2.equals(str);
     }
 
     public final int hashCode() {
-        int F = (wz8.F(this.a) ^ 1000003) * 1000003;
-        long j = this.b;
-        return F ^ ((int) ((j >>> 32) ^ j));
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        String str = this.b;
+        return hashCode ^ (str == null ? 0 : str.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("BackendResponse{status=");
-        int i = this.a;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "INVALID_PAYLOAD" : "FATAL_ERROR" : "TRANSIENT_ERROR" : "OK");
-        sb.append(", nextRequestWaitMillis=");
-        return ny6.p(sb, this.b, "}");
+        StringBuilder sb = new StringBuilder("FilesPayload{files=");
+        sb.append(this.a);
+        sb.append(", orgId=");
+        return o40.l(sb, this.b, "}");
     }
 }

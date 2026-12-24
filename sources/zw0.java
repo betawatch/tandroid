@@ -1,51 +1,29 @@
 // default package
 
-import android.webkit.GeolocationPermissions;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class zw0 implements lx2 {
+public final /* synthetic */ class zw0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fx0 b;
-    public final /* synthetic */ GeolocationPermissions.Callback c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ by0 b;
 
-    public /* synthetic */ zw0(fx0 fx0Var, GeolocationPermissions.Callback callback, String str, byte b) {
+    public /* synthetic */ zw0(by0 by0Var, byte b) {
         this.a = b;
-        this.b = fx0Var;
-        this.c = callback;
-        this.d = str;
+        this.b = by0Var;
     }
 
-    @Override // lx2
-    public final void accept(Object obj) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        byte b2 = 1;
-        String str = this.d;
-        GeolocationPermissions.Callback callback = this.c;
-        fx0 fx0Var = this.b;
-        Boolean bool = (Boolean) obj;
+        by0 by0Var = this.b;
         switch (b) {
             case 0:
-                if (fx0Var.a != null) {
-                    fx0Var.a = null;
-                    if (!bool.booleanValue()) {
-                        callback.invoke(str, false, false);
-                        break;
-                    } else {
-                        zw0 zw0Var = new zw0(fx0Var, callback, str, b2);
-                        boolean z = nx0.U0;
-                        fx0Var.e.U.R(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, zw0Var);
-                        break;
-                    }
-                }
+                by0Var.S0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                by0Var.i();
                 break;
             default:
-                callback.invoke(str, bool.booleanValue(), false);
-                if (bool.booleanValue()) {
-                    fx0Var.e.U.a0 = true;
-                    break;
-                }
+                by0Var.F.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

@@ -3,7 +3,7 @@ package org.telegram.ui;
 import org.json.JSONObject;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h implements Runnable {
     public final /* synthetic */ byte a;
@@ -42,13 +42,13 @@ public final /* synthetic */ class h implements Runnable {
                 if (pVar.getParentActivity() != null && str2.equals("payment_form_submit")) {
                     try {
                         JSONObject jSONObject = new JSONObject(str);
-                        pVar.A0 = jSONObject.getJSONObject("credentials").toString();
-                        pVar.B0 = jSONObject.getString("title");
+                        pVar.x0 = jSONObject.getJSONObject("credentials").toString();
+                        pVar.y0 = jSONObject.getString("title");
                     } catch (Throwable th) {
-                        pVar.A0 = str;
-                        pj4.g(th, true);
+                        pVar.x0 = str;
+                        zf4.g(th, true);
                     }
-                    pVar.p0();
+                    pVar.i0();
                     break;
                 }
                 break;

@@ -1,108 +1,80 @@
 // default package
 
-import j$.time.LocalDate;
-import j$.time.Period;
+import android.content.SharedPreferences;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class k89 {
-    public final int a;
-    public boolean b;
-    public m89 c;
-    public final boolean[] g;
-    public boolean i;
-    public final ArrayList d = new ArrayList();
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public final ArrayList j = new ArrayList();
+public final class k89 implements tw7 {
+    public static final k89 c;
+    public static final List d;
+    public boolean a;
+    public j69 b;
 
-    public k89(int i, int i2) {
-        boolean[] zArr = new boolean[2];
-        this.g = zArr;
-        this.a = i2;
-        if (i2 <= 0) {
-            zArr[0] = true;
-        } else {
-            ArrayList arrayList = new ArrayList();
-            HashSet hashSet = new HashSet();
-            String valueOf = String.valueOf(i2);
-            for (int i3 = 0; i3 < valueOf.length(); i3++) {
-                int charAt = valueOf.charAt(i3) - '0';
-                if (charAt >= 0 && charAt <= 9) {
-                    arrayList.add(Integer.valueOf(charAt));
-                    hashSet.add(Integer.valueOf(charAt));
-                }
-            }
-            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
-            String[] strArr = n89.s;
-            tL_inputStickerSetShortName.short_name = "FestiveFontEmoji";
-            l47.d0(i).m0(tL_inputStickerSetShortName, 0, false, false, new a08((Object) this, (Object) hashSet, (Object) arrayList, (byte) 5));
-        }
-        String str = n89.s[Utilities.b.nextInt(3)];
-        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
-        tL_inputStickerSetShortName2.short_name = "EmojiAnimations";
-        l47.d0(i).m0(tL_inputStickerSetShortName2, 0, false, false, new cd5(this, str, (byte) 25));
-    }
-
-    public static k89 c(int i, TLRPC.UserFull userFull, k89 k89Var) {
-        TL_account.TL_birthday tL_birthday;
-        if (!fk6.e(2) || !kl0.d(userFull)) {
-            if (k89Var == null) {
-                return null;
-            }
-            k89Var.b(false);
-            return null;
-        }
-        int years = (userFull == null || (tL_birthday = userFull.birthday) == null || (tL_birthday.flags & 1) == 0) ? 0 : Period.between(LocalDate.of(tL_birthday.year, tL_birthday.month, tL_birthday.day), LocalDate.now()).getYears();
-        if (k89Var != null) {
-            if (k89Var.a == years) {
-                return k89Var;
-            }
-            k89Var.b(false);
-        }
-        return new k89(i, years);
+    static {
+        k89 k89Var = new k89();
+        k89Var.b = new j69(k89Var, (byte) 2);
+        c = k89Var;
+        d = Arrays.asList(5, 10, 15, 30, 60);
     }
 
     public final void a() {
-        if (this.b || this.f.size() < this.e.size()) {
-            return;
-        }
-        boolean[] zArr = this.g;
-        int i = 0;
-        if (zArr[0] && zArr[1]) {
-            this.b = true;
-            ArrayList arrayList = this.h;
+        this.a = false;
+        if (hqa.X0) {
+            ArrayList arrayList = new ArrayList(hqa.w1);
+            Collections.sort(arrayList, new wt7((byte) 16));
             int size = arrayList.size();
+            int i = 0;
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                ((Runnable) obj).run();
+                gqa gqaVar = (gqa) obj;
+                if (gqaVar != hqa.y1 && !gqaVar.c && gqaVar.d) {
+                    SharedPreferences.Editor edit = pk7.e1().edit();
+                    edit.putBoolean("proxy_enabled", true);
+                    gqaVar.a.i(edit);
+                    edit.apply();
+                    hqa.y1 = gqaVar;
+                    xw7.e().k(xw7.I4, new Object[0]);
+                    xw7.e().k(xw7.K4, new Object[0]);
+                    ConnectionsManager.setProxySettings(true, hqa.y1.a);
+                    return;
+                }
             }
-            arrayList.clear();
         }
     }
 
-    public final void b(boolean z) {
-        if (!z && !this.j.isEmpty()) {
-            this.i = true;
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        j69 j69Var = this.b;
+        if (i == xw7.J4) {
+            boolean z = hqa.a;
+            if (pk7.e1().getBoolean("proxy_enabled", false) && hqa.y1 != null && hqa.X0 && hqa.w1.size() > 1 && this.a) {
+                a();
+                return;
+            }
             return;
         }
-        this.h.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.e;
-            if (i >= arrayList.size()) {
-                arrayList.clear();
+        if (i == xw7.I4) {
+            bm.r(j69Var);
+            return;
+        }
+        if (i == xw7.V1 && i2 == znc.t0) {
+            boolean z2 = hqa.a;
+            if (((!pk7.e1().getBoolean("proxy_enabled", false) || hqa.y1 == null) && !hqa.X0) || hqa.w1.size() <= 1) {
                 return;
+            }
+            if (ConnectionsManager.getInstance(i2).getConnectionState() != 4) {
+                bm.r(j69Var);
             } else {
-                ((m89) arrayList.get(i)).J();
-                i++;
+                if (this.a) {
+                    return;
+                }
+                bm.h3(j69Var, ((Integer) d.get(hqa.Y0)).intValue() * 1000);
             }
         }
     }

@@ -1,11 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class z7a extends az6 {
-    @Override // az6, gz6
-    public final be3 M(dz6 dz6Var, ew4 ew4Var, ew4 ew4Var2, boolean z) {
-        be3 M = super.M(dz6Var, ew4Var, ew4Var2, z);
-        return M.d == 1 ? new be3(dz6Var.a, ew4Var, ew4Var2, 3, 0) : M;
+import android.app.Activity;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class z7a extends bm5 {
+    public final /* synthetic */ ul3 f0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z7a(ul3 ul3Var, bi9 bi9Var, Activity activity, int i) {
+        super(bi9Var, activity, i);
+        this.f0 = ul3Var;
+    }
+
+    @Override // jmc
+    public final void O(boolean z) {
+        super.O(z);
+        v7a v7aVar = this.f0.v0;
+        v7aVar.e(false, z);
+        v7aVar.d.setText(wi6.M0(2131747764, null));
+        v7aVar.e.setVisibility(8);
     }
 }

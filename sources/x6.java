@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x6 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -23,17 +23,16 @@ public final /* synthetic */ class x6 implements View.OnClickListener {
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        ui7 ui7Var;
+        fe7 fe7Var;
         byte b = this.a;
-        byte b2 = 3;
         boolean z = this.b;
         Object obj = this.c;
         switch (b) {
             case 0:
                 t7 t7Var = (t7) obj;
                 if (t7Var.y() && z) {
-                    if (!t7Var.a0) {
-                        t7Var.a0 = true;
+                    if (!t7Var.U) {
+                        t7Var.U = true;
                         t7Var.r();
                     }
                 }
@@ -42,126 +41,127 @@ public final /* synthetic */ class x6 implements View.OnClickListener {
                     s6Var.n(((Integer) view.getTag()).intValue());
                     break;
                 } else {
-                    o7 o7Var = t7Var.T;
+                    o7 o7Var = t7Var.Q;
                     if (o7Var != null) {
-                        o7Var.g(((Integer) view.getTag()).intValue());
+                        o7Var.k(((Integer) view.getTag()).intValue());
                         break;
                     }
                 }
                 break;
             case 1:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                float f = ChatActivityEnterView.j9;
-                ox1 ox1Var = chatActivityEnterView.r6;
-                chatActivityEnterView.Q0 = System.currentTimeMillis();
-                boolean G1 = chatActivityEnterView.G1();
-                if (!z && (ui7Var = chatActivityEnterView.P0) != null) {
-                    ui7Var.f(!G1);
-                    chatActivityEnterView.P0 = null;
+                int i = ChatActivityEnterView.V7;
+                ow1 ow1Var = chatActivityEnterView.o6;
+                chatActivityEnterView.N0 = System.currentTimeMillis();
+                boolean E1 = chatActivityEnterView.E1();
+                if (!z && (fe7Var = chatActivityEnterView.M0) != null) {
+                    fe7Var.f(!E1);
+                    chatActivityEnterView.M0 = null;
                     break;
                 } else {
-                    chatActivityEnterView.q6 = !G1;
-                    cm.r(ox1Var);
-                    cm.g3(ox1Var, 500L);
+                    chatActivityEnterView.n6 = !E1;
+                    bm.r(ow1Var);
+                    bm.h3(ow1Var, 500L);
                     break;
                 }
+                break;
             case 2:
-                d42 d42Var = (d42) obj;
-                e eVar = d42Var.n1;
-                if (d42Var.c2 != 0) {
-                    d42Var.g3.n0();
-                    d42Var.dismiss();
+                u22 u22Var = (u22) obj;
+                e eVar = u22Var.k1;
+                if (u22Var.Z1 != 0) {
+                    u22Var.d3.Q();
+                    u22Var.dismiss();
                     break;
                 } else {
                     HashMap hashMap = new HashMap();
                     ArrayList arrayList = new ArrayList();
-                    ap8 ap8Var = new ap8(hashMap, arrayList, 0, true, (zw1) eVar);
-                    p32 p32Var = new p32(d42Var, hashMap, arrayList);
-                    so8 so8Var = ap8Var.a;
-                    so8Var.w0 = p32Var;
-                    so8 so8Var2 = ap8Var.b;
-                    so8Var2.w0 = p32Var;
-                    so8Var.x0 = new kn4(ap8Var);
-                    so8Var2.x0 = new kf8(ap8Var, b2);
-                    int i = d42Var.Z2;
-                    boolean z2 = d42Var.a3;
-                    so8Var.r0(i, z2);
-                    so8Var2.r0(i, z2);
+                    zj8 zj8Var = new zj8(hashMap, arrayList, 0, true, (zv1) eVar);
+                    g22 g22Var = new g22(u22Var, hashMap, arrayList);
+                    rj8 rj8Var = zj8Var.a;
+                    rj8Var.t0 = g22Var;
+                    rj8 rj8Var2 = zj8Var.b;
+                    rj8Var2.t0 = g22Var;
+                    rj8Var.u0 = new pr4((Object) zj8Var, (byte) 25);
+                    rj8Var2.u0 = new gm3((Object) zj8Var, (byte) 29);
+                    int i2 = u22Var.W2;
+                    boolean z2 = u22Var.X2;
+                    rj8Var.k0(i2, z2);
+                    rj8Var2.k0(i2, z2);
                     if (z) {
-                        eVar.showAsSheet(ap8Var);
+                        eVar.showAsSheet(zj8Var);
                     } else {
-                        eVar.presentFragment(ap8Var);
+                        eVar.presentFragment(zj8Var);
                     }
-                    d42Var.dismiss();
+                    u22Var.dismiss();
                     break;
                 }
             case 3:
-                y6c y6cVar = (y6c) obj;
-                for (int i2 = 0; i2 < 2; i2++) {
-                    ud2 ud2Var = ((ud2[]) y6cVar.b)[i2];
-                    ((td2) ud2Var.d).a(ud2Var == view, true);
+                d1c d1cVar = (d1c) obj;
+                for (int i3 = 0; i3 < 2; i3++) {
+                    qc2 qc2Var = ((qc2[]) d1cVar.b)[i3];
+                    ((pc2) qc2Var.d).a(qc2Var == view, true);
                 }
-                hwa.l1 = z;
-                SharedPreferences.Editor edit = ep7.e1().edit();
-                edit.putBoolean("useThreeLinesLayout", hwa.l1);
+                hqa.m1 = z;
+                SharedPreferences.Editor edit = pk7.e1().edit();
+                edit.putBoolean("useThreeLinesLayout", hqa.m1);
                 edit.apply();
-                v18.e().k(3, Boolean.TRUE);
+                xw7.e().k(3, Boolean.TRUE);
                 break;
             case 4:
-                th6 th6Var = (th6) obj;
+                bd6 bd6Var = (bd6) obj;
                 if (!z) {
-                    f3c f3cVar = th6Var.n;
-                    if (f3cVar == null || !f3cVar.e.h) {
-                        f3c f3cVar2 = (f3c) view;
-                        boolean z3 = f3cVar2.e.h;
-                        f3cVar2.setChecked(!z3);
-                        th6Var.l0(z3);
-                        f3c f3cVar3 = th6Var.n;
-                        if (f3cVar3 != null) {
-                            if (f3cVar2.e.h) {
-                                f3cVar3.setChecked(false);
-                                th6Var.n.setCheckBoxIcon(R.drawable.permission_locked);
-                                th6Var.r.setVisibility(8);
+                    kxb kxbVar = bd6Var.n;
+                    if (kxbVar == null || !kxbVar.e.h) {
+                        kxb kxbVar2 = (kxb) view;
+                        boolean z3 = kxbVar2.e.h;
+                        kxbVar2.setChecked(!z3);
+                        bd6Var.e0(z3);
+                        kxb kxbVar3 = bd6Var.n;
+                        if (kxbVar3 != null) {
+                            if (kxbVar2.e.h) {
+                                kxbVar3.setChecked(false);
+                                bd6Var.n.setCheckBoxIcon(R.drawable.permission_locked);
+                                bd6Var.r.setVisibility(8);
                                 break;
-                            } else if (th6Var.e == null) {
-                                f3cVar3.setCheckBoxIcon(0);
+                            } else if (bd6Var.e == null) {
+                                kxbVar3.setCheckBoxIcon(0);
                                 break;
                             }
                         }
                     } else {
-                        int i3 = -th6Var.Q;
-                        th6Var.Q = i3;
-                        cm.D3(i3, f3cVar, null);
+                        int i4 = -bd6Var.N;
+                        bd6Var.N = i4;
+                        bm.E3(i4, kxbVar, null);
                         break;
                     }
                 }
                 break;
             case 5:
-                xl8 xl8Var = (xl8) obj;
+                vg8 vg8Var = (vg8) obj;
                 boolean z4 = !z;
-                ep7 s1 = ep7.s1(xl8Var.g2);
-                if (s1.W3 != z4) {
-                    SharedPreferences.Editor edit2 = s1.d4.edit();
-                    s1.W3 = z4;
+                pk7 u1 = pk7.u1(vg8Var.d2);
+                if (u1.T3 != z4) {
+                    SharedPreferences.Editor edit2 = u1.a4.edit();
+                    u1.T3 = z4;
                     edit2.putBoolean("storyQualityFull", z4).apply();
-                    s1.getNotificationCenter().k(v18.p3, new Object[0]);
+                    u1.getNotificationCenter().k(xw7.s3, new Object[0]);
                 }
-                new d51(xl8Var.G0, xl8Var.f0).I(R.raw.chats_infotip, on6.M0(!z ? 2131744028 : 2131744031, null), on6.M0(!z ? 2131744029 : 2131744032, null)).j();
-                sl8 sl8Var = xl8Var.X0;
-                if (sl8Var != null) {
-                    sl8Var.a();
+                new j41(vg8Var.D0, vg8Var.c0).I(R.raw.chats_infotip, wi6.M0(!z ? 2131743985 : 2131743988, null), wi6.M0(!z ? 2131743986 : 2131743989, null)).j();
+                qg8 qg8Var = vg8Var.U0;
+                if (qg8Var != null) {
+                    qg8Var.a();
                     break;
                 }
                 break;
             default:
-                sl8 sl8Var2 = (sl8) obj;
-                wl6 wl6Var = wl6.Q;
-                if (wl6Var != null) {
-                    wl6Var.D(!z);
+                qg8 qg8Var2 = (qg8) obj;
+                eh6 eh6Var = eh6.N;
+                if (eh6Var != null) {
+                    eh6Var.D(!z);
                 }
-                sl8 sl8Var3 = sl8Var2.x.X0;
-                if (sl8Var3 != null) {
-                    sl8Var3.a();
+                qg8 qg8Var3 = qg8Var2.x.U0;
+                if (qg8Var3 != null) {
+                    qg8Var3.a();
                     break;
                 }
                 break;

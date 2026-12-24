@@ -1,241 +1,145 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class u5b {
-    public final int a;
-    public final int b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final int f;
-    public final int g;
-    public final int h;
-    public final s5b i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public int n;
-    public int o;
-    public int p;
-    public double q;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class u5b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a6b b;
 
-    public u5b(int i, int i2, float f, float f2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = f;
-        this.d = f2;
-        this.e = i / i3;
-        this.f = i / 400;
-        int i4 = i / 65;
-        this.g = i4;
-        this.h = i4 << 1;
-        this.i = z ? new r5b(this) : new t5b(this);
+    public /* synthetic */ u5b(a6b a6bVar, byte b) {
+        this.a = b;
+        this.b = a6bVar;
     }
 
-    public final void a(int i, int i2) {
-        s5b s5bVar = this.i;
-        s5bVar.i(i2);
-        Object b = s5bVar.b();
-        int i3 = this.b;
-        System.arraycopy(b, i * i3, s5bVar.h(), this.k * i3, i3 * i2);
-        this.k += i2;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b() {
-        float f;
-        int i;
-        double d;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        long j;
-        long j2;
-        int i9;
-        int i10 = this.k;
-        float f2 = this.c;
-        float f3 = this.d;
-        double d2 = f2 / f3;
-        float f4 = this.e * f3;
-        int i11 = this.a;
-        int i12 = 1;
-        s5b s5bVar = this.i;
-        int i13 = this.b;
-        if (d2 > 1.0000100135803223d || d2 < 0.9999899864196777d) {
-            int i14 = this.j;
-            int i15 = this.h;
-            if (i14 >= i15) {
-                int i16 = 0;
-                while (true) {
-                    int i17 = this.o;
-                    if (i17 > 0) {
-                        int min = Math.min(i15, i17);
-                        a(i16, min);
-                        this.o -= min;
-                        i16 += min;
-                        f = f4;
-                        d = d2;
-                        i4 = i12;
-                        i2 = i15;
-                    } else {
-                        int i18 = i11 > 4000 ? i11 / 4000 : i12;
-                        int i19 = this.g;
-                        int i20 = this.f;
-                        if (i13 == i12 && i18 == i12) {
-                            i = s5bVar.f(i16, i20, i19);
-                            f = f4;
-                        } else {
-                            s5bVar.e(i16, i18);
-                            f = f4;
-                            int q = s5bVar.q(i20 / i18, i19 / i18);
-                            if (i18 != i12) {
-                                int i21 = q * i18;
-                                int i22 = i18 << 2;
-                                int i23 = i21 - i22;
-                                int i24 = i21 + i22;
-                                if (i23 >= i20) {
-                                    i20 = i23;
-                                }
-                                if (i24 <= i19) {
-                                    i19 = i24;
-                                }
-                                if (i13 == i12) {
-                                    i = s5bVar.f(i16, i20, i19);
-                                } else {
-                                    s5bVar.e(i16, i12);
-                                    i = s5bVar.q(i20, i19);
-                                }
-                            } else {
-                                i = q;
-                            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        a6b a6bVar = this.b;
+        switch (b) {
+            case 0:
+                a6bVar.b();
+                break;
+            case 1:
+                k6b k6bVar = a6bVar.a;
+                if (!a6bVar.u) {
+                    a6bVar.v = false;
+                    if (a6bVar.o) {
+                        a6bVar.u = true;
+                        long currentTimeMillis = System.currentTimeMillis();
+                        float min = Math.min((currentTimeMillis - a6bVar.m) / 1000.0f, 0.25f);
+                        float f = a6bVar.n + min;
+                        a6bVar.n = f;
+                        float f2 = a6bVar.j.f(f > bm.V1(0.1f, 1.0f, a6bVar.t), min);
+                        float f3 = a6bVar.k.f(a6bVar.n > bm.V1(0.1f, 1.0f, a6bVar.t), min);
+                        float f4 = a6bVar.i.f(a6bVar.j.b(0.5f), min);
+                        float f5 = a6bVar.h.f(a6bVar.j.b(0.5f) && a6bVar.i.b(0.5f), min);
+                        a6bVar.m = currentTimeMillis;
+                        if (a6bVar.j.c() && a6bVar.i.c() && a6bVar.h.c() && !a6bVar.p) {
+                            a6bVar.p = true;
+                            bm.g3(new u5b(a6bVar, (byte) 2));
                         }
-                        int i25 = s5bVar.j() ? this.p : i;
-                        s5bVar.g();
-                        this.p = i;
-                        double d3 = this.q;
-                        if (d2 > 1.0d) {
-                            if (d2 >= 2.0d) {
-                                i5 = i12;
-                                double d4 = (i25 / (d2 - 1.0d)) + d3;
-                                i6 = (int) Math.round(d4);
-                                d = d2;
-                                this.q = d4 - i6;
-                                s5bVar = s5bVar;
-                            } else {
-                                d = d2;
-                                i5 = i12;
-                                double d5 = (((2.0d - d) * i25) / (d - 1.0d)) + d3;
-                                int round = (int) Math.round(d5);
-                                this.o = round;
-                                this.q = d5 - round;
-                                i6 = i25;
-                            }
-                            s5bVar.i(i6);
-                            int i26 = i15;
-                            int i27 = i6;
-                            s5bVar.m(i27, this.b, this.k, i16, i16 + i25);
-                            this.k += i27;
-                            i16 = i25 + i27 + i16;
-                            i2 = i26;
-                            i4 = i5;
-                        } else {
-                            d = d2;
-                            int i28 = i12;
-                            i2 = i15;
-                            if (d < 0.5d) {
-                                double d6 = ((i25 * d) / (1.0d - d)) + d3;
-                                i3 = (int) Math.round(d6);
-                                this.q = d6 - i3;
-                            } else {
-                                double d7 = ((((2.0d * d) - 1.0d) * i25) / (1.0d - d)) + d3;
-                                int round2 = (int) Math.round(d7);
-                                this.o = round2;
-                                this.q = d7 - round2;
-                                i3 = i25;
-                            }
-                            int i29 = i25 + i3;
-                            s5bVar.i(i29);
-                            i4 = i28;
-                            System.arraycopy(s5bVar.b(), i16 * i13, s5bVar.h(), this.k * i13, i25 * i13);
-                            int i30 = i16;
-                            s5bVar.m(i3, this.b, this.k + i25, i25 + i16, i30);
-                            this.k += i29;
-                            i16 = i30 + i3;
+                        if (a6bVar.j.c() && a6bVar.i.c() && a6bVar.h.b(0.25f) && !a6bVar.q) {
+                            a6bVar.q = true;
+                            bm.g3(new u5b(a6bVar, (byte) 3));
                         }
-                    }
-                    if (i16 + i2 > i14) {
+                        f6b f6bVar = a6bVar.b;
+                        if (f6bVar != null) {
+                            w5b w5bVar = a6bVar.h;
+                            v5b v5bVar = w5bVar.b;
+                            float f6 = w5bVar.e - f5;
+                            float f7 = f6 - 1.0f;
+                            v5b v5bVar2 = w5bVar.i;
+                            boolean z = v5bVar == v5bVar2;
+                            v5b v5bVar3 = w5bVar.c;
+                            boolean z2 = v5bVar3 == v5bVar2;
+                            v5b v5bVar4 = w5bVar.d;
+                            f6bVar.a(v5bVar, f7, z, v5bVar3, f6, z2, v5bVar4, f6 + 1.0f, v5bVar4 == v5bVar2);
+                        }
+                        f6b f6bVar2 = a6bVar.c;
+                        if (f6bVar2 != null) {
+                            w5b w5bVar2 = a6bVar.i;
+                            v5b v5bVar5 = w5bVar2.b;
+                            float f8 = w5bVar2.e - f4;
+                            float f9 = f8 - 1.0f;
+                            v5b v5bVar6 = w5bVar2.i;
+                            boolean z3 = v5bVar5 == v5bVar6;
+                            v5b v5bVar7 = w5bVar2.c;
+                            boolean z4 = v5bVar7 == v5bVar6;
+                            v5b v5bVar8 = w5bVar2.d;
+                            f6bVar2.a(v5bVar5, f9, z3, v5bVar7, f8, z4, v5bVar8, f8 + 1.0f, v5bVar8 == v5bVar6);
+                        }
+                        f6b f6bVar3 = a6bVar.d;
+                        if (f6bVar3 != null) {
+                            w5b w5bVar3 = a6bVar.k;
+                            v5b v5bVar9 = w5bVar3.b;
+                            float f10 = w5bVar3.e - f3;
+                            float f11 = f10 - 1.0f;
+                            v5b v5bVar10 = w5bVar3.i;
+                            boolean z5 = v5bVar9 == v5bVar10;
+                            v5b v5bVar11 = w5bVar3.c;
+                            boolean z6 = v5bVar11 == v5bVar10;
+                            v5b v5bVar12 = w5bVar3.d;
+                            f6bVar3.a(v5bVar9, f11, z5, v5bVar11, f10, z6, v5bVar12, f10 + 1.0f, v5bVar12 == v5bVar10);
+                        }
+                        k6bVar.g(0, ((z5b) a6bVar.i.c).c, true);
+                        d6b d6bVar = k6bVar.c;
+                        w5b w5bVar4 = a6bVar.h;
+                        v5b v5bVar13 = w5bVar4.b;
+                        y5b y5bVar = (y5b) v5bVar13;
+                        float f12 = w5bVar4.e - f5;
+                        float f13 = f12 - 1.0f;
+                        v5b v5bVar14 = w5bVar4.i;
+                        boolean z7 = v5bVar13 == v5bVar14;
+                        v5b v5bVar15 = w5bVar4.c;
+                        y5b y5bVar2 = (y5b) v5bVar15;
+                        boolean z8 = v5bVar15 == v5bVar14;
+                        v5b v5bVar16 = w5bVar4.d;
+                        y5b y5bVar3 = (y5b) v5bVar16;
+                        float f14 = f12 + 1.0f;
+                        boolean z9 = v5bVar16 == v5bVar14;
+                        w5b w5bVar5 = a6bVar.j;
+                        x5b x5bVar = (x5b) w5bVar5.b;
+                        float f15 = w5bVar5.e - f2;
+                        x5b x5bVar2 = (x5b) w5bVar5.c;
+                        x5b x5bVar3 = (x5b) w5bVar5.d;
+                        d6bVar.a = y5bVar;
+                        d6bVar.b = y5bVar2;
+                        d6bVar.c = y5bVar3;
+                        d6bVar.d = f13;
+                        d6bVar.e = f12;
+                        d6bVar.f = f14;
+                        d6bVar.h = z7;
+                        d6bVar.n = z8;
+                        d6bVar.r = z9;
+                        d6bVar.s = x5bVar;
+                        d6bVar.w = x5bVar2;
+                        d6bVar.x = x5bVar3;
+                        d6bVar.y = f15 - 1.0f;
+                        d6bVar.E = f15;
+                        d6bVar.F = f15 + 1.0f;
+                        d6bVar.invalidate();
+                        a6bVar.u = false;
+                        a6bVar.b();
                         break;
                     }
-                    i15 = i2;
-                    f4 = f;
-                    i12 = i4;
-                    d2 = d;
                 }
-                int i31 = this.j - i16;
-                System.arraycopy(s5bVar.b(), i16 * i13, s5bVar.b(), 0, i31 * i13);
-                this.j = i31;
-                if (f != 1.0f || this.k == i10) {
+                break;
+            case 2:
+                a6bVar.o = false;
+                a6bVar.a.c.c();
+                y2b y2bVar = a6bVar.r;
+                if (y2bVar != null) {
+                    y2bVar.run();
+                    break;
                 }
-                long j3 = (long) (i11 / f);
-                long j4 = i11;
-                while (j3 != 0 && j4 != 0 && j3 % 2 == 0 && j4 % 2 == 0) {
-                    j3 /= 2;
-                    j4 /= 2;
+                break;
+            default:
+                y2b y2bVar2 = a6bVar.s;
+                if (y2bVar2 != null) {
+                    y2bVar2.run();
+                    break;
                 }
-                int i32 = this.k - i10;
-                s5bVar.n(i32);
-                System.arraycopy(s5bVar.h(), i10 * i13, s5bVar.l(), this.l * i13, i32 * i13);
-                this.k = i10;
-                this.l += i32;
-                int i33 = 0;
-                while (true) {
-                    i7 = this.l - 1;
-                    if (i33 >= i7) {
-                        break;
-                    }
-                    while (true) {
-                        i8 = this.m + 1;
-                        j = i8;
-                        long j5 = j * j3;
-                        j2 = this.n;
-                        i9 = i4;
-                        if (j5 <= j2 * j4) {
-                            break;
-                        }
-                        s5bVar.i(i9);
-                        s5bVar.k(j4, i33, j3);
-                        this.n += i9;
-                        this.k += i9;
-                    }
-                    this.m = i8;
-                    if (j == j4) {
-                        this.m = 0;
-                        nif.q(j2 == j3 ? i9 : 0);
-                        this.n = 0;
-                    }
-                    i33++;
-                    i4 = i9;
-                }
-                if (i7 != 0) {
-                    System.arraycopy(s5bVar.l(), i7 * i13, s5bVar.l(), 0, (this.l - i7) * i13);
-                    this.l -= i7;
-                    return;
-                }
-                return;
-            }
-        } else {
-            a(0, this.j);
-            this.j = 0;
-        }
-        f = f4;
-        i4 = 1;
-        if (f != 1.0f) {
+                break;
         }
     }
 }

@@ -1,98 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class op9 extends g06 {
-    public static final Object[] r;
-    public static final op9 s;
-    public final transient Object[] d;
-    public final transient int e;
-    public final transient Object[] f;
-    public final transient int h;
-    public final transient int n;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-    static {
-        Object[] objArr = new Object[0];
-        r = objArr;
-        s = new op9(0, 0, 0, objArr, objArr);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class op9 implements TextWatcher {
+    public final /* synthetic */ pp9 a;
+
+    public op9(pp9 pp9Var) {
+        this.a = pp9Var;
     }
 
-    public op9(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
-        this.d = objArr;
-        this.e = i;
-        this.f = objArr2;
-        this.h = i2;
-        this.n = i3;
-    }
-
-    @Override // pz5, java.util.AbstractCollection, java.util.Collection
-    public final boolean contains(Object obj) {
-        if (obj != null) {
-            Object[] objArr = this.f;
-            if (objArr.length != 0) {
-                int b = gaf.b(obj);
-                while (true) {
-                    int i = b & this.h;
-                    Object obj2 = objArr[i];
-                    if (obj2 == null) {
-                        return false;
-                    }
-                    if (obj2.equals(obj)) {
-                        return true;
-                    }
-                    b = i + 1;
-                }
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        pp9 pp9Var = this.a;
+        if (pp9Var.Z1 != null) {
+            pp9Var.Z1 = null;
+            pp9Var.W1.i(wi6.M0(2131754044, null), true, true);
+            jmc jmcVar = pp9Var.Q1;
+            if (jmcVar != null) {
+                jmcVar.O(true);
             }
         }
-        return false;
+        pp9Var.U0();
     }
 
-    @Override // pz5
-    public final int g(int i, Object[] objArr) {
-        Object[] objArr2 = this.d;
-        int i2 = this.n;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 
-    @Override // g06, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.e;
-    }
-
-    @Override // pz5
-    public final Object[] j() {
-        return this.d;
-    }
-
-    @Override // pz5
-    public final int k() {
-        return this.n;
-    }
-
-    @Override // pz5
-    public final int l() {
-        return 0;
-    }
-
-    @Override // pz5
-    public final boolean m() {
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
-    public final xsc iterator() {
-        return f().listIterator(0);
-    }
-
-    @Override // g06
-    public final uz5 r() {
-        return uz5.o(this.n, this.d);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.n;
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

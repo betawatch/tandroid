@@ -1,27 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class xee implements pge {
-    public pge[] a;
+public final class xee implements m08 {
+    public static final xee a = new xee();
 
-    @Override // pge
-    public final boolean zza(Class cls) {
-        for (pge pgeVar : this.a) {
-            if (pgeVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)));
     }
 
-    @Override // pge
-    public final fke zzb(Class cls) {
-        for (pge pgeVar : this.a) {
-            if (pgeVar.zza(cls)) {
-                return pgeVar.zzb(cls);
-            }
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+        throw null;
     }
 }

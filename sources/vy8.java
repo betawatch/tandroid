@@ -1,44 +1,43 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class vy8 {
+    public static final uy8 Companion = new uy8();
+    public final int a;
+    public final String b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vy8 implements wd, wvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wy8 b;
-
-    public /* synthetic */ vy8(wy8 wy8Var, byte b) {
-        this.a = b;
-        this.b = wy8Var;
+    public /* synthetic */ vy8(int i, int i2, String str) {
+        if (3 != (i & 3)) {
+            paf.a(i, 3, ty8.a.d());
+            throw null;
+        }
+        this.a = i2;
+        this.b = str;
     }
 
-    @Override // wvc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        if (((zqc) obj).d == 1) {
-            f3c f3cVar = (f3c) view;
-            boolean z = !f3cVar.e.h;
-            wy8 wy8Var = this.b;
-            wy8Var.n = z;
-            f3cVar.setChecked(z);
-            wy8Var.d.k3.O(true);
-            wy8Var.g0(true);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof vy8)) {
+            return false;
+        }
+        vy8 vy8Var = (vy8) obj;
+        return this.a == vy8Var.a && ry5.a(this.b, vy8Var.b);
     }
 
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        wy8 wy8Var = this.b;
-        switch (b) {
-            case 0:
-                wy8Var.k0();
-                break;
-            default:
-                wy8Var.finishFragment();
-                break;
-        }
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a * 31);
+    }
+
+    public final String toString() {
+        return "ProcessData(pid=" + this.a + ", uuid=" + this.b + ')';
+    }
+
+    public vy8(int i, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
     }
 }

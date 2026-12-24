@@ -1,45 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class q0d extends iy {
-    private final Path h;
-    public final /* synthetic */ s0d n;
+public final /* synthetic */ class q0d implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s0d b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q0d(s0d s0dVar, Context context) {
-        super(context);
-        this.n = s0dVar;
-        this.h = new Path();
+    public /* synthetic */ q0d(s0d s0dVar, byte b) {
+        this.a = b;
+        this.b = s0dVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // iy, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        RectF rectF;
-        super.onMeasure(i, i2);
-        this.h.reset();
-        s0d s0dVar = this.n;
-        if (s0dVar.d) {
-            rectF = cm.P;
-            rectF.set(0.0f, -s0dVar.Q, getMeasuredWidth(), getMeasuredHeight());
-        } else {
-            rectF = cm.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + s0dVar.Q));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        s0d s0dVar = this.b;
+        switch (b) {
+            case 0:
+                s0dVar.getClass();
+                s0dVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                s0dVar.invalidate();
+                s0dVar.U.c();
+                break;
+            case 1:
+                s0dVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                s0dVar.invalidate();
+                s0dVar.U.c();
+                break;
+            case 2:
+                s0dVar.getClass();
+                s0dVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                s0dVar.invalidate();
+                s0dVar.U.c();
+                break;
+            case 3:
+                s0dVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                s0dVar.invalidate();
+                break;
+            case 4:
+                s0dVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                s0dVar.invalidate();
+                break;
+            default:
+                s0dVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                s0dVar.invalidate();
+                break;
         }
-        float M = s0dVar.Q - cm.M(3.0f);
-        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
     }
 }

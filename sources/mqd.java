@@ -1,50 +1,51 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class mqd extends zpd {
-    @Override // zpd
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i == 2) {
-            Parcelable.Creator creator = Bundle.CREATOR;
-            Bundle bundle = (Bundle) eqd.a(parcel);
-            eqd.b(parcel);
-            e(bundle);
-            return true;
+public abstract class mqd implements wxd {
+    public transient iod a;
+    public transient e3 b;
+
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var != null) {
+            return e3Var;
         }
-        if (i == 3) {
-            Parcelable.Creator creator2 = Bundle.CREATOR;
-            Bundle bundle2 = (Bundle) eqd.a(parcel);
-            eqd.b(parcel);
-            c(bundle2);
-            return true;
-        }
-        if (i == 4) {
-            Parcelable.Creator creator3 = Bundle.CREATOR;
-            Bundle bundle3 = (Bundle) eqd.a(parcel);
-            eqd.b(parcel);
-            d(bundle3);
-            return true;
-        }
-        if (i != 5) {
-            return false;
-        }
-        Parcelable.Creator creator4 = Bundle.CREATOR;
-        Bundle bundle4 = (Bundle) eqd.a(parcel);
-        eqd.b(parcel);
-        b(bundle4);
-        return true;
+        oqd oqdVar = (oqd) this;
+        e3 e3Var2 = new e3(oqdVar, oqdVar.c, (byte) 2);
+        this.b = e3Var2;
+        return e3Var2;
     }
 
-    public abstract void b(Bundle bundle);
+    public final Set b() {
+        iod iodVar = this.a;
+        if (iodVar != null) {
+            return iodVar;
+        }
+        oqd oqdVar = (oqd) this;
+        iod iodVar2 = new iod(oqdVar, oqdVar.c);
+        this.a = iodVar2;
+        return iodVar2;
+    }
 
-    public abstract void c(Bundle bundle);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof wxd) {
+            return a().equals(((mqd) ((wxd) obj)).a());
+        }
+        return false;
+    }
 
-    public abstract void d(Bundle bundle);
+    public final int hashCode() {
+        return ((ur2) ((e3) a()).d).hashCode();
+    }
 
-    public abstract void e(Bundle bundle);
+    public final String toString() {
+        return ((ur2) ((e3) a()).d).toString();
+    }
 }

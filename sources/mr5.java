@@ -1,35 +1,43 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class mr5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qr5 b;
+public interface mr5 {
+    boolean a();
 
-    public /* synthetic */ mr5(qr5 qr5Var, byte b) {
-        this.a = b;
-        this.b = qr5Var;
-    }
+    void b(boolean z, boolean z2);
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        qr5 qr5Var = this.b;
-        switch (b) {
-            case 0:
-                qr5Var.d = null;
-                ff5 ff5Var = new ff5(this, (byte) 14);
-                qr5Var.e = ff5Var;
-                cm.g3(ff5Var, qr5Var.w);
-                break;
-            default:
-                qr5Var.setVisibility(4);
-                qr5Var.c = null;
-                qr5Var.d = null;
-                break;
-        }
-    }
+    void d(TLRPC.ReactionCount reactionCount, boolean z, float f, float f2);
+
+    float getAlpha();
+
+    float getCheckBoxTranslation();
+
+    float getDeltaBottom();
+
+    int getHeight();
+
+    int getMeasuredHeight();
+
+    fc7 getMessageObject();
+
+    float getPivotX();
+
+    float getScaleX();
+
+    float getScaleY();
+
+    float getSlidingOffsetX();
+
+    float getX();
+
+    float getY();
+
+    boolean i();
+
+    boolean k();
+
+    boolean l();
 }

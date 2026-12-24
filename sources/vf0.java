@@ -1,42 +1,30 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class vf0 extends d16 {
-    public static final Pattern e = Pattern.compile("`+");
-    public static final Pattern f = Pattern.compile("^`+");
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class vf0 extends tb6 {
+    public final k0c q;
+    public final Paint r;
+    public int s;
 
-    @Override // d16
-    public final bv6 b() {
-        String a;
-        String a2 = a(f);
-        if (a2 == null) {
-            return null;
-        }
-        int i = this.d;
-        do {
-            a = a(e);
-            if (a == null) {
-                this.d = i;
-                return e(a2);
-            }
-        } while (!a.equals(a2));
-        ln2 ln2Var = new ln2((byte) 0);
-        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
-        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
-            int length = replace.length();
-            if (phf.b(' ', replace, 0, length) != length) {
-                replace = xv2.n(1, 1, replace);
-            }
-        }
-        ln2Var.h = replace;
-        return ln2Var;
+    public vf0(wl1 wl1Var, k0c k0cVar) {
+        super(wl1Var, false, null);
+        Paint paint = new Paint();
+        this.r = paint;
+        this.s = 0;
+        this.q = k0cVar;
+        Paint paint2 = this.c;
+        Paint.Style style = Paint.Style.STROKE;
+        paint2.setStyle(style);
+        paint.setStyle(style);
+        this.c.setAntiAlias(false);
     }
 
-    @Override // d16
-    public final char c() {
-        return '`';
+    @Override // tb6
+    public final void a() {
+        super.a();
+        this.s = fp2.f(0.3f, p0c.u0(p0c.X5, this.q), this.m);
     }
 }

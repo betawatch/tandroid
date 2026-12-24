@@ -1,239 +1,110 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.MotionEvent;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class otb extends n35 {
-    public final /* synthetic */ ptb a;
+public final class otb extends ViewGroup {
+    public final LaunchActivity a;
+    public final Rect b;
+    public View c;
+    public int d;
+    public int e;
+    public boolean f;
 
-    public otb(ptb ptbVar) {
-        this.a = ptbVar;
+    public otb(LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.b = new Rect();
+        this.a = launchActivity;
+        setWillNotDraw(false);
     }
 
-    @Override // n35
-    public final boolean a() {
-        wsb wsbVar;
-        qtb qtbVar = this.a.i0;
-        if (qtbVar.j0 != 0 || (wsbVar = qtbVar.F0) == null || qtbVar.W1 || !wsbVar.isInited() || qtbVar.T1 || qtbVar.S0.B0) {
-            return false;
+    public final void a(View view, Rect rect) {
+        View view2 = this.c;
+        if (view2 != null && view2 != view) {
+            removeView(view2);
         }
-        taa taaVar = qtbVar.H0;
-        return (taaVar == null || !(taaVar.y.i || taaVar.P)) && !qtbVar.I() && qtbVar.t2 == null;
+        this.c = view;
+        Rect rect2 = this.b;
+        if (rect != null) {
+            rect2.set(rect);
+        } else {
+            rect2.setEmpty();
+        }
+        if (view != null && view.getParent() != this) {
+            bm.F2(view);
+            addView(view);
+        }
+        requestLayout();
+        invalidate();
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTap(MotionEvent motionEvent) {
-        qtb qtbVar = this.a.i0;
-        wsb wsbVar = qtbVar.F0;
-        if (wsbVar == null || qtbVar.W1 || qtbVar.T1 || !wsbVar.isInited() || qtbVar.j0 != 0 || qtbVar.S1 == -1) {
-            return false;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null || !this.f) {
+            return;
         }
-        qtbVar.F0.switchCamera();
-        qtbVar.S0.d(180.0f);
-        ep7.e1().edit().putBoolean("stories_camera", qtbVar.F0.isFrontface()).apply();
-        if (qtbVar.q0()) {
-            qtbVar.s.c(null);
-            return true;
-        }
-        qtbVar.s.d();
-        return true;
+        canvas.drawColor(-16777216);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onDoubleTapEvent(MotionEvent motionEvent) {
-        wsb wsbVar = this.a.i0.F0;
-        if (wsbVar == null) {
-            return false;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        if (this.c == null) {
+            return;
         }
-        wsbVar.R = null;
-        wsbVar.O = -1L;
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        ptb ptbVar = this.a;
-        ptbVar.g0 = 0.0f;
-        ptbVar.h0 = 0.0f;
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        taa taaVar;
-        wsb wsbVar;
-        fpd fpdVar;
-        ftb ftbVar;
-        ptb ptbVar = this.a;
-        qtb qtbVar = ptbVar.i0;
-        ValueAnimator valueAnimator = qtbVar.I;
-        if ((valueAnimator != null && valueAnimator.isRunning()) || (((taaVar = qtbVar.H0) != null && (taaVar.y.i || taaVar.P)) || qtbVar.S0.B0 || (((wsbVar = qtbVar.F0) != null && wsbVar.s) || ptbVar.e0 || (((fpdVar = qtbVar.Z0) != null && (fpdVar.J || fpdVar.K)) || qtbVar.H())))) {
-            return false;
-        }
-        boolean z = true;
-        ptbVar.c0 = true;
-        if (qtbVar.a0) {
-            if (Math.abs(qtbVar.r.a) >= cm.M(1.0f)) {
-                if ((f2 <= 0.0f || Math.abs(f2) <= 2000.0f || Math.abs(f2) <= Math.abs(f)) && qtbVar.O <= 0.4f) {
-                    qtbVar.c();
-                } else {
-                    qtbVar.p(true);
-                }
-            } else if (qtbVar.Q0 != null && !qtbVar.P0 && qtbVar.S1 != -1) {
-                if (Math.abs(f2) <= 200.0f || (qtbVar.Q0.d.canScrollVertically(-1) && qtbVar.O0)) {
-                    qtbVar.d(!qtbVar.U1 && qtbVar.Q0.getTranslationY() < ((float) qtbVar.Q0.getPadding()));
-                } else {
-                    qtbVar.d(!qtbVar.U1 && f2 < 0.0f);
-                }
+        if (!this.f) {
+            Rect rect = this.b;
+            if (!rect.isEmpty()) {
+                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
+                return;
             }
-            qtbVar.P0 = false;
-            qtbVar.a0 = false;
-            qtbVar.b0 = false;
-            if (z && (ftbVar = qtbVar.E0) != null) {
-                ftbVar.a();
-            }
-            return z;
         }
-        z = false;
-        qtbVar.P0 = false;
-        qtbVar.a0 = false;
-        qtbVar.b0 = false;
-        if (z) {
-            ftbVar.a();
-        }
-        return z;
+        this.c.layout(0, 0, i3 - i, i4 - i2);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00d5  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x00df  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00ed  */
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
+    @Override // android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        taa taaVar;
-        wsb wsbVar;
-        fpd fpdVar;
-        l25 l25Var;
-        float max;
-        ptb ptbVar = this.a;
-        qtb qtbVar = ptbVar.i0;
-        ValueAnimator valueAnimator = qtbVar.I;
-        if ((valueAnimator != null && valueAnimator.isRunning()) || qtbVar.s2 != null || qtbVar.r2 != null || (((taaVar = qtbVar.H0) != null && (taaVar.y.i || taaVar.P)) || qtbVar.S0.B0 || (((wsbVar = qtbVar.F0) != null && wsbVar.s) || ptbVar.e0 || (((fpdVar = qtbVar.Z0) != null && (fpdVar.J || fpdVar.K)) || qtbVar.H() || qtbVar.U1 || qtbVar.T1 || qtbVar.j0 != 0)))) {
-            return false;
-        }
-        if (!qtbVar.b0) {
-            float f3 = ptbVar.g0 + f2;
-            ptbVar.g0 = f3;
-            if (!qtbVar.a0 && Math.abs(f3) >= cm.e) {
-                ftb ftbVar = qtbVar.E0;
-                if (ftbVar != null) {
-                    ftbVar.a();
+    public final void onMeasure(int i, int i2) {
+        boolean z;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        if (!bm.J1(this.a)) {
+            this.d = size;
+            this.e = size2;
+        } else if (size < this.d || size2 < this.e) {
+            z = true;
+            this.f = z;
+            setMeasuredDimension(size, size2);
+            if (this.c == null) {
+                boolean z2 = this.f;
+                Rect rect = this.b;
+                boolean z3 = z2 || rect.isEmpty();
+                View view = this.c;
+                if (!z3) {
+                    size = rect.width();
                 }
-                qtbVar.a0 = true;
-            }
-        }
-        if (qtbVar.a0) {
-            int measuredHeight = (qtbVar.n.getMeasuredHeight() - ((int) (cm.q.y * 0.35f))) - (a.getCurrentActionBarHeight() + cm.m);
-            l25 l25Var2 = qtbVar.Q0;
-            if (l25Var2 != null) {
-                float f4 = measuredHeight;
-                if (l25Var2.getTranslationY() < f4) {
-                    ptbVar.f0 = qtbVar.Q0.getTranslationY() - f4;
-                    l25Var = qtbVar.Q0;
-                    if (l25Var != null && l25Var.d.canScrollVertically(-1)) {
-                        f2 = Math.max(0.0f, f2);
-                    }
-                    float f5 = ptbVar.f0 - f2;
-                    ptbVar.f0 = f5;
-                    max = Math.max(-measuredHeight, f5);
-                    ptbVar.f0 = max;
-                    if (qtbVar.j0 == 1) {
-                        max = Math.max(0.0f, max);
-                        ptbVar.f0 = max;
-                    }
-                    if (max < 0.0f) {
-                        qtbVar.r.setTranslationY(max);
-                        l25 l25Var3 = qtbVar.Q0;
-                        if (l25Var3 != null) {
-                            l25Var3.setTranslationY(measuredHeight);
-                        }
-                    } else {
-                        qtbVar.r.setTranslationY(0.0f);
-                        if (qtbVar.Q0 == null) {
-                            qtbVar.s(false);
-                        }
-                        qtbVar.Q0.setTranslationY(measuredHeight + ptbVar.f0);
-                    }
+                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+                if (!z3) {
+                    size2 = rect.height();
                 }
+                view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+                return;
             }
-            ptbVar.f0 = qtbVar.r.a;
-            l25Var = qtbVar.Q0;
-            if (l25Var != null) {
-                f2 = Math.max(0.0f, f2);
-            }
-            float f52 = ptbVar.f0 - f2;
-            ptbVar.f0 = f52;
-            max = Math.max(-measuredHeight, f52);
-            ptbVar.f0 = max;
-            if (qtbVar.j0 == 1) {
-            }
-            if (max < 0.0f) {
-            }
+            return;
         }
-        if (!qtbVar.a0) {
-            float f6 = ptbVar.h0 + f;
-            ptbVar.h0 = f6;
-            if (!qtbVar.b0 && Math.abs(f6) >= cm.e) {
-                ftb ftbVar2 = qtbVar.E0;
-                if (ftbVar2 != null) {
-                    ftbVar2.a();
-                }
-                qtbVar.b0 = true;
-            }
+        z = false;
+        this.f = z;
+        setMeasuredDimension(size, size2);
+        if (this.c == null) {
         }
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
-    public final boolean onSingleTapConfirmed(MotionEvent motionEvent) {
-        wsb wsbVar = this.a.i0.F0;
-        if (wsbVar == null) {
-            return false;
-        }
-        nx3 nx3Var = wsbVar.R;
-        if (nx3Var == null) {
-            return true;
-        }
-        nx3Var.run();
-        wsbVar.R = null;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        qtb qtbVar = this.a.i0;
-        qtbVar.a0 = false;
-        qtbVar.b0 = false;
-        if (!a() && onSingleTapConfirmed(motionEvent)) {
-            return true;
-        }
-        if (!qtbVar.I() || motionEvent.getY() >= qtbVar.Q0.h()) {
-            return false;
-        }
-        qtbVar.d(false);
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

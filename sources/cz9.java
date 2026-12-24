@@ -1,29 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class cz9 extends yqc {
-    public static final /* synthetic */ int b = 0;
+public final class cz9 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final Object f;
 
-    static {
-        yqc.h(new cz9());
+    public cz9(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
+        this.a = i2;
+        this.b = i3;
+        this.c = i4;
+        this.d = i5;
+        this.f = bArr;
+        this.e = i6;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        ((dz9) view).g((mm0) zqcVar.H, (px9) zqcVar.I);
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new dz9(context, f6cVar);
-    }
-
-    @Override // yqc
-    public final boolean f() {
-        return false;
+    public cz9(int i, int i2, int i3, int i4, int i5, ByteBuffer byteBuffer) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
+        this.f = byteBuffer;
     }
 }

@@ -1,82 +1,53 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.transition.TransitionSet;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class w5d extends LinearLayout {
-    public HashMap a;
-    public ArrayList b;
-    public ArrayList c;
-    public TransitionSet d;
-    public boolean e;
-    public boolean f;
-    public Runnable h;
-    public e4d n;
-    public TextPaint r;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class w5d extends ox4 {
+    public final /* synthetic */ y5d j0;
 
-    public final void a(int i, String str, String str2) {
-        HashMap hashMap = this.a;
-        if (hashMap.get(str2) != null) {
-            return;
-        }
-        v5d v5dVar = new v5d(getContext(), this.n, i);
-        v5dVar.a = str2;
-        int M = cm.q.x - cm.M(120.0f);
-        TextView textView = v5dVar.c;
-        StaticLayout c = gib.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
-        if (c != null) {
-            M = 0;
-            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
-                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
-            }
-        }
-        textView.setMaxWidth(M);
-        textView.setText(str);
-        v5dVar.b.setImageResource(i);
-        hashMap.put(str2, v5dVar);
-        if (this.e) {
-            this.b.add(v5dVar);
-        } else {
-            this.f = true;
-            addView(v5dVar, zdf.t(-2, -2, 1, 4, 0, 0, 4));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public w5d(y5d y5dVar, Context context) {
+        super(context, 1, 4);
+        this.j0 = y5dVar;
+    }
+
+    @Override // ox4
+    public final void h() {
+        y5d y5dVar = this.j0;
+        if (y5dVar.e == this) {
+            y5dVar.h();
         }
     }
 
-    public final CharSequence b(String str) {
-        return str == null ? "" : TextUtils.ellipsize(str, this.r, cm.M(300.0f), TextUtils.TruncateAt.END);
+    @Override // ox4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
     }
 
-    public final void c(String str) {
-        v5d v5dVar = (v5d) this.a.remove(str);
-        this.n.m.remove(v5dVar);
-        if (v5dVar != null) {
-            if (!this.e) {
-                this.f = true;
-                removeView(v5dVar);
-            } else {
-                if (this.b.remove(v5dVar)) {
-                    return;
-                }
-                this.c.add(v5dVar);
-            }
+    @Override // ox4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        int round = Math.round(Math.min(i, i2) * 3.5f);
+        surfaceTexture.setDefaultBufferSize(round, round);
+        this.E = round;
+        this.y = round;
+    }
+
+    @Override // ox4, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
+        if (round > 0) {
+            surfaceTexture.setDefaultBufferSize(round, round);
         }
     }
 
-    public int getChildsHight() {
-        int childCount = getChildCount();
-        return le9.y(32.0f, childCount, childCount > 0 ? cm.M(16.0f) : 0);
-    }
-
-    public void setOnViewsUpdated(Runnable runnable) {
-        this.h = runnable;
+    @Override // ox4, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return !this.j0.y && super.onTouchEvent(motionEvent);
     }
 }

@@ -1,84 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.media.MediaFormat;
+import j$.util.DesugarCollections;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class zm2 extends rw4 {
-    public final long f;
-    public final long g;
-    public final long h;
-    public final boolean i;
+public final class zm2 {
+    public static final zm2 b = new zm2(new HashMap());
+    public final Map a;
 
-    public zm2(uac uacVar, long j, long j2, boolean z) {
-        super(uacVar);
-        if (j2 != Long.MIN_VALUE && j2 < j) {
-            throw new an2(j, 2, j2);
-        }
-        boolean z2 = false;
-        if (uacVar.h() != 1) {
-            throw new an2(0);
-        }
-        tac m = uacVar.m(0, new tac(), 0L);
-        long max = Math.max(0L, j);
-        if (!z && !m.j && max != 0 && !m.g) {
-            throw new an2(1);
-        }
-        long max2 = j2 == Long.MIN_VALUE ? m.l : Math.max(0L, j2);
-        long j3 = m.l;
-        if (j3 != -9223372036854775807L) {
-            max2 = max2 > j3 ? j3 : max2;
-            if (max > max2) {
-                max = max2;
-            }
-        }
-        this.f = max;
-        this.g = max2;
-        this.h = max2 != -9223372036854775807L ? max2 - max : -9223372036854775807L;
-        if (m.h && (max2 == -9223372036854775807L || (j3 != -9223372036854775807L && max2 == j3))) {
-            z2 = true;
-        }
-        this.i = z2;
+    public zm2(HashMap hashMap) {
+        this.a = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    @Override // rw4, uac
-    public final rac f(int i, rac racVar, boolean z) {
-        this.e.f(0, racVar, z);
-        long j = racVar.e - this.f;
-        long j2 = this.h;
-        long j3 = j2 != -9223372036854775807L ? j2 - j : -9223372036854775807L;
-        Object obj = racVar.a;
-        Object obj2 = racVar.b;
-        ha haVar = ha.c;
-        racVar.h(obj, obj2, 0, j3, j, racVar.f);
-        return racVar;
+    public static vk9 a(MediaFormat mediaFormat, Set set) {
+        vk9 vk9Var = new vk9((byte) 1);
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (mediaFormat.containsKey(str)) {
+                int valueTypeForKey = mediaFormat.getValueTypeForKey(str);
+                HashMap hashMap = vk9Var.a;
+                if (valueTypeForKey == 1) {
+                    hashMap.put(str, Integer.valueOf(mediaFormat.getInteger(str)));
+                } else if (valueTypeForKey == 2) {
+                    hashMap.put(str, Long.valueOf(mediaFormat.getLong(str)));
+                } else if (valueTypeForKey == 3) {
+                    hashMap.put(str, Float.valueOf(mediaFormat.getFloat(str)));
+                } else if (valueTypeForKey == 4) {
+                    hashMap.put(str, mediaFormat.getString(str));
+                } else if (valueTypeForKey == 5) {
+                    ByteBuffer byteBuffer = mediaFormat.getByteBuffer(str);
+                    if (byteBuffer == null) {
+                        hashMap.put(str, null);
+                    } else {
+                        ByteBuffer allocate = ByteBuffer.allocate(byteBuffer.remaining());
+                        allocate.put(byteBuffer.duplicate());
+                        allocate.flip();
+                        hashMap.put(str, allocate);
+                    }
+                }
+            }
+        }
+        return vk9Var;
     }
 
-    @Override // rw4, uac
-    public final tac m(int i, tac tacVar, long j) {
-        this.e.m(0, tacVar, 0L);
-        long j2 = tacVar.o;
-        long j3 = this.f;
-        tacVar.o = j2 + j3;
-        tacVar.l = this.h;
-        tacVar.h = this.i;
-        long j4 = tacVar.k;
-        if (j4 != -9223372036854775807L) {
-            long max = Math.max(j4, j3);
-            tacVar.k = max;
-            long j5 = this.g;
-            if (j5 != -9223372036854775807L) {
-                max = Math.min(max, j5);
-            }
-            tacVar.k = max - j3;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        long n0 = ovc.n0(j3);
-        long j6 = tacVar.d;
-        if (j6 != -9223372036854775807L) {
-            tacVar.d = j6 + n0;
+        if (obj instanceof zm2) {
+            return this.a.equals(((zm2) obj).a);
         }
-        long j7 = tacVar.e;
-        if (j7 != -9223372036854775807L) {
-            tacVar.e = j7 + n0;
-        }
-        return tacVar;
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

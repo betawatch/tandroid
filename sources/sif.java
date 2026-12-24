@@ -1,64 +1,164 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class sif {
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(i49 i49Var, qk4 qk4Var, w03 w03Var) {
-        h49 h49Var;
-        int i;
-        try {
-            if (w03Var instanceof h49) {
-                h49Var = (h49) w03Var;
-                int i2 = h49Var.c;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    h49Var.c = i2 - TLObject.FLAG_31;
-                    Object obj = h49Var.b;
-                    i = h49Var.c;
-                    if (i != 0) {
-                        wjf.b(obj);
-                        if (h49Var.getContext().get(bt7.b) != i49Var) {
-                            wzb.b("awaitClose() can only be invoked from the producer context");
-                            return null;
-                        }
-                        h49Var.a = qk4Var;
-                        h49Var.c = 1;
-                        ad1 ad1Var = new ad1(1, wbf.a(h49Var));
-                        ad1Var.s();
-                        i49Var.S(new d63(ad1Var, (byte) 1));
-                        Object q = ad1Var.q();
-                        r13 r13Var = r13.a;
-                        if (q == r13Var) {
-                            return r13Var;
-                        }
-                    } else {
-                        if (i != 1) {
-                            wzb.b("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        qk4Var = h49Var.a;
-                        wjf.b(obj);
-                    }
-                    qk4Var.invoke();
-                    return fsc.a;
+public final class sif {
+    public static final sif f = new sif(0, new int[0], new Object[0], false);
+    public int a;
+    public int[] b;
+    public Object[] c;
+    public int d = -1;
+    public boolean e;
+
+    public sif(int i, int[] iArr, Object[] objArr, boolean z) {
+        this.a = i;
+        this.b = iArr;
+        this.c = objArr;
+        this.e = z;
+    }
+
+    public static sif b() {
+        return new sif(0, new int[8], new Object[8], true);
+    }
+
+    public final void a(int i, Object obj) {
+        if (!this.e) {
+            hed.b();
+            return;
+        }
+        int i2 = this.a;
+        int[] iArr = this.b;
+        if (i2 == iArr.length) {
+            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
+            this.b = Arrays.copyOf(iArr, i3);
+            this.c = Arrays.copyOf(this.c, i3);
+        }
+        int[] iArr2 = this.b;
+        int i4 = this.a;
+        iArr2[i4] = i;
+        this.c[i4] = obj;
+        this.a = i4 + 1;
+    }
+
+    public final void c(dgd dgdVar) {
+        if (this.a != 0) {
+            dgdVar.getClass();
+            n2f n2fVar = (n2f) dgdVar.b;
+            for (int i = 0; i < this.a; i++) {
+                int i2 = this.b[i];
+                Object obj = this.c[i];
+                int i3 = i2 >>> 3;
+                int i4 = i2 & 7;
+                if (i4 == 0) {
+                    long longValue = ((Long) obj).longValue();
+                    n2fVar.c(i3, 0);
+                    n2fVar.d(longValue);
+                } else if (i4 == 1) {
+                    long longValue2 = ((Long) obj).longValue();
+                    n2fVar.c(i3, 1);
+                    n2fVar.j(longValue2);
+                } else if (i4 == 2) {
+                    dgdVar.d(i3, (u1f) obj);
+                } else if (i4 == 3) {
+                    n2fVar.c(i3, 3);
+                    ((sif) obj).c(dgdVar);
+                    n2fVar.c(i3, 4);
+                } else if (i4 != 5) {
+                    cub.c(new x8f("Protocol message tag had invalid wire type."));
+                    return;
+                } else {
+                    int intValue = ((Integer) obj).intValue();
+                    n2fVar.c(i3, 5);
+                    n2fVar.l(intValue);
                 }
             }
-            if (i != 0) {
-            }
-            qk4Var.invoke();
-            return fsc.a;
-        } catch (Throwable th) {
-            qk4Var.invoke();
-            throw th;
         }
-        h49Var = new h49(w03Var);
-        Object obj2 = h49Var.b;
-        i = h49Var.c;
+    }
+
+    public final int d() {
+        int n;
+        int i = this.d;
+        if (i != -1) {
+            return i;
+        }
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.a; i3++) {
+            int i4 = this.b[i3];
+            int i5 = i4 >>> 3;
+            int i6 = i4 & 7;
+            if (i6 == 0) {
+                n = n2f.n(i5, ((Long) this.c[i3]).longValue());
+            } else if (i6 == 1) {
+                ((Long) this.c[i3]).getClass();
+                n = n2f.r(i5);
+            } else if (i6 == 2) {
+                n = n2f.i(i5, (u1f) this.c[i3]);
+            } else if (i6 == 3) {
+                i2 = ((sif) this.c[i3]).d() + (n2f.m(i5) << 1) + i2;
+            } else {
+                if (i6 != 5) {
+                    ila.m(new x8f("Protocol message tag had invalid wire type."));
+                    return 0;
+                }
+                ((Integer) this.c[i3]).getClass();
+                n = n2f.v(i5);
+            }
+            i2 = n + i2;
+        }
+        this.d = i2;
+        return i2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof sif)) {
+            return false;
+        }
+        sif sifVar = (sif) obj;
+        int i = this.a;
+        if (i == sifVar.a) {
+            int[] iArr = this.b;
+            int[] iArr2 = sifVar.b;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= i) {
+                    Object[] objArr = this.c;
+                    Object[] objArr2 = sifVar.c;
+                    int i3 = this.a;
+                    for (int i4 = 0; i4 < i3; i4++) {
+                        if (objArr[i4].equals(objArr2[i4])) {
+                        }
+                    }
+                    return true;
+                }
+                if (iArr[i2] != iArr2[i2]) {
+                    break;
+                }
+                i2++;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        int i2 = (i + 527) * 31;
+        int[] iArr = this.b;
+        int i3 = 17;
+        int i4 = 17;
+        for (int i5 = 0; i5 < i; i5++) {
+            i4 = (i4 * 31) + iArr[i5];
+        }
+        int i6 = (i2 + i4) * 31;
+        Object[] objArr = this.c;
+        int i7 = this.a;
+        for (int i8 = 0; i8 < i7; i8++) {
+            i3 = (i3 * 31) + objArr[i8].hashCode();
+        }
+        return i6 + i3;
     }
 }

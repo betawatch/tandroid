@@ -1,39 +1,44 @@
 // default package
 
-import android.content.Context;
-import android.widget.ImageView;
+import android.animation.ValueAnimator;
+import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class hz1 extends ImageView {
-    public float a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class hz1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ ty1 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ ChatActivityEnterView d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hz1(ChatActivityEnterView chatActivityEnterView, Context context) {
-        super(context);
-        this.b = chatActivityEnterView;
+    public hz1(ChatActivityEnterView chatActivityEnterView, ty1 ty1Var, float f, float f2) {
+        this.d = chatActivityEnterView;
+        this.a = ty1Var;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // android.view.View
-    public final float getTranslationX() {
-        return this.a;
-    }
-
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        this.a = f;
-        float M = cm.M(-44.0f) + this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        float f2 = M + chatActivityEnterView.H + chatActivityEnterView.y;
-        zy1 zy1Var = chatActivityEnterView.C2;
-        float M2 = cm.M((zy1Var == null || zy1Var.getVisibility() != 0) ? 0.0f : -44.0f);
-        zy1 zy1Var2 = chatActivityEnterView.C2;
-        float alpha = (M2 * (zy1Var2 == null ? 0.0f : zy1Var2.getAlpha())) + f2;
-        zy1 zy1Var3 = chatActivityEnterView.p2;
-        float M3 = cm.M((zy1Var3 == null || zy1Var3.getVisibility() != 0) ? 0.0f : -44.0f);
-        zy1 zy1Var4 = chatActivityEnterView.p2;
-        super.setTranslationX((M3 * (zy1Var4 != null ? zy1Var4.getAlpha() : 0.0f)) + alpha);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        bja bjaVar;
+        ty1 ty1Var = this.a;
+        ty1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+        ChatActivityEnterView chatActivityEnterView = this.d;
+        ux1 ux1Var = chatActivityEnterView.R0;
+        if (chatActivityEnterView.F0 == ty1Var && (bjaVar = chatActivityEnterView.q0) != null && bjaVar.getVisibility() != 0) {
+            float left = (this.b - ty1Var.getLeft()) - chatActivityEnterView.I;
+            float left2 = this.c - ux1Var.getLeft();
+            ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+            duration.setInterpolator(a73.f);
+            duration.addUpdateListener(new gz1(this, left, left2, (byte) 0));
+            duration.addListener(new v5(this, duration, (byte) 12));
+            chatActivityEnterView.q0.setTag(duration);
+            chatActivityEnterView.H = left;
+            chatActivityEnterView.A2();
+            ux1Var.setTranslationX(left2);
+            duration.start();
+        }
+        return true;
     }
 }

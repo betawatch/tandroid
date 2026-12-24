@@ -1,33 +1,61 @@
 // default package
 
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class lu0 implements Runnable {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lu0 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xu0 b;
-    public final /* synthetic */ TwoStepVerificationActivity c;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ lu0(xu0 xu0Var, TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public /* synthetic */ lu0(Object obj, int i, byte b) {
         this.a = b;
-        this.b = xu0Var;
-        this.c = twoStepVerificationActivity;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.c;
-        xu0 xu0Var = this.b;
+        int i = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                xu0Var.l0.setLoading(false);
-                xu0Var.presentFragment(twoStepVerificationActivity);
+                ConnectionsManager.getInstance(((pu0) obj).a).cancelRequest(i, true);
+                break;
+            case 1:
+                ((fg1) obj).h0(i);
+                break;
+            case 2:
+                ((jv1) obj).a.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 3:
+                int i2 = ChatActivityEnterView.V7;
+                ((ChatActivityEnterView) obj).E3.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 4:
+                eb2 eb2Var = (eb2) obj;
+                eb2Var.P0 = false;
+                eb2Var.b = null;
+                eb2Var.getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 5:
+                ConnectionsManager.getInstance(((n44) ((k44) obj).c.b).G.d1).cancelRequest(i, true);
+                break;
+            case 6:
+                ConnectionsManager.getInstance(((jg5) obj).j1.a).cancelRequest(i, true);
+                break;
+            case 7:
+                ((ck6) obj).getConnectionsManager().cancelRequest(i, true);
+                break;
+            case 8:
+                ((q8a) obj).getConnectionsManager().cancelRequest(i, true);
                 break;
             default:
-                xu0Var.e0.setLoading(false);
-                xu0Var.presentFragment(twoStepVerificationActivity);
+                ((t3c) obj).d0(i);
                 break;
         }
     }

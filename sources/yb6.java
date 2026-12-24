@@ -1,188 +1,76 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
+import android.view.View;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class yb6 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ byte[] c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Integer e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ long n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
-    public final /* synthetic */ Object w;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class yb6 {
+    public ju2 a;
+    public int b;
+    public int c;
+    public boolean d;
+    public boolean e;
 
-    public /* synthetic */ yb6(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, uu uuVar, e eVar) {
-        this.b = launchActivity;
-        this.r = bundle;
-        this.c = bArr;
-        this.d = i;
-        this.e = num;
-        this.f = str;
-        this.h = i2;
-        this.n = j;
-        this.s = uuVar;
-        this.w = eVar;
+    public final void a() {
+        boolean z = this.d;
+        ju2 ju2Var = this.a;
+        this.c = z ? ju2Var.f() : ju2Var.j();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00d0  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0111  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        Object obj = this.w;
-        Object obj2 = this.s;
-        Object obj3 = this.r;
-        switch (b) {
-            case 0:
-                TLObject tLObject = (TLObject) obj3;
-                Integer num = (Integer) obj2;
-                Runnable runnable = (Runnable) obj;
-                String str = LaunchActivity.G1;
-                if (tLObject instanceof TLRPC.messages_Messages) {
-                    ArrayList<TLRPC.Message> arrayList = ((TLRPC.messages_Messages) tLObject).messages;
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        if (arrayList.get(i) != null && arrayList.get(i).id == this.e.intValue()) {
-                            message = arrayList.get(i);
-                            LaunchActivity launchActivity = this.b;
-                            long j = this.n;
-                            if (message == null) {
-                                int i2 = launchActivity.S;
-                                Integer valueOf = Integer.valueOf(message.id);
-                                int i3 = launchActivity.S;
-                                launchActivity.z0(i2, null, valueOf, null, Long.valueOf(ug7.e2(i3, message, ep7.s1(i3).v2(ug7.B0(message)), false)), num, this.c, ep7.s1(launchActivity.S).M0(Long.valueOf(-j)), runnable, this.f, this.d, this.h);
-                                break;
-                            } else {
-                                Bundle bundle = new Bundle();
-                                bundle.putLong("chat_id", -j);
-                                launchActivity.t0(lic.O0(launchActivity, bundle));
-                                if (runnable != null) {
-                                    runnable.run();
-                                    break;
-                                }
-                            }
-                        }
-                    }
+    public final void b(int i, View view) {
+        ju2 ju2Var = this.a;
+        int k = Integer.MIN_VALUE == ju2Var.a ? 0 : ju2Var.k() - ju2Var.a;
+        if (k >= 0) {
+            boolean z = this.d;
+            ju2 ju2Var2 = this.a;
+            if (z) {
+                int a = ju2Var2.a(view);
+                ju2 ju2Var3 = this.a;
+                this.c = (Integer.MIN_VALUE != ju2Var3.a ? ju2Var3.k() - ju2Var3.a : 0) + a;
+            } else {
+                this.c = ju2Var2.d(view);
+            }
+            this.b = i;
+            return;
+        }
+        this.b = i;
+        boolean z2 = this.d;
+        ju2 ju2Var4 = this.a;
+        if (!z2) {
+            int d = ju2Var4.d(view);
+            int j = d - this.a.j();
+            this.c = d;
+            if (j > 0) {
+                int f = (this.a.f() - Math.min(0, (this.a.f() - k) - this.a.a(view))) - (this.a.b(view) + d);
+                if (f < 0) {
+                    this.c -= Math.min(j, -f);
+                    return;
                 }
-                message = null;
-                LaunchActivity launchActivity2 = this.b;
-                long j2 = this.n;
-                if (message == null) {
-                }
-                break;
-            default:
-                final Bundle bundle2 = (Bundle) obj3;
-                final uu uuVar = (uu) obj2;
-                final e eVar = (e) obj;
-                String str2 = LaunchActivity.G1;
-                final LaunchActivity launchActivity3 = this.b;
-                launchActivity3.getClass();
-                final zw1 zw1Var = new zw1(bundle2);
-                final byte[] bArr = this.c;
-                final int i4 = this.d;
-                final Integer num2 = this.e;
-                final String str3 = this.f;
-                final int i5 = this.h;
-                if (bArr != null) {
-                    zw1Var.n8 = bArr;
-                    zw1Var.h8 = i4;
-                } else if (num2 != null) {
-                    zw1Var.m8 = num2;
-                    zw1Var.h8 = i4;
-                } else {
-                    zw1Var.Rb(i4, i5, str3);
-                }
-                if (!((ActionBarLayout) (cm.R1() ? launchActivity3.u0 : launchActivity3.N())).R(zw1Var)) {
-                    final long j3 = this.n;
-                    if (j3 < 0) {
-                        TLRPC.TL_channels_getChannels tL_channels_getChannels = new TLRPC.TL_channels_getChannels();
-                        TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
-                        tL_inputChannel.channel_id = -j3;
-                        tL_channels_getChannels.id.add(tL_inputChannel);
-                        uuVar.b = new k43(launchActivity3, ConnectionsManager.getInstance(launchActivity3.S).sendRequest(tL_channels_getChannels, new RequestDelegate() { // from class: uc6
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(final TLObject tLObject2, TLRPC.TL_error tL_error) {
-                                String str4 = LaunchActivity.G1;
-                                final LaunchActivity launchActivity4 = LaunchActivity.this;
-                                launchActivity4.getClass();
-                                final uu uuVar2 = uuVar;
-                                final long j4 = j3;
-                                final int i6 = i4;
-                                final Integer num3 = num2;
-                                final byte[] bArr2 = bArr;
-                                final e eVar2 = eVar;
-                                final Bundle bundle3 = bundle2;
-                                final zw1 zw1Var2 = zw1Var;
-                                final String str5 = str3;
-                                final int i7 = i5;
-                                cm.f3(new Runnable() { // from class: vc6
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        String str6 = LaunchActivity.G1;
-                                        LaunchActivity launchActivity5 = LaunchActivity.this;
-                                        launchActivity5.getClass();
-                                        uuVar2.c(false);
-                                        TLObject tLObject3 = tLObject2;
-                                        if (tLObject3 instanceof TLRPC.TL_messages_chats) {
-                                            TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject3;
-                                            if (!tL_messages_chats.chats.isEmpty()) {
-                                                ep7.s1(launchActivity5.S).d4(tL_messages_chats.chats, false);
-                                                TLRPC.Chat chat = tL_messages_chats.chats.get(0);
-                                                int i8 = i6;
-                                                if (chat != null && chat.forum) {
-                                                    launchActivity5.l0(-j4, Integer.valueOf(i8), null, num3, bArr2, null, 0, -1);
-                                                }
-                                                e eVar3 = eVar2;
-                                                Bundle bundle4 = bundle3;
-                                                if (eVar3 == null || ep7.s1(launchActivity5.S).C(bundle4, eVar3, null, null)) {
-                                                    zw1 zw1Var3 = new zw1(bundle4);
-                                                    zw1Var2.Rb(i8, i7, str5);
-                                                    ((ActionBarLayout) launchActivity5.N()).R(zw1Var3);
-                                                    return;
-                                                }
-                                                return;
-                                            }
-                                        }
-                                        launchActivity5.F0(ek.E(launchActivity5, on6.M0(2131751413, null), on6.M0(2131748577, null)));
-                                    }
-                                });
-                            }
-                        }), (byte) 20);
-                        break;
-                    }
-                }
-                uuVar.c(false);
-                break;
+                return;
+            }
+            return;
+        }
+        int f2 = (ju2Var4.f() - k) - this.a.a(view);
+        this.c = this.a.f() - f2;
+        if (f2 > 0) {
+            int b = this.c - this.a.b(view);
+            int j2 = this.a.j();
+            int min = b - (Math.min(this.a.d(view) - j2, 0) + j2);
+            if (min < 0) {
+                this.c = Math.min(f2, -min) + this.c;
+            }
         }
     }
 
-    public /* synthetic */ yb6(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
-        this.b = launchActivity;
-        this.r = tLObject;
-        this.e = num;
-        this.s = num2;
-        this.c = bArr;
-        this.n = j;
-        this.w = runnable;
-        this.f = str;
-        this.d = i;
-        this.h = i2;
+    public final void c() {
+        this.b = -1;
+        this.c = TLObject.FLAG_31;
+        this.d = false;
+        this.e = false;
+    }
+
+    public final String toString() {
+        return "AnchorInfo{mPosition=" + this.b + ", mCoordinate=" + this.c + ", mLayoutFromEnd=" + this.d + ", mValid=" + this.e + '}';
     }
 }

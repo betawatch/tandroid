@@ -1,23 +1,21 @@
 // default package
 
-import android.media.metrics.LogSessionId;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class vv8 {
-    public LogSessionId a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class vv8 extends l14 {
+    public final /* synthetic */ yv8 M1;
 
-    public vv8() {
-        LogSessionId logSessionId;
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        this.a = logSessionId;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vv8(yv8 yv8Var, vv0 vv0Var, Context context, k0c k0cVar, ArrayList arrayList) {
+        super(vv0Var, context, k0cVar, arrayList);
+        this.M1 = yv8Var;
     }
 
-    public final void a(LogSessionId logSessionId) {
-        LogSessionId logSessionId2;
-        LogSessionId logSessionId3 = this.a;
-        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        nif.q(logSessionId3.equals(logSessionId2));
-        this.a = logSessionId;
+    @Override // l14
+    public final void C0() {
+        this.M1.dismiss();
     }
 }

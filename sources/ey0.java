@@ -1,132 +1,57 @@
 // default package
 
-import android.animation.AnimatorSet;
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ey0 implements dy3 {
+public final /* synthetic */ class ey0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ ry0 b;
 
-    public /* synthetic */ ey0(Object obj, byte b) {
+    public /* synthetic */ ey0(ry0 ry0Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = ry0Var;
     }
 
-    @Override // dy3
-    public final void a(j7b j7bVar, boolean z, float f, float f2) {
-        AnimatorSet animatorSet;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        ry0 ry0Var = this.b;
         switch (b) {
             case 0:
-                ((ro) obj).e();
+                iy0 iy0Var = ry0Var.c;
+                bm.F2(iy0Var);
+                ry0Var.f1.getLayoutContainer().addView(iy0Var);
                 break;
             case 1:
-                w41 w41Var = (w41) obj;
-                if (w41Var.d == j7bVar) {
-                    w41Var.d = null;
-                    break;
-                }
+                ry0Var.dismiss();
                 break;
             case 2:
-                l31 l31Var = (l31) obj;
-                if (!z) {
-                    l31Var.run();
+                try {
+                    ry0Var.E();
                     break;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
                 }
-                break;
             case 3:
-                qc1 qc1Var = (qc1) obj;
-                j7b j7bVar2 = qc1Var.I;
-                if (j7bVar2 != null) {
-                    j7bVar2.d();
-                    qc1Var.I = null;
+                ry0Var.dismiss();
+                e T = LaunchActivity.T();
+                if (T != null) {
+                    T.presentFragment(new PremiumPreviewFragment(0, "create_bot"));
                     break;
                 }
                 break;
             case 4:
-                d42 d42Var = (d42) obj;
-                if (d42Var.U3 == j7bVar && (animatorSet = d42Var.y) != null && !animatorSet.isRunning()) {
-                    hq1 hq1Var = d42Var.W3;
-                    d42Var.W3 = null;
-                    if (hq1Var != null) {
-                        hq1Var.run();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                w62 w62Var = (w62) obj;
-                w62Var.A0 = null;
-                w62Var.B0 = 1.0f;
-                w62Var.B0();
-                break;
-            case 6:
-                mz7 mz7Var = (mz7) obj;
-                if (mz7Var.e) {
-                    f = mz7Var.b;
-                }
-                mz7Var.a = f;
-                mz7Var.e = false;
-                mz7Var.g.E1();
-                break;
-            case 7:
-                hi8 hi8Var = (hi8) obj;
-                if (j7bVar == hi8Var.c) {
-                    hi8Var.c = null;
-                    break;
-                }
-                break;
-            case 8:
-                ((es8) obj).E();
-                break;
-            case 9:
-                xoa xoaVar = (xoa) obj;
-                xoaVar.r = false;
-                xoaVar.dismiss();
-                break;
-            case 10:
-                zoa zoaVar = (zoa) obj;
-                zoaVar.s = false;
-                zoaVar.r = false;
-                if (!z) {
-                    j7bVar.d();
-                }
-                if (j7bVar == zoaVar.f) {
-                    zoaVar.f = null;
-                    break;
-                }
-                break;
-            case 11:
-                tva tvaVar = (tva) obj;
-                tvaVar.y1.setVisibility(8);
-                tvaVar.t2.setVisibility(8);
-                rva rvaVar = tvaVar.F1;
-                rvaVar.f = null;
-                rvaVar.f();
-                tvaVar.v2 = null;
-                tvaVar.G2 = false;
-                break;
-            case 12:
-                tva tvaVar2 = ((bva) obj).d;
-                tvaVar2.z1.setVisibility(8);
-                tvaVar2.A1.setVisibility(8);
-                tvaVar2.s2.setVisibility(8);
-                tvaVar2.v2 = null;
-                break;
-            case 13:
-                ((xva) obj).c.setTag(R.id.spring_tag, null);
-                break;
-            case 14:
-                ((add) obj).f(z, f);
+                ry0Var.dismiss();
+                xw7.f(znc.t0).k(xw7.W2, new Object[0]);
+                bm.h3(new ft6((byte) 17), 220L);
                 break;
             default:
-                ffd ffdVar = (ffd) obj;
-                ffdVar.e0 = null;
-                ffdVar.f0 = 1.0f;
-                ffdVar.O0();
+                ry0Var.b0 = true;
+                ry0Var.c0 = true;
                 break;
         }
     }

@@ -1,30 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class kq8 implements yvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pq8 b;
-    public final /* synthetic */ boolean c;
+import android.content.Context;
+import android.util.Pair;
+import android.util.SparseArray;
+import java.util.concurrent.CopyOnWriteArraySet;
 
-    public /* synthetic */ kq8(pq8 pq8Var, boolean z, byte b) {
-        this.a = b;
-        this.b = pq8Var;
-        this.c = z;
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class kq8 {
+    public static final tc q = new tc(2);
+    public final Context a;
+    public final iq8 b;
+    public final SparseArray c;
+    public final boolean d;
+    public final ig3 e;
+    public final itb f;
+    public final CopyOnWriteArraySet g;
+    public final long h;
+    public final nsc i;
+    public ir j = new ir();
+    public ktb k;
+    public Pair l;
+    public int m;
+    public byte n;
+    public long o;
+    public int p;
 
-    @Override // yvc
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        pq8 pq8Var = this.b;
-        switch (b) {
-            case 0:
-                d51.F(pq8Var.b.i0, z).j();
-                break;
-            default:
-                d51.F(pq8Var.b.i0, z).j();
-                break;
-        }
+    public kq8(sp3 sp3Var) {
+        this.a = (Context) sp3Var.d;
+        iq8 iq8Var = (iq8) sp3Var.f;
+        iq8Var.getClass();
+        this.b = iq8Var;
+        this.c = new SparseArray();
+        jv5 jv5Var = lv5.b;
+        gk9 gk9Var = gk9.e;
+        this.d = sp3Var.a;
+        itb itbVar = (itb) sp3Var.g;
+        this.f = itbVar;
+        long j = sp3Var.c;
+        this.h = j != -9223372036854775807L ? -j : -9223372036854775807L;
+        nsc nscVar = (nsc) sp3Var.h;
+        this.i = nscVar;
+        this.e = new ig3((msc) sp3Var.e, nscVar, itbVar);
+        this.g = new CopyOnWriteArraySet();
+        new is4(new hs4());
+        this.o = -9223372036854775807L;
+        this.p = -1;
+        this.n = (byte) 0;
     }
 }

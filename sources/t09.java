@@ -1,53 +1,35 @@
 // default package
 
-import android.text.style.ClickableSpan;
-import android.text.style.URLSpan;
-import android.view.KeyEvent;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_help_dismissSuggestion;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t09 implements li6 {
+public final /* synthetic */ class t09 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ v09 b;
 
-    public /* synthetic */ t09(KeyEvent.Callback callback, byte b) {
+    public /* synthetic */ t09(v09 v09Var, byte b) {
         this.a = b;
-        this.b = callback;
+        this.b = v09Var;
     }
 
-    @Override // li6
-    public final void a(ClickableSpan clickableSpan) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        KeyEvent.Callback callback = this.b;
+        byte b2 = 1;
+        v09 v09Var = this.b;
         switch (b) {
             case 0:
-                z09 z09Var = (z09) callback;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(z09Var.w2);
-                nw0 nw0Var = new nw0(z09Var, (byte) 10);
-                e eVar = z09Var.n2;
-                if (eVar != null) {
-                    nw0Var.setParentFragment(eVar);
-                }
-                new w09(z09Var, nw0Var, z09Var.getContext(), z09Var.K0, arrayList).show();
+                TLMethod_help_dismissSuggestion tLMethod_help_dismissSuggestion = new TLMethod_help_dismissSuggestion();
+                tLMethod_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tLMethod_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                v09Var.c.getConnectionsManager().sendRequest(tLMethod_help_dismissSuggestion, new t09(v09Var, b2));
                 break;
-            case 1:
-                v2c v2cVar = (v2c) callback;
-                if (!(clickableSpan instanceof URLSpan)) {
-                    clickableSpan.onClick(v2cVar.a);
-                    break;
-                } else {
-                    l21.o(v2cVar.getContext(), ((URLSpan) clickableSpan).getURL(), false, null);
-                    break;
-                }
             default:
-                bnc bncVar = (bnc) callback;
-                if (clickableSpan != null) {
-                    clickableSpan.onClick(bncVar.b);
-                    break;
-                }
+                v09Var.c.getMessagesController().b3(true);
                 break;
         }
     }

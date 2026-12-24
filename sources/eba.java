@@ -1,24 +1,36 @@
 // default package
 
-import android.view.ScrollFeedbackProvider;
-import androidx.core.widget.NestedScrollView;
+import android.graphics.Outline;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class eba implements fba {
-    public final ScrollFeedbackProvider a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class eba extends ViewOutlineProvider {
+    public final Rect a = new Rect();
+    public final /* synthetic */ Integer b;
+    public final /* synthetic */ jca c;
 
-    public eba(NestedScrollView nestedScrollView) {
-        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
+    public eba(jca jcaVar, Integer num) {
+        this.c = jcaVar;
+        this.b = num;
     }
 
-    @Override // fba
-    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
-        this.a.onScrollLimit(i, i2, i3, z);
-    }
-
-    @Override // fba
-    public final void onScrollProgress(int i, int i2, int i3, int i4) {
-        this.a.onScrollProgress(i, i2, i3, i4);
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        jca jcaVar = this.c;
+        byte b = jcaVar.e1;
+        float width = (this.b == null ? view.getWidth() / 2.0f : r2.intValue()) + bm.M(20.0f);
+        float width2 = (view.getWidth() - view.getPaddingLeft()) - view.getPaddingRight();
+        float height = (view.getHeight() - view.getPaddingBottom()) - view.getPaddingTop();
+        boolean l = jcaVar.l();
+        Rect rect = this.a;
+        if (l) {
+            rect.set((int) ((width - (jcaVar.b1 * width)) + view.getPaddingLeft()), (int) ho4.z(1.0f, jcaVar.c1, bm.M(b), ho4.z(1.0f, jcaVar.c1, height, view.getPaddingTop())), (int) (((width2 - width) * jcaVar.b1) + view.getPaddingLeft() + width), (int) ho4.z(1.0f, jcaVar.c1, bm.M(b), view.getPaddingTop() + height));
+        } else {
+            rect.set((int) ((width - (jcaVar.b1 * width)) + view.getPaddingLeft()), view.getPaddingTop(), (int) (((width2 - width) * jcaVar.b1) + view.getPaddingLeft() + width), (int) ((height * jcaVar.c1) + view.getPaddingTop()));
+        }
+        outline.setRoundRect(rect, bm.M(12.0f));
     }
 }

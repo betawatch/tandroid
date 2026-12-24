@@ -1,29 +1,102 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ahb implements Runnable {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
 
-    public /* synthetic */ ahb(int i, int i2, long j, boolean z) {
-        this.a = j;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ahb extends FrameLayout implements h0c {
+    public fzb E;
+    public float F;
+    public float G;
+    public ValueAnimator H;
+    public ValueAnimator I;
+    public sl4 J;
+    public float K;
+    public boolean L;
+    public qf1 M;
+    public Paint a;
+    public Paint b;
+    public Paint c;
+    public Paint d;
+    public boolean e;
+    public g19 f;
+    public TextView h;
+    public TextView n;
+    public TextView r;
+    public TextView s;
+    public TextView w;
+    public View x;
+    public int y;
+
+    @Override // android.view.View
+    public final void invalidate() {
+        TextView textView = this.s;
+        TextView textView2 = this.r;
+        TextView textView3 = this.n;
+        TextView textView4 = this.h;
+        super.invalidate();
+        this.f.invalidate();
+        int i = this.y;
+        int i2 = p0c.Ej;
+        if (i != p0c.v0(null, i2, false)) {
+            this.y = p0c.v0(null, i2, false);
+            textView4.setCompoundDrawablesWithIntrinsicBounds(p0c.I(bm.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView4.setCompoundDrawablePadding(bm.M(6.0f));
+            textView3.setCompoundDrawablesWithIntrinsicBounds(p0c.I(bm.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView3.setCompoundDrawablePadding(bm.M(6.0f));
+            textView2.setCompoundDrawablesWithIntrinsicBounds(p0c.I(bm.M(10.0f), fp2.p(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView2.setCompoundDrawablePadding(bm.M(6.0f));
+            textView.setCompoundDrawablesWithIntrinsicBounds(p0c.I(bm.M(10.0f), fp2.p(this.y, xw7.K1)), (Drawable) null, (Drawable) null, (Drawable) null);
+            textView.setCompoundDrawablePadding(bm.M(6.0f));
+        }
+        r1c.X(this.E.getTextView(), p0c.A6, null);
+        r1c.h(p0c.X6, null, this.x);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j = this.a;
-        int i = this.b;
-        int i2 = this.c;
-        if (j != 0) {
-            hv0.g(i).p(i2, j);
-        } else {
-            afb.v(i, this.d).W(i2);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        sl4 sl4Var = this.J;
+        if (sl4Var != null) {
+            sl4Var.a = true;
+            AnimatorSet animatorSet = (AnimatorSet) sl4Var.d;
+            if (animatorSet.isRunning()) {
+                return;
+            }
+            animatorSet.start();
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        sl4 sl4Var = this.J;
+        if (sl4Var != null) {
+            sl4Var.a = false;
+            ((AnimatorSet) sl4Var.d).cancel();
+        }
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        try {
+            if (this.f == null || this.h == null || this.y == p0c.v0(null, p0c.Ej, false)) {
+                return;
+            }
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,9 +1,44 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public interface crb {
-    void c(srb srbVar, boolean z, boolean z2, boolean z3, boolean z4, TLRPC.InputPeer inputPeer, int i, hob hobVar, ibb ibbVar);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class crb extends kc3 implements vqb {
+    public vqb a;
+    public long b;
+
+    @Override // vqb
+    public final int a(long j) {
+        vqb vqbVar = this.a;
+        vqbVar.getClass();
+        return vqbVar.a(j - this.b);
+    }
+
+    @Override // kc3, c21
+    public final void clear() {
+        super.clear();
+        this.a = null;
+    }
+
+    @Override // vqb
+    public final long e(int i) {
+        vqb vqbVar = this.a;
+        vqbVar.getClass();
+        return vqbVar.e(i) + this.b;
+    }
+
+    @Override // vqb
+    public final List f(long j) {
+        vqb vqbVar = this.a;
+        vqbVar.getClass();
+        return vqbVar.f(j - this.b);
+    }
+
+    @Override // vqb
+    public final int g() {
+        vqb vqbVar = this.a;
+        vqbVar.getClass();
+        return vqbVar.g();
+    }
 }

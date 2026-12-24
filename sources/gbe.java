@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gbe implements j58 {
-    public static final gbe a = new gbe();
-
-    static {
-        cyb.w(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, cyb.p(cyb.l(nxd.class, new mwd(1)), 2)), 3)));
-    }
-
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class gbe {
+    public static int a(int i) {
+        if (i == 0) {
+            return 0;
         }
-        throw null;
+        if (i == 90) {
+            return 1;
+        }
+        if (i == 180) {
+            return 2;
+        }
+        if (i == 270) {
+            return 3;
+        }
+        vi6.i(nu9.k(i, "Invalid rotation: "));
+        return 0;
     }
 }

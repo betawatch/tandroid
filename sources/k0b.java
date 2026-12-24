@@ -1,30 +1,71 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class k0b extends j0b {
-    public final /* synthetic */ l0b K;
+public final /* synthetic */ class k0b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ m0b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k0b(l0b l0bVar, Context context, int i) {
-        super(l0bVar.d, context, i, false);
-        this.K = l0bVar;
+    public /* synthetic */ k0b(m0b m0bVar, byte b) {
+        this.a = b;
+        this.b = m0bVar;
     }
 
-    @Override // j0b, gn9
-    public final void f() {
-        super.f();
-        l0b l0bVar = this.K;
-        m0b m0bVar = l0bVar.d;
-        int i = l0bVar.a;
-        int[] iArr = m0b.h2;
-        hza P = m0bVar.P(i);
-        if (P != null) {
-            dya dyaVar = P.r;
-            onb onbVar = this.s;
-            dyaVar.e(onbVar != null && (onbVar.k() || (m0bVar.e0() && this.s.g() > 0)), true);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        m0b m0bVar = this.b;
+        switch (b) {
+            case 0:
+                DictationAsr.D0(!DictationAsr.M());
+                m0bVar.j0();
+                break;
+            default:
+                Activity parentActivity = m0bVar.getParentActivity();
+                k0c resourceProvider = m0bVar.getResourceProvider();
+                int i = p0c.H6;
+                u1 u1Var = new u1((byte) 10, parentActivity, false);
+                u1Var.setOrientation(1);
+                u1Var.addView(new h0b(i, resourceProvider, parentActivity), n6f.t(-1, xw7.E1, 1, 0, 16, 0, 10));
+                TextView textView = new TextView(parentActivity);
+                textView.setTextSize(1, 20.0f);
+                int i2 = p0c.d5;
+                textView.setTextColor(p0c.u0(i2, resourceProvider));
+                textView.setTypeface(bm.o());
+                textView.setGravity(1);
+                textView.setText(wi6.M0(2131744767, null));
+                u1Var.addView(textView, n6f.t(-1, -2, 1, 32, 0, 32, 9));
+                TextView textView2 = new TextView(parentActivity);
+                textView2.setTextSize(1, 14.0f);
+                textView2.setTextColor(p0c.u0(p0c.t6, resourceProvider));
+                textView2.setGravity(1);
+                textView2.setText(wi6.M0(2131744768, null));
+                u1Var.addView(textView2, n6f.t(-1, -2, 1, 32, 0, 32, 25));
+                int u0 = p0c.u0(i2, resourceProvider);
+                u1Var.addView(vdf.a(parentActivity, resourceProvider, R.drawable.speech_privacy_lock, u0, wi6.M0(2131744778, null), wi6.M0(2131744777, null)), n6f.t(-1, -2, 7, 32, 0, 32, 16));
+                u1Var.addView(vdf.a(parentActivity, resourceProvider, R.drawable.speech_privacy_cube, u0, wi6.M0(2131744774, null), wi6.M0(2131744773, null)), n6f.t(-1, -2, 7, 32, 0, 32, 16));
+                u1Var.addView(vdf.a(parentActivity, resourceProvider, R.drawable.speech_privacy_download, u0, wi6.M0(2131744776, null), wi6.M0(2131744775, null)), n6f.t(-1, -2, 7, 32, 0, 32, 16));
+                l61 l61Var = new l61(resourceProvider, parentActivity, true);
+                l61Var.setRoundRadius(24);
+                l61Var.i(o6b.k2(wi6.M0(2131743365, null)), false, true);
+                l61Var.setOnClickListener(new g5(r1, (byte) 3));
+                u1Var.addView(l61Var, n6f.k(14.0f, 18.0f, 14.0f, 0.0f, -1, 48));
+                FrameLayout frameLayout = new FrameLayout(parentActivity);
+                frameLayout.addView(u1Var, n6f.e(-1, -2, 1));
+                ry0 j = vu8.j(parentActivity, false, 1, resourceProvider);
+                j.N = frameLayout;
+                j.S0 = (byte) 49;
+                j.show();
+                ry0[] ry0VarArr = {j};
+                j.H(p0c.b5);
+                break;
         }
     }
 }

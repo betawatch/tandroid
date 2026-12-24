@@ -1,233 +1,123 @@
 // default package
 
-import android.util.Pair;
+import android.os.Vibrator;
+import android.text.TextUtils;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_createForumTopic;
+import org.telegram.tlgen.TLMethod_messages_editForumTopic;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class uac {
-    public static final qac a = new qac();
-    public static final String b;
-    public static final String c;
-    public static final String d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class uac extends d6 {
+    public final /* synthetic */ yac a;
 
-    static {
-        String str = ovc.a;
-        b = "0";
-        c = "1";
-        d = "2";
+    public uac(yac yacVar) {
+        this.a = yacVar;
     }
 
-    public int a(boolean z) {
-        return p() ? -1 : 0;
-    }
-
-    public int b(Object obj) {
-        return obj == zx6.h ? 0 : -1;
-    }
-
-    public int c(boolean z) {
-        if (p()) {
-            return -1;
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        yac yacVar = this.a;
+        if (i == -1) {
+            yacVar.finishFragment();
+            return;
         }
-        return o() - 1;
-    }
-
-    public final int d(int i, rac racVar, tac tacVar, int i2, boolean z) {
-        int i3 = f(i, racVar, false).c;
-        if (m(i3, tacVar, 0L).n != i) {
-            return i + 1;
-        }
-        int e = e(i3, i2, z);
-        if (e == -1) {
-            return -1;
-        }
-        return m(e, tacVar, 0L).m;
-    }
-
-    public int e(int i, int i2, boolean z) {
-        if (i2 != 0) {
-            if (i2 == 1) {
-                return i;
+        byte b = 1;
+        if (i == 1) {
+            String obj = yacVar.e.getText() == null ? null : yacVar.e.getText().toString();
+            if (TextUtils.isEmpty(obj)) {
+                Vibrator vibrator = (Vibrator) yacVar.getParentActivity().getSystemService("vibrator");
+                if (vibrator != null) {
+                    vibrator.vibrate(200L);
+                }
+                bm.D3(yacVar.e);
+                return;
             }
-            if (i2 != 2) {
-                wzb.a();
-                return 0;
+            if (yacVar.r) {
+                return;
             }
-            if (i == c(z)) {
-                return a(z);
+            de deVar = new de(3, null, yacVar.getParentActivity());
+            deVar.r(500L);
+            yacVar.r = true;
+            TLMethod_messages_createForumTopic tLMethod_messages_createForumTopic = new TLMethod_messages_createForumTopic();
+            tLMethod_messages_createForumTopic.peer = yacVar.getMessagesController().l1(yacVar.a);
+            tLMethod_messages_createForumTopic.title = obj;
+            long j = yacVar.b;
+            if (j != 0) {
+                tLMethod_messages_createForumTopic.icon_emoji_id = j;
+                tLMethod_messages_createForumTopic.flags |= 8;
             }
-        } else if (i == c(z)) {
-            return -1;
+            tLMethod_messages_createForumTopic.random_id = Utilities.b.nextLong();
+            tLMethod_messages_createForumTopic.icon_color = yacVar.F;
+            tLMethod_messages_createForumTopic.flags |= 1;
+            i4 = ((e) yacVar).currentAccount;
+            ConnectionsManager.getInstance(i4).sendRequest(tLMethod_messages_createForumTopic, new zzb(this, obj, deVar, b));
+            return;
         }
-        return i + 1;
-    }
-
-    public final boolean equals(Object obj) {
-        int c2;
-        if (this != obj) {
-            if (obj instanceof uac) {
-                uac uacVar = (uac) obj;
-                if (uacVar.o() == o() && uacVar.h() == h()) {
-                    tac tacVar = new tac();
-                    rac racVar = new rac();
-                    tac tacVar2 = new tac();
-                    rac racVar2 = new rac();
-                    int i = 0;
-                    while (true) {
-                        if (i >= o()) {
-                            int i2 = 0;
-                            while (true) {
-                                if (i2 >= h()) {
-                                    int a2 = a(true);
-                                    if (a2 == uacVar.a(true) && (c2 = c(true)) == uacVar.c(true)) {
-                                        while (a2 != c2) {
-                                            int e = e(a2, 0, true);
-                                            if (e == uacVar.e(a2, 0, true)) {
-                                                a2 = e;
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    if (!f(i2, racVar, true).equals(uacVar.f(i2, racVar2, true))) {
-                                        break;
-                                    }
-                                    i2++;
-                                }
-                            }
-                        } else {
-                            if (!m(i, tacVar, 0L).equals(uacVar.m(i, tacVar2, 0L))) {
-                                break;
-                            }
-                            i++;
-                        }
-                    }
+        if (i == 2) {
+            String obj2 = yacVar.e.getText() != null ? yacVar.e.getText().toString() : null;
+            if (TextUtils.isEmpty(obj2)) {
+                Vibrator vibrator2 = (Vibrator) yacVar.getParentActivity().getSystemService("vibrator");
+                if (vibrator2 != null) {
+                    vibrator2.vibrate(200L);
+                }
+                bm.D3(yacVar.e);
+                return;
+            }
+            if (!yacVar.x.title.equals(obj2) || yacVar.x.icon_emoji_id != yacVar.b) {
+                TLMethod_messages_editForumTopic tLMethod_messages_editForumTopic = new TLMethod_messages_editForumTopic();
+                tLMethod_messages_editForumTopic.peer = yacVar.getMessagesController().l1(yacVar.a);
+                TLRPC.TL_forumTopic tL_forumTopic = yacVar.x;
+                tLMethod_messages_editForumTopic.topic_id = tL_forumTopic.id;
+                if (!tL_forumTopic.title.equals(obj2)) {
+                    tLMethod_messages_editForumTopic.title = obj2;
+                    tLMethod_messages_editForumTopic.flags |= 1;
+                }
+                long j2 = yacVar.x.icon_emoji_id;
+                long j3 = yacVar.b;
+                if (j2 != j3) {
+                    tLMethod_messages_editForumTopic.icon_emoji_id = j3;
+                    tLMethod_messages_editForumTopic.flags |= 2;
+                }
+                i2 = ((e) yacVar).currentAccount;
+                ConnectionsManager.getInstance(i2).sendRequest(tLMethod_messages_editForumTopic, new eh2((byte) 0));
+            }
+            if (yacVar.d != null) {
+                TLRPC.TL_forumTopic tL_forumTopic2 = yacVar.x;
+                if (tL_forumTopic2.id == 1 && (!r10.d.h) != tL_forumTopic2.hidden) {
+                    TLMethod_messages_editForumTopic tLMethod_messages_editForumTopic2 = new TLMethod_messages_editForumTopic();
+                    tLMethod_messages_editForumTopic2.peer = yacVar.getMessagesController().l1(yacVar.a);
+                    tLMethod_messages_editForumTopic2.topic_id = yacVar.x.id;
+                    tLMethod_messages_editForumTopic2.hidden = !yacVar.d.d.h;
+                    tLMethod_messages_editForumTopic2.flags |= 8;
+                    i3 = ((e) yacVar).currentAccount;
+                    ConnectionsManager.getInstance(i3).sendRequest(tLMethod_messages_editForumTopic2, new eh2((byte) 0));
                 }
             }
-            return false;
-        }
-        return true;
-    }
-
-    public rac f(int i, rac racVar, boolean z) {
-        Integer num;
-        Object obj;
-        if (z) {
-            num = 0;
-            obj = zx6.h;
-        } else {
-            num = null;
-            obj = null;
-        }
-        ha haVar = ha.c;
-        racVar.h(num, obj, 0, -9223372036854775807L, 0L, true);
-        return racVar;
-    }
-
-    public rac g(Object obj, rac racVar) {
-        return f(b(obj), racVar, true);
-    }
-
-    public int h() {
-        return 1;
-    }
-
-    public final int hashCode() {
-        int i;
-        tac tacVar = new tac();
-        rac racVar = new rac();
-        int o = o() + v18.t3;
-        int i2 = 0;
-        while (true) {
-            i = o * 31;
-            if (i2 >= o()) {
-                break;
+            TLRPC.TL_forumTopic tL_forumTopic3 = yacVar.x;
+            long j4 = yacVar.b;
+            tL_forumTopic3.icon_emoji_id = j4;
+            int i5 = tL_forumTopic3.flags;
+            if (j4 != 0) {
+                tL_forumTopic3.flags = i5 | 1;
+            } else {
+                tL_forumTopic3.flags = i5 & (-2);
             }
-            o = i + m(i2, tacVar, 0L).hashCode();
-            i2++;
-        }
-        int h = h() + i;
-        for (int i3 = 0; i3 < h(); i3++) {
-            h = (h * 31) + f(i3, racVar, true).hashCode();
-        }
-        int a2 = a(true);
-        while (a2 != -1) {
-            h = (h * 31) + a2;
-            a2 = e(a2, 0, true);
-        }
-        return h;
-    }
-
-    public final Pair i(tac tacVar, rac racVar, int i, long j) {
-        Pair j2 = j(tacVar, racVar, i, j, 0L);
-        j2.getClass();
-        return j2;
-    }
-
-    public final Pair j(tac tacVar, rac racVar, int i, long j, long j2) {
-        nif.j(i, o());
-        m(i, tacVar, j2);
-        if (j == -9223372036854775807L) {
-            j = tacVar.k;
-            if (j == -9223372036854775807L) {
-                return null;
+            tL_forumTopic3.title = obj2;
+            if (yacVar.d != null) {
+                tL_forumTopic3.hidden = !r11.d.h;
             }
+            sbc sbcVar = yacVar.getMessagesController().j4;
+            long j5 = yacVar.a;
+            sbcVar.getMessagesStorage().l2(j5, yacVar.x, 35);
+            sbcVar.z(-j5, true);
+            yacVar.finishFragment();
         }
-        int i2 = tacVar.m;
-        f(i2, racVar, false);
-        while (i2 < tacVar.n && racVar.e != j) {
-            int i3 = i2 + 1;
-            if (f(i3, racVar, false).e > j) {
-                break;
-            }
-            i2 = i3;
-        }
-        f(i2, racVar, true);
-        long j3 = j - racVar.e;
-        long j4 = racVar.d;
-        if (j4 != -9223372036854775807L) {
-            j3 = Math.min(j3, j4 - 1);
-        }
-        long max = Math.max(0L, j3);
-        Object obj = racVar.b;
-        obj.getClass();
-        return Pair.create(obj, Long.valueOf(max));
-    }
-
-    public int k(int i, int i2, boolean z) {
-        if (i2 != 0) {
-            if (i2 == 1) {
-                return i;
-            }
-            if (i2 != 2) {
-                wzb.a();
-                return 0;
-            }
-            if (i == a(z)) {
-                return c(z);
-            }
-        } else if (i == a(z)) {
-            return -1;
-        }
-        return i - 1;
-    }
-
-    public Object l(int i) {
-        return zx6.h;
-    }
-
-    public tac m(int i, tac tacVar, long j) {
-        throw new IndexOutOfBoundsException();
-    }
-
-    public final void n(int i, tac tacVar) {
-        m(i, tacVar, 0L);
-    }
-
-    public int o() {
-        return 1;
-    }
-
-    public final boolean p() {
-        return o() == 0;
     }
 }

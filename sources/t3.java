@@ -5,20 +5,27 @@ import java.util.Collection;
 import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class t3 extends AbstractList implements d36 {
+public abstract class t3 extends AbstractList implements ly5 {
     public boolean a;
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final boolean addAll(Collection collection) {
-        f();
+        c();
         return super.addAll(collection);
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        hed.b();
     }
 
     @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
     public final void clear() {
-        f();
+        c();
         super.clear();
     }
 
@@ -46,13 +53,6 @@ public abstract class t3 extends AbstractList implements d36 {
         return true;
     }
 
-    public final void f() {
-        if (this.a) {
-            return;
-        }
-        hpd.a();
-    }
-
     @Override // java.util.AbstractList, java.util.Collection, java.util.List
     public final int hashCode() {
         int size = size();
@@ -68,7 +68,7 @@ public abstract class t3 extends AbstractList implements d36 {
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final boolean remove(Object obj) {
-        f();
+        c();
         int indexOf = indexOf(obj);
         if (indexOf == -1) {
             return false;
@@ -79,19 +79,19 @@ public abstract class t3 extends AbstractList implements d36 {
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final boolean removeAll(Collection collection) {
-        f();
+        c();
         return super.removeAll(collection);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final boolean retainAll(Collection collection) {
-        f();
+        c();
         return super.retainAll(collection);
     }
 
     @Override // java.util.AbstractList, java.util.List
     public final boolean addAll(int i, Collection collection) {
-        f();
+        c();
         return super.addAll(i, collection);
     }
 }

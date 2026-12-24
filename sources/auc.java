@@ -1,41 +1,56 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.PrivacyControlActivity;
-import org.telegram.ui.UserInfoActivity;
+import android.view.Surface;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class auc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ UserInfoActivity b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public interface auc {
+    boolean a();
 
-    public /* synthetic */ auc(UserInfoActivity userInfoActivity, byte b) {
-        this.a = b;
-        this.b = userInfoActivity;
-    }
+    Surface b();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        UserInfoActivity userInfoActivity = this.b;
-        switch (b) {
-            case 0:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(9, true));
-                break;
-            case 1:
-                za zaVar = userInfoActivity.y;
-                if (zaVar != null) {
-                    zaVar.k3.O(true);
-                    break;
-                }
-                break;
-            case 2:
-                userInfoActivity.presentFragment(new PrivacyControlActivity(11, false));
-                break;
-            default:
-                userInfoActivity.presentFragment(new PremiumPreviewFragment(0, "add_account"));
-                break;
-        }
-    }
+    void c(Surface surface, kya kyaVar);
+
+    void d();
+
+    void e(float f);
+
+    void f(en4 en4Var);
+
+    void g();
+
+    void h(is4 is4Var, long j, int i, List list);
+
+    void i(long j);
+
+    void j();
+
+    void k(int i);
+
+    void l();
+
+    boolean m(long j, uu6 uu6Var);
+
+    boolean n(is4 is4Var);
+
+    void o(boolean z);
+
+    void p(List list);
+
+    void q(long j, long j2);
+
+    void r(boolean z);
+
+    void release();
+
+    boolean s(boolean z);
+
+    void t(ksc kscVar);
+
+    void u();
+
+    boolean v();
+
+    void w();
 }

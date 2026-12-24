@@ -1,31 +1,37 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class x6f {
-    public static String a(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b : bArr) {
-            sb.append(String.format("%02x", Byte.valueOf(b)));
-        }
-        return sb.toString();
+public final class x6f extends gle {
+    private static final x6f zzb;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
+
+    static {
+        x6f x6fVar = new x6f();
+        zzb = x6fVar;
+        gle.k(x6f.class, x6fVar);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static long[] b(Serializable serializable) {
-        if (!(serializable instanceof int[])) {
-            if (serializable instanceof long[]) {
-                return (long[]) serializable;
-            }
-            return null;
+    @Override // gle
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        int[] iArr = (int[]) serializable;
-        long[] jArr = new long[iArr.length];
-        for (int i = 0; i < iArr.length; i++) {
-            jArr[i] = iArr[i];
+        if (i2 == 2) {
+            return new xte(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", bae.h, "zzf"});
         }
-        return jArr;
+        if (i2 == 3) {
+            return new x6f();
+        }
+        if (i2 == 4) {
+            return new h8e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

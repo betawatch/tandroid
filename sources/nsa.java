@@ -1,21 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class nsa {
-    public final z40 a;
-    public final b20 b;
-    public final long c;
-    public final double d;
-    public final double e;
-    public final int f;
+import android.view.View;
 
-    public nsa(long j, z40 z40Var, b20 b20Var, double d, double d2, int i) {
-        this.c = j;
-        this.a = z40Var;
-        this.b = b20Var;
-        this.d = d;
-        this.e = d2;
-        this.f = i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class nsa implements View.OnLayoutChangeListener {
+    public final /* synthetic */ kua a;
+
+    public nsa(kua kuaVar) {
+        this.a = kuaVar;
+    }
+
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        t7 t7Var = this.a.b0;
+        if (t7Var == null) {
+            return;
+        }
+        t7Var.setTranslationX(((View) t7Var.getParent()).getMeasuredWidth() - t7Var.getRight());
     }
 }

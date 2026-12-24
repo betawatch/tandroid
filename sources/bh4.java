@@ -1,53 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class bh4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class bh4 extends oz2 {
+    public ch4 a;
+    public Object b;
+    public Object c;
+    public nh4 d;
+    public /* synthetic */ Object e;
+    public final /* synthetic */ ch4 f;
+    public int h;
 
-    public /* synthetic */ bh4(Object obj, int i, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = obj2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bh4(ch4 ch4Var, oz2 oz2Var) {
+        super(oz2Var);
+        this.f = ch4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        Object obj = this.c;
-        int i = this.b;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                ih4 ih4Var = (ih4) obj2;
-                ih4Var.K = i;
-                ih4Var.L = 0.0f;
-                ((b24) obj).run();
-                for (int i2 = 0; i2 < ih4Var.getChildCount(); i2++) {
-                    ih4Var.getChildAt(i2).setAlpha(0.0f);
-                    ih4Var.getChildAt(i2).setTranslationY(cm.M(6.0f));
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ih4Var.N = ofFloat;
-                ofFloat.addUpdateListener(new kg4((Object) this, (byte) 2));
-                ofFloat.addListener(new bk2(this, (byte) 25));
-                ofFloat.setDuration(360L);
-                ofFloat.setInterpolator(i83.h);
-                ofFloat.start();
-                break;
-            default:
-                lq lqVar = (lq) obj2;
-                ((bn9) lqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
-                lqVar.c = null;
-                break;
-        }
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.e = obj;
+        this.h |= TLObject.FLAG_31;
+        return this.f.b(null, this);
     }
 }

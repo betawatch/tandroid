@@ -1,90 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-import java.lang.reflect.Field;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import j$.util.function.Consumer$-CC;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.function.Consumer;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class i09 extends z2d {
-    public long A0;
-    public boolean B0;
-    public final h09 C0;
-    public final /* synthetic */ m09 D0;
+public final /* synthetic */ class i09 implements Consumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i09(m09 m09Var, Context context) {
-        super(context);
-        this.D0 = m09Var;
-        try {
-            Field declaredField = z2d.class.getDeclaredField("r");
-            declaredField.setAccessible(true);
-            h09 h09Var = new h09(this, getContext());
-            this.C0 = h09Var;
-            declaredField.set(this, h09Var);
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
+    public /* synthetic */ i09(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean A(MotionEvent motionEvent) {
-        h09 h09Var;
-        if (motionEvent.getAction() == 0) {
-            this.A0 = System.currentTimeMillis();
-            return true;
-        }
-        if (motionEvent.getAction() == 1) {
-            if (System.currentTimeMillis() - this.A0 <= ViewConfiguration.getTapTimeout() && (h09Var = this.C0) != null && h09Var.isFinished()) {
-                this.B0 = true;
-                float x = motionEvent.getX();
-                float width = getWidth() * 0.45f;
-                m09 m09Var = this.D0;
-                int i = m09Var.z1;
-                if (x <= width) {
-                    int i2 = i - 1;
-                    if (i2 >= 0) {
-                        x(i2, true);
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                ProfileActivity profileActivity = (ProfileActivity) obj2;
+                RectF rectF = ProfileActivity.g7;
+                HashSet hashSet = profileActivity.o5;
+                ArrayList arrayList = new ArrayList((HashSet) obj);
+                int i = 0;
+                while (i < arrayList.size()) {
+                    if (profileActivity.getMessagesController().j4.g(profileActivity.f1, ((Integer) arrayList.get(i)).intValue()) == null) {
+                        arrayList.remove(i);
+                        i--;
                     }
-                } else if (i + 1 < m09Var.m1.size()) {
-                    x(m09Var.z1 + 1, true);
+                    i++;
                 }
-                this.B0 = false;
-                return false;
-            }
-        } else if (motionEvent.getAction() == 3) {
-            this.A0 = -1L;
-        }
-        return false;
-    }
-
-    @Override // z2d, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        try {
-            A(motionEvent);
-            return super.onInterceptTouchEvent(motionEvent);
-        } catch (Exception unused) {
-            return false;
+                hashSet.clear();
+                hashSet.addAll(arrayList);
+                profileActivity.o4(true);
+                break;
+            default:
+                bm.g3(new c7b(obj2, obj, (byte) 13));
+                break;
         }
     }
 
-    @Override // z2d, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int M = cm.M(100.0f);
-        if (getChildCount() > 0) {
-            getChildAt(0).measure(i, 0);
-            M = getChildAt(0).getMeasuredHeight();
-        }
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M + this.D0.E1, TLObject.FLAG_30));
-    }
-
-    @Override // z2d, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.D0.u1) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent) || A(motionEvent);
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        byte b = this.a;
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

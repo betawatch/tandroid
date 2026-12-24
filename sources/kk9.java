@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class kk9 extends zha {
-    public final /* synthetic */ mk9 e;
+import j$.util.Objects;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kk9(mk9 mk9Var, jk9 jk9Var) {
-        super(jk9Var);
-        this.e = mk9Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class kk9 extends lv5 {
+    public final transient Object[] c;
+    public final transient boolean d;
+    public final transient int e;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public kk9(int i, int i2, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
+        this.e = i2;
     }
 
-    @Override // zha, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.n = null;
+    @Override // java.util.List
+    public final Object get(int i) {
+        uaf.j(i, this.e);
+        Object obj = this.c[(i << 1) + (this.d ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // fv5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.e;
     }
 }

@@ -1,92 +1,38 @@
 // default package
 
-import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class zn0 implements pe4 {
-    public final /* synthetic */ byte a;
-    public final b4b b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zn0 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ TLRPC.Chat b;
 
-    public zn0(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new b4b(35152, 2, "image/png");
-                break;
-            default:
-                this.b = new b4b(16973, 2, "image/bmp");
-                break;
-        }
+    public /* synthetic */ zn0(o6b o6bVar, TLRPC.Chat chat) {
+        this.b = chat;
     }
 
-    @Override // pe4
-    public final pe4 a() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        return this;
-    }
-
-    @Override // pe4
-    public final int b(qe4 qe4Var, w31 w31Var) {
-        byte b = this.a;
-        b4b b4bVar = this.b;
-        switch (b) {
-        }
-        return b4bVar.b(qe4Var, w31Var);
-    }
-
-    @Override // pe4
-    public final boolean c(qe4 qe4Var) {
-        byte b = this.a;
-        b4b b4bVar = this.b;
-        switch (b) {
-        }
-        return b4bVar.c(qe4Var);
-    }
-
-    @Override // pe4
-    public final void d(long j, long j2) {
-        byte b = this.a;
-        b4b b4bVar = this.b;
+        TLRPC.Chat chat = this.b;
         switch (b) {
             case 0:
-                b4bVar.d(j, j2);
+                if (chat != null) {
+                    kh0 kh0Var = new kh0();
+                    kh0Var.a = true;
+                    LaunchActivity.R().showAsSheet(new sp0(-chat.id), kh0Var);
+                    break;
+                }
                 break;
             default:
-                b4bVar.d(j, j2);
+                o6b.h2(pdb.e0(chat, true));
                 break;
         }
     }
 
-    @Override // pe4
-    public final List e() {
-        byte b = this.a;
-        xu4 xu4Var = uz5.b;
-        return hp9.e;
-    }
-
-    @Override // pe4
-    public final void f(re4 re4Var) {
-        byte b = this.a;
-        b4b b4bVar = this.b;
-        switch (b) {
-            case 0:
-                b4bVar.f(re4Var);
-                break;
-            default:
-                b4bVar.f(re4Var);
-                break;
-        }
-    }
-
-    @Override // pe4
-    public final void release() {
-        byte b = this.a;
-    }
-
-    private final void g() {
-    }
-
-    private final void h() {
+    public /* synthetic */ zn0(TLRPC.Chat chat) {
+        this.b = chat;
     }
 }

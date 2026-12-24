@@ -1,16 +1,51 @@
 // default package
 
-import java.util.LinkedHashMap;
+import android.media.Rating;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class ud9 {
-    public static final LinkedHashMap a;
+    public static float a(Rating rating) {
+        return rating.getPercentRating();
+    }
 
-    static {
-        wc8[] wc8VarArr = {new wc8(la4.r, new h1((byte) 26)), new wc8(la4.f, new h1((byte) 0)), new wc8(la4.y, new h1((byte) 16)), new wc8(la4.s, new h1((byte) 1)), new wc8(la4.w, new h1((byte) 3)), new wc8(la4.c, new h1((byte) 10)), new wc8(la4.n, new h1((byte) 4)), new wc8(la4.e, new h1((byte) 12)), new wc8(la4.x, new h1((byte) 14)), new wc8(la4.b, new h1((byte) 17)), new wc8(la4.d, new h1((byte) 22)), new wc8(la4.h, new h1((byte) 24))};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(kx6.b(12));
-        kx6.d(linkedHashMap, wc8VarArr);
-        a = linkedHashMap;
+    public static int b(Rating rating) {
+        return rating.getRatingStyle();
+    }
+
+    public static float c(Rating rating) {
+        return rating.getStarRating();
+    }
+
+    public static boolean d(Rating rating) {
+        return rating.hasHeart();
+    }
+
+    public static boolean e(Rating rating) {
+        return rating.isRated();
+    }
+
+    public static boolean f(Rating rating) {
+        return rating.isThumbUp();
+    }
+
+    public static Rating g(boolean z) {
+        return Rating.newHeartRating(z);
+    }
+
+    public static Rating h(float f) {
+        return Rating.newPercentageRating(f);
+    }
+
+    public static Rating i(int i, float f) {
+        return Rating.newStarRating(i, f);
+    }
+
+    public static Rating j(boolean z) {
+        return Rating.newThumbRating(z);
+    }
+
+    public static Rating k(int i) {
+        return Rating.newUnratedRating(i);
     }
 }

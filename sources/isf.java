@@ -1,39 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class isf extends v4g {
-    private static final z4g zzb = new qtd();
-    private static final isf zzd;
-    private int zze;
-    private String zzf = "";
-    private String zzg = "";
-    private y4g zzh = w4g.d;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-    static {
-        isf isfVar = new isf();
-        zzd = isfVar;
-        v4g.e(isf.class, isfVar);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class isf extends c4 {
+    public static final Parcelable.Creator<isf> CREATOR = new ejf((byte) 18);
+    public final int a;
+    public final ArrayList b;
+    public final b5f c;
+
+    public isf(int i, ArrayList arrayList, b5f b5fVar) {
+        this.a = i;
+        this.b = arrayList;
+        this.c = b5fVar;
     }
 
-    @Override // v4g
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new s6g(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", pvf.H});
-        }
-        if (i2 == 3) {
-            return new isf();
-        }
-        if (i2 == 4) {
-            return new vye(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        ucf.p(parcel, 2, this.b);
+        ucf.k(parcel, 3, this.c, i);
+        ucf.s(parcel, r);
     }
 }

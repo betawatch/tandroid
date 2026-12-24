@@ -1,45 +1,156 @@
 // default package
 
+import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.TimeZone;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ln5 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xn5 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class ln5 extends lmc {
+    public final cqc e;
+    public ArrayList f = g8e.a(new zh3(this, 20));
+    public final ArrayList h = new ArrayList();
+    public boolean n;
+    public String r;
+    public kxa s;
+    public teb w;
 
-    public /* synthetic */ ln5(xn5 xn5Var, byte b) {
-        this.a = b;
-        this.b = xn5Var;
+    public ln5(xt xtVar, cqc cqcVar) {
+        this.e = cqcVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        xn5 xn5Var = this.b;
-        switch (b) {
-            case 0:
-                xn5Var.b0 = null;
-                xn5Var.d0.b();
-                xn5Var.h.b();
-                xn5Var.t0();
-                xn5Var.E0();
-                xn5Var.F0();
-                break;
-            case 1:
-                xn5Var.f.r.clearFocus();
-                xn5Var.f.r.requestFocus();
-                cm.H3(xn5Var.f.r);
-                break;
-            case 2:
-                xn5Var.A0();
-                break;
-            case 3:
-                xn5Var.y0(xn5Var.v0());
-                break;
-            default:
-                xn5Var.y0(xn5Var.v0());
-                break;
+    @Override // lmc
+    public final void Z(ArrayList arrayList, jmc jmcVar) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeZone(TimeZone.getDefault());
+        int i = 5;
+        int i2 = 2;
+        if (TextUtils.isEmpty(this.r)) {
+            ArrayList arrayList2 = this.f;
+            if (arrayList2 != null) {
+                int size = arrayList2.size() - 1;
+                int i3 = 0;
+                while (size >= 0) {
+                    t11 t11Var = (t11) this.f.get(size);
+                    calendar.setTimeInMillis(t11Var.b);
+                    int i4 = calendar.get(i) + (calendar.get(i2) * 100) + (calendar.get(1) * 10000);
+                    if (i3 != i4) {
+                        if (i3 != 0) {
+                            arrayList.add(ykc.E(null));
+                        }
+                        arrayList.add(ykc.v(wi6.u(t11Var.b / 1000, false)));
+                        i3 = i4;
+                    }
+                    String str = this.r;
+                    int i5 = eb.b;
+                    ykc M = ykc.M(eb.class);
+                    M.A = 3;
+                    M.r = false;
+                    M.I = t11Var;
+                    M.n = str;
+                    arrayList.add(M);
+                    size--;
+                    i = 5;
+                    i2 = 2;
+                }
+            }
+        } else {
+            ArrayList arrayList3 = this.h;
+            int i6 = 0;
+            for (int size2 = arrayList3.size() - 1; size2 >= 0; size2--) {
+                t11 t11Var2 = (t11) arrayList3.get(size2);
+                calendar.setTimeInMillis(t11Var2.b);
+                int i7 = calendar.get(5) + (calendar.get(2) * 100) + (calendar.get(1) * 10000);
+                if (i6 != i7) {
+                    if (i6 != 0) {
+                        arrayList.add(ykc.E(null));
+                    }
+                    arrayList.add(ykc.v(wi6.u(t11Var2.b / 1000, false)));
+                    i6 = i7;
+                }
+                String str2 = this.r;
+                int i8 = eb.b;
+                ykc M2 = ykc.M(eb.class);
+                M2.A = 3;
+                M2.r = false;
+                M2.I = t11Var2;
+                M2.n = str2;
+                arrayList.add(M2);
+            }
+            if (this.n) {
+                arrayList.add(ykc.p(32));
+                arrayList.add(ykc.p(32));
+                arrayList.add(ykc.p(32));
+            }
         }
+        if (arrayList.isEmpty()) {
+            return;
+        }
+        arrayList.add(ykc.E(null));
+    }
+
+    @Override // lmc
+    public final CharSequence a0() {
+        return wi6.M0(2131742294, null);
+    }
+
+    @Override // lmc
+    public final void b0(ykc ykcVar, View view) {
+        if (ykcVar.J(eb.class)) {
+            finishFragment();
+            this.e.a((t11) ykcVar.I);
+        }
+    }
+
+    @Override // lmc
+    public final boolean c0(ykc ykcVar, View view) {
+        return false;
+    }
+
+    @Override // lmc, org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        View createView = super.createView(context);
+        this.fragmentView = createView;
+        r1c.h(p0c.U6, getResourceProvider(), createView);
+        this.a.z1();
+        jxa D = this.simpleActionBar.D();
+        getResourceProvider();
+        kxa a = D.a(0, R.drawable.outline_header_search);
+        a.N();
+        a.E0 = new jn0(this);
+        this.s = a;
+        a.setSearchFieldHint(wi6.M0(2131745426, null));
+        this.s.setContentDescription(wi6.M0(2131745426, null));
+        teb tebVar = new teb(context, null, 1, null);
+        this.w = tebVar;
+        tebVar.d.setText(wi6.M0(TextUtils.isEmpty(this.r) ? 2131742292 : 2131742291, null));
+        this.w.e.setVisibility(8);
+        this.w.e(false, false);
+        this.w.setAnimateLayoutChange(true);
+        ((FrameLayout) this.fragmentView).addView(this.w, n6f.c(-1.0f, -1));
+        this.a.setEmptyView(this.w);
+        this.a.l(new zq2(this, (byte) 22));
+        return this.fragmentView;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final bi9 getListViewForSimpleGlass() {
+        return this.a;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

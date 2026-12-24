@@ -1,38 +1,48 @@
 // default package
 
-import org.telegram.messenger.PushListenerController;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class k78 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class k78 extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    public float U;
+    public float V;
+    public final b61 W;
+    public boolean a0;
 
-    public /* synthetic */ k78(int i, String str) {
-        this.c = i;
-        this.b = str;
+    public k78(l78 l78Var, Context context) {
+        super(context, l78Var.j1);
+        this.W = new b61(this);
+        this.a0 = true;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                w41 t = r78.h().t(on6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
-                break;
-            default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
-                break;
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float a = this.W.a(0.05f);
+        if (a < 1.0f) {
+            canvas.save();
+            canvas.scale(a, a, this.U, this.V);
+        }
+        super.dispatchDraw(canvas);
+        if (a < 1.0f) {
+            canvas.restore();
         }
     }
 
-    public /* synthetic */ k78(String str, int i) {
-        this.b = str;
-        this.c = i;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        int action = motionEvent.getAction();
+        b61 b61Var = this.W;
+        if (action == 0) {
+            this.U = motionEvent.getX();
+            this.V = motionEvent.getY();
+            b61Var.c(this.a0);
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            b61Var.c(false);
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

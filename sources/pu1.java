@@ -1,97 +1,201 @@
 // default package
 
-import android.content.SharedPreferences;
+import android.animation.ValueAnimator;
+import android.view.View;
+import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class pu1 implements jv1 {
-    public final /* synthetic */ zw1 a;
-    public final /* synthetic */ zw1 b;
+public final class pu1 implements nn8 {
+    public final TL_iv.RichMessage a;
+    public final ArrayList b;
+    public final fc7 c;
 
-    public pu1(zw1 zw1Var, zw1 zw1Var2) {
-        this.b = zw1Var;
-        this.a = zw1Var2;
+    public pu1(TL_iv.RichMessage richMessage, ArrayList arrayList, fc7 fc7Var) {
+        this.a = richMessage;
+        this.b = arrayList;
+        this.c = fc7Var;
     }
 
-    @Override // jv1
-    public final void q(boolean z, boolean z2) {
-        r31 r31Var;
-        int i;
-        zw1 zw1Var = this.b;
-        if (!z) {
-            ug7 ug7Var = (ug7) zw1Var.a5.get(Integer.valueOf(zw1Var.c5));
-            if (ug7Var == null) {
-                ug7Var = (ug7) zw1Var.J6[0].get(zw1Var.c5);
-            }
-            zw1Var.Pc(ug7Var);
-            return;
+    @Override // nn8
+    public final boolean a(int i) {
+        if (i < 0) {
+            return false;
         }
-        ArrayList arrayList = new ArrayList(zw1Var.Y4);
-        ArrayList arrayList2 = new ArrayList(zw1Var.a5.values());
-        w41 w41Var = null;
-        if (z2) {
-            i = ((e) zw1Var).currentAccount;
-            SharedPreferences sharedPreferences = ep7.s1(i).c4;
-            if (zw1Var.Y4.isEmpty()) {
-                sharedPreferences.edit().remove("pin_" + zw1Var.o6).commit();
-            } else {
-                sharedPreferences.edit().putInt("pin_" + zw1Var.o6, ((Integer) zw1Var.Y4.get(0)).intValue()).commit();
-            }
-            zw1Var.od(0, true);
-        } else {
-            zw1Var.getNotificationCenter().k(v18.v0, Long.valueOf(zw1Var.o6), arrayList, Boolean.FALSE, null, null, 0, 0, Boolean.TRUE);
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            return false;
         }
-        w41 w41Var2 = zw1Var.S3;
-        if (w41Var2 != null) {
-            w41Var2.b();
+        TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
+        if (!(pageBlock instanceof TL_iv.pageBlockVideo)) {
+            return false;
         }
-        zw1Var.T3 = true;
-        int i2 = zw1Var.U3 + 1;
-        zw1Var.U3 = i2;
-        boolean z3 = zw1Var.A4;
-        zw1 zw1Var2 = this.a;
-        int h7 = z3 ? zw1Var2.h7() : zw1Var.h7();
-        if (!zw1Var.A4) {
-            zw1Var2 = zw1Var;
+        TLRPC.Document b = zx.b(this.a, ((TL_iv.pageBlockVideo) pageBlock).video_id);
+        if (b != null) {
+            return fc7.U4(b);
         }
-        ArrayList arrayList3 = new ArrayList(zw1Var2.Y4);
-        hma hmaVar = new hma(this, z2, arrayList, arrayList2, h7, i2);
-        ou1 ou1Var = new ou1(this, z2, arrayList3, i2);
-        xw1 xw1Var = zw1Var.Ka;
-        if (zw1Var.getParentActivity() == null) {
-            ou1Var.run();
-        } else {
-            if (z2) {
-                t41 t41Var = new t41(zw1Var.getParentActivity(), xw1Var);
-                t41Var.g(R.raw.ic_unpin, 28, 28, "Pin", "Line");
-                t41Var.b.setText(on6.M0(2131746830, null));
-                t41Var.c.setText(on6.M0(2131746829, null));
-                r31Var = t41Var;
-            } else {
-                d41 d41Var = new d41(zw1Var.getParentActivity(), xw1Var);
-                d41Var.g(R.raw.ic_unpin, 28, 28, "Pin", "Line");
-                d41Var.b.setText(on6.G(h7, "MessagesUnpinned", new Object[0]));
-                r31Var = d41Var;
-            }
-            u41 u41Var = new u41(xw1Var, zw1Var.getParentActivity(), true);
-            u41Var.b = hmaVar;
-            u41Var.c = ou1Var;
-            r31Var.setButton(u41Var);
-            w41Var = w41.g(zw1Var, r31Var, 5000);
-        }
-        zw1Var.S3 = w41Var;
+        return false;
     }
 
-    @Override // jv1
-    public final void u(String str) {
-        this.b.wa(str, false);
+    @Override // nn8
+    public final File b(int i) {
+        TLRPC.Document b;
+        TLRPC.PhotoSize y;
+        if (i >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
+                boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+                TL_iv.RichMessage richMessage = this.a;
+                if (z) {
+                    TLRPC.Photo f = zx.f(richMessage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+                    if (f != null && (y = uf4.y(f.sizes, bm.b1(false), false, null, false)) != null) {
+                        return zx.c(y);
+                    }
+                } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (b = zx.b(richMessage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
+                    return zx.c(b);
+                }
+            }
+        }
+        return null;
     }
 
-    @Override // jv1
-    public final void z(int i) {
-        this.b.l(i, 0, true, 0, true, 0);
+    @Override // nn8
+    public final String c(int i) {
+        TLObject d = d(i);
+        if (d instanceof TLRPC.Photo) {
+            d = uf4.y(((TLRPC.Photo) d).sizes, bm.b1(false), false, null, false);
+        }
+        return uf4.t(null, d);
+    }
+
+    @Override // nn8
+    public final TLObject d(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.b;
+        if (i >= arrayList.size()) {
+            return null;
+        }
+        TL_iv.PageBlock pageBlock = (TL_iv.PageBlock) arrayList.get(i);
+        boolean z = pageBlock instanceof TL_iv.pageBlockPhoto;
+        TL_iv.RichMessage richMessage = this.a;
+        if (z) {
+            return zx.f(richMessage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
+        }
+        if (pageBlock instanceof TL_iv.pageBlockVideo) {
+            return zx.b(richMessage, ((TL_iv.pageBlockVideo) pageBlock).video_id);
+        }
+        return null;
+    }
+
+    @Override // nn8
+    public final boolean e(int i) {
+        return false;
+    }
+
+    @Override // nn8
+    public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
+        if (tLObject instanceof TLRPC.Photo) {
+            TLRPC.PhotoSize y = uf4.y(((TLRPC.Photo) tLObject).sizes, bm.b1(false), false, null, false);
+            if (y == null) {
+                iArr[0] = -1;
+                return null;
+            }
+            int i = y.size;
+            iArr[0] = i;
+            if (i == 0) {
+                iArr[0] = -1;
+            }
+            return y;
+        }
+        if (tLObject instanceof TLRPC.Document) {
+            TLRPC.Document document = (TLRPC.Document) tLObject;
+            TLRPC.PhotoSize y2 = uf4.y(document.thumbs, xw7.q5, false, null, true);
+            if (y2 == null) {
+                y2 = uf4.y(document.thumbs, 90, false, null, false);
+            }
+            if (y2 != null) {
+                int i2 = y2.size;
+                iArr[0] = i2;
+                if (i2 == 0) {
+                    iArr[0] = -1;
+                }
+                return y2;
+            }
+            iArr[0] = -1;
+        }
+        return null;
+    }
+
+    @Override // nn8
+    public final Object g() {
+        return this.c;
+    }
+
+    @Override // nn8
+    public final TL_iv.PageBlock get(int i) {
+        return (TL_iv.PageBlock) this.b.get(i);
+    }
+
+    @Override // nn8
+    public final List getAll() {
+        return this.b;
+    }
+
+    @Override // nn8
+    public final void h(TL_iv.PageBlock pageBlock) {
+        aw9 aw9Var = this.c.z2;
+        if (aw9Var != null) {
+            ArrayList arrayList = aw9Var.g;
+            if (pageBlock != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    wu9 wu9Var = (wu9) arrayList.get(i);
+                    if (wu9Var instanceof nv9) {
+                        nv9 nv9Var = (nv9) wu9Var;
+                        ArrayList arrayList2 = nv9Var.a0;
+                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                            if (((qu9) arrayList2.get(i2)).b == pageBlock) {
+                                int max = Math.max(0, Math.min(i2, arrayList2.size() - 1));
+                                ValueAnimator valueAnimator = nv9Var.n0;
+                                if (valueAnimator != null) {
+                                    valueAnimator.cancel();
+                                    nv9Var.n0 = null;
+                                }
+                                if (nv9Var.d0 == max && nv9Var.e0 == 0.0f) {
+                                    return;
+                                }
+                                nv9Var.d0 = max;
+                                nv9Var.e0 = 0.0f;
+                                nv9Var.f0 = false;
+                                nv9Var.g0 = false;
+                                View view = nv9Var.Y;
+                                if (view != null) {
+                                    view.invalidate();
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // nn8
+    public final CharSequence i(int i) {
+        return null;
+    }
+
+    @Override // nn8
+    public final int j() {
+        return this.b.size();
     }
 }

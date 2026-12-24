@@ -1,33 +1,39 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
+import android.widget.SeekBar;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f37 implements Runnable {
-    public final /* synthetic */ l47 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ byte c;
+public final class f37 implements SeekBar.OnSeekBarChangeListener {
+    public final /* synthetic */ g37 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ f37(l47 l47Var, long j, int i) {
-        this.a = l47Var;
-        this.b = j;
-        this.c = i;
+    public f37(g37 g37Var) {
+        this.a = g37Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        l47 l47Var = this.a;
-        long j = this.b;
-        byte b = this.c;
-        try {
-            SQLiteDatabase sQLiteDatabase = l47Var.getMessagesStorage().b;
-            Locale locale = Locale.US;
-            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
-        } catch (Exception e) {
-            pj4.g(e, true);
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onProgressChanged(SeekBar seekBar, int i, boolean z) {
+        if (z) {
+            s37 s37Var = (s37) seekBar.getTag();
+            y27 y27Var = (y27) this.a.M.get(s37Var.c);
+            if (y27Var != null) {
+                y27Var.u(i == 0);
+            }
+            s37Var.j(i);
         }
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStartTrackingTouch(SeekBar seekBar) {
+        g37 g37Var = this.a;
+        if (g37Var.N != null) {
+            g37Var.I.removeMessages(2);
+        }
+        g37Var.N = (s37) seekBar.getTag();
+    }
+
+    @Override // android.widget.SeekBar.OnSeekBarChangeListener
+    public final void onStopTrackingTouch(SeekBar seekBar) {
+        this.a.I.sendEmptyMessageDelayed(2, 500L);
     }
 }

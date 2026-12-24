@@ -1,22 +1,61 @@
 // default package
 
-import android.net.Uri;
-import java.io.IOException;
-import java.util.Map;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.os.RemoteCallbackList;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class q47 extends IOException {
-    public final ob3 a;
-    public final Uri b;
-    public final Map c;
-    public final long d;
+public class q47 {
+    public final MediaSession a;
+    public final p47 b;
+    public final z47 c;
+    public final Bundle e;
+    public fq8 g;
+    public ArrayList h;
+    public z07 i;
+    public byte j;
+    public int k;
+    public n47 l;
+    public a67 m;
+    public final Object d = new Object();
+    public final RemoteCallbackList f = new RemoteCallbackList();
 
-    public q47(ob3 ob3Var, Uri uri, Map map, long j, Exception exc) {
-        super(exc);
-        this.a = ob3Var;
-        this.b = uri;
-        this.c = map;
-        this.d = j;
+    public q47(Context context, String str, Bundle bundle) {
+        MediaSession a = a(context, str, bundle);
+        this.a = a;
+        p47 p47Var = new p47(this);
+        this.b = p47Var;
+        this.c = new z47(a.getSessionToken(), p47Var);
+        this.e = bundle;
+        a.setFlags(3);
+    }
+
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str);
+    }
+
+    public final n47 b() {
+        n47 n47Var;
+        synchronized (this.d) {
+            n47Var = this.l;
+        }
+        return n47Var;
+    }
+
+    public a67 c() {
+        a67 a67Var;
+        synchronized (this.d) {
+            a67Var = this.m;
+        }
+        return a67Var;
+    }
+
+    public void d(a67 a67Var) {
+        synchronized (this.d) {
+            this.m = a67Var;
+        }
     }
 }

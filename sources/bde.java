@@ -1,42 +1,26 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class bde extends oa5 {
-    @Override // di0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
-        return queryLocalInterface instanceof dje ? (dje) queryLocalInterface : new dje(iBinder);
+public final class bde extends c4 {
+    public static final Parcelable.Creator<bde> CREATOR = new u8e((byte) 20);
+    public final int a;
+    public final String b;
+
+    public bde(int i, String str) {
+        this.a = i;
+        this.b = str;
     }
 
-    @Override // di0
-    public final lf4[] f() {
-        return nae.b;
-    }
-
-    @Override // di0
-    public final int i() {
-        return 261200000;
-    }
-
-    @Override // di0
-    public final String l() {
-        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
-    }
-
-    @Override // di0
-    public final String n() {
-        return "com.google.android.gms.cloudmessaging.service.START";
-    }
-
-    @Override // di0
-    public final boolean x() {
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.l(parcel, 3, this.b);
+        ucf.s(parcel, r);
     }
 }

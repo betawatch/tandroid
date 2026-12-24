@@ -1,46 +1,62 @@
 // default package
 
-import android.app.Activity;
-import android.view.MotionEvent;
-import android.widget.ImageView;
+import android.graphics.Bitmap;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class cf0 extends ImageView {
-    public long a;
-    public final /* synthetic */ df0 b;
+public final /* synthetic */ class cf0 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ hf0 b;
+    public final /* synthetic */ Runnable[] c;
+    public final /* synthetic */ iy5 d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ z6e[] f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cf0(df0 df0Var, Activity activity) {
-        super(activity);
-        this.b = df0Var;
-        this.a = 0L;
+    public /* synthetic */ cf0(hf0 hf0Var, iy5 iy5Var, Runnable[] runnableArr, int i, z6e[] z6eVarArr) {
+        this.b = hf0Var;
+        this.d = iy5Var;
+        this.c = runnableArr;
+        this.e = i;
+        this.f = z6eVarArr;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        yvc yvcVar;
-        int action = motionEvent.getAction();
-        df0 df0Var = this.b;
-        if (action == 0) {
-            if (System.currentTimeMillis() < this.a + 350) {
-                return false;
-            }
-            this.a = System.currentTimeMillis();
-            df0Var.b = true;
-            df0Var.c = false;
-            cm.g3(new ce(df0Var, v18.U5, (byte) 9), 350L);
-        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
-            df0Var.b = false;
-            if (!df0Var.c && (yvcVar = df0Var.d) != null) {
-                yvcVar.a(Boolean.FALSE);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                hf0 hf0Var = this.b;
+                iy5 iy5Var = this.d;
+                Runnable[] runnableArr = this.c;
+                int i = this.e;
+                z6e[] z6eVarArr = this.f;
                 try {
-                    df0Var.a.performHapticFeedback(3);
-                } catch (Exception unused) {
+                    GradientDrawable.Orientation orientation = hf0Var.getOrientation();
+                    int[] iArr = hf0Var.a;
+                    int i2 = iy5Var.a;
+                    int i3 = iy5Var.b;
+                    Rect d = hf0.d(orientation, i2, i3);
+                    Bitmap createBitmap = Bitmap.createBitmap(i2, i3, Bitmap.Config.ARGB_8888);
+                    Utilities.drawDitheredGradient(createBitmap, iArr, d.left, d.top, d.right, d.bottom);
+                    bm.g3(new of((Object) hf0Var, (Object) runnableArr, (Object) createBitmap, (Object) iy5Var, i, (Object) z6eVarArr, (byte) 2));
+                    return;
+                } catch (Throwable th) {
+                    bm.g3(new cf0(hf0Var, runnableArr, iy5Var, i, z6eVarArr));
+                    throw th;
                 }
-            }
+            default:
+                this.b.e(this.c, null, this.d, this.e, this.f);
+                return;
         }
-        super.onTouchEvent(motionEvent);
-        return true;
+    }
+
+    public /* synthetic */ cf0(hf0 hf0Var, Runnable[] runnableArr, iy5 iy5Var, int i, z6e[] z6eVarArr) {
+        this.b = hf0Var;
+        this.c = runnableArr;
+        this.d = iy5Var;
+        this.e = i;
+        this.f = z6eVarArr;
     }
 }

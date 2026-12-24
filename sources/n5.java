@@ -4,40 +4,40 @@ import android.text.SpannableStringBuilder;
 import android.view.View;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class n5 extends yqc {
+public final class n5 extends xkc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        yqc.h(new n5());
+        xkc.h(new n5());
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
         o5 o5Var = (o5) view;
-        e45 e45Var = (e45) zqcVar.I;
-        TL_stars.TL_StarGiftAuctionAcquiredGift tL_StarGiftAuctionAcquiredGift = (TL_stars.TL_StarGiftAuctionAcquiredGift) zqcVar.H;
-        View.OnClickListener onClickListener = zqcVar.E;
+        h05 h05Var = (h05) ykcVar.I;
+        TL_stars.TL_StarGiftAuctionAcquiredGift tL_StarGiftAuctionAcquiredGift = (TL_stars.TL_StarGiftAuctionAcquiredGift) ykcVar.H;
+        View.OnClickListener onClickListener = ykcVar.E;
         int i = o5.c;
         o5Var.removeAllViews();
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("*");
-        spannableStringBuilder.setSpan(new cn(e45Var.c, j6c.m2.getFontMetricsInt()), 0, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.setSpan(new bn(h05Var.c, p0c.m2.getFontMetricsInt()), 0, spannableStringBuilder.length(), 33);
         spannableStringBuilder.append(' ');
-        spannableStringBuilder.append((CharSequence) on6.a0(null, null, 2131750236, e45Var.d.title, Integer.valueOf(tL_StarGiftAuctionAcquiredGift.gift_num), Integer.valueOf(tL_StarGiftAuctionAcquiredGift.round)));
-        spannableStringBuilder.setSpan(new wqc(cm.o()), 0, spannableStringBuilder.length(), 33);
+        spannableStringBuilder.append((CharSequence) wi6.a0(null, null, 2131750223, h05Var.d.title, Integer.valueOf(tL_StarGiftAuctionAcquiredGift.gift_num), Integer.valueOf(tL_StarGiftAuctionAcquiredGift.round)));
+        spannableStringBuilder.setSpan(new vkc(bm.o()), 0, spannableStringBuilder.length(), 33);
         SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-        spannableStringBuilder2.append((CharSequence) fhb.j1(false, "⭐️".concat(on6.E(tL_StarGiftAuctionAcquiredGift.bid_amount, ',')), 0.75f, null));
-        String a0 = on6.a0(null, null, 2131750235, Integer.valueOf(tL_StarGiftAuctionAcquiredGift.pos));
-        q1c q1cVar = new q1c(o5Var.getContext(), o5Var.a);
-        q1cVar.b(spannableStringBuilder).setFilled(true);
-        q1cVar.o(on6.M0(2131750238, null), o5Var.b, gl3.n(tL_StarGiftAuctionAcquiredGift.peer), new fi2(o5Var, onClickListener, (byte) 17));
-        q1cVar.h(tL_StarGiftAuctionAcquiredGift.date, on6.M0(2131750242, null));
-        q1cVar.f(on6.M0(2131750243, null), spannableStringBuilder2, a0, null, null);
-        o5Var.addView(q1cVar, zdf.c(-2.0f, -1));
+        spannableStringBuilder2.append((CharSequence) fbb.c1(false, "⭐️".concat(wi6.E(tL_StarGiftAuctionAcquiredGift.bid_amount, ',')), 0.75f, null));
+        String a0 = wi6.a0(null, null, 2131750222, Integer.valueOf(tL_StarGiftAuctionAcquiredGift.pos));
+        vvb vvbVar = new vvb(o5Var.getContext(), o5Var.a);
+        vvbVar.b(spannableStringBuilder).setFilled(true);
+        vvbVar.o(wi6.M0(2131750225, null), o5Var.b, qi3.n(tL_StarGiftAuctionAcquiredGift.peer), new ch2(o5Var, onClickListener, (byte) 17));
+        vvbVar.h(tL_StarGiftAuctionAcquiredGift.date, wi6.M0(2131750229, null));
+        vvbVar.f(wi6.M0(2131750230, null), spannableStringBuilder2, a0, null, null);
+        o5Var.addView(vvbVar, n6f.c(-2.0f, -1));
     }
 
-    @Override // yqc
+    @Override // xkc
     public final boolean f() {
         return false;
     }

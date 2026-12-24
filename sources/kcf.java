@@ -1,59 +1,47 @@
 // default package
 
-import java.util.AbstractCollection;
 import java.util.Iterator;
-import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class kcf {
-    public static boolean a(Iterable iterable, dz8 dz8Var) {
-        Iterator it = iterable.iterator();
-        nif.l(dz8Var, "predicate");
-        int i = 0;
-        while (true) {
-            if (!it.hasNext()) {
-                i = -1;
-                break;
+public final class kcf {
+    public static ccf a(Object obj, Object obj2) {
+        ccf ccfVar = (ccf) obj;
+        ccf ccfVar2 = (ccf) obj2;
+        if (!ccfVar2.isEmpty()) {
+            if (!ccfVar.a) {
+                if (ccfVar.isEmpty()) {
+                    ccfVar = new ccf();
+                } else {
+                    ccf ccfVar3 = new ccf(ccfVar);
+                    ccfVar3.a = true;
+                    ccfVar = ccfVar3;
+                }
             }
-            if (dz8Var.apply(it.next())) {
-                break;
-            }
-            i++;
-        }
-        return i != -1;
-    }
-
-    public static Object b(AbstractCollection abstractCollection, Object obj) {
-        Iterator it = abstractCollection.iterator();
-        return it.hasNext() ? it.next() : obj;
-    }
-
-    public static Object c(Iterable iterable) {
-        Object next;
-        if (!(iterable instanceof List)) {
-            Iterator it = iterable.iterator();
-            do {
-                next = it.next();
-            } while (it.hasNext());
-            return next;
-        }
-        List list = (List) iterable;
-        if (!list.isEmpty()) {
-            return fr1.n(1, list);
-        }
-        wd5.o();
-        return null;
-    }
-
-    public static void d(List list, dz8 dz8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (dz8Var.apply(list.get(size))) {
-                list.remove(size);
+            ccfVar.c();
+            if (!ccfVar2.isEmpty()) {
+                ccfVar.putAll(ccfVar2);
             }
         }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
+        return ccfVar;
+    }
+
+    public static void b(Object obj, Object obj2) {
+        ccf ccfVar = (ccf) obj;
+        if (obj2 != null) {
+            gic.e();
+            return;
+        }
+        if (ccfVar.isEmpty()) {
+            return;
+        }
+        Iterator it = ccfVar.entrySet().iterator();
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            entry.getKey();
+            entry.getValue();
+            throw new NoSuchMethodError();
         }
     }
 }

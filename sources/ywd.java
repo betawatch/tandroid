@@ -1,158 +1,113 @@
 // default package
 
-import j$.util.List;
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-import java.util.function.UnaryOperator;
+import java.io.StringReader;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserFactory;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class ywd extends qpd implements List, RandomAccess, j$.util.List {
-    public static final kwd n = new kwd(iyd.w, 0);
+public abstract class ywd {
+    public static final String[] a = {"Camera:MotionPhoto", "GCamera:MotionPhoto", "Camera:MicroVideo", "GCamera:MicroVideo"};
+    public static final String[] b = {"Camera:MotionPhotoPresentationTimestampUs", "GCamera:MotionPhotoPresentationTimestampUs", "Camera:MicroVideoPresentationTimestampUs", "GCamera:MicroVideoPresentationTimestampUs"};
+    public static final String[] c = {"Camera:MicroVideoOffset", "GCamera:MicroVideoOffset"};
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        Object next;
-        Object next2;
-        int i;
-        if (obj == this) {
-            return true;
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x005e, code lost:
+    
+        if (r6 == (-1)) goto L21;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static jj2 a(String str) {
+        XmlPullParser newPullParser = XmlPullParserFactory.newInstance().newPullParser();
+        newPullParser.setInput(new StringReader(str));
+        newPullParser.next();
+        if (!bif.c(newPullParser, "x:xmpmeta")) {
+            throw p88.a("Couldn't find xmp metadata", null);
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (0; i < size; i + 1) {
-                        Object obj2 = get(i);
-                        Object obj3 = list.get(i);
-                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
-                    }
-                    return true;
-                }
-                kwd listIterator = listIterator(0);
-                Iterator it = list.iterator();
+        jv5 jv5Var = lv5.b;
+        gk9 gk9Var = gk9.e;
+        long j = -9223372036854775807L;
+        loop0: while (true) {
+            newPullParser.next();
+            byte b2 = 4;
+            if (bif.c(newPullParser, "rdf:Description")) {
+                int i = 0;
+                int i2 = 0;
                 while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
+                    if (i2 >= 4) {
+                        break loop0;
+                    }
+                    String a2 = bif.a(newPullParser, a[i2]);
+                    if (a2 == null) {
+                        i2++;
+                    } else {
+                        if (Integer.parseInt(a2) != 1) {
                             break;
                         }
-                    } else if (!it.hasNext()) {
-                        return true;
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= 4) {
+                                break;
+                            }
+                            String a3 = bif.a(newPullParser, b[i3]);
+                            if (a3 != null) {
+                                j = Long.parseLong(a3);
+                            } else {
+                                i3++;
+                            }
+                        }
+                        j = -9223372036854775807L;
+                        while (true) {
+                            if (i >= 2) {
+                                jv5 jv5Var2 = lv5.b;
+                                gk9Var = gk9.e;
+                                break;
+                            }
+                            String a4 = bif.a(newPullParser, c[i]);
+                            if (a4 != null) {
+                                gk9Var = lv5.v(new dp7("image/jpeg", "Primary", 0L, 0L), new dp7("video/mp4", "MotionPhoto", Long.parseLong(a4), 0L));
+                                break;
+                            }
+                            i++;
+                        }
                     }
+                }
+            } else if (bif.c(newPullParser, "Container:Directory")) {
+                gk9Var = b(newPullParser, "Container", "Item");
+            } else if (bif.c(newPullParser, "GContainer:Directory")) {
+                gk9Var = b(newPullParser, "GContainer", "GContainerItem");
+            }
+            if (bif.b(newPullParser, "x:xmpmeta")) {
+                if (!gk9Var.isEmpty()) {
+                    return new jj2(j, gk9Var, b2);
                 }
             }
         }
-        return false;
+        return null;
     }
 
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
+    public static gk9 b(XmlPullParser xmlPullParser, String str, String str2) {
+        iv5 p = lv5.p();
+        String concat = str.concat(":Item");
+        String concat2 = str.concat(":Directory");
+        do {
+            xmlPullParser.next();
+            if (bif.c(xmlPullParser, concat)) {
+                String concat3 = str2.concat(":Mime");
+                String concat4 = str2.concat(":Semantic");
+                String concat5 = str2.concat(":Length");
+                String concat6 = str2.concat(":Padding");
+                String a2 = bif.a(xmlPullParser, concat3);
+                String a3 = bif.a(xmlPullParser, concat4);
+                String a4 = bif.a(xmlPullParser, concat5);
+                String a5 = bif.a(xmlPullParser, concat6);
+                if (a2 == null || a3 == null) {
+                    return gk9.e;
+                }
+                p.c(new dp7(a2, a3, a4 != null ? Long.parseLong(a4) : 0L, a5 != null ? Long.parseLong(a5) : 0L));
             }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // qpd
-    public int p(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
-        List.-CC.$default$replaceAll(this, unaryOperator);
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List, j$.util.List
-    public final /* synthetic */ void sort(Comparator comparator) {
-        List.-CC.$default$sort(this, comparator);
-    }
-
-    @Override // java.util.List
-    /* renamed from: y */
-    public ywd subList(int i, int i2) {
-        qwf.c(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? iyd.w : new qwd(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: z, reason: merged with bridge method [inline-methods] */
-    public final kwd listIterator(int i) {
-        qwf.b(i, size());
-        return isEmpty() ? n : new kwd(this, i);
+        } while (!bif.b(xmlPullParser, concat2));
+        return p.f();
     }
 }

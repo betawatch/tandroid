@@ -1,298 +1,61 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class px0 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ty0 b;
+public final class px0 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ by0 d;
 
-    public /* synthetic */ px0(ty0 ty0Var, byte b) {
-        this.a = b;
-        this.b = ty0Var;
+    public px0(by0 by0Var, boolean z, float f, float f2) {
+        this.d = by0Var;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        final ty0 ty0Var = this.b;
-        switch (b) {
-            case 0:
-                final byte b2 = 3;
-                cm.f3(new Runnable() { // from class: zx0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        tkd tkdVar;
-                        tkd tkdVar2;
-                        tkd tkdVar3;
-                        tkd tkdVar4;
-                        tkd tkdVar5;
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ty0 ty0Var2 = ty0Var;
-                        switch (b3) {
-                            case 0:
-                                if (tL_error2 == null && (tkdVar = ty0Var2.A0) != null) {
-                                    tkdVar.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (tkdVar2 = ty0Var2.A0) != null) {
-                                    tkdVar2.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (tkdVar3 = ty0Var2.A0) != null) {
-                                    tkdVar3.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (tkdVar4 = ty0Var2.A0) != null) {
-                                    tkdVar4.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (tkdVar5 = ty0Var2.A0) != null) {
-                                    tkdVar5.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 1:
-                cm.f3(new n40(ty0Var, tL_error, (byte) 23));
-                break;
-            case 2:
-                final byte b3 = 1;
-                cm.f3(new Runnable() { // from class: zx0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        tkd tkdVar;
-                        tkd tkdVar2;
-                        tkd tkdVar3;
-                        tkd tkdVar4;
-                        tkd tkdVar5;
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ty0 ty0Var2 = ty0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (tkdVar = ty0Var2.A0) != null) {
-                                    tkdVar.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (tkdVar2 = ty0Var2.A0) != null) {
-                                    tkdVar2.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (tkdVar3 = ty0Var2.A0) != null) {
-                                    tkdVar3.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (tkdVar4 = ty0Var2.A0) != null) {
-                                    tkdVar4.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (tkdVar5 = ty0Var2.A0) != null) {
-                                    tkdVar5.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 3:
-                final byte b4 = 4;
-                cm.f3(new Runnable() { // from class: zx0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        tkd tkdVar;
-                        tkd tkdVar2;
-                        tkd tkdVar3;
-                        tkd tkdVar4;
-                        tkd tkdVar5;
-                        byte b32 = b4;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ty0 ty0Var2 = ty0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (tkdVar = ty0Var2.A0) != null) {
-                                    tkdVar.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (tkdVar2 = ty0Var2.A0) != null) {
-                                    tkdVar2.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (tkdVar3 = ty0Var2.A0) != null) {
-                                    tkdVar3.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (tkdVar4 = ty0Var2.A0) != null) {
-                                    tkdVar4.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (tkdVar5 = ty0Var2.A0) != null) {
-                                    tkdVar5.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            case 4:
-                final byte b5 = 0;
-                cm.f3(new Runnable() { // from class: zx0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        tkd tkdVar;
-                        tkd tkdVar2;
-                        tkd tkdVar3;
-                        tkd tkdVar4;
-                        tkd tkdVar5;
-                        byte b32 = b5;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ty0 ty0Var2 = ty0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (tkdVar = ty0Var2.A0) != null) {
-                                    tkdVar.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (tkdVar2 = ty0Var2.A0) != null) {
-                                    tkdVar2.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (tkdVar3 = ty0Var2.A0) != null) {
-                                    tkdVar3.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (tkdVar4 = ty0Var2.A0) != null) {
-                                    tkdVar4.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (tkdVar5 = ty0Var2.A0) != null) {
-                                    tkdVar5.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
-            default:
-                final byte b6 = 2;
-                cm.f3(new Runnable() { // from class: zx0
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        tkd tkdVar;
-                        tkd tkdVar2;
-                        tkd tkdVar3;
-                        tkd tkdVar4;
-                        tkd tkdVar5;
-                        byte b32 = b6;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ty0 ty0Var2 = ty0Var;
-                        switch (b32) {
-                            case 0:
-                                if (tL_error2 == null && (tkdVar = ty0Var2.A0) != null) {
-                                    tkdVar.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 1:
-                                if (tL_error2 == null && (tkdVar2 = ty0Var2.A0) != null) {
-                                    tkdVar2.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 2:
-                                if (tL_error2 == null && (tkdVar3 = ty0Var2.A0) != null) {
-                                    tkdVar3.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            case 3:
-                                if (tL_error2 == null && (tkdVar4 = ty0Var2.A0) != null) {
-                                    tkdVar4.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tL_error2 == null && (tkdVar5 = ty0Var2.A0) != null) {
-                                    tkdVar5.a(tLObject2);
-                                    ty0Var2.s();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
-                break;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float f;
+        by0 by0Var = this.d;
+        tx0 tx0Var = by0Var.E;
+        yx0 yx0Var = by0Var.Y;
+        sx0 sx0Var = by0Var.x;
+        by0Var.j0 = false;
+        boolean z = this.a;
+        if (z) {
+            sx0Var.setForceOffsetY(-bm.M(24.0f));
+            sx0Var.setTopActionBarOffsetY(-bm.M(24.0f));
+            sx0Var.setSwipeOffsetY(0.0f);
+            f = by0Var.i0;
+        } else {
+            by0Var.I();
+            by0Var.L();
+            float M = bm.M(24.0f);
+            float f2 = this.b;
+            sx0Var.setForceOffsetY(f2 - M);
+            sx0Var.setTopActionBarOffsetY(f2 - bm.M(24.0f));
+            sx0Var.setSwipeOffsetY(0.0f);
+            f = 1.0f - by0Var.i0;
         }
+        by0Var.h0 = f;
+        yx0Var.setAlpha(1.0f - f);
+        yx0Var.setTranslationY((-a.getCurrentActionBarHeight()) * by0Var.h0);
+        by0Var.o0.setAlpha(by0Var.h0);
+        if (z) {
+            yx0Var.setVisibility(8);
+        }
+        sx0Var.setSwipeOffsetAnimationDisallowed(false);
+        sx0Var.setTranslationX(bm.V1(this.c, 0.0f, by0Var.i0));
+        by0Var.n0.setTranslationX(0.0f);
+        by0Var.f.invalidate();
+        tx0Var.setViewPortHeightOffset(0.0f);
+        tx0Var.l(true, true);
+        by0Var.H();
     }
 }

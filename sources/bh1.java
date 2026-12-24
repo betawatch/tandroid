@@ -1,108 +1,116 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.animation.AnimatorSet;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class bh1 extends FrameLayout {
-    public static final /* synthetic */ int f = 0;
-    public final mi6 a;
-    public final ah1 b;
-    public Integer c;
-    public ValueAnimator d;
-    public final /* synthetic */ ch1 e;
+public final class bh1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bh1(ch1 ch1Var, Activity activity) {
-        super(activity);
-        this.e = ch1Var;
-        ch1Var.J = this;
-        setPadding(cm.M(18.0f), cm.M(10.0f), cm.M(18.0f), cm.M(17.0f));
-        byte b = 0;
-        setClipChildren(false);
-        mi6 mi6Var = new mi6(activity, null);
-        this.a = mi6Var;
-        mi6Var.setTextSize(1, 15.0f);
-        int i = j6c.z6;
-        m7c.X(mi6Var, i, null);
-        mi6Var.setGravity(on6.a0 ? 5 : 3);
-        int i2 = j6c.D6;
-        m7c.G(mi6Var, i2, null);
-        int i3 = j6c.E6;
-        m7c.C(mi6Var, i3, null);
-        mi6Var.setPadding(cm.M(3.0f), 0, cm.M(3.0f), 0);
-        ah1 ah1Var = new ah1(b, activity, this);
-        ch1Var.K = ah1Var;
-        this.b = ah1Var;
-        ah1Var.setTextSize(1, 15.0f);
-        m7c.X(ah1Var, i, null);
-        ah1Var.setGravity(on6.a0 ? 5 : 3);
-        m7c.G(ah1Var, i2, null);
-        m7c.C(ah1Var, i3, null);
-        ah1Var.setPadding(cm.M(3.0f), 0, cm.M(3.0f), 0);
-        addView(mi6Var, zdf.e(-1, -2, 48));
-        addView(ah1Var, zdf.e(-1, -2, 48));
-        if (ch1Var.y == 0) {
-            mi6Var.setText(cm.V2(on6.M0(2131743182, null)));
-            return;
-        }
-        String M0 = on6.M0(2131752913, null);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
-        int indexOf = M0.indexOf(42);
-        int lastIndexOf = M0.lastIndexOf(42);
-        if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
-            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
-            spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-            spannableStringBuilder.setSpan(new drc("https://fragment.com", (a5c) null), indexOf, lastIndexOf - 1, 33);
-        }
-        mi6Var.setText(spannableStringBuilder);
+    public /* synthetic */ bh1(Object obj, View view, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = view;
+        this.c = obj2;
     }
 
-    public final void a() {
-        ah1 ah1Var = this.b;
-        if (ah1Var.getVisibility() == 0) {
-            ah1Var.measure(View.MeasureSpec.makeMeasureSpec((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30), -2137483649);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        byte b = this.a;
+        boolean z = false;
+        Object obj = this.c;
+        View view = this.b;
+        Object obj2 = this.d;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                view.getViewTreeObserver().removeOnPreDrawListener(this);
+                fh1 fh1Var = ((ch1) obj2).n;
+                int measuredHeight = fh1Var.w.getMeasuredHeight();
+                int top = view.getTop();
+                view.getBottom();
+                int i = top < 0 ? -top : 0;
+                int measuredHeight2 = view.getMeasuredHeight();
+                if (measuredHeight2 > measuredHeight) {
+                    measuredHeight2 = i + measuredHeight;
+                }
+                View view2 = ((cj9) obj).a;
+                if (!(view2 instanceof yd2)) {
+                    if (view2 instanceof im1) {
+                        aVar = ((e) fh1Var).actionBar;
+                        if (aVar != null && fh1Var.Y != null) {
+                            float y = view.getY();
+                            aVar2 = ((e) fh1Var).actionBar;
+                            ((im1) view).g0((y + aVar2.getMeasuredHeight()) - fh1Var.Y.getBackgroundTranslationY(), fh1Var.Y.getBackgroundSizeY());
+                            break;
+                        }
+                    }
+                } else {
+                    int i2 = measuredHeight2 - i;
+                    int heightWithKeyboard = (fh1Var.Y.getHeightWithKeyboard() - bm.M(48.0f)) - fh1Var.w.getTop();
+                    float y2 = view.getY();
+                    aVar3 = ((e) fh1Var).actionBar;
+                    ((yd2) view).S3(i, i2, heightWithKeyboard, 0.0f, (y2 + aVar3.getMeasuredHeight()) - fh1Var.Y.getBackgroundTranslationY(), fh1Var.Y.getMeasuredWidth(), fh1Var.Y.getBackgroundSizeY(), 0, 0, 0);
+                    break;
+                }
+                break;
+            default:
+                final u22 u22Var = (u22) obj2;
+                u22Var.d.getViewTreeObserver().removeOnPreDrawListener(this);
+                i22 i22Var = (i22) view;
+                if (u22Var.I1 == i22Var) {
+                    cs0 cs0Var = (cs0) obj;
+                    p52 p52Var = u22Var.i2;
+                    AnimatorSet animatorSet = u22Var.p2;
+                    if (animatorSet != null) {
+                        u22Var.p2 = null;
+                        animatorSet.cancel();
+                    }
+                    int currentItemTop = i22Var.getCurrentItemTop();
+                    if (currentItemTop == Integer.MAX_VALUE) {
+                        z = p52Var.f;
+                    } else if (nu9.f(13.0f, u22Var.q0(), currentItemTop) <= i22Var.getButtonsHideOffset()) {
+                        z = true;
+                    }
+                    final float f = p52Var.d;
+                    final float f2 = z ? 1.0f : 0.0f;
+                    l1b l1bVar = new l1b(new to4(0.0f));
+                    l1bVar.b(new sv3() { // from class: g12
+                        @Override // sv3
+                        public final void a(l1b l1bVar2, float f3, float f4) {
+                            float f5 = f3 / 500.0f;
+                            u22 u22Var2 = u22.this;
+                            a22 a22Var = u22Var2.j1;
+                            i22 i22Var2 = u22Var2.H1;
+                            Float valueOf = Float.valueOf(f5);
+                            a22Var.getClass();
+                            a22Var.a(i22Var2, valueOf);
+                            u22Var2.i2.b(bm.V1(f, f2, f5));
+                            u22Var2.q1(u22Var2.H1, 0);
+                            u22Var2.q1(u22Var2.I1, 0);
+                        }
+                    });
+                    l1bVar.a(new d31(u22Var, cs0Var, b2));
+                    m1b m1bVar = new m1b(500.0f);
+                    l1bVar.m = m1bVar;
+                    m1bVar.a(1.0f);
+                    l1bVar.m.b(1000.0f);
+                    l1bVar.h();
+                    u22Var.z2 = l1bVar;
+                    break;
+                }
+                break;
         }
-        ValueAnimator valueAnimator = this.d;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        Integer num = this.c;
-        final int measuredHeight = num == null ? getMeasuredHeight() : num.intValue();
-        int M = cm.M(27.0f);
-        mi6 mi6Var = this.a;
-        final int height = mi6Var.getHeight() + M + ((ah1Var.getVisibility() != 0 || TextUtils.isEmpty(ah1Var.getText())) ? 0 : cm.M(8.0f) + ah1Var.getMeasuredHeight());
-        final float translationY = mi6Var.getTranslationY();
-        final float M2 = (ah1Var.getVisibility() != 0 || TextUtils.isEmpty(ah1Var.getText())) ? 0.0f : cm.M(8.0f) + ah1Var.getMeasuredHeight();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.d = ofFloat;
-        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: zg1
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                bh1 bh1Var = bh1.this;
-                bh1Var.a.setTranslationY(cm.U1(translationY, M2, floatValue));
-                bh1Var.c = Integer.valueOf(cm.X1(floatValue, measuredHeight, height));
-                bh1Var.requestLayout();
-            }
-        });
-        this.d.setDuration(200L);
-        this.d.setInterpolator(i83.h);
-        this.d.start();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        Integer num = this.c;
-        if (num != null) {
-            i2 = View.MeasureSpec.makeMeasureSpec(num.intValue(), TLObject.FLAG_30);
-        }
-        super.onMeasure(i, i2);
+        return true;
     }
 }

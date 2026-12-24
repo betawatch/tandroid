@@ -1,18 +1,26 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sc3 implements gf6 {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ buc b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class sc3 extends MetricAffectingSpan {
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    @Override // gf6
+    public final void invoke(Object obj) {
+        switch (this.a) {
+            case 0:
+                buc bucVar = this.b;
+                ((pk) obj).s(bucVar);
+                int i = bucVar.a;
+                break;
+            default:
+                ((oq8) obj).b(this.b);
+                break;
+        }
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.baselineShift += (int) (textPaint.ascent() * 0.1d);
+    public /* synthetic */ sc3(buc bucVar) {
+        this.b = bucVar;
     }
 }

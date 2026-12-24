@@ -1,38 +1,36 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class g03 {
+    public static final g03 a;
+    public static final g03 b;
+    public static final g03 c;
+    public static final g03 d;
+    public static final g03 e;
+    public static final /* synthetic */ g03[] f;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class g03 extends o8 {
-    public final /* synthetic */ j03 p;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g03(j03 j03Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = j03Var;
+    static {
+        g03 g03Var = new g03("CPU_ACQUIRED", 0);
+        a = g03Var;
+        g03 g03Var2 = new g03("BLOCKING", 1);
+        b = g03Var2;
+        g03 g03Var3 = new g03("PARKING", 2);
+        c = g03Var3;
+        g03 g03Var4 = new g03("DORMANT", 3);
+        d = g03Var4;
+        g03 g03Var5 = new g03("TERMINATED", 4);
+        e = g03Var5;
+        f = new g03[]{g03Var, g03Var2, g03Var3, g03Var4, g03Var5};
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        n03 n03Var = this.p.a;
-        n03Var.k = null;
-        n03Var.K = false;
-        if (n03Var.R) {
-            n03Var.b();
-        }
-        View view = n03Var.h;
-        if (view != null) {
-            if (view instanceof pkb) {
-                ((pkb) view).setScaled(false);
-            } else if (view instanceof mkb) {
-                ((mkb) view).setScaled(false);
-            } else if (view instanceof r03) {
-                ((r03) view).setScaled(false);
-            }
-            n03Var.h = null;
-        }
+    public static g03 valueOf(String str) {
+        return (g03) Enum.valueOf(g03.class, str);
+    }
+
+    public static g03[] values() {
+        return (g03[]) f.clone();
     }
 }

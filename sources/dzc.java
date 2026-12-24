@@ -1,41 +1,44 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.Surface;
-import java.util.List;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface dzc {
-    void d();
+public final /* synthetic */ class dzc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ int c;
 
-    void e();
+    public /* synthetic */ dzc(VoIPService voIPService, int i, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = i;
+    }
 
-    boolean f(int i);
-
-    void flush();
-
-    int g(int i);
-
-    void h(List list);
-
-    void i(int i);
-
-    Surface j(int i);
-
-    void k(long j);
-
-    void l(int i, int i2, ew4 ew4Var, List list, long j);
-
-    void m(jsf jsfVar);
-
-    boolean n(int i, Bitmap bitmap, gx2 gx2Var);
-
-    boolean o();
-
-    void p(dyb dybVar);
-
-    void q(int i);
-
-    void release();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        VoIPService voIPService = this.b;
+        switch (b) {
+            case 0:
+                voIPService.lambda$startGroupCall$28(i);
+                break;
+            case 1:
+                voIPService.lambda$onSignalBarCountChanged$119(i);
+                break;
+            case 2:
+                voIPService.lambda$onConnectionStateChanged$116(i);
+                break;
+            case 3:
+                voIPService.lambda$startConferenceGroupCall$39(i);
+                break;
+            case 4:
+                voIPService.lambda$startScreenCapture$60(i);
+                break;
+            default:
+                voIPService.lambda$updateConnectionState$78(i);
+                break;
+        }
+    }
 }

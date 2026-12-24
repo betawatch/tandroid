@@ -1,6 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface g05 extends m05 {
+public final /* synthetic */ class g05 implements vpc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cqc b;
+
+    public /* synthetic */ g05(cqc cqcVar, byte b) {
+        this.a = b;
+        this.b = cqcVar;
+    }
+
+    @Override // vpc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        cqc cqcVar = this.b;
+        switch (b) {
+            case 0:
+                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
+                if (stargiftupgradeattributes == null) {
+                    cqcVar.a(null);
+                    break;
+                } else {
+                    cqcVar.a(stargiftupgradeattributes.attributes);
+                    break;
+                }
+            default:
+                TLRPC.messages_FoundStickerSets messages_foundstickersets = (TLRPC.messages_FoundStickerSets) obj;
+                if (!(messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets)) {
+                    cqcVar.a(new ArrayList());
+                    break;
+                } else {
+                    cqcVar.a(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
+                    break;
+                }
+        }
+    }
 }

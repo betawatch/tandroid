@@ -1,13 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class gd4 extends RuntimeException {
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public gd4(int i) {
-        super(i != 1 ? i != 2 ? i != 3 ? "Undefined timeout." : "Detaching surface timed out." : "Setting foreground mode timed out." : "Player release timed out.");
-        this.a = i;
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class gd4 {
+    public fd4 a;
+    public int b;
 }

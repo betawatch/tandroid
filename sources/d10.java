@@ -1,15 +1,28 @@
 // default package
 
-import android.media.AudioAttributes;
+import android.media.AudioDeviceCallback;
+import android.media.AudioDeviceInfo;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class d10 {
-    public static void a(AudioAttributes.Builder builder, boolean z) {
-        builder.setIsContentSpatialized(z);
+public final class d10 extends AudioDeviceCallback {
+    public final /* synthetic */ f10 a;
+
+    public d10(f10 f10Var) {
+        this.a = f10Var;
     }
 
-    public static void b(AudioAttributes.Builder builder, int i) {
-        builder.setSpatializationBehavior(i);
+    @Override // android.media.AudioDeviceCallback
+    public final void onAudioDevicesAdded(AudioDeviceInfo[] audioDeviceInfoArr) {
+        this.a.o();
+    }
+
+    @Override // android.media.AudioDeviceCallback
+    public final void onAudioDevicesRemoved(AudioDeviceInfo[] audioDeviceInfoArr) {
+        f10 f10Var = this.a;
+        if (spc.l(audioDeviceInfoArr, (AudioDeviceInfo) f10Var.s)) {
+            f10Var.s = null;
+        }
+        f10Var.o();
     }
 }

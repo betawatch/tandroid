@@ -1,24 +1,43 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class lf7 extends cn {
-    public final /* synthetic */ of7 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class lf7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pk7 b;
+    public final /* synthetic */ TL_update.TL_updatePeerBlocked c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lf7(of7 of7Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
-        super(document, fontMetricsInt);
-        this.a = of7Var;
+    public /* synthetic */ lf7(pk7 pk7Var, TL_update.TL_updatePeerBlocked tL_updatePeerBlocked, byte b) {
+        this.a = b;
+        this.b = pk7Var;
+        this.c = tL_updatePeerBlocked;
     }
 
-    @Override // cn, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = i5 + i3;
-        int i7 = this.measuredSize;
-        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        TL_update.TL_updatePeerBlocked tL_updatePeerBlocked = this.c;
+        pk7 pk7Var = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new lf7(pk7Var, tL_updatePeerBlocked, b2));
+                break;
+            default:
+                long F1 = fc7.F1(tL_updatePeerBlocked.peer_id);
+                boolean z = tL_updatePeerBlocked.blocked;
+                LongSparseIntArray longSparseIntArray = pk7Var.z0;
+                if (!z) {
+                    longSparseIntArray.delete(F1);
+                } else if (longSparseIntArray.indexOfKey(F1) < 0) {
+                    longSparseIntArray.put(F1, 1);
+                }
+                pk7Var.getNotificationCenter().k(46, new Object[0]);
+                pk7Var.Q1().m0(F1, tL_updatePeerBlocked.blocked_my_stories_from, false);
+                break;
+        }
     }
 }

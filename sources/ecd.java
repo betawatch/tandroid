@@ -1,55 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import j$.util.Objects;
+import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class ecd extends ko {
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ hcd w;
+public final class ecd implements WebMessagePayloadBoundaryInterface {
+    public final byte[] a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ecd(hcd hcdVar, Context context, byte b) {
-        super(context, false, true, true, true, true);
-        this.s = b;
-        this.w = hcdVar;
+    public ecd(byte[] bArr) {
+        this.a = bArr;
     }
 
-    public final /* synthetic */ void e(Canvas canvas) {
-        super.onDraw(canvas);
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final byte[] getAsArrayBuffer() {
+        return this.a;
     }
 
-    public final /* synthetic */ void f(Canvas canvas) {
-        super.onDraw(canvas);
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final String getAsString() {
+        throw new IllegalStateException("Expected 0, but type is 1");
     }
 
-    @Override // ko, android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.s;
-        byte b2 = 23;
-        hcd hcdVar = this.w;
-        switch (b) {
-            case 0:
-                float c = getDrawable().c();
-                float a = hcdVar.a();
-                float min = (((c > 0.0f ? Math.min(1.0f, hcdVar.c0 / c) : 1.0f) - a) * hcdVar.b0) + a;
-                hcdVar.b = min;
-                int save = canvas.save();
-                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
-                float e = (1.0f - hcdVar.b0) * hcdVar.k0.e(false, hcdVar.i0);
-                jo drawable = getDrawable();
-                Objects.requireNonNull(drawable);
-                hcdVar.c(e, new t6c(drawable, b2), new mad(this, canvas, (byte) 4));
-                canvas.restoreToCount(save);
-                break;
-            default:
-                float e2 = (1.0f - hcdVar.b0) * hcdVar.k0.e(false, hcdVar.i0);
-                jo drawable2 = getDrawable();
-                Objects.requireNonNull(drawable2);
-                hcdVar.c(e2, new t6c(drawable2, b2), new mad(this, canvas, (byte) 5));
-                break;
-        }
+    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
+    public final String[] getSupportedFeatures() {
+        return new String[0];
+    }
+
+    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
+    public final int getType() {
+        return 1;
     }
 }

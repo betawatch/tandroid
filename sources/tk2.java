@@ -1,20 +1,29 @@
 // default package
 
-import android.content.ComponentName;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class tk2 implements Comparable {
-    public final n1b a;
-    public final ComponentName b;
+public final class tk2 {
+    public static final tk2 a;
+    public static final /* synthetic */ tk2[] b;
 
-    public tk2(n1b n1bVar, ComponentName componentName) {
-        this.a = n1bVar;
-        this.b = componentName;
+    /* JADX INFO: Fake field, exist only in values array */
+    tk2 EF0;
+
+    static {
+        tk2 tk2Var = new tk2("NONE", 0);
+        tk2 tk2Var2 = new tk2("ALL_JSON_OBJECTS", 1);
+        tk2 tk2Var3 = new tk2("POLYMORPHIC", 2);
+        a = tk2Var3;
+        b = new tk2[]{tk2Var, tk2Var2, tk2Var3};
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return this.a.m - ((tk2) obj).a.m;
+    public static tk2 valueOf(String str) {
+        return (tk2) Enum.valueOf(tk2.class, str);
+    }
+
+    public static tk2[] values() {
+        return (tk2[]) b.clone();
     }
 }

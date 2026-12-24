@@ -1,54 +1,42 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class or0 implements rvc {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class or0 extends nr0 {
+    public final TL_keyboard.KeyboardInlineButton a;
 
-    public /* synthetic */ or0(byte b) {
-        this.a = b;
+    public or0(TL_keyboard.KeyboardInlineButton keyboardInlineButton) {
+        this.a = keyboardInlineButton;
     }
 
-    @Override // rvc
-    public final void a(Object obj, Object obj2) {
-        switch (this.a) {
-            case 0:
-                break;
-            case 1:
-                ArrayList arrayList = (ArrayList) obj;
-                ArrayList n = boc.n();
-                int size = n.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj3 = n.get(i);
-                    i++;
-                    int i2 = et0.b;
-                    zqc M = zqc.M(et0.class);
-                    M.H = (tnc) obj3;
-                    arrayList.add(M);
-                }
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            default:
-                Boolean bool = (Boolean) obj;
-                HashSet<Long> hashSet = (HashSet) obj2;
-                VoIPService sharedInstance = VoIPService.getSharedInstance();
-                if (sharedInstance != null) {
-                    sharedInstance.convertToConferenceCall(bool.booleanValue(), hashSet);
-                    break;
-                }
-                break;
+    @Override // nr0
+    public final int a() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle == null) {
+            return 1;
         }
+        if (keyboardButtonStyle.bg_success) {
+            return 3;
+        }
+        if (keyboardButtonStyle.bg_danger) {
+            return 4;
+        }
+        return keyboardButtonStyle.bg_primary ? 2 : 1;
     }
 
-    public /* synthetic */ or0(Object obj, byte b) {
-        this.a = b;
+    @Override // nr0
+    public final long b() {
+        TL_keyboard.KeyboardButtonStyle keyboardButtonStyle = this.a.style;
+        if (keyboardButtonStyle != null) {
+            return keyboardButtonStyle.icon;
+        }
+        return 0L;
+    }
+
+    @Override // nr0
+    public final String d() {
+        return this.a.text;
     }
 }

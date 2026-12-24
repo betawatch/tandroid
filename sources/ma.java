@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ma extends x4f {
+public final class ma extends hxe {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ma extends x4f {
         this.c = arrayList2;
     }
 
-    @Override // x4f
+    @Override // hxe
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ma extends x4f {
         }
     }
 
-    @Override // x4f
+    @Override // hxe
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ma extends x4f {
                 }
                 return false;
             default:
-                cjc cjcVar = (cjc) this.b.get(i);
-                cjc cjcVar2 = (cjc) this.c.get(i2);
-                return cjcVar.a == cjcVar2.a && Objects.equals(cjcVar.b, cjcVar2.b);
+                idc idcVar = (idc) this.b.get(i);
+                idc idcVar2 = (idc) this.c.get(i2);
+                return idcVar.a == idcVar2.a && Objects.equals(idcVar.b, idcVar2.b);
         }
     }
 
-    @Override // x4f
+    @Override // hxe
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // x4f
+    @Override // hxe
     public final int d() {
         switch (this.a) {
         }

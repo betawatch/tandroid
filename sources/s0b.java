@@ -1,13 +1,23 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class s0b {
-    public static final boolean a(Context context, String str) {
-        context.getClass();
-        str.getClass();
-        return context.deleteSharedPreferences(str);
+public abstract class s0b implements nn7 {
+    @Override // nn7
+    public final is4 a() {
+        return null;
+    }
+
+    @Override // nn7
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    }
+
+    @Override // nn7
+    public final void b(v07 v07Var) {
     }
 }

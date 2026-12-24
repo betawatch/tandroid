@@ -1,95 +1,27 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface wt8 {
-    boolean A();
+public final /* synthetic */ class wt8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zt8 b;
 
-    void C(Rect rect);
+    public /* synthetic */ wt8(zt8 zt8Var, byte b) {
+        this.a = b;
+        this.b = zt8Var;
+    }
 
-    View E(LaunchActivity launchActivity);
-
-    void G(View view);
-
-    boolean I();
-
-    void J(View view);
-
-    View L();
-
-    boolean M();
-
-    void P(au8 au8Var);
-
-    int Q();
-
-    void T();
-
-    int V();
-
-    void W(float f);
-
-    boolean X();
-
-    boolean Y();
-
-    rv8 Z();
-
-    void a();
-
-    boolean a0();
-
-    void c(long j);
-
-    void e0();
-
-    void f0(View view);
-
-    boolean g();
-
-    long getDuration();
-
-    void h0();
-
-    void i();
-
-    int i0();
-
-    long k();
-
-    void l(View view);
-
-    a5a o0();
-
-    int p();
-
-    float p0();
-
-    void q(SurfaceTexture surfaceTexture, Bitmap bitmap);
-
-    void q0(int i, ArrayList arrayList);
-
-    boolean s();
-
-    boolean t();
-
-    void t0(Canvas canvas, int i, int i2);
-
-    boolean u0();
-
-    boolean x0();
-
-    boolean y(boolean z, float f, vfa vfaVar);
-
-    boolean y0();
-
-    void z0(int i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        zt8 zt8Var = this.b;
+        switch (b) {
+            case 0:
+                zt8Var.a(true);
+                break;
+            default:
+                zt8Var.d();
+                break;
+        }
+    }
 }

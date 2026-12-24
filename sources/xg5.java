@@ -1,207 +1,39 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class xg5 extends in9 {
+public final /* synthetic */ class xg5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ GroupCallMessagesController b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ GroupCallMessage d;
 
-    public /* synthetic */ xg5(Object obj, byte b) {
+    public /* synthetic */ xg5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = groupCallMessagesController;
+        this.c = j;
+        this.d = groupCallMessage;
     }
 
-    @Override // in9
-    public final void a() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        GroupCallMessage groupCallMessage = this.d;
+        long j = this.c;
+        GroupCallMessagesController groupCallMessagesController = this.b;
         switch (b) {
             case 0:
-                ((zg5) obj).h();
+                groupCallMessagesController.lambda$processUpdate$0(j, groupCallMessage);
                 break;
             case 1:
-                ((w98) obj).f();
-                break;
-            case 2:
-                bn9 bn9Var = (bn9) obj;
-                bn9Var.Q0(true);
-                if (bn9Var.u2) {
-                    bn9Var.u1 = -1;
-                    if (bn9Var.X1 == null) {
-                        bn9Var.I1.setEmpty();
-                    }
-                }
-                bn9Var.invalidate();
+                groupCallMessagesController.lambda$processUpdate$1(j, groupCallMessage);
                 break;
             default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                recyclerView.y0.f = true;
-                boolean z = g31.a;
-                recyclerView.d.h("notifyDataSetChanged()");
-                recyclerView.s0(true);
-                if (!recyclerView.d.g()) {
-                    recyclerView.requestLayout();
-                    break;
-                }
+                groupCallMessagesController.lambda$processUpdate$2(j, groupCallMessage);
                 break;
         }
-    }
-
-    @Override // in9
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                ((w98) this.b).m(i + 1, i2);
-                break;
-        }
-    }
-
-    @Override // in9
-    public final void c(int i, int i2, Object obj) {
-        switch (this.a) {
-            case 3:
-                RecyclerView recyclerView = (RecyclerView) this.b;
-                recyclerView.n(null);
-                la laVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) laVar.d;
-                if (i2 >= 1) {
-                    boolean z = g31.a;
-                    StringBuilder p = xv2.p("onItemRangeChanged(", i, ", ", i2, ", ");
-                    p.append(obj);
-                    p.append(")");
-                    laVar.h(p.toString());
-                    arrayList.add(laVar.i(obj, 4, i, i2));
-                    laVar.b |= 4;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.c(i, i2, obj);
-                break;
-        }
-    }
-
-    @Override // in9
-    public final void d(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((zg5) obj).h();
-                break;
-            case 1:
-                ((w98) obj).p(i + 1, i2);
-                break;
-            case 2:
-                bn9 bn9Var = (bn9) obj;
-                bn9Var.Q0(true);
-                View view = bn9Var.t1;
-                if (view != null && view.getAlpha() == 0.0f) {
-                    bn9Var.u1 = -1;
-                    bn9Var.m1();
-                    break;
-                }
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                la laVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) laVar.d;
-                if (i2 >= 1) {
-                    boolean z = g31.a;
-                    laVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
-                    arrayList.add(laVar.i(null, 1, i, i2));
-                    laVar.b = laVar.b | 1;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // in9
-    public final void e(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((zg5) obj).h();
-                break;
-            case 1:
-                ((w98) obj).m(i + 1, i2 + 2);
-                break;
-            case 3:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                la laVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) laVar.d;
-                if (i != i2) {
-                    boolean z = g31.a;
-                    laVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
-                    arrayList.add(laVar.i(null, 8, i, i2));
-                    laVar.b = laVar.b | 8;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // in9
-    public final void f(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((zg5) obj).h();
-                break;
-            case 1:
-                ((w98) obj).q(i + 1, i2);
-                break;
-            case 2:
-                ((bn9) obj).Q0(true);
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.n(null);
-                la laVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) laVar.d;
-                if (i2 >= 1) {
-                    boolean z = g31.a;
-                    laVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
-                    arrayList.add(laVar.i(null, 2, i, i2));
-                    laVar.b = laVar.b | 2;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    public final void g() {
-        int[] iArr = RecyclerView.U0;
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        if (!recyclerView.L || !recyclerView.K) {
-            recyclerView.requestLayout();
-            return;
-        }
-        fn9 fn9Var = recyclerView.n;
-        WeakHashMap weakHashMap = c2d.a;
-        recyclerView.postOnAnimation(fn9Var);
     }
 }

@@ -1,208 +1,118 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
-import android.widget.ScrollView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class z0 extends FrameLayout {
+public final class z0 extends FrameLayout implements h0c {
     public final int a;
-    public final f6c b;
-    public final w0 c;
-    public final FrameLayout d;
-    public int e;
+    public final k0c b;
+    public int c;
+    public boolean d;
+    public TL_aicompose.AiComposeTone e;
     public boolean f;
-    public int h;
-    public final hn n;
-    public int r;
-    public final hn s;
-    public q w;
+    public final mf0 h;
+    public final TextView n;
+    public float r;
 
-    public z0(Context context, int i, int i2, boolean z, f6c f6cVar) {
+    public z0(int i, k0c k0cVar, Context context) {
         super(context);
-        this.r = -1;
+        this.d = true;
         this.a = i;
-        this.b = f6cVar;
-        w0 w0Var = new w0(this, context, f6cVar);
-        this.c = w0Var;
-        w0Var.setOrientation(i2);
-        i83 i83Var = i83.h;
-        this.n = new hn(w0Var, 0L, 320L, i83Var);
-        this.s = new hn(w0Var, 0L, 320L, i83Var);
-        if (!z) {
-            this.d = null;
-            addView(w0Var, zdf.e(-1, -1, v18.D1));
-            return;
-        }
-        if (i2 == 0) {
-            HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
-            this.d = horizontalScrollView;
-            horizontalScrollView.setFillViewport(true);
-        } else {
-            ScrollView scrollView = new ScrollView(context);
-            this.d = scrollView;
-            scrollView.setFillViewport(true);
-        }
-        this.d.addView(w0Var);
-        addView(this.d, zdf.e(-1, -1, v18.D1));
+        this.b = k0cVar;
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setClipToPadding(false);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, n6f.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
+        mf0 mf0Var = new mf0(context);
+        this.h = mf0Var;
+        xw7.i(mf0Var);
+        linearLayout.addView(mf0Var, n6f.t(24, 24, 49, 0, 4, 0, 0));
+        TextView textView = new TextView(context);
+        this.n = textView;
+        textView.setTypeface(bm.o());
+        textView.setTextSize(1, 12.0f);
+        textView.setGravity(17);
+        textView.setSingleLine();
+        linearLayout.addView(textView, n6f.t(-2, -2, 49, 0, 2, 0, 0));
+        bdf.b(this, 0.05f, 1.5f);
+        b(true, 0.0f);
     }
 
-    public final void a(int i, String str, yvc yvcVar) {
-        w0 w0Var = this.c;
-        int childCount = w0Var.getChildCount();
-        y0 y0Var = new y0(this.a, this.b, getContext());
-        y0Var.c = this.e;
-        y0Var.updateColors();
-        y0Var.f = false;
-        y0Var.h.setImageResource(i);
-        y0Var.n.setText(str);
-        y0Var.setOnClickListener(new v0(yvcVar, childCount, (byte) 0));
-        w0Var.addView(y0Var, zdf.p(w0Var.getOrientation() == 0 ? 0 : -1, w0Var.getOrientation() != 1 ? (byte) -1 : (byte) 0, 1.0f, v18.D1));
-    }
-
-    public final void b(TL_aicompose.AiComposeTone aiComposeTone, yvc yvcVar) {
-        y0 y0Var = new y0(this.a, this.b, getContext());
-        y0Var.e = aiComposeTone;
-        y0Var.c = this.e;
-        y0Var.updateColors();
-        TextView textView = y0Var.n;
-        xf0 xf0Var = y0Var.h;
-        if (aiComposeTone == null) {
-            y0Var.d = false;
-            y0Var.updateColors();
-            String M0 = on6.M0(2131754972, null);
-            y0Var.f = false;
-            xf0Var.setImageResource(R.drawable.tone_create);
-            textView.setText(M0);
-        } else if (aiComposeTone instanceof t0) {
-            y0Var.d = false;
-            y0Var.updateColors();
-            String M02 = on6.M0(2131754970, null);
-            y0Var.f = false;
-            xf0Var.setImageResource(R.drawable.iv_prompt);
-            textView.setText(M02);
-        } else {
-            y0Var.a(null, aiComposeTone.title, Long.valueOf(aiComposeTone.emoji_id));
-        }
-        y0Var.setOnClickListener(new s(yvcVar, aiComposeTone, (byte) 2));
-        y0Var.setOnLongClickListener(new u0(this, y0Var, r2));
-        w0 w0Var = this.c;
-        w0Var.addView(y0Var, zdf.p(w0Var.getOrientation() == 0 ? 0 : -1, w0Var.getOrientation() != 1 ? (byte) -1 : (byte) 0, 1.0f, v18.D1));
-    }
-
-    public final void c(int i, boolean z) {
-        int i2 = this.h;
-        if (i2 == i) {
-            return;
-        }
-        this.h = i;
-        hn hnVar = this.n;
-        hn hnVar2 = this.s;
-        if (i >= 0) {
-            if (i2 < 0 && hnVar2.c < 0.01f) {
-                hnVar.e(true, i);
-            }
-            this.r = i;
-        }
-        if (!z) {
-            int i3 = this.h;
-            if (i3 < 0) {
-                i3 = this.r;
-            }
-            hnVar.e(true, i3);
-            hnVar2.e(true, this.h >= 0 ? 1.0f : 0.0f);
-        }
-        w0 w0Var = this.c;
-        if (i >= 0 && i < w0Var.getChildCount()) {
-            View childAt = w0Var.getChildAt(i);
-            if (childAt instanceof y0) {
-                xf0 xf0Var = ((y0) childAt).h;
-                if (xf0Var.getAnimatedEmojiDrawable() != null) {
-                    im imVar = xf0Var.getAnimatedEmojiDrawable().k;
-                    if (imVar != null) {
-                        imVar.v0(false);
-                    }
+    public final void a(String str, CharSequence charSequence, Long l) {
+        int i;
+        this.f = true;
+        mf0 mf0Var = this.h;
+        mf0Var.setColorFilter(null);
+        mf0Var.setImageDrawable(sy3.g(str));
+        this.n.setText(charSequence);
+        int i2 = this.a;
+        byte b = 0;
+        if (ConnectionsManager.getInstance(i2).isTestBackend()) {
+            i = 0;
+            while (i < 4) {
+                if (znc.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
+                    break;
                 } else {
-                    xf0Var.getImageReceiver().v0(false);
+                    i++;
                 }
             }
         }
-        w0Var.invalidate();
-    }
-
-    public final void d(TL_aicompose.AiComposeTone aiComposeTone, boolean z) {
-        TL_aicompose.AiComposeTone aiComposeTone2;
-        int i = 0;
-        while (true) {
-            w0 w0Var = this.c;
-            if (i >= w0Var.getChildCount()) {
+        i = i2;
+        if (l != null) {
+            mf0Var.setAnimatedEmojiDrawable(new qm(9, i2, l.longValue()));
+        } else {
+            if (TextUtils.isEmpty(str)) {
                 return;
             }
-            View childAt = w0Var.getChildAt(i);
-            if ((childAt instanceof y0) && (aiComposeTone2 = ((y0) childAt).e) != null && aiComposeTone2 == aiComposeTone) {
-                c(i, z);
-                return;
-            }
-            i++;
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
+            uz6.e0(i).n0(tL_inputStickerSetShortName, null, false, false, new y0(this, str, b));
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            Paint T0 = j6c.T0(this.b);
-            if (T0 == null) {
-                T0 = j6c.h0;
-            }
-            canvas.drawRect(cm.M(10.0f), getHeight() - 1, getWidth() - cm.M(10.0f), getHeight(), T0);
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.A6));
+        hashSet.add(Integer.valueOf(p0c.xi));
+        hashSet.add(Integer.valueOf(p0c.c6));
+    }
+
+    public final void b(boolean z, float f) {
+        if (z || Math.abs(f - this.r) >= 0.01f) {
+            this.r = f;
+            int i = p0c.A6;
+            k0c k0cVar = this.b;
+            int u0 = p0c.u0(i, k0cVar);
+            int i2 = p0c.xi;
+            int f2 = fp2.f(f, u0, p0c.u0(i2, k0cVar));
+            int f3 = fp2.f(f, p0c.u0(i, k0cVar), p0c.u0(i2, k0cVar));
+            PorterDuffColorFilter porterDuffColorFilter = !this.f ? new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN) : null;
+            mf0 mf0Var = this.h;
+            mf0Var.setColorFilter(porterDuffColorFilter);
+            mf0Var.setEmojiColorFilter(new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN));
+            mf0Var.invalidate();
+            this.n.setTextColor(f3);
         }
     }
 
-    public int getSelectedTab() {
-        return this.h;
-    }
-
-    public TL_aicompose.AiComposeTone getSelectedTone() {
-        int i = this.h;
-        if (i < 0) {
-            return null;
-        }
-        w0 w0Var = this.c;
-        if (i >= w0Var.getChildCount()) {
-            return null;
-        }
-        View childAt = w0Var.getChildAt(this.h);
-        if (childAt instanceof y0) {
-            return ((y0) childAt).e;
-        }
-        return null;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setDivider(boolean z) {
-        this.f = z;
-    }
-
-    @Override // android.view.View
-    public final void setPadding(int i, int i2, int i3, int i4) {
-        this.c.setPadding(i, i2, i3, i4);
-    }
-
-    public void setRoundRadius(int i) {
-        this.e = i;
+    @Override // h0c
+    public final void updateColors() {
+        b(true, this.r);
+        boolean z = this.d;
+        k0c k0cVar = this.b;
+        int p1 = z ? p0c.p1(0.1f, p0c.u0(p0c.xi, k0cVar)) : p0c.u0(p0c.c6, k0cVar);
+        int i = this.c;
+        setBackground(p0c.W(p1, i, i));
     }
 }

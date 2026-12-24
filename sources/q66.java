@@ -1,25 +1,91 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class q66 extends d16 {
-    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
+public final class q66 extends c4 {
+    public static final Parcelable.Creator<q66> CREATOR = new zyf((byte) 2);
+    public final long a;
+    public final int b;
+    public final boolean c;
+    public final String d;
+    public final g6e e;
 
-    @Override // d16
-    public final bv6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        r66 r66Var = new r66();
-        r66Var.g = xv2.n(2, 2, a);
-        return r66Var;
+    public q66(long j, int i, boolean z, String str, g6e g6eVar) {
+        this.a = j;
+        this.b = i;
+        this.c = z;
+        this.d = str;
+        this.e = g6eVar;
     }
 
-    @Override // d16
-    public final char c() {
-        return '$';
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof q66)) {
+            return false;
+        }
+        q66 q66Var = (q66) obj;
+        return this.a == q66Var.a && this.b == q66Var.b && this.c == q66Var.c && o9f.a(this.d, q66Var.d) && o9f.a(this.e, q66Var.e);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Integer.valueOf(this.b), Boolean.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder r = ho4.r("LastLocationRequest[");
+        long j = this.a;
+        if (j != Long.MAX_VALUE) {
+            r.append("maxAge=");
+            v8e.a(j, r);
+        }
+        int i = this.b;
+        if (i != 0) {
+            r.append(", ");
+            if (i == 0) {
+                str = "GRANULARITY_PERMISSION_LEVEL";
+            } else if (i == 1) {
+                str = "GRANULARITY_COARSE";
+            } else {
+                if (i != 2) {
+                    ze8.h();
+                    return null;
+                }
+                str = "GRANULARITY_FINE";
+            }
+            r.append(str);
+        }
+        if (this.c) {
+            r.append(", bypass");
+        }
+        String str2 = this.d;
+        if (str2 != null) {
+            r.append(", moduleId=");
+            r.append(str2);
+        }
+        g6e g6eVar = this.e;
+        if (g6eVar != null) {
+            r.append(", impersonation=");
+            r.append(g6eVar);
+        }
+        r.append(']');
+        return r.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        ucf.l(parcel, 4, this.d);
+        ucf.k(parcel, 5, this.e, i);
+        ucf.s(parcel, r);
     }
 }

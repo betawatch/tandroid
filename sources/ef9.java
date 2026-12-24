@@ -1,50 +1,145 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ef9 implements r18 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final int c;
-    public final cd5 d;
-    public boolean e;
-    public boolean f;
-    public boolean h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ef9 extends mf0 {
+    public final /* synthetic */ byte H;
+    public final /* synthetic */ ff9 I;
 
-    public ef9(int i, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, int i2, cd5 cd5Var) {
-        this.a = i;
-        this.b = document;
-        this.c = i2;
-        this.d = cd5Var;
-        v18.f(i).a(this, v18.a2);
-        kj4.H(i);
-        if (!kj4.L(document, null, true, true).exists()) {
-            kj4.H(i).Z(document, tL_starGiftUnique, 3, 1);
-        }
-        a();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ef9(ff9 ff9Var, Context context, byte b) {
+        super(context);
+        this.H = b;
+        this.I = ff9Var;
     }
 
-    public final void a() {
-        if (this.e || this.f) {
-            return;
-        }
-        kj4.H(this.a);
-        if (kj4.L(this.b, null, true, true).exists()) {
-            this.f = true;
-            v18.f(this.a).n(this, v18.a2);
-            kj4.H(this.a);
-            Utilities.e.b(new k39(this, kj4.L(this.b, null, true, true), (byte) 24));
+    @Override // mf0
+    public final ImageReceiver d() {
+        switch (this.H) {
+            case 0:
+                return new df9(this, (byte) 0);
+            case 1:
+                return new df9(this, (byte) 1);
+            default:
+                return super.d();
         }
     }
 
-    @Override // r18
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == v18.a2) {
-            a();
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.H) {
+            case 0:
+                ff9 ff9Var = this.I;
+                ef9 ef9Var = ff9Var.b;
+                super.dispatchDraw(canvas);
+                if (this.a.x() != null && !ff9Var.F) {
+                    this.a.x().start();
+                }
+                if (ff9Var.s && !ff9Var.w && this.a.x() != null && this.a.x().w() && ef9Var.a.x() != null && ef9Var.a.x().q()) {
+                    ff9Var.w = true;
+                    ef9Var.a.x().J(0, false, true);
+                    ef9Var.setVisibility(0);
+                    Runnable runnable = ff9Var.Q.Q0;
+                    if (runnable != null) {
+                        runnable.run();
+                    }
+                    bm.g3(new j69(this, (byte) 8));
+                }
+                invalidate();
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.H;
+        ff9 ff9Var = this.I;
+        switch (b) {
+            case 0:
+                hf9 hf9Var = ff9Var.Q;
+                if (!op5.c(this, hf9Var)) {
+                    super.invalidate();
+                    hf9Var.invalidate();
+                    break;
+                }
+                break;
+            case 1:
+                if (!op5.c(this)) {
+                    super.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                ff9Var.Q.invalidate();
+                break;
+        }
+    }
+
+    @Override // mf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.H) {
+            case 1:
+                this.I.a();
+                super.onDraw(canvas);
+                break;
+            case 2:
+                qm qmVar = this.e;
+                ImageReceiver imageReceiver = qmVar != null ? qmVar.k : this.a;
+                if (imageReceiver != null && imageReceiver.x() != null) {
+                    imageReceiver.x().start();
+                }
+                super.onDraw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        switch (this.H) {
+            case 0:
+                if (!op5.c(this)) {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+                break;
+            case 1:
+                if (!op5.c(this)) {
+                    super.invalidate(i, i2, i3, i4);
+                    break;
+                }
+                break;
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(Rect rect) {
+        switch (this.H) {
+            case 0:
+                hf9 hf9Var = this.I.Q;
+                if (!op5.c(this, hf9Var)) {
+                    super.invalidate(rect);
+                    hf9Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate(rect);
+                break;
         }
     }
 }

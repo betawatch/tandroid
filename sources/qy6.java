@@ -1,39 +1,31 @@
 // default package
 
-import android.app.Activity;
-import android.content.SharedPreferences;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qy6 implements Runnable {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qy6 implements cqc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uy6 b;
+    public final /* synthetic */ uz6 b;
+    public final /* synthetic */ TLRPC.StickerSet c;
 
-    public /* synthetic */ qy6(uy6 uy6Var, byte b) {
+    public /* synthetic */ qy6(uz6 uz6Var, TLRPC.StickerSet stickerSet, byte b) {
         this.a = b;
-        this.b = uy6Var;
+        this.b = uz6Var;
+        this.c = stickerSet;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // cqc
+    public final void a(Object obj) {
         byte b = this.a;
-        uy6 uy6Var = this.b;
+        TLRPC.StickerSet stickerSet = this.c;
+        uz6 uz6Var = this.b;
         switch (b) {
             case 0:
-                uy6Var.i0();
+                uz6Var.i1(stickerSet.id, false);
                 break;
             default:
-                Activity parentActivity = uy6Var.getParentActivity();
-                Activity parentActivity2 = uy6Var.getParentActivity();
-                ju3 ju3Var = gua.m;
-                boolean z = parentActivity2.getSharedPreferences("shapedetector_conf", 0).getBoolean("learning", false);
-                SharedPreferences.Editor edit = parentActivity.getSharedPreferences("shapedetector_conf", 0).edit();
-                if (z) {
-                    edit.clear();
-                } else {
-                    edit.putBoolean("learning", true);
-                }
-                edit.apply();
+                uz6Var.j1(stickerSet.id, false);
                 break;
         }
     }

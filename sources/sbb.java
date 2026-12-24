@@ -1,43 +1,34 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.LinearGradient;
+import android.graphics.Shader;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class sbb {
-    public final kk a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final jk c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class sbb extends AnimatorListenerAdapter {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ tbb e;
 
-    public sbb(kk kkVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = kkVar;
-        this.b = tL_payments_paymentFormStarGift;
-        afb[][] afbVarArr = afb.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        kk kkVar2 = kk.a;
-        if (kkVar == kkVar2) {
-            this.c = jk.h(j, kkVar2);
-            return;
-        }
-        kk kkVar3 = kk.b;
-        if (kkVar == kkVar3) {
-            this.c = jk.j(j, kkVar3);
-        } else {
-            this.c = jk.j(0L, kkVar2);
-        }
+    public sbb(tbb tbbVar, int i, int i2, int i3, int i4) {
+        this.e = tbbVar;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int f = fp2.f(1.0f, this.a, this.b);
+        tbb tbbVar = this.e;
+        tbbVar.r = f;
+        tbbVar.s = fp2.f(1.0f, this.c, this.d);
+        tbbVar.E = new LinearGradient(0.0f, 0.0f, 255.0f, 0.0f, new int[]{tbbVar.r, tbbVar.s}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        tbbVar.invalidate();
     }
 }

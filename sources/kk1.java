@@ -1,36 +1,20 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class kk1 extends yz3 {
-    public final /* synthetic */ byte g0;
+public final class kk1 extends ei9 {
+    public final /* synthetic */ ok1 d0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kk1(Context context, l4b l4bVar, e eVar, int i, boolean z, f6c f6cVar, byte b) {
-        super(context, l4bVar, eVar, i, z, f6cVar);
-        this.g0 = b;
+    public kk1(ok1 ok1Var, Activity activity, k0c k0cVar, sk1 sk1Var) {
+        super(activity, k0cVar, sk1Var);
+        this.d0 = ok1Var;
     }
 
-    @Override // yz3
-    public final void g() {
-        switch (this.g0) {
-            case 0:
-                super.g();
-                if (getEmojiView() != null) {
-                    getEmojiView().setBottomInset(cm.n);
-                    break;
-                }
-                break;
-            default:
-                super.g();
-                if (getEmojiView() != null) {
-                    getEmojiView().setBottomInset(cm.n);
-                    break;
-                }
-                break;
-        }
+    @Override // owc, android.view.View
+    public final boolean canScrollHorizontally(int i) {
+        return this.d0.y.Q0 && super.canScrollHorizontally(i);
     }
 }

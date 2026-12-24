@@ -1,30 +1,21 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class cka extends bn9 implements bob {
-    public final /* synthetic */ uka j3;
-    public final /* synthetic */ uka k3;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class cka implements View.OnClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ jka b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cka(uka ukaVar, Context context, y93 y93Var) {
-        super(context, y93Var);
-        this.k3 = ukaVar;
-        this.j3 = ukaVar;
+    public cka(jka jkaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = jkaVar;
+        this.a = tL_authorization;
     }
 
-    @Override // bob
-    public final void b(int[] iArr) {
-        iArr[0] = cm.M(this.j3.e);
-        iArr[1] = getMeasuredHeight();
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.k3.n = View.MeasureSpec.getSize(i2);
-        super.onMeasure(i, i2);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        this.b.z0(this.a.country);
     }
 }

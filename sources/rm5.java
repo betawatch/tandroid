@@ -1,50 +1,127 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.os.Build;
+import j$.time.ZoneOffset;
+import j$.time.format.DateTimeFormatter;
+import j$.util.DateRetargetClass;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class rm5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sm5 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class rm5 {
+    public static final mu8 b = new mu8("fire-global");
+    public static final mu8 c = new mu8("fire-count");
+    public static final mu8 d = new mu8("last-used-date");
+    public final b26 a;
 
-    public /* synthetic */ rm5(sm5 sm5Var, byte b) {
-        this.a = b;
-        this.b = sm5Var;
+    public rm5(Context context, String str) {
+        this.a = new b26(context, "FirebaseHeartBeat".concat(str));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        sm5 sm5Var = this.b;
-        switch (b) {
-            case 0:
-                sm5Var.R0 = null;
-                sm5Var.H.I = false;
-                rl5 rl5Var = sm5Var.I;
-                if (rl5Var != null) {
-                    if (rl5Var.getParent() != null) {
-                        sm5Var.removeView(sm5Var.I);
-                        sm5Var.I.e();
+    public static String c(long j) {
+        return Build.VERSION.SDK_INT >= 26 ? DateRetargetClass.toInstant(new Date(j)).atOffset(ZoneOffset.UTC).toLocalDateTime().format(DateTimeFormatter.ISO_LOCAL_DATE) : new SimpleDateFormat("yyyy-MM-dd", Locale.UK).format(new Date(j));
+    }
+
+    public static mu8 d(ir7 ir7Var, String str) {
+        for (Map.Entry entry : ir7Var.a().entrySet()) {
+            if (entry.getValue() instanceof Set) {
+                Iterator it = ((Set) entry.getValue()).iterator();
+                while (it.hasNext()) {
+                    if (str.equals((String) it.next())) {
+                        String str2 = ((mu8) entry.getKey()).a;
+                        str2.getClass();
+                        return new mu8(str2);
                     }
-                    sm5Var.I = null;
-                    break;
                 }
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                sm5Var.N0 = null;
-                sm5Var.M0 = 0.0f;
-                sm5Var.invalidate();
-                break;
-            default:
-                sm5Var.F0 = null;
-                sm5Var.C0 = 1.0f;
-                sm5Var.v0 = 0.0f;
-                sm5Var.w0 = 0.0f;
-                sm5Var.invalidate();
-                break;
+            }
         }
+        return null;
+    }
+
+    public static void f(ir7 ir7Var, String str) {
+        mu8 d2 = d(ir7Var, str);
+        if (d2 == null) {
+            return;
+        }
+        HashSet hashSet = new HashSet((Collection) t4f.a(ir7Var, d2, new HashSet()));
+        hashSet.remove(str);
+        if (!hashSet.isEmpty()) {
+            ir7Var.d(d2, hashSet);
+        } else {
+            ir7Var.b();
+            ir7Var.a.remove(d2);
+        }
+    }
+
+    public final synchronized void a() {
+        this.a.a(new b03(this));
+    }
+
+    public final synchronized ArrayList b() {
+        ArrayList arrayList;
+        arrayList = new ArrayList();
+        String c2 = c(System.currentTimeMillis());
+        for (Map.Entry entry : ((Map) s8e.a(new ka3(this.a, null, (byte) 1))).entrySet()) {
+            if (entry.getValue() instanceof Set) {
+                HashSet hashSet = new HashSet((Set) entry.getValue());
+                hashSet.remove(c2);
+                if (!hashSet.isEmpty()) {
+                    arrayList.add(new fb0(((mu8) entry.getKey()).a, new ArrayList(hashSet)));
+                }
+            }
+        }
+        j(System.currentTimeMillis());
+        return arrayList;
+    }
+
+    public final synchronized void e() {
+        this.a.a(new a2(this, c(System.currentTimeMillis())));
+    }
+
+    public final synchronized boolean g(long j) {
+        return h(b, j);
+    }
+
+    public final synchronized boolean h(mu8 mu8Var, long j) {
+        if (c(((Long) this.a.b(mu8Var, -1L)).longValue()).equals(c(j))) {
+            return false;
+        }
+        return true;
+    }
+
+    public final synchronized void i(long j, String str) {
+        try {
+            try {
+                String c2 = c(j);
+                str.getClass();
+                mu8 mu8Var = new mu8(str);
+                this.a.a(new b43(this, c2, str, mu8Var, (byte) 2));
+            } catch (Throwable th) {
+                th = th;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            throw th;
+        }
+    }
+
+    public final synchronized void j(final long j) {
+        this.a.a(new aw4() { // from class: qm5
+            @Override // aw4
+            public final Object invoke(Object obj) {
+                ((ir7) obj).c(rm5.b, Long.valueOf(j));
+                return null;
+            }
+        });
     }
 }

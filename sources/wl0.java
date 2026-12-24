@@ -1,43 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class wl0 implements oyc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yl0 b;
+import android.view.View;
+import java.util.ArrayList;
 
-    public /* synthetic */ wl0(yl0 yl0Var, byte b) {
-        this.a = b;
-        this.b = yl0Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class wl0 {
+    public boolean a;
+    public int b;
+    public int c;
+    public final Object d;
+
+    public wl0(View view, ArrayList arrayList, h1b h1bVar) {
+        this.d = new pr4(view.getContext(), new g1b(this, view, arrayList, h1bVar));
     }
 
-    @Override // oyc
-    public final void run() {
-        byte b = this.a;
-        yl0 yl0Var = this.b;
-        switch (b) {
-            case 0:
-                if (!yl0Var.d.isEmpty()) {
-                    yl0Var.s = true;
-                    break;
-                } else {
-                    lh3 lh3Var = yl0Var.h;
-                    lh3Var.getClass();
-                    lh3Var.b();
-                    nd3.c();
-                    break;
-                }
-            case 1:
-                yl0Var.r++;
-                yl0Var.u();
-                break;
-            default:
-                l85 l85Var = yl0Var.n;
-                if (l85Var != null) {
-                    l85Var.a();
-                }
-                yl0Var.d.clear();
-                break;
-        }
+    public wl0(y1... y1VarArr) {
+        this.b = -1;
+        this.c = -1;
+        this.a = false;
+        this.d = y1VarArr;
     }
 }

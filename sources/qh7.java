@@ -1,136 +1,85 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
+import android.text.style.CharacterStyle;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class qh7 extends Drawable {
+public final /* synthetic */ class qh7 implements Runnable {
     public final /* synthetic */ byte a;
-    public boolean b;
-    public Object c;
-    public Object d;
-    public Object e;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ tw7 d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    public qh7(byte b) {
+    public /* synthetic */ qh7(tw7 tw7Var, Object obj, Object obj2, Object obj3, Object obj4, boolean z, boolean z2, Object obj5, byte b) {
         this.a = b;
+        this.d = tw7Var;
+        this.e = obj;
+        this.f = obj2;
+        this.h = obj3;
+        this.n = obj4;
+        this.b = z;
+        this.c = z2;
+        this.r = obj5;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object obj = this.r;
+        boolean z = this.c;
+        boolean z2 = this.b;
+        Object obj2 = this.n;
+        Object obj3 = this.h;
+        Object obj4 = this.f;
+        Object obj5 = this.e;
+        tw7 tw7Var = this.d;
         switch (b) {
-            case 1:
-                this.c = new Paint(1);
-                Paint paint = new Paint(1);
-                this.d = paint;
-                this.e = new Matrix();
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, cm.M(28.0f), new int[]{1308622847, 0, 452984831}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP));
-                break;
-        }
-    }
-
-    public final void b(int i, int i2) {
-        ((Paint) this.c).setShader(new LinearGradient(0.0f, 0.0f, 0.0f, cm.M(28.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
             case 0:
-                bi9 bi9Var = (bi9) this.d;
-                bi9 bi9Var2 = (bi9) this.c;
-                Rect rect = cm.Q;
-                rect.set(getBounds().centerX() - cm.M(12.0f), getBounds().centerY() - cm.M(12.0f), cm.M(12.0f) + getBounds().centerX(), cm.M(12.0f) + getBounds().centerY());
-                if (((bi9) this.e).w()) {
-                    bi9 bi9Var3 = (bi9) this.e;
-                    boolean z = this.b;
-                    if (bi9Var3 != (z ? bi9Var2 : bi9Var)) {
-                        if (z) {
-                            bi9Var = bi9Var2;
-                        }
-                        this.e = bi9Var;
-                        bi9Var.I(bi9Var.e[0] - 1);
-                    }
+                pk7 pk7Var = (pk7) tw7Var;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
+                e eVar = (e) obj3;
+                TLMethod tLMethod = (TLMethod) obj2;
+                TLRPC.InputUser inputUser = (TLRPC.InputUser) obj;
+                if (((bk7) obj5) == null) {
+                    dk.c0(pk7Var.currentAccount, tL_error, eVar, tLMethod, Boolean.valueOf(z2 && !z));
                 }
-                ((bi9) this.e).setBounds(rect);
-                ((bi9) this.e).draw(canvas);
-                break;
-            default:
-                Paint paint = (Paint) this.d;
-                float M = cm.M(10.0f);
-                RectF rectF = cm.P;
-                rectF.set(getBounds());
-                Matrix matrix = (Matrix) this.e;
-                matrix.reset();
-                matrix.postTranslate(rectF.left, rectF.top);
-                canvas.drawRoundRect(rectF, M, M, (Paint) this.c);
-                if (this.b) {
-                    float M2 = cm.M(1.0f);
-                    paint.setStrokeWidth(M2);
-                    matrix.reset();
-                    matrix.postTranslate(rectF.left, rectF.top);
-                    float f = M2 / 2.0f;
-                    rectF.inset(f, f);
-                    canvas.drawRoundRect(rectF, M, M, paint);
+                if (z2 && (inputUser instanceof TLRPC.TL_inputUserSelf)) {
+                    pk7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_13));
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 0:
-                return cm.M(24.0f);
             default:
-                return super.getIntrinsicHeight();
+                zv1 zv1Var = (zv1) tw7Var;
+                String str = (String) obj5;
+                CharacterStyle characterStyle = (CharacterStyle) obj4;
+                fc7 fc7Var = (fc7) obj3;
+                yd2 yd2Var = (yd2) obj2;
+                tw0 tw0Var = (tw0) obj;
+                if (!str.startsWith("video?")) {
+                    if (z2 && !z) {
+                        tw0Var.run();
+                        zv1Var.getParentActivity();
+                        s11.p(str);
+                        break;
+                    } else {
+                        zv1Var.X9(fc7Var, false, false);
+                        tw0Var.run();
+                        zv1Var.na(characterStyle, str, false, yd2Var, fc7Var);
+                        break;
+                    }
+                } else {
+                    zv1Var.l6(characterStyle, false, fc7Var, yd2Var);
+                    break;
+                }
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 0:
-                return cm.M(24.0f);
-            default:
-                return super.getIntrinsicWidth();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                ((bi9) this.c).setAlpha(i);
-                ((bi9) this.d).setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        switch (this.a) {
-            case 0:
-                ((bi9) this.c).setColorFilter(colorFilter);
-                ((bi9) this.d).setColorFilter(colorFilter);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void c(ColorFilter colorFilter) {
     }
 }

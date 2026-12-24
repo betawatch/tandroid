@@ -1,204 +1,195 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.ClipData;
-import android.content.ClipDescription;
-import android.content.ClipboardManager;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.view.MotionEvent;
-import android.view.ViewGroup;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class co2 extends EditTextBoldCursor {
-    public static final q3b h2;
-    public static final q3b i2;
-    public static final q3b j2;
-    public static final q3b k2;
-    public float Q1;
-    public float R1;
-    public float S1;
-    public float T1;
-    public j7b U1;
-    public j7b V1;
-    public j7b W1;
-    public j7b X1;
-    public boolean Y1;
-    public float Z1;
-    public float a2;
-    public boolean b2;
-    public Bitmap c2;
-    public Canvas d2;
-    public ValueAnimator e2;
-    public ValueAnimator f2;
-    public boolean g2;
-
-    static {
-        q3b q3bVar = new q3b(new dz1((byte) 20), new dz1((byte) 21));
-        q3bVar.c = 100.0f;
-        h2 = q3bVar;
-        q3b q3bVar2 = new q3b(new dz1((byte) 22), new dz1((byte) 23));
-        q3bVar2.c = 100.0f;
-        i2 = q3bVar2;
-        q3b q3bVar3 = new q3b(new dz1((byte) 24), new dz1((byte) 25));
-        q3bVar3.c = 100.0f;
-        j2 = q3bVar3;
-        q3b q3bVar4 = new q3b(new dz1((byte) 26), new dz1((byte) 27));
-        q3bVar4.c = 100.0f;
-        k2 = q3bVar4;
-    }
-
-    public static void D(j7b j7bVar, float f) {
-        k7b k7bVar = j7bVar.m;
-        if (k7bVar == null || f != ((float) k7bVar.i)) {
-            j7bVar.d();
-            k7b k7bVar2 = new k7b(f);
-            k7bVar2.b(400.0f);
-            k7bVar2.a(1.0f);
-            k7bVar2.i = f;
-            j7bVar.m = k7bVar2;
-            j7bVar.h();
-        }
-    }
-
-    public final void B(float f) {
-        D(this.V1, f * 100.0f);
-    }
-
-    public final void C(float f) {
-        D(this.U1, f * 100.0f);
-    }
-
-    public final void E(float f) {
-        D(this.W1, f * 100.0f);
-        j7b j7bVar = this.X1;
-        j7bVar.d();
-        if (f == 0.0f) {
-            this.T1 = 1.0f;
-            return;
-        }
-        k7b k = fr1.k(1.0f, 500.0f, 0.75f);
-        k.i = 100.0d;
-        j7bVar.m = k;
-        j7bVar.b = 100.0f;
-        j7bVar.c = true;
-        j7bVar.a = 4000.0f;
-        j7bVar.h();
-    }
-
-    public final void F() {
-        if (getMeasuredHeight() == 0 || getMeasuredWidth() == 0 || getLayout() == null) {
-            return;
-        }
-        Bitmap bitmap = this.c2;
-        if (bitmap == null || bitmap.getHeight() != getMeasuredHeight() || this.c2.getWidth() != getMeasuredWidth()) {
-            Bitmap bitmap2 = this.c2;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
+/* loaded from: classes.dex */
+public abstract class co2 extends io2 {
+    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, aw4 aw4Var) {
+        iterable.getClass();
+        sb.append(charSequence2);
+        int i = 0;
+        for (Object obj : iterable) {
+            i++;
+            if (i > 1) {
+                sb.append(charSequence);
             }
-            this.c2 = Bitmap.createBitmap(getMeasuredWidth(), getMeasuredHeight(), Bitmap.Config.ARGB_8888);
-            this.d2 = new Canvas(this.c2);
+            kpb.a(sb, obj, aw4Var);
         }
-        this.c2.eraseColor(0);
-        StaticLayout staticLayout = new StaticLayout(getTransformationMethod().getTransformation(getText(), this), getLayout().getPaint(), (int) Math.ceil(getLayout().getPaint().measureText(r4, 0, r4.length())), Layout.Alignment.ALIGN_NORMAL, getLineSpacingMultiplier(), getLineSpacingExtra(), getIncludeFontPadding());
-        this.d2.save();
-        this.d2.translate((getMeasuredWidth() - staticLayout.getWidth()) / 2.0f, (getMeasuredHeight() - staticLayout.getHeight()) / 2.0f);
-        staticLayout.draw(this.d2);
-        this.d2.restore();
-        this.a2 = 0.0f;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.f2 = ofFloat;
-        ofFloat.addUpdateListener(new h12(this, (byte) 14));
-        this.f2.setDuration(220L);
-        this.f2.start();
+        sb.append(charSequence3);
     }
 
-    public float getErrorProgress() {
-        return this.R1;
-    }
-
-    public float getFocusedProgress() {
-        return this.Q1;
-    }
-
-    public float getSuccessProgress() {
-        return this.S1;
-    }
-
-    public float getSuccessScaleProgress() {
-        return this.T1;
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, pz3, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.U1.d();
-        this.V1.d();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final void onFocusChanged(boolean z, int i, Rect rect) {
-        super.onFocusChanged(z, i, rect);
-        if (isFocused()) {
-            return;
+    public static String f(Iterable iterable, String str, String str2, String str3, aw4 aw4Var, int i) {
+        if ((i & 1) != 0) {
+            str = ", ";
         }
-        m();
+        String str4 = str;
+        String str5 = (i & 2) != 0 ? "" : str2;
+        String str6 = (i & 4) != 0 ? "" : str3;
+        if ((i & 32) != 0) {
+            aw4Var = null;
+        }
+        iterable.getClass();
+        StringBuilder sb = new StringBuilder();
+        e(iterable, sb, str4, str5, str6, "...", aw4Var);
+        return sb.toString();
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ClipDescription primaryClipDescription;
-        int i;
-        if (motionEvent.getAction() == 0) {
-            this.g2 = true;
-            motionEvent.getX();
-            motionEvent.getY();
+    public static List g(Iterable iterable, int i) {
+        Object next;
+        iterable.getClass();
+        if (i < 0) {
+            ila.j(ho4.n(i, "Requested element count ", " is less than zero."));
+            return null;
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            on2 on2Var = getParent() instanceof on2 ? (on2) getParent() : null;
-            byte b = 0;
-            if (motionEvent.getAction() == 1 && this.g2) {
-                if (!isFocused() || on2Var == null) {
-                    requestFocus();
+        w54 w54Var = w54.a;
+        if (i == 0) {
+            return w54Var;
+        }
+        if (iterable instanceof Collection) {
+            if (i >= ((Collection) iterable).size()) {
+                return k(iterable);
+            }
+            if (i == 1) {
+                if (iterable instanceof List) {
+                    List list = (List) iterable;
+                    if (list.isEmpty()) {
+                        throw new NoSuchElementException("List is empty.");
+                    }
+                    next = list.get(0);
                 } else {
-                    ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService(ClipboardManager.class);
-                    if (clipboardManager == null || clipboardManager.getPrimaryClipDescription() == null || (primaryClipDescription = clipboardManager.getPrimaryClipDescription()) == null) {
-                        return false;
+                    Iterator it = iterable.iterator();
+                    if (!it.hasNext()) {
+                        throw new NoSuchElementException("Collection is empty.");
                     }
-                    primaryClipDescription.hasMimeType("text/plain");
-                    ClipData.Item itemAt = clipboardManager.getPrimaryClip().getItemAt(0);
-                    try {
-                        i = Integer.parseInt((itemAt == null || itemAt.getText() == null) ? "" : itemAt.getText().toString());
-                    } catch (Exception unused) {
-                        i = -1;
-                    }
-                    if (i > 0) {
-                        startActionMode(new bo2(this, b));
-                    }
+                    next = it.next();
                 }
-                setSelection(0);
-                if (this.Y1) {
-                    cm.H3(this);
-                }
+                return do2.a(next);
             }
-            this.g2 = false;
         }
-        return this.g2;
+        ArrayList arrayList = new ArrayList(i);
+        Iterator it2 = iterable.iterator();
+        int i2 = 0;
+        while (it2.hasNext()) {
+            arrayList.add(it2.next());
+            i2++;
+            if (i2 == i) {
+                break;
+            }
+        }
+        int size = arrayList.size();
+        return size != 0 ? size != 1 ? arrayList : do2.a(arrayList.get(0)) : w54Var;
     }
 
-    @Override // android.view.View
-    public final boolean requestFocus(int i, Rect rect) {
-        ((ViewGroup) getParent()).invalidate();
-        return super.requestFocus(i, rect);
+    public static byte[] h(ArrayList arrayList) {
+        byte[] bArr = new byte[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            bArr[i] = ((Number) obj).byteValue();
+            i++;
+        }
+        return bArr;
     }
 
-    public void setShowSoftInputOnFocusCompat(boolean z) {
-        this.Y1 = z;
-        setShowSoftInputOnFocus(z);
+    public static final void i(Iterable iterable, AbstractCollection abstractCollection) {
+        iterable.getClass();
+        Iterator it = iterable.iterator();
+        while (it.hasNext()) {
+            abstractCollection.add(it.next());
+        }
+    }
+
+    public static int[] j(ArrayList arrayList) {
+        int[] iArr = new int[arrayList.size()];
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            iArr[i] = ((Number) obj).intValue();
+            i++;
+        }
+        return iArr;
+    }
+
+    public static List k(Iterable iterable) {
+        ArrayList arrayList;
+        iterable.getClass();
+        boolean z = iterable instanceof Collection;
+        w54 w54Var = w54.a;
+        if (!z) {
+            if (z) {
+                arrayList = new ArrayList((Collection) iterable);
+            } else {
+                arrayList = new ArrayList();
+                i(iterable, arrayList);
+            }
+            int size = arrayList.size();
+            return size != 0 ? size != 1 ? arrayList : do2.a(arrayList.get(0)) : w54Var;
+        }
+        Collection collection = (Collection) iterable;
+        int size2 = collection.size();
+        if (size2 == 0) {
+            return w54Var;
+        }
+        if (size2 != 1) {
+            return new ArrayList(collection);
+        }
+        return do2.a(iterable instanceof List ? ((List) iterable).get(0) : collection.iterator().next());
+    }
+
+    public static long[] l(Collection collection) {
+        collection.getClass();
+        long[] jArr = new long[collection.size()];
+        Iterator it = collection.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            jArr[i] = ((Number) it.next()).longValue();
+            i++;
+        }
+        return jArr;
+    }
+
+    public static Set m(Iterable iterable) {
+        iterable.getClass();
+        if (iterable instanceof Collection) {
+            Collection collection = (Collection) iterable;
+            int size = collection.size();
+            if (size != 0) {
+                if (size != 1) {
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(ss6.b(collection.size()));
+                    i(iterable, linkedHashSet);
+                    return linkedHashSet;
+                }
+                Set singleton = Collections.singleton(iterable instanceof List ? ((List) iterable).get(0) : collection.iterator().next());
+                singleton.getClass();
+                return singleton;
+            }
+        } else {
+            LinkedHashSet linkedHashSet2 = new LinkedHashSet();
+            i(iterable, linkedHashSet2);
+            int size2 = linkedHashSet2.size();
+            if (size2 != 0) {
+                if (size2 != 1) {
+                    return linkedHashSet2;
+                }
+                Set singleton2 = Collections.singleton(linkedHashSet2.iterator().next());
+                singleton2.getClass();
+                return singleton2;
+            }
+        }
+        return z54.a;
     }
 }

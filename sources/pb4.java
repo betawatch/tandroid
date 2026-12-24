@@ -1,250 +1,98 @@
 // default package
 
-import android.util.Log;
-import java.io.ByteArrayInputStream;
-import java.io.DataInput;
-import java.io.DataInputStream;
-import java.io.EOFException;
-import java.io.InputStream;
-import java.nio.ByteOrder;
-import org.telegram.tgnet.TLObject;
+import java.util.Hashtable;
+import java.util.StringTokenizer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class pb4 extends InputStream implements DataInput {
-    public static final ByteOrder e = ByteOrder.LITTLE_ENDIAN;
-    public static final ByteOrder f = ByteOrder.BIG_ENDIAN;
-    public final DataInputStream a;
-    public ByteOrder b;
-    public int c;
-    public byte[] d;
+public final class pb4 {
+    public static final Hashtable b;
+    public static final Object[] c;
+    public static /* synthetic */ Class d;
+    public final ClassLoader a;
 
-    public pb4(int i, InputStream inputStream) {
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-        this.b = byteOrder;
-        DataInputStream dataInputStream = new DataInputStream(inputStream);
-        this.a = dataInputStream;
-        dataInputStream.mark(0);
-        this.c = 0;
-        this.b = byteOrder;
+    static {
+        Hashtable hashtable = new Hashtable();
+        b = hashtable;
+        hashtable.put("void", Void.TYPE);
+        hashtable.put("boolean", Boolean.TYPE);
+        hashtable.put("byte", Byte.TYPE);
+        hashtable.put("char", Character.TYPE);
+        hashtable.put("short", Short.TYPE);
+        hashtable.put("int", Integer.TYPE);
+        hashtable.put("long", Long.TYPE);
+        hashtable.put("float", Float.TYPE);
+        hashtable.put("double", Double.TYPE);
+        c = new Object[0];
     }
 
-    public final void a(int i) {
-        int i2 = 0;
-        while (i2 < i) {
-            int i3 = i - i2;
-            DataInputStream dataInputStream = this.a;
-            int skip = (int) dataInputStream.skip(i3);
-            if (skip <= 0) {
-                if (this.d == null) {
-                    this.d = new byte[TLObject.FLAG_13];
-                }
-                skip = dataInputStream.read(this.d, 0, Math.min(TLObject.FLAG_13, i3));
-                if (skip == -1) {
-                    throw new EOFException(nk4.p(i, "Reached EOF while skipping ", " bytes."));
-                }
+    public pb4(Class cls, String str) {
+        this.a = cls.getClassLoader();
+    }
+
+    /* JADX WARN: Unreachable blocks removed: 3, instructions: 5 */
+    public static Class a(ClassLoader classLoader, String str) {
+        if (str.equals("*")) {
+            return null;
+        }
+        Class cls = (Class) b.get(str);
+        if (cls != null) {
+            return cls;
+        }
+        try {
+            return classLoader == null ? Class.forName(str) : Class.forName(str, false, classLoader);
+        } catch (ClassNotFoundException unused) {
+            Class<ClassNotFoundException> cls2 = d;
+            if (cls2 == null) {
+                cls2 = ClassNotFoundException.class;
+                d = cls2;
             }
-            i2 += skip;
+            return cls2;
         }
-        this.c += i2;
     }
 
-    @Override // java.io.InputStream
-    public final int available() {
-        return this.a.available();
+    public static yja b(gm3 gm3Var, Object obj, Object obj2) {
+        return new yja(gm3Var, obj, obj2, c, (byte) 7);
     }
 
-    @Override // java.io.InputStream
-    public final void mark(int i) {
-        throw new UnsupportedOperationException("Mark is currently unsupported");
+    public static yja c(gm3 gm3Var, Object obj, Object obj2, Object obj3) {
+        return new yja(gm3Var, obj, obj2, new Object[]{obj3}, (byte) 7);
     }
 
-    @Override // java.io.InputStream
-    public final int read() {
-        this.c++;
-        return this.a.read();
-    }
-
-    @Override // java.io.DataInput
-    public final boolean readBoolean() {
-        this.c++;
-        return this.a.readBoolean();
-    }
-
-    @Override // java.io.DataInput
-    public final byte readByte() {
-        this.c++;
-        int read = this.a.read();
-        if (read >= 0) {
-            return (byte) read;
+    public final la d(String str, String str2, String str3, String str4, String str5) {
+        ClassLoader classLoader = this.a;
+        Class a = a(classLoader, str2);
+        StringTokenizer stringTokenizer = new StringTokenizer(str3, ":");
+        int countTokens = stringTokenizer.countTokens();
+        Class[] clsArr = new Class[countTokens];
+        for (int i = 0; i < countTokens; i++) {
+            clsArr[i] = a(classLoader, stringTokenizer.nextToken());
         }
-        throw new EOFException();
-    }
-
-    @Override // java.io.DataInput
-    public final char readChar() {
-        this.c += 2;
-        return this.a.readChar();
-    }
-
-    @Override // java.io.DataInput
-    public final double readDouble() {
-        return Double.longBitsToDouble(readLong());
-    }
-
-    @Override // java.io.DataInput
-    public final float readFloat() {
-        return Float.intBitsToFloat(readInt());
-    }
-
-    @Override // java.io.DataInput
-    public final void readFully(byte[] bArr) {
-        this.c += bArr.length;
-        this.a.readFully(bArr);
-    }
-
-    @Override // java.io.DataInput
-    public final int readInt() {
-        this.c += 4;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        int read3 = dataInputStream.read();
-        int read4 = dataInputStream.read();
-        if ((read | read2 | read3 | read4) < 0) {
-            throw new EOFException();
+        StringTokenizer stringTokenizer2 = new StringTokenizer(str4, ":");
+        int countTokens2 = stringTokenizer2.countTokens();
+        String[] strArr = new String[countTokens2];
+        for (int i2 = 0; i2 < countTokens2; i2++) {
+            strArr[i2] = stringTokenizer2.nextToken();
         }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
+        StringTokenizer stringTokenizer3 = new StringTokenizer("", ":");
+        int countTokens3 = stringTokenizer3.countTokens();
+        Class[] clsArr2 = new Class[countTokens3];
+        for (int i3 = 0; i3 < countTokens3; i3++) {
+            clsArr2[i3] = a(classLoader, stringTokenizer3.nextToken());
         }
-        if (byteOrder == f) {
-            return (read << 24) + (read2 << 16) + (read3 << 8) + read4;
-        }
-        au3.c(this.b, "Invalid byte order: ");
-        return 0;
+        Class a2 = a(classLoader, str5);
+        la laVar = new la((byte) 2);
+        laVar.b = 1;
+        laVar.c = str;
+        laVar.e = a;
+        laVar.g = clsArr;
+        laVar.h = a2;
+        return laVar;
     }
 
-    @Override // java.io.DataInput
-    public final String readLine() {
-        Log.d("ExifInterface", "Currently unsupported");
-        return null;
-    }
-
-    @Override // java.io.DataInput
-    public final long readLong() {
-        this.c += 8;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        int read3 = dataInputStream.read();
-        int read4 = dataInputStream.read();
-        int read5 = dataInputStream.read();
-        int read6 = dataInputStream.read();
-        int read7 = dataInputStream.read();
-        int read8 = dataInputStream.read();
-        if ((read | read2 | read3 | read4 | read5 | read6 | read7 | read8) < 0) {
-            throw new EOFException();
-        }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (read8 << 56) + (read7 << 48) + (read6 << 40) + (read5 << 32) + (read4 << 24) + (read3 << 16) + (read2 << 8) + read;
-        }
-        if (byteOrder == f) {
-            return (read << 56) + (read2 << 48) + (read3 << 40) + (read4 << 32) + (read5 << 24) + (read6 << 16) + (read7 << 8) + read8;
-        }
-        au3.c(this.b, "Invalid byte order: ");
-        return 0L;
-    }
-
-    @Override // java.io.DataInput
-    public final short readShort() {
-        this.c += 2;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        if ((read | read2) < 0) {
-            throw new EOFException();
-        }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (short) ((read2 << 8) + read);
-        }
-        if (byteOrder == f) {
-            return (short) ((read << 8) + read2);
-        }
-        au3.c(this.b, "Invalid byte order: ");
-        return (short) 0;
-    }
-
-    @Override // java.io.DataInput
-    public final String readUTF() {
-        this.c += 2;
-        return this.a.readUTF();
-    }
-
-    @Override // java.io.DataInput
-    public final int readUnsignedByte() {
-        this.c++;
-        return this.a.readUnsignedByte();
-    }
-
-    @Override // java.io.DataInput
-    public final int readUnsignedShort() {
-        this.c += 2;
-        DataInputStream dataInputStream = this.a;
-        int read = dataInputStream.read();
-        int read2 = dataInputStream.read();
-        if ((read | read2) < 0) {
-            throw new EOFException();
-        }
-        ByteOrder byteOrder = this.b;
-        if (byteOrder == e) {
-            return (read2 << 8) + read;
-        }
-        if (byteOrder == f) {
-            return (read << 8) + read2;
-        }
-        au3.c(this.b, "Invalid byte order: ");
-        return 0;
-    }
-
-    @Override // java.io.InputStream
-    public final void reset() {
-        throw new UnsupportedOperationException("Reset is currently unsupported");
-    }
-
-    @Override // java.io.DataInput
-    public final int skipBytes(int i) {
-        throw new UnsupportedOperationException("skipBytes is currently unsupported");
-    }
-
-    @Override // java.io.DataInput
-    public final void readFully(byte[] bArr, int i, int i2) {
-        this.c += i2;
-        this.a.readFully(bArr, i, i2);
-    }
-
-    @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        int read = this.a.read(bArr, i, i2);
-        this.c += read;
-        return read;
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public pb4(InputStream inputStream) {
-        this(0, inputStream);
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public pb4(byte[] bArr) {
-        this(0, r0);
-        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
-        ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
+    public final gm3 e(la laVar) {
+        gm3 gm3Var = new gm3((byte) 13, false);
+        gm3Var.b = laVar;
+        return gm3Var;
     }
 }

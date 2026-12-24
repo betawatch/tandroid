@@ -1,53 +1,44 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class jk9 extends xv5 {
+    public final transient pv5 d;
+    public final transient kk9 e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class jk9 extends iia {
-    public final /* synthetic */ lk9 i2;
-    public final /* synthetic */ zha[] j2;
-    public final /* synthetic */ mk9 k2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jk9(mk9 mk9Var, mk9 mk9Var2, Activity activity, Integer num, lk9 lk9Var, zha[] zhaVarArr) {
-        super(mk9Var2, activity, false, num, 2, null);
-        this.k2 = mk9Var;
-        this.i2 = lk9Var;
-        this.j2 = zhaVarArr;
+    public jk9(pv5 pv5Var, kk9 kk9Var) {
+        this.d = pv5Var;
+        this.e = kk9Var;
     }
 
-    @Override // iia
-    public final void n(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        if (l != null) {
-            mk9 mk9Var = this.k2;
-            i = ((e) mk9Var).currentAccount;
-            l47.d0(i).d2("animated_" + l);
-            this.i2.a(true);
-            zha zhaVar = this.j2[0];
-            if (zhaVar != null) {
-                mk9Var.n = null;
-                zhaVar.dismiss();
-            }
-        }
+    @Override // xv5, fv5
+    public final lv5 c() {
+        return this.e;
     }
 
-    @Override // iia
-    public final void p(rha rhaVar, vk9 vk9Var) {
-        int i;
-        mk9 mk9Var = this.k2;
-        i = ((e) mk9Var).currentAccount;
-        l47.d0(i).d2(vk9Var.f);
-        this.i2.a(true);
-        zha zhaVar = this.j2[0];
-        if (zhaVar != null) {
-            mk9Var.n = null;
-            zhaVar.dismiss();
-        }
+    @Override // fv5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.d.get(obj) != null;
+    }
+
+    @Override // fv5
+    public final int i(int i, Object[] objArr) {
+        return this.e.i(i, objArr);
+    }
+
+    @Override // fv5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final xmc iterator() {
+        return this.e.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.d.size();
     }
 }

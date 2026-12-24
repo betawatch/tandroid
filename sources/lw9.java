@@ -1,55 +1,62 @@
 // default package
 
-import android.content.Intent;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class lw9 implements z52 {
-    public final /* synthetic */ d42 a;
-    public final /* synthetic */ tw9 b;
+public final class lw9 implements azb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ qw9 d;
 
-    public lw9(tw9 tw9Var, d42 d42Var) {
-        this.b = tw9Var;
-        this.a = d42Var;
+    public lw9(qw9 qw9Var, Layout layout, int i, int i2) {
+        this.d = qw9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // z52
-    public final void D() {
-        try {
-            Intent intent = new Intent("android.intent.action.GET_CONTENT");
-            intent.setType("*/*");
-            this.b.startActivityForResult(intent, 21);
-        } catch (Exception e) {
-            pj4.g(e, true);
+    @Override // azb
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override // azb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // azb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // azb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // azb
+    public final CharSequence getText() {
+        TL_iv.RichText richText;
+        vl0 vl0Var = this.d.a;
+        if (vl0Var == null) {
+            return "";
         }
+        TL_iv.PageBlock pageBlock = vl0Var.b;
+        return (!(pageBlock instanceof TL_iv.pageBlockTable) || (richText = ((TL_iv.pageBlockTable) pageBlock).title) == null) ? "" : fx9.r(richText, null, true);
     }
 
-    @Override // z52
-    public final void m(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
-        boolean isEmpty = arrayList.isEmpty();
-        tw9 tw9Var = this.b;
-        if (!isEmpty) {
-            tw9Var.T.e2((String) arrayList.get(0));
-        } else if (!arrayList3.isEmpty()) {
-            ky9 ky9Var = tw9Var.T;
-            ug7 ug7Var = (ug7) arrayList3.get(0);
-            ky9Var.getClass();
-            if (ug7Var != null && ug7Var.F0() != null) {
-                TLRPC.Document F0 = ug7Var.F0();
-                TLRPC.Message message = ug7Var.k;
-                ky9Var.f2(F0, message != null ? message.attachPath : null);
-            }
-        }
-        this.a.V(true);
+    @Override // azb
+    public final int getX() {
+        return this.b;
     }
 
-    @Override // z52
-    public final void Y() {
-    }
-
-    @Override // z52
-    public final void o(ArrayList arrayList, boolean z, int i, long j) {
+    @Override // azb
+    public final int getY() {
+        return this.c;
     }
 }

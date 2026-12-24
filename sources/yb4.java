@@ -1,254 +1,415 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class yb4 extends qi0 {
-    public long N;
-    public g9a O;
-    public we3 P;
-    public boolean Q;
-    public ew4 R;
-    public ew4 S;
-    public final mk2 T;
-    public final my U;
-    public final xd3 V;
-    public boolean W;
-    public boolean X;
-    public boolean Y;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.OvershootInterpolator;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public yb4(int i, mk2 mk2Var, my myVar) {
-        super(i);
-        this.T = mk2Var;
-        this.U = myVar;
-        this.V = new xd3(0, 0);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class yb4 extends FrameLayout implements tw7, h0c {
+    public boolean E;
+    public Long F;
+    public boolean G;
+    public Drawable H;
+    public boolean a;
+    public final int b;
+    public final TextView c;
+    public final TextView d;
+    public final mf0 e;
+    public final w69 f;
+    public final TextView h;
+    public final cv8 n;
+    public AnimatorSet r;
+    public TLRPC.StickerSetCovered s;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+
+    public yb4(Context context, k0c k0cVar) {
+        super(context);
+        int i;
+        float f;
+        int i2;
+        float f2;
+        this.a = p0c.I.o();
+        this.b = znc.t0;
+        TextView textView = new TextView(context);
+        this.c = textView;
+        r1c.X(textView, p0c.A6, null);
+        vu8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        byte b = 5;
+        textView.setGravity(wi6.a0 ? 5 : 3);
+        boolean z = wi6.a0;
+        if (z) {
+            i = 5;
+            f = 22.0f;
+        } else {
+            i = 3;
+            f = 71.0f;
+        }
+        addView(textView, n6f.d(-2, -2.0f, i, f, 10.0f, z ? 71.0f : 22.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        r1c.X(textView2, p0c.t6, null);
+        vu8.x(textView2, 1, 13.0f, 1, 1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity(wi6.a0 ? 5 : 3);
+        boolean z2 = wi6.a0;
+        if (z2) {
+            f2 = 100.0f;
+            i2 = 5;
+        } else {
+            i2 = 3;
+            f2 = 71.0f;
+        }
+        addView(textView2, n6f.d(-2, -2.0f, i2, f2, 35.0f, z2 ? 71.0f : 100.0f, 0.0f));
+        mf0 mf0Var = new mf0(context);
+        this.e = mf0Var;
+        mf0Var.setAspectFit(true);
+        mf0Var.setLayerNum(1);
+        boolean z3 = wi6.a0;
+        addView(mf0Var, n6f.d(48, 48.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : 12.0f, 8.0f, z3 ? 12.0f : 0.0f, 0.0f));
+        w69 w69Var = new w69(context);
+        this.f = w69Var;
+        w69Var.setText(wi6.M0(2131754479, null));
+        r1c.X(w69Var, p0c.Bi, null);
+        addView(w69Var, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 18.0f, 14.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.h = textView3;
+        textView3.setGravity(17);
+        xu2.s(textView3, p0c.Ai, null, 1, 14.0f);
+        textView3.setText(wi6.M0(2131744336, null));
+        addView(textView3, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+        cv8 cv8Var = new cv8(bm.M(4.0f), k0cVar, context, false);
+        this.n = cv8Var;
+        cv8Var.setIcon(R.raw.unlock_icon);
+        cv8Var.b(wi6.M0(2131743353, null), new f20(this, b), false);
+        cv8Var.setVisibility(8);
+        try {
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) cv8Var.getIconView().getLayoutParams();
+            marginLayoutParams.leftMargin = bm.M(1.0f);
+            marginLayoutParams.topMargin = bm.M(1.0f);
+            int M = bm.M(20.0f);
+            marginLayoutParams.height = M;
+            marginLayoutParams.width = M;
+            ((ViewGroup.MarginLayoutParams) cv8Var.getTextView().getLayoutParams()).leftMargin = bm.M(3.0f);
+            cv8Var.getChildAt(0).setPadding(bm.M(8.0f), 0, bm.M(8.0f), 0);
+        } catch (Exception unused) {
+        }
+        addView(this.n, n6f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 10.0f, 0.0f));
+        updateColors();
     }
 
-    @Override // qi0
-    public final void B(long j, long j2) {
-        boolean z;
-        boolean L;
-        boolean z2;
-        try {
-            if (this.W && !this.Q && S()) {
-                if (this.P != null) {
-                    do {
-                        L = K() ? L() : false;
-                        we3 we3Var = this.P;
-                        xd3 xd3Var = this.V;
-                        if (we3Var.f(xd3Var) && R(xd3Var)) {
-                            if (!T(xd3Var)) {
-                                N(xd3Var);
-                                this.P.h(xd3Var);
-                            }
-                            z2 = true;
-                        } else {
-                            z2 = false;
-                        }
-                    } while (L | z2);
-                    return;
-                }
-                if (K()) {
-                    do {
-                        xd3 b = this.O.b();
-                        if (b != null) {
-                            if (!this.Y) {
-                                if (R(b)) {
-                                    if (T(b)) {
-                                        z = true;
-                                    } else {
-                                        this.Y = true;
-                                    }
+    public final void a(TLRPC.StickerSetCovered stickerSetCovered, boolean z, boolean z2, boolean z3) {
+        TLRPC.Document document;
+        TLRPC.Document document2;
+        TLRPC.StickerSetCovered stickerSetCovered2;
+        TLRPC.StickerSet stickerSet;
+        ArrayList<TLRPC.Document> arrayList;
+        AnimatorSet animatorSet = this.r;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.r = null;
+        }
+        this.y = z;
+        this.s = stickerSetCovered;
+        setWillNotDraw(!z);
+        String str = this.s.set.title;
+        TextView textView = this.c;
+        textView.setText(str);
+        textView.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
+        TLRPC.StickerSet stickerSet2 = stickerSetCovered.set;
+        this.d.setText(wi6.G(stickerSet2.count, stickerSet2.emojis ? "EmojiCount" : "Stickers", new Object[0]));
+        boolean z4 = stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered;
+        int i = this.b;
+        if (!z4 || (stickerSet = stickerSetCovered.set) == null) {
+            document = stickerSetCovered.cover;
+            if (document == null) {
+                if (stickerSetCovered.covers.isEmpty()) {
+                    if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
+                        TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
+                        if (!tL_stickerSetFullCovered.documents.isEmpty()) {
+                            ArrayList<TLRPC.Document> arrayList2 = tL_stickerSetFullCovered.documents;
+                            document = arrayList2.get(0);
+                            for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                                if (arrayList2.get(i2).id == stickerSetCovered.set.thumb_document_id) {
+                                    document2 = arrayList2.get(i2);
+                                    document = document2;
+                                    break;
                                 }
                             }
-                            boolean isEndOfStream = b.isEndOfStream();
-                            if (this.O.g()) {
-                                this.Y = false;
-                                this.Q = isEndOfStream;
-                                z = !isEndOfStream;
+                        }
+                    }
+                    document = null;
+                } else {
+                    document = stickerSetCovered.covers.get(0);
+                    if (stickerSetCovered.set != null) {
+                        for (int i3 = 0; i3 < stickerSetCovered.covers.size(); i3++) {
+                            if (stickerSetCovered.covers.get(i3).id == stickerSetCovered.set.thumb_document_id) {
+                                document2 = stickerSetCovered.covers.get(i3);
+                                document = document2;
+                                break;
                             }
                         }
-                        z = false;
-                    } while (z);
+                    }
                 }
             }
-        } catch (td4 e) {
-            this.W = false;
-            this.U.a(e);
-        }
-    }
-
-    @Override // qi0
-    public final int G(ew4 ew4Var) {
-        return le9.c(ns7.h(ew4Var.t) == this.b ? 4 : 0, 0, 0, 0);
-    }
-
-    public final boolean K() {
-        if (this.O != null) {
-            return true;
-        }
-        ew4 ew4Var = this.S;
-        if (ew4Var == null) {
-            if (this.P != null && xnf.b(this.R.t) == 1) {
-                we3 we3Var = this.P;
-                we3Var.g(false);
-                ew4 ew4Var2 = we3Var.j;
-                if (ew4Var2 != null) {
-                    ew4Var = Q(ew4Var2);
-                    this.S = ew4Var;
+        } else {
+            this.F = Long.valueOf(stickerSet.id);
+            if (!this.E) {
+                xw7.f(i).b(this, xw7.D0);
+                this.E = true;
+            }
+            TLRPC.TL_messages_stickerSet n0 = uz6.e0(i).n0(uz6.c0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), false, false, null);
+            if (n0 != null && (arrayList = n0.documents) != null && !arrayList.isEmpty()) {
+                document = n0.documents.get(0);
+                int i4 = 0;
+                while (true) {
+                    if (i4 >= n0.documents.size()) {
+                        break;
+                    }
+                    if (n0.documents.get(i4).id == stickerSetCovered.set.thumb_document_id) {
+                        document = n0.documents.get(i4);
+                        break;
+                    }
+                    i4++;
                 }
-                return false;
             }
-            ew4Var = Q(this.R);
-            this.S = ew4Var;
+            document = null;
         }
-        g9a d = this.U.d(ew4Var);
-        if (d != null) {
-            this.O = d;
-            return true;
-        }
-        return false;
-    }
-
-    public abstract boolean L();
-
-    public abstract void M(ew4 ew4Var);
-
-    public final boolean R(xd3 xd3Var) {
-        bb4 bb4Var = this.c;
-        bb4Var.b();
-        int A = A(bb4Var, xd3Var, 0);
-        if (A == -5) {
-            wzb.b("Format changes are not supported.");
-            return false;
-        }
-        if (A != -4) {
-            return false;
-        }
-        xd3Var.e();
-        if (xd3Var.isEndOfStream()) {
-            return true;
-        }
-        this.T.K(this.b, xd3Var.e);
-        return true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x002b, code lost:
-    
-        if (r5 == (-5)) goto L14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:4:0x0009, code lost:
-    
-        if (r0 == false) goto L30;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean S() {
-        boolean z;
-        if (this.R == null) {
-            bb4 bb4Var = this.c;
-            bb4Var.b();
-            xd3 xd3Var = this.V;
-            int A = A(bb4Var, xd3Var, 2);
-            if (A == -4 && xd3Var.isEndOfStream()) {
-                ew4[] ew4VarArr = this.s;
-                ew4VarArr.getClass();
-                bb4Var.c = ew4VarArr[0];
+        mf0 mf0Var = this.e;
+        if (document != null) {
+            if (fc7.p(document)) {
+                TLObject y = uf4.y(stickerSetCovered.set.thumbs, 90, false, null, false);
+                if (y == null) {
+                    y = document;
+                }
+                tsb d = os3.d(stickerSetCovered.set.thumbs, p0c.U6, 1.0f, false);
+                boolean z5 = y instanceof TLRPC.Document;
+                gu5 c = z5 ? gu5.c(uf4.y(document.thumbs, 90, false, null, false), document) : gu5.k((TLRPC.PhotoSize) y, document, stickerSetCovered.set.thumb_version);
+                if (z5 && (fc7.Q2(document, true) || fc7.X4(document))) {
+                    if (d != null) {
+                        mf0Var.q(gu5.b(document), "50_50", d, stickerSetCovered);
+                    } else {
+                        mf0Var.j(gu5.b(document), "50_50", c, null, 0, stickerSetCovered);
+                    }
+                } else if (c == null || c.p != 1) {
+                    mf0Var.o(c, "50_50", "webp", d, stickerSetCovered);
+                } else {
+                    mf0Var.o(c, "50_50", "tgs", d, stickerSetCovered);
+                }
+            } else {
+                TLRPC.PhotoSize y2 = uf4.y(document.thumbs, 90, false, null, false);
+                if (y2 != null) {
+                    mf0Var.o(gu5.c(y2, document), "50_50", "webp", null, stickerSetCovered);
+                } else {
+                    mf0Var.o(gu5.b(document), "50_50", "webp", null, stickerSetCovered);
+                }
             }
-            ew4 ew4Var = (ew4) bb4Var.c;
-            ew4Var.getClass();
-            ew4 P = P(ew4Var);
-            this.R = P;
-            O(P);
-            ew4 ew4Var2 = this.R;
-            if (ew4Var2 != null) {
-                z = this.U.g(3, ew4Var2) && !U(this.R);
-                this.X = z;
+            stickerSetCovered2 = stickerSetCovered;
+        } else {
+            stickerSetCovered2 = stickerSetCovered;
+            mf0Var.o(null, null, "webp", null, stickerSetCovered2);
+        }
+        w69 w69Var = this.f;
+        w69Var.setVisibility(0);
+        this.G = z2;
+        this.w = z2 || uz6.e0(i).E0(stickerSetCovered2.set.id, true);
+        boolean z6 = !znc.h(i).p() && fc7.d4(stickerSetCovered2);
+        this.x = z6;
+        cv8 cv8Var = this.n;
+        TextView textView2 = this.h;
+        if (z3) {
+            if (z6) {
+                cv8Var.setVisibility(0);
+                textView2.setVisibility(0);
+                w69Var.setVisibility(0);
+            } else {
+                cv8Var.setVisibility(0);
+                if (this.w) {
+                    textView2.setVisibility(0);
+                } else {
+                    w69Var.setVisibility(0);
+                }
             }
-            return false;
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            this.r = animatorSet2;
+            animatorSet2.setDuration(250L);
+            AnimatorSet animatorSet3 = this.r;
+            float[] fArr = {(!this.w || this.x) ? 0.0f : 1.0f};
+            Property property = View.ALPHA;
+            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property, fArr);
+            float[] fArr2 = {(!this.w || this.x) ? 0.0f : 1.0f};
+            Property property2 = View.SCALE_X;
+            ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property2, fArr2);
+            float[] fArr3 = {(!this.w || this.x) ? 0.0f : 1.0f};
+            Property property3 = View.SCALE_Y;
+            animatorSet3.playTogether(ofFloat, ofFloat2, ObjectAnimator.ofFloat(textView2, (Property<TextView, Float>) property3, fArr3), ObjectAnimator.ofFloat(w69Var, (Property<w69, Float>) property, (this.w || this.x) ? 0.0f : 1.0f), ObjectAnimator.ofFloat(w69Var, (Property<w69, Float>) property2, (this.w || this.x) ? 0.0f : 1.0f), ObjectAnimator.ofFloat(cv8Var, (Property<cv8, Float>) property3, !this.x ? 0.0f : 1.0f), ObjectAnimator.ofFloat(cv8Var, (Property<cv8, Float>) property2, !this.x ? 0.0f : 1.0f), ObjectAnimator.ofFloat(cv8Var, (Property<cv8, Float>) property3, !this.x ? 0.0f : 1.0f));
+            this.r.addListener(new wb4(this));
+            this.r.setInterpolator(new OvershootInterpolator(1.02f));
+            this.r.start();
+            return;
         }
-        z = this.X;
-        if (z) {
-            if (xnf.b(this.R.t) != 2 || K()) {
-                M(this.R);
-                this.X = false;
+        if (z6) {
+            cv8Var.setVisibility(0);
+            cv8Var.setAlpha(1.0f);
+            cv8Var.setScaleX(1.0f);
+            cv8Var.setScaleY(1.0f);
+            w69Var.setVisibility(4);
+            w69Var.setAlpha(0.0f);
+            w69Var.setScaleX(0.0f);
+            w69Var.setScaleY(0.0f);
+            textView2.setVisibility(4);
+            textView2.setAlpha(0.0f);
+            textView2.setScaleX(0.0f);
+            textView2.setScaleY(0.0f);
+            return;
+        }
+        cv8Var.setVisibility(8);
+        cv8Var.setAlpha(0.0f);
+        cv8Var.setScaleX(0.0f);
+        cv8Var.setScaleY(0.0f);
+        if (this.w) {
+            textView2.setVisibility(0);
+            textView2.setAlpha(1.0f);
+            textView2.setScaleX(1.0f);
+            textView2.setScaleY(1.0f);
+            w69Var.setVisibility(4);
+            w69Var.setAlpha(0.0f);
+            w69Var.setScaleX(0.0f);
+            w69Var.setScaleY(0.0f);
+            return;
+        }
+        w69Var.setVisibility(0);
+        w69Var.setAlpha(1.0f);
+        w69Var.setScaleX(1.0f);
+        w69Var.setScaleY(1.0f);
+        textView2.setVisibility(4);
+        textView2.setAlpha(0.0f);
+        textView2.setScaleX(0.0f);
+        textView2.setScaleY(0.0f);
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.wi));
+        hashSet.add(Integer.valueOf(p0c.xi));
+        hashSet.add(Integer.valueOf(p0c.X6));
+    }
+
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == xw7.D0) {
+            long longValue = ((Long) objArr[0]).longValue();
+            Long l = this.F;
+            if (l == null || l.longValue() != longValue) {
+                return;
             }
-            return false;
-        }
-        return true;
-    }
-
-    public boolean T(xd3 xd3Var) {
-        if (xd3Var.isEndOfStream()) {
-            return false;
-        }
-        long j = xd3Var.e - this.N;
-        xd3Var.e = j;
-        if (this.P == null || j >= 0) {
-            return false;
-        }
-        xd3Var.clear();
-        return true;
-    }
-
-    public boolean U(ew4 ew4Var) {
-        return false;
-    }
-
-    @Override // qi0
-    public final xy6 h() {
-        return this.T;
-    }
-
-    @Override // qi0
-    public final boolean l() {
-        return this.Q;
-    }
-
-    @Override // qi0
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // qi0
-    public final void q(boolean z, boolean z2) {
-        this.T.K(this.b, 0L);
-    }
-
-    @Override // qi0
-    public final void v() {
-        we3 we3Var = this.P;
-        if (we3Var != null) {
-            we3Var.i();
+            this.F = null;
+            TLRPC.TL_stickerSetNoCovered tL_stickerSetNoCovered = new TLRPC.TL_stickerSetNoCovered();
+            tL_stickerSetNoCovered.set = ((TLRPC.TL_messages_stickerSet) objArr[1]).set;
+            a(tL_stickerSetNoCovered, this.y, this.G, true);
         }
     }
 
-    @Override // qi0
-    public final void w() {
-        this.W = true;
+    public mf0 getImageView() {
+        return this.e;
     }
 
-    @Override // qi0
-    public final void x() {
-        this.W = false;
+    public TLRPC.StickerSetCovered getStickerSet() {
+        return this.s;
     }
 
-    @Override // qi0
-    public final void y(ew4[] ew4VarArr, long j, long j2, sb7 sb7Var) {
-        this.N = j;
+    public TextView getTextView() {
+        return this.c;
     }
 
-    public void N(xd3 xd3Var) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.E) {
+            xw7.f(this.b).n(this, xw7.D0);
+            this.E = false;
+        }
     }
 
-    public void O(ew4 ew4Var) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.y) {
+            canvas.drawLine(wi6.a0 ? 0.0f : bm.M(71.0f), getHeight() - 1, getWidth() - (wi6.a0 ? bm.M(71.0f) : 0), getHeight() - 1, p0c.h0);
+        }
     }
 
-    public ew4 P(ew4 ew4Var) {
-        return ew4Var;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(64.0f) + (this.y ? 1 : 0), TLObject.FLAG_30));
+        int measuredWidth = this.f.getMeasuredWidth();
+        TextView textView = this.h;
+        int measuredWidth2 = textView.getMeasuredWidth();
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
+        if (measuredWidth2 < measuredWidth) {
+            layoutParams.rightMargin = vu8.h(measuredWidth, measuredWidth2, 2, bm.M(14.0f));
+        } else {
+            layoutParams.rightMargin = bm.M(14.0f);
+        }
+        measureChildWithMargins(this.c, i, measuredWidth, i2, 0);
     }
 
-    public ew4 Q(ew4 ew4Var) {
-        return ew4Var;
+    public void setAddOnClickListener(View.OnClickListener onClickListener) {
+        this.f.setOnClickListener(onClickListener);
+        this.h.setOnClickListener(onClickListener);
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        w69 w69Var = this.f;
+        if (w69Var != null) {
+            w69Var.setProgressColor(p0c.v0(null, p0c.wi, false));
+            try {
+                Drawable background = w69Var.getBackground();
+                if (background != null && background == this.H && (background instanceof RippleDrawable)) {
+                    RippleDrawable rippleDrawable = (RippleDrawable) background;
+                    if (rippleDrawable.getNumberOfLayers() > 0 && rippleDrawable.getId(0) != 16908334 && (rippleDrawable.getDrawable(0) instanceof ShapeDrawable)) {
+                        int v0 = p0c.v0(null, p0c.xi, false);
+                        ShapeDrawable shapeDrawable = (ShapeDrawable) rippleDrawable.getDrawable(0);
+                        if (shapeDrawable.getPaint().getColor() == v0 && this.a == p0c.I.o()) {
+                            return;
+                        }
+                        this.a = p0c.I.o();
+                        shapeDrawable.getPaint().setColor(v0);
+                        rippleDrawable.setColor(ColorStateList.valueOf(g0c.b(v0)));
+                        rippleDrawable.invalidateSelf();
+                        return;
+                    }
+                }
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+            int v02 = p0c.v0(null, p0c.xi, false);
+            p0c.v0(null, p0c.zi, false);
+            w69Var.setBackground(g0c.e(v02, 14.0f));
+            this.H = w69Var.getBackground();
+        }
     }
 }

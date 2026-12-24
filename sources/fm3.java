@@ -1,35 +1,39 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fm3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bp3 b;
-    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
-    public final /* synthetic */ LaunchActivity d;
+    public final /* synthetic */ hm3 b;
 
-    public /* synthetic */ fm3(bp3 bp3Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ fm3(hm3 hm3Var, byte b) {
         this.a = b;
-        this.b = bp3Var;
-        this.c = tL_attachMenuBot;
-        this.d = launchActivity;
+        this.b = hm3Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        int i;
         byte b = this.a;
-        LaunchActivity launchActivity = this.d;
-        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
-        bp3 bp3Var = this.b;
+        hm3 hm3Var = this.b;
         switch (b) {
             case 0:
-                bp3Var.l4(tL_attachMenuBot, launchActivity);
+                om3 om3Var = hm3Var.f0;
+                Context context = hm3Var.getContext();
+                i = ((e) om3Var).currentAccount;
+                om3Var.showDialog(new qb6(3, i, null, context, om3Var));
                 break;
             default:
-                bp3Var.j4(tL_attachMenuBot, launchActivity);
+                om3 om3Var2 = hm3Var.f0;
+                hl3 hl3Var = om3Var2.N0;
+                if (hl3Var != null) {
+                    hl3Var.dismiss();
+                    om3Var2.N0 = null;
+                    break;
+                }
                 break;
         }
     }

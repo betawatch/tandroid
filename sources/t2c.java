@@ -1,46 +1,36 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.graphics.Point;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t2c implements wd {
+public final class t2c extends z6e {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ v2c b;
+    public final /* synthetic */ tw7 b;
 
-    public /* synthetic */ t2c(v2c v2cVar, byte b) {
+    public /* synthetic */ t2c(tw7 tw7Var, byte b) {
         this.a = b;
-        this.b = v2cVar;
+        this.b = tw7Var;
     }
 
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        v2c v2cVar = this.b;
-        switch (b) {
-            case 0:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(v2cVar.getContext());
-                String M0 = on6.M0(2131743498, null);
-                ee eeVar2 = alertDialog$Builder.a;
-                eeVar2.X = M0;
-                eeVar2.V = on6.M0(R.string.AppName, null);
-                alertDialog$Builder.j(on6.M0(2131751611, null), new t2c(v2cVar, (byte) 2));
-                alertDialog$Builder.g(on6.M0(2131752564, null), null);
-                alertDialog$Builder.o();
-                break;
+    @Override // z6e
+    public final void a() {
+        switch (this.a) {
             case 1:
-                v2cVar.a();
+                ((hyc) this.b).w.invalidate();
                 break;
-            default:
-                ee eeVar3 = new ee(3, null, v2cVar.getContext());
-                eeVar3.m0 = false;
-                TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
-                deleteaccount.reason = "Decline ToS update";
-                ConnectionsManager.getInstance(v2cVar.e).sendRequest(deleteaccount, new x9b(v2cVar, eeVar3, (byte) 12));
-                eeVar3.show();
+        }
+    }
+
+    @Override // z6e
+    public final void b(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                Point point = bm.q;
+                if ((point.x <= point.y) == (i <= i2)) {
+                    ((k3c) this.b).z0.invalidate();
+                    break;
+                }
                 break;
         }
     }

@@ -1,183 +1,320 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Arrays;
+import java.util.Locale;
+import org.json.JSONObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ws0 extends zp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
+public final class ws0 extends FrameLayout implements jfd, vp5 {
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public final int a;
+    public final long b;
+    public final k0c c;
+    public final ss0 d;
+    public final kfd e;
+    public final jd f;
+    public final wb h;
+    public final FrameLayout n;
+    public final l61 r;
+    public final int s;
+    public ffd w;
+    public final Rect x;
+    public int y;
 
-    public /* synthetic */ ws0(Object obj, byte b) {
-        this.c = b;
-        this.d = obj;
+    public ws0(Context context, int i, long j, k0c k0cVar, ss0 ss0Var) {
+        super(context);
+        this.x = new Rect();
+        this.F = true;
+        this.a = i;
+        this.b = j;
+        this.c = k0cVar;
+        this.d = ss0Var;
+        this.e = new kfd(this, bm.p);
+        this.s = p0c.u0(p0c.X5, k0cVar);
+        jd jdVar = new jd(context, ss0Var);
+        this.f = jdVar;
+        jdVar.setFillViewport(true);
+        jdVar.setVerticalScrollBarEnabled(false);
+        jdVar.setOverScrollMode(2);
+        wb wbVar = new wb((byte) 2, context, this);
+        this.h = wbVar;
+        jdVar.addView(wbVar, new FrameLayout.LayoutParams(-1, -2));
+        addView(jdVar, n6f.c(-1.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.n = frameLayout;
+        l61 i2 = m0c.i(24, k0cVar, context, true);
+        this.r = i2;
+        i2.setOnClickListener(new k1(this, (byte) 23));
+        frameLayout.addView(i2, n6f.d(-1, 48.0f, xw7.D1, 16.0f, 12.0f, 16.0f, 12.0f));
+        addView(frameLayout, n6f.e(-1, -2, 80));
+        k();
     }
 
-    @Override // zp
-    public final int i(int i) {
-        int i2;
-        ug7 ug7Var;
-        pg7 y7;
-        int i3;
-        mg7 d;
-        ug7 ug7Var2;
-        pg7 c;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        byte b = this.c;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((dt0) obj).n.getClass();
-                return 1;
-            case 1:
-                zw1 zw1Var = (zw1) obj;
-                iv1 iv1Var = zw1Var.G0;
-                int i9 = iv1Var.N;
-                if (i < i9 || i >= iv1Var.O || (i2 = i - i9) < 0 || i2 >= iv1Var.G().size() || (y7 = zw1Var.y7((ug7Var = (ug7) zw1Var.G0.G().get(i2)))) == null) {
-                    return 1000;
-                }
-                return y7.d(ug7Var).i;
-            case 2:
-                b52 b52Var = (b52) obj;
-                int i10 = b52Var.N;
-                byte b2 = b52Var.Q;
-                return i10 + (i % b2 != b2 - 1 ? cm.M(5.0f) : 0);
-            case 3:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                int d2 = chatAttachAlertPhotoLayout.V.d(i);
-                if (d2 == 2 || d2 == 7 || d2 == 8) {
-                    return chatAttachAlertPhotoLayout.U.J;
-                }
-                return 1;
-            case 4:
-                d24 d24Var = (d24) obj;
-                if (d24Var.Y.c.E(i) == null) {
-                    return d24Var.J;
-                }
-                d24Var.z1();
-                return d24Var.R.get(i);
-            case 5:
-                k24 k24Var = (k24) obj;
-                if (k24Var.c.d(i) != 2) {
-                    return k24Var.h;
-                }
-                return 1;
-            case 6:
-                o74 o74Var = (o74) obj;
-                i84 i84Var = o74Var.Y;
-                if (i == 0) {
-                    i84Var.r0.getClass();
-                }
-                gn9 adapter = i84Var.l0.getAdapter();
-                n74 n74Var = i84Var.n0;
-                if (adapter == n74Var && n74Var.y.isEmpty()) {
-                    return o74Var.J;
-                }
-                i84Var.r0.getClass();
-                o74Var.z1();
-                return o74Var.R.get(i);
-            case 7:
-                return (i == 0 || i == 1 || i == ((e25) obj).f.b() - 1) ? 3 : 1;
-            case 8:
-                u75 u75Var = (u75) obj;
-                zd4 zd4Var = u75Var.b2;
-                ksc kscVar = u75Var.S1;
-                if (kscVar == null || i == 0) {
-                    return zd4Var.J;
-                }
-                zqc G = kscVar.G(i - 1);
-                return (G == null || (i3 = G.v) == -1) ? zd4Var.J : i3;
-            case 9:
-                zb8 zb8Var = (zb8) obj;
-                int size = (zb8Var.x0.size() - 1) - i;
-                pg7 pg7Var = zb8Var.y0;
-                if (pg7Var == null || size < 0 || size >= pg7Var.d.size() || (d = pg7Var.d((ug7) pg7Var.d.get(size))) == null) {
-                    return 1000;
-                }
-                return d.i;
-            case 10:
-                ph7 ph7Var = (ph7) obj;
-                if (i < 0 || i >= ph7Var.r.f.size() || (c = ph7Var.c((ug7Var2 = (ug7) ph7Var.r.f.get(i)))) == null) {
-                    return 1000;
-                }
-                return c.d(ug7Var2).i;
-            case 11:
-                ui7 ui7Var = (ui7) obj;
-                ArrayList arrayList = ui7Var.Q;
-                ug7 ug7Var3 = (ug7) arrayList.get((arrayList.size() - 1) - i);
-                pg7 j = ui7Var.j(ug7Var3);
-                if (j != null) {
-                    return j.d(ug7Var3).i;
-                }
-                return 1000;
-            case 12:
-                jj8 jj8Var = (jj8) obj;
-                return ((i < jj8Var.f0 || i >= jj8Var.g0) && (i < jj8Var.h0 || i >= jj8Var.i0)) ? 3 : 1;
-            case 13:
-                so8 so8Var = (so8) obj;
-                if (so8Var.P.d(i) == 1 || so8Var.c0 || (so8Var.N == null && TextUtils.isEmpty(so8Var.w))) {
-                    return so8Var.Q.J;
-                }
-                int i11 = so8Var.V;
-                byte b3 = so8Var.k0;
-                return i11 + (i % b3 != b3 - 1 ? cm.M(2.0f) : 0);
-            case 14:
-                rf9 rf9Var = (rf9) obj;
-                if (rf9Var.e.d(i) == 0) {
-                    return rf9Var.r;
-                }
-                return 1;
-            case 15:
-                zqc G2 = ((ht9) obj).g2.G(i - 1);
-                if (G2 == null || (i4 = G2.v) == -1) {
-                    return 3;
-                }
-                return i4;
-            case 16:
-                bja bjaVar = (bja) obj;
-                zd4 zd4Var2 = bjaVar.U1;
-                ksc kscVar2 = bjaVar.a2;
-                if (kscVar2 == null) {
-                    return zd4Var2.J;
-                }
-                zqc G3 = kscVar2.G(i - 1);
-                return (G3 == null || (i5 = G3.v) == -1) ? zd4Var2.J : i5;
-            case 17:
-                eja ejaVar = (eja) obj;
-                zd4 zd4Var3 = ejaVar.R1;
-                ksc kscVar3 = ejaVar.X1;
-                if (kscVar3 == null) {
-                    return zd4Var3.J;
-                }
-                zqc G4 = kscVar3.G(i - 1);
-                return (G4 == null || (i6 = G4.v) == -1) ? zd4Var3.J : i6;
-            case 18:
-                t8b t8bVar = (t8b) obj;
-                zd4 zd4Var4 = t8bVar.b2;
-                o8b o8bVar = t8bVar.e2;
-                if (o8bVar == null || i == 0) {
-                    return zd4Var4.J;
-                }
-                zqc G5 = o8bVar.G(i - 1);
-                return (G5 == null || (i7 = G5.v) == -1) ? zd4Var4.J : i7;
-            case 19:
-                lmb lmbVar = (lmb) obj;
-                if ((lmbVar.P1 == null || !(lmbVar.m1.e.get(i) instanceof Integer)) && i != lmbVar.m1.h) {
-                    return 1;
-                }
-                return lmbVar.m1.d;
-            default:
-                zqc G6 = ((wsc) obj).V1.G(i - 1);
-                if (G6 == null || (i8 = G6.v) == -1) {
-                    return 3;
-                }
-                return i8;
+    @Override // vp5
+    public final void a(erb erbVar, RectF rectF) {
+        erbVar.b = true;
+    }
+
+    @Override // jfd
+    public final void b(boolean z) {
+        this.f.requestDisallowInterceptTouchEvent(z);
+    }
+
+    public final void c() {
+        g();
+        ffd ffdVar = this.w;
+        if (ffdVar != null) {
+            wed g = zed.g(ffdVar);
+            if (g != null) {
+                g.p = null;
+            }
+            ffd ffdVar2 = this.w;
+            wed g2 = zed.g(ffdVar2);
+            if (g2 != null && g2.o) {
+                zed.i();
+                g2.p = null;
+                zed.a.remove(g2.a);
+                ffdVar2.n();
+                ffdVar2.f = null;
+                ffdVar2.g = null;
+                ffdVar2.d = null;
+                zed.E();
+            }
+            this.w = null;
         }
+        this.e.r();
+    }
+
+    @Override // vp5
+    public final void e(Canvas canvas, RectF rectF) {
+        canvas.drawColor(this.s);
+        if (canvas.isHardwareAccelerated()) {
+            canvas.save();
+            wb wbVar = this.h;
+            int left = wbVar.getLeft();
+            jd jdVar = this.f;
+            canvas.translate(left - jdVar.getScrollX(), wbVar.getTop() - jdVar.getScrollY());
+            this.e.c(canvas, wbVar.getWidth());
+            canvas.restore();
+        }
+    }
+
+    public final void f() {
+        String d;
+        if (this.G || this.w == null || !this.E || !this.F || getWidth() <= 0 || getHeight() <= 0) {
+            return;
+        }
+        this.G = true;
+        this.w.m(getWidth());
+        h();
+        ffd ffdVar = this.w;
+        int[] iArr = rfd.a;
+        k0c k0cVar = this.c;
+        boolean a = k0cVar != null ? k0cVar.a() : p0c.I.o();
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("colorScheme", a ? "dark" : "light");
+            JSONObject u = by0.u(k0cVar, true);
+            if (u != null) {
+                jSONObject.put("params", u);
+            }
+            JSONObject f = rfd.f();
+            f.put("padding", "8px 16px");
+            jSONObject.put("text", f);
+            d = jSONObject.toString();
+        } catch (Exception e) {
+            zf4.g(e, true);
+            d = rfd.d(a);
+        }
+        ffdVar.k(d);
+        ffd ffdVar2 = this.w;
+        kfd kfdVar = this.e;
+        kfdVar.b(ffdVar2);
+        kfdVar.q(true);
+        wed g = zed.g(this.w);
+        if (g != null) {
+            g.p = this;
+        }
+        zed.u(this.w);
+        wb wbVar = this.h;
+        wbVar.requestLayout();
+        wbVar.invalidate();
+    }
+
+    public final void g() {
+        if (this.G) {
+            this.G = false;
+            kfd kfdVar = this.e;
+            kfdVar.q(false);
+            kfdVar.r();
+            ffd ffdVar = this.w;
+            if (ffdVar != null) {
+                zed.r(ffdVar);
+            }
+        }
+    }
+
+    public View getBottomBar() {
+        return this.n;
+    }
+
+    public View getWidgetView() {
+        return this.h;
+    }
+
+    public final void h() {
+        if (this.w == null || getHeight() <= 0) {
+            return;
+        }
+        float f = bm.p;
+        float M = bm.M(72.0f);
+        ffd ffdVar = this.w;
+        Rect rect = this.x;
+        float f2 = rect.top / f;
+        float f3 = rect.bottom / f;
+        float f4 = rect.left / f;
+        float f5 = rect.right / f;
+        float f6 = this.y / f;
+        float f7 = M / f;
+        float height = getHeight() / f;
+        synchronized (ffdVar) {
+            String format = String.format(Locale.US, "{\"device\":{\"top\":%.2f,\"right\":%.2f,\"bottom\":%.2f,\"left\":%.2f},\"content\":{\"top\":%.2f,\"right\":0,\"bottom\":%.2f,\"left\":0,\"cornerLeft\":0,\"cornerRight\":0},\"viewportHeight\":%.2f}", Float.valueOf(f2), Float.valueOf(f5), Float.valueOf(f3), Float.valueOf(f4), Float.valueOf(f6), Float.valueOf(f7), Float.valueOf(height));
+            if (format.equals(ffdVar.w)) {
+                return;
+            }
+            ffdVar.w = format;
+            ffdVar.x = true;
+            bm.g3(new efd(ffdVar, (byte) 1));
+        }
+    }
+
+    @Override // jfd
+    public final void i() {
+        this.h.invalidate();
+        this.d.a();
+    }
+
+    @Override // jfd
+    public final void j() {
+        this.h.requestLayout();
+    }
+
+    public final void k() {
+        String M0;
+        ss0 ss0Var = this.d;
+        vs0 vs0Var = ss0Var.a;
+        TLRPC.Dialog S0 = vs0Var.getMessagesController().S0(vs0Var.a);
+        if (S0 == null || S0.top_message == 0 || ss0Var.a.e0()) {
+            M0 = wi6.M0(2131744396, null);
+        } else {
+            vs0 vs0Var2 = ss0Var.a;
+            TLRPC.User Z1 = vs0Var2.getMessagesController().Z1(Long.valueOf(vs0Var2.a));
+            M0 = (Z1 == null || !Z1.bot_has_main_app) ? wi6.M0(2131752987, null) : wi6.M0(2131746300, null);
+        }
+        this.r.i(M0, false, true);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.E = true;
+        f();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.E = false;
+        g();
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        ffd ffdVar = this.w;
+        if (ffdVar != null && this.G) {
+            ffdVar.m(i);
+            h();
+        }
+        bm.g3(new vz(this, (byte) 27));
+    }
+
+    public void setActive(boolean z) {
+        if (this.F == z) {
+            return;
+        }
+        this.F = z;
+        if (z) {
+            f();
+        } else {
+            g();
+        }
+    }
+
+    public void setChromeTop(int i) {
+        if (this.y == i) {
+            return;
+        }
+        this.y = i;
+        h();
+    }
+
+    public void setWidget(TL_bots.TL_botProfileWidget tL_botProfileWidget) {
+        ffd ffdVar;
+        ConcurrentHashMap concurrentHashMap = zed.a;
+        if (tL_botProfileWidget == null || tL_botProfileWidget.payload == null) {
+            ffdVar = null;
+        } else {
+            StringBuilder sb = new StringBuilder("tg-widget:profile/");
+            int i = this.a;
+            sb.append(i);
+            sb.append("/");
+            long j = this.b;
+            sb.append(j);
+            sb.append("/");
+            sb.append(Arrays.hashCode(tL_botProfileWidget.payload));
+            sb.append("/");
+            sb.append(tL_botProfileWidget.can_query ? 1 : 0);
+            sb.append(tL_botProfileWidget.background_query ? 1 : 0);
+            String sb2 = sb.toString();
+            ConcurrentHashMap concurrentHashMap2 = zed.a;
+            wed wedVar = (wed) concurrentHashMap2.get(sb2);
+            if (wedVar == null) {
+                wed wedVar2 = new wed(sb2, i, j, tL_botProfileWidget);
+                concurrentHashMap2.put(sb2, wedVar2);
+                en7 a0 = en7.a0(wedVar2.b);
+                a0.a.b(new c5d(a0, wedVar2, (byte) 25));
+            } else {
+                wedVar.s = tL_botProfileWidget.public_data_hash;
+                zed.a(wedVar, zed.C(tL_botProfileWidget.chat_data), zed.C(tL_botProfileWidget.public_data));
+            }
+            ffdVar = zed.h(sb2);
+        }
+        if (ffdVar == this.w) {
+            return;
+        }
+        c();
+        this.w = ffdVar;
+        f();
+    }
+
+    @Override // jfd
+    public final void d() {
+    }
+
+    @Override // jfd
+    public void setCursor(String str) {
     }
 }

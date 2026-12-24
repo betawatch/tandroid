@@ -1,45 +1,47 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import android.widget.ViewSwitcher;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public interface f5c {
+    void C(float f);
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public class f5c extends ViewSwitcher {
-    public final void a(CharSequence charSequence, boolean z, boolean z2) {
-        if (z2 || !TextUtils.equals(charSequence, getCurrentView().getText())) {
-            if (!z) {
-                getCurrentView().setText(charSequence);
-            } else {
-                getNextView().setText(charSequence);
-                showNext();
-            }
-        }
-    }
+    void E(boolean z);
 
-    @Override // android.widget.ViewSwitcher, android.widget.ViewAnimator, android.view.ViewGroup
-    public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
-        if (view instanceof TextView) {
-            super.addView(view, i, layoutParams);
-        } else {
-            ce8.d();
-        }
-    }
+    void H(float f, int i);
 
-    @Override // android.widget.ViewAnimator
-    public TextView getCurrentView() {
-        return (TextView) super.getCurrentView();
-    }
+    void I(float f);
 
-    @Override // android.widget.ViewSwitcher
-    public TextView getNextView() {
-        return (TextView) super.getNextView();
-    }
+    void O(long j);
 
-    public void setText(CharSequence charSequence) {
-        a(charSequence, true, false);
-    }
+    void P(boolean z);
+
+    void T(float f, int i);
+
+    void V(float f);
+
+    void Y(float f);
+
+    void a0(float f, int i);
+
+    void b(int i);
+
+    void b0(float f);
+
+    void c0();
+
+    void f(float f);
+
+    void g0(float f);
+
+    void h0(int i, long j);
+
+    void i0(long j);
+
+    void k(float f);
+
+    void p(long j, boolean z);
+
+    void t();
+
+    void v(boolean z, float f);
 }

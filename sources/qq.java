@@ -1,31 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.util.AttributeSet;
+import android.app.Activity;
+import android.content.ClipData;
+import android.os.Build;
+import android.text.Selection;
+import android.text.Spannable;
+import android.view.DragEvent;
 import android.view.View;
-import android.widget.RatingBar;
-import org.telegram.messenger.beta.R;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class qq extends RatingBar {
-    public final yk2 a;
-
-    public qq(Context context, AttributeSet attributeSet) {
-        super(context, attributeSet, R.attr.ratingBarStyle);
-        s9c.a(getContext(), this);
-        yk2 yk2Var = new yk2((Object) this, (byte) 1);
-        this.a = yk2Var;
-        yk2Var.M(attributeSet, R.attr.ratingBarStyle);
+public abstract class qq {
+    public static boolean a(DragEvent dragEvent, TextView textView, Activity activity) {
+        ky2 ky2Var;
+        activity.requestDragAndDropPermissions(dragEvent);
+        int offsetForPosition = textView.getOffsetForPosition(dragEvent.getX(), dragEvent.getY());
+        textView.beginBatchEdit();
+        try {
+            Selection.setSelection((Spannable) textView.getText(), offsetForPosition);
+            ClipData clipData = dragEvent.getClipData();
+            if (Build.VERSION.SDK_INT >= 31) {
+                ky2Var = new jy2(clipData, 3);
+            } else {
+                ly2 ly2Var = new ly2();
+                ly2Var.b = clipData;
+                ly2Var.c = (byte) 3;
+                ky2Var = ly2Var;
+            }
+            cvc.j(textView, ky2Var.build());
+            textView.endBatchEdit();
+            return true;
+        } catch (Throwable th) {
+            textView.endBatchEdit();
+            throw th;
+        }
     }
 
-    @Override // android.widget.RatingBar, android.widget.AbsSeekBar, android.widget.ProgressBar, android.view.View
-    public final synchronized void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        Bitmap bitmap = (Bitmap) this.a.c;
-        if (bitmap != null) {
-            setMeasuredDimension(View.resolveSizeAndState(bitmap.getWidth() * getNumStars(), i, 0), getMeasuredHeight());
+    public static boolean b(DragEvent dragEvent, View view, Activity activity) {
+        ky2 ky2Var;
+        activity.requestDragAndDropPermissions(dragEvent);
+        ClipData clipData = dragEvent.getClipData();
+        if (Build.VERSION.SDK_INT >= 31) {
+            ky2Var = new jy2(clipData, 3);
+        } else {
+            ly2 ly2Var = new ly2();
+            ly2Var.b = clipData;
+            ly2Var.c = (byte) 3;
+            ky2Var = ly2Var;
         }
+        cvc.j(view, ky2Var.build());
+        return true;
     }
 }

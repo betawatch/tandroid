@@ -1,200 +1,118 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.io.Serializable;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class a94 extends LinearLayout implements c6c {
-    public final f6c a;
-    public final FrameLayout[] b;
-    public final xf0[] c;
-    public final FrameLayout[] d;
-    public final FrameLayout[] e;
-    public final float[] f;
-    public final int[] h;
-    public yvc n;
-    public zqc r;
-    public int s;
-    public ValueAnimator w;
-    public int x;
-    public static final int[] y = {R.raw.topics_tabs, R.raw.topics_list, R.raw.topics_sidebar};
-    public static final int[] H = {2131743507, 2131743508, 2131743504};
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class a94 extends Exception {
+    public static final String E;
+    public static final String F;
+    public static final String G;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public final int a;
+    public final long b;
+    public final Bundle c;
+    public final byte d;
+    public final String e;
+    public final int f;
+    public final is4 h;
+    public final int n;
+    public final f77 r;
+    public final boolean s;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v5 */
-    public a94(Context context, f6c f6cVar) {
-        super(context);
-        int i = 3;
-        this.b = new FrameLayout[3];
-        this.c = new xf0[3];
-        this.d = new FrameLayout[3];
-        this.e = new FrameLayout[3];
-        this.f = new float[3];
-        this.h = new int[3];
-        int i2 = -1;
-        this.s = -1;
-        this.a = f6cVar;
-        ?? r5 = 0;
-        setOrientation(0);
-        setPadding(cm.M(8.0f), 0, cm.M(8.0f), 0);
-        setClipChildren(false);
-        int i3 = 0;
-        while (i3 < i) {
-            FrameLayout frameLayout = new FrameLayout(context);
-            frameLayout.setClipChildren(r5);
-            nkf.b(frameLayout, 0.05f, 1.25f);
-            frameLayout.setOnClickListener(new v0(this, i3, (byte) 6));
-            addView(frameLayout, zdf.p(r5, i2, 1.0f, v18.D1));
-            this.b[i3] = frameLayout;
-            xf0 xf0Var = new xf0(context);
-            xf0Var.setImageDrawable(new bi9(y[i3], cm.M(160.0f), cm.M(160.0f)));
-            frameLayout.addView(xf0Var, zdf.d(v18.p2, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
-            this.c[i3] = xf0Var;
-            FrameLayout frameLayout2 = new FrameLayout(context);
-            TextView b = ymf.b(context, 14.0f, j6c.t6, true, null);
-            int[] iArr = H;
-            b.setText(on6.M0(iArr[i3], null));
-            b.setSingleLine();
-            b.setPadding(cm.M(10.0f), r5, cm.M(10.0f), r5);
-            frameLayout2.addView(b, zdf.e(-2, -2, 17));
-            FrameLayout frameLayout3 = new FrameLayout(context);
-            frameLayout3.setPadding(cm.M(10.0f), r5, cm.M(10.0f), r5);
-            int M = cm.M(13.0f);
-            int i4 = j6c.xi;
-            ShapeDrawable Y = j6c.Y(M, j6c.u0(i4, f6cVar));
-            i7c M2 = m7c.M(i4);
-            frameLayout3.setBackground(Y);
-            m7c.j(frameLayout3, Y, M2, null, f6cVar);
-            frameLayout2.addView(frameLayout3, zdf.e(-2, 26, 17));
-            TextView b2 = ymf.b(context, 14.0f, j6c.a6, true, null);
-            b2.setText(on6.M0(iArr[i3], null));
-            b2.setSingleLine();
-            frameLayout3.addView(b2, zdf.e(-2, -2, 17));
-            frameLayout.addView(frameLayout2, zdf.e(-2, 26, 49));
-            this.d[i3] = frameLayout2;
-            this.e[i3] = frameLayout3;
-            i3++;
-            i = 3;
-            i2 = -1;
-            r5 = 0;
-        }
-        boolean z = r5;
-        b(z ? 1 : 0, z);
+    static {
+        String str = spc.a;
+        w = "0";
+        x = "1";
+        y = "2";
+        E = "3";
+        F = "4";
+        G = "5";
     }
 
-    public final void a() {
-        for (int i = 0; i < 3; i++) {
-            int i2 = j6c.w6;
-            f6c f6cVar = this.a;
-            int f = lq2.f(this.f[i], j6c.u0(i2, f6cVar), j6c.u0(j6c.xi, f6cVar));
-            int[] iArr = this.h;
-            if (f != iArr[i]) {
-                iArr[i] = f;
-                xf0[] xf0VarArr = this.c;
-                xf0VarArr[i].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-                xf0VarArr[i].invalidate();
-            }
-        }
-    }
-
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(j6c.w6));
-    }
-
-    /* JADX WARN: Type inference failed for: r9v6, types: [float[], java.io.Serializable] */
-    public final void b(int i, boolean z) {
-        if (this.s != i) {
-            this.s = i;
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.w = null;
-            }
-            int i2 = 0;
-            while (true) {
-                if (i2 >= 3) {
-                    break;
-                }
-                float f = i2 != i ? 0.0f : 1.0f;
-                FrameLayout[] frameLayoutArr = this.e;
-                if (z) {
-                    wz8.u(frameLayoutArr[i2].animate().scaleX(f).scaleY(f).alpha(f), i83.h, 320L);
-                } else {
-                    frameLayoutArr[i2].animate().cancel();
-                    frameLayoutArr[i2].setScaleX(f);
-                    frameLayoutArr[i2].setScaleY(f);
-                    frameLayoutArr[i2].setAlpha(f);
-                }
-                i2++;
-            }
-            float[] fArr = this.f;
-            if (z) {
-                ?? r9 = (float[]) fArr.clone();
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                this.w = ofFloat;
-                ofFloat.addUpdateListener(new y84(this, (Serializable) r9, i, (byte) 0));
-                this.w.addListener(new bk2(this, (byte) 22));
-                this.w.setInterpolator(i83.h);
-                this.w.setDuration(320L);
-                this.w.start();
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public a94(int i, Throwable th, int i2, String str, int i3, is4 is4Var, int i4, f77 f77Var, boolean z) {
+        this(r0, th, i2, i, r5, r6, r7, i4, f77Var, SystemClock.elapsedRealtime(), z);
+        String str2;
+        int i5;
+        is4 is4Var2;
+        String str3;
+        String str4;
+        if (i == 0) {
+            str2 = str;
+            i5 = i3;
+            is4Var2 = is4Var;
+            str3 = "Source error";
+        } else if (i != 1) {
+            str3 = i != 3 ? "Unexpected runtime error" : "Remote error";
+            str2 = str;
+            i5 = i3;
+            is4Var2 = is4Var;
+        } else {
+            StringBuilder sb = new StringBuilder();
+            str2 = str;
+            sb.append(str2);
+            sb.append(" error, index=");
+            i5 = i3;
+            sb.append(i5);
+            sb.append(", format=");
+            is4Var2 = is4Var;
+            sb.append(is4Var2);
+            sb.append(", format_supported=");
+            String str5 = spc.a;
+            if (i4 == 0) {
+                str4 = "NO";
+            } else if (i4 == 1) {
+                str4 = "NO_UNSUPPORTED_SUBTYPE";
+            } else if (i4 == 2) {
+                str4 = "NO_UNSUPPORTED_DRM";
+            } else if (i4 == 3) {
+                str4 = "NO_EXCEEDS_CAPABILITIES";
             } else {
-                int i3 = 0;
-                while (i3 < 3) {
-                    fArr[i3] = i3 == i ? 1.0f : 0.0f;
-                    i3++;
+                if (i4 != 4) {
+                    cub.a();
+                    throw null;
                 }
-                a();
+                str4 = "YES";
             }
-            bi9 x = this.c[i].getImageReceiver().x();
-            if (x != null) {
-                if (x.p() > 0.8f) {
-                    x.P(false, 0.0f);
-                }
-                x.D(true);
-            }
+            sb.append(str4);
+            str3 = sb.toString();
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int max = Math.max(cm.M(48.0f), Math.min(cm.M(160.0f), (int) (((((size - getPaddingLeft()) - getPaddingRight()) / 3) - cm.M(8.0f)) / 0.61f)));
-        if (max != this.x) {
-            this.x = max;
-            for (int i3 = 0; i3 < 3; i3++) {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.c[i3].getLayoutParams();
-                layoutParams.height = max;
-                layoutParams.width = max;
-                ((FrameLayout.LayoutParams) this.d[i3].getLayoutParams()).topMargin = cm.M(22.0f) + max;
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(66.0f) + max, TLObject.FLAG_30));
+    public final a94 a(f77 f77Var) {
+        String message = getMessage();
+        String str = spc.a;
+        return new a94(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, f77Var, this.b, this.s);
     }
 
-    @Override // c6c
-    public final void updateColors() {
-        try {
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator == null || !valueAnimator.isRunning()) {
-                a();
-            }
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public a94(String str, Throwable th, int i, int i2, String str2, int i3, is4 is4Var, int i4, f77 f77Var, long j, boolean z) {
+        super(str, th);
+        Bundle bundle = Bundle.EMPTY;
+        Bundle bundle2 = Bundle.EMPTY;
+        this.a = i;
+        this.c = bundle2;
+        this.b = j;
+        uaf.f(!z || i2 == 1);
+        uaf.f(th != null || i2 == 3);
+        this.d = i2;
+        this.e = str2;
+        this.f = i3;
+        this.h = is4Var;
+        this.n = i4;
+        this.r = f77Var;
+        this.s = z;
+    }
+
+    public a94(int i, Exception exc, int i2) {
+        this(i, exc, i2, null, -1, null, 4, null, false);
     }
 }

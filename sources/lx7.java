@@ -1,23 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.app.Notification;
+import android.os.Build;
+import android.support.v4.media.session.MediaSessionCompat$Token;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class lx7 extends FrameLayout {
-    public final FrameLayout a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class lx7 extends tx7 {
+    public int[] e;
+    public MediaSessionCompat$Token f;
 
-    public lx7(Context context) {
-        super(context);
-        setClipChildren(false);
-        setClipToPadding(false);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.a = frameLayout;
-        addView(frameLayout, zdf.e(-1, -2, 80));
-    }
-
-    public FrameLayout getContent() {
-        return this.a;
+    @Override // tx7
+    public final void b(w41 w41Var) {
+        int i = Build.VERSION.SDK_INT;
+        Notification.Builder builder = (Notification.Builder) w41Var.c;
+        if (i >= 34) {
+            ax7.d(builder, ax7.b(bx7.a(ax7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
+        } else {
+            ax7.d(builder, ax7.b(ax7.a(), this.e, this.f));
+        }
     }
 }

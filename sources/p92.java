@@ -1,10 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.SystemClock;
+import android.text.StaticLayout;
+import android.view.View;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class p92 extends gxb {
-    @Override // gxb
-    public final int d() {
-        return 3;
+public final class p92 {
+    public final View a;
+    public final String b;
+    public wjb c;
+    public ArrayList d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public long h;
+    public float i;
+    public String j;
+    public float k;
+    public StaticLayout l;
+    public float m;
+    public long n;
+
+    public p92(View view, String str) {
+        this.a = view;
+        this.b = str;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        this.h = uptimeMillis;
+        this.n = uptimeMillis;
+    }
+
+    public final void a() {
+        wjb wjbVar = this.c;
+        if (wjbVar != null) {
+            wjbVar.e();
+            this.c = null;
+        }
+        this.d = null;
+        this.e = false;
+        this.l = null;
+        this.j = null;
     }
 }

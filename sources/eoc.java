@@ -1,6 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface eoc {
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class eoc extends xkc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        xkc.h(new eoc());
+    }
+
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        foc focVar = (foc) view;
+        int i = ykcVar.k;
+        CharSequence charSequence = ykcVar.m;
+        CharSequence charSequence2 = ykcVar.n;
+        boolean z2 = ykcVar.r;
+        boolean z3 = ykcVar.s;
+        int i2 = ykcVar.A;
+        TextView textView = focVar.e;
+        focVar.h = z2;
+        focVar.n = z3;
+        focVar.b.setImageResource(i);
+        ImageView imageView = focVar.f;
+        if (i2 != 0) {
+            imageView.setVisibility(0);
+            imageView.setImageResource(i2);
+        } else {
+            imageView.setVisibility(8);
+        }
+        focVar.d.setText(charSequence);
+        textView.setText(charSequence2);
+        textView.setVisibility(TextUtils.isEmpty(charSequence2) ? 8 : 0);
+        int M = bm.M(TextUtils.isEmpty(charSequence2) ? 15.0f : 10.0f);
+        focVar.c.setPadding(0, M, 0, M);
+        focVar.updateColors();
+    }
+
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new foc(context, k0cVar);
+    }
 }

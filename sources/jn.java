@@ -1,51 +1,195 @@
 // default package
 
+import android.content.Context;
+import android.graphics.RectF;
 import android.view.View;
+import android.widget.LinearLayout;
+import j$.util.Comparator$-CC;
+import j$.util.Comparator$-EL;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class jn implements wi6, fk3 {
-    public final View a;
-    public boolean b;
-    public boolean c;
-    public byte d;
+public abstract class jn extends LinearLayout {
+    public static final Comparator r = Comparator$-EL.thenComparingInt(Comparator$-CC.comparingInt(new hn((byte) 0)), new hn((byte) 1));
+    public final HashMap a;
+    public final ArrayList b;
+    public final ge6 c;
+    public boolean d;
     public int e;
+    public int f;
+    public Runnable h;
+    public float n;
 
-    public jn(View view) {
-        this.a = view;
+    public jn(Context context) {
+        super(context);
+        this.a = new HashMap();
+        this.b = new ArrayList();
+        this.c = new ge6(new m0(this, (byte) 18), a73.h, 420L);
     }
 
-    @Override // fk3
     public final void a() {
-        if (!this.b) {
-            this.a.setVisibility(8);
+        this.f = 0;
+        this.e = 0;
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            in inVar = (in) this.a.get(childAt);
+            if (childAt.getVisibility() == 0 && inVar != null && inVar.b) {
+                this.e = childAt.getMeasuredWidth() + this.e;
+                this.f = childAt.getMeasuredHeight() + this.f;
+            }
         }
-        this.c = false;
     }
 
-    @Override // wi6
-    public final int b(boolean z) {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof jn)) {
-            return false;
+    public final void b() {
+        ArrayList arrayList = this.c.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            de6 de6Var = (de6) obj;
+            View view = ((in) de6Var.a).a;
+            RectF b = de6Var.b();
+            if (getOrientation() == 1) {
+                view.setTranslationY((getPaddingTop() + b.top) - view.getTop());
+            } else {
+                view.setTranslationX((getPaddingLeft() + b.left) - view.getLeft());
+            }
+            g(view, de6Var.c());
         }
-        return this.a.equals(((jn) obj).a);
+        float f = getMetadata().g.a;
+        if (this.n != f) {
+            this.n = f;
+            Runnable runnable = this.h;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
     }
 
-    @Override // wi6
-    public final int getHeight() {
-        return this.a.getMeasuredHeight();
+    public final float c(float f) {
+        return (f * getMetadata().c.a) + getMetadata().g.a;
     }
 
-    @Override // wi6
-    public final int getWidth() {
-        return this.a.getMeasuredWidth();
+    public final boolean e(View view) {
+        in inVar = (in) this.a.get(view);
+        return inVar != null && inVar.b;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public abstract void f();
+
+    public void g(View view, float f) {
+        float V1 = bm.V1(0.95f, 1.0f, f);
+        view.setAlpha(f);
+        view.setScaleX(V1);
+        view.setScaleY(V1);
+    }
+
+    public float getAnimatedHeightWithPadding() {
+        return c(getPaddingBottom() + getPaddingTop());
+    }
+
+    public int getEntriesCount() {
+        return this.c.b.size();
+    }
+
+    public fe6 getMetadata() {
+        return this.c.d;
+    }
+
+    public int getSumHeightOfAllVisibleChild() {
+        return this.f;
+    }
+
+    public int getSumWidthOfAllVisibleChild() {
+        return this.e;
+    }
+
+    public final void h(View view) {
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void i(int i, View view) {
+        in inVar = (in) this.a.get(view);
+        if (inVar != null) {
+            inVar.d = i;
+        }
+    }
+
+    public final void j(View view, boolean z, boolean z2) {
+        in inVar;
+        if (view == null || (inVar = (in) this.a.get(view)) == null) {
+            return;
+        }
+        View view2 = inVar.a;
+        if (inVar.b != z) {
+            inVar.b = z;
+            if (z) {
+                view2.setVisibility(0);
+            } else if (!inVar.c) {
+                view2.setVisibility(8);
+            }
+            if (!z2) {
+                this.d = true;
+            }
+            requestLayout();
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        ArrayList arrayList = this.b;
+        arrayList.clear();
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            in inVar = (in) this.a.get(childAt);
+            if (inVar != null) {
+                inVar.e = i5;
+                if (childAt.getVisibility() == 0 && inVar.b) {
+                    arrayList.add(inVar);
+                }
+            }
+        }
+        Collections.sort(arrayList, r);
+        this.c.m(arrayList, !this.d);
+        int size = arrayList.size();
+        int i6 = 0;
+        while (i6 < size) {
+            Object obj = arrayList.get(i6);
+            i6++;
+            ((in) obj).c = true;
+        }
+        this.d = false;
+        b();
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        a();
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        view.setVisibility(8);
+        this.a.put(view, new in(view));
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewRemoved(View view) {
+        super.onViewRemoved(view);
+        this.a.remove(view);
+    }
+
+    public void setOnAnimatedHeightChangedListener(Runnable runnable) {
+        this.h = runnable;
     }
 }

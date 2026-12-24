@@ -1,40 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ix5 extends bv6 {
-    public final /* synthetic */ byte g;
-    public final String h;
-    public final String i;
+public final class ix5 extends oz2 {
+    public Object a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ eyf c;
+    public int d;
 
-    public /* synthetic */ ix5(String str, String str2, byte b) {
-        this.g = b;
-        this.h = str;
-        this.i = str2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ix5(eyf eyfVar, oz2 oz2Var) {
+        super(oz2Var);
+        this.c = eyfVar;
     }
 
-    @Override // bv6
-    public final void a(ube ubeVar) {
-        switch (this.g) {
-            case 0:
-                ubeVar.i(this);
-                break;
-            default:
-                ubeVar.s(this);
-                break;
-        }
-    }
-
-    @Override // bv6
-    public final String f() {
-        byte b = this.g;
-        String str = this.i;
-        String str2 = this.h;
-        switch (b) {
-            case 0:
-                return "destination=" + str2 + ", title=" + str;
-            default:
-                return "destination=" + str2 + ", title=" + str;
-        }
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.d |= TLObject.FLAG_31;
+        return this.c.B(null, this);
     }
 }

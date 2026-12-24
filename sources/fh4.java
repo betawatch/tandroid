@@ -1,266 +1,470 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.TextView;
+import android.net.Uri;
+import j$.util.Objects;
+import j$.util.concurrent.ConcurrentHashMap;
+import j$.util.concurrent.ConcurrentMap$-EL;
+import java.io.File;
+import java.io.IOException;
+import java.io.RandomAccessFile;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.GroupCallEngine;
+import org.telegram.tgnet.TLRPC;
+import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class fh4 extends yqc {
-    static {
-        yqc.h(new fh4());
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class fh4 implements x93, ff4 {
+    public static final ConcurrentHashMap I = new ConcurrentHashMap();
+    public static final ConcurrentHashMap J = new ConcurrentHashMap();
+    public boolean E = true;
+    public final ArrayList F = new ArrayList(1);
+    public int G;
+    public da3 H;
+    public ef4 a;
+    public Uri b;
+    public long c;
+    public long d;
+    public long e;
+    public boolean f;
+    public long h;
+    public CountDownLatch n;
+    public RandomAccessFile r;
+    public TLRPC.TL_document s;
+    public Object w;
+    public int x;
+    public File y;
+
+    public static Uri k(int i, Object obj, TLRPC.Document document) {
+        String t = uf4.t(null, document);
+        uf4.I(i);
+        File L = uf4.L(document);
+        if (L != null && L.exists()) {
+            return Uri.fromFile(L);
+        }
+        try {
+            StringBuilder sb = new StringBuilder("?account=");
+            sb.append(i);
+            sb.append("&id=");
+            sb.append(document.id);
+            sb.append("&hash=");
+            sb.append(document.access_hash);
+            sb.append("&dc=");
+            sb.append(document.dc_id);
+            sb.append("&size=");
+            sb.append(document.size);
+            sb.append("&mime=");
+            sb.append(URLEncoder.encode(document.mime_type, "UTF-8"));
+            sb.append("&rid=");
+            sb.append(uf4.I(i).H(obj));
+            sb.append("&name=");
+            sb.append(URLEncoder.encode(uf4.D(document), "UTF-8"));
+            sb.append("&reference=");
+            byte[] bArr = document.file_reference;
+            if (bArr == null) {
+                bArr = new byte[0];
+            }
+            sb.append(Utilities.f(bArr));
+            return Uri.parse("tg://" + t + sb.toString());
+        } catch (UnsupportedEncodingException e) {
+            zf4.g(e, true);
+            return null;
+        }
     }
 
-    public static zqc i(gh4 gh4Var) {
-        zqc M = zqc.M(fh4.class);
-        M.H = gh4Var;
-        StringBuilder sb = new StringBuilder(gh4Var.b);
-        sb.append('|');
-        sb.append(gh4Var.d);
-        sb.append('|');
-        sb.append((CharSequence) gh4Var.c);
-        sb.append("|null|");
-        sb.append(gh4Var.g);
-        sb.append('|');
-        sb.append(gh4Var.h != null);
-        ArrayList arrayList = gh4Var.i;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            eh4 eh4Var = (eh4) obj;
-            sb.append('|');
-            sb.append(eh4Var.a);
-            sb.append(gh4Var.j.contains(eh4Var.a) ? '+' : '-');
+    @Override // ff4
+    public final void a() {
+        CountDownLatch countDownLatch = this.n;
+        this.n = null;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
         }
-        ArrayList arrayList2 = gh4Var.l;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList2.get(i2);
-            i2++;
-            sb.append('|');
-            sb.append((CharSequence) ((ch4) obj2).a);
-            sb.append(true);
-        }
-        sb.append('|');
-        sb.append(gh4Var.m != null);
-        M.I = sb.toString();
-        return M;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:86:0x01d5 A[LOOP:1: B:84:0x01cf->B:86:0x01d5, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x01f7  */
-    @Override // yqc
+    @Override // x93
+    public final void addTransferListener(ufc ufcVar) {
+        ufcVar.getClass();
+        ArrayList arrayList = this.F;
+        if (arrayList.contains(ufcVar)) {
+            return;
+        }
+        arrayList.add(ufcVar);
+        this.G++;
+    }
+
+    @Override // x93
+    public final void close() {
+        zf4.d("FileStreamLoadOperation " + this.s.id + " close me=" + this);
+        ef4 ef4Var = this.a;
+        byte b = 1;
+        if (ef4Var != null) {
+            Utilities.d.b(new ve4(ef4Var, this, b));
+        }
+        RandomAccessFile randomAccessFile = this.r;
+        if (randomAccessFile != null) {
+            try {
+                randomAccessFile.close();
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+            this.r = null;
+        }
+        this.b = null;
+        I.remove(Long.valueOf(this.s.id));
+        if (this.f) {
+            this.f = false;
+            da3 da3Var = this.H;
+            String str = spc.a;
+            for (int i = 0; i < this.G; i++) {
+                ((bd3) ((ufc) this.F.get(i))).g(da3Var, this.E);
+            }
+            this.H = null;
+        }
+        CountDownLatch countDownLatch = this.n;
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+            this.n = null;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x001f, code lost:
+    
+        if ((r0.h & 8) != 8) goto L11;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        ArrayList arrayList;
+    public final void g(int i) {
+        da3 da3Var = this.H;
+        String str = spc.a;
+        for (int i2 = 0; i2 < this.G; i2++) {
+            ufc ufcVar = (ufc) this.F.get(i2);
+            boolean z = this.E;
+            bd3 bd3Var = (bd3) ufcVar;
+            synchronized (bd3Var) {
+                if (z) {
+                    if (da3Var != null) {
+                    }
+                    bd3Var.i += i;
+                }
+            }
+        }
+    }
+
+    @Override // x93
+    public final Map getResponseHeaders() {
+        return Collections.EMPTY_MAP;
+    }
+
+    @Override // x93
+    public final Uri getUri() {
+        return this.b;
+    }
+
+    public final int h() {
+        Integer num = (Integer) ConcurrentMap$-EL.getOrDefault(J, Long.valueOf(this.s.id), null);
+        if (num != null) {
+            return num.intValue();
+        }
+        return 3;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:38:0x024b  */
+    @Override // x93
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final long open(da3 da3Var) {
         int i;
-        int i2;
-        Boolean bool;
-        ih4 ih4Var = (ih4) view;
-        gh4 gh4Var = (gh4) zqcVar.H;
-        View view2 = ih4.S;
-        gh4 gh4Var2 = ih4Var.O;
-        byte b = 0;
-        byte b2 = 1;
-        boolean z2 = gh4Var2 != null && gh4Var2.a.equals(gh4Var.a);
-        boolean z3 = z2 && !TextUtils.equals(ih4Var.P, gh4Var.b);
-        if (!z2 || (gh4Var.m == null && (ih4Var.J < 1.0f || ih4Var.M != null))) {
-            ValueAnimator valueAnimator = ih4Var.M;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                ih4Var.M.cancel();
-                ih4Var.M = null;
-            }
-            if (ih4Var.J < 1.0f) {
-                ih4Var.J = 1.0f;
-                for (int i3 = 0; i3 < ih4Var.getChildCount(); i3++) {
-                    ih4Var.getChildAt(i3).setAlpha(1.0f);
+        TLRPC.TL_document tL_document;
+        ArrayList arrayList = this.F;
+        Uri uri = da3Var.a;
+        long j = da3Var.e;
+        this.b = uri;
+        for (int i2 = 0; i2 < this.G; i2++) {
+            ((ufc) arrayList.get(i2)).getClass();
+        }
+        int intValue = Utilities.z(this.b.getQueryParameter("account")).intValue();
+        this.x = intValue;
+        this.w = uf4.I(intValue).H.get(Utilities.z(this.b.getQueryParameter("rid")));
+        TLRPC.TL_document tL_document2 = new TLRPC.TL_document();
+        this.s = tL_document2;
+        tL_document2.access_hash = Utilities.A(this.b.getQueryParameter("hash")).longValue();
+        this.s.id = Utilities.A(this.b.getQueryParameter("id")).longValue();
+        this.s.size = Utilities.A(this.b.getQueryParameter("size")).longValue();
+        this.s.dc_id = Utilities.z(this.b.getQueryParameter("dc")).intValue();
+        this.s.mime_type = this.b.getQueryParameter("mime");
+        this.s.file_reference = Utilities.v(this.b.getQueryParameter(GroupCallEngine.NAME_REFERENCE));
+        TLRPC.TL_documentAttributeFilename tL_documentAttributeFilename = new TLRPC.TL_documentAttributeFilename();
+        tL_documentAttributeFilename.file_name = this.b.getQueryParameter("name");
+        this.s.attributes.add(tL_documentAttributeFilename);
+        boolean startsWith = this.s.mime_type.startsWith(MediaStreamTrack.VIDEO_TRACK_KIND);
+        TLRPC.TL_document tL_document3 = this.s;
+        if (startsWith) {
+            tL_document3.attributes.add(new TLRPC.TL_documentAttributeVideo());
+        } else if (tL_document3.mime_type.startsWith(MediaStreamTrack.AUDIO_TRACK_KIND)) {
+            this.s.attributes.add(new TLRPC.TL_documentAttributeAudio());
+        }
+        I.put(Long.valueOf(this.s.id), this);
+        this.h = j;
+        this.e = da3Var.f;
+        uf4 I2 = uf4.I(this.x);
+        TLRPC.TL_document tL_document4 = this.s;
+        Object obj = this.w;
+        long j2 = this.h;
+        int h = h();
+        int i3 = tL_document4 == null ? 1 : 0;
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        ef4[] ef4VarArr = new ef4[1];
+        uf4.K.b(new gf4(I2, ef4VarArr, tL_document4, null, obj, h, this, j2, false, i3, countDownLatch));
+        uf4.a(countDownLatch, true);
+        this.a = ef4VarArr[0];
+        this.d = 0L;
+        long j3 = this.s.size - j;
+        this.c = j3;
+        long j4 = this.e;
+        if (j4 != -1) {
+            this.c = Math.min(j3, j4);
+        }
+        this.f = true;
+        this.H = da3Var;
+        for (int i4 = 0; i4 < this.G; i4++) {
+            ((bd3) ((ufc) arrayList.get(i4))).h(da3Var, this.E);
+        }
+        ef4 ef4Var = this.a;
+        if (ef4Var != null) {
+            File e = ef4Var.e();
+            this.y = e;
+            if (e != null) {
+                try {
+                    RandomAccessFile randomAccessFile = new RandomAccessFile(this.y, "r");
+                    this.r = randomAccessFile;
+                    randomAccessFile.seek(this.h);
+                } catch (Throwable unused) {
                 }
-                ih4Var.requestLayout();
-            }
-            ValueAnimator valueAnimator2 = ih4Var.N;
-            if (valueAnimator2 != null) {
-                valueAnimator2.end();
-            }
-            for (int i4 = 0; i4 < ih4Var.getChildCount(); i4++) {
-                ih4Var.getChildAt(i4).setAlpha(1.0f);
-                ih4Var.getChildAt(i4).setTranslationY(0.0f);
+                if (this.a.Z == 3) {
+                    i = 0;
+                    try {
+                        this.E = false;
+                        long length = this.y.length() - this.h;
+                        this.c = length;
+                        long j5 = this.e;
+                        if (j5 != -1) {
+                            this.c = Math.min(length, j5 - this.d);
+                        }
+                    } catch (Throwable unused2) {
+                    }
+                    zf4.d("FileStreamLoadOperation " + this.s.id + " open operation=" + this.a + " currentFile=" + this.y + " file=" + this.r + " bytesRemaining=" + this.c + " me=" + this);
+                    StringBuilder sb = new StringBuilder("FileStreamLoadOperation ");
+                    sb.append(this.s.id);
+                    sb.append(" ");
+                    sb.append(fc7.l2(this.s));
+                    sb.append("x");
+                    sb.append(fc7.l2(this.s));
+                    sb.append(" mime_type=");
+                    sb.append(this.s.mime_type);
+                    sb.append(" codec=");
+                    tL_document = this.s;
+                    String str = null;
+                    if (tL_document != null) {
+                        int size = tL_document.attributes.size();
+                        int i5 = i;
+                        while (true) {
+                            if (i5 >= size) {
+                                break;
+                            }
+                            TLRPC.DocumentAttribute documentAttribute = tL_document.attributes.get(i5);
+                            if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
+                                str = ((TLRPC.TL_documentAttributeVideo) documentAttribute).video_codec;
+                                break;
+                            }
+                            i5++;
+                        }
+                    }
+                    sb.append(str);
+                    sb.append(" size=");
+                    sb.append(this.s.size);
+                    zf4.d(sb.toString());
+                    return this.c;
+                }
             }
         }
-        ih4Var.O = gh4Var;
-        if (z3) {
-            ih4Var.P = gh4Var.b;
-            b24 b24Var = new b24(ih4Var, (byte) 15);
-            if (!ih4Var.isAttachedToWindow() || ih4Var.getHeight() == 0) {
-                ValueAnimator valueAnimator3 = ih4Var.N;
-                if (valueAnimator3 != null) {
-                    valueAnimator3.cancel();
+        i = 0;
+        zf4.d("FileStreamLoadOperation " + this.s.id + " open operation=" + this.a + " currentFile=" + this.y + " file=" + this.r + " bytesRemaining=" + this.c + " me=" + this);
+        StringBuilder sb2 = new StringBuilder("FileStreamLoadOperation ");
+        sb2.append(this.s.id);
+        sb2.append(" ");
+        sb2.append(fc7.l2(this.s));
+        sb2.append("x");
+        sb2.append(fc7.l2(this.s));
+        sb2.append(" mime_type=");
+        sb2.append(this.s.mime_type);
+        sb2.append(" codec=");
+        tL_document = this.s;
+        String str2 = null;
+        if (tL_document != null) {
+        }
+        sb2.append(str2);
+        sb2.append(" size=");
+        sb2.append(this.s.size);
+        zf4.d(sb2.toString());
+        return this.c;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x0022, code lost:
+    
+        if (r26.f == false) goto L17;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // p93
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int read(byte[] bArr, int i, int i2) {
+        int i3;
+        int i4;
+        RandomAccessFile randomAccessFile;
+        int i5 = i2;
+        int i6 = 0;
+        if (i5 == 0) {
+            return 0;
+        }
+        long j = this.c;
+        if (j == 0) {
+            return -1;
+        }
+        if (j < i5) {
+            i5 = (int) j;
+        }
+        int i7 = i5;
+        int i8 = 0;
+        while (true) {
+            byte b = 1;
+            if (i8 == 0) {
+                try {
+                } catch (InterruptedException e) {
+                    zf4.g(e, true);
+                    return -3;
+                } catch (Exception e2) {
+                    throw new IOException(e2);
                 }
-                b24Var.run();
+            }
+            randomAccessFile = this.r;
+            if (randomAccessFile != null) {
+                break;
+            }
+            ef4 ef4Var = this.a;
+            ef4Var.getClass();
+            CountDownLatch countDownLatch = new CountDownLatch(1);
+            long[] jArr = new long[2];
+            Utilities.d.b(new e05(ef4Var, jArr, this.h, i7, countDownLatch));
+            try {
+                countDownLatch.await();
+            } catch (Exception unused) {
+            }
+            int i9 = (int) jArr[i6];
+            if (i9 == 0) {
+                this.n = new CountDownLatch(1);
+                uf4 I2 = uf4.I(this.x);
+                TLRPC.TL_document tL_document = this.s;
+                Object obj = this.w;
+                long j2 = this.h;
+                int h = h();
+                int i10 = tL_document == null ? 1 : i6;
+                CountDownLatch countDownLatch2 = new CountDownLatch(1);
+                ef4[] ef4VarArr = new ef4[1];
+                i3 = i9;
+                i4 = i6;
+                uf4.K.b(new gf4(I2, ef4VarArr, tL_document, null, obj, h, this, j2, false, i10, countDownLatch2));
+                uf4.a(countDownLatch2, true);
+                ef4 ef4Var2 = ef4VarArr[i4 == true ? 1 : 0];
+                ef4 ef4Var3 = this.a;
+                if (ef4Var3 != ef4Var2) {
+                    ef4Var3.getClass();
+                    Utilities.d.b(new ve4(ef4Var3, this, b));
+                    this.a = ef4Var2;
+                }
+                CountDownLatch countDownLatch3 = this.n;
+                if (countDownLatch3 != null) {
+                    countDownLatch3.await();
+                    this.n = null;
+                }
             } else {
-                ValueAnimator valueAnimator4 = ih4Var.N;
-                if (valueAnimator4 != null) {
-                    valueAnimator4.removeAllListeners();
-                    ih4Var.N.cancel();
-                }
-                int height = ih4Var.getHeight();
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, 0.0f);
-                ih4Var.N = ofFloat;
-                ofFloat.addUpdateListener(new kg4(ih4Var, b2));
-                ofFloat.addListener(new bh4(ih4Var, height, b24Var, b));
-                ofFloat.setDuration(130L);
-                ofFloat.setInterpolator(i83.g);
-                ofFloat.start();
+                i3 = i9;
+                i4 = i6;
             }
-        } else if (!z2 || ih4Var.P == null) {
-            ih4Var.P = gh4Var.b;
-            ih4Var.a(gh4Var);
-        } else {
-            TextView textView = ih4Var.c;
-            ArrayList arrayList2 = ih4Var.e;
-            ArrayList arrayList3 = gh4Var.i;
-            ArrayList arrayList4 = gh4Var.l;
-            int size = arrayList3.size();
-            ArrayList arrayList5 = ih4Var.d;
-            boolean z4 = size == arrayList5.size() && arrayList4.size() == arrayList2.size();
-            int i5 = 0;
-            while (true) {
-                if (!z4) {
-                    HashSet hashSet = new HashSet();
-                    int size2 = arrayList5.size();
-                    int i6 = 0;
-                    while (i6 < size2) {
-                        Object obj = arrayList5.get(i6);
-                        i6++;
-                        dh4 dh4Var = (dh4) obj;
-                        if (dh4Var.getTag() instanceof String) {
-                            hashSet.add((String) dh4Var.getTag());
-                        }
+            ef4 ef4Var4 = this.a;
+            File file = (ef4Var4.Z == 3 && !ef4Var4.A && ef4Var4.P0) ? ef4Var4.M0 : ef4Var4.K0;
+            if (this.r == null || !Objects.equals(this.y, file)) {
+                if (l21.a) {
+                    zf4.b("check stream file " + file);
+                }
+                RandomAccessFile randomAccessFile2 = this.r;
+                if (randomAccessFile2 != null) {
+                    try {
+                        randomAccessFile2.close();
+                    } catch (Exception unused2) {
                     }
-                    int height2 = ih4Var.getHeight();
-                    ih4Var.a(gh4Var);
-                    if (ih4Var.isAttachedToWindow() && height2 > 0 && ih4Var.M == null) {
-                        int size3 = arrayList5.size();
-                        int i7 = 0;
-                        while (i7 < size3) {
-                            Object obj2 = arrayList5.get(i7);
-                            i7++;
-                            dh4 dh4Var2 = (dh4) obj2;
-                            if (!hashSet.contains(dh4Var2.getTag())) {
-                                dh4Var2.setAlpha(0.0f);
+                }
+                this.y = file;
+                if (file != null) {
+                    try {
+                        RandomAccessFile randomAccessFile3 = new RandomAccessFile(this.y, "r");
+                        this.r = randomAccessFile3;
+                        randomAccessFile3.seek(this.h);
+                        if ((this.a.Z == 3 ? true : i4) != false) {
+                            this.E = i4;
+                            long length = this.y.length() - this.h;
+                            this.c = length;
+                            long j3 = this.e;
+                            if (j3 != -1) {
+                                this.c = Math.min(length, j3 - this.d);
                             }
                         }
-                        ValueAnimator valueAnimator5 = ih4Var.N;
-                        if (valueAnimator5 != null) {
-                            valueAnimator5.cancel();
-                        }
-                        ih4Var.K = height2;
-                        ih4Var.L = 0.0f;
-                        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                        ih4Var.N = ofFloat2;
-                        ofFloat2.addUpdateListener(new gl(ih4Var, hashSet, (byte) 16));
-                        ofFloat2.addListener(new bk2(ih4Var, (byte) 26));
-                        ofFloat2.setDuration(320L);
-                        ofFloat2.setInterpolator(i83.h);
-                        ofFloat2.start();
-                    }
-                } else if (i5 < arrayList5.size()) {
-                    z4 = TextUtils.equals((String) ((dh4) arrayList5.get(i5)).getTag(), ((eh4) arrayList3.get(i5)).a) && TextUtils.equals(((dh4) arrayList5.get(i5)).getText().toString(), ((eh4) arrayList3.get(i5)).b.toString());
-                    i5++;
-                } else {
-                    if (!TextUtils.equals(textView.getText(), gh4Var.c)) {
-                        String str = gh4Var.c;
-                        textView.animate().cancel();
-                        textView.animate().alpha(0.0f).setDuration(125L).withEndAction(new s34(ih4Var, str, (byte) 16)).start();
-                    }
-                    View view3 = ih4Var.h;
-                    if ((view3 instanceof ug4) && (bool = gh4Var.f) != null) {
-                        ug4 ug4Var = (ug4) view3;
-                        boolean booleanValue = bool.booleanValue();
-                        if (booleanValue != ug4Var.a) {
-                            long uptimeMillis = SystemClock.uptimeMillis();
-                            if (ug4Var.isAttachedToWindow()) {
-                                ug4Var.b = ug4Var.a;
-                                arrayList = arrayList3;
-                                ug4Var.c = ug4Var.s;
-                                ug4Var.d = uptimeMillis;
-                            } else {
-                                arrayList = arrayList3;
-                                ug4Var.d = -1L;
-                            }
-                            ug4Var.a = booleanValue;
-                            ug4Var.s = uptimeMillis;
-                            ug4Var.invalidate();
-                            ih4Var.setSubtitle(null);
-                            ih4Var.setClose(gh4Var.h);
-                            for (i = 0; i < arrayList5.size(); i++) {
-                                ((dh4) arrayList5.get(i)).a(gh4Var.j.contains(((eh4) arrayList.get(i)).a), true);
-                            }
-                            for (i2 = 0; i2 < arrayList2.size(); i2++) {
-                                hh4 hh4Var = (hh4) arrayList2.get(i2);
-                                ch4 ch4Var = (ch4) arrayList4.get(i2);
-                                if (!TextUtils.equals(hh4Var.getText(), ch4Var.a)) {
-                                    hh4Var.setText(ch4Var.a);
-                                }
-                                hh4Var.setEnabled(true);
+                    } catch (Throwable unused3) {
+                        if ((this.a.Z == 3) && !this.y.exists()) {
+                            uf4.I(this.x).e(null, null, null, null, null, this.a.s);
+                            uf4 I3 = uf4.I(this.x);
+                            TLRPC.TL_document tL_document2 = this.s;
+                            Object obj2 = this.w;
+                            long j4 = this.h;
+                            int h2 = h();
+                            int i11 = tL_document2 == null ? 1 : 0;
+                            CountDownLatch countDownLatch4 = new CountDownLatch(1);
+                            ef4[] ef4VarArr2 = new ef4[1];
+                            uf4.K.b(new gf4(I3, ef4VarArr2, tL_document2, null, obj2, h2, this, j4, false, i11, countDownLatch4));
+                            uf4.a(countDownLatch4, true);
+                            ef4 ef4Var5 = ef4VarArr2[0];
+                            ef4 ef4Var6 = this.a;
+                            if (ef4Var6 != ef4Var5) {
+                                ef4Var6.getClass();
+                                Utilities.d.b(new ve4(ef4Var6, this, b));
+                                this.a = ef4Var5;
                             }
                         }
-                    }
-                    arrayList = arrayList3;
-                    ih4Var.setSubtitle(null);
-                    ih4Var.setClose(gh4Var.h);
-                    while (i < arrayList5.size()) {
-                    }
-                    while (i2 < arrayList2.size()) {
                     }
                 }
             }
+            i8 = i3;
+            i6 = 0;
         }
-        Runnable runnable = gh4Var.m;
-        if (runnable == null || ih4Var.M != null) {
-            return;
+        if (!this.f) {
+            return 0;
         }
-        if (!ih4Var.isAttachedToWindow() || ih4Var.getHeight() == 0) {
-            runnable.run();
-            return;
+        int read = randomAccessFile.read(bArr, i, i8);
+        if (read > 0) {
+            long j5 = read;
+            this.h += j5;
+            this.c -= j5;
+            this.d += j5;
+            g(read);
         }
-        s34 s34Var = new s34(new boolean[1], runnable, (byte) 17);
-        ValueAnimator ofFloat3 = ValueAnimator.ofFloat(1.0f, 0.0f);
-        ih4Var.M = ofFloat3;
-        ofFloat3.addUpdateListener(new gl(ih4Var, s34Var, (byte) 17));
-        ih4Var.M.addListener(new bk2(s34Var, (byte) 24));
-        ih4Var.M.setDuration(380L);
-        ih4Var.M.setInterpolator(i83.h);
-        ih4Var.M.start();
-    }
-
-    @Override // yqc
-    public final boolean c(zqc zqcVar, zqc zqcVar2) {
-        return TextUtils.equals((String) zqcVar.I, (String) zqcVar2.I);
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new ih4(i, f6cVar, context);
-    }
-
-    @Override // yqc
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        return ((gh4) zqcVar.H).a.equals(((gh4) zqcVar2.H).a);
-    }
-
-    @Override // yqc
-    public final boolean f() {
-        return false;
+        return read;
     }
 }

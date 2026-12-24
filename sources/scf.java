@@ -1,46 +1,19 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class scf extends yrf {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
+public final class scf implements m08 {
+    public static final scf a = new scf();
 
-    public scf(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
     }
 
-    @Override // yrf
-    public final void a(ypf ypfVar, ypf ypfVar2) {
-        this.b.lazySet(ypfVar, ypfVar2);
-    }
-
-    @Override // yrf
-    public final void b(ypf ypfVar, Thread thread) {
-        this.a.lazySet(ypfVar, thread);
-    }
-
-    @Override // yrf
-    public final boolean c(zuf zufVar, g2f g2fVar, g2f g2fVar2) {
-        return luf.a(this.d, zufVar, g2fVar, g2fVar2);
-    }
-
-    @Override // yrf
-    public final boolean d(zuf zufVar, Object obj, Object obj2) {
-        return luf.a(this.e, zufVar, obj, obj2);
-    }
-
-    @Override // yrf
-    public final boolean e(zuf zufVar, ypf ypfVar, ypf ypfVar2) {
-        return luf.a(this.c, zufVar, ypfVar, ypfVar2);
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,82 +1,20 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class us1 implements tf2 {
-    public final /* synthetic */ zw1 a;
+public final class us1 extends anc {
+    public final /* synthetic */ zv1 d0;
 
-    public us1(zw1 zw1Var) {
-        this.a = zw1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public us1(zv1 zv1Var, Context context) {
+        super(context);
+        this.d0 = zv1Var;
     }
 
-    @Override // tf2
-    public final void B(int i) {
-        zw1 zw1Var = this.a;
-        if (i != 0) {
-            zw1Var.getNotificationsController().H(zw1Var.o6, i, zw1Var.c());
-            if (d51.a(zw1Var)) {
-                d51.z(zw1Var, 5, i, zw1Var.getResourceProvider()).j();
-                return;
-            }
-            return;
-        }
-        if (zw1Var.getMessagesController().p2(zw1Var.o6, zw1Var.c(), null)) {
-            zw1Var.Nc(true);
-        }
-        if (d51.a(zw1Var)) {
-            d51.z(zw1Var, 4, i, zw1Var.getResourceProvider()).j();
-        }
-    }
-
-    @Override // tf2
-    public final void dismiss() {
-        this.a.m0.U(null, null);
-    }
-
-    @Override // tf2
-    public final void q() {
-        zw1 zw1Var = this.a;
-        zw1Var.Nc(true);
-        d51.A(zw1Var, zw1Var.getMessagesController().p2(zw1Var.o6, zw1Var.c(), null), zw1Var.Ka).j();
-    }
-
-    @Override // tf2
-    public final void s() {
-        zw1 zw1Var = this.a;
-        if (zw1Var.o6 == 0 || zw1Var.j4 == 3) {
-            return;
-        }
-        if (zw1Var.f != null) {
-            zw1Var.getMessagesController().j4(zw1Var.f, true, false);
-        }
-        Bundle bundle = new Bundle();
-        bundle.putLong("dialog_id", zw1Var.o6);
-        if (zw1Var.c() != 0) {
-            bundle.putLong("topic_id", zw1Var.c());
-        }
-        zw1Var.presentFragment(new za9(bundle, zw1Var.Ka));
-    }
-
-    @Override // tf2
-    public final void w() {
-        int i;
-        zw1 zw1Var = this.a;
-        i = ((e) zw1Var).currentAccount;
-        SharedPreferences sharedPreferences = ep7.s1(i).c4;
-        boolean z = sharedPreferences.getBoolean("sound_enabled_" + t38.p(zw1Var.o6, zw1Var.c(), false), true);
-        boolean z2 = !z;
-        sharedPreferences.edit().putBoolean("sound_enabled_" + t38.p(zw1Var.o6, zw1Var.c(), false), z2).apply();
-        if (d51.a(zw1Var)) {
-            d51.S(z ? 1 : 0, zw1Var.getResourceProvider(), zw1Var).j();
-        }
-        zw1Var.Gd(false);
-    }
-
-    @Override // tf2
-    public final void a() {
+    @Override // anc
+    public final k0c getResourceProvider() {
+        return this.d0.Ia;
     }
 }

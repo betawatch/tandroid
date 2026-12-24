@@ -1,66 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class z32 {
-    public int a = 1;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-    public final boolean a() {
-        int i = this.a;
-        int i2 = 2;
-        if ((i & 7) != 0) {
-            int i3 = this.d;
-            int i4 = this.b;
-            if (((i3 > i4 ? 1 : i3 == i4 ? 2 : 4) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & v18.w1) != 0) {
-            int i5 = this.d;
-            int i6 = this.c;
-            if ((((i5 > i6 ? 1 : i5 == i6 ? 2 : 4) << 4) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & 1792) != 0) {
-            int i7 = this.e;
-            int i8 = this.b;
-            if ((((i7 > i8 ? 1 : i7 == i8 ? 2 : 4) << 8) & i) == 0) {
-                return false;
-            }
-        }
-        if ((i & 28672) != 0) {
-            int i9 = this.e;
-            int i10 = this.c;
-            if (i9 > i10) {
-                i2 = 1;
-            } else if (i9 != i10) {
-                i2 = 4;
-            }
-            if ((i & (i2 << 12)) == 0) {
-                return false;
-            }
-        }
-        return true;
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public interface z32 {
+    void a(ArrayList arrayList, String str, boolean z, int i, long j, boolean z2);
 
-    public final void b(int i, int i2, int i3, int i4) {
-        int max = Math.max(1, i3);
-        int max2 = Math.max(0, i4);
-        int max3 = Math.max(i2, max2);
-        int max4 = Math.max(0, i - (max3 << 1));
-        int i5 = (max - 1) * max2;
-        int max5 = Math.max(0, (max4 - i5) / max);
-        int max6 = Math.max(0, (max4 - (max5 * max)) - i5);
-        int i6 = max6 / 2;
-        this.a = max;
-        this.b = max2;
-        this.c = max5;
-        this.d = max3 + i6;
-        this.e = ((max6 - i6) + max3) - max2;
-    }
+    void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j);
 }

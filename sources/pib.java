@@ -1,10 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class pib extends pg3 {
-    @Override // pg3
-    public final long K(long j, long j2, long j3) {
-        return j;
+import android.content.Context;
+import android.view.View;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class pib extends vg8 {
+    public final /* synthetic */ qib G3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pib(qib qibVar, Context context, qob qobVar, tg8 tg8Var, n83 n83Var) {
+        super(context, qobVar, tg8Var, n83Var);
+        this.G3 = qibVar;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        if (pp5.c) {
+            pp5.b.add(this);
+        } else {
+            super.invalidate();
+        }
+    }
+
+    @Override // vg8
+    public final boolean w0() {
+        return getParent() != null && ((Integer) ((View) getParent()).getTag()).intValue() == this.G3.f.getCurrentItem();
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (pp5.c) {
+            pp5.b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
+        }
     }
 }

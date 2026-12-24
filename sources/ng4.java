@@ -1,52 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import java.util.ArrayList;
+import org.telegram.tlgen.TLMethod_messages_sendMultiMedia;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ng4 extends xf0 {
-    public boolean K;
-    public float L;
-    public final Paint M;
-    public final py6 N;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ng4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vg4 b;
+    public final /* synthetic */ TLMethod_messages_sendMultiMedia c;
+    public final /* synthetic */ Object[] d;
 
-    public ng4(Context context) {
-        super(context);
-        this.L = 1.0f;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        py6 py6Var = new py6();
-        this.N = py6Var;
-        paint.setColor(1711276032);
-        py6Var.d(0, false);
-        py6Var.c(-1);
+    public /* synthetic */ ng4(vg4 vg4Var, TLMethod_messages_sendMultiMedia tLMethod_messages_sendMultiMedia, Object[] objArr, byte b) {
+        this.a = b;
+        this.b = vg4Var;
+        this.c = tLMethod_messages_sendMultiMedia;
+        this.d = objArr;
     }
 
-    @Override // xf0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (!this.K || this.L <= 0.0f) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Object[] objArr = this.d;
+        vg4 vg4Var = this.b;
+        switch (b) {
+            case 0:
+                vg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (bia) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
+            default:
+                vg4Var.getSendMessagesHelper().O(this.c, (ArrayList) objArr[1], (ArrayList) objArr[2], null, (bia) objArr[4], ((Boolean) objArr[5]).booleanValue());
+                break;
         }
-        int width = getWidth() / 2;
-        int height = getHeight() / 2;
-        int M = cm.M(22.0f);
-        float U1 = cm.U1(0.5f, 1.0f, this.L);
-        canvas.save();
-        float f = width;
-        float f2 = height;
-        canvas.scale(U1, U1, f, f2);
-        int i = (int) (this.L * 102.0f);
-        Paint paint = this.M;
-        paint.setAlpha(i);
-        canvas.drawCircle(f, f2, M, paint);
-        float f3 = this.L;
-        py6 py6Var = this.N;
-        py6Var.o = f3;
-        py6Var.setBounds(width - M, height - M, width + M, height + M);
-        py6Var.draw(canvas);
-        canvas.restore();
     }
 }

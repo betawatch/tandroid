@@ -1,35 +1,30 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qd2 implements Runnable {
+public final class qd2 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rd2 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ yd2 b;
 
-    public /* synthetic */ qd2(rd2 rd2Var, String str, byte b) {
+    public /* synthetic */ qd2(yd2 yd2Var, byte b) {
         this.a = b;
-        this.b = rd2Var;
-        this.c = str;
+        this.b = yd2Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yd2 yd2Var = this.b;
+        switch (b) {
             case 0:
-                rd2 rd2Var = this.b;
-                String str = this.c;
-                rd2Var.getClass();
-                cm.f3(new qd2(rd2Var, str, (byte) 1));
+                yd2Var.T5.O0 = true;
+                yd2Var.invalidate();
                 break;
             default:
-                rd2 rd2Var2 = this.b;
-                String str2 = this.c;
-                rd2Var2.f = null;
-                Utilities.g.b(new hq1(rd2Var2, str2, new ArrayList(rd2Var2.h.w), (byte) 14));
+                yd2Var.setSelectedBackgroundProgress(0.0f);
                 break;
         }
     }

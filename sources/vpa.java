@@ -1,169 +1,110 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Point;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
+import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
-import android.os.Build;
-import java.util.Arrays;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class vpa {
-    public final upa[] a = new upa[wz8.G(3).length];
-    public final Rect b;
-    public final Rect c;
-    public final PorterDuffXfermode d;
-    public final x95 e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class vpa extends Drawable {
+    public final Paint a;
+    public final cd9 b;
+    public final Drawable c;
+    public final k0c d;
+    public int e;
     public int f;
     public int g;
-    public Bitmap h;
-    public float i;
-    public int j;
 
-    public vpa() {
-        int i = 0;
-        while (true) {
-            upa[] upaVarArr = this.a;
-            if (i >= upaVarArr.length) {
-                this.b = new Rect();
-                this.c = new Rect();
-                this.d = new PorterDuffXfermode(PorterDuff.Mode.SRC);
-                this.e = new x95();
-                this.f = v18.E1;
-                this.i = 1.0f;
-                rt7.o0.put(new tpa(this), Boolean.TRUE);
-                return;
+    public vpa(Context context, View view, boolean z, int i, k0c k0cVar) {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.g = xw7.d4;
+        this.d = k0cVar;
+        this.e = p0c.u0(p0c.Qk, k0cVar);
+        this.f = p0c.u0(p0c.Rk, k0cVar);
+        paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(56.0f), bm.M(56.0f), new int[]{this.e, this.f}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        if (!z) {
+            this.b = null;
+            Drawable e = o40.e(context, i);
+            this.c = e;
+            e.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            return;
+        }
+        cd9 cd9Var = new cd9(R.raw.story_repost, bm.M(42.0f), bm.M(42.0f), true, null);
+        this.b = cd9Var;
+        cd9Var.N(view);
+        bm.h3(new m05(cd9Var, (byte) 8), 450L);
+        this.c = null;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.a;
+        k0c k0cVar = this.d;
+        try {
+            int u0 = p0c.u0(p0c.Qk, k0cVar);
+            int u02 = p0c.u0(p0c.Rk, k0cVar);
+            if (u0 != this.e || u02 != this.f) {
+                this.e = u0;
+                this.f = u02;
+                paint.setShader(new LinearGradient(0.0f, 0.0f, bm.M(56.0f), bm.M(56.0f), new int[]{u0, u02}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
             }
-            upaVarArr[i] = new upa();
-            i++;
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getBounds().width(), getBounds().height());
+        paint.setAlpha(this.g);
+        float min = (this.g / 255.0f) * (Math.min(getBounds().width(), getBounds().height()) / 2.0f);
+        canvas.drawRoundRect(rectF, min, min, paint);
+        canvas.restore();
+        Drawable drawable = this.b;
+        int M = bm.M(drawable != null ? 20.0f : 15.0f);
+        Rect rect = bm.Q;
+        rect.set(getBounds().centerX() - M, getBounds().centerY() - M, getBounds().centerX() + M, getBounds().centerY() + M);
+        if (drawable == null) {
+            drawable = this.c;
+        }
+        if (drawable != null) {
+            drawable.setBounds(rect);
+            drawable.setAlpha(this.g);
+            drawable.draw(canvas);
         }
     }
 
-    public static boolean d(upa upaVar) {
-        Bitmap bitmap;
-        return (!upaVar.j || (bitmap = upaVar.i) == null || bitmap.isRecycled()) ? false : true;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(56.0f);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(int i, Paint paint, float f, float f2, float f3, float f4, float f5) {
-        x95 x95Var;
-        int i2;
-        upa i3 = i(i);
-        boolean d = d(i3);
-        x95 x95Var2 = i3.b;
-        y95 y95Var = i3.c;
-        y95 y95Var2 = i3.d;
-        if (d) {
-            b(i3);
-            x95Var = x95Var2;
-        } else if (i3 == this.a[2] || (i2 = this.g) == 0) {
-            x95Var = y95Var;
-        } else {
-            y95Var2.a(lq2.k(i2, y95Var.b));
-            x95Var = y95Var2;
-        }
-        x95Var.s(paint, f, f2, f3, f4, x95Var == x95Var2 ? i3.k * f5 : f5);
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(56.0f);
     }
 
-    public final void b(upa upaVar) {
-        Bitmap bitmap;
-        Bitmap bitmap2 = upaVar.i;
-        Paint paint = upaVar.e;
-        int generationId = bitmap2.getGenerationId();
-        int i = upaVar.l;
-        int i2 = this.j;
-        if (i == i2 && upaVar.m == generationId && upaVar.n != null) {
-            return;
-        }
-        upaVar.l = i2;
-        upaVar.m = generationId;
-        float min = Math.min(1.0f, this.f / Math.max(bitmap2.getWidth(), bitmap2.getHeight()));
-        int max = Math.max(1, Math.round(bitmap2.getWidth() * min));
-        int max2 = Math.max(1, Math.round(bitmap2.getHeight() * min));
-        Bitmap bitmap3 = upaVar.n;
-        if (bitmap3 == null || bitmap3.getWidth() != max || upaVar.n.getHeight() != max2) {
-            upaVar.n = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
-            upaVar.o = new Canvas(upaVar.n);
-            upaVar.b.c(upaVar.n);
-        }
-        Rect rect = this.c;
-        rect.set(0, 0, max, max2);
-        paint.setAlpha(v18.d4);
-        paint.setXfermode(this.d);
-        Bitmap bitmap4 = this.h;
-        Bitmap bitmap5 = (bitmap4 == null || bitmap4.isRecycled() || ((bitmap = this.h) != null && Build.VERSION.SDK_INT >= 26 && bitmap.getConfig() == Bitmap.Config.HARDWARE)) ? null : this.h;
-        Rect rect2 = this.b;
-        if (bitmap5 != null) {
-            rect2.set(0, 0, bitmap5.getWidth(), bitmap5.getHeight());
-            upaVar.o.drawBitmap(bitmap5, rect2, rect, paint);
-            paint.setXfermode(null);
-            paint.setAlpha(Math.round(this.i * 255.0f));
-        }
-        rect2.set(0, 0, bitmap2.getWidth(), bitmap2.getHeight());
-        upaVar.o.drawBitmap(bitmap2, rect2, rect, paint);
-        paint.setXfermode(null);
-        int i3 = this.g;
-        if (i3 == 0 || upaVar == this.a[2]) {
-            return;
-        }
-        upaVar.o.drawColor(i3);
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final Paint c(int i) {
-        Paint paint = i(i).f;
-        Point point = cm.q;
-        a(i, paint, point.x, point.y, 0.0f, 0.0f, 1.0f);
-        return paint;
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.g = i;
     }
 
-    public final boolean e() {
-        return d(this.a[0]);
-    }
-
-    public final void f(int i, ColorMatrix colorMatrix, int i2) {
-        upa i3 = i(i);
-        float[] array = colorMatrix != null ? colorMatrix.getArray() : null;
-        i3.k = i2 / 255.0f;
-        if (Arrays.equals(array, i3.a)) {
-            return;
-        }
-        i3.a = array != null ? (float[]) array.clone() : null;
-        i3.j = colorMatrix != null;
-        i3.e.setColorFilter(colorMatrix != null ? new ColorMatrixColorFilter(colorMatrix) : null);
-        i3.l = -1;
-    }
-
-    public final void g(int i, Bitmap bitmap, w95 w95Var) {
-        upa i2 = i(i);
-        i2.h = w95Var;
-        x95 x95Var = i2.b;
-        if (w95Var == null) {
-            w95Var = x95.x;
-        }
-        x95Var.d = w95Var;
-        if (i2.g != bitmap) {
-            i2.g = bitmap;
-            if (bitmap != null && Build.VERSION.SDK_INT >= 26 && bitmap.getConfig() == Bitmap.Config.HARDWARE) {
-                bitmap = bitmap.copy(Bitmap.Config.ARGB_8888, false);
-            }
-            i2.i = bitmap;
-            i2.l = -1;
-        }
-    }
-
-    public final void h(Bitmap bitmap, w95 w95Var) {
-        for (int i : wz8.G(3)) {
-            g(i, bitmap, w95Var);
-        }
-    }
-
-    public final upa i(int i) {
-        return this.a[wz8.F(i)];
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

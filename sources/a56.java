@@ -1,31 +1,27 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class a56 extends AnimatorListenerAdapter {
+public final /* synthetic */ class a56 implements dw2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b56 b;
+    public final /* synthetic */ sm8 b;
 
-    public /* synthetic */ a56(b56 b56Var, byte b) {
+    public /* synthetic */ a56(sm8 sm8Var, byte b) {
         this.a = b;
-        this.b = b56Var;
+        this.b = sm8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // dw2
+    public final void accept(Object obj) {
         byte b = this.a;
-        b56 b56Var = this.b;
+        sm8 sm8Var = this.b;
+        Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                b56Var.e.W1 = null;
-                b56Var.requestLayout();
+                sm8Var.h0(num);
                 break;
             default:
-                b56Var.e.W1 = null;
-                b56Var.a = false;
+                sm8Var.g0(num);
                 break;
         }
     }

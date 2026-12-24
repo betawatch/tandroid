@@ -1,9 +1,43 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface ryc {
-    tyc a(Context context, rp2 rp2Var, boolean z, mk2 mk2Var);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ryc extends d36 {
+    public final /* synthetic */ TLRPC.User i1;
+    public final /* synthetic */ TLRPC.Chat j1;
+    public final /* synthetic */ String k1;
+    public final /* synthetic */ TLRPC.InputPeer l1;
+    public final /* synthetic */ boolean m1;
+    public final /* synthetic */ boolean n1;
+    public final /* synthetic */ boolean o1;
+    public final /* synthetic */ Activity p1;
+    public final /* synthetic */ e q1;
+    public final /* synthetic */ k5 r1;
+    public final /* synthetic */ boolean s1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ryc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
+        super(context, chat);
+        this.i1 = user;
+        this.j1 = chat2;
+        this.k1 = str;
+        this.l1 = inputPeer;
+        this.m1 = z;
+        this.n1 = z2;
+        this.o1 = z3;
+        this.p1 = activity;
+        this.q1 = eVar;
+        this.r1 = k5Var;
+        this.s1 = z4;
+    }
+
+    @Override // d36
+    public final void z0() {
+        syc.b(this.i1, this.j1, this.k1, this.l1, false, this.m1, this.n1, this.o1, this.p1, this.q1, this.r1, false, true, this.s1);
+    }
 }

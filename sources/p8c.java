@@ -1,22 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class p8c extends f9c {
-    public final /* synthetic */ zw1 p2;
-    public final /* synthetic */ boolean q2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p8c(Object obj, zw1 zw1Var, boolean z) {
-        super(obj, null, true);
-        this.p2 = zw1Var;
-        this.q2 = z;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum p8c extends t9c {
+    public p8c() {
+        super("MarkupDeclarationOpen", 43);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentClosed() {
-        super.onFragmentClosed();
-        xw1 xw1Var = this.p2.Ka;
-        xw1Var.r(xw1Var.f, xw1Var.g, false, Boolean.valueOf(this.q2), false);
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        if (rl1Var.k("--")) {
+            d7cVar.n.s();
+            d7cVar.c = t9c.i0;
+        } else if (rl1Var.l("DOCTYPE")) {
+            d7cVar.c = t9c.o0;
+        } else if (rl1Var.k("[CDATA[")) {
+            d7cVar.e();
+            d7cVar.c = t9c.E0;
+        } else {
+            d7cVar.m(this);
+            d7cVar.a(t9c.g0);
+        }
     }
 }

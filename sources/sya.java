@@ -1,14 +1,21 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class sya extends ViewOutlineProvider {
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        outline.setRoundRect(0, 0, view.getWidth(), cm.M(24.0f) + view.getHeight(), cm.M(24.0f));
+public final class sya {
+    public int a;
+    public int b;
+    public int[] c = null;
+    public byte d = 1;
+    public wpc e;
+
+    public final int a() {
+        int[] iArr = this.c;
+        return iArr != null ? iArr[iArr.length - 1] : this.b;
+    }
+
+    public final int b() {
+        int[] iArr = this.c;
+        return iArr != null ? iArr[0] : this.a;
     }
 }

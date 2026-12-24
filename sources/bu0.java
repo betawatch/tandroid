@@ -1,41 +1,56 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class bu0 implements r18 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ r18[] b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ yt0 d;
+public final class bu0 extends n48 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ Object N;
 
-    public bu0(long j, r18[] r18VarArr, int i, yt0 yt0Var) {
-        this.a = j;
-        this.b = r18VarArr;
-        this.c = i;
-        this.d = yt0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bu0(byte b, Context context, Object obj) {
+        super(context, null);
+        this.M = b;
+        this.N = obj;
     }
 
-    @Override // r18
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        cu6 cu6Var;
-        int i3 = v18.y0;
-        if (i != i3 || (cu6Var = (cu6) objArr[0]) == null) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.M;
+        Object obj = this.N;
+        switch (b) {
+            case 0:
+                fu0 fu0Var = (fu0) obj;
+                cu0 cu0Var = fu0Var.a0;
+                if (cu0Var != null && !cu0Var.isFocusable()) {
+                    fu0Var.a0.setFocusable(true);
+                    fu0Var.a0.setFocusableInTouchMode(true);
+                    int I1 = fu0Var.e.I1(1);
+                    if (I1 >= 0 && I1 < fu0Var.e.g3.E.size()) {
+                        fu0Var.e.I0();
+                        fu0Var.e.E0(I1);
+                    }
+                    fu0Var.a0.requestFocus();
+                }
+                break;
+            default:
+                sk1 sk1Var = (sk1) obj;
+                pmc pmcVar = sk1Var.X0;
+                cu0 cu0Var2 = sk1Var.O0;
+                if (cu0Var2 != null && !cu0Var2.isFocusable()) {
+                    cu0Var2.setFocusable(true);
+                    cu0Var2.setFocusableInTouchMode(true);
+                    int I12 = pmcVar.I1(3);
+                    if (I12 >= 0 && I12 < pmcVar.g3.E.size()) {
+                        pmcVar.I0();
+                        pmcVar.E0(I12);
+                    }
+                    cu0Var2.requestFocus();
+                }
+                break;
         }
-        long j = this.a;
-        if (cu6Var.d(j)) {
-            TLRPC.WebPage webPage = (TLRPC.WebPage) cu6Var.f(j);
-            r18[] r18VarArr = this.b;
-            if (r18VarArr[0] != null) {
-                v18.f(this.c).n(r18VarArr[0], i3);
-                r18VarArr[0] = null;
-            }
-            if (!(webPage instanceof TLRPC.TL_webPage)) {
-                webPage = null;
-            }
-            this.d.a(webPage);
-        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

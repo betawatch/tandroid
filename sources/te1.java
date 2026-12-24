@@ -1,63 +1,67 @@
 // default package
 
-import androidx.car.app.g;
-import androidx.car.app.media.OpenMicrophoneResponse;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class te1 {
-    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
-    public static final String AUDIO_CONTENT_MIME = "audio/l16";
-    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
-    private static final int RECORDSTATE_RECORDING = 1;
-    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
-    private static final int RECORDSTATE_STOPPED = 0;
-    private final g mCarContext;
-    private OpenMicrophoneResponse mOpenMicrophoneResponse;
-    private int mRecordingState = 0;
-    private final Object mRecordingStateLock = new Object();
+public final class te1 extends c4 {
+    public final String a;
+    public final String b;
+    public final iud c;
+    public final dy7 d;
+    public final boolean e;
+    public final boolean f;
+    public static final ql6 h = new ql6("CastMediaOptions", null);
+    public static final Parcelable.Creator<te1> CREATOR = new fkd((byte) 28);
 
-    public static te1 create(g gVar) {
-        throw null;
-    }
-
-    public int read(byte[] bArr, int i, int i2) {
-        synchronized (this.mRecordingStateLock) {
-            int i3 = this.mRecordingState;
-            if (i3 == 0) {
-                throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
-            }
-            if (i3 != 2) {
-                return readInternal(bArr, i, i2);
-            }
-            return -1;
+    public te1(String str, String str2, IBinder iBinder, dy7 dy7Var, boolean z, boolean z2) {
+        iud iudVar;
+        this.a = str;
+        this.b = str2;
+        if (iBinder == null) {
+            iudVar = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.IImagePicker");
+            iudVar = queryLocalInterface instanceof iud ? (iud) queryLocalInterface : new iud(iBinder, "com.google.android.gms.cast.framework.media.IImagePicker", (byte) 3);
         }
+        this.c = iudVar;
+        this.d = dy7Var;
+        this.e = z;
+        this.f = z2;
     }
 
-    public abstract int readInternal(byte[] bArr, int i, int i2);
-
-    public void startRecording() {
-        synchronized (this.mRecordingStateLock) {
-            if (this.mRecordingState == 0) {
-                throw null;
-            }
-            throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
-        }
-    }
-
-    public void stopRecording() {
-        synchronized (this.mRecordingStateLock) {
-            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
-            if (openMicrophoneResponse != null) {
-                if (this.mRecordingState != 2) {
-                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
+    public final void b() {
+        iud iudVar = this.c;
+        if (iudVar != null) {
+            try {
+                Parcel T = iudVar.T(iudVar.R(), 2);
+                xr5 T2 = o08.T(T.readStrongBinder());
+                T.recycle();
+                if (o08.U(T2) != null) {
+                    throw new ClassCastException();
                 }
-                this.mOpenMicrophoneResponse = null;
+            } catch (RemoteException e) {
+                h.a(e, "Unable to call %s on %s.", "getWrappedClientObject", iud.class.getSimpleName());
             }
-            stopRecordingInternal();
-            this.mRecordingState = 0;
         }
     }
 
-    public abstract void stopRecordingInternal();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.l(parcel, 3, this.b);
+        iud iudVar = this.c;
+        ucf.f(parcel, 4, iudVar == null ? null : iudVar.b);
+        ucf.k(parcel, 5, this.d, i);
+        ucf.q(parcel, 6, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        ucf.q(parcel, 7, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        ucf.s(parcel, r);
+    }
 }

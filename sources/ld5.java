@@ -1,62 +1,38 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.a;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ld5 implements rvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ld5 extends mi9 {
+    public final /* synthetic */ jg5 a;
 
-    public /* synthetic */ ld5(a aVar, byte b) {
-        this.a = b;
-        this.b = aVar;
+    public ld5(jg5 jg5Var) {
+        this.a = jg5Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v3, types: [org.telegram.tgnet.TLRPC$TL_error] */
-    @Override // rvc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        a aVar = this.b;
-        switch (b) {
-            case 0:
-                WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
-                String str = (String) obj2;
-                c cVar = aVar.d;
-                if (importedWalletProof != null) {
-                    TL_wallet.disableBackup disablebackup = new TL_wallet.disableBackup();
-                    disablebackup.new_public_key = aVar.c;
-                    TL_wallet.walletOwnershipProof walletownershipproof = new TL_wallet.walletOwnershipProof();
-                    disablebackup.proof = walletownershipproof;
-                    walletownershipproof.signature = importedWalletProof.signature;
-                    walletownershipproof.timestamp = importedWalletProof.timestamp;
-                    ConnectionsManager.getInstance(cVar.a).sendRequestTyped(disablebackup, new tc((byte) 0), new ld5(aVar, (byte) 1));
-                    break;
-                } else {
-                    c.m("disable backup: failed to prove challenge: ".concat(str != null ? str : "NULL_ERROR"));
-                    break;
-                }
-            default:
-                TL_wallet.WalletState walletState = (TL_wallet.WalletState) obj;
-                ?? r5 = (TLRPC.TL_error) obj2;
-                c cVar2 = aVar.d;
-                if (walletState != null) {
-                    cVar2.D0(walletState);
-                    cVar2.c0();
-                    cm.g3(new ur3((byte) 9), 1000L);
-                    break;
-                } else {
-                    StringBuilder sb = new StringBuilder("disable backup: failed to disable backup on server: ");
-                    sb.append((Object) (r5 != 0 ? r5 : "NULL_ERROR"));
-                    c.m(sb.toString());
-                    break;
-                }
+    @Override // mi9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, zi9 zi9Var) {
+        int U = RecyclerView.U(view);
+        if (U >= 0) {
+            rect.setEmpty();
+            eg5 eg5Var = this.a.E1;
+            int i = eg5Var.H;
+            if (U < i || U >= eg5Var.I) {
+                return;
+            }
+            int i2 = U - i;
+            int i3 = jg5.q5 ? 6 : 2;
+            int i4 = i2 % i3;
+            if (i4 == 0) {
+                rect.right = bm.M(2.0f);
+            } else if (i4 == i3 - 1) {
+                rect.left = bm.M(2.0f);
+            } else {
+                rect.left = bm.M(1.0f);
+            }
         }
     }
 }

@@ -1,38 +1,59 @@
 // default package
 
-import android.content.Context;
-import android.graphics.BitmapFactory;
-import android.graphics.ColorSpace;
-import android.media.metrics.LogSessionId;
-import android.os.Build;
-import java.util.concurrent.Executors;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ke3 {
-    public final Context a;
-    public final f63 b;
-    public final kb3 c;
-    public final LogSessionId d;
-    public lu4 e;
-    public gc4 f;
+public final class ke3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ qe3 c;
 
-    public ke3(Context context, f63 f63Var, LogSessionId logSessionId) {
-        BitmapFactory.Options options;
-        this.a = context.getApplicationContext();
-        this.b = f63Var;
-        this.d = logSessionId;
-        if (Build.VERSION.SDK_INT >= 26) {
-            options = new BitmapFactory.Options();
-            options.inPreferredColorSpace = ColorSpace.get(ColorSpace.Named.SRGB);
-        } else {
-            options = null;
+    public /* synthetic */ ke3(qe3 qe3Var, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = qe3Var;
+        this.b = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        qe3 qe3Var = this.c;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    pe3 pe3Var = (pe3) obj;
+                    qe3Var.C(pe3Var.a, pe3Var);
+                    qe3Var.w.add(pe3Var);
+                }
+                arrayList.clear();
+                qe3Var.u.remove(arrayList);
+                break;
+            default:
+                int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                for (int size2 = arrayList.size() - 1; size2 >= 0; size2--) {
+                    i2 = Math.min(i2, ((cj9) arrayList.get(size2)).b());
+                }
+                for (int size3 = arrayList.size() - 1; size3 >= 0; size3--) {
+                    cj9 cj9Var = (cj9) arrayList.get(size3);
+                    View view = cj9Var.a;
+                    ViewPropertyAnimator animate = view.animate();
+                    qe3Var.y.add(cj9Var);
+                    animate.alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(qe3Var.h()).setStartDelay((cj9Var.b() - i2) * qe3Var.D).setInterpolator(qe3Var.h);
+                    animate.setUpdateListener(new ie3(qe3Var, cj9Var, (byte) 1));
+                    animate.setListener(new le3(qe3Var, cj9Var, view, animate)).start();
+                }
+                arrayList.clear();
+                qe3Var.t.remove(arrayList);
+                break;
         }
-        i6g i6gVar = new i6g(context);
-        i6gVar.c = bgf.a(Executors.newSingleThreadExecutor());
-        i6gVar.d = options;
-        i6gVar.a = TLObject.FLAG_12;
-        this.c = new kb3(i6gVar);
     }
 }

@@ -1,40 +1,31 @@
 // default package
 
-import android.content.DialogInterface;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lh5 implements DialogInterface.OnDismissListener {
+public final class lh5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rk5 b;
+    public final /* synthetic */ qh5 b;
 
-    public /* synthetic */ lh5(rk5 rk5Var, byte b) {
+    public /* synthetic */ lh5(qh5 qh5Var, byte b) {
         this.a = b;
-        this.b = rk5Var;
+        this.b = qh5Var;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        rk5 rk5Var = this.b;
+        qh5 qh5Var = this.b;
         switch (b) {
             case 0:
-                e S = LaunchActivity.S();
-                if (rk5Var.q2 && (S instanceof zw1)) {
-                    ((zw1) S).ma(true, true);
-                    break;
-                }
-                break;
-            case 1:
-                rk5Var.dismiss();
-                break;
-            case 2:
-                rk5Var.j2 = null;
+                qh5Var.b.setVisibility(8);
+                qh5Var.F = false;
+                qh5Var.G = 0.0f;
                 break;
             default:
-                rk5Var.x3 = null;
+                qh5Var.e.setVisibility(8);
                 break;
         }
     }

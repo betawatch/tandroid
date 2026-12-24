@@ -1,89 +1,36 @@
 // default package
 
-import android.view.View;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.animation.OvershootInterpolator;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class kba implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nba b;
+public final class kba {
+    public int a;
+    public ArrayList b;
+    public float c = 1.0f;
+    public final OvershootInterpolator d = new OvershootInterpolator(3.0f);
+    public final /* synthetic */ lba e;
 
-    public /* synthetic */ kba(nba nbaVar, byte b) {
-        this.a = b;
-        this.b = nbaVar;
+    public kba(lba lbaVar) {
+        this.e = lbaVar;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x0038, code lost:
-    
-        if (r8.u0 != false) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0047, code lost:
-    
-        if (r8.u0 == false) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x0023, code lost:
-    
-        if (r8.u0 != false) goto L17;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:7:0x0049, code lost:
-    
-        r2 = -1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x004a, code lost:
-    
-        r8.scrollBy(r0 * r2, 0);
-        cm.f3(r8.w0);
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int tabSize;
-        int max;
-        byte b = this.a;
-        nba nbaVar = this.b;
-        int i = 1;
-        switch (b) {
-            case 0:
-                y6c y6cVar = nbaVar.e;
-                nbaVar.f0 = false;
-                nbaVar.c0 = nbaVar.getScrollX() + nbaVar.d0;
-                tabSize = nbaVar.getTabSize();
-                int ceil = ((int) Math.ceil(r3 / tabSize)) - 1;
-                nbaVar.b0 = ceil;
-                nbaVar.a0 = ceil;
-                if (nbaVar.e(ceil) && ceil >= 0 && ceil < y6cVar.getChildCount()) {
-                    try {
-                        nbaVar.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    nbaVar.h0 = 0.0f;
-                    nbaVar.w = 0.0f;
-                    View childAt = y6cVar.getChildAt(ceil);
-                    nbaVar.s = childAt;
-                    nbaVar.g0 = childAt.getX() - nbaVar.getScrollX();
-                    nbaVar.s.invalidate();
-                    y6cVar.invalidate();
-                    nbaVar.j();
-                    nbaVar.invalidate();
-                    break;
-                }
-                break;
-            default:
-                long currentTimeMillis = System.currentTimeMillis() - nbaVar.v0;
-                if (currentTimeMillis >= 3000) {
-                    if (currentTimeMillis >= 5000) {
-                        max = Math.max(1, cm.M(4.0f));
-                        break;
-                    } else {
-                        max = Math.max(1, cm.M(2.0f));
-                        break;
-                    }
-                } else {
-                    max = Math.max(1, cm.M(1.0f));
-                    break;
-                }
+    public final void a(Canvas canvas, Drawable drawable, sba sbaVar, float f) {
+        if (drawable != null) {
+            drawable.setAlpha((int) (f * 255.0f));
+            drawable.draw(canvas);
+            drawable.setColorFilter(this.e.k3.l1);
+        } else if ((sbaVar.r || sbaVar.P) && sbaVar.f != null) {
+            canvas.save();
+            ImageReceiver imageReceiver = sbaVar.f;
+            canvas.clipRect(imageReceiver.L0, imageReceiver.M0, imageReceiver.v(), sbaVar.f.w());
+            sbaVar.f.setAlpha(f);
+            sbaVar.f.g(canvas);
+            canvas.restore();
         }
     }
 }

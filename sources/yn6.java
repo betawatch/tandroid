@@ -1,59 +1,33 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yn6 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ uo6 b;
-    public final /* synthetic */ vo6 c;
-    public final /* synthetic */ ee d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fo6 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ yn6(uo6 uo6Var, ee eeVar, vo6 vo6Var) {
-        this.b = uo6Var;
-        this.d = eeVar;
-        this.c = vo6Var;
+    public /* synthetic */ yn6(fo6 fo6Var, int i, byte b) {
+        this.a = b;
+        this.b = fo6Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ee eeVar = this.d;
-        vo6 vo6Var = this.c;
-        uo6 uo6Var = this.b;
+        int i = this.c;
+        fo6 fo6Var = this.b;
         switch (b) {
             case 0:
-                eeVar.dismiss();
-                uo6Var.presentFragment(vo6Var);
+                bm.g3(new yn6(fo6Var, i, (byte) 1));
+                break;
+            case 1:
+                fo6Var.A(i);
                 break;
             default:
-                try {
-                    List<Address> fromLocationName = new Geocoder(uo6Var.getParentActivity(), on6.D0().y).getFromLocationName(uo6Var.y, 1);
-                    if (!fromLocationName.isEmpty()) {
-                        Address address = fromLocationName.get(0);
-                        TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
-                        tL_channelLocation.address = uo6Var.y;
-                        TLRPC.TL_geoPoint tL_geoPoint = new TLRPC.TL_geoPoint();
-                        tL_channelLocation.geo_point = tL_geoPoint;
-                        tL_geoPoint.lat = address.getLatitude();
-                        tL_channelLocation.geo_point._long = address.getLongitude();
-                        vo6Var.L0 = tL_channelLocation;
-                    }
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                }
-                cm.f3(new yn6(uo6Var, eeVar, vo6Var));
+                fo6Var.f.f[i].E(1.0f);
                 break;
         }
-    }
-
-    public /* synthetic */ yn6(uo6 uo6Var, vo6 vo6Var, ee eeVar) {
-        this.b = uo6Var;
-        this.c = vo6Var;
-        this.d = eeVar;
     }
 }

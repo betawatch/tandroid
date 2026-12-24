@@ -1,24 +1,35 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class oz5 {
-    public static int b(int i, int i2) {
-        if (i2 < 0) {
-            nn6.k("cannot store more than MAX_VALUE elements");
-            return 0;
-        }
-        if (i2 <= i) {
-            return i;
-        }
-        int i3 = i + (i >> 1) + 1;
-        if (i3 < i2) {
-            i3 = Integer.highestOneBit(i2 - 1) << 1;
-        }
-        return i3 < 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : i3;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class oz5 extends ClickableSpan {
+    public final /* synthetic */ ry0[] a;
+    public final /* synthetic */ TLRPC.TL_chatInviteImporter b;
+
+    public oz5(ry0[] ry0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
+        this.a = ry0VarArr;
+        this.b = tL_chatInviteImporter;
     }
 
-    public abstract oz5 a(Object obj);
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e T = LaunchActivity.T();
+        if (T != null) {
+            T.presentFragment(ProfileActivity.d3(this.b.user_id));
+        }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
+    }
 }

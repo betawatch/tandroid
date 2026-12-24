@@ -1,95 +1,111 @@
 // default package
 
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.tgnet.tl.TL_keyboard;
+import android.hardware.camera2.CameraDevice;
+import android.os.HandlerThread;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class jy9 {
-    public final yv9 a;
-    public final int b;
-    public final int c;
-    public final yy9 d;
-    public final TL_iv.RichText e;
+public final class jy9 extends CameraDevice.StateCallback {
+    public final CameraDevice.StateCallback a;
+    public final boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
     public final /* synthetic */ ky9 f;
 
-    public jy9(ky9 ky9Var, yv9 yv9Var, int i, int i2, yy9 yy9Var) {
-        TL_iv.textButton textbutton;
+    public jy9(ky9 ky9Var, CameraDevice.StateCallback stateCallback, boolean z) {
         this.f = ky9Var;
-        this.a = yv9Var;
-        this.b = i;
-        this.c = i2;
-        this.d = yy9Var;
-        if (yy9Var == null || (textbutton = yy9Var.a) == null) {
-            this.e = i2a.f(new SpannableStringBuilder(yv9Var.getText().subSequence(i, i2)));
-        } else {
-            this.e = textbutton.text;
+        this.a = stateCallback;
+        this.b = z;
+        ky9Var.y0++;
+    }
+
+    public final void a() {
+        boolean z = this.b;
+        ky9 ky9Var = this.f;
+        if (z) {
+            if (ky9Var.x0 == this) {
+                ky9Var.x0 = null;
+            }
+        } else if (ky9Var.w0 == this) {
+            ky9Var.w0 = null;
         }
     }
 
-    public final void a(TL_keyboard.InlineButtonType inlineButtonType) {
-        yv9 yv9Var;
-        Editable text;
-        int i;
-        TL_iv.textButton textbutton;
-        if (!yy9.c(inlineButtonType) || (text = (yv9Var = this.a).getText()) == null || (i = this.b) < 0) {
-            return;
+    public final boolean b() {
+        if (this.f.v0) {
+            return false;
         }
-        int length = text.length();
-        int i2 = this.c;
-        if (i2 > length || i >= i2) {
-            return;
-        }
+        boolean z = this.b;
         ky9 ky9Var = this.f;
-        xw9 xw9Var = ky9Var.V3;
-        if (xw9Var != null) {
-            xw9Var.d();
+        return (z ? ky9Var.x0 : ky9Var.w0) == this;
+    }
+
+    public final void c() {
+        if (this.c) {
+            return;
         }
-        xx9 xx9Var = ky9Var.z3;
-        if (xx9Var != null) {
-            xx9Var.e(false);
+        this.c = true;
+        ky9 ky9Var = this.f;
+        int i = ky9Var.y0 - 1;
+        ky9Var.y0 = i;
+        HandlerThread handlerThread = ky9Var.z0;
+        if (i > 0 || handlerThread == null) {
+            return;
         }
-        yv9Var.setLocked(false);
-        for (yy9 yy9Var : (yy9[]) text.getSpans(i, i2, yy9.class)) {
-            text.removeSpan(yy9Var);
+        ky9Var.z0 = null;
+        ky9Var.j.b("camera open results settled after release; quitting thread");
+        handlerThread.quitSafely();
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onClosed(CameraDevice cameraDevice) {
+        if (!this.e || this.f.v0) {
+            return;
         }
-        i2a.n(text, i, i2);
-        i2a.m(text, i, i2);
-        yy9 yy9Var2 = this.d;
-        if (yy9Var2 == null || (textbutton = yy9Var2.a) == null) {
-            textbutton = new TL_iv.textButton();
+        this.a.onClosed(cameraDevice);
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onDisconnected(CameraDevice cameraDevice) {
+        boolean b = b();
+        c();
+        if (this.f.v0 || !(this.d || b)) {
+            cameraDevice.close();
+            return;
         }
-        textbutton.text = this.e;
-        textbutton.type = inlineButtonType;
-        if (textbutton.style == null) {
-            textbutton.style = new TL_keyboard.RichButtonStyle();
+        a();
+        this.e = true;
+        this.a.onDisconnected(cameraDevice);
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onError(CameraDevice cameraDevice, int i) {
+        boolean b = b();
+        c();
+        if (!this.f.v0 && (this.d || b)) {
+            a();
+            this.e = true;
+            this.a.onError(cameraDevice, i);
+            return;
         }
-        yy9 yy9Var3 = new yy9(textbutton);
-        yy9Var3.a(ky9Var.r3, ky9Var.s3, yv9Var);
-        text.setSpan(yy9Var3, i, i2, 33);
-        yy9Var3.d(text);
-        yv9Var.setSelection(Math.min(i2, yv9Var.length()));
-        ky9Var.U3 = true;
-        try {
-            jz3 jz3Var = yv9Var.X1;
-            if (jz3Var != null) {
-                jz3Var.i();
-            }
-            yv9Var.z2 = true;
-            yv9Var.invalidate();
-            yv9Var.requestLayout();
-            yv9Var.f();
-            ky9Var.U3 = false;
-            xw9 xw9Var2 = ky9Var.V3;
-            if (xw9Var2 != null) {
-                xw9Var2.h();
-            }
-            ky9Var.t3.onContentChanged();
-        } catch (Throwable th) {
-            ky9Var.U3 = false;
-            throw th;
+        this.f.j.b("stale camera error ignored: id=" + cameraDevice.getId() + ", error=" + ky9.e(i) + ", warm=" + this.b);
+        cameraDevice.close();
+    }
+
+    @Override // android.hardware.camera2.CameraDevice.StateCallback
+    public final void onOpened(CameraDevice cameraDevice) {
+        boolean b = b();
+        a();
+        c();
+        if (b) {
+            this.d = true;
+            this.e = true;
+            this.f.t0.add(cameraDevice);
+            this.a.onOpened(cameraDevice);
+            return;
         }
+        this.f.j.b("stale camera open closed: id=" + cameraDevice.getId() + ", warm=" + this.b + ", released=" + this.f.v0);
+        cameraDevice.close();
     }
 }

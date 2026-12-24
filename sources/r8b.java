@@ -1,141 +1,461 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.Collections;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_payments_getCraftStarGifts;
+import org.telegram.tlgen.TLMethod_payments_getSavedStarGift;
+import org.telegram.tlgen.TLMethod_payments_getSavedStarGifts;
+import org.telegram.tlgen.TLMethod_payments_toggleStarGiftsPinnedToTop;
+import org.telegram.tlgen.TLMethod_payments_updateStarGiftCollection;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class r8b extends FrameLayout implements df4, c6c {
-    public final f6c a;
-    public final FrameLayout b;
-    public final l75 c;
-    public final xf0 d;
-    public final TextView e;
-    public final TextView f;
-    public Integer h;
-    public TLRPC.Document n;
-    public final fo0 r;
-    public boolean s;
-    public p8b w;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class r8b implements s8b {
+    public final int a;
+    public final long b;
+    public int d;
+    public Boolean h;
+    public boolean i;
+    public boolean j;
+    public String k;
+    public int n;
+    public boolean o;
+    public ArrayList q;
+    public boolean c = false;
+    public boolean e = true;
+    public boolean f = false;
+    public int g = 783;
+    public final ArrayList l = new ArrayList();
+    public int m = -1;
+    public long p = 0;
 
-    public r8b(Context context, f6c f6cVar) {
-        super(context);
-        this.r = new fo0(0, this, i83.h, 320L, false);
-        this.a = f6cVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        l75 l75Var = new l75(f6cVar, frameLayout, true);
-        this.c = l75Var;
-        frameLayout.setBackground(l75Var);
-        l75Var.x = true;
-        addView(frameLayout, zdf.e(-1, -1, v18.D1));
-        xf0 xf0Var = new xf0(context);
-        this.d = xf0Var;
-        xf0Var.getImageReceiver().L(0);
-        addView(xf0Var, zdf.d(80, 80.0f, 49, 0.0f, 17.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTypeface(cm.o());
-        textView.setTextSize(1, 13.0f);
-        textView.setGravity(17);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTextColor(-1);
-        addView(textView, zdf.d(-1, -2.0f, 0, 12.0f, 106.0f, 12.0f, 14.0f));
-        TextView textView2 = new TextView(context);
-        this.f = textView2;
-        textView2.setClickable(false);
-        textView2.setTypeface(cm.o());
-        textView2.setTextSize(1, 11.0f);
-        textView2.setPadding(cm.M(5.0f), cm.M(1.0f), cm.M(5.0f), cm.M(1.0f));
-        textView2.setBackground(j6c.Y(cm.M(10.0f), 285212671));
-        addView(textView2, zdf.d(-2, -2.0f, 53, 0.0f, 10.0f, 10.0f, 0.0f));
-    }
-
-    @Override // df4
-    public final void L(int i, float f, float f2, ef4 ef4Var) {
-        a();
-    }
-
-    public final void a() {
-        int f;
-        l75 l75Var = this.c;
-        l75Var.C = null;
-        Integer num = this.h;
-        fo0 fo0Var = this.r;
-        TextView textView = this.f;
-        if (num != null) {
-            f = j6c.s(j6c.v0(null, j6c.X5, false), j6c.p1(cm.U1(0.15f, 1.0f, fo0Var.e), this.h.intValue()));
-            l75Var.C = this.h;
-            this.b.invalidate();
-            textView.setTextColor(lq2.f(fo0Var.e, this.h.intValue(), -1));
-        } else if (this.s) {
-            int i = j6c.X5;
-            int v0 = j6c.v0(null, i, false);
-            int i2 = j6c.A6;
-            int f2 = lq2.f(fo0Var.e, lq2.f(0.05f, v0, j6c.v0(null, i2, false)), j6c.v0(null, j6c.xi, false));
-            textView.setTextColor(lq2.f(fo0Var.e, lq2.f(0.5f, j6c.v0(null, i, false), j6c.v0(null, i2, false)), -1));
-            f = f2;
-        } else {
-            f = lq2.f(0.5f, lq2.o(this.w.a.center_color, v18.d4), lq2.o(this.w.a.pattern_color, v18.d4));
-            textView.setTextColor(-1);
-        }
-        if (textView.getBackground() instanceof ShapeDrawable) {
-            ((ShapeDrawable) textView.getBackground()).getPaint().setColor(f);
-            textView.invalidate();
-        } else if (j6c.F1(textView.getBackground(), f, false)) {
-            textView.invalidate();
-        }
-    }
-
-    public final void b(int i, Object obj, TLRPC.Document document, boolean z) {
-        xf0 xf0Var = this.d;
-        if (document == null) {
-            xf0Var.c();
-            this.n = null;
-            return;
-        }
-        if (this.n == document) {
-            return;
-        }
-        this.n = document;
-        TLRPC.PhotoSize x = kj4.x(document.thumbs, cm.M(100.0f), false, null, false);
-        oyb f = av3.f(document, j6c.U6, 0.3f, null);
-        StringBuilder sb = new StringBuilder();
-        sb.append(i);
-        sb.append("_");
-        sb.append(i);
-        sb.append(z ? "_nolimit_pcache" : "");
-        String sb2 = sb.toString();
-        xf0Var.setLayoutParams(zdf.d(i, i, 49, 0.0f, r0 + 17, 0.0f, (80 - i) / 2));
-        xf0Var.k(qy5.b(document), sb2, qy5.c(x, document), sb2, f, obj);
-    }
-
-    @Override // c6c
-    public final void updateColors() {
-        p8b p8bVar;
-        try {
-            if (this.f == null || this.b == null || this.c == null) {
-                return;
-            }
-            if (this.h == null && !this.s && ((p8bVar = this.w) == null || p8bVar.a == null)) {
-                return;
-            }
+    public r8b(int i, long j, boolean z) {
+        this.a = i;
+        this.b = j;
+        if (z) {
             a();
-        } catch (Exception e) {
-            pj4.g(e, true);
         }
     }
 
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // s8b
+    public final void a() {
+        TLMethod_payments_getSavedStarGifts tLMethod_payments_getSavedStarGifts;
+        if (this.i || this.j) {
+            return;
+        }
+        boolean z = this.k == null;
+        this.i = true;
+        long j = this.p;
+        int i = this.a;
+        if (j != 0) {
+            TLMethod_payments_getCraftStarGifts tLMethod_payments_getCraftStarGifts = new TLMethod_payments_getCraftStarGifts();
+            tLMethod_payments_getCraftStarGifts.gift_id = this.p;
+            tLMethod_payments_getCraftStarGifts.offset = z ? "" : this.k;
+            tLMethod_payments_getCraftStarGifts.limit = z ? 15 : 30;
+            tLMethod_payments_getSavedStarGifts = tLMethod_payments_getCraftStarGifts;
+        } else {
+            TLMethod_payments_getSavedStarGifts tLMethod_payments_getSavedStarGifts2 = new TLMethod_payments_getSavedStarGifts();
+            tLMethod_payments_getSavedStarGifts2.sort_by_value = !this.e;
+            tLMethod_payments_getSavedStarGifts2.exclude_unupgradable = !TLObject.hasFlag(this.g, 2);
+            tLMethod_payments_getSavedStarGifts2.exclude_upgradable = !TLObject.hasFlag(this.g, 4);
+            tLMethod_payments_getSavedStarGifts2.exclude_unlimited = !TLObject.hasFlag(this.g, 1);
+            tLMethod_payments_getSavedStarGifts2.exclude_unique = !TLObject.hasFlag(this.g, 8);
+            tLMethod_payments_getSavedStarGifts2.exclude_saved = !TLObject.hasFlag(this.g, 256);
+            tLMethod_payments_getSavedStarGifts2.exclude_unsaved = !TLObject.hasFlag(this.g, 512);
+            tLMethod_payments_getSavedStarGifts2.peer_color_available = this.f;
+            long j2 = this.b;
+            if (j2 == 0) {
+                tLMethod_payments_getSavedStarGifts2.peer = new TLRPC.TL_inputPeerSelf();
+            } else {
+                tLMethod_payments_getSavedStarGifts2.peer = pk7.u1(i).l1(j2);
+            }
+            tLMethod_payments_getSavedStarGifts2.offset = z ? "" : this.k;
+            tLMethod_payments_getSavedStarGifts2.limit = z ? Math.max(pk7.u1(i).n4.Y1.f(), 15) : 30;
+            tLMethod_payments_getSavedStarGifts = tLMethod_payments_getSavedStarGifts2;
+            if (this.c) {
+                tLMethod_payments_getSavedStarGifts2.flags |= 64;
+                tLMethod_payments_getSavedStarGifts2.collection_id = this.d;
+                tLMethod_payments_getSavedStarGifts = tLMethod_payments_getSavedStarGifts2;
+            }
+        }
+        int[] iArr = new int[1];
+        pk7 u1 = pk7.u1(i);
+        int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getSavedStarGifts, new zm3(this, iArr, u1.z4 > 0 ? -1 : u1.A4, z));
+        this.m = sendRequest;
+        iArr[0] = sendRequest;
     }
 
-    @Override // df4
-    public final void z0(float f, int i) {
+    @Override // s8b
+    public final int b(int i) {
+        if (!o6b.G1(this.a, this.b)) {
+            return -1;
+        }
+        int i2 = i + 1;
+        while (true) {
+            ArrayList arrayList = this.l;
+            if (i2 >= arrayList.size()) {
+                for (int i3 = i - 1; i3 >= 0; i3--) {
+                    if (((TL_stars.SavedStarGift) arrayList.get(i3)).can_upgrade) {
+                        return i3;
+                    }
+                }
+                return -1;
+            }
+            if (((TL_stars.SavedStarGift) arrayList.get(i2)).can_upgrade) {
+                return i2;
+            }
+            i2++;
+        }
+    }
+
+    @Override // s8b
+    public final int c() {
+        return this.n;
+    }
+
+    @Override // s8b
+    public final void d() {
+        xw7.f(this.a).k(xw7.M3, Long.valueOf(this.b), this);
+    }
+
+    @Override // s8b
+    public final int e() {
+        return this.l.size();
+    }
+
+    public final void f() {
+        if (this.m != -1) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.m, true);
+            this.m = -1;
+        }
+        this.i = false;
+    }
+
+    public final void g(int i, boolean z) {
+        int i2 = (i & 15) != 0 ? 15 : (i & 768) != 0 ? 768 : 0;
+        int i3 = this.g;
+        int i4 = ((~i2) & i3) | i;
+        if (i3 != i4) {
+            this.g = i4;
+            if (z) {
+                k(true);
+            }
+        }
+    }
+
+    @Override // s8b
+    public final Object get(int i) {
+        if (i < 0) {
+            return null;
+        }
+        ArrayList arrayList = this.l;
+        if (i < arrayList.size()) {
+            return arrayList.get(i);
+        }
+        return null;
+    }
+
+    public final TL_stars.InputSavedStarGift h(TL_stars.SavedStarGift savedStarGift) {
+        if (savedStarGift == null) {
+            return null;
+        }
+        if ((savedStarGift.flags & 8) != 0) {
+            TL_stars.TL_inputSavedStarGiftUser tL_inputSavedStarGiftUser = new TL_stars.TL_inputSavedStarGiftUser();
+            tL_inputSavedStarGiftUser.msg_id = savedStarGift.msg_id;
+            return tL_inputSavedStarGiftUser;
+        }
+        TL_stars.TL_inputSavedStarGiftChat tL_inputSavedStarGiftChat = new TL_stars.TL_inputSavedStarGiftChat();
+        tL_inputSavedStarGiftChat.peer = pk7.u1(this.a).l1(this.b);
+        tL_inputSavedStarGiftChat.saved_id = savedStarGift.saved_id;
+        return tL_inputSavedStarGiftChat;
+    }
+
+    public final ArrayList i() {
+        ArrayList arrayList = new ArrayList();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.l;
+            if (i >= arrayList2.size()) {
+                return arrayList;
+            }
+            TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList2.get(i);
+            if (savedStarGift.pinned_to_top && !savedStarGift.unsaved) {
+                arrayList.add(savedStarGift);
+            }
+            i++;
+        }
+    }
+
+    @Override // s8b
+    public final int indexOf(Object obj) {
+        return this.l.indexOf(obj);
+    }
+
+    public final boolean j(String str) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.l;
+            if (i >= arrayList.size()) {
+                return false;
+            }
+            TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(i);
+            if (savedStarGift != null) {
+                TL_stars.StarGift starGift = savedStarGift.gift;
+                if ((starGift instanceof TL_stars.TL_starGiftUnique) && TextUtils.equals(starGift.slug, str)) {
+                    return true;
+                }
+            }
+            i++;
+        }
+    }
+
+    public final void k(boolean z) {
+        if (this.m != -1) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.m, true);
+            this.m = -1;
+        }
+        this.i = false;
+        this.l.clear();
+        this.k = null;
+        this.j = false;
+        if (z || this.o) {
+            a();
+        }
+    }
+
+    public final boolean l(ArrayList arrayList) {
+        if (arrayList == null) {
+            return false;
+        }
+        int size = arrayList.size();
+        ArrayList arrayList2 = this.l;
+        int min = Math.min(size, arrayList2.size());
+        for (int i = 0; i < min; i++) {
+            if (!a9b.h((TL_stars.SavedStarGift) arrayList.get(i), (TL_stars.SavedStarGift) arrayList2.get(i))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final void m(ArrayList arrayList, TL_stars.StarGift starGift) {
+        int i = this.a;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            int size = arrayList.size();
+            boolean z = false;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                TL_stars.StarGift starGift2 = (TL_stars.StarGift) obj;
+                int i3 = 0;
+                while (true) {
+                    ArrayList arrayList2 = this.l;
+                    if (i3 < arrayList2.size()) {
+                        TL_stars.StarGift starGift3 = ((TL_stars.SavedStarGift) arrayList2.get(i3)).gift;
+                        if (starGift3 != null && starGift3.id == starGift2.id) {
+                            arrayList2.remove(i3);
+                            this.n = Math.max(0, this.n - 1);
+                            z = true;
+                            break;
+                        }
+                        i3++;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            if (z) {
+                xw7.f(i).k(xw7.M3, Long.valueOf(this.b), this);
+            }
+        }
+        if (starGift != null) {
+            TLMethod_payments_getSavedStarGift tLMethod_payments_getSavedStarGift = new TLMethod_payments_getSavedStarGift();
+            TL_stars.TL_inputSavedStarGiftSlug tL_inputSavedStarGiftSlug = new TL_stars.TL_inputSavedStarGiftSlug();
+            tL_inputSavedStarGiftSlug.slug = starGift.slug;
+            tLMethod_payments_getSavedStarGift.stargift.add(tL_inputSavedStarGiftSlug);
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod_payments_getSavedStarGift, new mca(this, (byte) 3));
+        }
+    }
+
+    public final boolean n(TL_stars.SavedStarGift savedStarGift) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.l;
+            if (i >= arrayList.size()) {
+                return false;
+            }
+            if (a9b.h((TL_stars.SavedStarGift) arrayList.get(i), savedStarGift)) {
+                arrayList.remove(i);
+                this.n = Math.max(0, this.n - 1);
+                xw7.f(this.a).k(xw7.M3, Long.valueOf(this.b), this);
+                return true;
+            }
+            i++;
+        }
+    }
+
+    public final void o(int i, int i2) {
+        ArrayList arrayList = this.l;
+        int j = Utilities.j(i, arrayList.size() - 1, 0);
+        if (j < 0 || j >= arrayList.size()) {
+            return;
+        }
+        TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.remove(j);
+        int j2 = Utilities.j(i2, arrayList.size() - 1, 0);
+        if (j2 < 0 || j2 >= arrayList.size()) {
+            return;
+        }
+        arrayList.add(j2, savedStarGift);
+    }
+
+    public final void p(TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        ArrayList arrayList = this.l;
+        int size = arrayList.size();
+        boolean z = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) obj;
+            TL_stars.StarGift starGift = savedStarGift.gift;
+            if ((starGift instanceof TL_stars.TL_starGiftUnique) && starGift != tL_starGiftUnique && TextUtils.equals(((TL_stars.TL_starGiftUnique) starGift).slug, tL_starGiftUnique.slug)) {
+                savedStarGift.gift = tL_starGiftUnique;
+                z = true;
+            }
+        }
+        if (z) {
+            d();
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void q() {
+        boolean z = this.c;
+        int i = 0;
+        Object[] objArr = 0;
+        long j = this.b;
+        int i2 = this.a;
+        if (!z) {
+            TLMethod_payments_toggleStarGiftsPinnedToTop tLMethod_payments_toggleStarGiftsPinnedToTop = new TLMethod_payments_toggleStarGiftsPinnedToTop();
+            tLMethod_payments_toggleStarGiftsPinnedToTop.peer = pk7.u1(i2).l1(j);
+            ArrayList i3 = i();
+            int size = i3.size();
+            int i4 = 0;
+            while (i4 < size) {
+                Object obj = i3.get(i4);
+                i4++;
+                tLMethod_payments_toggleStarGiftsPinnedToTop.stargift.add(h((TL_stars.SavedStarGift) obj));
+            }
+            ConnectionsManager.getInstance(i2).sendRequest(tLMethod_payments_toggleStarGiftsPinnedToTop, new eh2(objArr == true ? 1 : 0), 64);
+            return;
+        }
+        TLMethod_payments_updateStarGiftCollection tLMethod_payments_updateStarGiftCollection = new TLMethod_payments_updateStarGiftCollection();
+        tLMethod_payments_updateStarGiftCollection.peer = pk7.u1(i2).l1(j);
+        tLMethod_payments_updateStarGiftCollection.collection_id = this.d;
+        tLMethod_payments_updateStarGiftCollection.flags |= 8;
+        ArrayList arrayList = this.l;
+        int size2 = arrayList.size();
+        while (i < size2) {
+            Object obj2 = arrayList.get(i);
+            i++;
+            tLMethod_payments_updateStarGiftCollection.order.add(h((TL_stars.SavedStarGift) obj2));
+        }
+        ConnectionsManager.getInstance(i2).sendRequest(tLMethod_payments_updateStarGiftCollection, null, 64);
+    }
+
+    public final boolean r(TL_stars.SavedStarGift savedStarGift, boolean z, boolean z2) {
+        boolean z3;
+        ArrayList arrayList;
+        if (savedStarGift != null) {
+            ArrayList i = i();
+            boolean contains = i.contains(savedStarGift);
+            int i2 = this.a;
+            if (contains) {
+                if (!z) {
+                    i.remove(savedStarGift);
+                    z3 = false;
+                    savedStarGift.pinned_to_top = z;
+                    arrayList = this.l;
+                    arrayList.removeAll(i);
+                    if (this.e && !this.c) {
+                        Collections.sort(arrayList, new jla((byte) 7));
+                    }
+                    arrayList.addAll(0, i);
+                    xw7.f(i2).k(xw7.M3, Long.valueOf(this.b), this);
+                    q();
+                    return z3;
+                }
+            } else if (z) {
+                if (i.size() + 1 <= pk7.u1(i2).n4.Y1.f()) {
+                    z3 = false;
+                } else {
+                    if (!z2) {
+                        return true;
+                    }
+                    while (i.size() > 0 && i.size() + 1 > pk7.u1(i2).n4.Y1.f()) {
+                        ((TL_stars.SavedStarGift) ho4.l(1, i)).pinned_to_top = false;
+                    }
+                    z3 = true;
+                }
+                i.add(savedStarGift);
+                savedStarGift.pinned_to_top = z;
+                arrayList = this.l;
+                arrayList.removeAll(i);
+                if (this.e) {
+                    Collections.sort(arrayList, new jla((byte) 7));
+                }
+                arrayList.addAll(0, i);
+                xw7.f(i2).k(xw7.M3, Long.valueOf(this.b), this);
+                q();
+                return z3;
+            }
+        }
+        return false;
+    }
+
+    public final void s(TL_stars.SavedStarGift savedStarGift, int i, boolean z) {
+        ArrayList arrayList = this.l;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj;
+            if (a9b.h(savedStarGift2, savedStarGift)) {
+                ArrayList<Integer> arrayList2 = savedStarGift2.collection_id;
+                if (!z) {
+                    arrayList2.remove(Integer.valueOf(i));
+                } else if (!arrayList2.contains(Integer.valueOf(i))) {
+                    savedStarGift2.collection_id.add(Integer.valueOf(i));
+                }
+            }
+        }
+    }
+
+    public final void t(TL_stars.SavedStarGift savedStarGift, boolean z) {
+        ArrayList arrayList = this.l;
+        int size = arrayList.size();
+        boolean z2 = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_stars.SavedStarGift savedStarGift2 = (TL_stars.SavedStarGift) obj;
+            if (a9b.h(savedStarGift2, savedStarGift) && savedStarGift2.unsaved != z) {
+                savedStarGift2.unsaved = z;
+                z2 = true;
+            }
+        }
+        if (z2) {
+            xw7.f(this.a).k(xw7.M3, Long.valueOf(this.b), this);
+        }
     }
 }

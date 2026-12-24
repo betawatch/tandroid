@@ -1,61 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import androidx.core.graphics.drawable.IconCompat;
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class km8 {
-    public CharSequence a;
-    public IconCompat b;
-    public String c;
-    public String d;
-    public boolean e;
-    public boolean f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class km8 extends xtc {
+    public final /* synthetic */ PhotoViewer i0;
 
-    public static km8 a(Bundle bundle) {
-        Bundle bundle2 = bundle.getBundle("icon");
-        CharSequence charSequence = bundle.getCharSequence("name");
-        IconCompat a = bundle2 != null ? IconCompat.a(bundle2) : null;
-        String string = bundle.getString("uri");
-        String string2 = bundle.getString("key");
-        boolean z = bundle.getBoolean("isBot");
-        boolean z2 = bundle.getBoolean("isImportant");
-        km8 km8Var = new km8();
-        km8Var.a = charSequence;
-        km8Var.b = a;
-        km8Var.c = string;
-        km8Var.d = string2;
-        km8Var.e = z;
-        km8Var.f = z2;
-        return km8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public km8(PhotoViewer photoViewer, Context context, nk8 nk8Var) {
+        super(context, nk8Var);
+        this.i0 = photoViewer;
     }
 
-    public final Bundle b() {
-        Bundle bundle = new Bundle();
-        bundle.putCharSequence("name", this.a);
-        IconCompat iconCompat = this.b;
-        bundle.putBundle("icon", iconCompat != null ? iconCompat.l() : null);
-        bundle.putString("uri", this.c);
-        bundle.putString("key", this.d);
-        bundle.putBoolean("isBot", this.e);
-        bundle.putBoolean("isImportant", this.f);
-        return bundle;
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        Drawable[] drawableArr = PhotoViewer.f9;
+        this.i0.S2();
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof km8)) {
-            return false;
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i == 0) {
+            Drawable[] drawableArr = PhotoViewer.f9;
+            this.i0.S2();
         }
-        km8 km8Var = (km8) obj;
-        String str = this.d;
-        String str2 = km8Var.d;
-        return (str == null && str2 == null) ? Objects.equals(Objects.toString(this.a), Objects.toString(km8Var.a)) && Objects.equals(this.c, km8Var.c) && Boolean.valueOf(this.e).equals(Boolean.valueOf(km8Var.e)) && Boolean.valueOf(this.f).equals(Boolean.valueOf(km8Var.f)) : Objects.equals(str, str2);
-    }
-
-    public final int hashCode() {
-        String str = this.d;
-        return str != null ? str.hashCode() : Objects.hash(this.a, this.c, Boolean.valueOf(this.e), Boolean.valueOf(this.f));
     }
 }

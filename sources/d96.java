@@ -1,24 +1,16 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class d96 extends g81 {
-    public final /* synthetic */ bp3 f;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d96(Bundle bundle, bp3 bp3Var) {
-        super(bundle);
-        this.f = bp3Var;
+public final class d96 extends on4 {
+    @Override // on4
+    public final void b() {
+        setVisibility(8);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        super.onTransitionAnimationEnd(z, z2);
-        if (!z || z2) {
-            return;
-        }
-        this.f.removeSelfFromStack();
+    @Override // on4
+    public final void c(boolean z) {
+        setVisibility(0);
+        super.c(z);
     }
 }

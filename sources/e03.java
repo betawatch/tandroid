@@ -1,26 +1,23 @@
 // default package
 
-import android.view.ViewGroup;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.ServiceConfigurationError;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class e03 extends o8 {
-    public final /* synthetic */ j03 p;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class e03 {
+    public static final Collection a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e03(j03 j03Var, ViewGroup viewGroup) {
-        super(viewGroup, -2, -2);
-        this.p = j03Var;
-    }
-
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        n03 n03Var = this.p.a;
-        n03Var.k = null;
-        n03Var.K = false;
-        if (n03Var.R) {
-            n03Var.b();
+    static {
+        try {
+            byte b = 1;
+            Iterator it = Arrays.asList(new yk()).iterator();
+            it.getClass();
+            a = jja.a(new zv2(new kja(it, b)));
+        } catch (Throwable th) {
+            throw new ServiceConfigurationError(th.getMessage(), th);
         }
     }
 }

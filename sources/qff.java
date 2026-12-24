@@ -1,24 +1,23 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum qff {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(t8f.class, t8f.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public final class qff extends c4 {
+    public static final Parcelable.Creator<qff> CREATOR = new ejf((byte) 3);
+    public final int a;
 
-    public final Class a;
+    public qff(int i) {
+        this.a = i;
+    }
 
-    qff(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.s(parcel, r);
     }
 }

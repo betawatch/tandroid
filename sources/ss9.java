@@ -1,57 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ss9 extends yqc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class ss9 implements ju9 {
+    public final /* synthetic */ a87 a;
+    public final /* synthetic */ vl0 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ ht9 d;
 
-    static {
-        yqc.h(new ss9());
+    public ss9(ht9 ht9Var, a87 a87Var, vl0 vl0Var, String str) {
+        this.d = ht9Var;
+        this.a = a87Var;
+        this.b = vl0Var;
+        this.c = str;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        ts9 ts9Var = (ts9) view;
-        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) zqcVar.H;
-        int i = zqcVar.A;
-        String str = (String) zqcVar.m;
-        boolean z2 = zqcVar.e;
-        ei9 ei9Var = ts9Var.c;
-        rs9 rs9Var = ts9Var.g0;
-        if (rs9Var == null || ts9Var.f0 != stargiftattributemodel.document.id) {
-            ts9Var.f0 = stargiftattributemodel.document.id;
-            if (rs9Var != null) {
-                rs9Var.o(ei9Var);
-            }
-            ts9Var.g0 = new rs9(3, ts9Var.e0, stargiftattributemodel.document);
-        }
-        if (ei9Var.isAttachedToWindow()) {
-            ts9Var.g0.b(ei9Var);
-        }
-        CharSequence charSequence = stargiftattributemodel.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = cm.x1(charSequence, str, ts9Var.S);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new wqc(cm.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        ts9Var.k(charSequence, 0, ts9Var.g0);
-        ts9Var.setChecked(z2);
+    @Override // ju9
+    public final void a() {
+        a87 a87Var = this.a;
+        a87Var.a = (byte) 3;
+        ht9 ht9Var = this.d;
+        ht9Var.h4.remove(a87Var);
+        ht9Var.t3.remove(this.b);
+        ht9Var.g3.O(true);
+        ht9Var.p3.onContentChanged();
     }
 
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new ts9(i, f6cVar, context);
+    @Override // ju9
+    public final void e(TLRPC.Document document) {
+        String str = this.c;
+        document.localPath = str;
+        ht9 ht9Var = this.d;
+        uf4.I(ht9Var.n3).h0(str, document);
+        a87 a87Var = this.a;
+        a87Var.h = document;
+        a87Var.a = (byte) 2;
+        TL_iv.PageBlock pageBlock = this.b.b;
+        if (pageBlock instanceof TL_iv.pageBlockDocument) {
+            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
+        }
+        ht9Var.h4.remove(a87Var);
+        ht9Var.g3.O(false);
+        ht9Var.p3.onContentChanged();
+    }
+
+    @Override // ju9
+    public final void g(float f) {
+        this.a.f = f;
+        vl0 vl0Var = this.b;
+        ht9 ht9Var = this.d;
+        View K1 = ht9Var.K1(vl0Var);
+        if (K1 instanceof qq9) {
+            qq9 qq9Var = (qq9) K1;
+            qq9Var.g(qq9Var.i());
+            qq9Var.l();
+            qq9Var.n(false);
+            qq9Var.requestLayout();
+            qq9Var.invalidate();
+        }
+        ht9Var.p3.onContentChanged();
+    }
+
+    @Override // ju9
+    public final void c(TLRPC.Photo photo) {
+    }
+
+    @Override // ju9
+    public final void d(TLRPC.Document document) {
+    }
+
+    @Override // ju9
+    public final void f(TLRPC.Document document) {
+    }
+
+    @Override // ju9
+    public final void b(int i, int i2) {
     }
 }

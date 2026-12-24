@@ -1,90 +1,119 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class xsa extends LinearLayout implements c6c {
-    public final f6c a;
-    public final qh7 b;
-    public final FrameLayout c;
-    public final ImageView d;
-    public final TextView e;
-    public final TextView f;
-    public final TextView h;
-    public boolean n;
-    public boolean r;
+public final class xsa extends ai9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public int e;
+    public final /* synthetic */ kua f;
 
-    public xsa(Context context, f6c f6cVar) {
-        super(context);
-        this.n = true;
-        this.a = f6cVar;
-        setOrientation(0);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.c = frameLayout;
-        qh7 qh7Var = new qh7((byte) 1);
-        this.b = qh7Var;
-        frameLayout.setBackground(qh7Var);
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        frameLayout.addView(imageView, zdf.e(24, 24, 17));
-        LinearLayout k = le9.k(context, 1);
-        TextView textView = new TextView(context);
-        this.e = textView;
-        textView.setTextSize(1, 16.0f);
-        TextView m = wz8.m(k, textView, zdf.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2), context);
-        this.f = m;
-        m.setTextSize(1, 13.0f);
-        TextView m2 = wz8.m(k, m, zdf.k(0.0f, 4.0f, 0.0f, 0.0f, -1, -2), context);
-        this.h = m2;
-        m2.setTextSize(1, 16.0f);
-        if (on6.a0) {
-            addView(m2, zdf.t(-2, -2, 16, 20, 0, 0, 0));
-            addView(k, zdf.q(0, -2, 1.0f, 23, 20, 0, 18, 0));
-            addView(frameLayout, zdf.t(28, 28, 21, 0, 0, 18, 0));
-        } else {
-            addView(frameLayout, zdf.t(28, 28, 19, 18, 0, 0, 0));
-            addView(k, zdf.q(0, -2, 1.0f, 23, 18, 0, 20, 0));
-            addView(m2, zdf.t(-2, -2, 16, 0, 0, 20, 0));
+    public xsa(kua kuaVar, Context context) {
+        this.f = kuaVar;
+        this.c = context;
+        E(false);
+    }
+
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return true;
+    }
+
+    public final void E(boolean z) {
+        kua kuaVar = this.f;
+        long j = kuaVar.Z0;
+        e eVar = kuaVar.h1;
+        if (eVar != null) {
+            if (qi3.y(j)) {
+                TLRPC.Chat M0 = pk7.u1(eVar.getCurrentAccount()).M0(Long.valueOf(-j));
+                if (M0 == null || !bf2.V(M0)) {
+                    return;
+                }
+            } else if (pk7.u1(eVar.getCurrentAccount()).Z1(Long.valueOf(j)) == null) {
+                return;
+            }
+            qj7 L0 = pk7.u1(eVar.getCurrentAccount()).L0(j);
+            ArrayList arrayList = this.d;
+            arrayList.clear();
+            int i = 0;
+            if (L0 != null) {
+                ArrayList arrayList2 = L0.b;
+                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                    TLObject tLObject = (TLObject) arrayList2.get(i2);
+                    if ((tLObject instanceof TLRPC.Chat) && bf2.r0((TLRPC.Chat) tLObject)) {
+                        arrayList.add(tLObject);
+                    } else {
+                        arrayList.add(tLObject);
+                    }
+                }
+            }
+            if (!arrayList.isEmpty() && !znc.h(eVar.getCurrentAccount()).p()) {
+                i = L0.c;
+            }
+            this.e = i;
+            if (z) {
+                f();
+            }
         }
-        updateColors();
     }
 
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(j6c.A6));
-        hashSet.add(Integer.valueOf(j6c.s6));
-        hashSet.add(Integer.valueOf(j6c.h6));
+    @Override // gi9
+    public final int b() {
+        return this.d.size();
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(this.r ? 60.0f : 50.0f), TLObject.FLAG_30));
+    @Override // gi9
+    public final int d(int i) {
+        return (this.e <= 0 || i != this.d.size() + (-1)) ? 17 : 18;
     }
 
-    public void setValue(CharSequence charSequence) {
-        int i = !TextUtils.isEmpty(charSequence) ? 0 : 8;
-        TextView textView = this.h;
-        textView.setVisibility(i);
-        textView.setText(charSequence);
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        d69 d69Var;
+        int i2 = cj9Var.f;
+        View view = cj9Var.a;
+        if (i2 == 17) {
+            if (!(view instanceof d69)) {
+                return;
+            } else {
+                d69Var = (d69) view;
+            }
+        } else if (i2 != 18) {
+            d69Var = null;
+        } else if (!(view instanceof ita)) {
+            return;
+        } else {
+            d69Var = ((ita) view).b;
+        }
+        d69 d69Var2 = d69Var;
+        if (d69Var2 != null) {
+            ArrayList arrayList = this.d;
+            d69Var2.x(arrayList.get(i), null, null, null, false, false);
+            d69Var2.M = i != arrayList.size() - 1;
+        }
     }
 
-    @Override // c6c
-    public final void updateColors() {
-        int i = j6c.A6;
-        f6c f6cVar = this.a;
-        this.e.setTextColor(j6c.u0(i, f6cVar));
-        this.f.setTextColor(j6c.u0(j6c.s6, f6cVar));
-        this.h.setTextColor(j6c.u0(j6c.h6, f6cVar));
-        this.b.b = this.n && (f6cVar == null ? j6c.I.o() : f6cVar.a());
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        View view;
+        kua kuaVar = this.f;
+        if (i == 18) {
+            e eVar = kuaVar.h1;
+            view = new ita(eVar == null ? znc.t0 : eVar.getCurrentAccount(), this.c, kuaVar.Z0 > 0, kuaVar.r1, new jha(this, (byte) 8));
+        } else {
+            d69 d69Var = new d69(this.c, kuaVar.r1);
+            d69Var.F0 = true;
+            view = d69Var;
+        }
+        view.setLayoutParams(new oi9(-1, -2));
+        return new lh9(view);
     }
 }

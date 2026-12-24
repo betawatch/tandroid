@@ -1,72 +1,55 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import android.content.Context;
+import android.os.Bundle;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class mld {
-    public final ByteBuffer a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final String[] g;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class mld extends dkd implements q65, r65 {
+    public static final oy5 l = rld.a;
+    public final Context c;
+    public final yj9 d;
+    public final oy5 e;
+    public final Set f;
+    public final eh4 i;
+    public cwa j;
+    public ald k;
 
-    public mld(ByteBuffer byteBuffer, int i, boolean z, int i2, int[] iArr, int[] iArr2) {
-        this.a = byteBuffer;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
-        this.e = iArr;
-        this.f = iArr2;
-        this.g = new String[iArr.length];
+    public mld(Context context, yj9 yj9Var, eh4 eh4Var) {
+        super((byte) 1);
+        this.c = context;
+        this.d = yj9Var;
+        this.i = eh4Var;
+        this.f = (Set) eh4Var.b;
+        this.e = l;
     }
 
-    public static IllegalArgumentException a() {
-        return new IllegalArgumentException("Display list");
+    @Override // dkd
+    public final void U(gmd gmdVar) {
+        this.d.post(new y4e((Object) this, (Object) gmdVar, false, (byte) 13));
     }
 
-    public static mld b(byte[] bArr) {
-        if (bArr.length < 24 || (bArr.length & 3) != 0) {
-            throw a();
-        }
-        ByteBuffer order = ByteBuffer.wrap(bArr).order(ByteOrder.LITTLE_ENDIAN);
-        if (order.getInt(0) != 1279547220 || order.getInt(4) != 1) {
-            throw a();
-        }
-        int i = order.getInt(8);
-        int i2 = order.getInt(12);
-        long j = order.getInt(16) << 2;
-        if (i < 0 || i > 200000 || j < 20 || 4 + j > bArr.length) {
-            throw a();
-        }
-        int i3 = (int) j;
-        int i4 = order.getInt(i3);
-        int i5 = i3 + 4;
-        if (i4 < 0 || i4 > i || i4 > (bArr.length - i5) / 4) {
-            throw a();
-        }
-        int[] iArr = new int[i4];
-        int i6 = i5;
-        int[] iArr2 = new int[i4];
-        for (int i7 = 0; i7 < i4; i7++) {
-            int i8 = i6 + 4;
-            if (i8 > bArr.length) {
-                throw a();
+    @Override // q65
+    public final void onConnected(Bundle bundle) {
+        this.j.B(this);
+    }
+
+    @Override // r65
+    public final void onConnectionFailed(kv2 kv2Var) {
+        this.k.b(kv2Var);
+    }
+
+    @Override // q65
+    public final void onConnectionSuspended(int i) {
+        ald aldVar = this.k;
+        ykd ykdVar = (ykd) aldVar.f.s.get(aldVar.b);
+        if (ykdVar != null) {
+            if (ykdVar.k) {
+                ykdVar.k(new kv2(17, null, null));
+            } else {
+                ykdVar.onConnectionSuspended(i);
             }
-            int i9 = order.getInt(i6);
-            if (i9 < 0 || i9 > (bArr.length - i6) - 4) {
-                throw a();
-            }
-            iArr[i7] = i8;
-            iArr2[i7] = i9;
-            i6 += ((i9 + 3) & (-4)) + 4;
         }
-        if (i6 <= bArr.length) {
-            return new mld(order, i, (i2 & 1) != 0, i3, iArr, iArr2);
-        }
-        throw a();
     }
 }

@@ -1,6 +1,176 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class xxf {
+public abstract class xxf extends lwf {
+    private static final Map zzb = new ConcurrentHashMap();
+    protected e0g zzc;
+    private int zzd;
+
+    public xxf() {
+        this.zza = 0;
+        this.zzd = -1;
+        this.zzc = e0g.e;
+    }
+
+    public static fyf b(fyf fyfVar) {
+        int size = fyfVar.size();
+        return fyfVar.zzg(size == 0 ? 10 : size << 1);
+    }
+
+    public static Object c(Method method, xxf xxfVar, Object... objArr) {
+        try {
+            return method.invoke(xxfVar, objArr);
+        } catch (IllegalAccessException e) {
+            gic.h("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
+            }
+            if (cause instanceof Error) {
+                throw ((Error) cause);
+            }
+            gic.h("Unexpected exception thrown by generated accessor method.", cause);
+            return null;
+        }
+    }
+
+    public static void e(Class cls, xxf xxfVar) {
+        xxfVar.d();
+        zzb.put(cls, xxfVar);
+    }
+
+    public static xxf k(Class cls) {
+        Map map = zzb;
+        xxf xxfVar = (xxf) map.get(cls);
+        if (xxfVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                xxfVar = (xxf) map.get(cls);
+            } catch (ClassNotFoundException e) {
+                xu3.f("Class initialization cannot fail.", e);
+                return null;
+            }
+        }
+        if (xxfVar != null) {
+            return xxfVar;
+        }
+        try {
+            xxf xxfVar2 = (xxf) ((xxf) i0g.a.allocateInstance(cls)).h(6, null);
+            if (xxfVar2 != null) {
+                map.put(cls, xxfVar2);
+                return xxfVar2;
+            }
+            cub.a();
+            return null;
+        } catch (InstantiationException e2) {
+            ila.m(e2);
+            return null;
+        }
+    }
+
+    @Override // lwf
+    public final int a(vzf vzfVar) {
+        if (g()) {
+            int d = vzfVar.d(this);
+            if (d >= 0) {
+                return d;
+            }
+            cub.b(nu9.k(d, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (i != Integer.MAX_VALUE) {
+            return i;
+        }
+        int d2 = vzfVar.d(this);
+        if (d2 >= 0) {
+            this.zzd = (this.zzd & TLObject.FLAG_31) | d2;
+            return d2;
+        }
+        cub.b(nu9.k(d2, "serialized size must be non-negative, was "));
+        return 0;
+    }
+
+    public final void d() {
+        this.zzd &= ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        return szf.c.a(getClass()).b(this, (xxf) obj);
+    }
+
+    public final void f() {
+        this.zzd = (this.zzd & TLObject.FLAG_31) | ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public final boolean g() {
+        return (this.zzd & TLObject.FLAG_31) != 0;
+    }
+
+    public abstract Object h(int i, xxf xxfVar);
+
+    public final int hashCode() {
+        if (g()) {
+            return szf.c.a(getClass()).e(this);
+        }
+        int i = this.zza;
+        if (i != 0) {
+            return i;
+        }
+        int e = szf.c.a(getClass()).e(this);
+        this.zza = e;
+        return e;
+    }
+
+    public final int i() {
+        if (g()) {
+            int d = szf.c.a(getClass()).d(this);
+            if (d >= 0) {
+                return d;
+            }
+            cub.b(nu9.k(d, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (i != Integer.MAX_VALUE) {
+            return i;
+        }
+        int d2 = szf.c.a(getClass()).d(this);
+        if (d2 >= 0) {
+            this.zzd = (this.zzd & TLObject.FLAG_31) | d2;
+            return d2;
+        }
+        cub.b(nu9.k(d2, "serialized size must be non-negative, was "));
+        return 0;
+    }
+
+    public final wxf j() {
+        return (wxf) h(5, null);
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        char[] cArr = gzf.a;
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        gzf.c(this, sb, 0);
+        return sb.toString();
+    }
 }

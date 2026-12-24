@@ -3,9 +3,9 @@ package org.webrtc;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 @Retention(RetentionPolicy.SOURCE)
-/* loaded from: classes.dex */
+/* loaded from: classes3.dex */
 public @interface Priority {
     public static final int HIGH = 3;
     public static final int LOW = 1;

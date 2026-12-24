@@ -1,21 +1,51 @@
 // default package
 
-import java.io.Closeable;
+import j$.util.DesugarCollections;
+import java.util.AbstractList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class iie {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
-            }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                v6f.a(th, th2);
-            }
-        }
+public final class iie extends AbstractList implements t5e, RandomAccess {
+    public final h5e a;
+
+    public iie(h5e h5eVar) {
+        this.a = h5eVar;
+    }
+
+    @Override // t5e
+    public final List d() {
+        return DesugarCollections.unmodifiableList(this.a.b);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ Object get(int i) {
+        return (String) this.a.get(i);
+    }
+
+    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final Iterator iterator() {
+        jvd jvdVar = new jvd((byte) 2);
+        jvdVar.b = this.a.iterator();
+        return jvdVar;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final ListIterator listIterator(int i) {
+        jie jieVar = new jie((byte) 0);
+        jieVar.b = this.a.listIterator(i);
+        return jieVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.size();
+    }
+
+    @Override // t5e
+    public final t5e h() {
+        return this;
     }
 }

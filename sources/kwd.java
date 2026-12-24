@@ -1,77 +1,17 @@
 // default package
 
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class kwd extends xsc implements ListIterator {
-    public final int b;
-    public int c;
-    public final ywd d;
+public abstract class kwd {
+    public static final Object a = new Object();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kwd(ywd ywdVar, int i) {
-        super((byte) 6);
-        int size = ywdVar.size();
-        qwf.b(i, size);
-        this.b = size;
-        this.c = i;
-        this.d = ywdVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            wd5.o();
+    public static final Object a(b0b b0bVar, int i) {
+        Object obj;
+        b0bVar.getClass();
+        int a2 = st3.a(b0bVar.c, i, b0bVar.a);
+        if (a2 < 0 || (obj = b0bVar.b[a2]) == a) {
             return null;
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            wd5.o();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+        return obj;
     }
 }

@@ -1,21 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class q3f implements j58 {
-    public static final q3f a = new q3f();
-    public static final fi4 b = new fi4("imageFormat", y40.o(cyb.n(i8e.class, new d6e(1))));
-    public static final fi4 c = new fi4("originalImageSize", y40.o(cyb.n(i8e.class, new d6e(2))));
-    public static final fi4 d = new fi4("compressedImageSize", y40.o(cyb.n(i8e.class, new d6e(3))));
-    public static final fi4 e = new fi4("isOdmlImage", y40.o(cyb.n(i8e.class, new d6e(4))));
+public enum q3f implements bqd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF23(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF31(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF39(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF47(5);
 
-    @Override // g94
-    public final void a(Object obj, Object obj2) {
-        qtf qtfVar = (qtf) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, qtfVar.a);
-        k58Var.a(c, qtfVar.b);
-        k58Var.a(d, null);
-        k58Var.a(e, null);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    q3f(int i) {
+        this.a = i;
+    }
+
+    @Override // bqd
+    public final int zza() {
+        return this.a;
     }
 }

@@ -1,29 +1,15 @@
 // default package
 
-import android.content.DialogInterface;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ts6 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ys6 b;
+public final class ts6 {
+    public final TL_iv.PageBlock a;
+    public final int b;
 
-    public /* synthetic */ ts6(ys6 ys6Var, byte b) {
-        this.a = b;
-        this.b = ys6Var;
-    }
-
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        ys6 ys6Var = this.b;
-        switch (b) {
-            case 0:
-                ys6Var.y0.finishFragment();
-                break;
-            default:
-                ys6Var.y0.finishFragment();
-                break;
-        }
+    public ts6(int i, TL_iv.PageBlock pageBlock) {
+        this.a = pageBlock;
+        this.b = i;
     }
 }

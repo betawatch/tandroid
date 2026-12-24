@@ -1,28 +1,49 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.util.ArrayList;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class tu1 extends js8 {
-    public final /* synthetic */ Bitmap a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ zw1 c;
+public final /* synthetic */ class tu1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jv1 b;
+    public final /* synthetic */ fc7 c;
 
-    public tu1(zw1 zw1Var, Bitmap bitmap, ArrayList arrayList) {
-        this.c = zw1Var;
-        this.a = bitmap;
-        this.b = arrayList;
+    public /* synthetic */ tu1(jv1 jv1Var, fc7 fc7Var, byte b) {
+        this.a = b;
+        this.b = jv1Var;
+        this.c = fc7Var;
     }
 
-    @Override // js8, ps8
-    public final void L(int i, byc bycVar, boolean z, int i2, int i3, boolean z2) {
-        this.c.K((p07) this.b.get(0), bycVar, z, i2, z2, 0L);
-    }
-
-    @Override // js8, ps8
-    public final sy5 k(int i) {
-        return new sy5(this.a, null, 0);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fc7 fc7Var = this.c;
+        jv1 jv1Var = this.b;
+        switch (b) {
+            case 0:
+                zv1 zv1Var = jv1Var.a;
+                zv1Var.h6();
+                UndoView undoView = zv1Var.O3;
+                if (undoView != null) {
+                    undoView.k(0L, (zv1Var.b0.getVisibility() != 0 || zv1Var.U.getVisibility() == 0) ? 17 : 16, fc7Var.F0(), null, null, new tu1(jv1Var, fc7Var, (byte) 2));
+                    break;
+                }
+                break;
+            case 1:
+                zv1 zv1Var2 = jv1Var.a;
+                zv1Var2.Ac = fc7Var.i1();
+                zv1Var2.Bc = 0;
+                break;
+            default:
+                zv1 zv1Var3 = jv1Var.a;
+                if (zv1Var3.q5()) {
+                    nia b2 = nia.b(fc7Var.F0(), zv1Var3.m6, zv1Var3.G5, zv1Var3.n4, null, false, null, null, null, true, 0, 0, null, false);
+                    b2.K = zv1Var3.W6();
+                    zv1Var3.getSendMessagesHelper().q0(b2);
+                    break;
+                }
+                break;
+        }
     }
 }

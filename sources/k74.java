@@ -1,58 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class k74 extends yqc {
-    public static final /* synthetic */ int b = 0;
+public final class k74 {
+    public final i74 a = new i74();
+    public final i74 b = new i74();
+    public final j74 c = new j74();
+    public final j74 d = new j74();
+    public final j74 e = new j74();
 
-    static {
-        yqc.h(new k74());
-    }
-
-    public static zqc i(TLRPC.StickerSetCovered stickerSetCovered, b74 b74Var, boolean z) {
-        zqc M = zqc.M(k74.class);
-        long j = stickerSetCovered.set.id;
-        long j2 = 1 + j;
-        M.d = (int) (j2 ^ (j2 >>> 32));
-        M.C = j;
-        M.H = stickerSetCovered;
-        M.I = b74Var;
-        M.e = z;
-        return M;
-    }
-
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        uw4 uw4Var = (uw4) view;
-        Object obj = zqcVar.H;
-        if (obj instanceof TLRPC.TL_messages_stickerSet) {
-            uw4Var.setPack((TLRPC.TL_messages_stickerSet) obj);
-        } else if (obj instanceof TLRPC.StickerSetCovered) {
-            TLRPC.Document document = ((b74) zqcVar.I).e;
-            uw4Var.d.setText(((TLRPC.StickerSetCovered) obj).set.short_name);
-            uw4Var.c.d(document, null, null, null, false, false);
+    public final void a(TL_update.TL_updateEditEphemeralMessage tL_updateEditEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateEditEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+            return;
         }
-        uw4Var.a(zqcVar.e, false);
+        if (!ephemeralMessage.welcome) {
+            this.d.a.add(ephemeralMessage);
+            return;
+        }
+        TLRPC.TL_message b = l74.b(ephemeralMessage);
+        fc7 fc7Var = new fc7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
+        b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
+        b.flags |= 32768;
+        this.b.a(ephemeralMessage, b, fc7Var);
     }
 
-    @Override // yqc
-    public final boolean c(zqc zqcVar, zqc zqcVar2) {
-        return zqcVar.C == zqcVar2.C && zqcVar.e == zqcVar2.e;
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        uw4 uw4Var = new uw4(context, f6cVar);
-        uw4Var.setLayoutParams(new on9(cm.M(64.0f), -1));
-        return uw4Var;
-    }
-
-    @Override // yqc
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        return zqcVar.C == zqcVar2.C;
+    public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateNewEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+        } else {
+            if (!ephemeralMessage.welcome) {
+                this.c.a.add(ephemeralMessage);
+                return;
+            }
+            TLRPC.TL_message b = l74.b(ephemeralMessage);
+            this.a.a(ephemeralMessage, b, new fc7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
+        }
     }
 }

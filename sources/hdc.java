@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public enum hdc extends lfc {
-    public hdc() {
-        super("ScriptDataEscapeStart", 19);
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class hdc {
+    public TLRPC.TL_forumTopic a;
+    public g4a b;
+    public final /* synthetic */ ldc c;
+
+    public hdc(ldc ldcVar) {
+        this.c = ldcVar;
     }
 
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        if (!qm1Var.m('-')) {
-            vccVar.c = lfc.f;
-        } else {
-            vccVar.f('-');
-            vccVar.a(lfc.N);
+    public final long a() {
+        g4a g4aVar = this.b;
+        if (g4aVar != null) {
+            return g4aVar.a;
         }
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        if (tL_forumTopic == null) {
+            return 0L;
+        }
+        int i = ldc.r0;
+        return this.c.c ? qi3.n(tL_forumTopic.from_id) : tL_forumTopic.id;
     }
 }

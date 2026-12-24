@@ -1,38 +1,55 @@
 // default package
 
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Rect;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class pra {
-    public static final String b;
-    public static final String c;
-    public final qra a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class pra extends h69 {
+    public final /* synthetic */ kua y;
 
-    static {
-        h57.a("media3.session");
-        String str = ovc.a;
-        b = "0";
-        c = "1";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pra(kua kuaVar, Context context, nhb nhbVar, ora oraVar, k0c k0cVar) {
+        super(context, nhbVar, oraVar, k0cVar);
+        this.y = kuaVar;
     }
 
-    public pra(int i, String str, pb7 pb7Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new qra(i, str, pb7Var, bundle, token);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof pra) {
-            return this.a.equals(((pra) obj).a);
+    @Override // h69
+    public final void c() {
+        tra traVar;
+        int measuredWidth = getMeasuredWidth();
+        int visualHeight = (int) getVisualHeight();
+        Rect rect = this.w;
+        rect.set(0, 0, measuredWidth, visualHeight);
+        setClipBounds(rect);
+        invalidate();
+        kua kuaVar = this.y;
+        gta[] gtaVarArr = kuaVar.V;
+        if (gtaVarArr != null) {
+            for (gta gtaVar : gtaVarArr) {
+                if (gtaVar != null && (traVar = gtaVar.h) != null) {
+                    int paddingTop = traVar.getPaddingTop();
+                    tra traVar2 = gtaVar.h;
+                    int paddingLeft = traVar2.getPaddingLeft();
+                    int U = kuaVar.U(gtaVar.y);
+                    int paddingRight = gtaVar.h.getPaddingRight();
+                    tra traVar3 = gtaVar.h;
+                    int T = kuaVar.T(kuaVar.y0());
+                    traVar3.i3 = T;
+                    traVar2.setPadding(paddingLeft, U, paddingRight, T);
+                    int paddingTop2 = paddingTop - gtaVar.h.getPaddingTop();
+                    if (paddingTop2 != 0) {
+                        bm.K(gtaVar.h, new tqa(gtaVar, paddingTop2, (byte) 2));
+                    }
+                }
+                if (gtaVar != null && gtaVar.n != null) {
+                    kuaVar.N1(gtaVar);
+                }
+            }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+        rm3 rm3Var = kuaVar.D0;
+        if (rm3Var != null) {
+            rm3Var.setTranslationY(kuaVar.y1);
+        }
     }
 }

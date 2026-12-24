@@ -1,42 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import j$.util.DesugarCollections;
+import java.util.List;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class azf extends v4g {
-    private static final azf zzb;
-    private int zzd;
-    private boolean zze;
-    private boolean zzf;
-    private int zzg;
-    private int zzi;
-    private int zzj;
-    private String zzh = "";
-    private String zzk = "";
+public abstract class azf {
+    public static final wyf a = new wyf();
+    public static final yyf b = new yyf();
 
-    static {
-        azf azfVar = new azf();
-        zzb = azfVar;
-        v4g.e(azf.class, azfVar);
+    public void a(long j, Object obj) {
+        Object unmodifiableList;
+        List list = (List) i0g.g(obj, j);
+        if (list instanceof uyf) {
+            unmodifiableList = ((uyf) list).zzd();
+        } else {
+            if (wyf.c.isAssignableFrom(list.getClass())) {
+                return;
+            }
+            if ((list instanceof rzf) && (list instanceof fyf)) {
+                nwf nwfVar = (nwf) ((fyf) list);
+                boolean z = nwfVar.a;
+                if (z && z) {
+                    nwfVar.a = false;
+                    return;
+                }
+                return;
+            }
+            unmodifiableList = DesugarCollections.unmodifiableList(list);
+        }
+        i0g.i(obj, j, unmodifiableList);
     }
 
-    @Override // v4g
-    public final Object h(int i, v4g v4gVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new s6g(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003င\u0002\u0004ဈ\u0003\u0005င\u0004\u0006င\u0005\u0007ဈ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", "zzj", "zzk"});
-        }
-        if (i2 == 3) {
-            return new azf();
-        }
-        if (i2 == 4) {
-            return new vyf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
-    }
+    public abstract void b(long j, Object obj, Object obj2);
 }

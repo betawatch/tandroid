@@ -1,17 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface pt3 {
-    void e(String str, String str2);
-
-    void f(String[] strArr, float[] fArr, int i);
-
-    void g(float f);
-
-    void i(String str);
-
-    void m(int i, String str);
-
-    void n(String str);
+public final class pt3 {
+    public TLObject a;
+    public int b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public String f;
 }

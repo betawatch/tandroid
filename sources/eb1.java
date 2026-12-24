@@ -1,40 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.widget.TextView;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class eb1 extends TextView {
-    public final Paint a;
-    public final /* synthetic */ f6c b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class eb1 {
+    public Serializable a;
+    public gb1 b;
+    public mo9 c;
+    public boolean d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eb1(Context context, f6c f6cVar) {
-        super(context);
-        this.b = f6cVar;
-        this.a = new Paint(1);
+    public final void a() {
+        this.d = true;
+        gb1 gb1Var = this.b;
+        if (gb1Var == null || !gb1Var.b.k(null)) {
+            return;
+        }
+        this.a = null;
+        this.b = null;
+        this.c = null;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int p1 = j6c.p1(0.8f, j6c.u0(j6c.t6, this.b));
-        Paint paint = this.a;
-        paint.setColor(p1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(1.0f);
-        float height = getHeight() / 2.0f;
-        Layout layout = getLayout();
-        int i = 0;
-        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
-            i = Math.max(i, (int) layout.getLineWidth(i2));
+    public final void finalize() {
+        mo9 mo9Var;
+        gb1 gb1Var = this.b;
+        if (gb1Var != null) {
+            fb1 fb1Var = gb1Var.b;
+            if (!fb1Var.isDone()) {
+                fb1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
+            }
         }
-        float f = i / 2.0f;
-        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - cm.M(8.0f), height, paint);
-        canvas.drawLine((getWidth() / 2.0f) + f + cm.M(8.0f), height, getWidth(), height, paint);
-        super.dispatchDraw(canvas);
+        if (this.d || (mo9Var = this.c) == null) {
+            return;
+        }
+        mo9Var.k(null);
     }
 }

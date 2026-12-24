@@ -1,130 +1,57 @@
 // default package
 
-import java.util.AbstractSet;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
 import java.util.Iterator;
-import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class twd extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bt2 b;
+public abstract class twd extends BasePendingResult {
+    public rdd o;
+    public final boolean p;
+    public final /* synthetic */ sk9 q;
 
-    public /* synthetic */ twd(bt2 bt2Var, byte b) {
-        this.a = b;
-        this.b = bt2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public twd(sk9 sk9Var, boolean z) {
+        super(null);
+        this.q = sk9Var;
+        this.p = z;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        bt2 bt2Var = this.b;
-        switch (b) {
-            case 0:
-                bt2Var.clear();
-                break;
-            default:
-                bt2Var.clear();
-                break;
-        }
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* synthetic */ cp9 d(Status status) {
+        return new cwd(status, (byte) 1);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        bt2 bt2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = bt2Var.m();
-                if (m != null) {
-                    return m.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int s = bt2Var.s(entry.getKey());
-                    if (s != -1) {
-                        Object[] objArr = bt2Var.e;
-                        objArr.getClass();
-                        if (esf.a(objArr[s], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return bt2Var.containsKey(obj);
+    public abstract void n();
+
+    public final lsd o() {
+        rdd rddVar = this.o;
+        if (rddVar != null) {
+            return rddVar;
         }
+        rdd rddVar2 = new rdd((Object) this, (byte) 6);
+        this.o = rddVar2;
+        return rddVar2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        bt2 bt2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = bt2Var.m();
-                return m != null ? m.entrySet().iterator() : new dwd(bt2Var, (byte) 1);
-            default:
-                Map m2 = bt2Var.m();
-                return m2 != null ? m2.keySet().iterator() : new dwd(bt2Var, (byte) 0);
+    public final void p() {
+        if (!this.p) {
+            Iterator it = this.q.h.iterator();
+            if (it.hasNext()) {
+                throw j47.l(it);
+            }
+            Iterator it2 = this.q.i.iterator();
+            while (it2.hasNext()) {
+                ((rk9) it2.next()).f();
+            }
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        bt2 bt2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = bt2Var.m();
-                if (m == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!bt2Var.p()) {
-                            int q = bt2Var.q();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = bt2Var.b;
-                            obj2.getClass();
-                            int[] iArr = bt2Var.c;
-                            iArr.getClass();
-                            Object[] objArr = bt2Var.d;
-                            objArr.getClass();
-                            Object[] objArr2 = bt2Var.e;
-                            objArr2.getClass();
-                            int a = tqf.a(key, value, q, obj2, iArr, objArr, objArr2);
-                            if (a != -1) {
-                                bt2Var.o(a, q);
-                                bt2Var.h--;
-                                bt2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                Map m2 = bt2Var.m();
-                if (m2 == null) {
-                    if (bt2Var.v(obj) == bt2.x) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
+        try {
+            synchronized (this.q.a) {
+                n();
+            }
+        } catch (rrd unused) {
+            a(new cwd(new Status(2100, null, null, null), (byte) 1));
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        bt2 bt2Var = this.b;
-        switch (b) {
-        }
-        return bt2Var.size();
     }
 }

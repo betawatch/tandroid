@@ -1,182 +1,132 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public class r12 extends ei9 {
-    public final hn H;
-    public final o12 I;
-    public p12 r;
-    public q12 s;
-    public final byte w;
-    public boolean x;
-    public Drawable y;
+public final class r12 extends nx3 {
+    public boolean d0;
+    public int e0;
+    public int f0;
+    public ValueAnimator g0;
+    public final /* synthetic */ u22 h0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public r12(Context context, int i) {
-        super(context);
-        this.H = new hn(this, 0L, 320L, i83.h);
-        this.I = new o12(this, (byte) 0);
-        this.w = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r12(u22 u22Var, Context context, d22 d22Var, k0c k0cVar) {
+        super(context, d22Var, null, 1, true, k0cVar);
+        this.h0 = u22Var;
     }
 
-    public p12 getCurrentState() {
-        return this.r;
+    @Override // nx3
+    public final void c() {
+        this.h0.M1.invalidate();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00b9  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00c8  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void j(p12 p12Var, boolean z) {
-        q12 q12Var;
-        int ordinal;
-        q12 q12Var2;
-        q12 q12Var3;
-        if (z && p12Var == this.r) {
-            return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.d0) {
+            zw3 editText = this.h0.N1.getEditText();
+            editText.setOffsetY(editText.getOffsetY() - ((this.f0 - editText.getScrollY()) + (this.e0 - editText.getMeasuredHeight())));
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(editText.getOffsetY(), 0.0f);
+            ofFloat.addUpdateListener(new fl(this, editText, (byte) 8));
+            ValueAnimator valueAnimator = this.g0;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.g0 = ofFloat;
+            ofFloat.setDuration(200L);
+            ofFloat.setInterpolator(a73.f);
+            ofFloat.start();
+            this.d0 = false;
         }
-        p12 p12Var2 = this.r;
-        this.r = p12Var;
-        o12 o12Var = this.I;
-        if (z && p12Var2 != null) {
-            q12[] values = q12.values();
-            int length = values.length;
-            int i = 0;
-            while (true) {
-                if (i >= length) {
-                    q12Var2 = null;
-                    break;
-                }
-                q12Var2 = values[i];
-                if (q12Var2.a == p12Var2 && q12Var2.b == p12Var) {
-                    break;
-                } else {
-                    i++;
-                }
-            }
-            if (q12Var2 != null) {
-                p12 p12Var3 = this.r;
-                q12[] values2 = q12.values();
-                int length2 = values2.length;
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= length2) {
-                        q12Var3 = null;
-                        break;
-                    }
-                    q12Var3 = values2[i2];
-                    if (q12Var3.a == p12Var2 && q12Var3.b == p12Var3) {
-                        break;
-                    } else {
-                        i2++;
-                    }
-                }
-                if (q12Var3 != this.s) {
-                    this.s = q12Var3;
-                    bi9 bi9Var = (bi9) o12Var.get(q12Var3);
-                    bi9Var.stop();
-                    if (q12Var3 == q12.e) {
-                        bi9Var.L(30);
-                        bi9Var.P(false, 0.0f);
-                    } else if (q12Var3 == q12.d) {
-                        bi9Var.L(60);
-                        bi9Var.P(false, 0.5f);
-                    } else {
-                        bi9Var.P(false, 0.0f);
-                    }
-                    bi9Var.G(0);
-                    bi9Var.v0 = new fq1(this, (byte) 18);
-                    setAnimation(bi9Var);
-                    cm.f3(new j45(bi9Var, (byte) 8));
-                    ordinal = p12Var.ordinal();
-                    if (ordinal != 0) {
-                        setContentDescription(on6.M0(2131754729, null));
-                        return;
-                    } else {
-                        if (ordinal != 1) {
-                            return;
-                        }
-                        setContentDescription(on6.M0(2131754731, null));
-                        return;
-                    }
-                }
-                return;
-            }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // nx3
+    public final void f() {
+        super/*hz*/.dismiss();
+    }
+
+    @Override // nx3
+    public final void g() {
+        super.g();
+        n54 emojiView = getEmojiView();
+        if (emojiView != null) {
+            emojiView.x0 = false;
+            emojiView.w2 = false;
+            emojiView.setShouldDrawBackground(false);
+            emojiView.setBottomInset(this.h0.T.e);
         }
-        p12 p12Var4 = this.r;
-        q12[] values3 = q12.values();
-        int length3 = values3.length;
-        int i3 = 0;
-        while (true) {
-            if (i3 >= length3) {
-                q12Var = null;
-                break;
-            }
-            q12Var = values3[i3];
-            if (q12Var.a == p12Var4) {
-                break;
+    }
+
+    @Override // nx3
+    public final void j(ActionMode actionMode, Menu menu) {
+        e eVar = this.h0.k1;
+        if (eVar instanceof zv1) {
+            zv1.D6(menu, ((zv1) eVar).h, true, true, true, true);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        u22 u22Var = this.h0;
+        r12 r12Var = u22Var.N1;
+        if (!u22Var.A2) {
+            if (motionEvent.getX() <= r12Var.getEditText().getLeft() || motionEvent.getX() >= r12Var.getEditText().getRight() || motionEvent.getY() <= r12Var.getEditText().getTop() || motionEvent.getY() >= r12Var.getEditText().getBottom()) {
+                u22Var.A0(r12Var.getEditText(), false);
             } else {
-                i3++;
+                u22Var.A0(r12Var.getEditText(), true);
             }
         }
-        bi9 bi9Var2 = (bi9) o12Var.get(q12Var);
-        bi9Var2.stop();
-        bi9Var2.P(false, p12Var != p12.a ? 0.0f : 0.5f);
-        setAnimation(bi9Var2);
-        ordinal = p12Var.ordinal();
-        if (ordinal != 0) {
-        }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.H.d(this.x);
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        if (d < 1.0f) {
-            if (d > 0.0f) {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            } else {
-                canvas2 = canvas;
-                canvas2.save();
-            }
-            float z = nk4.z(1.0f, d, 0.6f, 0.4f);
-            canvas2.scale(z, z, width, height);
-            super.onDraw(canvas);
-            canvas2.restore();
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.h0.l1();
+    }
+
+    @Override // nx3
+    public final void r() {
+        this.h0.i1();
+    }
+
+    @Override // nx3
+    public final void t(int i, int i2) {
+        u22 u22Var = this.h0;
+        o12 o12Var = u22Var.M1;
+        boolean z = false;
+        if (TextUtils.isEmpty(getEditText().getText())) {
+            getEditText().animate().cancel();
+            getEditText().setOffsetY(0.0f);
+            this.d0 = false;
         } else {
-            canvas2 = canvas;
+            this.d0 = true;
+            this.e0 = getEditText().getMeasuredHeight();
+            this.f0 = getEditText().getScrollY();
+            invalidate();
         }
-        if (d > 0.0f) {
-            Drawable drawable = this.y;
-            if (drawable == null) {
-                drawable = getContext().getResources().getDrawable(R.drawable.msg_edit).mutate();
-                this.y = drawable;
+        if (!u22Var.h1) {
+            if (i2 > 2 && !TextUtils.isEmpty(getEditText().getText().toString().trim())) {
+                z = true;
             }
-            int intrinsicWidth = drawable.getIntrinsicWidth() / 2;
-            int intrinsicHeight = this.y.getIntrinsicHeight() / 2;
-            int i = (int) width;
-            int i2 = (int) height;
-            this.y.setBounds(i - intrinsicWidth, i2 - intrinsicHeight, i + intrinsicWidth, i2 + intrinsicHeight);
-            this.y.setColorFilter(getColorFilter());
-            this.y.setAlpha((int) (255.0f * d));
-            canvas2.save();
-            float f = (d * 0.6f) + 0.4f;
-            canvas2.scale(f, f, width, height);
-            this.y.draw(canvas2);
-            canvas2.restore();
+            u22Var.Z0(z);
         }
+        u22Var.a3 = o12Var.getTop() + u22Var.o3.a + u22Var.Z2;
+        o12Var.invalidate();
+        u22Var.l1();
     }
 
-    public r12(Context context) {
-        this(context, 32);
+    @Override // nx3
+    public final void x() {
+        this.h0.q3 = true;
     }
 }

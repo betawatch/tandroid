@@ -1,64 +1,130 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
 public abstract class haf {
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0068, code lost:
-    
-        return true;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(tf3 tf3Var, boolean z) {
-        int i;
-        jd8 jd8Var = new jd8(16);
-        boolean z2 = true;
-        while (true) {
-            jd8Var.K(8);
-            if (!tf3Var.l(jd8Var.a, 0, 8, true)) {
-                break;
-            }
-            long C = jd8Var.C();
-            int m = jd8Var.m();
-            if (C != 1) {
-                i = 8;
-            } else {
-                if (!tf3Var.l(jd8Var.a, 8, 8, true)) {
-                    break;
+    public static int a = 1500;
+
+    public static boolean a() {
+        Activity activity = LaunchActivity.L1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return false;
+        }
+        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
+    }
+
+    public static void b(String[] strArr, String[] strArr2, cqc cqcVar) {
+        Activity activity = LaunchActivity.L1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) != 0) {
+                for (String str2 : strArr) {
+                    if (activity.shouldShowRequestPermissionRationale(str2)) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                        int i = p0c.F5;
+                        alertDialog$Builder.l(R.raw.permission_request_camera, 72, p0c.v0(null, i, false), null);
+                        alertDialog$Builder.m(i, null);
+                        alertDialog$Builder.a.U = bm.W2(wi6.M0(2131746902, null));
+                        alertDialog$Builder.j(wi6.M0(2131746893, null), new jf(activity, (byte) 3));
+                        alertDialog$Builder.g(wi6.M0(2131751728, null), null);
+                        alertDialog$Builder.a.show();
+                        cqcVar.a(Boolean.FALSE);
+                        return;
+                    }
                 }
-                jd8Var.M(16);
-                C = jd8Var.G();
-                i = 16;
-            }
-            long j = i;
-            if (C < j) {
-                break;
-            }
-            int i2 = (int) (C - j);
-            if (z2) {
-                if (m != 1718909296 || i2 < 8) {
-                    break;
-                }
-                jd8Var.K(4);
-                tf3Var.l(jd8Var.a, 0, 4, false);
-                if (jd8Var.m() != 1751476579) {
-                    break;
-                }
-                if (!z) {
-                    break;
-                }
-                tf3Var.a(i2 - 4, false);
-                z2 = false;
-            } else {
-                if (m == 1836086884) {
-                    break;
-                }
-                if (i2 != 0) {
-                    tf3Var.a(i2, false);
-                }
+                e(strArr2, new fh8(strArr2, activity, cqcVar, (byte) 1));
+                return;
             }
         }
-        return false;
+        cqcVar.a(Boolean.TRUE);
+    }
+
+    public static void c(int i, int i2, String[] strArr, String[] strArr2, cqc cqcVar) {
+        Activity activity = LaunchActivity.L1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) == 0) {
+                cqcVar.a(Boolean.TRUE);
+                return;
+            }
+        }
+        for (String str2 : strArr) {
+            if (!activity.shouldShowRequestPermissionRationale(str2)) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                int i3 = p0c.F5;
+                alertDialog$Builder.l(i, 72, p0c.v0(null, i3, false), null);
+                alertDialog$Builder.m(i3, null);
+                alertDialog$Builder.a.U = bm.W2(wi6.M0(i2, null));
+                alertDialog$Builder.j(wi6.M0(2131746893, null), new jf(activity, (byte) 2));
+                alertDialog$Builder.g(wi6.M0(2131751728, null), null);
+                alertDialog$Builder.a.show();
+                cqcVar.a(Boolean.FALSE);
+                return;
+            }
+        }
+        e(strArr2, new fh8(strArr2, activity, cqcVar, (byte) 0));
+    }
+
+    public static boolean d(String str) {
+        Context context = LaunchActivity.L1;
+        if (context == null) {
+            context = bm.X(a.b);
+        }
+        return context != null && context.checkSelfPermission(str) == 0;
+    }
+
+    public static void e(String[] strArr, cqc cqcVar) {
+        Activity activity = LaunchActivity.L1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        int i = a;
+        a = i + 1;
+        tw7[] tw7VarArr = new tw7[1];
+        tw7VarArr[0] = new gh8(i, cqcVar, tw7VarArr);
+        xw7.e().a(tw7VarArr[0], xw7.x5);
+        activity.requestPermissions(strArr, i);
+    }
+
+    public static void f() {
+        Activity activity = LaunchActivity.L1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+        try {
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

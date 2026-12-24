@@ -1,26 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class xwb {
-    public static final xwb c = new xwb(-9223372036854775807L, false);
-    public long a;
-    public boolean b;
+public final class xwb implements xo {
+    public static final xwb b = new xwb(null);
+    public final String a;
 
-    public xwb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
+    public /* synthetic */ xwb(String str) {
+        this.a = str;
     }
 
-    public final void a(long j) {
-        this.a = l47.r(this.a, j);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof xwb) {
+            return o9f.a(this.a, ((xwb) obj).a);
+        }
+        return false;
     }
 
-    public final void b(boolean z) {
-        a(z ? 1L : 0L);
-    }
-
-    public final void c(float f) {
-        a(Float.floatToIntBits(f));
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 }

@@ -1,30 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class db9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gb9 b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ db9(gb9 gb9Var, int i, byte b) {
-        this.a = b;
-        this.b = gb9Var;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        gb9 gb9Var = this.b;
-        switch (b) {
-            case 0:
-                gb9Var.b.f(i, gb9Var.d.i(i));
-                break;
-            default:
-                gb9Var.b.f(i, gb9Var.d.i(i));
-                break;
-        }
-    }
+public final class db9 {
+    public final long[] a = new long[TLObject.FLAG_12];
+    public final boolean[] b = new boolean[TLObject.FLAG_12];
+    public final float[] c = new float[TLObject.FLAG_12];
+    public final float[] d = new float[TLObject.FLAG_12];
+    public final float[] e = new float[TLObject.FLAG_12];
+    public final float[] f = new float[TLObject.FLAG_12];
+    public final float[] g = new float[TLObject.FLAG_12];
+    public final float[] h = new float[TLObject.FLAG_12];
+    public final float[] i = new float[TLObject.FLAG_12];
+    public final float[] j = new float[TLObject.FLAG_12];
+    public final int[] k = new int[TLObject.FLAG_12];
+    public final int[] l = new int[TLObject.FLAG_12];
+    public int m;
 }

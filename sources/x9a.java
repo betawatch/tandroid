@@ -1,23 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class x9a {
-    public boolean a;
-    public boolean b;
-    public long c = 104857600;
+public final class x9a {
+    public static final x9a c = new x9a(0, 0);
+    public final long a;
+    public final long b;
 
-    public final boolean a() {
-        return this.a || this.b;
+    public x9a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    public void b() {
-        if (a()) {
-            this.b = false;
-            this.a = false;
-        } else {
-            this.a = true;
-            this.b = true;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && x9a.class == obj.getClass()) {
+            x9a x9aVar = (x9a) obj;
+            if (this.a == x9aVar.a && this.b == x9aVar.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("[timeUs=");
+        sb.append(this.a);
+        sb.append(", position=");
+        return j47.p(sb, this.b, "]");
     }
 }

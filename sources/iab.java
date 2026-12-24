@@ -1,76 +1,36 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class iab implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ pcb b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ TwoStepVerificationActivity d;
-    public final /* synthetic */ TLObject e;
-    public final /* synthetic */ boolean f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class iab extends ReplacementSpan {
+    public final Paint a;
+    public final dxb b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ iab(pcb pcbVar, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLRPC.TL_error tL_error) {
-        this.b = pcbVar;
-        this.e = tLObject;
-        this.d = twoStepVerificationActivity;
-        this.f = z;
-        this.c = tL_error;
+    public iab(int i, String str) {
+        this.c = i;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(p0c.p1(0.1f, i));
+        this.b = new dxb(str, 13.0f, bm.o());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        boolean z = this.f;
-        TLObject tLObject = this.e;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        pcb pcbVar = this.b;
-        switch (b) {
-            case 0:
-                if (!(tLObject instanceof TL_account.tmpPassword)) {
-                    pcbVar.N1(tL_error, twoStepVerificationActivity, z);
-                    break;
-                } else {
-                    TL_account.tmpPassword tmppassword = (TL_account.tmpPassword) tLObject;
-                    ztc.h(pcbVar.a).y = tmppassword;
-                    ztc.h(pcbVar.a).u(false);
-                    pcbVar.A1(tmppassword.tmp_password, twoStepVerificationActivity, z, null);
-                    break;
-                }
-            default:
-                if (tL_error == null && twoStepVerificationActivity != null) {
-                    TL_account.Password password = (TL_account.Password) tLObject;
-                    twoStepVerificationActivity.H = password;
-                    TwoStepVerificationActivity.m0(password);
-                    TLRPC.TL_inputCheckPasswordSRP l0 = twoStepVerificationActivity.l0();
-                    TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
-                    gettmppassword.password = l0;
-                    gettmppassword.period = 600;
-                    ConnectionsManager.getInstance(pcbVar.a).sendRequest(gettmppassword, new fab(pcbVar, twoStepVerificationActivity, z, b2));
-                    break;
-                } else {
-                    if (twoStepVerificationActivity != null) {
-                        twoStepVerificationActivity.B0();
-                    }
-                    d51.c0(tL_error != null ? tL_error.text : "NULL_ERROR");
-                    break;
-                }
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        RectF rectF = bm.P;
+        rectF.set(f, (r12 - bm.M(20.0f)) / 2.0f, bm.M(12.0f) + f + this.b.c, (bm.M(20.0f) + r12) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), this.a);
+        int i6 = this.c;
+        this.b.c(f + bm.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
     }
 
-    public /* synthetic */ iab(pcb pcbVar, TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, boolean z) {
-        this.b = pcbVar;
-        this.c = tL_error;
-        this.d = twoStepVerificationActivity;
-        this.e = tLObject;
-        this.f = z;
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (int) (bm.M(12.0f) + this.b.c);
     }
 }

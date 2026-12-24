@@ -1,31 +1,88 @@
 // default package
 
-import org.telegram.ui.Components.FragmentContextView;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ix4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FragmentContextView b;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ ix4(FragmentContextView fragmentContextView, byte b) {
+    public /* synthetic */ ix4(Object obj, float f, float f2, byte b) {
         this.a = b;
-        this.b = fragmentContextView;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
+        View view;
         byte b = this.a;
-        FragmentContextView fragmentContextView = this.b;
+        float f = this.c;
+        float f2 = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                float[] fArr = FragmentContextView.Z0;
-                fragmentContextView.R.g = 0.0f;
-                fragmentContextView.P.invalidate();
-                break;
+                jx4 jx4Var = (jx4) obj;
+                ox4 ox4Var = jx4Var.b;
+                ValueAnimator valueAnimator = ox4Var.d0;
+                gx4 gx4Var = ox4Var.i0;
+                gx4 gx4Var2 = ox4Var.h0;
+                if (valueAnimator != null) {
+                    valueAnimator.removeAllListeners();
+                    ox4Var.d0.cancel();
+                    ox4Var.d0 = null;
+                }
+                AnimatorSet animatorSet = ox4Var.e0;
+                if (animatorSet != null) {
+                    animatorSet.removeAllListeners();
+                    ox4Var.e0.cancel();
+                    ox4Var.e0 = null;
+                }
+                if (Math.abs(ox4Var.b.d) <= 10.0f) {
+                    bm.r(ox4Var.f0);
+                    ox4Var.e0 = new AnimatorSet();
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(ox4Var.b.d, f2);
+                    ofFloat.addUpdateListener(gx4Var2);
+                    ofFloat.setDuration(220L);
+                    a73 a73Var = a73.h;
+                    ofFloat.setInterpolator(a73Var);
+                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 0.0f);
+                    ofFloat2.addUpdateListener(gx4Var2);
+                    ofFloat2.setStartDelay(220L);
+                    ofFloat2.setDuration(600L);
+                    OvershootInterpolator overshootInterpolator = bm.H;
+                    ofFloat2.setInterpolator(overshootInterpolator);
+                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(ox4Var.b.i, f);
+                    ofFloat3.addUpdateListener(gx4Var);
+                    ofFloat3.setDuration(220L);
+                    ofFloat3.setInterpolator(a73Var);
+                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(f, 0.0f);
+                    ofFloat4.addUpdateListener(gx4Var);
+                    ofFloat4.setStartDelay(220L);
+                    ofFloat4.setDuration(600L);
+                    ofFloat4.setInterpolator(overshootInterpolator);
+                    ox4Var.e0.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4);
+                    ox4Var.e0.addListener(new zi2(jx4Var, (byte) 29));
+                    ox4Var.e0.start();
+                    break;
+                } else {
+                    ox4Var.l();
+                    break;
+                }
             default:
-                float[] fArr2 = FragmentContextView.Z0;
-                fragmentContextView.o(true);
+                bi9 bi9Var = (bi9) ((h16) obj).b;
+                if (bi9Var.d1 != null && (view = bi9Var.M1) != null) {
+                    bi9Var.s1(view, f2, f, true);
+                    bi9Var.d1 = null;
+                    break;
+                }
                 break;
         }
     }

@@ -1,83 +1,65 @@
 // default package
 
 import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import java.io.File;
+import java.io.IOException;
+import java.util.concurrent.Callable;
+import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j13 implements xz4 {
-    public final /* synthetic */ byte a;
+public final class j13 implements Callable {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ Throwable b;
+    public final /* synthetic */ Thread c;
+    public final /* synthetic */ rd1 d;
+    public final /* synthetic */ l13 e;
 
-    public /* synthetic */ j13(yq5 yq5Var) {
-        this.a = (byte) 2;
+    public j13(l13 l13Var, long j, Throwable th, Thread thread, rd1 rd1Var) {
+        this.e = l13Var;
+        this.a = j;
+        this.b = th;
+        this.c = thread;
+        this.d = rd1Var;
     }
 
-    @Override // xz4
-    public final Object invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                g13 g13Var = (g13) obj;
-                if (g13Var instanceof l13) {
-                    return (l13) g13Var;
-                }
-                return null;
-            case 1:
-                v13 v13Var = (v13) obj;
-                v13Var.getClass();
-                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", v13Var);
-                return en2.e;
-            default:
-                fw7 fw7Var = (fw7) obj;
-                Map a = fw7Var.a();
-                LinkedHashMap linkedHashMap = fw7Var.a;
-                Iterator it = a.entrySet().iterator();
-                long j = 0;
-                while (true) {
-                    if (it.hasNext()) {
-                        Map.Entry entry = (Map.Entry) it.next();
-                        if (entry.getValue() instanceof Set) {
-                            nz8 nz8Var = (nz8) entry.getKey();
-                            Set set = (Set) entry.getValue();
-                            String c = yq5.c(System.currentTimeMillis());
-                            if (set.contains(c)) {
-                                Object[] objArr = {c};
-                                HashSet hashSet = new HashSet(1);
-                                Object obj2 = objArr[0];
-                                Objects.requireNonNull(obj2);
-                                if (hashSet.add(obj2)) {
-                                    fw7Var.c(nz8Var, DesugarCollections.unmodifiableSet(hashSet));
-                                    j++;
-                                } else {
-                                    nn6.j(obj2, "duplicate element: ");
-                                }
-                            } else {
-                                nz8Var.getClass();
-                                fw7Var.b();
-                                linkedHashMap.remove(nz8Var);
-                            }
-                        }
-                    } else {
-                        nz8 nz8Var2 = yq5.c;
-                        if (j == 0) {
-                            nz8Var2.getClass();
-                            fw7Var.b();
-                            linkedHashMap.remove(nz8Var2);
-                        } else {
-                            fw7Var.c(nz8Var2, Long.valueOf(j));
-                        }
-                    }
-                }
-                return null;
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        long j = this.a;
+        long j2 = j / 1000;
+        l13 l13Var = this.e;
+        String e = l13Var.e();
+        if (e == null) {
+            Log.e("FirebaseCrashlytics", "Tried to write a fatal exception while no session was open.", null);
+            return Tasks.forResult(null);
         }
-    }
-
-    public /* synthetic */ j13(byte b) {
-        this.a = b;
+        l13Var.c.u();
+        lla llaVar = l13Var.m;
+        String concat = "Persisting fatal event for session ".concat(e);
+        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
+            Log.v("FirebaseCrashlytics", concat, null);
+        }
+        llaVar.g(this.b, this.c, "crash", new c84(e, j2, x54.a), true);
+        try {
+            if (!new File((File) l13Var.g.c, ".ae" + j).createNewFile()) {
+                throw new IOException("Create new file failed.");
+            }
+        } catch (IOException e2) {
+            Log.w("FirebaseCrashlytics", "Could not create app exception marker file.", e2);
+        }
+        rd1 rd1Var = this.d;
+        l13Var.a(false, rd1Var, false);
+        l13Var.b(new a71().a, Boolean.FALSE);
+        if (!l13Var.b.a()) {
+            return Tasks.forResult(null);
+        }
+        Task task = ((TaskCompletionSource) ((AtomicReference) rd1Var.h).get()).getTask();
+        w23 w23Var = (w23) l13Var.e.b;
+        d65 d65Var = new d65();
+        d65Var.a = this;
+        return task.onSuccessTask(w23Var, d65Var);
     }
 }

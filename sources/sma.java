@@ -1,39 +1,20 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class sma implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ noa b;
-    public final /* synthetic */ TLRPC.Message c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class sma extends y29 {
+    public final /* synthetic */ bna H;
 
-    public /* synthetic */ sma(noa noaVar, TLRPC.Message message, int i, byte b) {
-        this.a = b;
-        this.b = noaVar;
-        this.c = message;
-        this.d = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sma(bna bnaVar, bna bnaVar2, Context context) {
+        super(bnaVar2, context);
+        this.H = bnaVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        TLRPC.Message message = this.c;
-        noa noaVar = this.b;
-        switch (b) {
-            case 0:
-                message.send_state = 2;
-                noaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
-                noaVar.c0(message.id);
-                noaVar.h0(message.id, i != 0);
-                break;
-            default:
-                message.send_state = 0;
-                noaVar.getNotificationCenter().k(20, Integer.valueOf(i));
-                break;
-        }
+    @Override // gi9
+    public final void f() {
+        this.H.c.g3.O(true);
     }
 }

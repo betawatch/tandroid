@@ -13,16 +13,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class CastDevice extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<CastDevice> CREATOR = new cqf((byte) 21);
-    public final String H;
-    public final byte[] I;
-    public final String J;
-    public final boolean K;
-    public final b8g L;
-    public final Integer M;
+    public static final Parcelable.Creator<CastDevice> CREATOR = new ejf((byte) 21);
+    public final String E;
+    public final byte[] F;
+    public final String G;
+    public final boolean H;
+    public final d1g I;
+    public final Integer J;
     public final String a;
     public final String b;
     public final InetAddress c;
@@ -37,7 +37,7 @@ public class CastDevice extends c4 implements ReflectedParcelable {
     public final String x;
     public final int y;
 
-    public CastDevice(String str, String str2, String str3, String str4, String str5, int i, ArrayList arrayList, int i2, int i3, String str6, String str7, int i4, String str8, byte[] bArr, String str9, boolean z, b8g b8gVar, Integer num) {
+    public CastDevice(String str, String str2, String str3, String str4, String str5, int i, ArrayList arrayList, int i2, int i3, String str6, String str7, int i4, String str8, byte[] bArr, String str9, boolean z, d1g d1gVar, Integer num) {
         this.a = str == null ? "" : str;
         str2 = str2 == null ? "" : str2;
         this.b = str2;
@@ -58,12 +58,12 @@ public class CastDevice extends c4 implements ReflectedParcelable {
         this.w = str6 == null ? "" : str6;
         this.x = str7;
         this.y = i4;
-        this.H = str8;
-        this.I = bArr;
-        this.J = str9;
-        this.K = z;
-        this.L = b8gVar;
-        this.M = num;
+        this.E = str8;
+        this.F = bArr;
+        this.G = str9;
+        this.H = z;
+        this.I = d1gVar;
+        this.J = num;
     }
 
     public static CastDevice b(Bundle bundle) {
@@ -75,20 +75,20 @@ public class CastDevice extends c4 implements ReflectedParcelable {
         return (CastDevice) bundle.getParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE");
     }
 
-    public final boolean c(int i) {
+    public final boolean d(int i) {
         return (this.r & i) == i;
     }
 
-    public final b8g d() {
-        b8g b8gVar = this.L;
-        if (b8gVar == null) {
-            boolean c = c(32);
-            boolean c2 = c(64);
-            if (c || c2) {
-                return new b8g(1, false, false);
+    public final d1g e() {
+        d1g d1gVar = this.I;
+        if (d1gVar == null) {
+            boolean d = d(32);
+            boolean d2 = d(64);
+            if (d || d2) {
+                return new d1g(1, false, false);
             }
         }
-        return b8gVar;
+        return d1gVar;
     }
 
     public final boolean equals(Object obj) {
@@ -100,7 +100,7 @@ public class CastDevice extends c4 implements ReflectedParcelable {
             return false;
         }
         CastDevice castDevice = (CastDevice) obj;
-        byte[] bArr = castDevice.I;
+        byte[] bArr = castDevice.F;
         int i2 = castDevice.h;
         String str = castDevice.f;
         String str2 = castDevice.a;
@@ -108,15 +108,15 @@ public class CastDevice extends c4 implements ReflectedParcelable {
         if (str3 == null) {
             return str2 == null;
         }
-        if (!vf1.d(str3, str2) || !vf1.d(this.c, castDevice.c) || !vf1.d(this.e, castDevice.e) || !vf1.d(this.d, castDevice.d)) {
+        if (!af1.d(str3, str2) || !af1.d(this.c, castDevice.c) || !af1.d(this.e, castDevice.e) || !af1.d(this.d, castDevice.d)) {
             return false;
         }
         String str4 = this.f;
-        if (!vf1.d(str4, str) || (i = this.h) != i2 || !vf1.d(this.n, castDevice.n) || this.r != castDevice.r || this.s != castDevice.s || !vf1.d(this.w, castDevice.w) || !vf1.d(Integer.valueOf(this.y), Integer.valueOf(castDevice.y)) || !vf1.d(this.H, castDevice.H) || !vf1.d(this.x, castDevice.x) || !vf1.d(str4, str) || i != i2) {
+        if (!af1.d(str4, str) || (i = this.h) != i2 || !af1.d(this.n, castDevice.n) || this.r != castDevice.r || this.s != castDevice.s || !af1.d(this.w, castDevice.w) || !af1.d(Integer.valueOf(this.y), Integer.valueOf(castDevice.y)) || !af1.d(this.E, castDevice.E) || !af1.d(this.x, castDevice.x) || !af1.d(str4, str) || i != i2) {
             return false;
         }
-        byte[] bArr2 = this.I;
-        return ((bArr2 == null && bArr == null) || Arrays.equals(bArr2, bArr)) && vf1.d(this.J, castDevice.J) && this.K == castDevice.K && vf1.d(d(), castDevice.d());
+        byte[] bArr2 = this.F;
+        return ((bArr2 == null && bArr == null) || Arrays.equals(bArr2, bArr)) && af1.d(this.G, castDevice.G) && this.H == castDevice.H && af1.d(e(), castDevice.e());
     }
 
     public final int hashCode() {
@@ -134,35 +134,35 @@ public class CastDevice extends c4 implements ReflectedParcelable {
             int length = str.length();
             str = length <= 2 ? length == 2 ? "xx" : "x" : String.format(locale, "%c%d%c", Character.valueOf(str.charAt(0)), Integer.valueOf(length - 2), Character.valueOf(str.charAt(length - 1)));
         }
-        return y40.j("\"", str, "\" (", this.a, ")");
+        return o40.k("\"", str, "\" (", this.a, ")");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.l(parcel, 4, this.d);
-        hkf.l(parcel, 5, this.e);
-        hkf.l(parcel, 6, this.f);
-        hkf.q(parcel, 7, 4);
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.l(parcel, 3, this.b);
+        ucf.l(parcel, 4, this.d);
+        ucf.l(parcel, 5, this.e);
+        ucf.l(parcel, 6, this.f);
+        ucf.q(parcel, 7, 4);
         parcel.writeInt(this.h);
-        hkf.p(parcel, 8, DesugarCollections.unmodifiableList(this.n));
-        hkf.q(parcel, 9, 4);
+        ucf.p(parcel, 8, DesugarCollections.unmodifiableList(this.n));
+        ucf.q(parcel, 9, 4);
         parcel.writeInt(this.r);
-        hkf.q(parcel, 10, 4);
+        ucf.q(parcel, 10, 4);
         parcel.writeInt(this.s);
-        hkf.l(parcel, 11, this.w);
-        hkf.l(parcel, 12, this.x);
-        hkf.q(parcel, 13, 4);
+        ucf.l(parcel, 11, this.w);
+        ucf.l(parcel, 12, this.x);
+        ucf.q(parcel, 13, 4);
         parcel.writeInt(this.y);
-        hkf.l(parcel, 14, this.H);
-        hkf.c(parcel, 15, this.I);
-        hkf.l(parcel, 16, this.J);
-        hkf.q(parcel, 17, 4);
-        parcel.writeInt(this.K ? 1 : 0);
-        hkf.k(parcel, 18, d(), i);
-        hkf.i(parcel, 19, this.M);
-        hkf.s(parcel, r);
+        ucf.l(parcel, 14, this.E);
+        ucf.c(parcel, 15, this.F);
+        ucf.l(parcel, 16, this.G);
+        ucf.q(parcel, 17, 4);
+        parcel.writeInt(this.H ? 1 : 0);
+        ucf.k(parcel, 18, e(), i);
+        ucf.i(parcel, 19, this.J);
+        ucf.s(parcel, r);
     }
 }

@@ -1,48 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class axd {
-    public static final jq6 a = new jq6("CastDynamiteModule", null);
+    public static final vb4 a;
+    public static final vb4[] b;
 
-    public static txd a(Context context, qf1 qf1Var, s2e s2eVar, HashMap hashMap) {
-        txd jxdVar;
-        vxd b = b(context);
-        l58 l58Var = new l58(context.getApplicationContext());
-        Parcel R = b.R();
-        l6e.d(R, l58Var);
-        l6e.c(R, qf1Var);
-        l6e.d(R, s2eVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = pxd.b;
-        if (readStrongBinder == null) {
-            jxdVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            jxdVar = queryLocalInterface instanceof txd ? (txd) queryLocalInterface : new jxd(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-        }
-        T.recycle();
-        return jxdVar;
-    }
-
-    public static vxd b(Context context) {
-        try {
-            IBinder b = jy3.c(context, jy3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
-            }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            return queryLocalInterface instanceof vxd ? (vxd) queryLocalInterface : new vxd(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (gy3 e) {
-            throw new it7(e);
-        }
+    static {
+        vb4 vb4Var = new vb4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        vb4 vb4Var2 = new vb4("fpnv_get_consent_screen_intent", -1, 1L, true);
+        vb4 vb4Var3 = new vb4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        vb4 vb4Var4 = new vb4("fpnv_get_verification_support_info", -1, 1L, true);
+        a = vb4Var4;
+        b = new vb4[]{vb4Var, vb4Var2, vb4Var3, vb4Var4, new vb4("fpnv_test_sessions", -1, 1L, true), new vb4("fpnv_verify_phone_number", -1, 1L, true)};
     }
 }

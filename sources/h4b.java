@@ -1,45 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class h4b {
-    public static final h4b c = new h4b(-1, -1);
-    public final int a;
-    public final int b;
+import android.content.DialogInterface;
 
-    static {
-        new h4b(0, 0);
-        String str = ovc.a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class h4b implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o6b b;
+
+    public /* synthetic */ h4b(o6b o6bVar, byte b) {
+        this.a = b;
+        this.b = o6bVar;
     }
 
-    public h4b(int i, int i2) {
-        nif.f((i == -1 || i >= 0) && (i2 == -1 || i2 >= 0));
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        o6b o6bVar = this.b;
+        switch (b) {
+            case 0:
+                o6bVar.b2.setLoading(false);
+                break;
+            default:
+                o6bVar.b2.setLoading(false);
+                break;
         }
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof h4b) {
-            h4b h4bVar = (h4b) obj;
-            if (this.a == h4bVar.a && this.b == h4bVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        return this.b ^ ((i << 16) | (i >>> 16));
-    }
-
-    public final String toString() {
-        return this.a + "x" + this.b;
     }
 }

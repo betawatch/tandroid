@@ -1,28 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class s70 implements j58 {
+public final class s70 implements m08 {
     public static final s70 a = new s70();
-    public static final fi4 b = fi4.c("identifier");
-    public static final fi4 c = fi4.c("version");
-    public static final fi4 d = fi4.c("displayVersion");
-    public static final fi4 e = fi4.c("organization");
-    public static final fi4 f = fi4.c("installationUuid");
-    public static final fi4 g = fi4.c("developmentPlatform");
-    public static final fi4 h = fi4.c("developmentPlatformVersion");
+    public static final pe4 b = pe4.c("processName");
+    public static final pe4 c = pe4.c("pid");
+    public static final pe4 d = pe4.c("importance");
+    public static final pe4 e = pe4.c("defaultProcess");
 
-    @Override // g94
+    @Override // k64
     public final void a(Object obj, Object obj2) {
-        e33 e33Var = (e33) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, ((ia0) e33Var).a);
-        ia0 ia0Var = (ia0) e33Var;
-        k58Var.a(c, ia0Var.b);
-        k58Var.a(d, ia0Var.c);
-        k58Var.a(e, null);
-        k58Var.a(f, ia0Var.d);
-        k58Var.a(g, ia0Var.e);
-        k58Var.a(h, ia0Var.f);
+        f23 f23Var = (f23) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, ((ma0) f23Var).a);
+        ma0 ma0Var = (ma0) f23Var;
+        n08Var.e(c, ma0Var.b);
+        n08Var.e(d, ma0Var.c);
+        n08Var.d(e, ma0Var.d);
     }
 }

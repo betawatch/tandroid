@@ -1,73 +1,29 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class fe6 {
-    public final Object a;
-    public final Object b;
-    public volatile Object c;
+    public final ce6 a;
+    public final nqc b = new nqc(0.0f);
+    public final nqc c = new nqc(0.0f);
+    public final nqc d = new nqc(0.0f);
+    public final nqc e = new nqc(0.0f);
+    public final nqc f = new nqc(0.0f);
+    public final nqc g = new nqc(0.0f);
 
-    public fe6(Class cls, byte b) {
-        switch (b) {
-            case 3:
-                this.b = new wb1();
-                this.a = cls.getName();
-                break;
-            default:
-                this.b = new Object();
-                this.a = cls.getName();
-                break;
-        }
+    public fe6(ge6 ge6Var, ce6 ce6Var) {
+        this.a = ce6Var;
     }
 
-    public final Logger a() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
+    public final void a(int i, boolean z) {
+        nqc nqcVar = this.c;
+        nqc nqcVar2 = this.b;
+        if (z) {
+            nqcVar2.c = i;
+            nqcVar.c = i > 0 ? 1.0f : 0.0f;
+        } else {
+            nqcVar2.d(i);
+            nqcVar.d(i > 0 ? 1.0f : 0.0f);
         }
-        synchronized (this.b) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public final synchronized int[] b() {
-        if (((int[]) this.c) == null) {
-            this.c = ((q29) this.a).b(this);
-        }
-        return (int[]) this.c;
-    }
-
-    public final Logger c() {
-        Logger logger = (Logger) this.c;
-        if (logger != null) {
-            return logger;
-        }
-        synchronized (((wb1) this.b)) {
-            Logger logger2 = (Logger) this.c;
-            if (logger2 != null) {
-                return logger2;
-            }
-            Logger logger3 = Logger.getLogger((String) this.a);
-            this.c = logger3;
-            return logger3;
-        }
-    }
-
-    public fe6(String str, kf8 kf8Var, xz4 xz4Var, q13 q13Var) {
-        this.a = str;
-        this.b = new Object();
-    }
-
-    public fe6(int[] iArr, q29 q29Var) {
-        this.b = iArr;
-        this.a = q29Var;
     }
 }

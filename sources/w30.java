@@ -1,36 +1,28 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class w30 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y30 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public interface w30 {
+    public static final ByteBuffer a = ByteBuffer.allocateDirect(0).order(ByteOrder.nativeOrder());
 
-    public /* synthetic */ w30(y30 y30Var, String str, byte b) {
-        this.a = b;
-        this.b = y30Var;
-        this.c = str;
-    }
+    boolean a();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                y30 y30Var = this.b;
-                String str = this.c;
-                y30Var.f = null;
-                cm.f3(new w30(y30Var, str, (byte) 1));
-                break;
-            default:
-                y30 y30Var2 = this.b;
-                String str2 = this.c;
-                y30Var2.getClass();
-                Utilities.g.b(new x30(y30Var2, str2, new ArrayList(y30Var2.n.p2)));
-                break;
-        }
-    }
+    ByteBuffer b();
+
+    void c(u30 u30Var);
+
+    void d(ByteBuffer byteBuffer);
+
+    s30 e(s30 s30Var);
+
+    void f();
+
+    long g(long j);
+
+    boolean isActive();
+
+    void reset();
 }

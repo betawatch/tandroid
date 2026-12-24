@@ -1,48 +1,32 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import java.util.TreeMap;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class uv8 implements Handler.Callback {
-    public final re3 a;
-    public final ha5 b;
-    public aa3 f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public final TreeMap e = new TreeMap();
-    public final Handler d = ovc.r(this);
-    public final rs c = new rs((byte) 1);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class uv8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yv8 b;
 
-    public uv8(aa3 aa3Var, ha5 ha5Var, re3 re3Var) {
-        this.f = aa3Var;
-        this.b = ha5Var;
-        this.a = re3Var;
+    public /* synthetic */ uv8(yv8 yv8Var, byte b) {
+        this.a = b;
+        this.b = yv8Var;
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        if (!this.r) {
-            if (message.what != 1) {
-                return false;
-            }
-            sv8 sv8Var = (sv8) message.obj;
-            long j = sv8Var.a;
-            long j2 = sv8Var.b;
-            Long valueOf = Long.valueOf(j2);
-            TreeMap treeMap = this.e;
-            Long l = (Long) treeMap.get(valueOf);
-            if (l == null) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-                return true;
-            }
-            if (l.longValue() > j) {
-                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        yv8 yv8Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv8Var.E2.getLayoutParams().height = bm.Y1(floatValue, yv8Var.F2[0].getHeight(), yv8Var.F2[1].getHeight());
+                yv8Var.E2.requestLayout();
+                break;
+            default:
+                yv8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yv8Var.c.invalidate();
+                break;
         }
-        return true;
     }
 }

@@ -1,77 +1,37 @@
 // default package
 
-import android.os.SystemClock;
+import android.app.Activity;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class rl9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tl9 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class rl9 extends t31 {
+    public final sl9 c;
 
-    public /* synthetic */ rl9(tl9 tl9Var, byte b) {
-        this.a = b;
-        this.b = tl9Var;
+    public rl9(Activity activity, String str) {
+        super(activity, null);
+        this.b.setText(str);
+        this.b.setTranslationY(-1.0f);
+        ImageView imageView = this.a;
+        sl9 sl9Var = new sl9();
+        this.c = sl9Var;
+        imageView.setImageDrawable(sl9Var);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tl9 tl9Var = this.b;
-        switch (b) {
-            case 0:
-                tl9Var.v0 = false;
-                tl9Var.D0 = false;
-                tl9Var.z0 = SystemClock.elapsedRealtime();
-                tl9Var.y0 = true;
-                tl9Var.A0 = false;
-                tl9Var.N.c(false);
-                tl9Var.O.c(false);
-                tl9Var.P.c(false);
-                ((rsb) tl9Var.a).e(true);
-                break;
-            case 1:
-                tl9Var.U = System.currentTimeMillis();
-                tl9Var.V = 0L;
-                tl9Var.v0 = true;
-                ((rsb) tl9Var.a).a.N0.a(0L, true);
-                break;
-            case 2:
-                if (!tl9Var.v0 && !tl9Var.b()) {
-                    if (!((rsb) tl9Var.a).a.Z()) {
-                        tl9Var.A0 = false;
-                        tl9Var.N.c(false);
-                        tl9Var.O.c(false);
-                        tl9Var.P.c(false);
-                        break;
-                    } else {
-                        tl9Var.D0 = true;
-                        tl9Var.E0 = true;
-                        ((rsb) tl9Var.a).f(new rl9(tl9Var, (byte) 4), true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (!tl9Var.v0 && !tl9Var.b()) {
-                    wsb wsbVar = ((rsb) tl9Var.a).a.F0;
-                    if (wsbVar != null) {
-                        wsbVar.toggleDual();
-                    }
-                    tl9Var.d(360.0f);
-                    tl9Var.A0 = false;
-                    tl9Var.N.c(false);
-                    tl9Var.O.c(false);
-                    tl9Var.P.c(false);
-                    break;
-                }
-                break;
-            default:
-                tl9Var.U = System.currentTimeMillis();
-                tl9Var.v0 = true;
-                sl9 sl9Var = tl9Var.a;
-                tl9Var.V = 0L;
-                ((rsb) sl9Var).a.N0.a(0L, true);
-                break;
-        }
+    @Override // f31
+    public final void onEnterTransitionEnd() {
+        super.onEnterTransitionEnd();
+        sl9 sl9Var = this.c;
+        sl9Var.getClass();
+        sl9Var.g = System.currentTimeMillis();
+        sl9Var.invalidateSelf();
+    }
+
+    @Override // f31
+    public final void onExitTransitionEnd() {
+        super.onExitTransitionEnd();
+        sl9 sl9Var = this.c;
+        sl9Var.g = -1L;
+        sl9Var.invalidateSelf();
     }
 }

@@ -1,66 +1,95 @@
 // default package
 
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.tl.TL_account;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class o2b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q2b b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class o2b extends k6b {
+    public final float[] I0;
+    Path J0;
+    public final float[] K0;
+    public final /* synthetic */ u2b L0;
 
-    public /* synthetic */ o2b(q2b q2bVar, byte b) {
-        this.a = b;
-        this.b = q2bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o2b(u2b u2bVar, Context context, k0c k0cVar, jha jhaVar, f20 f20Var, f20 f20Var2, f20 f20Var3, f20 f20Var4, f20 f20Var5, f20 f20Var6) {
+        super(context, k0cVar, jhaVar, f20Var, null, f20Var2, f20Var3, f20Var4, f20Var5, f20Var6);
+        this.L0 = u2bVar;
+        this.I0 = new float[3];
+        this.J0 = new Path();
+        this.K0 = new float[8];
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        q2b q2bVar = this.b;
-        switch (b) {
-            case 0:
-                s2b s2bVar = q2bVar.a;
-                if (s2bVar.e()) {
-                    TL_account.inputSimBindDiagnosticEvent a = q2bVar.a("background");
-                    if (!s2bVar.g && s2bVar.e()) {
-                        s2bVar.c(a);
-                        s2bVar.j();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                q2bVar.b = null;
-                q2bVar.c = 0;
-                if (q2bVar.d != null) {
-                    Utilities.d.a(q2bVar.d);
-                    q2bVar.d = null;
-                }
-                s2b s2bVar2 = q2bVar.a;
-                s2bVar2.i = null;
-                s2bVar2.f = 0;
-                s2bVar2.e = 0;
-                if (!s2bVar2.g) {
-                    s2bVar2.a();
-                    break;
-                }
-                break;
-            case 2:
-                q2bVar.d = null;
-                s2b s2bVar3 = q2bVar.a;
-                if (s2bVar3.e()) {
-                    TL_account.inputSimBindDiagnosticEvent a2 = q2bVar.a("subscription_changed");
-                    if (!s2bVar3.g && s2bVar3.e()) {
-                        s2bVar3.c(a2);
-                        s2bVar3.j();
-                        break;
-                    }
-                }
-                break;
-            default:
-                q2bVar.a.i = q2bVar.a("login");
-                break;
+    @Override // k6b
+    public final void d(q5b q5bVar) {
+        super.d(q5bVar);
+        this.L0.Y0(true);
+    }
+
+    @Override // k6b, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipPath(this.J0);
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // k6b
+    public final int getFinalHeight() {
+        return bm.M(315.0f);
+    }
+
+    @Override // k6b
+    public final float getRealHeight() {
+        return bm.M(315.0f);
+    }
+
+    @Override // k6b
+    public final void k(int i) {
+        u2b u2bVar = this.L0;
+        ImageView imageView = u2bVar.e2;
+        ImageView imageView2 = u2bVar.d2;
+        if (imageView2 != null && p0c.F1(imageView2.getBackground(), i, false)) {
+            imageView2.invalidate();
         }
+        if (imageView != null && p0c.F1(imageView.getBackground(), i, false)) {
+            imageView.invalidate();
+        }
+        for (m91 m91Var : u2bVar.Q1) {
+            Drawable background = m91Var.getBackground();
+            jo joVar = (jo) m91Var.d;
+            if (p0c.F1(background, i, false)) {
+                m91Var.invalidate();
+            }
+            int f = fp2.f(0.33f, i, -1);
+            float[] fArr = this.I0;
+            Color.colorToHSV(f, fArr);
+            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
+            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
+            int HSVToColor = Color.HSVToColor(fArr);
+            if (joVar.getSizeableBackground() instanceof b6b) {
+                ((b6b) joVar.getSizeableBackground()).b.setColor(HSVToColor);
+                joVar.invalidate();
+            } else if (p0c.F1(joVar.getSizeableBackground(), HSVToColor, false)) {
+                joVar.invalidate();
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        float M = bm.M(12.0f);
+        float[] fArr = this.K0;
+        fArr[3] = M;
+        fArr[2] = M;
+        fArr[1] = M;
+        fArr[0] = M;
+        this.J0.rewind();
+        this.J0.addRoundRect(0.0f, 0.0f, i, i2, this.K0, Path.Direction.CW);
     }
 }

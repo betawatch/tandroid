@@ -1,36 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hqc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mqc b;
-    public final /* synthetic */ byte[] c;
+import android.os.Looper;
+import com.google.android.gms.tasks.Task;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicLong;
 
-    public /* synthetic */ hqc(mqc mqcVar, byte[] bArr, byte b) {
-        this.a = b;
-        this.b = mqcVar;
-        this.c = bArr;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class hqc {
+    public static final ExecutorService a;
+
+    static {
+        of3 of3Var = new of3(new AtomicLong(1L), (byte) 1);
+        ThreadPoolExecutor.DiscardPolicy discardPolicy = new ThreadPoolExecutor.DiscardPolicy();
+        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue(), of3Var, discardPolicy));
+        Runtime.getRuntime().addShutdownHook(new Thread(new n84(unconfigurableExecutorService, (byte) 1), "Crashlytics Shutdown Hook for awaitEvenIfOnMainThread task continuation executor"));
+        a = unconfigurableExecutorService;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte[] bArr = this.c;
-        mqc mqcVar = this.b;
-        switch (b) {
-            case 0:
-                mqcVar.t0(bArr);
-                break;
-            default:
-                mqcVar.E0();
-                mqcVar.Y = bArr;
-                mqcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                mqc mqcVar2 = new mqc(9, mqcVar.X);
-                mqcVar2.N = mqcVar.N;
-                mqcVar2.M = mqcVar.M;
-                mqcVar.presentFragment(mqcVar2, true);
-                break;
+    public static void a(Task task) {
+        CountDownLatch countDownLatch = new CountDownLatch(1);
+        task.continueWith(a, new ztb(countDownLatch, (byte) 16));
+        Looper mainLooper = Looper.getMainLooper();
+        Looper myLooper = Looper.myLooper();
+        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
+        if (mainLooper == myLooper) {
+            countDownLatch.await(3000L, timeUnit);
+        } else {
+            countDownLatch.await(4000L, timeUnit);
+        }
+        if (task.isSuccessful()) {
+            task.getResult();
+        } else {
+            if (task.isCanceled()) {
+                throw new CancellationException("Task is already canceled");
+            }
+            if (!task.isComplete()) {
+                throw new TimeoutException();
+            }
+            ila.m(task.getException());
         }
     }
 }

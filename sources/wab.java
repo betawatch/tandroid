@@ -1,102 +1,130 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import android.widget.TextView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class wab extends p3d {
-    public final /* synthetic */ pcb c0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class wab extends xkc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wab(pcb pcbVar, Context context) {
-        super(context, null);
-        this.c0 = pcbVar;
+    static {
+        xkc.h(new wab());
     }
 
-    @Override // p3d
-    public final void F(View view, float f) {
-        View view2;
-        i75 i75Var;
-        i75 i75Var2;
-        yab yabVar;
-        yab yabVar2;
-        yab yabVar3;
-        if (getMeasuredWidth() <= 0) {
-            view.setTranslationX(f);
-            return;
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        String r;
+        boolean z2;
+        boolean z3;
+        long j;
+        xab xabVar = (xab) view;
+        TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) ykcVar.H;
+        xxa xxaVar = xabVar.d;
+        mf0 mf0Var = xabVar.c;
+        k0c k0cVar = xabVar.b;
+        TextView textView = xabVar.f;
+        TextView textView2 = xabVar.e;
+        TextView textView3 = xabVar.h;
+        TextView textView4 = xabVar.n;
+        long n = qi3.n(starsSubscription.peer);
+        xabVar.r = !TextUtils.isEmpty(starsSubscription.title);
+        int i = xabVar.a;
+        if (n < 0) {
+            TLRPC.Chat M0 = pk7.u1(i).M0(Long.valueOf(-n));
+            ad0 ad0Var = new ad0((k0c) null);
+            ad0Var.p(M0);
+            mf0Var.g(M0, ad0Var);
+            r = M0 != null ? M0.title : null;
+            z2 = false;
+        } else {
+            TLRPC.User Z1 = pk7.u1(i).Z1(Long.valueOf(n));
+            ad0 ad0Var2 = new ad0((k0c) null);
+            ad0Var2.q(Z1);
+            mf0Var.g(Z1, ad0Var2);
+            r = moc.r(Z1);
+            z2 = !moc.v(Z1);
         }
-        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-        pcb pcbVar = this.c0;
-        view.setTranslationX(((-i) * 2.0f * pcbVar.v0) + f);
-        view.setPivotX(i <= 0.0f ? view.getMeasuredWidth() : 0.0f);
-        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-        view.setScaleX(1.0f - Math.abs(0.25f * i));
-        view.setRotationY(i * 10.0f);
-        if (view instanceof FrameLayout) {
-            FrameLayout frameLayout = (FrameLayout) view;
-            if (frameLayout.getChildCount() > 0) {
-                view2 = frameLayout.getChildAt(0);
-                i75Var = pcbVar.W1;
-                if (i75Var != null && view2 == i75Var.S1 && (yabVar3 = i75Var.Y1) != null) {
-                    yabVar3.invalidate();
+        long currentTime = ConnectionsManager.getInstance(i).getCurrentTime();
+        xxaVar.l(o40.f(xxaVar, r, false, null, 0), false);
+        if (TextUtils.isEmpty(starsSubscription.title)) {
+            z3 = z2;
+            j = currentTime;
+            textView2.setVisibility(8);
+        } else {
+            textView2.setVisibility(0);
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            if (starsSubscription.photo != null) {
+                nu5 nu5Var = new nu5(14.0f, i, textView2);
+                nu5Var.a(4.0f);
+                nu5Var.f = false;
+                SpannableString spannableString = new SpannableString("x");
+                z3 = z2;
+                j = currentTime;
+                spannableString.setSpan(nu5Var, 0, 1, 33);
+                nu5Var.b.b0(gu5.p(vbd.c(starsSubscription.photo)), "14_14", null, null, 0, 0);
+                spannableStringBuilder.append((CharSequence) spannableString).append((CharSequence) " ");
+            } else {
+                z3 = z2;
+                j = currentTime;
+            }
+            spannableStringBuilder.append(o40.f(xxaVar, starsSubscription.title, false, null, 0));
+            textView2.setText(spannableStringBuilder);
+        }
+        textView.setTextSize(1, xabVar.r ? 13.0f : 14.0f);
+        if (starsSubscription.canceled || starsSubscription.bot_canceled) {
+            long j2 = starsSubscription.until_date;
+            textView.setText(wi6.a0(null, null, j2 >= j ? 2131744465 : 2131744471, wi6.u(j2, false)));
+            textView3.setVisibility(8);
+            r1c.X(textView4, p0c.fk, k0cVar);
+            textView4.setText(wi6.M0(starsSubscription.bot_canceled ? z3 ? 2131744456 : 2131744455 : 2131744454, null));
+        } else {
+            long j3 = starsSubscription.until_date;
+            if (j3 < j) {
+                textView.setText(wi6.a0(null, null, 2131744471, wi6.u(j3, false)));
+                textView3.setVisibility(8);
+                vu8.y(textView4, p0c.fk, k0cVar, null, 2131744453);
+            } else {
+                textView.setText(wi6.a0(null, null, 2131744458, wi6.u(j3, false)));
+                textView3.setVisibility(0);
+                textView3.setText(fbb.c1(false, "⭐️ " + Long.toString(starsSubscription.pricing.amount), 0.8f, null));
+                r1c.X(textView4, p0c.t6, k0cVar);
+                int i2 = starsSubscription.pricing.period;
+                if (i2 == 2592000) {
+                    textView4.setText(wi6.M0(2131744537, null));
+                } else if (i2 == 60) {
+                    textView4.setText("per minute");
+                } else if (i2 == 300) {
+                    textView4.setText("per 5 minutes");
                 }
-                if (view2 == pcbVar.S1 && (yabVar2 = pcbVar.Y1) != null) {
-                    yabVar2.invalidate();
-                }
-                i75Var2 = pcbVar.X1;
-                if (i75Var2 == null && view2 == i75Var2.S1 && (yabVar = i75Var2.Y1) != null) {
-                    yabVar.invalidate();
-                    return;
-                }
-                return;
             }
         }
-        view2 = null;
-        i75Var = pcbVar.W1;
-        if (i75Var != null) {
-            yabVar3.invalidate();
-        }
-        if (view2 == pcbVar.S1) {
-            yabVar2.invalidate();
-        }
-        i75Var2 = pcbVar.X1;
-        if (i75Var2 == null) {
-        }
+        xabVar.s = z;
+        xabVar.setWillNotDraw(!z);
     }
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [boolean] */
-    @Override // p3d
-    public final void G() {
-        super.G();
-        int i = this.b;
-        pcb pcbVar = this.c0;
-        if (i != pcbVar.z1(false)) {
-            cm.f3(new lb8((byte) 16, (Object) this, this.b > pcbVar.z1(false)));
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new xab(i, k0cVar, context);
+    }
+
+    @Override // xkc
+    public final boolean e(ykc ykcVar, ykc ykcVar2) {
+        Object obj = ykcVar.H;
+        if (!(obj instanceof TL_stars.StarsSubscription)) {
+            return false;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        pcb pcbVar = this.c0;
-        canvas.clipRect(pcbVar.v0, -getHeight(), getWidth() - pcbVar.v0, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // p3d
-    public final boolean f(MotionEvent motionEvent) {
-        rbb rbbVar = this.c0.a3;
-        return rbbVar == null || rbbVar.c(0);
-    }
-
-    @Override // p3d
-    public final float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth() - (this.c0.v0 << 1));
+        Object obj2 = ykcVar2.H;
+        if (obj2 instanceof TL_stars.StarsSubscription) {
+            return TextUtils.equals(((TL_stars.StarsSubscription) obj).id, ((TL_stars.StarsSubscription) obj2).id);
+        }
+        return false;
     }
 }

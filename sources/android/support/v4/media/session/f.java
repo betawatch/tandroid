@@ -4,7 +4,7 @@ import android.os.SystemClock;
 import android.support.v4.media.session.PlaybackStateCompat;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class f {
     public int b;
@@ -23,7 +23,7 @@ public final class f {
         return new PlaybackStateCompat(this.b, this.c, 0L, this.d, this.e, 0, null, this.f, this.a, this.g, null);
     }
 
-    public final void c(float f, int i, long j) {
+    public final void c(int i, long j, float f) {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         this.b = i;
         this.c = j;

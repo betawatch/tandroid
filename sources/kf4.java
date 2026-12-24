@@ -1,97 +1,41 @@
 // default package
 
-import android.app.Activity;
-import android.app.Application;
-import android.content.Intent;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.ArrayDeque;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class kf4 implements Application.ActivityLifecycleCallbacks {
-    public final ArrayDeque a = new ArrayDeque(10);
+public final /* synthetic */ class kf4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uf4 b;
+    public final /* synthetic */ String c;
 
-    public final void a(Intent intent) {
-        ArrayDeque arrayDeque = this.a;
-        Bundle bundle = null;
-        try {
-            Bundle extras = intent.getExtras();
-            if (extras != null) {
-                String string = extras.getString("google.message_id");
-                if (string == null) {
-                    string = extras.getString("message_id");
+    public /* synthetic */ kf4(uf4 uf4Var, String str, byte b) {
+        this.a = b;
+        this.b = uf4Var;
+        this.c = str;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 7;
+        switch (this.a) {
+            case 0:
+                uf4 uf4Var = this.b;
+                ef4 ef4Var = (ef4) uf4Var.w.remove(this.c);
+                if (ef4Var != null && ((ArrayList) ef4Var.f1.d).remove(ef4Var)) {
+                    Utilities.d.b(new ue4(ef4Var, b));
+                    break;
                 }
-                if (!TextUtils.isEmpty(string)) {
-                    if (arrayDeque.contains(string)) {
-                        return;
-                    } else {
-                        arrayDeque.add(string);
-                    }
+                break;
+            default:
+                uf4 uf4Var2 = this.b;
+                ef4 ef4Var2 = (ef4) uf4Var2.w.remove(this.c);
+                if (ef4Var2 != null && ((ArrayList) ef4Var2.f1.d).remove(ef4Var2)) {
+                    Utilities.d.b(new ue4(ef4Var2, b));
+                    break;
                 }
-                bundle = extras.getBundle("gcm.n.analytics_data");
-            }
-        } catch (RuntimeException e) {
-            Log.w("FirebaseMessaging", "Failed trying to get analytics data from Intent extras.", e);
+                break;
         }
-        if (bundle == null ? false : "1".equals(bundle.getString("google.c.a.e"))) {
-            if (bundle != null) {
-                if ("1".equals(bundle.getString("google.c.a.tc"))) {
-                    if (aq4.c().b(mk.class) != null) {
-                        nhc.g();
-                        return;
-                    } else {
-                        if (Log.isLoggable("FirebaseMessaging", 3)) {
-                            Log.d("FirebaseMessaging", "Received event with track-conversion=true. Setting user property and reengagement event");
-                        }
-                        Log.w("FirebaseMessaging", "Unable to set user property for conversion tracking:  analytics library is missing");
-                    }
-                } else if (Log.isLoggable("FirebaseMessaging", 3)) {
-                    Log.d("FirebaseMessaging", "Received event with track-conversion=false. Do not set user property");
-                }
-            }
-            sff.c("_no", bundle);
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-        Intent intent = activity.getIntent();
-        if (intent == null) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT <= 25) {
-            new Handler(Looper.getMainLooper()).post(new s34(this, intent, (byte) 15));
-        } else {
-            a(intent);
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
     }
 }

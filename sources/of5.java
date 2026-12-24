@@ -1,82 +1,105 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.tgnet.tl.TL_wallet;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class of5 implements yvc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class of5 implements gf9 {
+    private final Path a = new Path();
+    public final Paint b;
+    public final /* synthetic */ jg5 c;
 
-    public /* synthetic */ of5(wf5 wf5Var, sf5 sf5Var, cd5 cd5Var, boolean z, pd5 pd5Var) {
-        this.c = wf5Var;
-        this.d = sf5Var;
-        this.e = cd5Var;
-        this.b = z;
-        this.f = pd5Var;
+    public of5(jg5 jg5Var) {
+        this.c = jg5Var;
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-14603467);
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.f;
-        Object obj3 = this.e;
-        Object obj4 = this.d;
-        Object obj5 = this.c;
-        switch (b) {
-            case 0:
-                wf5 wf5Var = (wf5) obj5;
-                sf5 sf5Var = (sf5) obj4;
-                cd5 cd5Var = (cd5) obj3;
-                pd5 pd5Var = (pd5) obj2;
-                byte[] bArr = (byte[]) obj;
-                if (!wf5Var.i(sf5Var) && wf5Var.A(sf5Var)) {
-                    TL_wallet.tonConnectClaimRequest tonconnectclaimrequest = new TL_wallet.tonConnectClaimRequest();
-                    tonconnectclaimrequest.session_id = sf5Var.a.id;
-                    tonconnectclaimrequest.msg_id = sf5Var.b;
-                    tonconnectclaimrequest.app_request_id = sf5Var.d;
-                    boolean z = this.b;
-                    tonconnectclaimrequest.declined = z;
-                    tonconnectclaimrequest.challenge_answer = bArr;
-                    wf5Var.f.sendRequestTyped(tonconnectclaimrequest, new tc((byte) 0), new nf5(wf5Var, bArr, sf5Var, cd5Var, z, pd5Var));
-                    break;
-                } else {
-                    if (bArr != null) {
-                        Arrays.fill(bArr, (byte) 0);
-                    }
-                    cd5Var.a("Request expired or wallet changed");
-                    break;
-                }
-            default:
-                pcb pcbVar = (pcb) obj5;
-                k21 k21Var = (k21) obj4;
-                Runnable runnable = (Runnable) obj3;
-                ee eeVar = (ee) obj2;
-                if (!((Boolean) obj).booleanValue()) {
-                    k21Var.c(false);
-                    eeVar.dismiss();
-                    runnable.run();
-                    break;
-                } else {
-                    ztc h = ztc.h(pcbVar.a);
-                    h.y = null;
-                    h.u(false);
-                    pcbVar.X1(this.b, k21Var, runnable);
-                    break;
-                }
+    @Override // gf9
+    public final boolean B() {
+        return true;
+    }
+
+    @Override // gf9
+    public final void b(View view, vf9 vf9Var, boolean z, boolean z2) {
+        TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
+        String str = vf9Var.f;
+        if (str == null) {
+            str = "👍";
+        }
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        tL_textWithEntities.text = str;
+        long j = vf9Var.g;
+        if (j != 0) {
+            tL_messageEntityCustomEmoji.document_id = j;
+            tL_messageEntityCustomEmoji.offset = 0;
+            tL_messageEntityCustomEmoji.length = str.length();
+            tL_textWithEntities.entities.add(tL_messageEntityCustomEmoji);
+        }
+        jg5 jg5Var = this.c;
+        jg5Var.p1(tL_textWithEntities);
+        ne5 ne5Var = jg5Var.w1;
+        if (ne5Var.o()) {
+            ne5Var.k();
+        } else {
+            ne5Var.l();
+        }
+        u73 reactionsWindow = jg5Var.z1.getReactionsWindow();
+        if (reactionsWindow == null || reactionsWindow.r) {
+            return;
+        }
+        jg5Var.z1.getReactionsWindow().e();
+        jg5Var.z1.k();
+    }
+
+    @Override // gf9
+    public final boolean c() {
+        return false;
+    }
+
+    @Override // gf9
+    public final boolean p() {
+        return false;
+    }
+
+    @Override // gf9
+    public final void w(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+        Paint paint = this.b;
+        if (f > 0.0f) {
+            canvas.drawRoundRect(rectF, f, f, paint);
+        } else {
+            canvas.drawRect(rectF, paint);
+        }
+        if (Build.VERSION.SDK_INT < 29 || !canvas.isHardwareAccelerated()) {
+            return;
+        }
+        jg5 jg5Var = this.c;
+        if (jg5Var.C4 != null) {
+            canvas.save();
+            if (f > 0.0f) {
+                this.a.rewind();
+                this.a.addRoundRect(rectF, f, f, Path.Direction.CW);
+                this.a.close();
+                canvas.clipPath(this.a);
+            } else {
+                canvas.clipRect(rectF);
+            }
+            canvas.translate(-jg5Var.z1.getX(), -jg5Var.z1.getY());
+            float f4 = jg5Var.D4;
+            canvas.scale(f4, f4);
+            canvas.drawRenderNode(jg5Var.C4);
+            canvas.restore();
         }
     }
 
-    public /* synthetic */ of5(pcb pcbVar, boolean z, k21 k21Var, Runnable runnable, ee eeVar) {
-        this.c = pcbVar;
-        this.b = z;
-        this.d = k21Var;
-        this.e = runnable;
-        this.f = eeVar;
+    @Override // gf9
+    public final void y() {
     }
 }

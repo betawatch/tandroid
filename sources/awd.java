@@ -1,37 +1,71 @@
 // default package
 
-import java.util.Iterator;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class awd extends j7g {
-    public final transient lwd h;
-    public final transient cwd n;
+public final class awd extends c4 {
+    public static final Parcelable.Creator<awd> CREATOR = new psd((byte) 24);
+    public final txd a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public awd(lwd lwdVar, cwd cwdVar) {
-        super((byte) 3);
-        this.h = lwdVar;
-        this.n = cwdVar;
+    public awd(txd txdVar, int i, int i2, int i3) {
+        this.a = txdVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
+    public final void b(xh1 xh1Var) {
+        txd txdVar = this.a;
+        int i = this.b;
+        if (i == 1) {
+            xh1Var.a(txdVar);
+            return;
+        }
+        if (i == 2) {
+            xh1Var.b(txdVar);
+            return;
+        }
+        if (i == 3) {
+            xh1Var.c(txdVar);
+        } else {
+            if (i == 4) {
+                xh1Var.d(txdVar);
+                return;
+            }
+            Log.w("ChannelEventParcelable", "Unknown type: " + i);
+        }
     }
 
-    @Override // dzd
-    public final int f(Object[] objArr) {
-        return this.n.f(objArr);
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
+        int i2 = this.c;
+        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
+        StringBuilder l = m0c.l("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
+        l.append(num2);
+        l.append(", appErrorCode=");
+        l.append(this.d);
+        l.append("]");
+        return l.toString();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 2, this.a, i);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        ucf.s(parcel, r);
     }
 }

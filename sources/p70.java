@@ -1,17 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class p70 implements j58 {
+public final class p70 implements m08 {
     public static final p70 a = new p70();
-    public static final fi4 b = fi4.c("filename");
-    public static final fi4 c = fi4.c("contents");
+    public static final pe4 b = pe4.c("name");
+    public static final pe4 c = pe4.c("code");
+    public static final pe4 d = pe4.c("address");
 
-    @Override // g94
+    @Override // k64
     public final void a(Object obj, Object obj2) {
-        z23 z23Var = (z23) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, ((da0) z23Var).a);
-        k58Var.a(c, ((da0) z23Var).b);
+        b23 b23Var = (b23) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, ((ia0) b23Var).a);
+        ia0 ia0Var = (ia0) b23Var;
+        n08Var.a(c, ia0Var.b);
+        n08Var.g(d, ia0Var.c);
     }
 }

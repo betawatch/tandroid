@@ -1,74 +1,21 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.StickersActivity;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class qj extends drc {
-    public final /* synthetic */ byte e;
-    public Object f;
+public final class qj extends uz7 {
+    public final /* synthetic */ int[] z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qj(Object obj, byte b) {
-        super("@stickers", (a5c) null);
-        this.e = b;
-        this.f = obj;
+    public qj(Context context, k0c k0cVar, int[] iArr) {
+        super(context, k0cVar);
+        this.z0 = iArr;
     }
 
-    @Override // drc, android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        int i;
-        int i2;
-        switch (this.e) {
-            case 0:
-                ((e) this.f).dismissCurrentDialog();
-                super.onClick(view);
-                break;
-            case 1:
-                ro5 ro5Var = ((po5) this.f).d;
-                i = ((e) ro5Var).currentAccount;
-                ep7.s1(i).I3("stickers", ro5Var, 1, null);
-                break;
-            case 2:
-                ((vf8) this.f).a.dismissCurrentDialog();
-                super.onClick(view);
-                break;
-            case 3:
-                StickersActivity stickersActivity = (StickersActivity) this.f;
-                i2 = ((e) stickersActivity).currentAccount;
-                ep7.s1(i2).I3("stickers", stickersActivity, 3, null);
-                break;
-            case 4:
-                lmb lmbVar = (lmb) this.f;
-                ep7.s1(lmbVar.a).I3(getURL(), lmbVar.E1, 1, null);
-                lmbVar.dismiss();
-                break;
-            default:
-                cm.g(getURL());
-                d51.b0((n61) this.f).k(false).j();
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qj(byte b, Object obj, String str) {
-        super(str, (a5c) null);
-        this.e = b;
-        this.f = obj;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ qj(String str, a5c a5cVar) {
-        super(str, a5cVar);
-        this.e = (byte) 5;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qj(String str, e eVar) {
-        super(str, (a5c) null);
-        this.e = (byte) 0;
-        this.f = eVar;
+    @Override // uz7
+    public final CharSequence d(int i) {
+        int i2 = this.z0[i];
+        return i2 == 0 ? wi6.M0(2131747969, null) : i2 < 60 ? wi6.G(i2, "Minutes", new Object[0]) : i2 < 1440 ? wi6.G(i2 / 60, "Hours", new Object[0]) : i2 < 10080 ? wi6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? wi6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? wi6.G(i2 / 44640, "Months", new Object[0]) : wi6.G(i2 / 525600, "Years", new Object[0]);
     }
 }

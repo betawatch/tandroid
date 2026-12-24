@@ -1,32 +1,16 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.io.File;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class e71 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f71 b;
+public class e71 {
+    public final File a;
+    public int b = -1;
+    public int c = 2;
+    public boolean d;
 
-    public /* synthetic */ e71(f71 f71Var, byte b) {
-        this.a = b;
-        this.b = f71Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        f71 f71Var = this.b;
-        switch (b) {
-            case 0:
-                f71Var.Q = false;
-                f71Var.e.t(null, false, true);
-                break;
-            default:
-                f71Var.a0 = 1.0f;
-                f71Var.invalidate();
-                break;
-        }
+    public e71(File file) {
+        this.a = file;
     }
 }

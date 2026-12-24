@@ -1,23 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface u87 {
-    void a(int i, mqa mqaVar);
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_contacts_resolveUsername;
 
-    void b(int i);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class u87 implements Runnable {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ pk7 c;
+    public final /* synthetic */ en7 d;
+    public final /* synthetic */ b97 e;
 
-    void c(int i, int i2, int i3);
+    public u87(b97 b97Var, String str, String str2, pk7 pk7Var, en7 en7Var) {
+        this.e = b97Var;
+        this.a = str;
+        this.b = str2;
+        this.c = pk7Var;
+        this.d = en7Var;
+    }
 
-    void d(int i, qe6 qe6Var);
-
-    void e();
-
-    void f(int i, nv8 nv8Var);
-
-    void h(int i, lra lraVar);
-
-    void i(int i, yv8 yv8Var, nv8 nv8Var, boolean z, boolean z2);
-
-    void j(int i, ira iraVar, boolean z, boolean z2, int i2);
+    @Override // java.lang.Runnable
+    public final void run() {
+        b97 b97Var = this.e;
+        if (b97Var.z0 == this) {
+            b97Var.z0 = null;
+            TLRPC.User user = b97Var.x0;
+            if (user != null || b97Var.w0) {
+                if (b97Var.w0) {
+                    return;
+                }
+                b97Var.T(true, user, this.a, "");
+                return;
+            }
+            String str = this.b;
+            b97Var.r0 = str;
+            pk7 pk7Var = this.c;
+            TLObject e2 = pk7Var.e2(str);
+            if (e2 instanceof TLRPC.User) {
+                b97Var.R((TLRPC.User) e2);
+                return;
+            }
+            TLMethod_contacts_resolveUsername tLMethod_contacts_resolveUsername = new TLMethod_contacts_resolveUsername();
+            tLMethod_contacts_resolveUsername.username = b97Var.r0;
+            b97Var.u0 = ConnectionsManager.getInstance(b97Var.f).sendRequest(tLMethod_contacts_resolveUsername, new fv0((Object) this, str, (Object) pk7Var, (Object) this.d, (byte) 9));
+        }
+    }
 }

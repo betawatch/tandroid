@@ -1,20 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public enum adc extends lfc {
-    public adc() {
-        super("RawtextLessthanSign", 13);
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class adc implements xpc {
+    public final /* synthetic */ ldc a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Boolean d;
+
+    public /* synthetic */ adc(ldc ldcVar, String str, long j, Boolean bool) {
+        this.a = ldcVar;
+        this.b = str;
+        this.c = j;
+        this.d = bool;
     }
 
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        if (qm1Var.m('/')) {
-            vccVar.e();
-            vccVar.a(lfc.H);
-        } else {
-            vccVar.f('<');
-            vccVar.c = lfc.e;
+    @Override // xpc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        rbc rbcVar = (rbc) obj2;
+        ldc ldcVar = this.a;
+        ArrayList arrayList2 = ldcVar.N;
+        ldcVar.O = 0;
+        if (this.b.equals(ldcVar.M)) {
+            if (this.c == ldcVar.V) {
+                if (Objects.equals(this.d, ldcVar.W)) {
+                    int size = arrayList.size();
+                    boolean z = false;
+                    int i = 0;
+                    while (i < size) {
+                        Object obj4 = arrayList.get(i);
+                        i++;
+                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj4;
+                        int size2 = arrayList2.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 >= size2) {
+                                arrayList2.add(tL_forumTopic);
+                                z = true;
+                                break;
+                            } else {
+                                Object obj5 = arrayList2.get(i2);
+                                i2++;
+                                if (((TLRPC.TL_forumTopic) obj5).id == tL_forumTopic.id) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    ldcVar.Q = rbcVar;
+                    ldcVar.R = rbcVar == null || !z;
+                    ldcVar.n();
+                }
+            }
         }
     }
 }

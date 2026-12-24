@@ -1,24 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ze3 extends mi0 {
-    public final ye3 d;
+public final /* synthetic */ class ze3 implements zrb {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ze3(ye3 ye3Var, long j, long j2) {
-        super(j, j2);
-        this.d = ye3Var;
+    public /* synthetic */ ze3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // wy6
-    public final long B() {
-        a();
-        return this.d.e(this.c);
-    }
-
-    @Override // wy6
-    public final long n0() {
-        a();
-        return this.d.d(this.c);
+    @Override // zrb
+    public final Object get() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    return (e77) ((Class) obj).getConstructor(null).newInstance(null);
+                } catch (Exception e) {
+                    ila.m(e);
+                    return null;
+                }
+            case 1:
+                return (we3) obj;
+            case 2:
+                return (eg3) obj;
+            case 3:
+                return (gf3) obj;
+            default:
+                return (h2a) obj;
+        }
     }
 }

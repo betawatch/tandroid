@@ -1,47 +1,40 @@
 // default package
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class lnd extends mnd {
-    public final WindowInsetsAnimation e;
+public abstract class lnd {
+    public static final vi0 a = new vi0("GoogleSignInCommon", new String[0]);
 
-    public lnd(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    public static u16 e(WindowInsetsAnimation.Bounds bounds) {
-        return u16.c(bounds.getUpperBound());
-    }
-
-    public static u16 f(WindowInsetsAnimation.Bounds bounds) {
-        return u16.c(bounds.getLowerBound());
-    }
-
-    public static void g(FrameLayout frameLayout, and andVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new knd(andVar));
-    }
-
-    @Override // mnd
-    public final long a() {
-        return this.e.getDurationMillis();
-    }
-
-    @Override // mnd
-    public final float b() {
-        return this.e.getInterpolatedFraction();
-    }
-
-    @Override // mnd
-    public final int c() {
-        return this.e.getTypeMask();
-    }
-
-    @Override // mnd
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public static void b(Context context) {
+        mnd.l1(context).n1();
+        Set set = s65.a;
+        synchronized (set) {
+        }
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((s65) it.next()).b();
+        }
+        t65.a();
     }
 }

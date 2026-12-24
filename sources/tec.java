@@ -1,41 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum tec extends lfc {
-    public tec() {
-        super("AfterDoctypePublicKeyword", 54);
+public final class tec {
+    public static final tec d = new tec(new sec[0]);
+    public static final String e;
+    public final int a;
+    public final gk9 b;
+    public int c;
+
+    static {
+        String str = spc.a;
+        e = "0";
     }
 
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        char d = qm1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            vccVar.c = lfc.w0;
-            return;
+    public tec(sec... secVarArr) {
+        gk9 r = lv5.r(secVarArr);
+        this.b = r;
+        this.a = secVarArr.length;
+        int i = 0;
+        while (i < r.d) {
+            int i2 = i + 1;
+            for (int i3 = i2; i3 < r.d; i3++) {
+                if (((sec) r.get(i)).equals(r.get(i3))) {
+                    rtd.d("TrackGroupArray", "", new IllegalArgumentException("Multiple identical TrackGroups added to one TrackGroupArray."));
+                }
+            }
+            i = i2;
         }
-        if (d == '\"') {
-            vccVar.m(this);
-            vccVar.c = lfc.x0;
-            return;
+    }
+
+    public final sec a(int i) {
+        return (sec) this.b.get(i);
+    }
+
+    public final int b(sec secVar) {
+        int indexOf = this.b.indexOf(secVar);
+        if (indexOf >= 0) {
+            return indexOf;
         }
-        if (d == '\'') {
-            vccVar.m(this);
-            vccVar.c = lfc.y0;
-            return;
+        return -1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        gdc gdcVar = lfc.a;
-        if (d == '>') {
-            vccVar.m(this);
-            vccVar.j();
-            vccVar.c = gdcVar;
-        } else if (d != 65535) {
-            vccVar.m(this);
-            vccVar.c = lfc.G0;
-        } else {
-            vccVar.l(this);
-            vccVar.j();
-            vccVar.c = gdcVar;
+        if (obj == null || tec.class != obj.getClass()) {
+            return false;
         }
+        tec tecVar = (tec) obj;
+        return this.a == tecVar.a && this.b.equals(tecVar.b);
+    }
+
+    public final int hashCode() {
+        int i = this.c;
+        if (i != 0) {
+            return i;
+        }
+        int hashCode = this.b.hashCode();
+        this.c = hashCode;
+        return hashCode;
+    }
+
+    public final String toString() {
+        return this.b.toString();
     }
 }

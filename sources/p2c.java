@@ -1,27 +1,63 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class p2c extends c4 {
-    public static final Parcelable.Creator<p2c> CREATOR = new ird((byte) 0);
-    public final int a;
-    public List b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class p2c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k3c b;
 
-    public p2c(int i, List list) {
-        this.a = i;
-        this.b = list;
+    public /* synthetic */ p2c(k3c k3cVar, byte b) {
+        this.a = b;
+        this.b = k3cVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        hkf.p(parcel, 2, this.b);
-        hkf.s(parcel, r);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        k3c k3cVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                k3cVar.z0.invalidate();
+                k3cVar.y0[1].setVisibility(8);
+                k3cVar.e2 = null;
+                break;
+            case 1:
+                k3cVar.D0 = null;
+                break;
+            case 2:
+                if (k3cVar.F0.getTag() == null) {
+                    k3cVar.F0.setVisibility(4);
+                }
+                k3cVar.J0 = null;
+                break;
+            case 3:
+                if (k3cVar.G0.getTag() == null) {
+                    k3cVar.G0.setVisibility(4);
+                }
+                k3cVar.K0 = null;
+                break;
+            case 4:
+                pi1 pi1Var = k3cVar.j2;
+                if (pi1Var != null) {
+                    if (pi1Var.getParent() != null) {
+                        ((ViewGroup) k3cVar.j2.getParent()).removeView(k3cVar.j2);
+                    }
+                    k3cVar.j2 = null;
+                }
+                k3cVar.l2 = null;
+                super.onAnimationEnd(animator);
+                break;
+            default:
+                if (!k3cVar.r1.a()) {
+                    k3cVar.T1.setVisibility(8);
+                    break;
+                }
+                break;
+        }
     }
 }

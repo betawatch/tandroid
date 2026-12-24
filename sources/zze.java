@@ -1,47 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class zze extends q0f {
-    public final int d;
-    public final int e;
+public final class zze implements m08 {
+    public static final zze a = new zze();
 
-    public zze(byte[] bArr, int i, int i2) {
-        super(bArr);
-        q0f.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)));
     }
 
-    @Override // q0f
-    public final byte f(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.d + i];
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(le9.l(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(y40.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // q0f
-    public final byte g(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override // q0f
-    public final int j() {
-        return this.d;
-    }
-
-    @Override // q0f
-    public final int k() {
-        return this.e;
-    }
-
-    @Override // q0f
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+        throw null;
     }
 }

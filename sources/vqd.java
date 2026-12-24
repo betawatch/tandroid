@@ -1,23 +1,53 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class vqd extends zpd {
-    @Override // zpd
-    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
-        if (i != 2) {
-            return false;
-        }
-        Parcelable.Creator creator = Bundle.CREATOR;
-        Bundle bundle = (Bundle) eqd.a(parcel);
-        eqd.b(parcel);
-        b(bundle);
-        return true;
+public final class vqd extends fqd {
+    public static final vqd w = new vqd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
+
+    public vqd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public abstract void b(Bundle bundle);
+    @Override // java.util.List
+    public final Object get(int i) {
+        onf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // oid
+    public final Object[] r() {
+        return this.r;
+    }
+
+    @Override // oid
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // oid
+    public final int t() {
+        return this.s;
+    }
+
+    @Override // fqd, oid
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
 }

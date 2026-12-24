@@ -1,21 +1,73 @@
 // default package
 
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class dqa implements View.OnClickListener {
-    public final /* synthetic */ TLRPC.TL_authorization a;
-    public final /* synthetic */ kqa b;
+public final class dqa extends FrameLayout {
+    public final mf0 a;
+    public final upa b;
+    public final TextView c;
+    public long d;
+    public long e;
+    public final int f;
+    public final k0c h;
 
-    public dqa(kqa kqaVar, TLRPC.TL_authorization tL_authorization) {
-        this.b = kqaVar;
-        this.a = tL_authorization;
+    public dqa(Context context, k0c k0cVar) {
+        super(context);
+        this.f = znc.t0;
+        this.h = k0cVar;
+        setWillNotDraw(false);
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        mf0Var.setRoundRadius(bm.M(28.0f));
+        addView(mf0Var, n6f.d(56, 56.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        r1c.X(textView, p0c.d5, k0cVar);
+        textView.setTextSize(1, 12.0f);
+        textView.setMaxLines(2);
+        textView.setGravity(49);
+        textView.setLines(2);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        addView(textView, n6f.d(-1, -2.0f, 51, 6.0f, 66.0f, 6.0f, 0.0f));
+        this.b = new upa(this, k0cVar, (byte) 1);
+        int i = p0c.c6;
+        Drawable W = p0c.W(p0c.v0(null, i, false), bm.M(2.0f), bm.M(2.0f));
+        n1c M = r1c.M(i);
+        setBackground(W);
+        r1c.j(this, W, null, M, null);
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        this.b.x0(this.a.country);
+    public long getCurrentDialog() {
+        return this.d;
+    }
+
+    public long getCurrentTopic() {
+        return this.e;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(103.0f), TLObject.FLAG_30));
+    }
+
+    public void setAsNewBotForumTopic(boolean z) {
+        this.c.setText(wi6.M0(z ? 2131745019 : 2131745018, null));
+        mf0 mf0Var = this.a;
+        mf0Var.setAnimatedEmojiDrawable(null);
+        ms4 ms4Var = new ms4(ms4.k[0]);
+        w96 w96Var = new w96(1, null);
+        w96Var.a("");
+        w96Var.i = 1.8f;
+        jp2 jp2Var = new jp2(ms4Var, w96Var, 0, 0);
+        jp2Var.x = true;
+        mf0Var.setImageDrawable(jp2Var);
     }
 }

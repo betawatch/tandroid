@@ -1,21 +1,15 @@
 // default package
 
-import android.app.Activity;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public interface n08 {
+    n08 a(pe4 pe4Var, Object obj);
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class n08 extends wmc {
-    public final /* synthetic */ o08 x;
+    n08 d(pe4 pe4Var, boolean z);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n08(o08 o08Var, Activity activity, f6c f6cVar) {
-        super(activity, f6cVar);
-        this.x = o08Var;
-    }
+    n08 e(pe4 pe4Var, int i);
 
-    @Override // wmc, c6c
-    public final void updateColors() {
-        super.updateColors();
-        this.c.setTextColor(j6c.u0(j6c.F6, this.x.getResourceProvider()));
-    }
+    n08 f(pe4 pe4Var, double d);
+
+    n08 g(pe4 pe4Var, long j);
 }

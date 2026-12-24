@@ -1,48 +1,65 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.Region;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import j$.util.Objects;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class z0a {
-    public float a;
-    public boolean b;
-    public float c;
-    public float d;
-    public float e;
-    public ValueAnimator f;
-    private final Path g = new Path();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class z0a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e1a b;
 
-    public final void a(Canvas canvas) {
-        if (this.a > 0.0f) {
-            this.g.rewind();
-            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
-            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
-        }
+    public /* synthetic */ z0a(e1a e1aVar, byte b) {
+        this.a = b;
+        this.b = e1aVar;
     }
 
-    public final boolean b() {
-        return this.b && this.a >= 1.0f;
-    }
-
-    public final void c(View view, float f, float f2, float f3, float f4) {
-        if (this.b || this.f != null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e1a e1aVar = this.b;
+        switch (b) {
+            case 0:
+                e1aVar.Q = null;
+                e1aVar.J();
+                break;
+            default:
+                boolean z = e1aVar.w;
+                if (!z) {
+                    k2a k2aVar = e1aVar.O;
+                    if (k2aVar == null) {
+                        e1aVar.P = false;
+                        if (!z && k2aVar == null) {
+                            byte b2 = 3;
+                            if (!e1aVar.G) {
+                                e1aVar.G = true;
+                                bm.g3(new ch6(e1aVar, b2));
+                            }
+                            k2a k2aVar2 = new k2a(e1aVar.e, e1aVar.f, e1aVar.k(), new c1a(e1aVar));
+                            e1aVar.O = k2aVar2;
+                            j2a j2aVar = e1aVar.U;
+                            d1a d1aVar = j2aVar != null ? new d1a(e1aVar, j2aVar) : null;
+                            e1aVar.V = d1aVar;
+                            k2aVar2.l(d1aVar, null);
+                            k2a k2aVar3 = e1aVar.O;
+                            float f = e1aVar.H;
+                            k2aVar3.getClass();
+                            k2aVar3.b.post(new gu(k2aVar3, f, (byte) 5));
+                            e1aVar.O.k(a.o());
+                            k2a k2aVar4 = e1aVar.O;
+                            k2aVar4.getClass();
+                            k2aVar4.b.post(new b1a(k2aVar4, b2));
+                            break;
+                        }
+                    } else if (e1aVar.P) {
+                        e1aVar.P = false;
+                        d11 d11Var = k2aVar.e;
+                        Objects.requireNonNull(d11Var);
+                        k2aVar.b.post(new m01(d11Var, (byte) 7));
+                        break;
+                    }
+                }
+                break;
         }
-        this.c = f;
-        this.d = f2;
-        this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        this.f = ofFloat;
-        ofFloat.setDuration((long) Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
-        this.f.setInterpolator(i83.j);
-        this.f.addUpdateListener(new gl(this, view, (byte) 29));
-        this.f.addListener(new sf8((Object) this, (Object) view, (byte) 12));
-        this.f.start();
     }
 }

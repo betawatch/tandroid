@@ -1,45 +1,58 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dd6 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dd6 implements vpc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jd6 b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ dd6(int i, long j, yvc yvcVar, boolean z) {
-        this.b = z;
-        this.c = i;
-        this.d = j;
-        this.e = yvcVar;
+    public /* synthetic */ dd6(jd6 jd6Var, String str, byte b) {
+        this.a = b;
+        this.b = jd6Var;
+        this.c = str;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // vpc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj = this.e;
+        String str = this.c;
+        jd6 jd6Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.G1;
-                cm.f3(new vs3((LaunchActivity) obj, tLObject, this.c, this.d, this.b));
+                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
+                jd6Var.c();
+                if (passkeys != null) {
+                    jd6Var.v(new PasskeysActivity(passkeys.passkeys), false);
+                    if ("create".equalsIgnoreCase(str)) {
+                        jd6Var.y("addPasskeyRow");
+                        break;
+                    }
+                }
                 break;
             default:
-                cm.f3(new vs3(tL_error, this.b, this.c, this.d, (yvc) obj));
+                kb5 kb5Var = (kb5) obj;
+                String str2 = (String) obj2;
+                jd6Var.c();
+                if (kb5Var != null) {
+                    e T = LaunchActivity.T();
+                    if (T != null && T.getContext() != null) {
+                        pb5.D(T.getContext(), jd6Var.b, kb5Var, null, T.getResourceProvider(), null, new cd6(jd6Var, str, (byte) 3));
+                        break;
+                    }
+                } else {
+                    if (str2 == null) {
+                        str2 = wi6.M0(2131742379, null);
+                    }
+                    j41.c0(str2);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ dd6(LaunchActivity launchActivity, int i, long j, boolean z) {
-        this.e = launchActivity;
-        this.c = i;
-        this.d = j;
-        this.b = z;
     }
 }

@@ -1,15 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface pc1 {
-    void C(String str);
+import com.google.android.gms.tasks.OnFailureListener;
 
-    boolean M(String str, ic1 ic1Var);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class pc1 implements OnFailureListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rc1 b;
 
-    String O0();
+    public /* synthetic */ pc1(rc1 rc1Var, byte b) {
+        this.a = b;
+        this.b = rc1Var;
+    }
 
-    void onDismiss();
-
-    void x1(pu7 pu7Var);
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        byte b = this.a;
+        String str = "MSG_NULL";
+        rc1 rc1Var = this.b;
+        switch (b) {
+            case 0:
+                zf4.e("CaptchaController: getTasksClient failure", exc);
+                StringBuilder sb = new StringBuilder("RECAPTCHA_FAILED_GETCLIENT_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+                }
+                sb.append(str);
+                rc1Var.a(sb.toString());
+                break;
+            default:
+                zf4.e("CaptchaController: executeTask failure", exc);
+                StringBuilder sb2 = new StringBuilder("RECAPTCHA_FAILED_TASK_EXCEPTION_");
+                if (exc == null) {
+                    str = "NULL";
+                } else if (exc.getMessage() != null) {
+                    str = exc.getMessage().replaceAll(" ", "_").toUpperCase();
+                }
+                sb2.append(str);
+                rc1Var.a(sb2.toString());
+                break;
+        }
+    }
 }

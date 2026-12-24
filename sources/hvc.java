@@ -1,9 +1,31 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface hvc {
-    void a(int i, ArrayList arrayList);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class hvc {
+    public final ivc a = new ivc();
+
+    public final void a() {
+        ivc ivcVar = this.a;
+        if (!ivcVar.d) {
+            ivcVar.d = true;
+            synchronized (ivcVar.a) {
+                Iterator it = ivcVar.b.values().iterator();
+                while (it.hasNext()) {
+                    ivc.a((AutoCloseable) it.next());
+                }
+                Iterator it2 = ivcVar.c.iterator();
+                while (it2.hasNext()) {
+                    ivc.a((AutoCloseable) it2.next());
+                }
+                ivcVar.c.clear();
+            }
+        }
+        b();
+    }
+
+    public void b() {
+    }
 }

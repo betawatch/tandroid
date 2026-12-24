@@ -1,43 +1,96 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
+import android.media.VolumeProvider;
+import android.os.Build;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class o14 implements uy5 {
-    public final /* synthetic */ p14 a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ ug7 c;
-    public final /* synthetic */ q14 d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class o14 {
+    public byte a;
+    public int b;
+    public int c;
+    public final Object d;
+    public Object e;
+    public Object f;
 
-    public o14(q14 q14Var, p14 p14Var, boolean z, ug7 ug7Var) {
-        this.d = q14Var;
-        this.a = p14Var;
-        this.b = z;
-        this.c = ug7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public o14(ue3 ue3Var, int i, int i2, int i3, String str) {
+        this.f = ue3Var;
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = str;
     }
 
-    @Override // uy5
-    public final void l(ImageReceiver imageReceiver) {
-        ug7 ug7Var;
-        if (this.b && (ug7Var = this.c) != null && ug7Var.K2() && imageReceiver.x() != null && imageReceiver.x().y == null) {
-            try {
-                this.d.K.performHapticFeedback(3, 1);
-            } catch (Exception unused) {
+    public final int a(int i) {
+        vn7 vn7Var = (vn7) ((vn7) this.e).a.get(i);
+        int i2 = 1;
+        int i3 = 2;
+        if (this.a == 2) {
+            if (vn7Var != null) {
+                this.e = vn7Var;
+                this.c++;
+            } else if (i == 65038) {
+                c();
+            } else if (i != 65039) {
+                vn7 vn7Var2 = (vn7) this.e;
+                if (vn7Var2.b != null) {
+                    i3 = 3;
+                    if (this.c != 1) {
+                        this.f = vn7Var2;
+                        c();
+                    } else if (d()) {
+                        this.f = (vn7) this.e;
+                        c();
+                    } else {
+                        c();
+                    }
+                } else {
+                    c();
+                }
             }
+            i2 = i3;
+        } else if (vn7Var == null) {
+            c();
+        } else {
+            this.a = (byte) 2;
+            this.e = vn7Var;
+            this.c = 1;
+            i2 = i3;
         }
+        this.b = i;
+        return i2;
     }
 
-    @Override // uy5
-    public final void u(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-        ImageReceiver imageReceiver2 = this.a.r;
-        if (imageReceiver2.x() != null) {
-            imageReceiver2.x().J(0, false, true);
+    public final VolumeProvider b() {
+        o14 o14Var;
+        if (((VolumeProvider) this.e) != null) {
+            o14Var = this;
+        } else if (Build.VERSION.SDK_INT >= 30) {
+            o14Var = this;
+            o14Var.e = new e2d(o14Var, this.a, this.b, this.c, (String) this.d);
+        } else {
+            o14Var = this;
+            o14Var.e = new f2d(o14Var, o14Var.a, o14Var.b, o14Var.c);
         }
+        return (VolumeProvider) o14Var.e;
     }
 
-    @Override // uy5
-    public final void E(int i, Drawable drawable) {
+    public final void c() {
+        this.a = (byte) 1;
+        this.e = (vn7) this.d;
+        this.c = 0;
+    }
+
+    public final boolean d() {
+        sn7 b = ((vn7) this.e).b.b();
+        int a = b.a(6);
+        return !(a == 0 || b.b.get(a + b.a) == 0) || this.b == 65039;
+    }
+
+    public o14(vn7 vn7Var) {
+        this.a = (byte) 1;
+        this.d = vn7Var;
+        this.e = vn7Var;
     }
 }

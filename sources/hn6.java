@@ -1,0 +1,51 @@
+// default package
+
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hn6 implements vd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nn6 b;
+
+    public /* synthetic */ hn6(nn6 nn6Var, byte b) {
+        this.a = b;
+        this.b = nn6Var;
+    }
+
+    @Override // vd
+    public final void u(de deVar, int i) {
+        byte b = this.a;
+        nn6 nn6Var = this.b;
+        switch (b) {
+            case 0:
+                nn6Var.c(true);
+                nn6Var.R.T1(0, true, null, true);
+                nn6Var.n();
+                break;
+            case 1:
+                nn6Var.R.v0.popup = false;
+                nn6Var.h(null);
+                break;
+            case 2:
+                cp6 cp6Var = nn6Var.R;
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(cp6Var.getParentActivity());
+                String M0 = wi6.M0(2131743675, "TermsOfService");
+                de deVar2 = alertDialog$Builder.a;
+                deVar2.S = M0;
+                deVar2.U = wi6.M0(2131743454, "TosDecline");
+                alertDialog$Builder.j(wi6.M0(2131744904, "SignUp"), new hn6(nn6Var, (byte) 3));
+                alertDialog$Builder.g(wi6.M0(2131751560, "Decline"), new hn6(nn6Var, (byte) 4));
+                cp6Var.showDialog(deVar2);
+                break;
+            case 3:
+                nn6Var.R.v0.popup = false;
+                nn6Var.h(null);
+                break;
+            default:
+                nn6Var.c(true);
+                nn6Var.R.T1(0, true, null, true);
+                break;
+        }
+    }
+}

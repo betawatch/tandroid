@@ -1,84 +1,141 @@
 // default package
 
-import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.text.InputFilter;
+import android.text.TextUtils;
 import android.view.View;
-import j$.util.Objects;
-import java.util.LinkedHashSet;
-import org.telegram.tgnet.tl.TL_iv;
+import android.widget.TextView;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class r1a extends yqc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class r1a extends d6 {
+    public final /* synthetic */ y1a a;
 
-    static {
-        yqc.h(new r1a());
+    public r1a(y1a y1aVar) {
+        this.a = y1aVar;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        t1a t1aVar = (t1a) view;
-        mm0 mm0Var = (mm0) zqcVar.H;
-        rx9 rx9Var = (rx9) zqcVar.I;
-        v1a v1aVar = t1aVar.w;
-        boolean z2 = true;
-        boolean z3 = t1aVar.a != mm0Var;
-        t1aVar.a = mm0Var;
-        t1aVar.I = rx9Var;
-        t1aVar.H = on6.a0;
-        t1aVar.c(mm0Var);
-        TL_iv.PageBlock pageBlock = mm0Var.b;
-        if (pageBlock instanceof TL_iv.pageBlockTable) {
-            k1c k1cVar = new k1c((TL_iv.pageBlockTable) pageBlock);
-            t1aVar.J = k1cVar;
-            v1aVar.setModel(k1cVar);
-            LinkedHashSet linkedHashSet = t1aVar.L;
-            Objects.requireNonNull(linkedHashSet);
-            v1aVar.setSelectionProvider(new dp9((Object) linkedHashSet, (byte) 11));
-            t1aVar.A();
-            yv9 yv9Var = t1aVar.r;
-            mm0 mm0Var2 = t1aVar.a;
-            if (mm0Var2 != null) {
-                TL_iv.PageBlock pageBlock2 = mm0Var2.b;
-                if (pageBlock2 instanceof TL_iv.pageBlockTable) {
-                    TL_iv.pageBlockTable pageblocktable = (TL_iv.pageBlockTable) pageBlock2;
-                    TL_iv.RichText richText = pageblocktable.title;
-                    if (richText == null) {
-                        richText = new TL_iv.textEmpty();
-                        pageblocktable.title = richText;
-                    }
-                    String l = i2a.l(richText);
-                    SpannableStringBuilder r = i2a.r(pageblocktable.title, null, true);
-                    mm0 mm0Var3 = t1aVar.a;
-                    if (!mm0Var3.s) {
-                        mm0Var3.s = true;
-                        if (r.length() != 0 && (i2a.q(0, r.length(), r) & 1) == 0) {
-                            z2 = false;
-                        }
-                        mm0Var3.r = z2;
-                    }
-                    yv9Var.setAutoBold(t1aVar.a.r);
-                    if (z3 || !String.valueOf(yv9Var.getText()).equals(l)) {
-                        yv9Var.setTextSilently(m14.m(r, yv9Var.getPaint().getFontMetricsInt(), false, null, 0));
-                        yv9Var.f();
+    @Override // d6
+    public final void b(int i) {
+        final y1a y1aVar = this.a;
+        ze2 ze2Var = y1aVar.c;
+        y1aVar.j();
+        if (i == -1) {
+            y1aVar.onBackPressed();
+            return;
+        }
+        final byte b = 1;
+        if (i == 1) {
+            c2a.f(y1aVar.a);
+            return;
+        }
+        if (i == 9) {
+            y1aVar.f();
+            return;
+        }
+        final byte b2 = 0;
+        if (i == 10) {
+            AlertDialog$Builder c = y1aVar.c();
+            de deVar = c.a;
+            deVar.S = wi6.M0(bf2.W(y1aVar.d) ? 2131742926 : 2131742793, null);
+            TLRPC.Chat chat = y1aVar.d;
+            final EditTextBoldCursor d = y1aVar.d(c, chat != null ? chat.title : "");
+            d.setFilters(new InputFilter[]{new InputFilter.LengthFilter(40)});
+            if (!TextUtils.isEmpty(ze2Var.b.title)) {
+                d.setText(ze2Var.b.title);
+                d.setSelection(d.length());
+            }
+            c.j(wi6.M0(2131745536, null), new vd() { // from class: k1a
+                @Override // vd
+                public final void u(de deVar2, int i2) {
+                    byte b3 = b;
+                    EditTextBoldCursor editTextBoldCursor = d;
+                    y1a y1aVar2 = y1aVar;
+                    switch (b3) {
+                        case 0:
+                            bm.x1(editTextBoldCursor);
+                            y1aVar2.c.C(2, editTextBoldCursor.getText().toString());
+                            y1aVar2.J.j(100, 0L, null);
+                            if (VoIPService.getSharedInstance() != null) {
+                                VoIPService.getSharedInstance().playStartRecordSound();
+                                break;
+                            }
+                            break;
+                        default:
+                            bm.x1(editTextBoldCursor);
+                            y1aVar2.c.z(editTextBoldCursor.getText().toString());
+                            break;
                     }
                 }
-            }
-            t1aVar.updateColors();
-            t1aVar.x.requestLayout();
+            });
+            c.g(wi6.M0(2131752564, null), new ai4(d, (byte) 4));
+            deVar.setOnShowListener(new ci4(d, (byte) 2));
+            d.setOnEditorActionListener(new m1a(deVar, b2));
+            y1a.o(deVar);
+            return;
         }
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        t1a t1aVar = new t1a(context, f6cVar);
-        t1aVar.setBackground(new qw9(j6c.u0(j6c.X5, f6cVar)));
-        return t1aVar;
-    }
-
-    @Override // yqc
-    public final boolean f() {
-        return false;
+        if (i != 11) {
+            if (i == 12) {
+                AlertDialog$Builder c2 = y1aVar.c();
+                de deVar2 = c2.a;
+                boolean W = bf2.W(y1aVar.d);
+                deVar2.S = wi6.M0(W ? 2131742955 : 2131742854, null);
+                deVar2.U = wi6.M0(W ? 2131742956 : 2131742855, null);
+                c2.j(wi6.M0(2131742856, null), new l1a(y1aVar));
+                c2.g(wi6.M0(2131752564, null), null);
+                y1a.o(deVar2);
+                View d2 = deVar2.d(-1);
+                if (d2 instanceof TextView) {
+                    ((TextView) d2).setTextColor(p0c.v0(null, p0c.eh, false));
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        AlertDialog$Builder c3 = y1aVar.c();
+        de deVar3 = c3.a;
+        if (ze2Var.w) {
+            boolean z = ze2Var.b.record_video_active;
+            deVar3.S = wi6.M0(2131742794, null);
+            deVar3.U = wi6.M0(bf2.W(y1aVar.d) ? 2131742927 : 2131742795, null);
+            c3.j(wi6.M0(2131744322, null), new z51((byte) 13, y1aVar, z));
+            c3.g(wi6.M0(2131752564, null), null);
+            y1a.o(deVar3);
+            return;
+        }
+        deVar3.S = wi6.M0(2131742799, null);
+        deVar3.U = wi6.M0(2131742801, null);
+        final EditTextBoldCursor d3 = y1aVar.d(c3, wi6.M0(2131742816, null));
+        c3.j(wi6.M0(2131744396, null), new vd() { // from class: k1a
+            @Override // vd
+            public final void u(de deVar22, int i2) {
+                byte b3 = b2;
+                EditTextBoldCursor editTextBoldCursor = d3;
+                y1a y1aVar2 = y1aVar;
+                switch (b3) {
+                    case 0:
+                        bm.x1(editTextBoldCursor);
+                        y1aVar2.c.C(2, editTextBoldCursor.getText().toString());
+                        y1aVar2.J.j(100, 0L, null);
+                        if (VoIPService.getSharedInstance() != null) {
+                            VoIPService.getSharedInstance().playStartRecordSound();
+                            break;
+                        }
+                        break;
+                    default:
+                        bm.x1(editTextBoldCursor);
+                        y1aVar2.c.z(editTextBoldCursor.getText().toString());
+                        break;
+                }
+            }
+        });
+        c3.g(wi6.M0(2131752564, null), new ai4(d3, (byte) 3));
+        deVar3.setOnShowListener(new ci4(d3, (byte) 2));
+        d3.setOnEditorActionListener(new m1a(deVar3, b2));
+        y1a.o(deVar3);
     }
 }

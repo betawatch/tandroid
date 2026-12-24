@@ -1,48 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class yka {
+    public final ela a;
+    public final rs b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class yka extends x98 {
-    public final /* synthetic */ kub c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ bla e;
-
-    public yka(bla blaVar, kub kubVar, Context context) {
-        this.e = blaVar;
-        this.c = kubVar;
-        this.d = context;
+    public yka(ela elaVar, rs rsVar) {
+        this.a = elaVar;
+        this.b = rsVar;
     }
 
-    @Override // x98
-    public final void a(z2d z2dVar, Object obj) {
-        z2dVar.removeView((View) obj);
-        this.e.K.remove(obj);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof yka)) {
+            return false;
+        }
+        yka ykaVar = (yka) obj;
+        return this.a.equals(ykaVar.a) && this.b.equals(ykaVar.b);
     }
 
-    @Override // x98
-    public final int b() {
-        return this.e.J.size();
+    public final int hashCode() {
+        return this.b.hashCode() + ((this.a.hashCode() + (f84.b.hashCode() * 31)) * 31);
     }
 
-    @Override // x98
-    public final Object e(z2d z2dVar, int i) {
-        bla blaVar = this.e;
-        xka xkaVar = new xka(this, this.c, this.d, blaVar.L, new nx9(this, (byte) 5));
-        xkaVar.setTag(Integer.valueOf(i));
-        xkaVar.setShadowDrawable(blaVar.s);
-        xkaVar.setPadding(0, cm.M(16.0f), 0, 0);
-        xkaVar.f(blaVar.H, (ala) blaVar.J.get(i));
-        xkaVar.setListBottomPadding(blaVar.d);
-        z2dVar.addView(xkaVar);
-        blaVar.K.add(xkaVar);
-        return xkaVar;
-    }
-
-    @Override // x98
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+    public final String toString() {
+        return "SessionEvent(eventType=" + f84.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

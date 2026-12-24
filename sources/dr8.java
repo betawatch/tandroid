@@ -1,48 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PhotoViewer;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class dr8 extends vs4 {
+    public final x4c f;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class dr8 extends tva {
-    public final /* synthetic */ FrameLayout T2;
-    public final /* synthetic */ boolean U2;
-    public final /* synthetic */ PhotoViewer V2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dr8(PhotoViewer photoViewer, Context context, zw1 zw1Var, ArrayList arrayList, String str, Integer num, FrameLayout frameLayout, boolean z) {
-        super(context, zw1Var, arrayList, null, null, false, str, null, false, true, false, num, null);
-        this.V2 = photoViewer;
-        this.T2 = frameLayout;
-        this.U2 = z;
+    public dr8(y4c y4cVar) {
+        super(y4cVar);
+        this.f = new x4c();
     }
 
-    @Override // tva, jz0
-    public final void C() {
-        super.C();
-        if (this.U2) {
-            cm.g3(new p88(this, (byte) 28), 50L);
+    @Override // vs4, y4c
+    public final v4c f(int i, v4c v4cVar, boolean z) {
+        y4c y4cVar = this.e;
+        v4c f = y4cVar.f(i, v4cVar, z);
+        if (!y4cVar.m(f.c, this.f, 0L).a()) {
+            f.f = true;
+            return f;
         }
-        Drawable[] drawableArr = PhotoViewer.i9;
-        PhotoViewer photoViewer = this.V2;
-        photoViewer.h0.softInputMode = v18.u4;
-        try {
-            ((WindowManager) photoViewer.H.getSystemService("window")).updateViewLayout(photoViewer.k0, photoViewer.h0);
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
-    }
-
-    @Override // tva
-    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            cm.g3(new uf6((Object) this, (Object) this.T2, (Object) cu6Var, i, (byte) 22), 250L);
-        }
+        Object obj = v4cVar.a;
+        Object obj2 = v4cVar.b;
+        int i2 = v4cVar.c;
+        long j = v4cVar.d;
+        long j2 = v4cVar.e;
+        ha haVar = ha.c;
+        f.h(obj, obj2, i2, j, j2, true);
+        return f;
     }
 }

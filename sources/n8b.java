@@ -1,95 +1,64 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class n8b extends lcb {
-    public final float[] L0;
-    Path M0;
-    public final float[] N0;
-    public final /* synthetic */ t8b O0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class n8b implements cqc {
+    public final /* synthetic */ a9b a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean[] d;
+    public final /* synthetic */ vpc e;
+    public final /* synthetic */ Context f;
+    public final /* synthetic */ k0c g;
+    public final /* synthetic */ TLRPC.ChatInvite h;
+    public final /* synthetic */ String i;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n8b(t8b t8bVar, Context context, f6c f6cVar, cla claVar, p20 p20Var, p20 p20Var2, p20 p20Var3, p20 p20Var4, p20 p20Var5, p20 p20Var6) {
-        super(context, f6cVar, claVar, p20Var, null, p20Var2, p20Var3, p20Var4, p20Var5, p20Var6);
-        this.O0 = t8bVar;
-        this.L0 = new float[3];
-        this.M0 = new Path();
-        this.N0 = new float[8];
+    public /* synthetic */ n8b(a9b a9bVar, long j, int i, boolean[] zArr, vpc vpcVar, Context context, k0c k0cVar, TLRPC.ChatInvite chatInvite, String str) {
+        this.a = a9bVar;
+        this.b = j;
+        this.c = i;
+        this.d = zArr;
+        this.e = vpcVar;
+        this.f = context;
+        this.g = k0cVar;
+        this.h = chatInvite;
+        this.i = str;
     }
 
-    @Override // lcb
-    public final void d(rbb rbbVar) {
-        super.d(rbbVar);
-        this.O0.X0(true);
-    }
-
-    @Override // lcb, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.M0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // lcb
-    public final int getFinalHeight() {
-        return cm.M(315.0f);
-    }
-
-    @Override // lcb
-    public final float getRealHeight() {
-        return cm.M(315.0f);
-    }
-
-    @Override // lcb
-    public final void k(int i) {
-        t8b t8bVar = this.O0;
-        ImageView imageView = t8bVar.h2;
-        ImageView imageView2 = t8bVar.g2;
-        if (imageView2 != null && j6c.F1(imageView2.getBackground(), i, false)) {
-            imageView2.invalidate();
+    @Override // cqc
+    public final void a(Object obj) {
+        cqc cqcVar = (cqc) obj;
+        a9b a9bVar = this.a;
+        long j = a9bVar.f.amount;
+        long j2 = this.b;
+        boolean[] zArr = this.d;
+        vpc vpcVar = this.e;
+        TLRPC.ChatInvite chatInvite = this.h;
+        String str = this.i;
+        if (j >= j2) {
+            a9bVar.Z(str, chatInvite, new f7b(cqcVar, zArr, vpcVar));
+            return;
         }
-        if (imageView != null && j6c.F1(imageView.getBackground(), i, false)) {
-            imageView.invalidate();
+        boolean l5 = pk7.u1(this.c).l5();
+        Context context = this.f;
+        k0c k0cVar = this.g;
+        if (l5) {
+            boolean[] zArr2 = {false};
+            uab uabVar = new uab(context, k0cVar, j2, 1, chatInvite.title, new li7((Object) a9bVar, (Object) zArr2, (Object) str, (Object) chatInvite, (Object) zArr, (Object) vpcVar, (Object) cqcVar, (byte) 17), 0L);
+            uabVar.setOnDismissListener(new rv0(a9bVar, cqcVar, zArr2, zArr, vpcVar, (byte) 2));
+            uabVar.show();
+            return;
         }
-        for (ga1 ga1Var : t8bVar.T1) {
-            Drawable background = ga1Var.getBackground();
-            ko koVar = (ko) ga1Var.d;
-            if (j6c.F1(background, i, false)) {
-                ga1Var.invalidate();
-            }
-            int f = lq2.f(0.33f, i, -1);
-            float[] fArr = this.L0;
-            Color.colorToHSV(f, fArr);
-            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
-            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
-            int HSVToColor = Color.HSVToColor(fArr);
-            if (koVar.getSizeableBackground() instanceof ccb) {
-                ((ccb) koVar.getSizeableBackground()).b.setColor(HSVToColor);
-                koVar.invalidate();
-            } else if (j6c.F1(koVar.getSizeableBackground(), HSVToColor, false)) {
-                koVar.invalidate();
-            }
+        if (cqcVar != null) {
+            cqcVar.a(Boolean.FALSE);
         }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = cm.M(12.0f);
-        float[] fArr = this.N0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.M0.rewind();
-        this.M0.addRoundRect(0.0f, 0.0f, i, i2, this.N0, Path.Direction.CW);
+        if (!zArr[0]) {
+            vpcVar.a("cancelled", 0L);
+            zArr[0] = true;
+        }
+        a9b.d0(context, k0cVar);
     }
 }

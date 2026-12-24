@@ -1,6 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.util.Log;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface mk {
+public final /* synthetic */ class mk {
+    public final /* synthetic */ nk a;
+
+    public final void a(vw2 vw2Var) {
+        nk nkVar = this.a;
+        synchronized (nkVar) {
+            ((ArrayList) nkVar.b).add(vw2Var);
+            Object obj = nkVar.c;
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", "Could not register handler for breadcrumbs events.", null);
+            }
+        }
+    }
 }

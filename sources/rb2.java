@@ -1,34 +1,81 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class rb2 extends k93 {
-    public final /* synthetic */ ub2 m2;
+public final class rb2 extends ai9 {
+    public final /* synthetic */ sb2 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rb2(ub2 ub2Var, Context context, f6c f6cVar, int i) {
-        super(i, f6cVar, context);
-        this.m2 = ub2Var;
+    public rb2(sb2 sb2Var) {
+        this.c = sb2Var;
     }
 
-    @Override // lz3
-    public final void H(int i, int i2) {
-        if (i2 > i) {
-            this.m2.I.C0(0, cm.M(30.0f), null);
-        }
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return cj9Var.f == 1;
     }
 
-    @Override // lz3, android.widget.EditText, android.widget.TextView
-    public final boolean onTextContextMenuItem(int i) {
-        if (i == R.id.menu_delete || i == 16908320) {
-            return this.m2.n0();
+    @Override // gi9
+    public final int b() {
+        return this.c.i3.O.size() + 2;
+    }
+
+    @Override // gi9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
         }
-        if (i == 16908322 || i == 16908321) {
-            return false;
+        return i <= this.c.i3.O.size() ? 1 : 2;
+    }
+
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        sb2 sb2Var = this.c;
+        tb2 tb2Var = sb2Var.i3;
+        int i2 = cj9Var.f;
+        View view = cj9Var.a;
+        if (i2 == 0) {
+            jm5 jm5Var = (jm5) view;
+            r1c.h(p0c.X5, sb2Var.o2, jm5Var);
+            jm5Var.setText(wi6.M0(tb2Var.r0 ? 2131752403 : 2131743121, null));
+            return;
         }
-        return super.onTextContextMenuItem(i);
+        if (i2 != 1) {
+            if (i2 == 2) {
+                ((wxb) view).setText(wi6.M0(tb2Var.r0 ? 2131752402 : 2131743120, null));
+                return;
+            }
+            return;
+        }
+        TLRPC.TL_username tL_username = (TLRPC.TL_username) tb2Var.O.get(i - 1);
+        bg1 bg1Var = (bg1) view;
+        if (bg1Var.J) {
+            tb2Var.P = null;
+        }
+        bg1Var.F = !tb2Var.r0;
+        bg1Var.a(tL_username, i < tb2Var.O.size(), false, 0L);
+        if (tL_username == null || !tL_username.editable) {
+            return;
+        }
+        tb2Var.P = bg1Var;
+    }
+
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        sb2 sb2Var = this.c;
+        k0c k0cVar = sb2Var.o2;
+        if (i == 0) {
+            return new lh9(new jm5(sb2Var.getContext(), k0cVar));
+        }
+        if (i == 1) {
+            return new lh9(new xf1(this, sb2Var.getContext(), k0cVar));
+        }
+        if (i != 2) {
+            return null;
+        }
+        return new lh9(new wxb(12, k0cVar, sb2Var.getContext()));
     }
 }

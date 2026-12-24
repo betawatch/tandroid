@@ -1,16 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class q50 extends Exception {
-    public final int a;
-    public final boolean b;
-    public final ew4 c;
+import android.os.Handler;
+import java.util.concurrent.Executor;
 
-    public q50(int i, ew4 ew4Var, boolean z) {
-        super(le9.l(i, "AudioTrack write failed: "));
-        this.b = z;
-        this.a = i;
-        this.c = ew4Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class q50 implements Executor {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Handler b;
+
+    public /* synthetic */ q50(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
+    }
+
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        this.b.post(runnable);
     }
 }

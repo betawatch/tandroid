@@ -1,10 +1,25 @@
 // default package
 
-import android.net.Uri;
-import android.webkit.WebView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface lkd {
-    void h(WebView webView, ty tyVar, Uri uri, boolean z, x66 x66Var);
+public final class lkd extends dkd {
+    public final WeakReference c;
+
+    public lkd(nkd nkdVar) {
+        super((byte) 1);
+        this.c = new WeakReference(nkdVar);
+    }
+
+    @Override // dkd
+    public final void U(gmd gmdVar) {
+        nkd nkdVar = (nkd) this.c.get();
+        if (nkdVar == null) {
+            return;
+        }
+        jkd jkdVar = new jkd(this, nkdVar, nkdVar, gmdVar);
+        okd okdVar = nkdVar.a.e;
+        okdVar.sendMessage(okdVar.obtainMessage(1, jkdVar));
+    }
 }

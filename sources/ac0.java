@@ -1,16 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Build;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class ac0 {
-    public final long a;
-    public final nc0 b;
-    public final lb0 c;
+    public final boolean a;
 
-    public ac0(long j, nc0 nc0Var, lb0 lb0Var) {
-        this.a = j;
-        this.b = nc0Var;
-        this.c = lb0Var;
+    public ac0(boolean z) {
+        String str = Build.VERSION.RELEASE;
+        String str2 = Build.VERSION.CODENAME;
+        if (str == null) {
+            hed.f("Null osRelease");
+            throw null;
+        }
+        if (str2 != null) {
+            this.a = z;
+        } else {
+            hed.f("Null osCodeName");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
@@ -21,15 +30,19 @@ public final class ac0 {
             return false;
         }
         ac0 ac0Var = (ac0) obj;
-        return this.a == ac0Var.a && this.b.equals(ac0Var.b) && this.c.equals(ac0Var.c);
+        String str = Build.VERSION.RELEASE;
+        if (!str.equals(str)) {
+            return false;
+        }
+        String str2 = Build.VERSION.CODENAME;
+        return str2.equals(str2) && this.a == ac0Var.a;
     }
 
     public final int hashCode() {
-        long j = this.a;
-        return ((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        return ((((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003) ^ (this.a ? 1231 : 1237);
     }
 
     public final String toString() {
-        return "PersistedEvent{id=" + this.a + ", transportContext=" + this.b + ", event=" + this.c + "}";
+        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
     }
 }

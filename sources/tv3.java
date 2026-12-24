@@ -1,32 +1,14 @@
 // default package
 
-import android.view.ViewGroup;
+import dalvik.system.DelegateLastClassLoader;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tv3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uv3 b;
-
-    public /* synthetic */ tv3(uv3 uv3Var, byte b) {
-        this.a = b;
-        this.b = uv3Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class tv3 {
+    public static /* synthetic */ DelegateLastClassLoader a(ClassLoader classLoader, String str) {
+        return new DelegateLastClassLoader(str, classLoader);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        uv3 uv3Var = this.b;
-        switch (b) {
-            case 0:
-                if (uv3Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) uv3Var.getParent()).removeView(uv3Var);
-                    break;
-                }
-                break;
-            default:
-                uv3Var.a();
-                break;
-        }
+    public static /* synthetic */ void b() {
     }
 }

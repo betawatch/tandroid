@@ -1,49 +1,38 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class t8c extends js8 {
-    public final /* synthetic */ p07 a;
-    public final /* synthetic */ u8c b;
-
-    public t8c(u8c u8cVar, p07 p07Var) {
-        this.b = u8cVar;
-        this.a = p07Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum t8c extends t9c {
+    public t8c() {
+        super("CommentEndDash", 47);
     }
 
-    @Override // js8, ps8
-    public final void L(int i, byc bycVar, boolean z, int i2, int i3, boolean z2) {
-        f9c f9cVar = this.b.a;
-        p07 p07Var = this.a;
-        if (p07Var.h != null) {
-            File file = new File(kj4.A(4), Utilities.b.nextInt() + ".jpg");
-            Point e1 = cm.e1();
-            Bitmap H = py5.H(p07Var.h, null, (float) e1.x, (float) e1.y, true);
-            try {
-                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-            }
-            File file2 = new File(p07Var.h);
-            f9cVar.G1 = new mhd(file2, file2, "");
-            f9cVar.H1 = H;
-            f9cVar.g2 = 0;
-            f9cVar.C0.requestLayout();
-            f9cVar.o1(false);
-            f9cVar.B1 = null;
-            f9cVar.v1();
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        t6c t6cVar = d7cVar.n;
+        char d = rl1Var.d();
+        s8c s8cVar = t9c.k0;
+        if (d == 0) {
+            d7cVar.m(this);
+            StringBuilder sb = t6cVar.e;
+            sb.append('-');
+            sb.append((char) 65533);
+            d7cVar.c = s8cVar;
+            return;
         }
-    }
-
-    @Override // js8, ps8
-    public final boolean y() {
-        return false;
+        if (d == '-') {
+            d7cVar.c = t9c.m0;
+            return;
+        }
+        if (d == 65535) {
+            d7cVar.l(this);
+            d7cVar.i();
+            d7cVar.c = t9c.a;
+        } else {
+            StringBuilder sb2 = t6cVar.e;
+            sb2.append('-');
+            sb2.append(d);
+            d7cVar.c = s8cVar;
+        }
     }
 }

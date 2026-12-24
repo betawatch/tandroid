@@ -1,36 +1,34 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Map;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class zz5 extends xsc {
-    public final xsc b;
-    public Object c;
-    public xsc d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class zz5 extends wxb {
+    public final /* synthetic */ a06 E;
+    public final gx3 x;
+    public boolean y;
 
-    public zz5(vz5 vz5Var) {
-        super((byte) 0);
-        this.b = vz5Var.e.entrySet().iterator();
-        this.c = null;
-        this.d = i66.e;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zz5(a06 a06Var, Context context) {
+        super(context);
+        this.E = a06Var;
+        this.x = new gx3(this, (byte) 18);
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.d.hasNext() || this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!this.d.hasNext()) {
-            Map.Entry entry = (Map.Entry) this.b.next();
-            this.c = entry.getKey();
-            this.d = ((pz5) entry.getValue()).iterator();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        gx3 gx3Var = this.x;
+        bm.r(gx3Var);
+        if (this.y) {
+            bm.h3(gx3Var, 500L);
         }
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return new qz5(obj, this.d.next());
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bm.r(this.x);
     }
 }

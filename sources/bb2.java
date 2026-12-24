@@ -1,24 +1,42 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class bb2 extends o8 {
-    public final /* synthetic */ db2 p;
+public final class bb2 extends gxb {
+    public final /* synthetic */ byte b0 = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bb2(db2 db2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = db2Var;
+    public bb2(n29 n29Var, Context context, k0c k0cVar) {
+        super(18, k0cVar, context, false, false);
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        zw1 zw1Var = this.p.K;
-        if (zw1Var != null) {
-            zw1Var.E6(false, true, 0.0f);
+    @Override // gxb
+    public final int e(int i) {
+        switch (this.b0) {
+            case 1:
+                RectF rectF = ProfileActivity.g7;
+                break;
         }
+        return i;
+    }
+
+    @Override // gxb, android.view.View
+    public final void onDraw(Canvas canvas) {
+        switch (this.b0) {
+            case 0:
+                canvas.drawLine(wi6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (wi6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, p0c.h0);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    public /* synthetic */ bb2(Context context) {
+        super(context);
     }
 }

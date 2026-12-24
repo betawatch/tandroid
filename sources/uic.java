@@ -1,62 +1,67 @@
 // default package
 
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uic implements tvc {
-    public final /* synthetic */ fjc a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Boolean d;
+public final class uic extends ph4 {
+    public final /* synthetic */ djc Y;
 
-    public /* synthetic */ uic(fjc fjcVar, String str, long j, Boolean bool) {
-        this.a = fjcVar;
-        this.b = str;
-        this.c = j;
-        this.d = bool;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uic(djc djcVar, int i, tic ticVar) {
+        super(5, i, ticVar);
+        this.Y = djcVar;
     }
 
-    @Override // tvc
-    public final void a(Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) obj;
-        jhc jhcVar = (jhc) obj2;
-        fjc fjcVar = this.a;
-        ArrayList arrayList2 = fjcVar.Q;
-        fjcVar.R = 0;
-        if (this.b.equals(fjcVar.P)) {
-            if (this.c == fjcVar.b0) {
-                if (Objects.equals(this.d, fjcVar.c0)) {
-                    int size = arrayList.size();
-                    boolean z = false;
-                    int i = 0;
-                    while (i < size) {
-                        Object obj4 = arrayList.get(i);
-                        i++;
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) obj4;
-                        int size2 = arrayList2.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 >= size2) {
-                                arrayList2.add(tL_forumTopic);
-                                z = true;
-                                break;
-                            } else {
-                                Object obj5 = arrayList2.get(i2);
-                                i2++;
-                                if (((TLRPC.TL_forumTopic) obj5).id == tL_forumTopic.id) {
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    fjcVar.T = jhcVar;
-                    fjcVar.U = jhcVar == null || !z;
-                    fjcVar.n();
+    @Override // ph4
+    public final boolean A1() {
+        djc djcVar = this.Y;
+        return djcVar.n.getAdapter() == djcVar.w;
+    }
+
+    @Override // cc6
+    public final boolean X0() {
+        return wi6.a0;
+    }
+
+    @Override // jc5, cc6, ni9
+    public final int n0(int i, yj2 yj2Var, zi9 zi9Var) {
+        int i2;
+        View m;
+        djc djcVar = this.Y;
+        if (djcVar.O) {
+            return super.n0(i, yj2Var, zi9Var);
+        }
+        int i3 = 0;
+        if (djcVar.M != null) {
+            return 0;
+        }
+        if (djcVar.N) {
+            while (true) {
+                i2 = 1;
+                if (i3 >= r()) {
+                    break;
                 }
+                tic ticVar = djcVar.n;
+                View q = q(i3);
+                ticVar.getClass();
+                int U = RecyclerView.U(q);
+                if (U < 1) {
+                    i2 = U;
+                    break;
+                }
+                i3++;
+            }
+            if (i2 == 0 && (m = djcVar.r.m(i2)) != null && m.getTop() - i > bm.M(58.0f)) {
+                i = m.getTop() - bm.M(58.0f);
             }
         }
+        return super.n0(i, yj2Var, zi9Var);
+    }
+
+    @Override // jc5, cc6, ni9
+    public final boolean x0() {
+        return false;
     }
 }

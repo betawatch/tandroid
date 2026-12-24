@@ -1,27 +1,51 @@
 // default package
 
-import android.os.RemoteException;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class etd {
-    public final byte a;
+public final class etd extends gtd {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ gtd r;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public etd(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public etd(gtd gtdVar, int i, int i2) {
+        super((byte) 0);
+        this.r = gtdVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+    @Override // java.util.List
+    public final Object get(int i) {
+        cmf.a(i, this.n);
+        return this.r.get(i + this.h);
     }
 
-    public abstract void a(Status status);
+    @Override // dsd
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
 
-    public abstract void b(RuntimeException runtimeException);
+    @Override // dsd
+    public final int j() {
+        return this.r.j() + this.h;
+    }
 
-    public abstract void c(iga igaVar, boolean z);
+    @Override // dsd
+    public final Object[] k() {
+        return this.r.k();
+    }
 
-    public abstract void d(bsd bsdVar);
+    @Override // gtd, java.util.List
+    /* renamed from: l */
+    public final gtd subList(int i, int i2) {
+        cmf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
+    }
 }

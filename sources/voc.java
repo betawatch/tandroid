@@ -1,67 +1,46 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class voc extends hl4 {
-    public final /* synthetic */ epc Y;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum voc implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("required"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("preferred"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("discouraged");
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public voc(epc epcVar, int i, uoc uocVar) {
-        super(5, i, uocVar);
-        this.Y = epcVar;
+    public static final Parcelable.Creator<voc> CREATOR = new psd((byte) 21);
+    public final String a;
+
+    voc(String str) {
+        this.a = str;
     }
 
-    @Override // hl4
-    public final boolean A1() {
-        epc epcVar = this.Y;
-        return epcVar.n.getAdapter() == epcVar.w;
-    }
-
-    @Override // ug6
-    public final boolean X0() {
-        return on6.a0;
-    }
-
-    @Override // tg5, ug6, nn9
-    public final int n0(int i, bl2 bl2Var, zn9 zn9Var) {
-        int i2;
-        View m;
-        epc epcVar = this.Y;
-        if (epcVar.R) {
-            return super.n0(i, bl2Var, zn9Var);
-        }
-        int i3 = 0;
-        if (epcVar.P != null) {
-            return 0;
-        }
-        if (epcVar.Q) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                uoc uocVar = epcVar.n;
-                View q = q(i3);
-                uocVar.getClass();
-                int U = RecyclerView.U(q);
-                if (U < 1) {
-                    i2 = U;
-                    break;
-                }
-                i3++;
-            }
-            if (i2 == 0 && (m = epcVar.r.m(i2)) != null && m.getTop() - i > cm.M(58.0f)) {
-                i = m.getTop() - cm.M(58.0f);
+    public static voc a(String str) {
+        for (voc vocVar : values()) {
+            if (str.equals(vocVar.a)) {
+                return vocVar;
             }
         }
-        return super.n0(i, bl2Var, zn9Var);
+        throw new kvd(ho4.x("User verification requirement ", str, " not supported"));
     }
 
-    @Override // tg5, ug6, nn9
-    public final boolean x0() {
-        return false;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

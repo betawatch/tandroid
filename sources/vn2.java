@@ -1,39 +1,62 @@
 // default package
 
-import android.text.SpannableStringBuilder;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class vn2 extends un2 {
-    public SpannableStringBuilder c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class vn2 extends FrameLayout {
+    public final jo a;
+    public final View b;
+    public final k0c c;
 
-    @Override // un2, android.text.SpannableString, android.text.Spanned
-    public final int getSpanEnd(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanEnd(obj) : spannableStringBuilder.getSpanEnd(obj);
+    public vn2(Context context, k0c k0cVar) {
+        super(context);
+        this.c = k0cVar;
+        jo joVar = new jo(context, false, false, false);
+        this.a = joVar;
+        int i = p0c.A6;
+        r1c.U(joVar, i, k0cVar);
+        joVar.setTextSize(bm.M(14.0f));
+        joVar.setGravity(wi6.a0 ? 5 : 3);
+        joVar.setImportantForAccessibility(2);
+        joVar.setOnWidthUpdatedListener(new pe2(this, (byte) 9));
+        addView(joVar, n6f.i(-2.0f, -2.0f, 8388627, 21.0f, 0.0f, 38.0f, 3.0f));
+        View view = new View(context);
+        this.b = view;
+        Drawable mutate = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
+        r1c.x(this, mutate, i, k0cVar, PorterDuff.Mode.MULTIPLY);
+        view.setBackground(mutate);
+        addView(view, n6f.i(14.0f, 14.0f, 8388627, 21.0f, 1.0f, 0.0f, 3.0f));
     }
 
-    @Override // un2, android.text.SpannableString, android.text.Spanned
-    public final int getSpanFlags(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanFlags(obj) : spannableStringBuilder.getSpanFlags(obj);
+    public final void a() {
+        float c = this.a.getDrawable().c() + bm.M(1.0f);
+        boolean z = wi6.a0;
+        View view = this.b;
+        if (z) {
+            view.setTranslationX(-c);
+        } else {
+            view.setTranslationX(c);
+        }
     }
 
-    @Override // un2, android.text.SpannableString, android.text.Spanned
-    public final int getSpanStart(Object obj) {
-        SpannableStringBuilder spannableStringBuilder;
-        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpanStart(obj) : spannableStringBuilder.getSpanStart(obj);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(46.0f), TLObject.FLAG_30));
+        a();
     }
 
-    @Override // un2, android.text.SpannableString, android.text.Spanned
-    public final Object[] getSpans(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        return (this.a || (spannableStringBuilder = this.c) == null) ? super.getSpans(i, i2, cls) : spannableStringBuilder.getSpans(i, i2, cls);
-    }
-
-    @Override // un2, android.text.SpannableString, android.text.Spanned
-    public final int nextSpanTransition(int i, int i2, Class cls) {
-        SpannableStringBuilder spannableStringBuilder;
-        return (this.a || (spannableStringBuilder = this.c) == null) ? super.nextSpanTransition(i, i2, cls) : spannableStringBuilder.nextSpanTransition(i, i2, cls);
+    public void setColor(int i) {
+        k0c k0cVar = this.c;
+        int u0 = p0c.u0(i, k0cVar);
+        r1c.U(this.a, i, k0cVar);
+        this.b.getBackground().setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.MULTIPLY));
     }
 }

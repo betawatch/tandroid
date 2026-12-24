@@ -1,34 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s09 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z09 b;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-    public /* synthetic */ s09(z09 z09Var, byte b) {
-        this.a = b;
-        this.b = z09Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class s09 extends cc6 {
+    public final /* synthetic */ ProfileActivity I;
+
+    public s09(ProfileActivity profileActivity) {
+        this.I = profileActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        z09 z09Var = this.b;
-        switch (b) {
-            case 0:
-                l21.u(z09Var.getContext(), "https://" + ep7.s1(z09Var.S1).S2 + "/nft/" + z09Var.x2.slug);
-                break;
-            case 1:
-                try {
-                    z09Var.c.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
+    @Override // cc6, ni9
+    public final int n0(int i, yj2 yj2Var, zi9 zi9Var) {
+        ProfileActivity profileActivity = this.I;
+        View m = profileActivity.c.m(0);
+        if (m != null && !profileActivity.G0) {
+            int top = m.getTop() - profileActivity.j2();
+            if (profileActivity.p2) {
+                if (i >= top) {
+                    profileActivity.p2 = false;
+                    i = top;
+                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
+                    i /= 2;
                 }
-                z09Var.i2.c(z09Var.E2);
-                break;
-            default:
-                z09Var.I2[0].setVisibility(8);
-                break;
+            } else if (top > i) {
+                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().D() && !bm.E1() && ((!profileActivity.o2 && !bm.S1()) || profileActivity.J0)) {
+                    profileActivity.p2 = profileActivity.K2 == null;
+                }
+                i = top;
+            }
         }
+        if (!profileActivity.O1 || profileActivity.a.Q0) {
+            return super.n0(i, yj2Var, zi9Var);
+        }
+        return 0;
+    }
+
+    @Override // cc6, ni9
+    public final boolean x0() {
+        return this.I.r0 != null;
+    }
+
+    @Override // cc6
+    public final void y0(zi9 zi9Var, int[] iArr) {
+        super.y0(zi9Var, iArr);
+        int i = iArr[0];
+        RectF rectF = ProfileActivity.g7;
+        iArr[0] = Math.max(i, this.I.i2());
     }
 }

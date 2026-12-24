@@ -1,99 +1,70 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.RelativeLayout;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class zd6 extends RelativeLayout {
-    public u16 a;
-    public boolean b;
-    public final /* synthetic */ LaunchActivity c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class zd6 implements h46 {
+    public final h46 a;
+    public final yd6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zd6(LaunchActivity launchActivity, LaunchActivity launchActivity2) {
-        super(launchActivity2);
-        this.c = launchActivity;
-        this.a = u16.e;
-        qa5 qa5Var = new qa5((Object) this, (byte) 24);
-        WeakHashMap weakHashMap = c2d.a;
-        u1d.i(this, qa5Var);
+    public zd6(h46 h46Var) {
+        gpb gpbVar = gpb.a;
+        this.a = h46Var;
+        this.b = new yd6(gpb.b, h46Var.d());
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ActionBarLayout actionBarLayout = this.c.t0;
-        if (actionBarLayout != null) {
-            actionBarLayout.O(canvas, this);
+    @Override // h46
+    public final void b(k40 k40Var, Object obj) {
+        Map map = (Map) obj;
+        map.getClass();
+        map.size();
+        yd6 yd6Var = this.b;
+        k40 a = k40Var.a(yd6Var);
+        Map map2 = (Map) obj;
+        map2.getClass();
+        int i = 0;
+        for (Map.Entry entry : map2.entrySet()) {
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            int i2 = i + 1;
+            a.i(yd6Var, i, gpb.a, key);
+            i += 2;
+            a.i(yd6Var, i2, this.a, value);
         }
-        super.dispatchDraw(canvas);
+        a.l(yd6Var);
     }
 
-    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredWidth = getMeasuredWidth();
-        getMeasuredHeight();
-        LaunchActivity launchActivity = this.c;
-        if (launchActivity.Q0) {
-            launchActivity.s0.getView().layout(0, 0, launchActivity.s0.getView().getMeasuredWidth(), launchActivity.s0.getView().getMeasuredHeight());
-        } else {
-            u16 u16Var = this.a;
-            int n1 = cm.n1(measuredWidth, u16Var.a, u16Var.c);
-            launchActivity.s0.getView().layout(0, 0, launchActivity.s0.getView().getMeasuredWidth(), launchActivity.s0.getView().getMeasuredHeight());
-            launchActivity.u0.getView().layout(n1, 0, launchActivity.u0.getView().getMeasuredWidth() + n1, launchActivity.u0.getView().getMeasuredHeight());
+    @Override // h46
+    public final Object c(kzf kzfVar) {
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        int size = linkedHashMap.size() << 1;
+        kzf b = kzfVar.b(d());
+        while (true) {
+            int c = b.c(d());
+            if (c == -1) {
+                b.o(d());
+                return linkedHashMap;
+            }
+            int i = c + size;
+            LinkedHashMap linkedHashMap2 = linkedHashMap;
+            gpb gpbVar = gpb.a;
+            yd6 yd6Var = this.b;
+            Object k = b.k(yd6Var, i, gpbVar, null);
+            int c2 = b.c(yd6Var);
+            if (c2 == i + 1) {
+                boolean containsKey = linkedHashMap2.containsKey(k);
+                h46 h46Var = this.a;
+                linkedHashMap2.put(k, (!containsKey || (h46Var.d().e() instanceof dx8)) ? b.k(yd6Var, c2, h46Var, null) : b.k(yd6Var, c2, h46Var, ss6.a(linkedHashMap2, k)));
+            } else {
+                ila.j(o40.i(i, c2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
+            }
         }
-        int measuredWidth2 = (measuredWidth - launchActivity.t0.getView().getMeasuredWidth()) / 2;
-        int M = cm.M(8.0f) + this.a.b;
-        launchActivity.t0.getView().layout(measuredWidth2, M, launchActivity.t0.getView().getMeasuredWidth() + measuredWidth2, launchActivity.t0.getView().getMeasuredHeight() + M);
-        bb1 bb1Var = launchActivity.x0;
-        bb1Var.layout(0, 0, bb1Var.getMeasuredWidth(), launchActivity.x0.getMeasuredHeight());
-        FrameLayout frameLayout = launchActivity.w0;
-        frameLayout.layout(0, 0, frameLayout.getMeasuredWidth(), launchActivity.w0.getMeasuredHeight());
     }
 
-    @Override // android.widget.RelativeLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        byte b = 1;
-        this.b = true;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        String str = LaunchActivity.G1;
-        boolean z = cm.E;
-        LaunchActivity launchActivity = this.c;
-        if ((!z && (!cm.Q1() || launchActivity.getResources().getConfiguration().orientation == 2)) == launchActivity.Q0 && !launchActivity.R0) {
-            launchActivity.R0 = true;
-            cm.f3(new nd6(this, b));
-        }
-        if (launchActivity.Q0) {
-            launchActivity.s0.getView().measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        } else {
-            u16 u16Var = this.a;
-            int n1 = cm.n1(size, u16Var.a, u16Var.c);
-            launchActivity.s0.getView().measure(View.MeasureSpec.makeMeasureSpec(n1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-            launchActivity.u0.getView().measure(View.MeasureSpec.makeMeasureSpec(size - n1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        }
-        launchActivity.x0.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        launchActivity.w0.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        ViewGroup view = launchActivity.t0.getView();
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.min(cm.M(500.0f), size - cm.M(16.0f)), TLObject.FLAG_30);
-        u16 u16Var2 = this.a;
-        view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(((size2 - u16Var2.b) - u16Var2.d) - cm.M(16.0f), TLObject.FLAG_30));
-        this.b = false;
-    }
-
-    @Override // android.widget.RelativeLayout, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.b) {
-            return;
-        }
-        super.requestLayout();
+    @Override // h46
+    public final nja d() {
+        return this.b;
     }
 }

@@ -1,22 +1,22 @@
 package androidx.media;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class AudioAttributesImplBaseParcelizer {
-    public static AudioAttributesImplBase read(kxc kxcVar) {
+    public static AudioAttributesImplBase read(orc orcVar) {
         AudioAttributesImplBase audioAttributesImplBase = new AudioAttributesImplBase();
-        audioAttributesImplBase.a = kxcVar.f(audioAttributesImplBase.a, 1);
-        audioAttributesImplBase.b = kxcVar.f(audioAttributesImplBase.b, 2);
-        audioAttributesImplBase.c = kxcVar.f(audioAttributesImplBase.c, 3);
-        audioAttributesImplBase.d = kxcVar.f(audioAttributesImplBase.d, 4);
+        audioAttributesImplBase.a = orcVar.f(audioAttributesImplBase.a, 1);
+        audioAttributesImplBase.b = orcVar.f(audioAttributesImplBase.b, 2);
+        audioAttributesImplBase.c = orcVar.f(audioAttributesImplBase.c, 3);
+        audioAttributesImplBase.d = orcVar.f(audioAttributesImplBase.d, 4);
         return audioAttributesImplBase;
     }
 
-    public static void write(AudioAttributesImplBase audioAttributesImplBase, kxc kxcVar) {
-        kxcVar.getClass();
-        kxcVar.j(audioAttributesImplBase.a, 1);
-        kxcVar.j(audioAttributesImplBase.b, 2);
-        kxcVar.j(audioAttributesImplBase.c, 3);
-        kxcVar.j(audioAttributesImplBase.d, 4);
+    public static void write(AudioAttributesImplBase audioAttributesImplBase, orc orcVar) {
+        orcVar.getClass();
+        orcVar.j(audioAttributesImplBase.a, 1);
+        orcVar.j(audioAttributesImplBase.b, 2);
+        orcVar.j(audioAttributesImplBase.c, 3);
+        orcVar.j(audioAttributesImplBase.d, 4);
     }
 }

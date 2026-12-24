@@ -1,31 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class nh6 extends t1 {
-    public final /* synthetic */ byte b = 1;
+public final class nh6 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public /* synthetic */ nh6(Context context) {
-        super(context, (byte) 9);
+    public nh6(boolean z, int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = z;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.b) {
-            case 0:
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                invalidate();
-                break;
+    public final boolean a(int i) {
+        if (i == 1) {
+            if (this.a - this.b <= 1) {
+                return false;
+            }
+        } else if (this.c - this.d <= 1) {
+            return false;
         }
-    }
-
-    public nh6(th6 th6Var, Context context) {
-        super(context, (byte) 9);
+        return true;
     }
 }

@@ -1,17 +1,21 @@
 // default package
 
-import android.view.View;
+import android.app.Notification;
+import android.app.RemoteInput;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface ux7 {
-    void k(int i, View view);
+public abstract class ux7 {
+    public static Notification.Action.Builder a(Notification.Action.Builder builder, Bundle bundle) {
+        return builder.addExtras(bundle);
+    }
 
-    void m(View view, int i, int i2, int i3, int i4, int i5);
+    public static Notification.Action.Builder b(Notification.Action.Builder builder, RemoteInput remoteInput) {
+        return builder.addRemoteInput(remoteInput);
+    }
 
-    boolean n(View view, View view2, int i, int i2);
-
-    void q(View view, View view2, int i, int i2);
-
-    void r(View view, int i, int i2, int[] iArr, int i3);
+    public static Notification.Action c(Notification.Action.Builder builder) {
+        return builder.build();
+    }
 }

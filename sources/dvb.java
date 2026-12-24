@@ -1,19 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class dvb {
-    public static void a(StringBuilder sb, Object obj, xz4 xz4Var) {
-        if (xz4Var != null) {
-            sb.append((CharSequence) xz4Var.invoke(obj));
-            return;
+import android.util.Pair;
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class dvb extends ArrayList {
+    public final Class a;
+    public final Class b;
+
+    public dvb(Class cls, Class cls2) {
+        this.a = cls;
+        this.b = cls2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final on9 c() {
+        int size = size();
+        Object[] objArr = (Object[]) Array.newInstance((Class<?>) this.a, size);
+        Object[] objArr2 = (Object[]) Array.newInstance((Class<?>) this.b, size);
+        for (int i = 0; i < size; i++) {
+            objArr[i] = ((Pair) get(i)).first;
+            objArr2[i] = ((Pair) get(i)).second;
         }
-        if (obj == null ? true : obj instanceof CharSequence) {
-            sb.append((CharSequence) obj);
-        } else if (obj instanceof Character) {
-            sb.append(((Character) obj).charValue());
-        } else {
-            sb.append((CharSequence) obj.toString());
-        }
+        return new on9(objArr, objArr2);
     }
 }

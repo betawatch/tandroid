@@ -1,48 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public enum bec extends lfc {
-    public bec() {
-        super("AttributeValue_singleQuoted", 38);
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class bec extends Drawable {
+    public Paint a;
+    public RectF b;
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        RectF rectF = this.b;
+        rectF.set(getBounds());
+        rectF.inset(bm.M(1.0f), (rectF.height() - bm.M(28.0f)) / 2.0f);
+        canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.a);
     }
 
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        String g = qm1Var.g(lfc.I0);
-        int length = g.length();
-        qcc qccVar = vccVar.i;
-        if (length > 0) {
-            qccVar.w(g);
-        } else {
-            qccVar.j = true;
-        }
-        char d = qm1Var.d();
-        if (d == 0) {
-            vccVar.m(this);
-            vccVar.i.v((char) 65533);
-            return;
-        }
-        if (d == 65535) {
-            vccVar.l(this);
-            vccVar.c = lfc.a;
-            return;
-        }
-        if (d != '&') {
-            if (d != '\'') {
-                vccVar.i.v(d);
-                return;
-            } else {
-                vccVar.c = lfc.h0;
-                return;
-            }
-        }
-        int[] c = vccVar.c('\'', true);
-        qcc qccVar2 = vccVar.i;
-        if (c != null) {
-            qccVar2.x(c);
-        } else {
-            qccVar2.v('&');
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,103 +1,166 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
+import android.util.Property;
+import android.util.SparseBooleanArray;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class lsa extends AbstractSet {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class lsa implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ tra a;
+    public final /* synthetic */ SparseBooleanArray b;
+    public final /* synthetic */ po4 c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ kua e;
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean add(Object obj) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.add(obj);
-        }
+    public lsa(kua kuaVar, tra traVar, SparseBooleanArray sparseBooleanArray, po4 po4Var, int i) {
+        this.e = kuaVar;
+        this.a = traVar;
+        this.b = sparseBooleanArray;
+        this.c = po4Var;
+        this.d = i;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean addAll(Collection collection) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.addAll(collection);
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public void clear() {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                super.clear();
-                return;
-        }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean remove(Object obj) {
-        switch (this.a) {
-            case 1:
-                throw new UnsupportedOperationException();
-            default:
-                return super.remove(obj);
-        }
-    }
-
-    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean removeAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                if (collection instanceof e06) {
-                    collection = ((np9) ((e06) collection)).o();
-                }
-                boolean z = false;
-                if (!(collection instanceof Set) || collection.size() <= size()) {
-                    Iterator it = collection.iterator();
-                    while (it.hasNext()) {
-                        z |= remove(it.next());
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        kua kuaVar = this.e;
+        kuaVar.getViewTreeObserver().removeOnPreDrawListener(this);
+        final tra traVar = this.a;
+        gi9 adapter = traVar.getAdapter();
+        final byte b = 2;
+        final byte b2 = 1;
+        final byte b3 = 0;
+        if (adapter == kuaVar.n || adapter == kuaVar.s || adapter == kuaVar.x || adapter == kuaVar.w) {
+            SparseBooleanArray sparseBooleanArray = this.b;
+            if (sparseBooleanArray != null) {
+                int childCount = traVar.getChildCount();
+                for (int i = 0; i < childCount; i++) {
+                    int R = kua.R(traVar.getChildAt(i));
+                    if (R != 0 && sparseBooleanArray.get(R, false)) {
+                        kuaVar.C1.put(R, Float.valueOf(0.0f));
+                        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                        ofFloat.addUpdateListener(new d64(this, R, traVar, (byte) 4));
+                        ofFloat.addListener(new eo(this, R, (byte) 11));
+                        ofFloat.setStartDelay((int) ((Math.min(traVar.getMeasuredHeight(), Math.max(0, r10.getTop())) / traVar.getMeasuredHeight()) * 100.0f));
+                        ofFloat.setDuration(250L);
+                        ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ksa
+                            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                            public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                                byte b4 = b3;
+                                tra traVar2 = traVar;
+                                switch (b4) {
+                                    case 0:
+                                        if (traVar2.h1()) {
+                                            traVar2.invalidate();
+                                            break;
+                                        }
+                                        break;
+                                    case 1:
+                                        if (traVar2.h1()) {
+                                            traVar2.invalidate();
+                                            break;
+                                        }
+                                        break;
+                                    default:
+                                        if (traVar2.h1()) {
+                                            traVar2.invalidate();
+                                            break;
+                                        }
+                                        break;
+                                }
+                            }
+                        });
+                        ofFloat.start();
                     }
-                } else {
-                    Iterator<E> it2 = iterator();
-                    while (it2.hasNext()) {
-                        if (collection.contains(it2.next())) {
-                            it2.remove();
-                            z = true;
+                    traVar.invalidate();
+                }
+            }
+            return true;
+        }
+        int childCount2 = traVar.getChildCount();
+        AnimatorSet animatorSet = new AnimatorSet();
+        for (int i2 = 0; i2 < childCount2; i2++) {
+            View childAt = traVar.getChildAt(i2);
+            po4 po4Var = this.c;
+            if (childAt != po4Var && RecyclerView.U(childAt) >= this.d - 1) {
+                childAt.setAlpha(0.0f);
+                int min = (int) ((Math.min(traVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / traVar.getMeasuredHeight()) * 100.0f);
+                ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
+                ofFloat2.setStartDelay(min);
+                ofFloat2.setDuration(200L);
+                ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ksa
+                    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                        byte b4 = b2;
+                        tra traVar2 = traVar;
+                        switch (b4) {
+                            case 0:
+                                if (traVar2.h1()) {
+                                    traVar2.invalidate();
+                                    break;
+                                }
+                                break;
+                            case 1:
+                                if (traVar2.h1()) {
+                                    traVar2.invalidate();
+                                    break;
+                                }
+                                break;
+                            default:
+                                if (traVar2.h1()) {
+                                    traVar2.invalidate();
+                                    break;
+                                }
+                                break;
                         }
                     }
+                });
+                animatorSet.playTogether(ofFloat2);
+            }
+            if (po4Var != null && po4Var.getParent() == null) {
+                traVar.addView(po4Var);
+                ni9 layoutManager = traVar.getLayoutManager();
+                if (layoutManager != null) {
+                    layoutManager.L(po4Var);
+                    ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(po4Var, (Property<po4, Float>) View.ALPHA, po4Var.getAlpha(), 0.0f);
+                    ofFloat3.addListener(new o29(this, layoutManager));
+                    ofFloat3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: ksa
+                        @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+                        public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+                            byte b4 = b;
+                            tra traVar2 = traVar;
+                            switch (b4) {
+                                case 0:
+                                    if (traVar2.h1()) {
+                                        traVar2.invalidate();
+                                        break;
+                                    }
+                                    break;
+                                case 1:
+                                    if (traVar2.h1()) {
+                                        traVar2.invalidate();
+                                        break;
+                                    }
+                                    break;
+                                default:
+                                    if (traVar2.h1()) {
+                                        traVar2.invalidate();
+                                        break;
+                                    }
+                                    break;
+                            }
+                        }
+                    });
+                    ofFloat3.start();
                 }
-                return z;
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                return mrf.a(this, collection);
-            default:
-                return qrf.a(this, collection);
+            }
         }
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean retainAll(Collection collection) {
-        switch (this.a) {
-            case 0:
-                collection.getClass();
-                return super.retainAll(collection);
-            case 1:
-                throw new UnsupportedOperationException();
-            case 2:
-                collection.getClass();
-                return super.retainAll(collection);
-            default:
-                collection.getClass();
-                return super.retainAll(collection);
-        }
+        animatorSet.start();
+        return true;
     }
 }

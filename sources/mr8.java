@@ -1,24 +1,27 @@
 // default package
 
-import android.media.MediaFormat;
-import org.telegram.ui.PhotoViewer;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class mr8 implements jyc {
-    public final /* synthetic */ PhotoViewer a;
+public abstract class mr8 {
+    public final ImageReceiver a = new ImageReceiver(null);
 
-    public mr8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    public void a(View view) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.n0(view);
+        imageReceiver.H();
     }
 
-    @Override // jyc
-    public final void a(long j, long j2, ew4 ew4Var, MediaFormat mediaFormat) {
-        b0d b0dVar;
-        PhotoViewer photoViewer = this.a;
-        if (!photoViewer.L4 || (b0dVar = photoViewer.J2) == null) {
-            return;
-        }
-        cm.f3(new ik8(this, b0dVar, (byte) 10));
+    public void b() {
+        this.a.J();
+    }
+
+    public void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.g0(0.0f, 0.0f, i, i2);
+        imageReceiver.g(canvas);
     }
 }

@@ -1,28 +1,48 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.OutputSerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class hg7 extends TLRPC.TL_messageMediaStory {
-    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
-    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
-        this.user_id = inputSerializedData.readInt64(z);
-        this.id = inputSerializedData.readInt32(z);
-        this.storyItem = TL_stories.StoryItem.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
-        this.via_mention = inputSerializedData.readBool(z);
-        this.peer = ep7.s1(ztc.w0).y1(this.user_id);
+public final /* synthetic */ class hg7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pk7 b;
+    public final /* synthetic */ j74 c;
+
+    public /* synthetic */ hg7(pk7 pk7Var, j74 j74Var, byte b) {
+        this.a = b;
+        this.b = pk7Var;
+        this.c = j74Var;
     }
 
-    @Override // org.telegram.tgnet.TLRPC.TL_messageMediaStory, org.telegram.tgnet.TLObject
-    public final void serializeToStream(OutputSerializedData outputSerializedData) {
-        outputSerializedData.writeInt32(-946147811);
-        outputSerializedData.writeInt64(this.user_id);
-        outputSerializedData.writeInt32(this.id);
-        this.storyItem.serializeToStream(outputSerializedData);
-        outputSerializedData.writeBool(this.via_mention);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        j74 j74Var = this.c;
+        pk7 pk7Var = this.b;
+        switch (b) {
+            case 0:
+                kp6 kp6Var = j74Var.c;
+                int m = kp6Var.m();
+                for (int i = 0; i < m; i++) {
+                    pk7Var.getNotificationCenter().k(52, Long.valueOf(kp6Var.j(i)), kp6Var.n(i), Boolean.FALSE);
+                }
+                break;
+            case 1:
+                kp6 kp6Var2 = j74Var.c;
+                int m2 = kp6Var2.m();
+                for (int i2 = 0; i2 < m2; i2++) {
+                    pk7Var.getNotificationCenter().k(52, Long.valueOf(kp6Var2.j(i2)), kp6Var2.n(i2), Boolean.FALSE);
+                }
+                break;
+            default:
+                kp6 kp6Var3 = j74Var.c;
+                if (!kp6Var3.i()) {
+                    int m3 = kp6Var3.m();
+                    for (int i3 = 0; i3 < m3; i3++) {
+                        pk7Var.getNotificationCenter().k(1, Long.valueOf(kp6Var3.j(i3)), kp6Var3.n(i3), Boolean.FALSE, 0);
+                    }
+                    break;
+                }
+                break;
+        }
     }
 }

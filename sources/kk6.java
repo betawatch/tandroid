@@ -1,41 +1,33 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class kk6 extends AnimatorListenerAdapter {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class kk6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ lk6 c;
+    public final /* synthetic */ qk6 b;
+    public final /* synthetic */ Integer c;
 
-    public /* synthetic */ kk6(lk6 lk6Var, float f, byte b) {
+    public /* synthetic */ kk6(qk6 qk6Var, Integer num, byte b) {
         this.a = b;
-        this.c = lk6Var;
-        this.b = f;
+        this.b = qk6Var;
+        this.c = num;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        float f = this.b;
-        lk6 lk6Var = this.c;
+        byte b2 = 1;
+        Integer num = this.c;
+        qk6 qk6Var = this.b;
         switch (b) {
             case 0:
-                TextView textView = lk6Var.f;
-                int v0 = j6c.v0(null, j6c.s6, false);
-                int v02 = j6c.v0(null, j6c.h6, false);
-                lk6Var.s = f;
-                textView.setTextColor(lq2.f(f, v0, v02));
+                if (!qk6Var.b.isEmpty()) {
+                    bm.g3(new kk6(qk6Var, num, b2));
+                    break;
+                }
                 break;
             default:
-                TextView textView2 = lk6Var.d;
-                int v03 = j6c.v0(null, j6c.s6, false);
-                int v04 = j6c.v0(null, j6c.h6, false);
-                lk6Var.x = f;
-                textView2.setTextColor(lq2.f(f, v03, v04));
+                qk6Var.getNotificationCenter().k(79, num);
                 break;
         }
     }

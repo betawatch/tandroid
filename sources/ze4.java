@@ -1,60 +1,66 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.TextView;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ze4 implements TextWatcher {
-    public boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ xe4 c;
-    public final /* synthetic */ TextView[] d;
-    public final /* synthetic */ TLRPC.TL_factCheck e;
+public final /* synthetic */ class ze4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ef4 b;
+    public final /* synthetic */ boolean c;
 
-    public ze4(int i, xe4 xe4Var, TextView[] textViewArr, TLRPC.TL_factCheck tL_factCheck) {
-        this.b = i;
-        this.c = xe4Var;
-        this.d = textViewArr;
-        this.e = tL_factCheck;
+    public /* synthetic */ ze4(ef4 ef4Var, boolean z, byte b) {
+        this.a = b;
+        this.b = ef4Var;
+        this.c = z;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        if (this.a) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.c;
+        ef4 ef4Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    ef4Var.i(0, z, false);
+                    break;
+                } catch (Exception unused) {
+                    ef4Var.h(0, false);
+                    return;
+                }
+            case 1:
+                String str = ef4Var.Q0;
+                if (l21.a) {
+                    zf4.b("finished downloading file to " + ef4Var.M0 + " time = " + (System.currentTimeMillis() - ef4Var.e1) + " dc = " + ef4Var.U + " size = " + bm.j0(ef4Var.c0, false, false));
+                }
+                if (z) {
+                    int i = ef4Var.c1;
+                    if (i == 50331648) {
+                        tdb.c(ef4Var.S).g(a.f(), 3, 1);
+                    } else if (i == 33554432) {
+                        tdb.c(ef4Var.S).g(a.f(), 2, 1);
+                    } else if (i == 16777216) {
+                        tdb.c(ef4Var.S).g(a.f(), 4, 1);
+                    } else if (i == 67108864) {
+                        if (str == null || !(str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
+                            tdb.c(ef4Var.S).g(a.f(), 5, 1);
+                        } else {
+                            tdb.c(ef4Var.S).g(a.f(), 7, 1);
+                        }
+                    }
+                }
+                ef4Var.h0.c(ef4Var, ef4Var.M0);
+                break;
+            default:
+                ef4Var.R = 0L;
+                ef4Var.c(null, true, true);
+                ef4Var.z = z;
+                if (ef4Var.k0 != 0 && !ef4Var.e && !ef4Var.j && !ef4Var.s0) {
+                    ef4Var.r();
+                }
+                ef4Var.q(-1);
+                break;
         }
-        int length = editable.length();
-        boolean z = true;
-        int i = this.b;
-        if (length > i) {
-            this.a = true;
-            editable.delete(i, editable.length());
-            xe4 xe4Var = this.c;
-            cm.C3(xe4Var);
-            try {
-                xe4Var.performHapticFeedback(3, 2);
-            } catch (Exception unused) {
-            }
-            this.a = false;
-        }
-        TextView[] textViewArr = this.d;
-        if (textViewArr[0] != null) {
-            if (editable.length() <= 0 && this.e != null) {
-                z = false;
-            }
-            textViewArr[0].setText(on6.M0(z ? 2131751313 : 2131745927, null));
-            textViewArr[0].setTextColor(j6c.v0(null, z ? j6c.B5 : j6c.k7, false));
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

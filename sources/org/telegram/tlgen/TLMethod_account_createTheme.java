@@ -1,0 +1,42 @@
+package org.telegram.tlgen;
+
+import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public class TLMethod_account_createTheme extends TLMethod<TLRPC.TL_theme> {
+    public TLRPC.InputDocument document;
+    private int flags;
+    public ArrayList<TLRPC.TL_inputThemeSettings> settings;
+    public String slug;
+    public String title;
+
+    @Override // org.telegram.tgnet.TLObject
+    public void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1697530880);
+        int flag = TLObject.setFlag(this.flags, 4, this.document != null);
+        this.flags = flag;
+        int flag2 = TLObject.setFlag(flag, 8, this.settings != null);
+        this.flags = flag2;
+        outputSerializedData.writeInt32(flag2);
+        outputSerializedData.writeString(this.slug);
+        outputSerializedData.writeString(this.title);
+        if (TLObject.hasFlag(this.flags, 4)) {
+            this.document.serializeToStream(outputSerializedData);
+        }
+        if (TLObject.hasFlag(this.flags, 8)) {
+            Vector.serialize(outputSerializedData, this.settings);
+        }
+    }
+
+    @Override // org.telegram.tgnet.TLMethod
+    public TLRPC.TL_theme deserializeResponseT(InputSerializedData inputSerializedData, int i, boolean z) {
+        return TLRPC.Theme.TLdeserialize(inputSerializedData, i, z);
+    }
+}

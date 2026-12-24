@@ -1,24 +1,38 @@
 // default package
 
-import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.LaunchActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class hi5 extends UndoView {
-    public final /* synthetic */ rk5 n0;
+public final /* synthetic */ class hi5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ki5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hi5(rk5 rk5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n0 = rk5Var;
+    public /* synthetic */ hi5(ki5 ki5Var, byte b) {
+        this.a = b;
+        this.b = ki5Var;
     }
 
-    @Override // org.telegram.ui.Components.UndoView
-    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
-        if (this.n0.s2 != null) {
-            return;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ki5 ki5Var = this.b;
+        switch (b) {
+            case 0:
+                ki5Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ki5Var.invalidate();
+                break;
+            default:
+                ki5Var.getClass();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ki5Var.c = floatValue;
+                jg5 jg5Var = ki5Var.k0;
+                jg5Var.q3.setAlpha(1.0f - floatValue);
+                bf5 bf5Var = jg5Var.D1;
+                bf5Var.setAlpha((1.0f - jg5Var.P3.c) * (bf5Var.getTag() != null ? 1.0f : 0.0f));
+                jg5Var.u1(jg5Var.o2);
+                ki5Var.j();
+                break;
         }
-        super.k(j, i, obj, obj2, runnable, runnable2);
     }
 }

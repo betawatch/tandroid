@@ -1,71 +1,58 @@
 // default package
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.net.Socket;
-import java.util.ArrayDeque;
-import java.util.TimerTask;
+import android.content.Context;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class r24 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class r24 extends bi9 {
+    public boolean f3;
+    public boolean g3;
+    public final /* synthetic */ n54 h3;
 
-    public /* synthetic */ r24(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r24(n54 n54Var, Context context) {
+        super(context, null);
+        this.h3 = n54Var;
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        BasePendingResult basePendingResult;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                cm.f3(new b24((Object) this, (byte) 3));
-                break;
-            case 1:
-                if (((ur6) obj).R != null) {
-                    cm.f3(new nd6(this, (byte) 13));
-                    break;
-                }
-                break;
-            case 2:
-                cm.f3(new p88(this, (byte) 10));
-                break;
-            case 3:
-                try {
-                    Socket socket = ((bl9) obj).a.a.g;
-                    if (socket != null) {
-                        socket.close();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
-                break;
-            default:
-                t47 t47Var = (t47) obj;
-                ArrayDeque arrayDeque = (ArrayDeque) t47Var.h;
-                if (!arrayDeque.isEmpty() && ((BasePendingResult) t47Var.k) == null && t47Var.a != 0) {
-                    tp9 tp9Var = (tp9) t47Var.c;
-                    int[] e = vf1.e(arrayDeque);
-                    tp9Var.getClass();
-                    mif.e("Must be called from the main thread.");
-                    if (tp9Var.w()) {
-                        uzd uzdVar = new uzd(tp9Var, e);
-                        tp9.x(uzdVar);
-                        basePendingResult = uzdVar;
-                    } else {
-                        basePendingResult = tp9.t();
-                    }
-                    t47Var.k = basePendingResult;
-                    basePendingResult.i(new lvf(t47Var, (byte) 1));
-                    arrayDeque.clear();
-                    break;
-                }
-                break;
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        fz2 e = fz2.e();
+        n54 n54Var = this.h3;
+        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, n54Var.i0, n54Var.g2, this.o2);
+    }
+
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        n54 n54Var = this.h3;
+        if (n54Var.r0 && n54Var.o0.H > 1) {
+            this.f3 = true;
+            n54Var.j0.g1(0, 0);
+            n54Var.p0.setVisibility(0);
+            n54Var.q0.k(0, 0);
+            n54Var.r0 = false;
+            this.f3 = false;
         }
+        super.onLayout(z, i, i2, i3, i4);
+        n54Var.k(true);
+    }
+
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.g3) {
+            return;
+        }
+        this.h3.o0.f();
+        this.g3 = true;
+    }
+
+    @Override // bi9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.f3) {
+            return;
+        }
+        super.requestLayout();
     }
 }

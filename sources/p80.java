@@ -1,8 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class p80 extends ii9 {
-    public boolean d;
-    public int e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class p80 implements m08 {
+    public static final p80 a = new p80();
+    public static final pe4 b = new pe4("logSource", o40.o(o40.n(p79.class, new ty(1))));
+    public static final pe4 c = new pe4("logEventDropped", o40.o(o40.n(p79.class, new ty(2))));
+
+    @Override // k64
+    public final void a(Object obj, Object obj2) {
+        nl6 nl6Var = (nl6) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, nl6Var.a);
+        n08Var.a(c, nl6Var.b);
+    }
 }

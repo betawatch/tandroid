@@ -1,103 +1,92 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.os.SystemClock;
-import org.telegram.ui.ActionBar.e;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class iz1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ChatActivityEnterView b;
+public final class iz1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ boolean a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ ChatActivityEnterView f;
 
-    public /* synthetic */ iz1(ChatActivityEnterView chatActivityEnterView, byte b) {
-        this.a = b;
-        this.b = chatActivityEnterView;
+    public iz1(ChatActivityEnterView chatActivityEnterView, boolean z, float f, float f2, float f3, float f4) {
+        this.f = chatActivityEnterView;
+        this.a = z;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        long j;
-        long j2;
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                iz1 iz1Var = chatActivityEnterView.j4;
-                if ((chatActivityEnterView.M0() && chatActivityEnterView.A()) || e.hasSheets(chatActivityEnterView.H3) || chatActivityEnterView.Q2 || chatActivityEnterView.I0 == null || !chatActivityEnterView.c4 || chatActivityEnterView.r3 || cm.D || cm.E) {
-                    return;
-                }
-                c12 c12Var = chatActivityEnterView.R3;
-                if (c12Var != null) {
-                    c12Var.J0();
-                }
-                chatActivityEnterView.I0.requestFocus();
-                cm.H3(chatActivityEnterView.I0);
-                cm.r(iz1Var);
-                cm.g3(iz1Var, 100L);
-                return;
-            case 1:
-                et3 et3Var = chatActivityEnterView.B6;
-                if (et3Var == null || !et3Var.d) {
-                    j = 0;
-                } else {
-                    long j3 = et3Var.e;
-                    if (j3 == 0) {
-                        j2 = 0;
-                    } else {
-                        j2 = j3 + et3Var.a + (et3Var.C ? 180L : 0L);
-                    }
-                    j = j2 - SystemClock.uptimeMillis();
-                }
-                if (j > 0) {
-                    cm.g3(this, j + 16);
-                    return;
-                }
-                chatActivityEnterView.F6 = null;
-                chatActivityEnterView.D6 = false;
-                chatActivityEnterView.E6 = true;
-                chatActivityEnterView.G6 = SystemClock.uptimeMillis();
-                et3 et3Var2 = chatActivityEnterView.B6;
-                if (et3Var2 != null) {
-                    et3Var2.c();
-                }
-                try {
-                    chatActivityEnterView.G1();
-                    return;
-                } finally {
-                    chatActivityEnterView.E6 = false;
-                    cm.g3(new iy1(chatActivityEnterView, (byte) 27), 450L);
-                }
-            case 2:
-                gz1 gz1Var = chatActivityEnterView.N0;
-                if (chatActivityEnterView.Q2 || chatActivityEnterView.x3 || chatActivityEnterView.I0 == null || gz1Var == null) {
-                    return;
-                }
-                ns3 ns3Var = chatActivityEnterView.m1;
-                if (ns3Var == null || !ns3Var.s()) {
-                    if (chatActivityEnterView.I0.length() == 0) {
-                        return;
-                    }
-                    if (gz1Var.getVisibility() == 0 && gz1Var.getAlpha() >= 0.99f && chatActivityEnterView.s2.getVisibility() == 0 && chatActivityEnterView.j3 == null) {
-                        chatActivityEnterView.m1(gz1Var);
-                        return;
-                    }
-                }
-                int i = chatActivityEnterView.Y6 + 1;
-                chatActivityEnterView.Y6 = i;
-                if (i < 40) {
-                    cm.g3(this, 50L);
-                    return;
-                }
-                return;
-            default:
-                AnimatorSet animatorSet = chatActivityEnterView.Z0;
-                if (animatorSet == null || animatorSet.isRunning()) {
-                    return;
-                }
-                chatActivityEnterView.Z0.start();
-                return;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        float f;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        boolean z = this.a;
+        if (z) {
+            int i = ChatActivityEnterView.V7;
+            chatActivityEnterView.i0();
         }
+        bja bjaVar = chatActivityEnterView.q0;
+        if (bjaVar != null) {
+            bjaVar.setVisibility(z ? 0 : 8);
+            chatActivityEnterView.q0.setAlpha(this.d);
+            chatActivityEnterView.q0.setTranslationX(this.e);
+            f = chatActivityEnterView.q0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.R0.setTranslationX(f);
+        chatActivityEnterView.H = f;
+        chatActivityEnterView.A2();
+        chatActivityEnterView.requestLayout();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        if (this.a) {
+            return;
+        }
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        bja bjaVar = chatActivityEnterView.q0;
+        if (bjaVar != null) {
+            bjaVar.setVisibility(8);
+        }
+        chatActivityEnterView.R0.setTranslationX(0.0f);
+        chatActivityEnterView.H = 0.0f;
+        chatActivityEnterView.A2();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        float f;
+        boolean z = this.a;
+        ChatActivityEnterView chatActivityEnterView = this.f;
+        if (z) {
+            int i = ChatActivityEnterView.V7;
+            chatActivityEnterView.i0();
+            chatActivityEnterView.q0.setVisibility(0);
+        }
+        bja bjaVar = chatActivityEnterView.q0;
+        if (bjaVar != null) {
+            bjaVar.setAlpha(this.b);
+            chatActivityEnterView.q0.setTranslationX(this.c);
+            f = chatActivityEnterView.q0.getTranslationX();
+        } else {
+            f = 0.0f;
+        }
+        chatActivityEnterView.R0.setTranslationX(f);
+        chatActivityEnterView.H = f;
+        chatActivityEnterView.A2();
+        lq0 lq0Var = chatActivityEnterView.m0;
+        if (lq0Var == null || lq0Var.getTag() != null) {
+            return;
+        }
+        chatActivityEnterView.C0.clear();
     }
 }

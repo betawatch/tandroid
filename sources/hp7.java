@@ -1,152 +1,164 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.CharacterStyle;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.nio.ByteBuffer;
+import java.util.Date;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class hp7 extends FrameLayout {
-    public final f6c a;
-    public final ce0 b;
-    public final TextView[] c;
-    public final TextView[] d;
-    public float e;
-    public ValueAnimator f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class hp7 extends h2 {
+    public static final /* synthetic */ gm3 J;
+    public static final /* synthetic */ gm3 K;
+    public static final /* synthetic */ gm3 L;
+    public static final /* synthetic */ gm3 M;
+    public static final /* synthetic */ gm3 N;
+    public static final /* synthetic */ gm3 O;
+    public static final /* synthetic */ gm3 P;
+    public static final /* synthetic */ gm3 Q;
+    public static final /* synthetic */ gm3 R;
+    public static final /* synthetic */ gm3 S;
+    public static final /* synthetic */ gm3 T;
+    public static final /* synthetic */ gm3 U;
+    public static final /* synthetic */ gm3 V;
+    public static final /* synthetic */ gm3 W;
+    public int E;
+    public int F;
+    public int G;
+    public int H;
+    public int I;
+    public Date e;
+    public Date f;
+    public long h;
+    public long n;
+    public double r;
+    public float s;
+    public mt6 w;
+    public long x;
+    public int y;
 
-    public hp7(Context context, f6c f6cVar) {
-        super(context);
-        this.c = new TextView[2];
-        this.d = new TextView[2];
-        this.a = f6cVar;
-        setWillNotDraw(false);
-        ce0 ce0Var = new ce0(this, false);
-        this.b = ce0Var;
-        ce0Var.l = true;
-        ce0Var.p = cm.M(75.0f);
-        ce0Var.o = cm.M(48.0f);
-        ce0Var.x = true;
-        ce0Var.s = cm.M(22.0f);
-        int i = 0;
-        while (i < 2) {
-            this.c[i] = new TextView(context);
-            m7c.X(this.c[i], j6c.A6, f6cVar);
-            this.c[i].setTypeface(cm.o());
-            this.c[i].setTextSize(1, 14.0f);
-            int i2 = 8;
-            this.c[i].setVisibility(i == 0 ? 0 : 8);
-            addView(this.c[i], zdf.d(-1, -2.0f, 48, 76.0f, 7.0f, 40.0f, 0.0f));
-            this.d[i] = new TextView(context);
-            m7c.X(this.d[i], j6c.t6, f6cVar);
-            this.d[i].setTextSize(1, 12.0f);
-            TextView textView = this.d[i];
-            if (i == 0) {
-                i2 = 0;
-            }
-            textView.setVisibility(i2);
-            addView(this.d[i], zdf.d(-1, -2.0f, 48, 76.0f, 26.33f, 40.0f, 0.0f));
-            i++;
-        }
-        ImageView l = nk4.l(context, R.drawable.msg_arrowright);
-        m7c.s(l, j6c.J5, f6cVar, PorterDuff.Mode.SRC_IN);
-        addView(l, zdf.d(24, 24.0f, 21, 0.0f, 0.0f, 8.66f, 0.0f));
+    static {
+        pb4 pb4Var = new pb4(hp7.class, "MovieHeaderBox.java");
+        J = pb4Var.e(pb4Var.d("getCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
+        K = pb4Var.e(pb4Var.d("getModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.util.Date"));
+        S = pb4Var.e(pb4Var.d("setModificationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "modificationTime", "void"));
+        T = pb4Var.e(pb4Var.d("setTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "timescale", "void"));
+        U = pb4Var.e(pb4Var.d("setDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "duration", "void"));
+        pb4Var.e(pb4Var.d("setRate", "com.coremedia.iso.boxes.MovieHeaderBox", "double", "rate", "void"));
+        pb4Var.e(pb4Var.d("setVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "float", "volume", "void"));
+        V = pb4Var.e(pb4Var.d("setMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "com.googlecode.mp4parser.util.Matrix", "matrix", "void"));
+        W = pb4Var.e(pb4Var.d("setNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "long", "nextTrackId", "void"));
+        pb4Var.e(pb4Var.d("getPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        pb4Var.e(pb4Var.d("setPreviewTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewTime", "void"));
+        pb4Var.e(pb4Var.d("getPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        L = pb4Var.e(pb4Var.d("getTimescale", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
+        pb4Var.e(pb4Var.d("setPreviewDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "previewDuration", "void"));
+        pb4Var.e(pb4Var.d("getPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        pb4Var.e(pb4Var.d("setPosterTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "posterTime", "void"));
+        pb4Var.e(pb4Var.d("getSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        pb4Var.e(pb4Var.d("setSelectionTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionTime", "void"));
+        pb4Var.e(pb4Var.d("getSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        pb4Var.e(pb4Var.d("setSelectionDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "selectionDuration", "void"));
+        pb4Var.e(pb4Var.d("getCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "int"));
+        pb4Var.e(pb4Var.d("setCurrentTime", "com.coremedia.iso.boxes.MovieHeaderBox", "int", "currentTime", "void"));
+        M = pb4Var.e(pb4Var.d("getDuration", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
+        N = pb4Var.e(pb4Var.d("getRate", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "double"));
+        O = pb4Var.e(pb4Var.d("getVolume", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "float"));
+        pb4Var.e(pb4Var.d("getMatrix", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "com.googlecode.mp4parser.util.Matrix"));
+        P = pb4Var.e(pb4Var.d("getNextTrackId", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "long"));
+        Q = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.MovieHeaderBox", "", "", "java.lang.String"));
+        R = pb4Var.e(pb4Var.d("setCreationTime", "com.coremedia.iso.boxes.MovieHeaderBox", "java.util.Date", "creationTime", "void"));
     }
 
-    public final boolean a(jnb jnbVar) {
-        String str;
-        ce0 ce0Var;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = jnbVar.i;
-            str = jnbVar.D;
-            int size = arrayList.size();
-            ce0Var = this.b;
-            if (i >= size || i2 >= 3) {
-                break;
-            }
-            ug7 ug7Var = (ug7) jnbVar.i.get(i);
-            long j = ug7Var.l.dialogId;
-            TextUtils.isEmpty(str);
-            ce0Var.j(i2, jnbVar.c, ug7Var.l);
-            i2++;
-            i++;
-        }
-        ce0Var.i(i2);
-        ce0Var.a(false, true);
-        boolean isEmpty = TextUtils.isEmpty(str);
-        TextView[] textViewArr = this.c;
-        if (isEmpty) {
-            textViewArr[0].setText(on6.H(' ', "HashtagStoriesFound", jnbVar.J));
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        if (e() == 1) {
+            this.e = cwe.b(p4f.h(byteBuffer));
+            this.f = cwe.b(p4f.h(byteBuffer));
+            this.h = p4f.g(byteBuffer);
+            this.n = p4f.h(byteBuffer);
         } else {
-            textViewArr[0].setText(c(on6.K("HashtagStoriesFoundChannel", jnbVar.J, ' ', y40.i("@", str))));
+            this.e = cwe.b(p4f.g(byteBuffer));
+            this.f = cwe.b(p4f.g(byteBuffer));
+            this.h = p4f.g(byteBuffer);
+            this.n = p4f.g(byteBuffer);
         }
-        this.d[0].setText(on6.a0(null, null, 2131749033, jnbVar.C));
-        return i2 > 0;
+        this.r = p4f.d(byteBuffer);
+        this.s = p4f.e(byteBuffer);
+        p4f.f(byteBuffer);
+        p4f.g(byteBuffer);
+        p4f.g(byteBuffer);
+        this.w = mt6.a(byteBuffer);
+        this.y = byteBuffer.getInt();
+        this.E = byteBuffer.getInt();
+        this.F = byteBuffer.getInt();
+        this.G = byteBuffer.getInt();
+        this.H = byteBuffer.getInt();
+        this.I = byteBuffer.getInt();
+        this.x = p4f.g(byteBuffer);
     }
 
-    public final void b(int i, String str, String str2) {
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TextView[] textViewArr = this.c;
-        if (isEmpty) {
-            textViewArr[1].setText(on6.H(' ', "HashtagMessagesFound", i));
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        int e = e();
+        Date date = this.e;
+        if (e == 1) {
+            byteBuffer.putLong(cwe.a(date));
+            byteBuffer.putLong(cwe.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putLong(this.n);
         } else {
-            textViewArr[1].setText(c(on6.K("HashtagMessagesFoundChannel", i, ' ', y40.i("@", str2))));
+            byteBuffer.putInt((int) cwe.a(date));
+            byteBuffer.putInt((int) cwe.a(this.f));
+            byteBuffer.putInt((int) this.h);
+            byteBuffer.putInt((int) this.n);
         }
-        this.d[1].setText(on6.a0(null, null, 2131749042, str));
+        r4f.b(byteBuffer, this.r);
+        r4f.c(byteBuffer, this.s);
+        r4f.d(0, byteBuffer);
+        byteBuffer.putInt(0);
+        byteBuffer.putInt(0);
+        this.w.b(byteBuffer);
+        byteBuffer.putInt(this.y);
+        byteBuffer.putInt(this.E);
+        byteBuffer.putInt(this.F);
+        byteBuffer.putInt(this.G);
+        byteBuffer.putInt(this.H);
+        byteBuffer.putInt(this.I);
+        byteBuffer.putInt((int) this.x);
     }
 
-    public final SpannableStringBuilder c(String str) {
-        int i = j6c.xi;
-        f6c f6cVar = this.a;
-        SpannableStringBuilder P2 = cm.P2(str, i, f6cVar, null, false);
-        try {
-            CharacterStyle[] characterStyleArr = (CharacterStyle[]) P2.getSpans(0, P2.length(), CharacterStyle.class);
-            for (int i2 = 0; i2 < characterStyleArr.length; i2++) {
-                int spanStart = P2.getSpanStart(characterStyleArr[i2]);
-                int spanEnd = P2.getSpanEnd(characterStyleArr[i2]);
-                P2.removeSpan(characterStyleArr[i2]);
-                P2.setSpan(new bw4(j6c.xi, f6cVar), spanStart, spanEnd, 0);
-            }
-            return P2;
-        } catch (Exception e) {
-            pj4.g(e, true);
-            return P2;
-        }
+    @Override // z1
+    public final long getContentSize() {
+        return (e() == 1 ? 32L : 20L) + 80;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.e > 0.0f) {
-            canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.e) * 255.0f), 31);
-        } else {
-            canvas.save();
-        }
-        canvas.translate(cm.X1(this.e, 0, -cm.M(62.0f)), 0.0f);
-        this.b.g(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        Paint T0 = j6c.T0(this.a);
-        if (T0 == null) {
-            T0 = j6c.h0;
-        }
-        canvas.drawRect(0.0f, getHeight() - 1, getWidth(), getHeight(), T0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(48.0f), TLObject.FLAG_30));
+    public final String toString() {
+        yja b = pb4.b(Q, this, this);
+        ym9.a().getClass();
+        ym9.b(b);
+        StringBuilder sb = new StringBuilder("MovieHeaderBox[creationTime=");
+        xr1.s(pb4.b(J, this, this));
+        sb.append(this.e);
+        sb.append(";modificationTime=");
+        xr1.s(pb4.b(K, this, this));
+        sb.append(this.f);
+        sb.append(";timescale=");
+        xr1.s(pb4.b(L, this, this));
+        sb.append(this.h);
+        sb.append(";duration=");
+        xr1.s(pb4.b(M, this, this));
+        sb.append(this.n);
+        sb.append(";rate=");
+        xr1.s(pb4.b(N, this, this));
+        sb.append(this.r);
+        sb.append(";volume=");
+        xr1.s(pb4.b(O, this, this));
+        sb.append(this.s);
+        sb.append(";matrix=");
+        sb.append(this.w);
+        sb.append(";nextTrackId=");
+        xr1.s(pb4.b(P, this, this));
+        return j47.p(sb, this.x, "]");
     }
 }

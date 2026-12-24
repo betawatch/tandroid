@@ -1,109 +1,163 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
-import j$.util.Objects;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class dp2 extends yqc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class dp2 extends ry0 {
+    public static final /* synthetic */ int p1 = 0;
+    public final cj2 h1;
+    public final ImageView i1;
+    public final uo2 j1;
+    private Path k1;
+    public int l1;
+    public dw2 m1;
+    public oy n1;
+    public boolean o1;
 
-    static {
-        yqc.h(new dp2());
+    public dp2(Context context, k0c k0cVar) {
+        super(1, k0cVar, context, true);
+        this.k1 = new Path();
+        G(-14342875);
+        Drawable mutate = context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
+        this.q0 = mutate;
+        mutate.setColorFilter(new PorterDuffColorFilter(-14342875, PorterDuff.Mode.MULTIPLY));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(0, bm.M(16.0f), 0, 0);
+        ImageView imageView = new ImageView(context);
+        this.i1 = imageView;
+        imageView.setImageResource(R.drawable.picker);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        imageView.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        imageView.setBackground(p0c.d0(1090519039, 1, -1));
+        imageView.setOnClickListener(new cd1((Object) this, (Object) context, (byte) 22));
+        ImageView imageView2 = new ImageView(context);
+        imageView2.setImageResource(R.drawable.ic_ab_done);
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        imageView2.setBackground(p0c.d0(1090519039, 1, -1));
+        imageView2.setOnClickListener(new u81(this, (byte) 17));
+        uo2 uo2Var = new uo2(this, context);
+        this.j1 = uo2Var;
+        uo2Var.c = 1.0f;
+        uo2Var.a();
+        uo2Var.invalidate();
+        cj2 cj2Var = new cj2(context, (byte) 2);
+        cj2Var.setOrientation(1);
+        zo2 zo2Var = new zo2(this, context);
+        cj2Var.b = zo2Var;
+        zo2Var.a(this.l1);
+        cj2Var.c = new yo2(this, context);
+        cj2Var.d = new cp2(this, context);
+        vo2 vo2Var = new vo2(context, this.H0);
+        vo2Var.setAdapter(new wo2(cj2Var, (byte) 0));
+        cj2Var.addView(vo2Var, n6f.l(1.0f, -1, 0));
+        cj2Var.addView(uo2Var, n6f.k(12.0f, 0.0f, 12.0f, 0.0f, -1, 48));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(0);
+        linearLayout2.setGravity(16);
+        linearLayout2.addView(imageView, n6f.o(28, 28));
+        linearLayout2.addView(vo2Var.n(8, false), n6f.q(-1, 40, 1.0f, 16, 12, 0, 12, 0));
+        linearLayout2.addView(imageView2, n6f.o(28, 28));
+        cj2Var.addView(linearLayout2, n6f.k(14.0f, 0.0f, 14.0f, 0.0f, -1, 48));
+        this.h1 = cj2Var;
+        linearLayout.addView(cj2Var, n6f.o(-1, 0));
+        to2 to2Var = new to2(this, context, linearLayout);
+        to2Var.addView(linearLayout);
+        this.N = to2Var;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        ep2 ep2Var = (ep2) view;
-        boolean z2 = false;
-        ep2Var.setGrid(zqcVar.v == 1);
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) zqcVar.H;
-        TextView textView = ep2Var.d;
-        TextView textView2 = ep2Var.c;
-        xf0 xf0Var = ep2Var.b;
-        qy5 qy5Var = null;
-        if (TextUtils.isEmpty(nftitem.name)) {
-            textView2.setText(on6.M0(2131742692, null));
-        } else {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(nftitem.name);
-            int indexOf = nftitem.name.indexOf(35);
-            if (indexOf >= 0) {
-                spannableStringBuilder.setSpan(new cp2(), indexOf, spannableStringBuilder.length(), 33);
+    public final void A0(int i, int i2) {
+        View findFocus;
+        if (!this.o1) {
+            if (i2 != 2) {
+                return;
+            } else {
+                this.o1 = true;
             }
-            textView2.setText(spannableStringBuilder);
         }
-        String b2 = ep2.b(nftitem, "Model");
-        String b3 = ep2.b(nftitem, "Backdrop");
-        if (TextUtils.isEmpty(b2) || TextUtils.isEmpty(b3)) {
-            textView.setText(nftitem.description);
-        } else {
-            textView.setText(on6.V(null, null, 2131742690, b2, b3));
+        cj2 cj2Var = this.h1;
+        if (i2 != 5 && (findFocus = cj2Var.findFocus()) != null) {
+            findFocus.clearFocus();
+            bm.x1(findFocus);
         }
-        qy5 c = ep2.c(nftitem, !ep2Var.f);
-        int u0 = j6c.u0(j6c.s6, ep2Var.a);
-        Drawable mutate = ep2Var.getContext().getResources().getDrawable(R.drawable.wallet_nft_placeholder).mutate();
-        mutate.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
-        ShapeDrawable Y = j6c.Y(cm.M(ep2Var.f ? 11.0f : 8.0f), j6c.p1(0.1f, u0));
-        pq2 pq2Var = new pq2(Y, mutate);
-        ep2Var.h = mutate;
-        ep2Var.n = Y;
-        ep2Var.r = u0;
-        if (c == null) {
-            xf0Var.setImageDrawable(pq2Var);
-        } else if (ep2Var.f) {
-            if (nftitem.image_small != null && nftitem.image != null) {
-                qy5Var = ep2.c(nftitem, true);
+        if (i2 != 3) {
+            ((zo2) cj2Var.b).a(i);
+        }
+        if (i2 != 0) {
+            yo2 yo2Var = (yo2) cj2Var.c;
+            boolean z = i2 != 1;
+            yo2Var.n.l1 = i;
+            float[] fArr = yo2Var.h;
+            Color.colorToHSV(i, fArr);
+            if (z) {
+                float f = (fArr[1] * 0.5f) + 1.0f;
+                float f2 = fArr[2];
+                yo2Var.d = f - (f2 <= 0.5f ? 1.0f - (((1.0f - f2) * 0.22000003f) + 0.78f) : j47.z(1.0f, f2, 0.22f, 1.0f));
+                yo2Var.e = fArr[0] / 360.0f;
             }
-            xf0Var.a.Y(c, "160_160", qy5Var, "100_100", pq2Var, 0L, null, nftitem, 0);
-            xf0Var.f();
-        } else {
-            xf0Var.m(c, "46_46", pq2Var, nftitem);
+            yo2Var.invalidate();
         }
-        if (z && !ep2Var.f) {
-            z2 = true;
+        if (i2 != 1) {
+            uo2 uo2Var = this.j1;
+            uo2Var.c = Color.alpha(i) / 255.0f;
+            uo2Var.a();
+            uo2Var.invalidate();
         }
-        ep2Var.e = z2;
-        ep2Var.updateColors();
-        ep2Var.invalidate();
+        cp2 cp2Var = (cp2) cj2Var.d;
+        cp2Var.e = true;
+        cp2Var.a.b();
+        cp2Var.b.b();
+        cp2Var.c.b();
+        EditTextBoldCursor editTextBoldCursor = cp2Var.d;
+        if (!editTextBoldCursor.isFocused()) {
+            int selectionStart = editTextBoldCursor.getSelectionStart();
+            int selectionEnd = editTextBoldCursor.getSelectionEnd();
+            StringBuilder sb = new StringBuilder(Integer.toHexString(cp2Var.f.l1));
+            while (sb.length() < 8) {
+                sb.insert(0, "0");
+            }
+            editTextBoldCursor.setText(sb.toString().toUpperCase().substring(2));
+            editTextBoldCursor.setSelection(selectionStart, selectionEnd);
+        }
+        cp2Var.e = false;
     }
 
-    @Override // yqc
-    public final boolean c(zqc zqcVar, zqc zqcVar2) {
-        if (!e(zqcVar, zqcVar2)) {
-            return false;
+    @Override // ry0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        dw2 dw2Var = this.m1;
+        if (dw2Var != null) {
+            dw2Var.accept(Integer.valueOf(this.l1));
         }
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) zqcVar.H;
-        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) zqcVar2.H;
-        if (nftitem != nftitem2) {
-            return nftitem != null && nftitem2 != null && Objects.equals(nftitem.name, nftitem2.name) && Objects.equals(nftitem.image, nftitem2.image) && Objects.equals(nftitem.image_small, nftitem2.image_small) && Objects.equals(nftitem.description, nftitem2.description) && Objects.equals(nftitem.attributes, nftitem2.attributes) && Objects.equals(nftitem.extra, nftitem2.extra);
+    }
+
+    @Override // ry0, android.app.Dialog
+    public final void show() {
+        oy oyVar = this.n1;
+        boolean z = false;
+        switch (oyVar.a) {
+            case 6:
+                if (((Bitmap) oyVar.c) != null) {
+                    z = true;
+                    break;
+                }
+                break;
         }
-        return true;
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new ep2(context, f6cVar);
-    }
-
-    @Override // yqc
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        TL_wallet.nftItem nftitem = (TL_wallet.nftItem) zqcVar.H;
-        TL_wallet.nftItem nftitem2 = (TL_wallet.nftItem) zqcVar2.H;
-        return (nftitem == null || nftitem2 == null) ? nftitem == nftitem2 : TextUtils.equals(nftitem.address, nftitem2.address);
-    }
-
-    @Override // yqc
-    public final boolean f() {
-        return true;
+        if (!z) {
+            this.i1.setVisibility(8);
+        }
+        super.show();
     }
 }

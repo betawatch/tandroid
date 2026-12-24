@@ -1,35 +1,40 @@
 // default package
 
-import android.content.Context;
+import android.text.Layout;
 import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class ov9 extends yqc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ov9 implements jq7 {
+    public final pv9 a;
+    public final hvb b;
 
-    static {
-        yqc.h(new ov9());
+    public ov9(pv9 pv9Var, hvb hvbVar) {
+        this.a = pv9Var;
+        this.b = hvbVar;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        pv9 pv9Var = (pv9) view;
-        mm0 mm0Var = (mm0) zqcVar.H;
-        ix9 ix9Var = (ix9) zqcVar.I;
-        pv9Var.a = mm0Var;
-        pv9Var.w = ix9Var;
-        pv9Var.x = on6.a0;
-        pv9Var.c(mm0Var);
+    @Override // jq7
+    public final Layout a() {
+        gvb gvbVar = this.b.b;
+        if (gvbVar == null) {
+            return null;
+        }
+        return gvbVar.a();
     }
 
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new pv9(context, f6cVar);
+    @Override // jq7
+    public final boolean e() {
+        return this.a.N;
     }
 
-    @Override // yqc
-    public final boolean f() {
-        return false;
+    @Override // jq7
+    public final View f() {
+        return null;
+    }
+
+    @Override // jq7
+    public final String g() {
+        return this.a.M;
     }
 }

@@ -1,89 +1,46 @@
 // default package
 
-import android.net.Uri;
-import android.os.Build;
-import android.os.SystemClock;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class u5f {
-    public static p47 a(ib3 ib3Var, String str, byte[] bArr, Map map) {
-        Throwable th;
-        Map map2;
-        List list;
-        byte[] b;
-        ob3 ob3Var;
-        sjb sjbVar = new sjb(ib3Var);
-        Map map3 = Collections.EMPTY_MAP;
-        Uri parse = Uri.parse(str);
-        nif.l(parse, "The uri must be set.");
-        ob3 ob3Var2 = new ob3(parse, 2, bArr, map, 0L, -1L, null, 1);
-        int i = 0;
-        ob3 ob3Var3 = ob3Var2;
-        while (true) {
-            try {
-                mb3 mb3Var = new mb3(sjbVar, ob3Var3);
-                try {
-                    b = m71.b(mb3Var);
-                    ob3Var = ob3Var2;
-                } catch (rt5 e) {
-                    e = e;
-                }
-                try {
-                    hm6 hm6Var = new hm6(-1L, ob3Var, SystemClock.elapsedRealtime());
-                    hm6Var.d = sjbVar.c;
-                    hm6Var.e = sjbVar.d;
-                    hm6Var.g = b.length;
-                    im6 im6Var = new im6(hm6Var);
-                    lu4 lu4Var = new lu4((Object) b, (byte) 10);
-                    lu4Var.c = im6Var;
-                    p47 p47Var = new p47(lu4Var);
-                    ovc.h(mb3Var);
-                    return p47Var;
-                } catch (rt5 e2) {
-                    e = e2;
-                    ob3Var2 = ob3Var;
-                    try {
-                        int i2 = e.c;
-                        String str2 = null;
-                        if ((i2 == 307 || i2 == 308) && i < 5 && (map2 = e.d) != null && (list = (List) map2.get("Location")) != null && !list.isEmpty()) {
-                            str2 = (String) list.get(0);
-                        }
-                        if (str2 == null) {
-                            throw e;
-                        }
-                        i++;
-                        nb3 a = ob3Var3.a();
-                        a.a = Uri.parse(str2);
-                        ob3Var3 = a.a();
-                        ovc.h(mb3Var);
-                    } catch (Throwable th2) {
-                        th = th2;
-                        Throwable th3 = th;
-                        ovc.h(mb3Var);
-                        throw th3;
-                    }
-                } catch (Throwable th4) {
-                    th = th4;
-                    Throwable th32 = th;
-                    ovc.h(mb3Var);
-                    throw th32;
-                }
-                ovc.h(mb3Var);
-            } catch (Exception e3) {
-                throw new q47(ob3Var2, sjbVar.c, sjbVar.a.getResponseHeaders(), sjbVar.b, e3);
-            }
+public final class u5f extends hid {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ u5f(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
+    }
+
+    @Override // hid
+    public final void P(Status status, mw5 mw5Var) {
+        switch (this.b) {
+            case 0:
+                break;
+            default:
+                status.getClass();
+                nef.a(status, mw5Var, this.c);
+                break;
         }
     }
 
-    public static boolean b(Throwable th) {
-        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/NotProvisionedException;.<init>(");
+    @Override // hid
+    public final void f(Status status, j84 j84Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                nef.a(status, j84Var, this.c);
+                break;
+        }
     }
 
-    public static boolean c(Throwable th) {
-        return Build.VERSION.SDK_INT == 34 && (th instanceof NoSuchMethodError) && th.getMessage() != null && th.getMessage().contains("Landroid/media/ResourceBusyException;.<init>(");
+    private final void T(Status status, j84 j84Var) {
+    }
+
+    private final void U(Status status, mw5 mw5Var) {
     }
 }

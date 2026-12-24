@@ -1,18 +1,23 @@
 // default package
 
-import java.util.Calendar;
-import java.util.Locale;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class z3f {
+    public final Long a;
+    public final q3f b;
+    public final p2f c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class z3f {
-    public static int a(int i) {
-        if (i >= 100 || i < 0) {
-            return i;
-        }
-        if (c5g.I == null) {
-            c5g.I = new c5g((byte) 15);
-        }
-        return Integer.parseInt(String.format(Locale.US, "%s%02d", xv2.n(2, 0, String.valueOf(Calendar.getInstance().get(1))), Integer.valueOf(i)));
+    public /* synthetic */ z3f(eh4 eh4Var) {
+        this.a = (Long) eh4Var.a;
+        this.b = (q3f) eh4Var.b;
+        this.c = (p2f) eh4Var.c;
+        this.d = (Integer) eh4Var.d;
+        this.e = (Integer) eh4Var.e;
+        this.f = (Integer) eh4Var.f;
+        this.g = (Integer) eh4Var.h;
     }
 }

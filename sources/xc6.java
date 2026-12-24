@@ -1,38 +1,71 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.LaunchActivity;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xc6 implements RequestDelegate {
+public final class xc6 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ bd6 b;
 
-    public /* synthetic */ xc6(LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ xc6(bd6 bd6Var, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = bd6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        LaunchActivity launchActivity = this.b;
+        bd6 bd6Var = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.G1;
-                if (tLObject != null) {
-                    cm.f3(new xb6(launchActivity, (TL_account.Password) tLObject, (byte) 2));
-                    break;
+                if (!bd6Var.O) {
+                    if (editable.toString().equals("0")) {
+                        bd6Var.G.setText("");
+                        break;
+                    } else {
+                        try {
+                            int parseInt = Integer.parseInt(editable.toString());
+                            if (parseInt <= 100000) {
+                                bd6Var.b0(parseInt);
+                                break;
+                            } else {
+                                bd6Var.c0();
+                                break;
+                            }
+                        } catch (NumberFormatException unused) {
+                            bd6Var.c0();
+                            return;
+                        }
+                    }
                 }
                 break;
             default:
-                String str2 = LaunchActivity.G1;
-                cm.f3(new xb6(launchActivity, tLObject, (byte) 0));
+                sy3.l(editable, bd6Var.L.getPaint().getFontMetricsInt(), false);
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

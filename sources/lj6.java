@@ -1,12 +1,66 @@
 // default package
 
-import android.view.View;
-import android.widget.PopupWindow;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lj6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ck6 b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class lj6 {
-    public static int a(PopupWindow popupWindow, View view, int i, boolean z) {
-        return popupWindow.getMaxAvailableHeight(view, i, z);
+    public /* synthetic */ lj6(ck6 ck6Var, byte b) {
+        this.a = b;
+        this.b = ck6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        ck6 ck6Var = this.b;
+        switch (b) {
+            case 0:
+                ck6Var.v0();
+                break;
+            case 1:
+                pq5 pq5Var = ck6Var.G;
+                if (pq5Var != null) {
+                    ck6Var.F.h(pq5Var);
+                    ck6Var.G = null;
+                    break;
+                }
+                break;
+            case 2:
+                ck6Var.y0();
+                break;
+            case 3:
+                ck6Var.getLocationController().o(0, ck6Var.m0, true);
+                ck6Var.y = false;
+                break;
+            case 4:
+                d75 d75Var = ck6Var.F;
+                if (d75Var != null) {
+                    d75Var.n(bm.M(70.0f), 0, bm.M(70.0f), ck6Var.p0());
+                }
+                if (!ck6Var.O.getRadiusSet()) {
+                    double d = ck6Var.M;
+                    fn4 fn4Var = ck6Var.L;
+                    if (d > 0.0d) {
+                        fn4Var.E(d);
+                    } else if (fn4Var != null) {
+                        fn4Var.C();
+                        ck6Var.L = null;
+                    }
+                }
+                ck6Var.O = null;
+                break;
+            case 5:
+                ck6Var.E0();
+                break;
+            case 6:
+                ck6Var.E0();
+                break;
+            default:
+                bm.g3(new lj6(ck6Var, b2));
+                break;
+        }
     }
 }

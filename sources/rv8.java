@@ -1,201 +1,34 @@
 // default package
 
-import android.os.Looper;
-import android.view.SurfaceHolder;
-import java.util.List;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface rv8 {
-    int A();
-
-    void A0(int i, g57 g57Var);
-
-    b1d B();
-
-    Looper B0();
-
-    void C();
-
-    void C0();
-
-    float D();
-
-    void D0(g57 g57Var);
-
-    void E();
-
-    void E0();
-
-    e10 F();
-
-    boolean F0();
-
-    void G(int i, boolean z);
-
-    wkc G0();
-
-    gk3 H();
-
-    long H0();
-
-    void I();
-
-    void I0(int i);
-
-    void J(int i, int i2);
-
-    void J0();
-
-    void K(int i);
-
-    void K0();
-
-    int L();
-
-    void L0();
-
-    void M(wkc wkcVar);
-
-    o57 M0();
-
-    boolean N();
-
-    void N0(List list);
-
-    void O(int i);
-
-    long O0();
-
-    void P(int i, int i2);
-
-    boolean P0();
-
-    void Q(SurfaceHolder surfaceHolder);
-
-    void R(float f);
-
-    void S();
-
-    void T(List list, int i, long j);
-
-    dc4 U();
-
-    void V(boolean z);
-
-    void W(int i);
-
-    long X();
-
-    long Y();
-
-    void Z(int i, List list);
-
-    void a();
-
-    void a0();
-
-    void b(bv8 bv8Var);
-
-    long b0();
-
-    void c(long j);
-
-    boolean c0();
-
-    void d();
-
-    void d0();
-
-    void e(float f);
-
-    void e0(int i);
-
-    boolean f();
-
-    ykc f0();
-
-    boolean g();
-
-    o57 g0();
-
-    long getDuration();
-
-    int h();
-
-    l83 h0();
-
-    void i();
-
-    void i0(e10 e10Var, boolean z);
-
-    bv8 j();
-
-    void j0(o57 o57Var);
-
-    long k();
-
-    int k0();
-
-    int l();
-
-    int l0();
-
-    boolean m();
-
-    boolean m0(int i);
-
-    long n();
-
-    void n0(int i);
-
-    long o();
-
-    void o0(boolean z);
-
-    void p(int i, long j);
-
-    void p0(pv8 pv8Var);
-
-    nv8 q();
-
-    void q0(g57 g57Var);
-
-    void r(g57 g57Var, long j);
-
-    void r0(List list, int i, int i2);
-
-    boolean s();
-
-    void s0(int i, int i2);
-
-    void stop();
-
-    void t();
-
-    void t0(int i, int i2, int i3);
-
-    g57 u();
-
-    boolean u0();
-
-    void v(boolean z);
-
-    int v0();
-
-    int w();
-
-    void w0(List list);
-
-    long x();
-
-    int x0();
-
-    void y(pv8 pv8Var);
-
-    uac y0();
-
-    long z();
-
-    boolean z0();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class rv8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yv8 b;
+
+    public /* synthetic */ rv8(yv8 yv8Var, byte b) {
+        this.a = b;
+        this.b = yv8Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yv8 yv8Var = this.b;
+        switch (b) {
+            case 0:
+                s11.u(yv8Var.getContext(), "https://" + pk7.u1(yv8Var.P1).P2 + "/nft/" + yv8Var.u2.slug);
+                break;
+            case 1:
+                try {
+                    yv8Var.c.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                yv8Var.f2.c(yv8Var.B2);
+                break;
+            default:
+                yv8Var.F2[0].setVisibility(8);
+                break;
+        }
+    }
 }

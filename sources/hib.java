@@ -1,31 +1,51 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hib implements RequestDelegate {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hib implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ njb b;
+    public final /* synthetic */ jib b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ hib(njb njbVar, byte b) {
+    public /* synthetic */ hib(jib jibVar, long j, int i, byte b) {
         this.a = b;
-        this.b = njbVar;
+        this.b = jibVar;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        njb njbVar = this.b;
+        int i = this.d;
+        long j = this.c;
+        jib jibVar = this.b;
         switch (b) {
             case 0:
-                njbVar.p0(tLObject);
-                break;
+                en7 en7Var = jibVar.b;
+                SQLiteDatabase sQLiteDatabase = en7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
+                    break;
+                } catch (Throwable th) {
+                    en7Var.p(th, true);
+                    return;
+                }
             default:
-                njbVar.q0(tLObject);
-                break;
+                en7 en7Var2 = jibVar.b;
+                SQLiteDatabase sQLiteDatabase2 = en7Var2.b;
+                try {
+                    Locale locale2 = Locale.US;
+                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
+                    break;
+                } catch (Throwable th2) {
+                    en7Var2.p(th2, true);
+                }
         }
     }
 }

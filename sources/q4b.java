@@ -1,244 +1,37 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Rect;
-import android.os.Build;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.Arrays;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class q4b extends FrameLayout implements c6c {
-    public final f6c a;
-    public final ko b;
-    public final ko c;
-    public final ko d;
-    public final a11 e;
-    public int f;
-    public int h;
-    public yvc n;
-    public p4b r;
-    public CharSequence s;
-    public float w;
-    public float x;
-    public ValueAnimator y;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class q4b extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n68 b;
+    public final /* synthetic */ o6b c;
 
-    public q4b(Context context, f6c f6cVar) {
-        super(context);
-        this.h = TLObject.FLAG_31;
-        this.x = -1.0f;
-        this.a = f6cVar;
-        ko koVar = new ko(context, true, true, true);
-        this.b = koVar;
-        i83 i83Var = i83.h;
-        koVar.b(0.3f, 220L, i83Var);
-        koVar.setTextSize(cm.M(13.0f));
-        int i = j6c.s6;
-        m7c.U(koVar, i, f6cVar);
-        koVar.setGravity(3);
-        koVar.setEmojiCacheType(19);
-        koVar.setEmojiColor(-1);
-        koVar.setImportantForAccessibility(2);
-        addView(koVar, zdf.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        ko koVar2 = new ko(context, false, true, true);
-        this.c = koVar2;
-        koVar2.b(0.3f, 220L, i83Var);
-        koVar2.setTextSize(cm.M(13.0f));
-        koVar2.setGravity(17);
-        m7c.U(koVar2, j6c.C6, f6cVar);
-        koVar2.setEmojiColor(-1);
-        koVar2.setEmojiCacheType(19);
-        koVar2.setImportantForAccessibility(2);
-        addView(koVar2, zdf.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        ko koVar3 = new ko(context, true, true, true);
-        this.d = koVar3;
-        koVar3.b(0.3f, 220L, i83Var);
-        koVar3.setTextSize(cm.M(13.0f));
-        koVar3.setGravity(5);
-        koVar3.setTextColor(j6c.u0(i, f6cVar));
-        koVar3.setEmojiColor(-1);
-        koVar3.setEmojiCacheType(19);
-        koVar3.setImportantForAccessibility(2);
-        addView(koVar3, zdf.d(-1, 25.0f, 48, 22.0f, 13.0f, 22.0f, 0.0f));
-        a11 a11Var = new a11(context, false, f6cVar, (byte) 2);
-        this.e = a11Var;
-        a11Var.setReportChanges(true);
-        a11Var.setDelegate(new d99((Object) this, (byte) 13));
-        addView(a11Var, zdf.d(-1, 38.0f, 55, 6.0f, 30.0f, 6.0f, 0.0f));
+    /* JADX WARN: Multi-variable type inference failed */
+    public q4b(o6b o6bVar, int i, n68 n68Var) {
+        this.c = o6bVar;
+        this.a = i;
+        this.b = n68Var;
     }
 
-    public static int[] a(int[] iArr, int i) {
-        boolean z = false;
-        int i2 = 0;
-        for (int i3 : iArr) {
-            if (i3 <= i) {
-                i2++;
-                if (i3 == i) {
-                    z = true;
-                }
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        o6b o6bVar = this.c;
+        o6bVar.O1();
+        x4b x4bVar = o6bVar.X1;
+        byte b = this.a;
+        x4bVar.setVisibility(b == 0 ? 0 : 8);
+        o6bVar.m2.setVisibility(b == 1 ? 0 : 8);
+        o6bVar.v2.setVisibility(b == 2 ? 0 : 8);
+        o6bVar.x2.setVisibility(b == 3 ? 0 : 8);
+        o6bVar.F2();
+        o6bVar.a3 = null;
+        n68 n68Var = this.b;
+        if (n68Var != null) {
+            n68Var.run();
         }
-        if (!z) {
-            i2++;
-        }
-        if (i2 == iArr.length) {
-            return iArr;
-        }
-        int[] iArr2 = new int[i2];
-        int i4 = 0;
-        for (int i5 : iArr) {
-            if (i5 <= i) {
-                iArr2[i4] = i5;
-                i4++;
-            }
-        }
-        if (!z) {
-            iArr2[i4] = i;
-        }
-        return iArr2;
-    }
-
-    public final float b(int i) {
-        p4b p4bVar = this.r;
-        if (p4bVar.c != null) {
-            int i2 = 1;
-            while (true) {
-                p4b p4bVar2 = this.r;
-                int[] iArr = p4bVar2.c;
-                if (i2 >= iArr.length) {
-                    p4bVar = p4bVar2;
-                    break;
-                }
-                int i3 = iArr[i2 - 1];
-                int i4 = iArr[i2];
-                if (i >= i3 && i <= i4) {
-                    return (1.0f / (iArr.length - 1)) * ((Math.round(((i - i3) / (i4 - i3)) * p4bVar2.d) / this.r.d) + r4);
-                }
-                i2++;
-            }
-        }
-        return Utilities.l((i - p4bVar.b()) / (this.r.a() - this.r.b()));
-    }
-
-    public final int c(int i) {
-        if (this.r.c != null) {
-            int i2 = 1;
-            while (true) {
-                int[] iArr = this.r.c;
-                if (i2 >= iArr.length) {
-                    break;
-                }
-                int i3 = i2 - 1;
-                int i4 = iArr[i3];
-                int i5 = iArr[i2];
-                if (i >= i4 && i <= i5) {
-                    return i3;
-                }
-                i2++;
-            }
-        }
-        return i;
-    }
-
-    public final void d(int i, p4b p4bVar, yvc yvcVar) {
-        this.f = i;
-        this.r = p4bVar;
-        this.n = yvcVar;
-        this.e.e(false, b(i));
-        e(i, false);
-    }
-
-    public final void e(int i, boolean z) {
-        p4b p4bVar = this.r;
-        if (p4bVar == null || p4bVar.e == null) {
-            return;
-        }
-        ko koVar = this.b;
-        koVar.a();
-        ko koVar2 = this.d;
-        koVar2.a();
-        ko koVar3 = this.c;
-        koVar3.a();
-        koVar3.c((CharSequence) this.r.e.i(0, Integer.valueOf(i)), z, true);
-        koVar.c((CharSequence) this.r.e.i(-1, Integer.valueOf(this.r.b())), z, true);
-        koVar2.c((CharSequence) this.r.e.i(1, Integer.valueOf(this.r.a())), z, true);
-        koVar2.c.v(j6c.u0(i >= this.r.a() ? j6c.C6 : j6c.s6, this.a), z);
-        koVar2.invalidate();
-        float f = i >= this.r.a() ? 1.0f : 0.0f;
-        if (Math.abs(this.x - f) >= 0.01f) {
-            ValueAnimator valueAnimator = this.y;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.y = null;
-            }
-            this.x = f;
-            if (z) {
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, f);
-                this.y = ofFloat;
-                ofFloat.addUpdateListener(new vha(this, (byte) 13));
-                this.y.addListener(new v7(this, f, (byte) 7));
-                this.y.setDuration(240L);
-                this.y.start();
-                return;
-            }
-            ColorMatrix colorMatrix = new ColorMatrix();
-            this.w = f;
-            colorMatrix.setSaturation(f);
-            if (j6c.I.o()) {
-                cm.h(colorMatrix, (1.0f - this.w) * (-0.3f));
-            }
-            koVar2.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(75.0f), TLObject.FLAG_30));
-        if (Build.VERSION.SDK_INT >= 29) {
-            setSystemGestureExclusionRects(Arrays.asList(new Rect(0, 0, cm.M(80.0f), getMeasuredHeight()), new Rect(getMeasuredWidth() - cm.M(80.0f), 0, getMeasuredWidth(), getMeasuredHeight())));
-        }
-    }
-
-    public void setLabel(CharSequence charSequence) {
-        this.s = charSequence;
-    }
-
-    public void setMinValueAllowed(int i) {
-        this.h = i;
-        if (this.f < i) {
-            this.f = i;
-        }
-        if (this.r == null) {
-            return;
-        }
-        this.e.setMinProgress(b(i));
-        e(this.f, false);
-        invalidate();
-    }
-
-    @Override // c6c
-    public final void updateColors() {
-        ko koVar;
-        try {
-            p4b p4bVar = this.r;
-            if (p4bVar == null || (koVar = this.d) == null) {
-                return;
-            }
-            koVar.c.v(j6c.u0(this.f >= p4bVar.a() ? j6c.C6 : j6c.s6, this.a), false);
-            koVar.invalidate();
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
-    }
-
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

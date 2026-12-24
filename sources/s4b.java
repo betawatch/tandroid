@@ -1,29 +1,35 @@
 // default package
 
 import android.content.Context;
+import android.text.TextPaint;
 import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class s4b extends FrameLayout {
-    public final o4b a;
-    public final View b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class s4b extends TextView {
+    public final /* synthetic */ float a;
 
-    public s4b(Context context, f6c f6cVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s4b(Context context, float f) {
         super(context);
-        View view = new View(context);
-        this.b = view;
-        addView(view, zdf.o(-1, -1));
-        m7c.h(j6c.b5, f6cVar, view);
-        o4b o4bVar = new o4b(context, f6cVar);
-        this.a = o4bVar;
-        addView(o4bVar, zdf.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        m7c.Z(this, getContext(), R.drawable.greydivider_top, j6c.V6);
+        this.a = f;
     }
 
-    public void setCallBack(n4b n4bVar) {
-        this.a.setCallback(n4bVar);
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f = this.a;
+            textPaint.setTextSize(f);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f = (float) Math.floor((f * r3) / r1);
+            }
+            if (getTextSize() != f) {
+                setTextSize(0, f);
+            }
+        }
+        super.onMeasure(i, i2);
     }
 }

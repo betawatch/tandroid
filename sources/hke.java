@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class hke implements j58 {
-    public static final hke a = new hke();
+public enum hke implements d7f {
+    b(0),
+    c(1),
+    d(2),
+    e(3);
 
-    static {
-        cyb.w(cyb.m(pyd.class, new ixd(1)));
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    hke(int i) {
+        this.a = i;
     }
 
-    @Override // g94
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + hke.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

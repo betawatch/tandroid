@@ -1,22 +1,33 @@
 // default package
 
-import java.io.Serializable;
-import java.util.regex.Pattern;
+import android.content.res.Resources;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ro9 implements Serializable {
-    public final Pattern a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ro9 {
+    public final Resources a;
+    public final Resources.Theme b;
 
-    public ro9(String str) {
-        Pattern compile = Pattern.compile(str);
-        compile.getClass();
-        this.a = compile;
+    public ro9(Resources resources, Resources.Theme theme) {
+        this.a = resources;
+        this.b = theme;
     }
 
-    public final String toString() {
-        String pattern = this.a.toString();
-        pattern.getClass();
-        return pattern;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && ro9.class == obj.getClass()) {
+            ro9 ro9Var = (ro9) obj;
+            if (this.a.equals(ro9Var.a) && Objects.equals(this.b, ro9Var.b)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b);
     }
 }

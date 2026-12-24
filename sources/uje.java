@@ -1,101 +1,123 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.nio.charset.Charset;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.text.TextUtils;
+import com.google.android.gms.common.api.Status;
 
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class uje {
-    public static final uje c = new uje();
-    public final jee a;
-    public final ConcurrentHashMap b = new ConcurrentHashMap();
+public final class uje extends th0 {
+    public final /* synthetic */ byte q = 0;
+    public final /* synthetic */ byte[] r;
+    public final /* synthetic */ String s;
+    public final Object t;
 
-    public uje() {
-        String[] strArr = {"com.google.protobuf.AndroidProto3SchemaFactory"};
-        jee jeeVar = null;
-        for (int i = 0; i <= 0; i++) {
-            try {
-                jeeVar = (jee) Class.forName(strArr[0]).getConstructor(null).newInstance(null);
-            } catch (Throwable unused) {
-                jeeVar = null;
-            }
-            if (jeeVar != null) {
-                break;
-            }
-        }
-        this.a = jeeVar == null ? new jee() : jeeVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uje(bld bldVar, byte[] bArr, String str) {
+        super(l3a.a, bldVar);
+        this.r = bArr;
+        this.s = str;
+        this.t = new gsf(this);
     }
 
-    public final wke a(Class cls) {
-        pie pieVar;
-        uce uceVar;
-        koe koeVar;
-        l5e l5eVar;
-        yfe yfeVar;
-        wke n;
-        Class cls2;
-        Charset charset = g9e.a;
-        if (cls == null) {
-            ild.c("messageType");
-            return null;
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult, uh0
+    public final /* bridge */ /* synthetic */ void a(cp9 cp9Var) {
+        switch (this.q) {
+            case 0:
+                a(cp9Var);
+                break;
+            default:
+                a(cp9Var);
+                break;
         }
-        ConcurrentHashMap concurrentHashMap = this.b;
-        wke wkeVar = (wke) concurrentHashMap.get(cls);
-        if (wkeVar != null) {
-            return wkeVar;
+    }
+
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    public final /* bridge */ /* synthetic */ cp9 d(Status status) {
+        switch (this.q) {
+            case 0:
+                return new qle(status, -1);
+            default:
+                return new kqf(status, null);
         }
-        jee jeeVar = this.a;
-        jeeVar.getClass();
-        Class cls3 = hle.a;
-        if (!x8e.class.isAssignableFrom(cls) && (cls2 = hle.a) != null && !cls2.isAssignableFrom(cls)) {
-            nn6.k("Message classes must extend GeneratedMessage or GeneratedMessageLite");
-            return null;
-        }
-        fke zzb = jeeVar.a.zzb(cls);
-        if (!((zzb.b.d & 2) == 2)) {
-            if (x8e.class.isAssignableFrom(cls)) {
-                int i = zzb.b.d & 1;
-                pieVar = wie.b;
-                if (i == 1) {
-                    uceVar = uce.b;
-                    koeVar = hle.d;
-                    l5eVar = v5e.a;
-                } else {
-                    uceVar = uce.b;
-                    koeVar = hle.d;
-                    l5eVar = null;
+    }
+
+    @Override // th0
+    public final void n(k65 k65Var) {
+        Parcel obtain;
+        Parcel obtain2;
+        ApplicationInfo applicationInfo;
+        Bundle bundle;
+        byte b = this.q;
+        String str = this.s;
+        byte[] bArr = this.r;
+        Object obj = this.t;
+        switch (b) {
+            case 0:
+                pie pieVar = (pie) ((l3f) k65Var).k();
+                i2f i2fVar = new i2f();
+                i2fVar.b = this;
+                obtain = Parcel.obtain();
+                obtain.writeInterfaceToken(pieVar.c);
+                int i = h0e.a;
+                obtain.writeStrongBinder(i2fVar);
+                obtain.writeString(str);
+                obtain.writeString((String) obj);
+                obtain.writeByteArray(bArr);
+                obtain2 = Parcel.obtain();
+                try {
+                    pieVar.b.transact(12, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
                 }
-                yfeVar = ege.b;
-            } else {
-                if ((zzb.b.d & 1) == 1) {
-                    pieVar = wie.a;
-                    uceVar = uce.a;
-                    koeVar = hle.b;
-                    l5eVar = v5e.b;
-                    if (l5eVar == null) {
-                        wzb.b("Protobuf runtime is not correctly loaded.");
-                        return null;
+            default:
+                spd spdVar = (spd) k65Var;
+                gsf gsfVar = (gsf) obj;
+                if (TextUtils.isEmpty(str)) {
+                    Context context = spdVar.F;
+                    str = "";
+                    try {
+                        PackageManager packageManager = context.getPackageManager();
+                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null) {
+                            String str2 = (String) bundle.get("com.google.android.safetynet.ATTEST_API_KEY");
+                            if (str2 != null) {
+                                str = str2;
+                            }
+                        }
+                    } catch (PackageManager.NameNotFoundException unused) {
                     }
-                } else {
-                    pieVar = wie.a;
-                    uceVar = uce.a;
-                    koeVar = hle.c;
-                    l5eVar = null;
                 }
-                yfeVar = ege.a;
-            }
-            n = mhe.n(zzb, pieVar, uceVar, koeVar, l5eVar, yfeVar);
-        } else if (x8e.class.isAssignableFrom(cls)) {
-            n = new yhe(hle.d, v5e.a, zzb.a);
-        } else {
-            koe koeVar2 = hle.b;
-            l5e l5eVar2 = v5e.b;
-            if (l5eVar2 == null) {
-                wzb.b("Protobuf runtime is not correctly loaded.");
-                return null;
-            }
-            n = new yhe(koeVar2, l5eVar2, zzb.a);
+                jve jveVar = (jve) spdVar.k();
+                obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("com.google.android.gms.safetynet.internal.ISafetyNetService");
+                int i2 = f0e.a;
+                if (gsfVar == null) {
+                    obtain.writeStrongBinder(null);
+                } else {
+                    obtain.writeStrongBinder(gsfVar);
+                }
+                obtain.writeByteArray(bArr);
+                obtain.writeString(str);
+                obtain2 = Parcel.obtain();
+                try {
+                    jveVar.a.transact(7, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
+                }
         }
-        wke wkeVar2 = (wke) concurrentHashMap.putIfAbsent(cls, n);
-        return wkeVar2 != null ? wkeVar2 : n;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uje(bld bldVar, String str, String str2, byte[] bArr) {
+        super(abd.a, bldVar);
+        this.s = str;
+        this.t = str2;
+        this.r = bArr;
     }
 }

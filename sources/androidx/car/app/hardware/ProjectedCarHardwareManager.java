@@ -3,25 +3,25 @@ package androidx.car.app.hardware;
 import androidx.car.app.g;
 import androidx.car.app.h;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class ProjectedCarHardwareManager {
-    private final fc9 mVehicleInfo;
-    private final gc9 mVehicleSensors;
+    private final h79 mVehicleInfo;
+    private final i79 mVehicleSensors;
 
     public ProjectedCarHardwareManager(g gVar, h hVar) {
         throw null;
     }
 
-    public ue1 getCarClimate() {
+    public ae1 getCarClimate() {
         throw new UnsupportedOperationException();
     }
 
-    public ze1 getCarInfo() {
+    public ee1 getCarInfo() {
         return this.mVehicleInfo;
     }
 
-    public bf1 getCarSensors() {
+    public ge1 getCarSensors() {
         return this.mVehicleSensors;
     }
 }

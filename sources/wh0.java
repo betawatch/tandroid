@@ -1,6 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.Locale;
+import org.telegram.messenger.Utilities;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface wh0 {
+public final /* synthetic */ class wh0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ek6 b;
+    public final /* synthetic */ String c;
+
+    public /* synthetic */ wh0(ek6 ek6Var, String str, byte b) {
+        this.a = b;
+        this.b = ek6Var;
+        this.c = str;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        Locale locale;
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                ek6 ek6Var = this.b;
+                String str = this.c;
+                ek6Var.getClass();
+                bm.g3(new wh0(ek6Var, str, b));
+                break;
+            default:
+                ek6 ek6Var2 = this.b;
+                String str2 = this.c;
+                Locale locale2 = null;
+                ek6Var2.r = null;
+                int i = ek6Var2.s + 1;
+                ek6Var2.s = i;
+                Locale locale3 = wi6.D0().y;
+                if (ek6Var2.d) {
+                    if (locale3.getLanguage().contains("en")) {
+                        locale = locale3;
+                        Utilities.e.b(new ef7((Object) ek6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
+                        break;
+                    } else {
+                        locale2 = Locale.US;
+                    }
+                }
+                locale = locale2;
+                Utilities.e.b(new ef7((Object) ek6Var2, (Object) locale3, (Object) str2, (Object) locale, i, (byte) 5));
+        }
+    }
 }

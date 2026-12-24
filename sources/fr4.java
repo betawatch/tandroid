@@ -1,6 +1,229 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class fr4 {
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.CheckBoxBase;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class fr4 extends ai9 {
+    public final /* synthetic */ mr4 c;
+
+    public fr4(mr4 mr4Var) {
+        this.c = mr4Var;
+    }
+
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        if (cj9Var.f != 2) {
+            return false;
+        }
+        int b = cj9Var.b();
+        mr4 mr4Var = this.c;
+        return b >= mr4Var.i2 && cj9Var.b() <= mr4Var.j2;
+    }
+
+    @Override // gi9
+    public final int b() {
+        return this.c.f2;
+    }
+
+    @Override // gi9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
+        }
+        mr4 mr4Var = this.c;
+        if (i == mr4Var.g2 || i == mr4Var.k2 || i == mr4Var.o2) {
+            return 1;
+        }
+        return (i == mr4Var.h2 || i == mr4Var.l2) ? 3 : 2;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:19:0x009f  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00f4  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ff  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x00f7  */
+    @Override // gi9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(cj9 cj9Var, int i) {
+        ArrayList arrayList;
+        TLRPC.Peer peer;
+        long j;
+        TLRPC.Chat chat;
+        String str;
+        String str2;
+        TLRPC.Chat chat2;
+        CheckBoxBase checkBoxBase;
+        float f;
+        String M0;
+        TLRPC.Chat chat3;
+        mr4 mr4Var = this.c;
+        ArrayList arrayList2 = mr4Var.X1;
+        e eVar = mr4Var.n1;
+        int i2 = cj9Var.f;
+        View view = cj9Var.a;
+        if (i2 != 2) {
+            if (i2 == 3) {
+                jr4 jr4Var = (jr4) view;
+                if (i == mr4Var.l2) {
+                    jr4Var.b(wi6.M0(2131750613, null), false);
+                    jr4Var.a("", null);
+                    return;
+                } else {
+                    mr4Var.p2 = jr4Var;
+                    mr4Var.Z0();
+                    return;
+                }
+            }
+            if (i2 != 1) {
+                if (i2 == 0) {
+                    mr4Var.e2 = (lr4) view;
+                    mr4Var.Y0(false);
+                    return;
+                }
+                return;
+            }
+            wxb wxbVar = (wxb) view;
+            wxbVar.setForeground(p0c.X0(mr4Var.getContext(), R.drawable.greydivider, p0c.V6));
+            if (i == mr4Var.o2 || i == mr4Var.g2 || arrayList2 == null || arrayList2.isEmpty()) {
+                wxbVar.setFixedSize(12);
+                wxbVar.setText("");
+                return;
+            }
+            wxbVar.setFixedSize(0);
+            if (mr4Var.S1) {
+                wxbVar.setText(wi6.M0(2131750605, null));
+                return;
+            } else {
+                wxbVar.setText(wi6.M0(2131750606, null));
+                return;
+            }
+        }
+        xj5 xj5Var = (xj5) view;
+        int i3 = mr4Var.i2;
+        if (i < i3 || i > mr4Var.j2) {
+            int i4 = mr4Var.m2;
+            if (i >= i4 && i <= mr4Var.n2 && (arrayList = mr4Var.a2) != null) {
+                peer = (TLRPC.Peer) arrayList.get(i - i4);
+            }
+            peer = null;
+        } else {
+            if (arrayList2 != null) {
+                peer = (TLRPC.Peer) arrayList2.get(i - i3);
+            }
+            peer = null;
+        }
+        if (peer != null) {
+            if (!(peer instanceof TLRPC.TL_peerUser)) {
+                if (peer instanceof TLRPC.TL_peerChat) {
+                    j = -peer.chat_id;
+                    chat3 = eVar.getMessagesController().M0(Long.valueOf(peer.chat_id));
+                } else if (peer instanceof TLRPC.TL_peerChannel) {
+                    j = -peer.channel_id;
+                    chat3 = eVar.getMessagesController().M0(Long.valueOf(peer.channel_id));
+                }
+                str = null;
+                chat = chat3;
+                str2 = str;
+                chat2 = chat;
+                if (chat2 instanceof TLRPC.Chat) {
+                }
+                xj5Var.setTag(Long.valueOf(j));
+                checkBoxBase = xj5Var.getCheckBox().getCheckBoxBase();
+                if (mr4Var.Y1.contains(Long.valueOf(j))) {
+                }
+                if (checkBoxBase.h != f) {
+                }
+                xj5Var.c(mr4Var.Z1.contains(Long.valueOf(j)), false);
+                xj5Var.d(chat2, str, str2);
+            }
+            j = peer.user_id;
+            TLRPC.User Z1 = eVar.getMessagesController().Z1(Long.valueOf(peer.user_id));
+            str = moc.r(Z1);
+            if (Z1 == null || !Z1.bot) {
+                str2 = wi6.M0(2131750695, null);
+                chat2 = Z1;
+            } else {
+                str2 = wi6.M0(2131750727, null);
+                chat2 = Z1;
+            }
+            if (chat2 instanceof TLRPC.Chat) {
+                TLRPC.Chat chat4 = chat2;
+                String str3 = chat4.title;
+                if (chat4.participants_count != 0) {
+                    boolean V = bf2.V(chat4);
+                    int i5 = chat4.participants_count;
+                    M0 = V ? wi6.H(',', "Subscribers", i5) : wi6.H(',', "Members", i5);
+                } else {
+                    M0 = bf2.V(chat4) ? wi6.M0(2131752279, null) : wi6.M0(2131748307, null);
+                }
+                str2 = M0;
+                str = str3;
+            }
+            xj5Var.setTag(Long.valueOf(j));
+            checkBoxBase = xj5Var.getCheckBox().getCheckBoxBase();
+            f = mr4Var.Y1.contains(Long.valueOf(j)) ? 0.5f : 1.0f;
+            if (checkBoxBase.h != f) {
+                checkBoxBase.h = f;
+                checkBoxBase.b();
+            }
+            xj5Var.c(mr4Var.Z1.contains(Long.valueOf(j)), false);
+            xj5Var.d(chat2, str, str2);
+        }
+        j = 0;
+        chat = null;
+        str = null;
+        str2 = str;
+        chat2 = chat;
+        if (chat2 instanceof TLRPC.Chat) {
+        }
+        xj5Var.setTag(Long.valueOf(j));
+        checkBoxBase = xj5Var.getCheckBox().getCheckBoxBase();
+        if (mr4Var.Y1.contains(Long.valueOf(j))) {
+        }
+        if (checkBoxBase.h != f) {
+        }
+        xj5Var.c(mr4Var.Z1.contains(Long.valueOf(j)), false);
+        xj5Var.d(chat2, str, str2);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v3, types: [android.view.View, jr4] */
+    /* JADX WARN: Type inference failed for: r8v4, types: [android.view.View, xj5] */
+    /* JADX WARN: Type inference failed for: r8v6, types: [android.view.View, wxb] */
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        lr4 lr4Var;
+        lr4 lr4Var2;
+        mr4 mr4Var = this.c;
+        if (i == 0) {
+            lr4Var = new lr4(mr4Var, mr4Var.getContext(), (mr4Var.Q1 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) || mr4Var.R1 != null, mr4Var.W1, mr4Var.U1, mr4Var.V1);
+            mr4Var.e2 = lr4Var;
+        } else {
+            lr4Var = null;
+            if (i == 1) {
+                ?? wxbVar = new wxb(mr4Var.getContext());
+                r1c.h(p0c.U6, null, wxbVar);
+                lr4Var2 = wxbVar;
+            } else if (i == 2) {
+                ?? xj5Var = new xj5(mr4Var.getContext(), 1, 0, false);
+                r1c.h(p0c.X5, null, xj5Var);
+                lr4Var2 = xj5Var;
+            } else if (i == 3) {
+                ?? jr4Var = new jr4(mr4Var.getContext());
+                r1c.h(p0c.X5, null, jr4Var);
+                lr4Var2 = jr4Var;
+            }
+            lr4Var = lr4Var2;
+        }
+        return new lh9(lr4Var);
+    }
 }

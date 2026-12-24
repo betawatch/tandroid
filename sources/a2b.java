@@ -1,7 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.graphics.Paint;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface a2b {
-    int b();
+public class a2b extends tb6 {
+    public a2b(wl1 wl1Var) {
+        super(wl1Var, false, null);
+        this.c.setStyle(Paint.Style.FILL);
+        if (xg0.B1) {
+            this.c.setAntiAlias(false);
+        }
+    }
 }

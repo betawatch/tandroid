@@ -1,35 +1,33 @@
 // default package
 
-import android.widget.Toast;
-import java.util.ArrayList;
-import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class uh2 implements ResultCallback {
-    public final /* synthetic */ ki2 a;
-    public final /* synthetic */ yh2 b;
+public final class uh2 implements uf2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ ji2 b;
 
-    public uh2(yh2 yh2Var, ki2 ki2Var) {
-        this.b = yh2Var;
-        this.a = ki2Var;
+    public uh2(ji2 ji2Var, TLObject tLObject) {
+        this.b = ji2Var;
+        this.a = tLObject;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        ArrayList d = this.a.d(7);
-        yh2 yh2Var = this.b;
-        v18.f(yh2Var.a).d(new nd2(this, d, (byte) 8));
-        yh2Var.T1 = false;
+    @Override // uf2
+    public final void a(TLRPC.User user) {
+        this.b.x0(user);
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        Toast.makeText(this.b.getContext(), tL_error.text, 0).show();
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // uf2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.F0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
+        }
     }
 }

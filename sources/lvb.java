@@ -1,57 +1,41 @@
 // default package
 
-import android.os.AsyncTask;
-import java.util.Locale;
-import org.telegram.ui.p;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class lvb extends AsyncTask {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ ef1 b;
-    public final /* synthetic */ hn4 c;
-    public final /* synthetic */ it8 d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class lvb {
+    public static final lvb e = new lvb(false, new ivb(TLObject.FLAG_31, -2147483647), ovb.U, 0.0f);
+    public final boolean a;
+    public final ivb b;
+    public final avb c;
+    public final float d;
 
-    public lvb(it8 it8Var, String str, ef1 ef1Var, hn4 hn4Var) {
-        this.d = it8Var;
-        this.a = str;
-        this.b = ef1Var;
-        this.c = hn4Var;
+    public lvb(boolean z, ivb ivbVar, avb avbVar, float f) {
+        this.a = z;
+        this.b = ivbVar;
+        this.c = avbVar;
+        this.d = f;
     }
 
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        it8 it8Var = this.d;
-        try {
-            e29 c = ovb.c(mlf.a(this.b), new cv3(this.a, (byte) 2));
-            Object obj = it8Var.b;
-            return new mvb(c, null);
-        } catch (pvb e) {
-            Object obj2 = it8Var.b;
-            return new mvb(null, e);
-        }
+    public final avb a(boolean z) {
+        avb avbVar = ovb.U;
+        avb avbVar2 = this.c;
+        return avbVar2 != avbVar ? avbVar2 : this.d == 0.0f ? z ? ovb.V : ovb.W : ovb.a0;
     }
 
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        mvb mvbVar = (mvb) obj;
-        Object obj2 = this.d.b;
-        e29 e29Var = mvbVar.a;
-        hn4 hn4Var = this.c;
-        if (e29Var != null) {
-            p pVar = (p) hn4Var.b;
-            if (pVar.U0) {
-                return;
-            }
-            pVar.A0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) e29Var.c, (String) e29Var.b);
-            cm.f3(new p88(hn4Var, (byte) 13));
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        pvb pvbVar = mvbVar.b;
-        if (pvbVar != null) {
-            hn4Var.Q0(pvbVar);
-        } else {
-            hn4Var.Q0(new RuntimeException("Somehow got neither a token response or an error response"));
+        if (obj == null || lvb.class != obj.getClass()) {
+            return false;
         }
+        lvb lvbVar = (lvb) obj;
+        return this.c.equals(lvbVar.c) && this.b.equals(lvbVar.b);
+    }
+
+    public final int hashCode() {
+        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

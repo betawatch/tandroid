@@ -1,59 +1,127 @@
 // default package
 
-import android.content.Context;
-import java.nio.ByteBuffer;
+import android.widget.LinearLayout;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestTimeDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.tlgen.TLMethod_phone_checkGroupCall;
+import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class wzc extends gh3 {
-    public final /* synthetic */ b0d d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class wzc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wzc(b0d b0dVar, Context context) {
-        super(context);
-        this.d = b0dVar;
+    public /* synthetic */ wzc(u9d u9dVar, TLObject tLObject, t9d t9dVar, TLRPC.TL_error tL_error) {
+        this.a = (byte) 8;
+        this.b = u9dVar;
+        this.d = tLObject;
+        this.e = t9dVar;
+        this.c = tL_error;
     }
 
-    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
-    @Override // gh3
-    public final te3 d(Context context) {
-        u40 u40Var = new u40(context, (byte) 2);
-        h2a h2aVar = new h2a();
-        h2aVar.f = this.d;
-        ww4 ww4Var = new ww4();
-        ww4Var.d = new float[0];
-        ww4Var.e = (byte) 3;
-        ww4Var.c = new float[513];
-        ww4Var.a = new float[1024];
-        ww4Var.b = new float[1024];
-        int[] iArr = new int[1024];
-        ww4Var.f = iArr;
-        iArr[0] = 0;
-        int i = 512;
-        int i2 = 1;
-        while (i2 < 1024) {
-            for (int i3 = 0; i3 < i2; i3++) {
-                int[] iArr2 = ww4Var.f;
-                iArr2[i3 + i2] = iArr2[i3] + i;
-            }
-            i2 <<= 1;
-            i >>= 1;
+    @Override // java.lang.Runnable
+    public final void run() {
+        i9d g;
+        Object putIfAbsent;
+        TLRPC.TL_wallPaper tL_wallPaper;
+        TLRPC.Document document;
+        switch (this.a) {
+            case 0:
+                ((VoIPService) this.b).lambda$startGroupCheckShortpoll$66((TLRPC.TL_error) this.c, (TLObject) this.d, (TLMethod_phone_checkGroupCall) this.e);
+                return;
+            case 1:
+                ((s4d) this.b).H0((LinearLayout) this.c, (c) this.d, (g16) this.e);
+                return;
+            case 2:
+                c cVar = (c) this.b;
+                boolean[] zArr = (boolean[]) this.c;
+                c8 c8Var = (c8) this.d;
+                wzc wzcVar = (wzc) this.e;
+                i73 i73Var = cVar.h;
+                if (i73Var.f() == null || zArr[0]) {
+                    return;
+                }
+                c8Var.setSubtext(i73Var.i());
+                wzcVar.run();
+                zArr[0] = true;
+                return;
+            case 3:
+                ((WalletEngine2) this.b).lambda$signMessage$13((vpc) this.c, (String) this.d, (String) this.e);
+                return;
+            case 4:
+                ((WalletEngine2) this.b).lambda$decryptTransactionComment$48((String) this.c, (byte[]) this.d, (vpc) this.e);
+                return;
+            case 5:
+                ((WalletEngine2) this.b).lambda$prepareRotateKey$38((byte[]) this.c, (String) this.d, (zpc) this.e);
+                return;
+            case 6:
+                WalletEngine2.lambda$emulateSend$18((AtomicBoolean) this.b, (vpc) this.c, (TL_wallet.walletTransaction) this.d, (String) this.e);
+                return;
+            case 7:
+                u9d u9dVar = (u9d) this.b;
+                String str = (String) this.c;
+                mp5 mp5Var = (mp5) this.d;
+                t9d t9dVar = (t9d) this.e;
+                ConcurrentHashMap concurrentHashMap = w9d.a;
+                if ("fqv01SQemVIBAAAApND8LDRUhRU".equals(str)) {
+                    g = w9d.c();
+                } else {
+                    String a = mp5Var.a();
+                    ConcurrentHashMap concurrentHashMap2 = w9d.a;
+                    Object obj = concurrentHashMap2.get(a);
+                    if (obj == null && (putIfAbsent = concurrentHashMap2.putIfAbsent(a, (obj = new Object()))) != null) {
+                        obj = putIfAbsent;
+                    }
+                    synchronized (obj) {
+                        g = w9d.g(w9d.b(mp5Var));
+                    }
+                }
+                bm.g3(new s9d(u9dVar, g, t9dVar));
+                return;
+            case 8:
+                u9d u9dVar2 = (u9d) this.b;
+                TLObject tLObject = (TLObject) this.d;
+                t9d t9dVar2 = (t9d) this.e;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.c;
+                if ((tLObject instanceof TLRPC.TL_wallPaper) && (document = (tL_wallPaper = (TLRPC.TL_wallPaper) tLObject).document) != null) {
+                    t9dVar2.e = document;
+                    t9dVar2.f = tL_wallPaper;
+                    u9dVar2.c(t9dVar2);
+                    return;
+                } else {
+                    if (tL_error != null) {
+                        String str2 = t9dVar2.b;
+                        a.b.getSharedPreferences(ConnectionsManager.getInstance(u9dVar2.a).isTestBackend() ? "wallpaper_patterns_test" : "wallpaper_patterns", 0).edit().putLong(o40.j("rejected_", str2), System.currentTimeMillis()).apply();
+                    }
+                    u9dVar2.a(t9dVar2, null);
+                    return;
+                }
+            default:
+                xcd xcdVar = (xcd) this.b;
+                ((ArrayDeque) xcdVar.a).addLast(new wcd((uv2) this.c, (l89) this.d, (RequestTimeDelegate) this.e));
+                xcdVar.r();
+                return;
         }
-        ww4Var.g = new float[1024];
-        ww4Var.h = new float[1024];
-        for (int i4 = 0; i4 < 1024; i4++) {
-            double d = (-3.1415927f) / i4;
-            ww4Var.g[i4] = (float) Math.sin(d);
-            ww4Var.h[i4] = (float) Math.cos(d);
-        }
-        h2aVar.c = ww4Var;
-        h2aVar.d = new float[1024];
-        h2aVar.a = 0;
-        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
-        h2aVar.e = allocateDirect;
-        allocateDirect.position(0);
-        u40Var.d = new re3(new g40[]{new sk1(h2aVar)});
-        return u40Var.b();
+    }
+
+    public /* synthetic */ wzc(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
     }
 }

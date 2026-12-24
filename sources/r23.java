@@ -1,57 +1,244 @@
 // default package
 
+import android.app.ActivityManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.hardware.SensorManager;
+import android.os.Environment;
+import android.os.StatFs;
 import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import java.io.File;
-import java.io.IOException;
-import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicReference;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class r23 implements Callable {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ Throwable b;
-    public final /* synthetic */ Thread c;
-    public final /* synthetic */ le1 d;
-    public final /* synthetic */ t23 e;
+public final class r23 {
+    public static final HashMap f;
+    public static final String g;
+    public final Context a;
+    public final ws5 b;
+    public final ds c;
+    public final fn4 d;
+    public final rd1 e;
 
-    public r23(t23 t23Var, long j, Throwable th, Thread thread, le1 le1Var) {
-        this.e = t23Var;
-        this.a = j;
-        this.b = th;
-        this.c = thread;
-        this.d = le1Var;
+    static {
+        HashMap hashMap = new HashMap();
+        f = hashMap;
+        xr1.r(5, hashMap, "armeabi", 6, "armeabi-v7a");
+        xr1.r(9, hashMap, "arm64-v8a", 0, "x86");
+        hashMap.put("x86_64", 1);
+        Locale locale = Locale.US;
+        g = "Crashlytics Android SDK/20.1.1";
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        long j = this.a;
-        long j2 = j / 1000;
-        t23 t23Var = this.e;
-        String e = t23Var.e();
-        if (e == null) {
-            Log.e("FirebaseCrashlytics", "Tried to write a fatal exception while no session was open.", null);
-            return Tasks.forResult(null);
+    public r23(Context context, ws5 ws5Var, ds dsVar, fn4 fn4Var, rd1 rd1Var) {
+        this.a = context;
+        this.b = ws5Var;
+        this.c = dsVar;
+        this.d = fn4Var;
+        this.e = rd1Var;
+    }
+
+    public static ha0 c(xcd xcdVar, int i) {
+        String str = (String) xcdVar.b;
+        String str2 = (String) xcdVar.a;
+        StackTraceElement[] stackTraceElementArr = (StackTraceElement[]) xcdVar.c;
+        int i2 = 0;
+        if (stackTraceElementArr == null) {
+            stackTraceElementArr = new StackTraceElement[0];
         }
-        t23Var.c.h();
-        kra kraVar = t23Var.m;
-        String concat = "Persisting fatal event for session ".concat(e);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", concat, null);
-        }
-        kraVar.g(this.b, this.c, "crash", new cb4(e, j2, s84.a), true);
-        try {
-            if (!new File((File) t23Var.g.c, ".ae" + j).createNewFile()) {
-                throw new IOException("Create new file failed.");
+        xcd xcdVar2 = (xcd) xcdVar.d;
+        if (i >= 8) {
+            xcd xcdVar3 = xcdVar2;
+            while (xcdVar3 != null) {
+                xcdVar3 = (xcd) xcdVar3.d;
+                i2++;
             }
-        } catch (IOException e2) {
-            Log.w("FirebaseCrashlytics", "Could not create app exception marker file.", e2);
         }
-        le1 le1Var = this.d;
-        t23Var.a(false, le1Var, false);
-        t23Var.b(new u71().a, Boolean.FALSE);
-        return !t23Var.b.a() ? Tasks.forResult(null) : ((TaskCompletionSource) ((AtomicReference) le1Var.h).get()).getTask().onSuccessTask((d43) t23Var.e.b, new ha5(this, e));
+        int i3 = i2;
+        List d = d(stackTraceElementArr, 4);
+        if (d == null) {
+            hed.f("Null frames");
+            return null;
+        }
+        byte b = (byte) (0 | 1);
+        ha0 c = (xcdVar2 == null || i3 != 0) ? null : c(xcdVar2, i + 1);
+        if (b == 1) {
+            return new ha0(str, str2, d, c, i3);
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((b & 1) == 0) {
+            sb.append(" overflowCount");
+        }
+        cub.b(xu2.m("Missing required properties:", sb));
+        return null;
+    }
+
+    public static List d(StackTraceElement[] stackTraceElementArr, int i) {
+        ArrayList arrayList = new ArrayList();
+        for (StackTraceElement stackTraceElement : stackTraceElementArr) {
+            ka0 ka0Var = new ka0();
+            ka0Var.e = i;
+            ka0Var.f = (byte) (ka0Var.f | 4);
+            long j = 0;
+            long max = stackTraceElement.isNativeMethod() ? Math.max(stackTraceElement.getLineNumber(), 0L) : 0L;
+            String str = stackTraceElement.getClassName() + "." + stackTraceElement.getMethodName();
+            String fileName = stackTraceElement.getFileName();
+            if (!stackTraceElement.isNativeMethod() && stackTraceElement.getLineNumber() > 0) {
+                j = stackTraceElement.getLineNumber();
+            }
+            ka0Var.a = max;
+            byte b = (byte) (ka0Var.f | 1);
+            ka0Var.b = str;
+            ka0Var.c = fileName;
+            ka0Var.d = j;
+            ka0Var.f = (byte) (b | 2);
+            arrayList.add(ka0Var.a());
+        }
+        return DesugarCollections.unmodifiableList(arrayList);
+    }
+
+    public static ia0 e() {
+        return new ia0(0L, "0", "0");
+    }
+
+    public final List a() {
+        byte b = (byte) (((byte) (0 | 1)) | 2);
+        ds dsVar = this.c;
+        String str = dsVar.e;
+        if (str == null) {
+            hed.f("Null name");
+            return null;
+        }
+        String str2 = dsVar.b;
+        if (b == 3) {
+            return Collections.singletonList(new ga0(str, str2, 0L, 0L));
+        }
+        StringBuilder sb = new StringBuilder();
+        if ((b & 1) == 0) {
+            sb.append(" baseAddress");
+        }
+        if ((b & 2) == 0) {
+            sb.append(" size");
+        }
+        cub.b(xu2.m("Missing required properties:", sb));
+        return null;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0050  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005a A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0077  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00a3  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final oa0 b(int i) {
+        boolean z;
+        Float f2;
+        long j;
+        Intent registerReceiver;
+        int intExtra;
+        int intExtra2;
+        Context context = this.a;
+        boolean z2 = false;
+        try {
+            registerReceiver = context.registerReceiver(null, new IntentFilter("android.intent.action.BATTERY_CHANGED"));
+        } catch (IllegalStateException e) {
+            e = e;
+            z = false;
+        }
+        if (registerReceiver != null) {
+            int intExtra3 = registerReceiver.getIntExtra("status", -1);
+            z = intExtra3 != -1 && (intExtra3 == 2 || intExtra3 == 5);
+            try {
+                intExtra = registerReceiver.getIntExtra("level", -1);
+                intExtra2 = registerReceiver.getIntExtra("scale", -1);
+            } catch (IllegalStateException e2) {
+                e = e2;
+                Log.e("FirebaseCrashlytics", "An error occurred getting battery state.", e);
+                f2 = null;
+                if (f2 != null) {
+                }
+                if (z) {
+                }
+                if (!sp2.h()) {
+                }
+                long a = sp2.a(context);
+                ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+                ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo);
+                j = a - memoryInfo.availMem;
+                if (j <= 0) {
+                }
+                long blockSize = new StatFs(Environment.getDataDirectory().getPath()).getBlockSize();
+                na0 na0Var = new na0();
+                na0Var.a = r5;
+                na0Var.b = r0;
+                byte b = (byte) (na0Var.g | 1);
+                na0Var.c = z2;
+                na0Var.d = i;
+                na0Var.e = j;
+                na0Var.f = (r6.getBlockCount() * blockSize) - (blockSize * r6.getAvailableBlocks());
+                na0Var.g = (byte) (((byte) (((byte) (((byte) (b | 2)) | 4)) | 8)) | 16);
+                return na0Var.a();
+            }
+            if (intExtra != -1 && intExtra2 != -1) {
+                f2 = Float.valueOf(intExtra / intExtra2);
+                Double valueOf = f2 != null ? Double.valueOf(f2.doubleValue()) : null;
+                int i2 = (z || f2 == null) ? 1 : ((double) f2.floatValue()) < 0.99d ? 2 : 3;
+                if (!sp2.h() && ((SensorManager) context.getSystemService("sensor")).getDefaultSensor(8) != null) {
+                    z2 = true;
+                }
+                long a2 = sp2.a(context);
+                ActivityManager.MemoryInfo memoryInfo2 = new ActivityManager.MemoryInfo();
+                ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo2);
+                j = a2 - memoryInfo2.availMem;
+                if (j <= 0) {
+                    j = 0;
+                }
+                long blockSize2 = new StatFs(Environment.getDataDirectory().getPath()).getBlockSize();
+                na0 na0Var2 = new na0();
+                na0Var2.a = valueOf;
+                na0Var2.b = i2;
+                byte b2 = (byte) (na0Var2.g | 1);
+                na0Var2.c = z2;
+                na0Var2.d = i;
+                na0Var2.e = j;
+                na0Var2.f = (r6.getBlockCount() * blockSize2) - (blockSize2 * r6.getAvailableBlocks());
+                na0Var2.g = (byte) (((byte) (((byte) (((byte) (b2 | 2)) | 4)) | 8)) | 16);
+                return na0Var2.a();
+            }
+        } else {
+            z = false;
+        }
+        f2 = null;
+        if (f2 != null) {
+        }
+        if (z) {
+        }
+        if (!sp2.h()) {
+            z2 = true;
+        }
+        long a22 = sp2.a(context);
+        ActivityManager.MemoryInfo memoryInfo22 = new ActivityManager.MemoryInfo();
+        ((ActivityManager) context.getSystemService("activity")).getMemoryInfo(memoryInfo22);
+        j = a22 - memoryInfo22.availMem;
+        if (j <= 0) {
+        }
+        long blockSize22 = new StatFs(Environment.getDataDirectory().getPath()).getBlockSize();
+        na0 na0Var22 = new na0();
+        na0Var22.a = valueOf;
+        na0Var22.b = i2;
+        byte b22 = (byte) (na0Var22.g | 1);
+        na0Var22.c = z2;
+        na0Var22.d = i;
+        na0Var22.e = j;
+        na0Var22.f = (r6.getBlockCount() * blockSize22) - (blockSize22 * r6.getAvailableBlocks());
+        na0Var22.g = (byte) (((byte) (((byte) (((byte) (b22 | 2)) | 4)) | 8)) | 16);
+        return na0Var22.a();
     }
 }

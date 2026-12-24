@@ -1,233 +1,150 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.Paint;
+import android.graphics.Bitmap;
+import android.view.View;
+import android.view.animation.BaseInterpolator;
 import java.util.ArrayList;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class uwc extends vwc {
-    public final Matrix a;
-    public final ArrayList b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
-    public final Matrix j;
-    public String k;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public uwc(uwc uwcVar, rt rtVar) {
-        swc swcVar;
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        Matrix matrix = new Matrix();
-        this.j = matrix;
-        this.k = null;
-        this.c = uwcVar.c;
-        this.d = uwcVar.d;
-        this.e = uwcVar.e;
-        this.f = uwcVar.f;
-        this.g = uwcVar.g;
-        this.h = uwcVar.h;
-        this.i = uwcVar.i;
-        String str = uwcVar.k;
-        this.k = str;
-        if (str != null) {
-            rtVar.put(str, this);
-        }
-        matrix.set(uwcVar.j);
-        ArrayList arrayList = uwcVar.b;
-        for (int i = 0; i < arrayList.size(); i++) {
-            Object obj = arrayList.get(i);
-            if (obj instanceof uwc) {
-                this.b.add(new uwc((uwc) obj, rtVar));
-            } else {
-                if (obj instanceof twc) {
-                    twc twcVar = (twc) obj;
-                    twc twcVar2 = new twc(twcVar);
-                    twcVar2.e = 0.0f;
-                    twcVar2.g = 1.0f;
-                    twcVar2.h = 1.0f;
-                    twcVar2.i = 0.0f;
-                    twcVar2.j = 1.0f;
-                    twcVar2.k = 0.0f;
-                    twcVar2.l = Paint.Cap.BUTT;
-                    twcVar2.m = Paint.Join.MITER;
-                    twcVar2.n = 4.0f;
-                    twcVar2.d = twcVar.d;
-                    twcVar2.e = twcVar.e;
-                    twcVar2.g = twcVar.g;
-                    twcVar2.f = twcVar.f;
-                    twcVar2.c = twcVar.c;
-                    twcVar2.h = twcVar.h;
-                    twcVar2.i = twcVar.i;
-                    twcVar2.j = twcVar.j;
-                    twcVar2.k = twcVar.k;
-                    twcVar2.l = twcVar.l;
-                    twcVar2.m = twcVar.m;
-                    twcVar2.n = twcVar.n;
-                    swcVar = twcVar2;
-                } else {
-                    if (!(obj instanceof swc)) {
-                        wzb.b("Unknown object in the tree!");
-                        throw null;
-                    }
-                    swcVar = new swc((swc) obj);
-                }
-                this.b.add(swcVar);
-                Object obj2 = swcVar.b;
-                if (obj2 != null) {
-                    rtVar.put(obj2, swcVar);
-                }
-            }
-        }
-    }
-
-    @Override // vwc
-    public final boolean a() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return false;
-            }
-            if (((vwc) arrayList.get(i)).a()) {
-                return true;
-            }
-            i++;
-        }
-    }
-
-    @Override // vwc
-    public final boolean b(int[] iArr) {
-        int i = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i >= arrayList.size()) {
-                return z;
-            }
-            z |= ((vwc) arrayList.get(i)).b(iArr);
-            i++;
-        }
-    }
-
-    public final void c() {
-        Matrix matrix = this.j;
-        matrix.reset();
-        matrix.postTranslate(-this.d, -this.e);
-        matrix.postScale(this.f, this.g);
-        matrix.postRotate(this.c, 0.0f, 0.0f);
-        matrix.postTranslate(this.h + this.d, this.i + this.e);
-    }
-
-    public String getGroupName() {
-        return this.k;
-    }
-
-    public Matrix getLocalMatrix() {
-        return this.j;
-    }
-
-    public float getPivotX() {
-        return this.d;
-    }
-
-    public float getPivotY() {
-        return this.e;
-    }
-
-    public float getRotation() {
-        return this.c;
-    }
-
-    public float getScaleX() {
-        return this.f;
-    }
-
-    public float getScaleY() {
-        return this.g;
-    }
-
-    public float getTranslateX() {
-        return this.h;
-    }
-
-    public float getTranslateY() {
-        return this.i;
-    }
-
-    public void setPivotX(float f) {
-        if (f != this.d) {
-            this.d = f;
-            c();
-        }
-    }
-
-    public void setPivotY(float f) {
-        if (f != this.e) {
-            this.e = f;
-            c();
-        }
-    }
-
-    public void setRotation(float f) {
-        if (f != this.c) {
-            this.c = f;
-            c();
-        }
-    }
-
-    public void setScaleX(float f) {
-        if (f != this.f) {
-            this.f = f;
-            c();
-        }
-    }
-
-    public void setScaleY(float f) {
-        if (f != this.g) {
-            this.g = f;
-            c();
-        }
-    }
-
-    public void setTranslateX(float f) {
-        if (f != this.h) {
-            this.h = f;
-            c();
-        }
-    }
-
-    public void setTranslateY(float f) {
-        if (f != this.i) {
-            this.i = f;
-            c();
-        }
-    }
+public final class uwc implements sxf {
+    public long a;
+    public boolean b;
+    public final Object c;
+    public Object d;
+    public Object e;
+    public final Object f;
 
     public uwc() {
-        this.a = new Matrix();
-        this.b = new ArrayList();
-        this.c = 0.0f;
-        this.d = 0.0f;
-        this.e = 0.0f;
-        this.f = 1.0f;
-        this.g = 1.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = new Matrix();
-        this.k = null;
+        this.a = -1L;
+        this.f = new twc(this);
+        this.c = new ArrayList();
+    }
+
+    public final void a() {
+        if (this.b) {
+            ArrayList arrayList = (ArrayList) this.c;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                ((swc) obj).b();
+            }
+            this.b = false;
+        }
+    }
+
+    public final void b() {
+        View view;
+        if (this.b) {
+            return;
+        }
+        ArrayList arrayList = (ArrayList) this.c;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            swc swcVar = (swc) obj;
+            long j = this.a;
+            if (j >= 0) {
+                swcVar.c(j);
+            }
+            BaseInterpolator baseInterpolator = (BaseInterpolator) this.d;
+            if (baseInterpolator != null && (view = (View) swcVar.a.get()) != null) {
+                view.animate().setInterpolator(baseInterpolator);
+            }
+            if (((wwc) this.e) != null) {
+                swcVar.d((twc) this.f);
+            }
+            View view2 = (View) swcVar.a.get();
+            if (view2 != null) {
+                view2.animate().start();
+            }
+        }
+        this.b = true;
+    }
+
+    @Override // sxf
+    public final oy zza() {
+        x5f x5fVar = (x5f) this.c;
+        long j = this.a;
+        oof oofVar = (oof) this.d;
+        boolean z = this.b;
+        fx5 fx5Var = (fx5) this.e;
+        vyf vyfVar = (vyf) this.f;
+        boolean z2 = false;
+        ko2 ko2Var = new ko2((byte) 20, z2);
+        b0e b0eVar = new b0e((byte) 13);
+        b0eVar.b = Long.valueOf(j & Long.MAX_VALUE);
+        b0eVar.c = oofVar;
+        b0eVar.d = Boolean.valueOf(z);
+        ko2Var.b = new dnf(b0eVar);
+        x5f.x.getClass();
+        Bitmap bitmap = fx5Var.a;
+        raf.h(bitmap);
+        int allocationByteCount = bitmap.getAllocationByteCount();
+        zob zobVar = new zob((byte) 23, z2);
+        zobVar.b = pmf.b;
+        zobVar.c = Integer.valueOf(allocationByteCount & ConnectionsManager.DEFAULT_DATACENTER_ID);
+        ko2Var.c = new smf(zobVar);
+        ko2Var.d = x5fVar.e.a();
+        if (vyfVar != null) {
+            ArrayList arrayList = vyfVar.d;
+            qsd qsdVar = gtd.f;
+            Object[] array = arrayList.toArray();
+            int length = array.length;
+            sjf.a(length, array);
+            ko2Var.f = gtd.m(length, array);
+            ArrayList arrayList2 = vyfVar.a;
+            if (!arrayList2.isEmpty()) {
+                Object[] objArr = new Object[4];
+                int size = arrayList2.size();
+                int i = 0;
+                int i2 = 0;
+                while (i2 < size) {
+                    Object obj = arrayList2.get(i2);
+                    i2++;
+                    tyf tyfVar = (tyf) obj;
+                    yja yjaVar = new yja((byte) 21, z2);
+                    yjaVar.b = Integer.valueOf(tyfVar.c & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    yjaVar.c = Integer.valueOf(tyfVar.d & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    yjaVar.d = Integer.valueOf(tyfVar.e & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    yjaVar.e = Integer.valueOf(tyfVar.f & ConnectionsManager.DEFAULT_DATACENTER_ID);
+                    nvf nvfVar = new nvf(yjaVar);
+                    int i3 = i + 1;
+                    int length2 = objArr.length;
+                    if (length2 < i3) {
+                        int i4 = length2 + (length2 >> 1) + 1;
+                        if (i4 < i3) {
+                            i4 = Integer.highestOneBit(i) << 1;
+                        }
+                        if (i4 < 0) {
+                            i4 = Integer.MAX_VALUE;
+                        }
+                        objArr = Arrays.copyOf(objArr, i4);
+                    }
+                    objArr[i] = nvfVar;
+                    i = i3;
+                }
+                ko2Var.e = gtd.m(i, objArr);
+            }
+        }
+        qac qacVar = new qac((byte) 4);
+        qacVar.d = xnf.b;
+        qacVar.g = new luf(ko2Var);
+        return new oy(qacVar, 0);
+    }
+
+    public /* synthetic */ uwc(x5f x5fVar, long j, oof oofVar, boolean z, fx5 fx5Var, vyf vyfVar) {
+        this.c = x5fVar;
+        this.a = j;
+        this.d = oofVar;
+        this.b = z;
+        this.e = fx5Var;
+        this.f = vyfVar;
     }
 }

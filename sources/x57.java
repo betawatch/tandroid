@@ -1,25 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface x57 extends ipa {
-    long c(long j);
+public final class x57 implements f47 {
+    public final a67 a;
 
-    long e(id4[] id4VarArr, boolean[] zArr, o9a[] o9aVarArr, boolean[] zArr2, long j);
+    public x57(a67 a67Var) {
+        this.a = a67Var;
+    }
 
-    void h();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || obj.getClass() != x57.class) {
+            return false;
+        }
+        return Objects.equals(this.a, ((x57) obj).a);
+    }
 
-    long j(long j, tfa tfaVar);
+    public final int hashCode() {
+        return Objects.hash(this.a);
+    }
 
-    void l();
+    @Override // f47
+    public final void e() {
+    }
 
-    long m(long j);
+    @Override // f47
+    public final void b(int i) {
+    }
 
-    void n(long j);
+    @Override // f47
+    public final void a(int i, lka lkaVar) {
+    }
 
-    long q();
+    @Override // f47
+    public final void d(int i, y96 y96Var) {
+    }
 
-    void s(w57 w57Var, long j);
+    @Override // f47
+    public final void f(int i, mq8 mq8Var) {
+    }
 
-    okc t();
+    @Override // f47
+    public final void g(int i, mla mlaVar) {
+    }
+
+    @Override // f47
+    public final void c(int i, int i2, int i3) {
+    }
+
+    @Override // f47
+    public final void h(int i, xq8 xq8Var, mq8 mq8Var, boolean z, boolean z2) {
+    }
+
+    @Override // f47
+    public final void i(int i, hla hlaVar, boolean z, boolean z2, int i2) {
+    }
 }

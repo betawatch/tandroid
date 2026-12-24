@@ -1,17 +1,19 @@
 // default package
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
+import java.util.AbstractCollection;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class rbf {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, n16 n16Var) {
-        if (editorInfo != null) {
-            return Build.VERSION.SDK_INT >= 25 ? new l16(inputConnection, n16Var) : o04.a(editorInfo).length == 0 ? inputConnection : new m16(inputConnection, n16Var);
-        }
-        ild.c("editorInfo must be non-null");
-        return null;
-    }
+public final class rbf {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

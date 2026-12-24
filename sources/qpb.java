@@ -1,44 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class qpb extends yqc {
-    public static final /* synthetic */ int c = 0;
-    public nu2 b;
-
-    static {
-        yqc.h(new qpb());
-    }
-
-    @Override // yqc
-    public final void a(bn9 bn9Var, View view, zqc zqcVar) {
-        ((p0b) view).l(zqcVar != null && zqcVar.h, false);
-    }
-
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        p0b p0bVar = (p0b) view;
-        p0bVar.k(zqcVar.w, (ug7) zqcVar.H, false);
-        p0bVar.j(zqcVar.e, false);
-        p0bVar.l(zqcVar.h, false);
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        if (this.b == null) {
-            this.b = new nu2(context, f6cVar);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class qpb extends ppb {
+    public static Integer b(String str) {
+        boolean z;
+        int i;
+        int i2;
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return null;
         }
-        p0b p0bVar = new p0b(context, this.b, i);
-        p0bVar.A0 = true;
-        p0bVar.h0 = true;
-        return p0bVar;
-    }
-
-    @Override // yqc
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        return zqcVar.r == zqcVar2.r && zqcVar.e == zqcVar2.e && zqcVar.C == zqcVar2.C;
+        int i3 = 0;
+        char charAt = str.charAt(0);
+        int i4 = -2147483647;
+        if (ry5.b(charAt, 48) < 0) {
+            i = 1;
+            if (length == 1) {
+                return null;
+            }
+            if (charAt == '+') {
+                z = false;
+            } else {
+                if (charAt != '-') {
+                    return null;
+                }
+                i4 = TLObject.FLAG_31;
+                z = true;
+            }
+        } else {
+            z = false;
+            i = 0;
+        }
+        int i5 = -59652323;
+        while (i < length) {
+            int digit = Character.digit((int) str.charAt(i), 10);
+            if (digit < 0) {
+                return null;
+            }
+            if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
+                return null;
+            }
+            i3 = i2 - digit;
+            i++;
+        }
+        return z ? Integer.valueOf(i3) : Integer.valueOf(-i3);
     }
 }

@@ -1,38 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+import android.content.ServiceConnection;
+import android.os.HandlerThread;
+import android.os.Looper;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class lsf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = ftf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    nn6.k(le9.l(i2, "negative size: "));
-                    return;
-                }
-                a = ftf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+public final class lsf {
+    public static final Object g = new Object();
+    public static lsf h;
+    public static HandlerThread i;
+    public final HashMap a = new HashMap();
+    public final Context b;
+    public volatile yj9 c;
+    public final d65 d;
+    public final short e;
+    public final int f;
+
+    public lsf(Context context, Looper looper) {
+        hof hofVar = new hof(this, (byte) 1);
+        this.b = context.getApplicationContext();
+        yj9 yj9Var = new yj9(looper, hofVar);
+        Looper.getMainLooper();
+        this.c = yj9Var;
+        this.d = d65.w();
+        this.e = (short) 5000;
+        this.f = 300000;
+    }
+
+    public static HandlerThread a() {
+        synchronized (g) {
+            HandlerThread handlerThread = i;
+            if (handlerThread != null) {
+                return handlerThread;
             }
-            throw new IndexOutOfBoundsException(a);
+            HandlerThread handlerThread2 = new HandlerThread("GoogleApiHandler", 9);
+            i = handlerThread2;
+            handlerThread2.start();
+            return i;
         }
     }
 
-    public static void b(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : ftf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    public final kv2 b(zlf zlfVar, qce qceVar, String str) {
+        kv2 kv2Var;
+        HashMap hashMap = this.a;
+        synchronized (hashMap) {
+            jof jofVar = (jof) hashMap.get(zlfVar);
+            if (jofVar == null) {
+                jofVar = new jof(this, zlfVar);
+                jofVar.a.put(qceVar, qceVar);
+                kv2Var = jofVar.a(str);
+                hashMap.put(zlfVar, jofVar);
+            } else {
+                this.c.removeMessages(0, zlfVar);
+                if (jofVar.a.containsKey(qceVar)) {
+                    String zlfVar2 = zlfVar.toString();
+                    StringBuilder sb = new StringBuilder(zlfVar2.length() + 81);
+                    sb.append("Trying to bind a GmsServiceConnection that was already connected before.  config=");
+                    sb.append(zlfVar2);
+                    throw new IllegalStateException(sb.toString());
+                }
+                jofVar.a.put(qceVar, qceVar);
+                byte b = jofVar.b;
+                if (b == 1) {
+                    qceVar.onServiceConnected(jofVar.f, jofVar.d);
+                } else if (b == 2) {
+                    kv2Var = jofVar.a(str);
+                }
+                kv2Var = null;
+            }
+            if (jofVar.c) {
+                return kv2.f;
+            }
+            if (kv2Var == null) {
+                kv2Var = new kv2(-1, null, null);
+            }
+            return kv2Var;
         }
     }
 
-    public static String c(int i, int i2, String str) {
-        if (i < 0) {
-            return ftf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public final void c(String str, String str2, ServiceConnection serviceConnection, boolean z) {
+        zlf zlfVar = new zlf(str, str2, z);
+        raf.i(serviceConnection, "ServiceConnection must not be null");
+        HashMap hashMap = this.a;
+        synchronized (hashMap) {
+            jof jofVar = (jof) hashMap.get(zlfVar);
+            if (jofVar == null) {
+                String zlfVar2 = zlfVar.toString();
+                StringBuilder sb = new StringBuilder(zlfVar2.length() + 50);
+                sb.append("Nonexistent connection status for service config: ");
+                sb.append(zlfVar2);
+                throw new IllegalStateException(sb.toString());
+            }
+            if (!jofVar.a.containsKey(serviceConnection)) {
+                String zlfVar3 = zlfVar.toString();
+                StringBuilder sb2 = new StringBuilder(zlfVar3.length() + 76);
+                sb2.append("Trying to unbind a GmsServiceConnection  that was not bound before.  config=");
+                sb2.append(zlfVar3);
+                throw new IllegalStateException(sb2.toString());
+            }
+            jofVar.a.remove(serviceConnection);
+            if (jofVar.a.isEmpty()) {
+                this.c.sendMessageDelayed(this.c.obtainMessage(0, zlfVar), this.e);
+            }
         }
-        if (i2 >= 0) {
-            return ftf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
-        }
-        nn6.k(le9.l(i2, "negative size: "));
-        return null;
     }
 }

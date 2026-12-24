@@ -1,106 +1,127 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.drawable.BitmapDrawable;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Looper;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class oy5 implements Runnable {
-    public final File a;
-    public final byte b;
-    public final ny5 c;
-    public final /* synthetic */ py5 d;
+public final class oy5 {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public oy5(py5 py5Var, int i, File file, ny5 ny5Var) {
-        this.d = py5Var;
-        this.b = i;
-        this.a = file;
-        this.c = ny5Var;
+    public /* synthetic */ oy5(byte b) {
+        this.a = b;
     }
 
-    public final void a() {
-        this.d.s.b(new dg5(this, kj4.s(null, this.c.a), (byte) 19));
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        int min;
-        Bitmap createScaledBitmap;
-        File file = this.a;
-        ny5 ny5Var = this.c;
-        try {
-            String str = "q_" + ny5Var.a.dc_id + "_" + ny5Var.a.id;
-            File file2 = new File(kj4.A(4), str.concat(".jpg"));
-            try {
-                if (file2.exists() || !file.exists()) {
-                    a();
-                    return;
+    public final k65 a(Context context, Looper looper, eh4 eh4Var, Object obj, q65 q65Var, r65 r65Var) {
+        byte b = this.a;
+        switch (b) {
+            case 2:
+                Object obj2 = eh4Var.f;
+                Integer num = (Integer) eh4Var.h;
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("com.google.android.gms.signin.internal.clientRequestedAccount", null);
+                if (num != null) {
+                    bundle.putInt("com.google.android.gms.common.internal.ClientSettings.sessionId", num.intValue());
                 }
-                if (ny5Var.e) {
-                    Point point = cm.q;
-                    min = Math.max(point.x, point.y);
-                } else {
-                    Point point2 = cm.q;
-                    min = Math.min(v18.J2, Math.min(point2.x, point2.y) / 4);
+                bundle.putBoolean("com.google.android.gms.signin.internal.offlineAccessRequested", false);
+                bundle.putBoolean("com.google.android.gms.signin.internal.idTokenRequested", false);
+                bundle.putString("com.google.android.gms.signin.internal.serverClientId", null);
+                bundle.putBoolean("com.google.android.gms.signin.internal.usePromptModeForAuthCode", true);
+                bundle.putBoolean("com.google.android.gms.signin.internal.forceCodeForRefreshToken", false);
+                bundle.putString("com.google.android.gms.signin.internal.hostedDomain", null);
+                bundle.putString("com.google.android.gms.signin.internal.logSessionId", null);
+                bundle.putBoolean("com.google.android.gms.signin.internal.waitForAccessTokenRefresh", false);
+                return new cwa(context, looper, eh4Var, bundle, q65Var, r65Var);
+            case 3:
+                obj.getClass();
+                throw new ClassCastException();
+            case 4:
+            case 5:
+            case 6:
+            case 8:
+            case 11:
+            case 14:
+            case 15:
+            case 17:
+            case 19:
+            default:
+                switch (b) {
+                    case 0:
+                        context.getClass();
+                        looper.getClass();
+                        eh4Var.getClass();
+                        ((wo) obj).getClass();
+                        return new zs5(xw7.W5, eh4Var, q65Var, r65Var, context, looper);
+                    case 1:
+                        context.getClass();
+                        looper.getClass();
+                        eh4Var.getClass();
+                        ((wo) obj).getClass();
+                        return new ojd(429, eh4Var, q65Var, r65Var, context, looper);
+                    case 2:
+                    case 3:
+                    case 7:
+                    case 9:
+                    case 10:
+                    case 12:
+                    case 13:
+                    case 16:
+                    case 18:
+                    default:
+                        throw new UnsupportedOperationException("buildClient must be implemented");
+                    case 4:
+                        return new rmd(xw7.e5, eh4Var, q65Var, r65Var, context, looper);
+                    case 5:
+                        return new skd(449, eh4Var, q65Var, r65Var, context, looper);
+                    case 6:
+                        return new mmd(context, looper, eh4Var, (xwb) obj, q65Var, r65Var);
+                    case 8:
+                        return new vmd(eh4Var, q65Var, r65Var, context, looper);
+                    case 11:
+                        return new c0g(xw7.J1, eh4Var, q65Var, r65Var, context, looper);
+                    case 14:
+                        return new v6e(eh4Var, q65Var, r65Var, context, looper);
+                    case 15:
+                        return new npd(19, eh4Var, q65Var, r65Var, context, looper);
+                    case 17:
+                        return new f6e(457, eh4Var, q65Var, r65Var, context, looper);
+                    case 19:
+                        context.getClass();
+                        looper.getClass();
+                        eh4Var.getClass();
+                        ((wo) obj).getClass();
+                        return new bjf(380, eh4Var, q65Var, r65Var, context, looper);
                 }
-                byte b = this.b;
-                Bitmap bitmap = null;
-                if (b == 0) {
-                    float f = min;
-                    bitmap = py5.H(file.toString(), null, f, f, false);
-                } else {
-                    if (b == 2) {
-                        bitmap = noa.q(ny5Var.e ? 2 : 1, file.toString());
-                    } else if (b == 3) {
-                        String lowerCase = file.toString().toLowerCase();
-                        if (lowerCase.endsWith("mp4")) {
-                            bitmap = noa.q(ny5Var.e ? 2 : 1, file.toString());
-                        } else if (lowerCase.endsWith(".jpg") || lowerCase.endsWith(".jpeg") || lowerCase.endsWith(".png") || lowerCase.endsWith(".gif")) {
-                            float f2 = min;
-                            bitmap = py5.H(lowerCase, null, f2, f2, false);
-                        }
-                    }
+            case 7:
+                return new cnd(context, looper, eh4Var, (bnd) obj, q65Var, r65Var);
+            case 9:
+                return new dnd(context, looper, eh4Var, (GoogleSignInOptions) obj, q65Var, r65Var);
+            case 10:
+                return new b6f(40, eh4Var, q65Var, r65Var, context, looper);
+            case 12:
+                p2d p2dVar = (p2d) obj;
+                if (p2dVar == null) {
+                    p2dVar = new p2d(new l10());
                 }
-                if (bitmap == null) {
-                    a();
-                    return;
-                }
-                int width = bitmap.getWidth();
-                int height = bitmap.getHeight();
-                if (width == 0 || height == 0) {
-                    a();
-                    return;
-                }
-                float f3 = width;
-                float f4 = min;
-                float f5 = height;
-                float min2 = Math.min(f3 / f4, f5 / f4);
-                if (min2 > 1.0f && (createScaledBitmap = Bitmap.createScaledBitmap(bitmap, (int) (f3 / min2), (int) (f5 / min2), true)) != bitmap) {
-                    bitmap.recycle();
-                    bitmap = createScaledBitmap;
-                }
-                FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                bitmap.compress(Bitmap.CompressFormat.JPEG, ny5Var.e ? 83 : 60, fileOutputStream);
-                try {
-                    fileOutputStream.close();
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                }
-                cm.f3(new q65((Object) this, (Object) str, (Object) new ArrayList(ny5Var.c), (Object) new BitmapDrawable(bitmap), (Object) new ArrayList(ny5Var.d), (byte) 9));
-            } catch (Throwable th) {
-                th = th;
-                pj4.g(th, true);
-                a();
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            pj4.g(th, true);
-            a();
+                return new zod(p2dVar.a, eh4Var, q65Var, r65Var, context, looper);
+            case 13:
+                qe1 qe1Var = (qe1) obj;
+                raf.i(qe1Var, "Setting the API options is required.");
+                return new n0g(context, looper, eh4Var, qe1Var.a, qe1Var.c, qe1Var.d, q65Var, r65Var);
+            case 16:
+                qe1 qe1Var2 = (qe1) obj;
+                raf.i(qe1Var2, "Setting the API options is required.");
+                return new a0g(context, looper, eh4Var, qe1Var2.a, qe1Var2.b, qe1Var2.c, q65Var, r65Var);
+            case 18:
+                return new l3f(eh4Var, q65Var, r65Var, context, looper);
+            case 20:
+                return new gof(xw7.q2, eh4Var, q65Var, r65Var, context, looper);
+            case 21:
+                return new spd(eh4Var, q65Var, r65Var, context, looper);
+            case 22:
+                return new rqf(xw7.d2, eh4Var, q65Var, r65Var, context, looper);
         }
     }
 }

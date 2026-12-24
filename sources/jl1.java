@@ -1,20 +1,58 @@
 // default package
 
-import android.app.Activity;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class jl1 extends en9 {
-    public final /* synthetic */ nl1 g0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class jl1 extends ol1 {
+    public final /* synthetic */ byte a = 0;
+    public final Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jl1(nl1 nl1Var, Activity activity, f6c f6cVar, rl1 rl1Var) {
-        super(activity, f6cVar, rl1Var);
-        this.g0 = nl1Var;
+    public jl1(String str) {
+        char[] charArray = str.toString().toCharArray();
+        this.b = charArray;
+        Arrays.sort(charArray);
     }
 
-    @Override // p3d, android.view.View
-    public final boolean canScrollHorizontally(int i) {
-        return this.g0.y.T0 && super.canScrollHorizontally(i);
+    @Override // ol1
+    public final boolean b(char c) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                return Arrays.binarySearch((char[]) obj, c) >= 0;
+            default:
+                return !((ol1) obj).b(c);
+        }
+    }
+
+    @Override // ol1
+    public final ol1 c() {
+        switch (this.a) {
+            case 1:
+                return (ol1) this.b;
+            default:
+                return super.c();
+        }
+    }
+
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                StringBuilder sb = new StringBuilder("CharMatcher.anyOf(\"");
+                for (char c : (char[]) obj) {
+                    sb.append(ol1.d(c));
+                }
+                sb.append("\")");
+                return sb.toString();
+            default:
+                return ((ol1) obj) + ".negate()";
+        }
+    }
+
+    public jl1(ol1 ol1Var) {
+        this.b = ol1Var;
     }
 }

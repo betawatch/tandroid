@@ -1,90 +1,162 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.graphics.Paint;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class bf9 extends View {
-    public final rm a;
-    public final Drawable b;
-    public float c;
-    public boolean d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class bf9 extends si9 {
+    public boolean a;
+    public boolean b;
+    public ValueAnimator c;
+    public ValueAnimator d;
+    public final /* synthetic */ hf9 e;
 
-    public bf9(rf9 rf9Var, Context context, int i, TLRPC.Document document) {
-        super(context);
-        if (document != null) {
-            this.a = rm.l(rf9Var.a, 5, document);
-            this.b = null;
-        } else {
-            this.a = null;
-            Drawable mutate = context.getDrawable(i == 0 ? R.drawable.emoji_tabs_faves : R.drawable.msg_emoji_recent).mutate();
-            this.b = mutate;
-            mutate.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
-        }
+    public bf9(hf9 hf9Var) {
+        this.e = hf9Var;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        rm rmVar = this.a;
-        if (rmVar != null) {
-            rmVar.b(this);
-        }
+    public static ValueAnimator c(float f, float f2, dw2 dw2Var, Runnable runnable) {
+        ValueAnimator duration = ValueAnimator.ofFloat(f, f2).setDuration((long) (Math.abs(f2 - f) * 150.0f));
+        duration.addUpdateListener(new s39(dw2Var, (byte) 10));
+        duration.addListener(new o29((Object) runnable, (byte) 5));
+        duration.start();
+        return duration;
     }
 
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        rm rmVar = this.a;
-        if (rmVar != null) {
-            rmVar.o(this);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f = this.d ? 1.0f : 0.0f;
-        float f2 = this.c;
-        if (f2 != f) {
-            if (Math.abs(f2 - f) >= 0.02f) {
-                float f3 = this.c;
-                f = nk4.z(f, f3, 0.35f, f3);
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // si9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        hf9 hf9Var = this.e;
+        wh2 wh2Var = hf9Var.a0;
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        final byte b = 1;
+        boolean z = wh2Var.K0() != 0;
+        if (z != this.a) {
+            ValueAnimator valueAnimator = this.c;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
             }
-            this.c = f;
-            invalidate();
-        }
-        float interpolation = (1.0f - (i83.g.getInterpolation(this.c) * 0.15f)) * cm.M(26.0f);
-        float f4 = interpolation / 2.0f;
-        int width = (int) ((getWidth() / 2.0f) - f4);
-        int height = (int) ((getHeight() / 2.0f) - f4);
-        Drawable drawable = this.a;
-        if (drawable == null) {
-            drawable = this.b;
-        }
-        if (drawable != null) {
-            drawable.setBounds(width, height, (int) (width + interpolation), (int) (height + interpolation));
-            df9.b(canvas, drawable);
-        }
-    }
+            float f = hf9Var.r;
+            float f2 = z ? 1.0f : 0.0f;
+            final Object[] objArr3 = objArr2 == true ? 1 : 0;
+            dw2 dw2Var = new dw2(this) { // from class: ze9
+                public final /* synthetic */ bf9 b;
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        if (actionMasked == 0) {
-            this.d = true;
-            invalidate();
-        } else if (actionMasked == 1 || actionMasked == 3) {
-            this.d = false;
-            invalidate();
+                {
+                    this.b = this;
+                }
+
+                @Override // dw2
+                public final void accept(Object obj) {
+                    byte b2 = objArr3;
+                    bf9 bf9Var = this.b;
+                    Float f3 = (Float) obj;
+                    switch (b2) {
+                        case 0:
+                            hf9 hf9Var2 = bf9Var.e;
+                            Paint paint = hf9Var2.h;
+                            float floatValue = f3.floatValue();
+                            hf9Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            hf9Var2.invalidate();
+                            break;
+                        default:
+                            hf9 hf9Var3 = bf9Var.e;
+                            Paint paint2 = hf9Var3.n;
+                            float floatValue2 = f3.floatValue();
+                            hf9Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            hf9Var3.invalidate();
+                            break;
+                    }
+                }
+            };
+            final Object[] objArr4 = objArr == true ? 1 : 0;
+            this.c = c(f, f2, dw2Var, new Runnable(this) { // from class: af9
+                public final /* synthetic */ bf9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = objArr4;
+                    bf9 bf9Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            bf9Var.c = null;
+                            break;
+                        default:
+                            bf9Var.d = null;
+                            break;
+                    }
+                }
+            });
+            this.a = z;
         }
-        return super.onTouchEvent(motionEvent);
+        boolean z2 = wh2Var.M0() != hf9Var.b0.b() - 1;
+        if (z2 != this.b) {
+            ValueAnimator valueAnimator2 = this.d;
+            if (valueAnimator2 != null) {
+                valueAnimator2.cancel();
+            }
+            this.d = c(hf9Var.s, z2 ? 1.0f : 0.0f, new dw2(this) { // from class: ze9
+                public final /* synthetic */ bf9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // dw2
+                public final void accept(Object obj) {
+                    byte b2 = b;
+                    bf9 bf9Var = this.b;
+                    Float f3 = (Float) obj;
+                    switch (b2) {
+                        case 0:
+                            hf9 hf9Var2 = bf9Var.e;
+                            Paint paint = hf9Var2.h;
+                            float floatValue = f3.floatValue();
+                            hf9Var2.r = floatValue;
+                            paint.setAlpha((int) (floatValue * 255.0f));
+                            hf9Var2.invalidate();
+                            break;
+                        default:
+                            hf9 hf9Var3 = bf9Var.e;
+                            Paint paint2 = hf9Var3.n;
+                            float floatValue2 = f3.floatValue();
+                            hf9Var3.s = floatValue2;
+                            paint2.setAlpha((int) (floatValue2 * 255.0f));
+                            hf9Var3.invalidate();
+                            break;
+                    }
+                }
+            }, new Runnable(this) { // from class: af9
+                public final /* synthetic */ bf9 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = b;
+                    bf9 bf9Var = this.b;
+                    switch (b2) {
+                        case 0:
+                            bf9Var.c = null;
+                            break;
+                        default:
+                            bf9Var.d = null;
+                            break;
+                    }
+                }
+            });
+            this.b = z2;
+        }
     }
 }

@@ -1,31 +1,93 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class t82 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x82 b;
+public final class t82 extends ai9 {
+    public final Context c;
+    public final ArrayList d = new ArrayList();
+    public String e;
+    public final /* synthetic */ v82 f;
 
-    public /* synthetic */ t82(x82 x82Var, byte b) {
-        this.a = b;
-        this.b = x82Var;
+    public t82(v82 v82Var, Context context) {
+        this.f = v82Var;
+        this.c = context;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        x82 x82Var = this.b;
-        switch (b) {
-            case 0:
-                x82Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                x82Var.invalidate();
-                break;
-            default:
-                x82Var.K = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                x82Var.invalidate();
-                break;
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return cj9Var.f == 0;
+    }
+
+    @Override // gi9
+    public final int b() {
+        return this.d.size() + 2;
+    }
+
+    @Override // gi9
+    public final int d(int i) {
+        if (i == 0) {
+            return 1;
         }
+        return i == b() - 1 ? 2 : 0;
+    }
+
+    @Override // gi9
+    public final void f() {
+        super.f();
+        this.f.d0();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002a  */
+    /* JADX WARN: Removed duplicated region for block: B:16:? A[RETURN, SYNTHETIC] */
+    @Override // gi9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(cj9 cj9Var, int i) {
+        Object obj;
+        if (cj9Var.f != 0) {
+            return;
+        }
+        wb9 wb9Var = (wb9) cj9Var.a;
+        boolean z = i != b() + (-2);
+        int i2 = i - 1;
+        if (i2 >= 0) {
+            ArrayList arrayList = this.d;
+            if (i2 < arrayList.size()) {
+                obj = arrayList.get(i2);
+                if (obj instanceof ac9) {
+                    return;
+                }
+                ac9 ac9Var = (ac9) obj;
+                wb9Var.a(ac9Var, this.e, z);
+                wb9Var.d.a(this.f.N.contains(Integer.valueOf(ac9Var.a)), false);
+                return;
+            }
+        }
+        obj = null;
+        if (obj instanceof ac9) {
+        }
+    }
+
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        View wb9Var;
+        Context context = this.c;
+        if (i == 0) {
+            wb9Var = new wb9(this.f.c, context, false);
+        } else if (i != 1) {
+            wb9Var = new View(context);
+            wb9Var.setTag(-33024);
+        } else {
+            wb9Var = new View(context);
+            wb9Var.setLayoutParams(new oi9(-1, bm.M(56.0f)));
+            wb9Var.setTag(-33024);
+        }
+        return new lh9(wb9Var);
     }
 }

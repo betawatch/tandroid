@@ -1,281 +1,184 @@
 // default package
 
-import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.net.Uri;
-import android.text.TextUtils;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.os.Build;
+import android.util.Log;
+import android.view.InflateException;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.messenger.camera.CameraView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class fsb implements CameraView.CameraViewDelegate, wd, wxc, ypb, i68, epd, crb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qtb b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class fsb {
+    public CharSequence A;
+    public CharSequence B;
+    public final /* synthetic */ gsb E;
+    public final Menu a;
+    public boolean h;
+    public int i;
+    public int j;
+    public CharSequence k;
+    public CharSequence l;
+    public int m;
+    public char n;
+    public int o;
+    public char p;
+    public int q;
+    public int r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public String x;
+    public String y;
+    public u97 z;
+    public ColorStateList C = null;
+    public PorterDuff.Mode D = null;
+    public int b = 0;
+    public int c = 0;
+    public int d = 0;
+    public int e = 0;
+    public boolean f = true;
+    public boolean g = true;
 
-    public /* synthetic */ fsb(qtb qtbVar, byte b) {
-        this.a = b;
-        this.b = qtbVar;
+    public fsb(gsb gsbVar, Menu menu) {
+        this.E = gsbVar;
+        this.a = menu;
     }
 
-    @Override // i68
-    public final cod J0(View view, cod codVar) {
-        u16 I0 = cm.I0(codVar, false);
-        int i = I0.a;
-        qtb qtbVar = this.b;
-        qtbVar.c0 = i;
-        qtbVar.d0 = I0.b;
-        qtbVar.e0 = I0.c;
-        qtbVar.f0 = I0.d;
-        qtbVar.n.requestLayout();
-        return cod.b;
-    }
-
-    @Override // wxc
-    public final void a(gn4 gn4Var) {
-        aqb aqbVar;
-        r07 r07Var;
-        if (gn4Var == null || (aqbVar = this.b.O1) == null || (r07Var = aqbVar.a1) == null) {
-            return;
-        }
-        gn4Var.c(new hn4((Object) r07Var, (byte) 0));
-    }
-
-    @Override // epd
-    public final void b(float f) {
-        qtb qtbVar = this.b;
-        wsb wsbVar = qtbVar.F0;
-        if (wsbVar != null) {
-            qtbVar.X1 = f;
-            wsbVar.setZoom(f);
-        }
-        qtbVar.j0(true);
-    }
-
-    @Override // crb
-    public final void c(final srb srbVar, final boolean z, final boolean z2, boolean z3, final boolean z4, final TLRPC.InputPeer inputPeer, final int i, hob hobVar, final ibb ibbVar) {
-        int i2 = 0;
-        switch (this.a) {
-            case 11:
-                ArrayList arrayList = srbVar.b;
-                qtb qtbVar = this.b;
-                if (qtbVar.O1 != null) {
-                    qtbVar.b1.x(5, true);
-                    qtbVar.O1.E0 = srbVar;
-                    int i3 = qtbVar.c;
-                    int i4 = wrb.a;
-                    SerializedData serializedData = new SerializedData(true);
-                    wrb.c(serializedData, srbVar);
-                    SerializedData serializedData2 = new SerializedData(serializedData.length());
-                    serializedData.cleanup();
-                    wrb.c(serializedData2, srbVar);
-                    ep7.s1(i3).d4.edit().putString("story_privacy2", Utilities.f(serializedData2.toByteArray())).apply();
-                    serializedData2.cleanup();
-                    aqb aqbVar = qtbVar.O1;
-                    aqbVar.G0 = z3;
-                    aqbVar.H0 = z2;
-                    aqbVar.F0.clear();
-                    qtbVar.O1.F0.addAll(arrayList);
-                    aqb aqbVar2 = qtbVar.O1;
-                    aqbVar2.l = true;
-                    aqbVar2.v0 = inputPeer;
-                    ArrayList arrayList2 = qtbVar.L1;
-                    if (arrayList2 != null) {
-                        int size = arrayList2.size();
-                        while (i2 < size) {
-                            Object obj = arrayList2.get(i2);
-                            i2++;
-                            aqb aqbVar3 = (aqb) obj;
-                            aqbVar3.E0 = srbVar;
-                            ArrayList arrayList3 = aqbVar3.F0;
-                            aqbVar3.G0 = z3;
-                            aqbVar3.H0 = z2;
-                            arrayList3.clear();
-                            arrayList3.addAll(arrayList);
-                            aqbVar3.l = true;
-                            aqbVar3.v0 = inputPeer;
-                        }
-                    }
-                    qtbVar.g(new hob(qtbVar, hobVar, (byte) 13));
-                    break;
-                }
-                break;
-            default:
-                String[] strArr = z4 ? new String[0] : new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"};
-                final qtb qtbVar2 = this.b;
-                uhf.b(strArr, strArr, new yvc() { // from class: esb
-                    @Override // yvc
-                    public final void a(Object obj2) {
-                        boolean z5;
-                        final boolean z6;
-                        final qtb qtbVar3 = qtb.this;
-                        int i5 = qtbVar3.c;
-                        boolean booleanValue = ((Boolean) obj2).booleanValue();
-                        final ibb ibbVar2 = ibbVar;
-                        if (!booleanValue) {
-                            ibbVar2.run();
-                            return;
-                        }
-                        wsb wsbVar = qtbVar3.F0;
-                        if (wsbVar == null || wsbVar.isFrontface()) {
-                            z5 = true;
-                            z6 = true;
-                        } else {
-                            z6 = false;
-                            z5 = true;
-                        }
-                        final TL_stories.TL_startLive tL_startLive = new TL_stories.TL_startLive();
-                        tL_startLive.noforwards = z2 ^ z5;
-                        TLRPC.InputPeer inputPeer2 = inputPeer;
-                        tL_startLive.peer = inputPeer2 == null ? new TLRPC.TL_inputPeerSelf() : inputPeer2;
-                        final long e = (inputPeer2 == null || (inputPeer2 instanceof TLRPC.TL_inputPeerSelf)) ? ztc.h(i5).e() : gl3.m(inputPeer2);
-                        tL_startLive.privacy_rules.addAll(srbVar.b);
-                        tL_startLive.random_id = Utilities.b.nextLong();
-                        final boolean z7 = z4;
-                        tL_startLive.rtmp_stream = z7;
-                        tL_startLive.messages_enabled = Boolean.valueOf(z);
-                        tL_startLive.send_paid_messages_stars = Long.valueOf(i);
-                        ConnectionsManager.getInstance(i5).sendRequest(tL_startLive, new RequestDelegate() { // from class: jsb
-                            @Override // org.telegram.tgnet.RequestDelegate
-                            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                                cm.f3(new ceb(qtb.this, tLObject, tL_startLive, z7, e, z6, tL_error, ibbVar2));
-                            }
-                        });
-                    }
-                });
-                break;
+    public final Object a(String str, Class[] clsArr, Object[] objArr) {
+        try {
+            Constructor<?> constructor = Class.forName(str, false, this.E.c.getClassLoader()).getConstructor(clsArr);
+            constructor.setAccessible(true);
+            return constructor.newInstance(objArr);
+        } catch (Exception e) {
+            Log.w("SupportMenuInflater", "Cannot instantiate class: " + str, e);
+            return null;
         }
     }
 
-    @Override // ypb
-    public final Bitmap j(BitmapFactory.Options options) {
-        return BitmapFactory.decodeFile(this.b.O1.L.getAbsolutePath(), options);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
-    public final void onCameraInit() {
-        qtb qtbVar = this.b;
-        String B = qtbVar.B();
-        if (TextUtils.equals(B, qtbVar.E())) {
-            B = null;
+    public final void b(MenuItem menuItem) {
+        gsb gsbVar = this.E;
+        Context context = gsbVar.c;
+        boolean z = false;
+        menuItem.setChecked(this.s).setVisible(this.t).setEnabled(this.u).setCheckable(this.r >= 1).setTitleCondensed(this.l).setIcon(this.m);
+        int i = this.v;
+        if (i >= 0) {
+            menuItem.setShowAsAction(i);
         }
-        qtbVar.e0(qtbVar.j0 == 0 ? B : null);
-        fpd fpdVar = qtbVar.Z0;
-        if (fpdVar != null) {
-            qtbVar.X1 = 0.0f;
-            fpdVar.b(false, 0.0f);
+        if (this.y != null) {
+            if (context.isRestricted()) {
+                cub.b("The android:onClick attribute cannot be used within a restricted context");
+                return;
+            }
+            Object obj = gsbVar.d;
+            if (obj == null) {
+                obj = gsb.a(context);
+                gsbVar.d = obj;
+            }
+            String str = this.y;
+            esb esbVar = new esb();
+            esbVar.b = obj;
+            Class<?> cls = obj.getClass();
+            try {
+                esbVar.c = cls.getMethod(str, esb.d);
+                menuItem.setOnMenuItemClickListener(esbVar);
+            } catch (Exception e) {
+                StringBuilder p = vu8.p("Couldn't resolve menu item onClick handler ", str, " in class ");
+                p.append(cls.getName());
+                InflateException inflateException = new InflateException(p.toString());
+                inflateException.initCause(e);
+                throw inflateException;
+            }
         }
-        qtbVar.m0(true);
-    }
-
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        aqb aqbVar = null;
-        qtb qtbVar = this.b;
-        switch (b) {
-            case 1:
+        if (this.r >= 2) {
+            if (menuItem instanceof t97) {
+                t97 t97Var = (t97) menuItem;
+                t97Var.x = (t97Var.x & (-5)) | 4;
+            } else if (menuItem instanceof x97) {
+                x97 x97Var = (x97) menuItem;
+                hsb hsbVar = x97Var.c;
                 try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    qtbVar.b.startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                    return;
-                }
-            case 2:
-            case 4:
-            case 7:
-            case 8:
-            default:
-                aqb aqbVar2 = qtbVar.O1;
-                if (aqbVar2 == null || aqbVar2.g || ((aqbVar2.n && !aqbVar2.u) || !aqbVar2.c)) {
-                    aqbVar = aqbVar2;
-                } else {
-                    ep7.s1(qtbVar.c).O1().w.b(qtbVar.O1);
-                    qtbVar.O1 = null;
-                }
-                if (aqbVar != null && (aqbVar.o || aqbVar.g || (aqbVar.n && !aqbVar.u))) {
-                    qtbVar.p(true);
-                    break;
-                } else {
-                    qtbVar.J(0, true);
-                    break;
-                }
-            case 3:
-                try {
-                    Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    qtbVar.b.startActivity(intent2);
-                    break;
+                    Method method = x97Var.d;
+                    if (method == null) {
+                        method = hsbVar.getClass().getDeclaredMethod("setExclusiveCheckable", Boolean.TYPE);
+                        x97Var.d = method;
+                    }
+                    method.invoke(hsbVar, Boolean.TRUE);
                 } catch (Exception e2) {
-                    pj4.g(e2, true);
-                    return;
+                    Log.w("MenuItemWrapper", "Error while calling setExclusiveCheckable", e2);
                 }
-            case 5:
-                try {
-                    Intent intent3 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    qtbVar.b.startActivity(intent3);
-                    break;
-                } catch (Exception e3) {
-                    pj4.g(e3, true);
-                    return;
-                }
-            case 6:
-                try {
-                    Intent intent4 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent4.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    qtbVar.b.startActivity(intent4);
-                    break;
-                } catch (Exception e4) {
-                    pj4.g(e4, true);
-                    return;
-                }
-            case 9:
-                int i2 = qtbVar.c;
-                aqb aqbVar3 = qtbVar.O1;
-                if (aqbVar3 != null) {
-                    aqbVar3.D0 = ep7.s1(i2).m5();
-                    qtbVar.Z1 = !qtbVar.O1.c;
-                    qtbVar.g(null);
-                    qtbVar.j();
-                    qtbVar.k();
-                    qtbVar.x();
-                    aqb aqbVar4 = qtbVar.O1;
-                    aqbVar4.i(true);
-                    aqbVar4.C0 = qtbVar.g1.getText();
-                    qtbVar.O1 = null;
-                    qtbVar.W(aqbVar4, true);
-                    qw3 qw3Var = ep7.s1(i2).O1().w;
-                    if (aqbVar4.c) {
-                        qw3Var.d(aqbVar4);
-                    } else {
-                        ArrayList arrayList = qw3Var.b;
-                        if (!aqbVar4.u) {
-                            qw3Var.e(aqbVar4);
-                            aqbVar4.b = Utilities.b.nextLong();
-                            pw3 pw3Var = new pw3(aqbVar4);
-                            arrayList.remove(aqbVar4);
-                            arrayList.add(0, aqbVar4);
-                            qw3Var.a(pw3Var);
-                        }
-                    }
-                    qtbVar.J(0, true);
-                    break;
-                }
-                break;
+            }
+        }
+        String str2 = this.x;
+        if (str2 != null) {
+            menuItem.setActionView((View) a(str2, gsb.e, gsbVar.a));
+            z = true;
+        }
+        int i2 = this.w;
+        if (i2 > 0) {
+            if (z) {
+                Log.w("SupportMenuInflater", "Ignoring attribute 'itemActionViewLayout'. Action view already specified.");
+            } else {
+                menuItem.setActionView(i2);
+            }
+        }
+        u97 u97Var = this.z;
+        if (u97Var != null) {
+            if (menuItem instanceof hsb) {
+                ((hsb) menuItem).a(u97Var);
+            } else {
+                Log.w("MenuItemCompat", "setActionProvider: item does not implement SupportMenuItem; ignoring");
+            }
+        }
+        CharSequence charSequence = this.A;
+        boolean z2 = menuItem instanceof hsb;
+        if (z2) {
+            ((hsb) menuItem).setContentDescription(charSequence);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            q10.l(menuItem, charSequence);
+        }
+        CharSequence charSequence2 = this.B;
+        if (z2) {
+            ((hsb) menuItem).setTooltipText(charSequence2);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            q10.p(menuItem, charSequence2);
+        }
+        char c = this.n;
+        int i3 = this.o;
+        if (z2) {
+            ((hsb) menuItem).setAlphabeticShortcut(c, i3);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            q10.k(menuItem, c, i3);
+        }
+        char c2 = this.p;
+        int i4 = this.q;
+        if (z2) {
+            ((hsb) menuItem).setNumericShortcut(c2, i4);
+        } else if (Build.VERSION.SDK_INT >= 26) {
+            q10.o(menuItem, c2, i4);
+        }
+        PorterDuff.Mode mode = this.D;
+        if (mode != null) {
+            if (z2) {
+                ((hsb) menuItem).setIconTintMode(mode);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                q10.n(menuItem, mode);
+            }
+        }
+        ColorStateList colorStateList = this.C;
+        if (colorStateList != null) {
+            if (z2) {
+                ((hsb) menuItem).setIconTintList(colorStateList);
+            } else if (Build.VERSION.SDK_INT >= 26) {
+                q10.m(menuItem, colorStateList);
+            }
         }
     }
 }

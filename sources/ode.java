@@ -1,76 +1,27 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
 import android.os.Parcel;
-import android.util.Log;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ode extends jpd {
-    public di0 b;
-    public final int c;
+public final class ode extends c4 {
+    public static final Parcelable.Creator<ode> CREATOR = new u8e((byte) 21);
+    public final int a;
+    public final ConnectionConfiguration b;
 
-    public ode(di0 di0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = di0Var;
-        this.c = i;
+    public ode(int i, ConnectionConfiguration connectionConfiguration) {
+        this.a = i;
+        this.b = connectionConfiguration;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
-    
-        if (r5.a >= r9.a) goto L24;
-     */
-    @Override // jpd
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            int readInt = parcel.readInt();
-            IBinder readStrongBinder = parcel.readStrongBinder();
-            Bundle bundle = (Bundle) o6e.a(parcel, Bundle.CREATOR);
-            o6e.c(parcel);
-            mif.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt, readStrongBinder, bundle, this.c);
-            this.b = null;
-        } else if (i == 2) {
-            parcel.readInt();
-            o6e.c(parcel);
-            Log.wtf("GmsClient", "received deprecated onAccountValidationComplete callback, ignoring", new Exception());
-        } else {
-            if (i != 3) {
-                return false;
-            }
-            int readInt2 = parcel.readInt();
-            IBinder readStrongBinder2 = parcel.readStrongBinder();
-            ycf ycfVar = (ycf) o6e.a(parcel, ycf.CREATOR);
-            o6e.c(parcel);
-            di0 di0Var = this.b;
-            mif.i(di0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
-            mif.h(ycfVar);
-            di0Var.B = ycfVar;
-            if (di0Var.x()) {
-                uw2 uw2Var = ycfVar.d;
-                y2a V = y2a.V();
-                z2a z2aVar = uw2Var == null ? null : uw2Var.a;
-                synchronized (V) {
-                    if (z2aVar == null) {
-                        z2aVar = y2a.d;
-                    } else {
-                        z2a z2aVar2 = (z2a) V.b;
-                        if (z2aVar2 != null) {
-                        }
-                    }
-                    V.b = z2aVar;
-                }
-            }
-            Bundle bundle2 = ycfVar.a;
-            mif.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
-            this.b = null;
-        }
-        parcel2.writeNoException();
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.k(parcel, 3, this.b, i);
+        ucf.s(parcel, r);
     }
 }

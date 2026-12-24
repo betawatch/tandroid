@@ -1,120 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class zo0 extends p3d {
-    private final Path c0;
-    public final Paint d0;
-    public boolean e0;
-    public boolean f0;
-    public final boolean g0;
-    public final /* synthetic */ nja h0;
-    public final /* synthetic */ f6c i0;
-    public final /* synthetic */ zp0 j0;
-    public final /* synthetic */ cp0 k0;
+public final /* synthetic */ class zo0 implements bk, qya, fa2, v64 {
+    public final /* synthetic */ hp0 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zo0(cp0 cp0Var, Context context, nja njaVar, f6c f6cVar, zp0 zp0Var) {
-        super(context, null);
-        this.k0 = cp0Var;
-        this.h0 = njaVar;
-        this.i0 = f6cVar;
-        this.j0 = zp0Var;
-        this.c0 = new Path();
-        this.d0 = new Paint(1);
-        this.g0 = cm.R1();
+    public /* synthetic */ zo0(hp0 hp0Var) {
+        this.a = hp0Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        cp0 cp0Var = this.k0;
-        zo0 zo0Var = cp0Var.k1;
-        int u0 = j6c.u0(j6c.b5, this.i0);
-        Paint paint = this.d0;
-        paint.setColor(u0);
-        if (!this.e0) {
-            if (this.g0 || cp0Var.m1) {
-                canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            }
-            super.dispatchDraw(canvas);
-            return;
-        }
-        int i = -cm.M(16.0f);
-        zp0 zp0Var = this.j0;
-        int M = cm.M(10.0f) + Math.max(i, zp0Var.m2 - (zp0Var.n1.getVisibility() == 0 ? cm.M(16.0f) + cm.m : 0));
-        nja njaVar = this.h0;
-        int max = Math.max(0, njaVar.n2 - (njaVar.g2.c == 1.0f ? cm.m : 0));
-        float abs = Math.abs(M - max);
-        if (zo0Var.getCurrentPosition() == 0) {
-            float positionAnimated = zo0Var.getPositionAnimated() * abs;
-            f = M < max ? M + positionAnimated : M - positionAnimated;
+    @Override // bk
+    public final void F(int i, int i2, boolean z) {
+        hp0 hp0Var = this.a;
+        hp0Var.d2 = i * 1000;
+        hp0Var.b1(false, true);
+    }
+
+    @Override // qya
+    public final void l(int i) {
+        hp0 hp0Var = this.a;
+        int i2 = hp0Var.Y1;
+        int i3 = wo0.w;
+        if (i2 == 2) {
+            hp0Var.e2 = i;
         } else {
-            float positionAnimated2 = (1.0f - zo0Var.getPositionAnimated()) * abs;
-            f = max < M ? max + positionAnimated2 : max - positionAnimated2;
+            hp0Var.f2 = i;
         }
-        int i2 = (int) f;
-        float M2 = cm.M(14.0f);
-        RectF rectF = cm.P;
-        rectF.set(0.0f, i2, getWidth(), cm.M(8.0f) + getHeight());
-        canvas.drawRoundRect(rectF, M2, M2, paint);
-        canvas.save();
-        this.c0.rewind();
-        this.c0.addRoundRect(rectF, M2, M2, Path.Direction.CW);
-        canvas.clipPath(this.c0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // p3d
-    public final boolean f(MotionEvent motionEvent) {
-        return this.k0.k1.getCurrentPosition() == 1;
-    }
-
-    @Override // p3d
-    public final float getAvailableTranslationX() {
-        return (this.g0 || this.k0.m1) ? getMeasuredWidth() : super.getAvailableTranslationX();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = this.f0;
-        boolean z3 = this.k0.d;
-        if (z2 != z3) {
-            this.f0 = z3;
-            if (z3) {
-                this.h0.Z0(true);
+        hp0Var.h2.a.c(hp0Var.W0(), true);
+        if (hp0Var.Y1 == 3) {
+            hp0Var.b1(true, true);
+        } else {
+            hp0Var.b1(false, false);
+        }
+        rn0 rn0Var = hp0Var.X1;
+        int W0 = hp0Var.W0();
+        for (int i4 = 0; i4 < rn0Var.f.getChildCount(); i4++) {
+            View childAt = rn0Var.f.getChildAt(i4);
+            if (childAt instanceof hrb) {
+                jo joVar = ((hrb) childAt).r;
+                String G = W0 <= 0 ? "" : wi6.G(W0, "BoostingBoostsCountTitle", Integer.valueOf(W0));
+                joVar.a();
+                joVar.c(G, true, true);
+            }
+            if (childAt instanceof ga2) {
+                ga2 ga2Var = (ga2) childAt;
+                int F = rn0Var.F(ga2Var.getChat());
+                boolean V = bf2.V(ga2Var.x);
+                if (ga2Var.y) {
+                    ga2Var.setSubtitle(F >= 1 ? wi6.G(F, V ? "Subscribers" : "Members", new Object[0]) : wi6.M0(V ? 2131751346 : 2131754872, null));
+                } else {
+                    ga2Var.setSubtitle(wi6.G(W0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
+                }
             }
         }
+        rn0Var.g(8);
+        rn0Var.m(rn0Var.e.size() - 12, 12);
     }
 
-    @Override // p3d
-    public final void u() {
-        this.e0 = false;
-        this.k0.k1.invalidate();
-    }
-
-    @Override // p3d
-    public final void w(boolean z) {
-        cp0 cp0Var = this.k0;
-        zo0 zo0Var = cp0Var.k1;
-        float positionAnimated = zo0Var.getPositionAnimated();
-        if (positionAnimated <= 0.0f || positionAnimated >= 1.0f) {
-            this.e0 = false;
-        } else if (!this.e0) {
-            this.e0 = true;
-            if (cp0Var.d) {
-                cm.w1(cp0Var.l1.b);
-            }
-        }
-        zo0Var.invalidate();
+    @Override // qya
+    public final void p() {
     }
 }

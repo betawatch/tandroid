@@ -1,136 +1,164 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class yd7 extends bn9 {
-    public boolean j3;
-    public boolean k3;
-    public int l3;
-    public int m3;
-    public final /* synthetic */ zd7 n3;
+public final class yd7 implements gf9 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ fe7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yd7(zd7 zd7Var, Context context, f6c f6cVar) {
-        super(context, f6cVar);
-        this.n3 = zd7Var;
-        setOnScrollListener(new gs2(this, (byte) 26));
-        i(new xd7(this));
+    public yd7(fe7 fe7Var, e eVar) {
+        this.b = fe7Var;
+        this.a = eVar;
     }
 
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        zd7 zd7Var = this.n3;
-        pd7 pd7Var = zd7Var.f;
-        w98 w98Var = zd7Var.e;
-        boolean z = zd7Var.c.t;
-        boolean z2 = this.k3;
-        if (!z ? z2 || w98Var == null || w98Var.e == null || !w98Var.f || motionEvent.getY() >= w98Var.e.getBottom() : z2 || w98Var == null || w98Var.e == null || !w98Var.f || motionEvent.getY() <= w98Var.e.getTop()) {
-            boolean z3 = !this.j3 && n03.e().h(motionEvent, zd7Var.b, null, this.r2);
-            if (((pd7Var.N() && motionEvent.getAction() == 0) || motionEvent.getAction() == 2) && pd7Var.N()) {
-                if (pd7Var.r0 == null) {
-                    c64 c64Var = new c64(pd7Var, pd7Var.f, pd7Var.n, pd7Var.r, (byte) 1);
-                    pd7Var.r0 = c64Var;
-                    c64Var.a();
-                }
-                pd7Var.r0.b();
-            }
-            if (super.onInterceptTouchEvent(motionEvent) || z3) {
-                return true;
-            }
-        }
+    @Override // gf9
+    public final boolean B() {
         return false;
     }
 
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6 = i3 - i;
-        int i7 = i4 - i2;
-        zd7 zd7Var = this.n3;
-        boolean g = zd7Var.g();
-        ug6 currentLayoutManager = zd7Var.getCurrentLayoutManager();
-        int K0 = g ? currentLayoutManager.K0() : currentLayoutManager.M0();
-        View m = currentLayoutManager.m(K0);
-        if (m != null) {
-            i5 = m.getTop() - (g ? 0 : this.m3 - i7);
-        } else {
-            i5 = 0;
-        }
-        super.onLayout(z, i, i2, i3, i4);
-        if (zd7Var.M) {
-            zd7Var.L = true;
-            currentLayoutManager.g1(0, 100000);
-            super.onLayout(false, i, i2, i3, i4);
-            zd7Var.L = false;
-            zd7Var.M = false;
-        } else if (K0 != -1 && i6 == this.l3 && i7 - this.m3 != 0) {
-            zd7Var.L = true;
-            currentLayoutManager.h1(K0, i5, false);
-            super.onLayout(false, i, i2, i3, i4);
-            zd7Var.L = false;
-        }
-        this.m3 = i7;
-        this.l3 = i6;
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i2);
-        zd7 zd7Var = this.n3;
-        w98 w98Var = zd7Var.e;
-        if (w98Var != null) {
-            w98Var.d = Integer.valueOf(size);
-            wb wbVar = w98Var.e;
-            if (wbVar != null) {
-                wbVar.requestLayout();
+    @Override // gf9
+    public final void b(View view, vf9 vf9Var, boolean z, boolean z2) {
+        byte b;
+        long j;
+        boolean z3;
+        e eVar;
+        boolean z4;
+        vf9 vf9Var2 = vf9Var;
+        if (vf9Var2 != null) {
+            fe7 fe7Var = this.b;
+            xd7 xd7Var = fe7Var.e0;
+            vd7 vd7Var = fe7Var.a0;
+            int i = fe7Var.c;
+            if (xd7Var != null) {
+                boolean z5 = !znc.h(i).p() && vf9Var2.d;
+                yd2 yd2Var = fe7Var.Q;
+                if (yd2Var != null) {
+                    fc7 messageObject = yd2Var.getMessageObject();
+                    if (messageObject == null) {
+                        return;
+                    }
+                    TLRPC.Message message = messageObject.k;
+                    long j2 = message.effect;
+                    long j3 = vf9Var2.c;
+                    b = 4;
+                    int i2 = message.flags2;
+                    if (j3 == j2) {
+                        message.flags2 = i2 & (-5);
+                        message.effect = 0L;
+                        z4 = true;
+                    } else {
+                        message.flags2 = i2 | 4;
+                        message.effect = j3;
+                        z4 = false;
+                    }
+                    if (!z5) {
+                        fe7Var.Q.K3(messageObject, fe7Var.j(messageObject), fe7Var.N.size() > 1, false, false);
+                        fe7Var.e0.setSelectedReactionAnimated(z4 ? null : vf9Var2);
+                        if (fe7Var.e0.getReactionsWindow() != null && fe7Var.e0.getReactionsWindow().m != null) {
+                            q73 q73Var = fe7Var.e0.getReactionsWindow().m;
+                            if (z4) {
+                                vf9Var2 = null;
+                            }
+                            q73Var.setSelectedReaction(vf9Var2);
+                            fe7Var.e0.getReactionsWindow().a.invalidate();
+                        }
+                    }
+                    vd7Var.c();
+                    if (!z4) {
+                        vd7Var.n(fe7Var.Q, 0, false, false);
+                    }
+                    if (z5) {
+                        TLRPC.Message message2 = messageObject.k;
+                        message2.effect = j2;
+                        if (j2 == 0) {
+                            message2.flags2 &= -5;
+                        }
+                    }
+                    wd7 wd7Var = fe7Var.X;
+                    if (wd7Var != null) {
+                        wd7Var.setEffect(messageObject.k.effect);
+                    }
+                    fe7Var.m(messageObject.k.effect);
+                } else {
+                    b = 4;
+                    if (fe7Var.l0 != null) {
+                        long j4 = vf9Var2.c;
+                        if (j4 == fe7Var.I) {
+                            fe7Var.I = 0L;
+                            z3 = true;
+                            j = 0;
+                        } else {
+                            fe7Var.I = j4;
+                            j = j4;
+                            z3 = false;
+                        }
+                        wd7 wd7Var2 = fe7Var.X;
+                        if (wd7Var2 != null) {
+                            wd7Var2.setEffect(j);
+                        }
+                        fe7Var.m(fe7Var.I);
+                        if (!z5) {
+                            TLRPC.TL_availableEffect Z0 = fe7Var.I == 0 ? null : pk7.u1(i).Z0(fe7Var.I);
+                            om omVar = fe7Var.J;
+                            if (omVar != null) {
+                                if (fe7Var.I == 0 || Z0 == null) {
+                                    omVar.g(null, true);
+                                } else {
+                                    omVar.g(sy3.g(Z0.emoticon), true);
+                                }
+                            }
+                            fe7Var.e0.setSelectedReactionAnimated(z3 ? null : vf9Var2);
+                            if (fe7Var.e0.getReactionsWindow() != null && fe7Var.e0.getReactionsWindow().m != null) {
+                                q73 q73Var2 = fe7Var.e0.getReactionsWindow().m;
+                                if (z3) {
+                                    vf9Var2 = null;
+                                }
+                                q73Var2.setSelectedReaction(vf9Var2);
+                                fe7Var.e0.getReactionsWindow().a.invalidate();
+                            }
+                        }
+                        vd7Var.c();
+                        if (!z3) {
+                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+                            long j5 = fe7Var.I;
+                            tL_message.effect = j5;
+                            if (j5 != 0) {
+                                tL_message.flags2 |= 4;
+                            }
+                            fe7Var.a0.d(null, 0, null, new fc7(i, tL_message, false, false), 0, false, false, 0.0f, 0.0f, true);
+                        }
+                    }
+                }
+                if (z5 && (eVar = this.a) != null) {
+                    new j41(fe7Var.G, fe7Var.b).Q(R.raw.star_premium_2, 36, bm.R2(wi6.M0(2131754238, null), -1, 2, new hh0(eVar, b), null)).j();
+                }
+                fe7Var.H.invalidate();
             }
         }
-        float min = (int) Math.min(cm.M(126.0f), cm.q.y * 0.22f);
-        zd7Var.w = min;
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size + ((int) min), TLObject.FLAG_30));
     }
 
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        zd7 zd7Var = this.n3;
-        w98 w98Var = zd7Var.e;
-        boolean z = zd7Var.c.t;
-        boolean z2 = this.k3;
-        if (z) {
-            if (!z2 && w98Var != null && w98Var.e != null && w98Var.f && motionEvent.getY() > w98Var.e.getTop()) {
-                return false;
-            }
-        } else if (!z2 && w98Var != null && w98Var.e != null && w98Var.f && motionEvent.getY() < w98Var.e.getBottom()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // gf9
+    public final boolean c() {
+        return true;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void q0(int i) {
-        zd7 zd7Var = this.n3;
-        zd7Var.invalidate();
-        zd7Var.b();
+    @Override // gf9
+    public final boolean p() {
+        return false;
     }
 
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.n3.L) {
-            return;
-        }
-        super.requestLayout();
+    @Override // gf9
+    public final void y() {
     }
 
-    @Override // bn9, android.view.View
-    public void setTranslationY(float f) {
-        super.setTranslationY(f);
-        zd7 zd7Var = this.n3;
-        zd7Var.invalidate();
-        zd7Var.b();
+    @Override // gf9
+    public final void w(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

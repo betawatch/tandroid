@@ -1,21 +1,68 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Point;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class lj extends s48 {
-    public final /* synthetic */ int[] C0;
+public final class lj extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ uz7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lj(Context context, f6c f6cVar, int[] iArr) {
-        super(context, f6cVar);
-        this.C0 = iArr;
+    public /* synthetic */ lj(Context context, uz7 uz7Var, byte b) {
+        super(context);
+        this.a = b;
+        this.c = uz7Var;
+        this.b = false;
     }
 
-    @Override // s48
-    public final CharSequence d(int i) {
-        int i2 = this.C0[i];
-        return i2 == 0 ? on6.M0(2131753835, null) : i2 < 10080 ? on6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? on6.G(i2 / 1440, "Weeks", new Object[0]) : i2 < 525600 ? on6.G(i2 / 10080, "Months", new Object[0]) : on6.G(((i2 * 5) / 31) * 1440, "Years", new Object[0]);
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        byte b = this.a;
+        uz7 uz7Var = this.c;
+        switch (b) {
+            case 0:
+                kj kjVar = (kj) uz7Var;
+                this.b = true;
+                Point point = bm.q;
+                i3 = point.x > point.y ? 3 : 5;
+                kjVar.setItemCount(i3);
+                kjVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+            default:
+                qj qjVar = (qj) uz7Var;
+                this.b = true;
+                Point point2 = bm.q;
+                i3 = point2.x > point2.y ? 3 : 5;
+                qjVar.setItemCount(i3);
+                qjVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+            default:
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
+                break;
+        }
     }
 }

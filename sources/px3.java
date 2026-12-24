@@ -1,200 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class px3 implements Comparable {
-    public static final long b;
-    public static final long c;
-    public static final /* synthetic */ int d = 0;
-    public final long a;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    static {
-        int i = rx3.a;
-        b = v5f.a(4611686018427387903L);
-        c = v5f.a(-4611686018427387903L);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class px3 extends FrameLayout {
+    public final EditTextBoldCursor a;
+
+    public px3(Context context) {
+        super(context);
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.a = editTextBoldCursor;
+        r1c.X(editTextBoldCursor, p0c.A6, null);
+        r1c.D(editTextBoldCursor, p0c.B6, null);
+        editTextBoldCursor.setTextSize(1, 16.0f);
+        editTextBoldCursor.setLines(1);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setEllipsize(TextUtils.TruncateAt.END);
+        editTextBoldCursor.setGravity((wi6.a0 ? 5 : 3) | 16);
+        editTextBoldCursor.setBackgroundDrawable(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setInputType(editTextBoldCursor.getInputType() | TLObject.FLAG_14);
+        addView(editTextBoldCursor, n6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
-    public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
-        CharSequence charSequence;
-        sb.append(i);
-        if (i2 != 0) {
-            sb.append('.');
-            String valueOf = String.valueOf(i2);
-            valueOf.getClass();
-            if (i3 < 0) {
-                nn6.k(nk4.p(i3, "Desired length ", " is less than zero."));
-                return;
-            }
-            if (i3 <= valueOf.length()) {
-                charSequence = valueOf.subSequence(0, valueOf.length());
-            } else {
-                StringBuilder sb2 = new StringBuilder(i3);
-                int length = i3 - valueOf.length();
-                int i4 = 1;
-                if (1 <= length) {
-                    while (true) {
-                        sb2.append('0');
-                        if (i4 == length) {
-                            break;
-                        } else {
-                            i4++;
-                        }
-                    }
-                }
-                sb2.append((CharSequence) valueOf);
-                charSequence = sb2;
-            }
-            String obj = charSequence.toString();
-            int i5 = -1;
-            int length2 = obj.length() - 1;
-            if (length2 >= 0) {
-                while (true) {
-                    int i6 = length2 - 1;
-                    if (obj.charAt(length2) == '0') {
-                        if (i6 < 0) {
-                            break;
-                        } else {
-                            length2 = i6;
-                        }
-                    } else {
-                        i5 = length2;
-                        break;
-                    }
-                }
-            }
-            int i7 = i5 + 1;
-            if (z || i7 >= 3) {
-                sb.append((CharSequence) obj, 0, ((i5 + 3) / 3) * 3);
-            } else {
-                sb.append((CharSequence) obj, 0, i7);
-            }
-        }
-        sb.append(str);
+    public final void a(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.a;
+        editTextBoldCursor.setText("");
+        editTextBoldCursor.setHint(str);
+        setWillNotDraw(true);
     }
 
-    public static int b(long j, long j2) {
-        long j3 = j ^ j2;
-        if (j3 >= 0 && (((int) j3) & 1) != 0) {
-            int i = (((int) j) & 1) - (((int) j2) & 1);
-            return j < 0 ? -i : i;
-        }
-        if (j < j2) {
-            return -1;
-        }
-        return j == j2 ? 0 : 1;
+    public String getText() {
+        return this.a.getText().toString();
     }
 
-    public static final boolean c(long j) {
-        return j == b || j == c;
+    public EditTextBoldCursor getTextView() {
+        return this.a;
     }
 
-    public static final long d(long j, tx3 tx3Var) {
-        if (j == b) {
-            return Long.MAX_VALUE;
-        }
-        if (j == c) {
-            return Long.MIN_VALUE;
-        }
-        return tx3Var.a.convert(j >> 1, ((((int) j) & 1) == 0 ? tx3.b : tx3.c).a);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(50.0f));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - bm.M(42.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return b(this.a, ((px3) obj).a);
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof px3) {
-            return this.a == ((px3) obj).a;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        int i;
-        long j = this.a;
-        if (j == 0) {
-            return "0s";
-        }
-        if (j == b) {
-            return "Infinity";
-        }
-        if (j == c) {
-            return "-Infinity";
-        }
-        int i2 = 0;
-        boolean z = j < 0;
-        StringBuilder sb = new StringBuilder();
-        if (z) {
-            sb.append('-');
-        }
-        if (j < 0) {
-            j = (((int) j) & 1) + ((-(j >> 1)) << 1);
-            int i3 = rx3.a;
-        }
-        long d2 = d(j, tx3.h);
-        int d3 = c(j) ? 0 : (int) (d(j, tx3.f) % 24);
-        int d4 = c(j) ? 0 : (int) (d(j, tx3.e) % 60);
-        int d5 = c(j) ? 0 : (int) (d(j, tx3.d) % 60);
-        if (c(j)) {
-            i = 0;
-        } else {
-            int i4 = ((int) j) & 1;
-            long j2 = j >> 1;
-            i = (int) (i4 == 1 ? (j2 % 1000) * 1000000 : j2 % 1000000000);
-        }
-        boolean z2 = d2 != 0;
-        boolean z3 = d3 != 0;
-        boolean z4 = d4 != 0;
-        boolean z5 = (d5 == 0 && i == 0) ? false : true;
-        if (z2) {
-            sb.append(d2);
-            sb.append('d');
-            i2 = 1;
-        }
-        if (z3 || (z2 && (z4 || z5))) {
-            int i5 = i2 + 1;
-            if (i2 > 0) {
-                sb.append(' ');
-            }
-            sb.append(d3);
-            sb.append('h');
-            i2 = i5;
-        }
-        if (z4 || (z5 && (z3 || z2))) {
-            int i6 = i2 + 1;
-            if (i2 > 0) {
-                sb.append(' ');
-            }
-            sb.append(d4);
-            sb.append('m');
-            i2 = i6;
-        }
-        if (z5) {
-            int i7 = i2 + 1;
-            if (i2 > 0) {
-                sb.append(' ');
-            }
-            if (d5 != 0 || z2 || z3 || z4) {
-                a(sb, d5, i, 9, "s", false);
-            } else if (i >= 1000000) {
-                a(sb, i / 1000000, i % 1000000, 6, "ms", false);
-            } else if (i >= 1000) {
-                a(sb, i / 1000, i % 1000, 3, "us", false);
-            } else {
-                sb.append(i);
-                sb.append("ns");
-            }
-            i2 = i7;
-        }
-        if (z && i2 > 1) {
-            sb.insert(1, '(').append(')');
-        }
-        return sb.toString();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
     }
 }

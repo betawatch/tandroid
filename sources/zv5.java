@@ -1,26 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class zv5 {
-    public final i6c a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public boolean e;
-    public gh h;
-    public rw1 i;
-    public rw1 j;
-    public uw1 k;
-    public xw1 m;
-    public boolean f = true;
-    public boolean g = true;
-    public short l = 200;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    public zv5(i6c i6cVar, int i, boolean z, boolean z2) {
-        this.a = i6cVar;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class zv5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public fd9 c;
+    public LinearLayout d;
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30));
+    }
+
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        r1c.q(textView);
+        textView.setTextColor(i);
     }
 }

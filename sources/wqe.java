@@ -1,33 +1,19 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.ref.Reference;
-import java.lang.ref.ReferenceQueue;
-import java.util.List;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class wqe extends psf {
-    public final hsa a = new hsa((byte) 19);
+public final class wqe implements m08 {
+    public static final wqe a = new wqe();
 
-    @Override // psf
-    public final void a(Exception exc) {
-        exc.printStackTrace();
-        hsa hsaVar = this.a;
-        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) hsaVar.b;
-        ReferenceQueue referenceQueue = (ReferenceQueue) hsaVar.c;
-        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
-            concurrentHashMap.remove(poll);
+    static {
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        List<Throwable> list = (List) concurrentHashMap.get(new lqe(exc));
-        if (list == null) {
-            return;
-        }
-        synchronized (list) {
-            for (Throwable th : list) {
-                System.err.print("Suppressed: ");
-                th.printStackTrace();
-            }
-        }
+        throw null;
     }
 }

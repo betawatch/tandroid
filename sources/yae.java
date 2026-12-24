@@ -1,25 +1,19 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class yae extends bdf {
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ fce c;
+public final class yae implements m08 {
+    public static final yae a = new yae();
 
-    public yae(TaskCompletionSource taskCompletionSource, fce fceVar) {
-        this.b = taskCompletionSource;
-        this.c = fceVar;
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
     }
 
-    @Override // hif
-    public final void t(yve yveVar) {
-        amf.a(yveVar.a, null, this.b);
-    }
-
-    @Override // hif
-    public final void zze() {
-        this.c.T();
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

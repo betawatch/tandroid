@@ -1,23 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class v6a implements x7a {
-    public final /* synthetic */ x6a a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class v6a implements View.OnClickListener {
+    public final /* synthetic */ sy0 a;
 
-    public v6a(x6a x6aVar) {
-        this.a = x6aVar;
+    public v6a(sy0 sy0Var) {
+        this.a = sy0Var;
     }
 
-    @Override // x7a
-    public final void onRejoinRequested() {
-        cm.f3(new w0a(this, (byte) 8));
-    }
-
-    @Override // x7a
-    public final void onStreamChannels(ArrayList arrayList) {
-        cm.f3(new ay9(this, arrayList, (byte) 17));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        w6a w6aVar = (w6a) this.a.d;
+        for (int i = 0; i < w6aVar.e.size(); i++) {
+            fc7 fc7Var = (fc7) w6aVar.e.get(i);
+            boolean z = w6aVar.I;
+            int i2 = znc.t0;
+            if (z) {
+                uf4.I(k5.a(i2).a).g(fc7Var.I0());
+            } else {
+                uf4.I(k5.a(i2).a).a0(fc7Var.I0(), fc7Var, 0, 0);
+                ot3.q(w6aVar.d).y();
+            }
+        }
+        w6aVar.d(true);
     }
 }

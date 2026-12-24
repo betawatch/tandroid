@@ -1,146 +1,213 @@
 // default package
 
-import android.graphics.drawable.ShapeDrawable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.UsersSelectActivity;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kab implements yvc {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class kab extends si9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pcb b;
-    public final /* synthetic */ y65[] c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ kab(pcb pcbVar, y65[] y65VarArr, byte b) {
+    public /* synthetic */ kab(Object obj, byte b) {
         this.a = b;
-        this.b = pcbVar;
-        this.c = y65VarArr;
+        this.b = obj;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
+    @Override // si9
+    public final void a(RecyclerView recyclerView, int i) {
+        lh9 lh9Var;
+        m7d m7dVar;
         byte b = this.a;
-        y65[] y65VarArr = this.c;
+        Object obj = this.b;
         switch (b) {
-            case 0:
-                Long l = (Long) obj;
-                y65 y65Var = y65VarArr[0];
-                if (y65Var != null) {
-                    y65Var.dismiss();
+            case 5:
+                if (i == 0) {
+                    ((k3c) obj).t0 = false;
+                    break;
                 }
-                this.b.K1(l.longValue());
                 break;
-            default:
-                Long l2 = (Long) obj;
-                long longValue = l2.longValue();
-                pcb pcbVar = this.b;
-                if (longValue != -97) {
-                    if (l2.longValue() != -99 && l2.longValue() != -98) {
-                        long longValue2 = l2.longValue();
-                        y65 y65Var2 = y65VarArr[0];
-                        TL_stars.TL_starGiftUnique y1 = pcbVar.y1();
-                        if (pcbVar.E2() != null && y1 != null && !TextUtils.isEmpty(y1.slug)) {
-                            ee eeVar = new ee(3, pcbVar.K0, pcbVar.getContext());
-                            eeVar.r(300L);
-                            TL_stars.depositStarGift depositstargift = new TL_stars.depositStarGift();
-                            depositstargift.peer = ep7.s1(pcbVar.a).j1(longValue2);
-                            depositstargift.slug = y1.slug;
-                            ConnectionsManager.getInstance(pcbVar.a).sendRequestTyped(depositstargift, new tc((byte) 0), new hr3(pcbVar, eeVar, y65Var2, longValue2));
+            case 6:
+                if (i == 1) {
+                    bm.x1(((x5c) obj).getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            case 7:
+                if (i == 1) {
+                    bm.x1(((cac) obj).getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            case 10:
+                if (i == 1) {
+                    bm.x1(((toc) obj).Q1.getEditText());
+                    break;
+                }
+                break;
+            case 12:
+                jpc jpcVar = (jpc) obj;
+                r6a r6aVar = jpcVar.j1;
+                if (i == 0 && jpcVar.w1) {
+                    if (bm.M(13.0f) + jpcVar.t1 + jpcVar.r0 < (bm.m << 1) && r6aVar.canScrollVertically(1) && (lh9Var = (lh9) r6aVar.N(0)) != null) {
+                        View view = lh9Var.a;
+                        if (view.getTop() > 0) {
+                            r6aVar.C0(0, view.getTop(), null);
                             break;
                         }
                     }
-                } else {
-                    y65 y65Var3 = y65VarArr[0];
-                    TL_stars.TL_starGiftUnique y12 = pcbVar.y1();
-                    if (pcbVar.E2() != null && y12 != null && !TextUtils.isEmpty(y12.slug)) {
-                        long e = ztc.h(pcbVar.a).e();
-                        TextView textView = new TextView(pcbVar.getContext());
-                        textView.setTextSize(1, 13.0f);
-                        int i = j6c.l5;
-                        m7c.X(textView, i, pcbVar.K0);
-                        textView.setGravity(17);
-                        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
-                        spannableStringBuilder.setSpan(new xm6(cm.M(160.0f), textView), 0, spannableStringBuilder.length(), 33);
-                        textView.setText(spannableStringBuilder);
-                        TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr = new TL_stars.starGiftDepositPayload[1];
-                        long[] jArr = new long[1];
-                        Runnable[] runnableArr = new Runnable[1];
-                        boolean[] zArr = new boolean[1];
-                        TL_stars.depositStarGift depositstargift2 = new TL_stars.depositStarGift();
-                        depositstargift2.peer = ep7.s1(pcbVar.a).j1(e);
-                        depositstargift2.slug = y12.slug;
-                        ConnectionsManager.getInstance(pcbVar.a).sendRequestTyped(depositstargift2, new tc((byte) 0), new ve5((Object) pcbVar, (Object) zArr, (Object) textView, (Object) stargiftdepositpayloadArr, (Object) runnableArr, (Object) jArr, (byte) 5));
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, pcbVar.K0, pcbVar.getContext());
-                        String M0 = on6.M0(2131750032, null);
-                        ee eeVar2 = alertDialog$Builder.a;
-                        eeVar2.V = M0;
-                        eeVar2.X = on6.M0(2131750030, null);
-                        TLRPC.User f = ztc.h(pcbVar.a).f();
-                        LinearLayout linearLayout = new LinearLayout(pcbVar.getContext());
-                        linearLayout.setOrientation(1);
-                        FrameLayout frameLayout = new FrameLayout(pcbVar.getContext());
-                        int M = cm.M(20.0f);
-                        int i2 = j6c.d5;
-                        ShapeDrawable Y = j6c.Y(M, j6c.p1(0.045f, j6c.u0(i2, pcbVar.K0)));
-                        i7c K = m7c.K(0.045f, i2);
-                        f6c f6cVar = pcbVar.K0;
-                        frameLayout.setBackground(Y);
-                        m7c.j(frameLayout, Y, K, null, f6cVar);
-                        xf0 xf0Var = new xf0(pcbVar.getContext());
-                        xf0Var.setRoundRadius(cm.M(21.0f));
-                        ld0 ld0Var = new ld0((f6c) null);
-                        ld0Var.q(f);
-                        xf0Var.g(f, ld0Var);
-                        frameLayout.addView(xf0Var, zdf.d(42, 42.0f, 19, 12.0f, 0.0f, 0.0f, 0.0f));
-                        TextView textView2 = new TextView(pcbVar.getContext());
-                        xv2.t(textView2, 1, 16.0f);
-                        m7c.X(textView2, i2, pcbVar.K0);
-                        textView2.setSingleLine();
-                        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
-                        textView2.setEllipsize(truncateAt);
-                        textView2.setText(m14.m(muc.r(f), textView2.getPaint().getFontMetricsInt(), false, null, 0));
-                        frameLayout.addView(textView2, zdf.d(-1, -2.0f, 51, 66.0f, 11.0f, 12.0f, 0.0f));
-                        TextView textView3 = new TextView(pcbVar.getContext());
-                        textView3.setTextSize(1, 14.0f);
-                        m7c.X(textView3, i, pcbVar.K0);
-                        textView3.setSingleLine();
-                        textView3.setEllipsize(truncateAt);
-                        if (f != null) {
-                            if (!TextUtils.isEmpty(f.phone)) {
-                                textView3.setText(om8.g().f("+" + f.phone));
-                            } else if (muc.p(f) != null) {
-                                textView3.setText("@" + muc.p(f));
+                }
+                break;
+            case 13:
+                if (i == 1) {
+                    bm.x1(((UsersSelectActivity) obj).c);
+                    break;
+                }
+                break;
+            case 15:
+                if (i == 1 && (m7dVar = ((s4d) obj).o0) != null) {
+                    m7dVar.a();
+                    break;
+                }
+                break;
+            case 18:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                if (i == 1) {
+                    bm.x1(wallpapersListActivity.getParentActivity().getCurrentFocus());
+                }
+                wallpapersListActivity.g0 = i != 0;
+                break;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:103:0x0144, code lost:
+    
+        if (r4.L() != false) goto L89;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x00dc, code lost:
+    
+        if (r4.L() != false) goto L63;
+     */
+    @Override // si9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        dxa dxaVar;
+        dxa dxaVar2;
+        o4d o4dVar;
+        byte b = this.a;
+        boolean z = false;
+        boolean z2 = false;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                fbb fbbVar = (fbb) obj;
+                mn0 mn0Var = fbbVar.Y;
+                if (!fbbVar.c.canScrollVertically(-1)) {
+                    dxaVar = ((e) fbbVar).simpleActionBar;
+                    break;
+                }
+                z = true;
+                mn0Var.a(z, true);
+                break;
+            case 1:
+                cbb cbbVar = (cbb) obj;
+                pmc pmcVar = cbbVar.a;
+                if (pmcVar.canScrollVertically(1)) {
+                    for (int i3 = 0; i3 < pmcVar.getChildCount(); i3++) {
+                        if (!(pmcVar.getChildAt(i3) instanceof po4)) {
+                        }
+                    }
+                    break;
+                }
+                cbbVar.h.run();
+                break;
+            case 2:
+                pdb pdbVar = (pdb) obj;
+                if (pdbVar.v0.size() != pdbVar.w0.size() && !pdbVar.A0 && pdbVar.U.M0() > pdbVar.X.d0 - 20) {
+                    pdbVar.k0();
+                    break;
+                }
+                break;
+            case 3:
+                ((ngb) obj).Q0();
+                break;
+            case 4:
+                hub hubVar = (hub) obj;
+                mn0 mn0Var2 = hubVar.Y;
+                if (!hubVar.c.canScrollVertically(-1)) {
+                    dxaVar2 = ((e) hubVar).simpleActionBar;
+                    break;
+                }
+                z2 = true;
+                mn0Var2.a(z2, true);
+                break;
+            case 5:
+                k3c k3cVar = (k3c) obj;
+                k3cVar.w0.n1();
+                k3cVar.t0 = true;
+                break;
+            case 8:
+                occ occVar = (occ) obj;
+                if (occVar.p0 && occVar.b0.M0() + 5 >= occVar.n0) {
+                    occVar.L(occVar.e0);
+                }
+                scc sccVar = occVar.w0;
+                if (sccVar.t0) {
+                    if (i != 0 || i2 != 0) {
+                        bm.x1(sccVar.q0.getSearchField());
+                        break;
+                    }
+                }
+                break;
+            case 9:
+                ((wmc) obj).U0();
+                break;
+            case 11:
+                ((dpc) obj).U0();
+                break;
+            case 12:
+                ((jpc) obj).H0();
+                break;
+            case 14:
+                ((nwc) obj).invalidate();
+                break;
+            case 15:
+                s4d s4dVar = (s4d) obj;
+                if (i2 != 0 && recyclerView.getScrollState() == 1 && (o4dVar = s4dVar.y0) != null && o4dVar.f) {
+                    o4dVar.d = true;
+                }
+                s4dVar.c1();
+                break;
+            case 16:
+                int[] iArr = (int[]) obj;
+                iArr[0] = iArr[0] + i2;
+                break;
+            case 17:
+                m8d m8dVar = (m8d) obj;
+                if (m8dVar.a.J1) {
+                    bm.x1(m8dVar.O);
+                    break;
+                }
+                break;
+            case 18:
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
+                if (wallpapersListActivity.G.getAdapter() == wallpapersListActivity.I) {
+                    int K0 = wallpapersListActivity.J.K0();
+                    int abs = K0 != -1 ? Math.abs(wallpapersListActivity.J.M0() - K0) + 1 : 0;
+                    if (abs > 0) {
+                        int A = wallpapersListActivity.J.A();
+                        if (abs != 0 && K0 + abs > A - 2) {
+                            nad nadVar = wallpapersListActivity.I;
+                            if (!nadVar.f && nadVar.s == 0) {
+                                nadVar.F(nadVar.h, nadVar.r, true);
+                                break;
                             }
                         }
-                        frameLayout.addView(textView3, zdf.d(-1, -2.0f, 51, 66.0f, 33.0f, 12.0f, 0.0f));
-                        linearLayout.addView(frameLayout, zdf.k(20.0f, 0.0f, 20.0f, 16.0f, -1, 62));
-                        TextView textView4 = new TextView(pcbVar.getContext());
-                        textView4.setTextSize(1, 15.0f);
-                        m7c.X(textView4, i2, pcbVar.K0);
-                        le9.q(textView4, 17, null, 2131750033);
-                        linearLayout.addView(textView4, zdf.k(24.0f, 0.0f, 24.0f, 0.0f, -1, -2));
-                        LinearLayout linearLayout2 = new LinearLayout(pcbVar.getContext());
-                        linearLayout2.setOrientation(0);
-                        linearLayout2.setGravity(16);
-                        pcbVar.W0(linearLayout2, R.drawable.msg_openprofile, 14, i, on6.M0(2131747977, null), true);
-                        pcbVar.W0(linearLayout2, R.drawable.menu_gift, 14, i, on6.M0(2131746282, null), false);
-                        linearLayout.addView(linearLayout2, zdf.t(-2, -2, 1, 0, 7, 0, 3));
-                        linearLayout.addView(textView, zdf.k(24.0f, 4.0f, 24.0f, 4.0f, -1, -2));
-                        alertDialog$Builder.n(linearLayout);
-                        eeVar2.K = (byte) 20;
-                        alertDialog$Builder.j(on6.M0(2131750034, null), new tq1(pcbVar, e, stargiftdepositpayloadArr, jArr, y65Var3));
-                        alertDialog$Builder.g(on6.M0(2131752564, null), null);
-                        eeVar2.setOnDismissListener(new cg(zArr, runnableArr, (byte) 15));
-                        eeVar2.show();
-                        break;
                     }
                 }
                 break;

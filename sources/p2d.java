@@ -1,44 +1,25 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class p2d implements View.OnAttachStateChangeListener {
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        o2d a;
-        q2d q2dVar = (q2d) view.getTag(R.id.tag_view_on_post_draw_state);
-        if (q2dVar == null || (a = yof.a(view, q2dVar)) == null) {
-            return;
-        }
-        ArrayList arrayList = q2dVar.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((oo9) a.a.b).add((t85) obj);
-        }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class p2d implements xo {
+    public final byte a;
+
+    public p2d(l10 l10Var) {
+        this.a = l10Var.a;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        o2d o2dVar;
-        q2d q2dVar = (q2d) view.getTag(R.id.tag_view_on_post_draw_state);
-        if (q2dVar == null || (o2dVar = q2dVar.b) == null) {
-            return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof p2d) || !o9f.a(Integer.valueOf(this.a), Integer.valueOf(((p2d) obj).a)) || !o9f.a(1, 1) || !o9f.a(null, null)) {
+            return false;
         }
-        ArrayList arrayList = q2dVar.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((oo9) o2dVar.a.b).remove((t85) obj);
-        }
-        q2dVar.b = null;
+        Boolean bool = Boolean.TRUE;
+        return o9f.a(bool, bool);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

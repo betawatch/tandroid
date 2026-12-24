@@ -1,19 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ej5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ rk5 a;
+public final /* synthetic */ class ej5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pj5 b;
 
-    public ej5(rk5 rk5Var) {
-        this.a = rk5Var;
+    public /* synthetic */ ej5(pj5 pj5Var, byte b) {
+        this.a = b;
+        this.b = pj5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.P2 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pj5 pj5Var = this.b;
+        switch (b) {
+            case 0:
+                pj5Var.finishFragment();
+                break;
+            case 1:
+                pj5Var.k0();
+                pj5Var.g0();
+                break;
+            case 2:
+                pj5Var.getClass();
+                pj5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
+                break;
+            default:
+                pj5Var.n.postOnAnimation(new ej5(pj5Var, (byte) 1));
+                break;
+        }
     }
 }

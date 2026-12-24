@@ -1,145 +1,121 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class oof {
-    public static int[] a(String str) {
-        int i;
-        int[] iArr = new int[4];
-        if (TextUtils.isEmpty(str)) {
-            iArr[0] = -1;
-            return iArr;
-        }
-        int length = str.length();
-        int indexOf = str.indexOf(35);
-        if (indexOf != -1) {
-            length = indexOf;
-        }
-        int indexOf2 = str.indexOf(63);
-        if (indexOf2 == -1 || indexOf2 > length) {
-            indexOf2 = length;
-        }
-        int indexOf3 = str.indexOf(47);
-        if (indexOf3 == -1 || indexOf3 > indexOf2) {
-            indexOf3 = indexOf2;
-        }
-        int indexOf4 = str.indexOf(58);
-        if (indexOf4 > indexOf3) {
-            indexOf4 = -1;
-        }
-        int i2 = indexOf4 + 2;
-        if (i2 < indexOf2 && str.charAt(indexOf4 + 1) == '/' && str.charAt(i2) == '/') {
-            i = str.indexOf(47, indexOf4 + 3);
-            if (i == -1 || i > indexOf2) {
-                i = indexOf2;
-            }
-        } else {
-            i = indexOf4 + 1;
-        }
-        iArr[0] = indexOf4;
-        iArr[1] = i;
-        iArr[2] = indexOf2;
-        iArr[3] = length;
-        return iArr;
+public enum oof implements z0e {
+    b(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(9),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(xw7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(xw7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(xw7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(xw7.r1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.s1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.t1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(xw7.u1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.A1),
+    c(xw7.e3),
+    d(xw7.f3),
+    e(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(xw7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(xw7.j3),
+    f(xw7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF452(xw7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF465(xw7.Y4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF478(xw7.Z4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF491(xw7.a5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF504(xw7.b5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF517(400),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF530(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF543(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF556(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF569(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF582(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF595(406),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF608(407),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF621(500),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF634(501),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF647(600),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF660(601),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF673(602),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF686(603),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF699(9999);
+
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    oof(int i) {
+        this.a = i;
     }
 
-    public static String b(StringBuilder sb, int i, int i2) {
-        int i3;
-        int i4;
-        if (i >= i2) {
-            return sb.toString();
-        }
-        if (sb.charAt(i) == '/') {
-            i++;
-        }
-        int i5 = i;
-        int i6 = i5;
-        while (i5 <= i2) {
-            if (i5 == i2) {
-                i3 = i5;
-            } else if (sb.charAt(i5) == '/') {
-                i3 = i5 + 1;
-            } else {
-                i5++;
-            }
-            int i7 = i6 + 1;
-            if (i5 == i7 && sb.charAt(i6) == '.') {
-                sb.delete(i6, i3);
-                i2 -= i3 - i6;
-            } else {
-                if (i5 == i6 + 2 && sb.charAt(i6) == '.' && sb.charAt(i7) == '.') {
-                    i4 = sb.lastIndexOf("/", i6 - 2) + 1;
-                    int i8 = i4 > i ? i4 : i;
-                    sb.delete(i8, i3);
-                    i2 -= i3 - i8;
-                } else {
-                    i4 = i5 + 1;
-                }
-                i6 = i4;
-            }
-            i5 = i6;
-        }
-        return sb.toString();
-    }
-
-    public static String c(String str, String str2) {
-        StringBuilder sb = new StringBuilder();
-        if (str == null) {
-            str = "";
-        }
-        if (str2 == null) {
-            str2 = "";
-        }
-        int[] a = a(str2);
-        if (a[0] != -1) {
-            sb.append(str2);
-            b(sb, a[1], a[2]);
-            return sb.toString();
-        }
-        int[] a2 = a(str);
-        if (a[3] == 0) {
-            sb.append((CharSequence) str, 0, a2[3]);
-            sb.append(str2);
-            return sb.toString();
-        }
-        if (a[2] == 0) {
-            sb.append((CharSequence) str, 0, a2[2]);
-            sb.append(str2);
-            return sb.toString();
-        }
-        int i = a[1];
-        if (i != 0) {
-            int i2 = a2[0] + 1;
-            sb.append((CharSequence) str, 0, i2);
-            sb.append(str2);
-            return b(sb, a[1] + i2, i2 + a[2]);
-        }
-        if (str2.charAt(i) == '/') {
-            sb.append((CharSequence) str, 0, a2[1]);
-            sb.append(str2);
-            int i3 = a2[1];
-            return b(sb, i3, a[2] + i3);
-        }
-        int i4 = a2[0] + 2;
-        int i5 = a2[1];
-        if (i4 >= i5 || i5 != a2[2]) {
-            int lastIndexOf = str.lastIndexOf(47, a2[2] - 1);
-            int i6 = lastIndexOf == -1 ? a2[1] : lastIndexOf + 1;
-            sb.append((CharSequence) str, 0, i6);
-            sb.append(str2);
-            return b(sb, a2[1], i6 + a[2]);
-        }
-        sb.append((CharSequence) str, 0, i5);
-        sb.append('/');
-        sb.append(str2);
-        int i7 = a2[1];
-        return b(sb, i7, a[2] + i7 + 1);
-    }
-
-    public static Uri d(String str, String str2) {
-        return Uri.parse(c(str, str2));
+    @Override // z0e
+    public final int zza() {
+        return this.a;
     }
 }

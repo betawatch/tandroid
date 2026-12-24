@@ -1,66 +1,118 @@
 // default package
 
-import android.net.Uri;
 import android.os.Bundle;
-import j$.util.Objects;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class m57 {
-    public CharSequence A;
-    public CharSequence B;
-    public CharSequence C;
-    public Integer D;
-    public Integer E;
-    public CharSequence F;
-    public CharSequence G;
-    public CharSequence H;
-    public Integer I;
-    public Bundle J;
-    public uz5 K;
-    public CharSequence a;
-    public CharSequence b;
-    public CharSequence c;
-    public CharSequence d;
-    public CharSequence e;
-    public CharSequence f;
-    public CharSequence g;
-    public Long h;
-    public ti9 i;
-    public ti9 j;
-    public byte[] k;
-    public l51 l;
-    public Integer m;
-    public Uri n;
-    public Integer o;
-    public Integer p;
-    public Integer q;
-    public Boolean r;
-    public Boolean s;
-    public Integer t;
-    public Integer u;
-    public Integer v;
-    public Integer w;
-    public Integer x;
-    public Integer y;
-    public CharSequence z;
+public final /* synthetic */ class m57 implements y57 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z57 b;
 
-    public m57() {
-        xu4 xu4Var = uz5.b;
-        this.K = hp9.e;
+    public /* synthetic */ m57(z57 z57Var, td9 td9Var) {
+        this.a = (byte) 1;
+        this.b = z57Var;
     }
 
-    public final void a(int i, byte[] bArr) {
-        if (this.k == null || i == 3 || !Objects.equals(this.m, 3)) {
-            this.k = (byte[]) bArr.clone();
-            this.l = null;
-            this.m = Integer.valueOf(i);
+    @Override // y57
+    public final void a(g47 g47Var) {
+        byte b = this.a;
+        z57 z57Var = this.b;
+        switch (b) {
+            case 0:
+                z57Var.j.m(g47Var);
+                break;
+            case 1:
+                i57 i57Var = z57Var.j;
+                i57Var.t();
+                if (i57Var.t.S0() != null) {
+                    eyf eyfVar = i57Var.e;
+                    i57Var.q(g47Var);
+                    eyfVar.getClass();
+                    v1f.c(new mla(-6));
+                    break;
+                }
+                break;
+            case 2:
+                i57 i57Var2 = z57Var.j;
+                i57Var2.t();
+                i57Var2.t.S();
+                break;
+            case 3:
+                i57 i57Var3 = z57Var.j;
+                i57Var3.t();
+                i57Var3.t.C();
+                break;
+            case 4:
+                i57 i57Var4 = z57Var.j;
+                i57Var4.t();
+                i57Var4.t.L0();
+                break;
+            case 5:
+                i57 i57Var5 = z57Var.j;
+                i57Var5.t();
+                i57Var5.t.K0();
+                break;
+            case 6:
+                i57 i57Var6 = z57Var.j;
+                i57Var6.getClass();
+                zu5 c = v1f.c(Boolean.TRUE);
+                e57 e57Var = new e57(i57Var6, g47Var, true);
+                c.b(new dx4(c, e57Var, (byte) 0), new wg2(i57Var6, (byte) 3));
+                break;
+            case 7:
+                i57 i57Var7 = z57Var.j;
+                i57Var7.t();
+                i57Var7.t.a();
+                break;
+            case 8:
+                i57 i57Var8 = z57Var.j;
+                i57Var8.t();
+                i57Var8.t.stop();
+                break;
+            case 9:
+                i57 i57Var9 = z57Var.j;
+                i57Var9.t();
+                br8 br8Var = i57Var9.t;
+                if (!spc.d0(br8Var, i57Var9.p)) {
+                    if (br8Var != null && br8Var.m0(1)) {
+                        br8Var.c();
+                        break;
+                    }
+                } else {
+                    spc.L(br8Var);
+                    break;
+                }
+                break;
+            case 10:
+                i57 i57Var10 = z57Var.j;
+                i57Var10.t();
+                i57Var10.t.J0();
+                break;
+            case 11:
+                i57 i57Var11 = z57Var.j;
+                i57Var11.t();
+                i57Var11.t.d0();
+                break;
+            default:
+                i57 i57Var12 = z57Var.j;
+                i57Var12.t();
+                br8 br8Var2 = i57Var12.t;
+                String str = spc.a;
+                if (br8Var2 != null && br8Var2.m0(1)) {
+                    br8Var2.c();
+                    break;
+                }
+                break;
         }
     }
 
-    public final void b(byte[] bArr, Integer num) {
-        this.k = bArr == null ? null : (byte[]) bArr.clone();
-        this.l = null;
-        this.m = num;
+    public /* synthetic */ m57(z57 z57Var, byte b) {
+        this.a = b;
+        this.b = z57Var;
+    }
+
+    public /* synthetic */ m57(z57 z57Var, lka lkaVar, Bundle bundle) {
+        this.a = (byte) 0;
+        this.b = z57Var;
     }
 }

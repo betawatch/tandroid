@@ -1,31 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class qw4 implements sfa {
-    public final sfa a;
-
-    public qw4(sfa sfaVar) {
-        this.a = sfaVar;
-    }
-
-    @Override // sfa
-    public final boolean c() {
-        return this.a.c();
-    }
-
-    @Override // sfa
-    public final boolean e() {
-        return this.a.e();
-    }
-
-    @Override // sfa
-    public rfa f(long j) {
-        return this.a.f(j);
-    }
-
-    @Override // sfa
-    public long h() {
-        return this.a.h();
-    }
+public interface qw4 extends pw4 {
+    Object a(Object obj, Object obj2, Object obj3);
 }

@@ -1,23 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface rn4 {
-    void a(float f);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class rn4 extends ir {
+    public static final rn4 e;
 
-    boolean b();
-
-    void e();
-
-    boolean f(un4 un4Var);
-
-    boolean h();
-
-    void j(int i);
-
-    void l(int i, int i2);
-
-    int m(int i);
-
-    void p(sn4 sn4Var, boolean z);
+    static {
+        int[] iArr = new int[32];
+        for (int i = 0; i < 32; i++) {
+            iArr[i] = 5;
+        }
+        e = new rn4(iArr);
+    }
 }

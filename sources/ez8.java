@@ -1,54 +1,18 @@
 // default package
 
-import java.io.Serializable;
-import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ez8 implements dz8, Serializable {
-    public final List a;
+public final class ez8 extends oz2 {
+    public yg4 a;
+    public /* synthetic */ Object b;
+    public int c;
 
-    public ez8(List list) {
-        this.a = list;
-    }
-
-    @Override // dz8
-    public final boolean apply(Object obj) {
-        int i = 0;
-        while (true) {
-            List list = this.a;
-            if (i >= list.size()) {
-                return true;
-            }
-            if (!((dz8) list.get(i)).apply(obj)) {
-                return false;
-            }
-            i++;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ez8) {
-            return this.a.equals(((ez8) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 306654252;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Predicates.and(");
-        boolean z = true;
-        for (Object obj : this.a) {
-            if (!z) {
-                sb.append(',');
-            }
-            sb.append(obj);
-            z = false;
-        }
-        sb.append(')');
-        return sb.toString();
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return xaf.a(null, null, this);
     }
 }

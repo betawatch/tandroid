@@ -1,64 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class qs9 extends FrameLayout {
-    public final TextView a;
-    public final mi6 b;
-    public final TextView c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class qs9 {
+    public final /* synthetic */ ht9 a;
 
-    public qs9(Context context, gs9 gs9Var, f6c f6cVar) {
-        super(context);
-        LinearLayout k = le9.k(context, 1);
-        addView(k, zdf.e(-1, -2, 23));
-        xf0 xf0Var = new xf0(context);
-        xf0Var.setImageDrawable(new bi9(R.raw.utyan_empty, cm.M(130.0f), cm.M(130.0f)));
-        k.addView(xf0Var, zdf.r(v18.N1, v18.N1, 17));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        m7c.X(textView, j6c.A6, f6cVar);
-        textView.setTextSize(1, 17.0f);
-        textView.setGravity(17);
-        textView.setTypeface(cm.o());
-        textView.setText(on6.M0(2131749924, null));
-        k.addView(textView, zdf.t(-2, -2, 17, 32, 12, 32, 9));
-        mi6 mi6Var = new mi6(context, null);
-        this.b = mi6Var;
-        m7c.X(mi6Var, j6c.u6, f6cVar);
-        m7c.G(mi6Var, j6c.Rc, f6cVar);
-        mi6Var.setTextSize(1, 14.0f);
-        mi6Var.setGravity(17);
-        mi6Var.setText(on6.M0(2131749925, null));
-        mi6Var.setMaxWidth(cm.M(200.0f));
-        k.addView(mi6Var, zdf.t(-2, -2, 17, 32, 0, 32, 12));
-        TextView textView2 = new TextView(context);
-        this.c = textView2;
-        int i = j6c.xi;
-        m7c.X(textView2, i, f6cVar);
-        w2a V = j6c.V(j6c.p1(0.1f, j6c.u0(i, f6cVar)), 6, 6);
-        i7c K = m7c.K(0.1f, i);
-        textView2.setBackground(V);
-        m7c.j(textView2, V, null, K, f6cVar);
-        textView2.setGravity(17);
-        textView2.setText(on6.M0(2131749926, null));
-        textView2.setPadding(cm.M(13.0f), 0, cm.M(13.0f), 0);
-        nkf.a(textView2);
-        k.addView(textView2, zdf.t(-2, 27, 17, 32, 0, 32, 12));
-        textView2.setOnClickListener(gs9Var);
+    public qs9(ht9 ht9Var) {
+        this.a = ht9Var;
     }
 
-    public void setUnlisted(CharSequence charSequence) {
-        this.a.setText(on6.M0(charSequence != null ? 2131749305 : 2131749924, null));
-        CharSequence M0 = charSequence != null ? charSequence : on6.M0(2131749925, null);
-        mi6 mi6Var = this.b;
-        mi6Var.setText(M0);
-        mi6Var.setMaxWidth(cm.M(charSequence != null ? 220.0f : 200.0f));
-        this.c.setVisibility(charSequence != null ? 8 : 0);
+    public final void a(vl0 vl0Var) {
+        ht9 ht9Var = this.a;
+        ArrayList arrayList = ht9Var.t3;
+        int indexOf = arrayList.indexOf(vl0Var);
+        if (indexOf < 0 || !ht9.B3(vl0Var)) {
+            return;
+        }
+        int U3 = ht9Var.U3(indexOf);
+        if (U3 >= arrayList.size()) {
+            U3 = arrayList.size() - 1;
+        }
+        wr9 wr9Var = ht9Var.R3;
+        if (wr9Var != null) {
+            wr9Var.d();
+        }
+        while (U3 >= indexOf) {
+            arrayList.remove(U3);
+            U3--;
+        }
+        vl0 vl0Var2 = null;
+        vl0 vl0Var3 = indexOf > 0 ? (vl0) arrayList.get(indexOf - 1) : null;
+        if (vl0Var3 != null && !vl0Var3.i && !ht9.B3(vl0Var3) && !ht9.I3(vl0Var3.b)) {
+            vl0Var2 = vl0Var3;
+        }
+        if (arrayList.isEmpty()) {
+            vl0Var2 = new vl0(new TL_iv.pageBlockParagraph(), 0, 0);
+            arrayList.add(vl0Var2);
+        }
+        ht9Var.g3.O(false);
+        wr9 wr9Var2 = ht9Var.R3;
+        if (wr9Var2 != null) {
+            wr9Var2.h();
+        }
+        if (vl0Var2 != null) {
+            ht9Var.post(new ds9(ht9Var, vl0Var2, (byte) 23));
+        }
     }
 }

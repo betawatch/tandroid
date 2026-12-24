@@ -1,41 +1,46 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class t5f implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
+public final class t5f extends okf {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
+
+    public t5f(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
-    public static t5f d(byte... bArr) {
-        bArr.getClass();
-        i6f i6fVar = new i6f(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return huf.a(i6fVar);
-        } finally {
-            try {
-                i6fVar.close();
-            } catch (IOException unused) {
-            }
-        }
+    @Override // okf
+    public final void a(ajf ajfVar, ajf ajfVar2) {
+        this.b.lazySet(ajfVar, ajfVar2);
     }
 
-    public int a() {
-        return 0;
+    @Override // okf
+    public final void b(ajf ajfVar, Thread thread) {
+        this.a.lazySet(ajfVar, thread);
     }
 
-    public final t5f b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (t5f) cls.cast(this);
-        }
-        throw new j5f(ny6.n("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
+    @Override // okf
+    public final boolean c(aof aofVar, ive iveVar, ive iveVar2) {
+        return emf.a(this.d, aofVar, iveVar, iveVar2);
     }
 
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+    @Override // okf
+    public final boolean d(aof aofVar, Object obj, Object obj2) {
+        return emf.a(this.e, aofVar, obj, obj2);
+    }
+
+    @Override // okf
+    public final boolean e(aof aofVar, ajf ajfVar, ajf ajfVar2) {
+        return emf.a(this.c, aofVar, ajfVar, ajfVar2);
     }
 }

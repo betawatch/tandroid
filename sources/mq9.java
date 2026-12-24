@@ -1,17 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface mq9 {
-    void A0();
+import android.content.Context;
+import android.view.View;
 
-    void D();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class mq9 extends xkc {
+    public static final /* synthetic */ int b = 0;
 
-    void E();
+    static {
+        xkc.h(new mq9());
+    }
 
-    void G();
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        nq9 nq9Var = (nq9) view;
+        vl0 vl0Var = (vl0) ykcVar.H;
+        hs9 hs9Var = (hs9) ykcVar.I;
+        nq9Var.a = vl0Var;
+        nq9Var.w = hs9Var;
+        nq9Var.x = wi6.a0;
+        nq9Var.c(vl0Var);
+    }
 
-    boolean P();
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new nq9(context, k0cVar);
+    }
 
-    void p0();
+    @Override // xkc
+    public final boolean f() {
+        return false;
+    }
 }

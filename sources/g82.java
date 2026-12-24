@@ -1,49 +1,43 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class g82 implements pn9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class g82 extends dc6 {
+    public final /* synthetic */ x32 r;
 
-    public /* synthetic */ g82(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g82(x32 x32Var, Context context) {
+        super(context);
+        this.r = x32Var;
     }
 
-    @Override // pn9
-    public final void b(View view) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                ((b95) this.b).i++;
-                break;
+    @Override // dc6
+    public final int k(int i, View view) {
+        int i2;
+        q82 q82Var = (q82) this.r.V;
+        if (q82Var.h1) {
+            i = -1;
         }
-    }
-
-    @Override // pn9
-    public final void c(View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
-                if ((view instanceof mn8) && (view.getTag() instanceof Integer)) {
-                    chatAttachAlertPhotoLayout.V.L((mn8) view, ((Integer) view.getTag()).intValue());
-                }
-                boolean z = ChatAttachAlertPhotoLayout.T1;
-                chatAttachAlertPhotoLayout.V0(view, chatAttachAlertPhotoLayout.r0());
-                break;
-            default:
-                ((b95) obj).i++;
-                break;
+        int k = super.k(i, view);
+        if (q82Var.h1) {
+            k += bm.M(160.0f);
         }
+        if (!q82Var.h1) {
+            k = nu9.f(7.0f, q82Var.d1 - q82Var.d.T.c, k);
+        }
+        if (q82Var.h1 && k == 0 && (i2 = q82Var.i1) >= 0) {
+            q82Var.z0(i2);
+            q82Var.i1 = -1;
+        }
+        q82Var.h1 = false;
+        return k;
     }
 
-    private final void a(View view) {
+    @Override // dc6
+    public final int m(int i) {
+        return super.m(i) << 1;
     }
 }

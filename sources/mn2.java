@@ -1,90 +1,115 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
+import android.graphics.Point;
 import android.view.KeyEvent;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class mn2 extends co2 {
-    public final /* synthetic */ int l2;
-    public final /* synthetic */ int m2;
-    public final /* synthetic */ on2 n2;
+public final class mn2 extends gi9 {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ KeyEvent.Callback f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mn2(on2 on2Var, Context context, int i, int i2) {
-        super(context);
-        this.n2 = on2Var;
-        this.l2 = i;
-        this.m2 = i2;
-        this.T1 = 1.0f;
-        this.U1 = new j7b(this, co2.h2);
-        this.V1 = new j7b(this, co2.i2);
-        this.W1 = new j7b(this, co2.j2);
-        this.X1 = new j7b(this, co2.k2);
-        this.Y1 = true;
-        this.Z1 = 1.0f;
-        this.a2 = 1.0f;
-        this.g2 = false;
-        setBackground(null);
-        m7c.X(this, j6c.A6, null);
-        setMovementMethod(null);
-        addTextChangedListener(new d7(this, (byte) 13));
+    public /* synthetic */ mn2(KeyEvent.Callback callback, Context context, Object obj, byte b) {
+        this.c = b;
+        this.f = callback;
+        this.d = context;
+        this.e = obj;
     }
 
-    @Override // android.view.View
-    public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        if (keyEvent.getKeyCode() != 4) {
-            int keyCode = keyEvent.getKeyCode();
-            on2 on2Var = this.n2;
-            int length = on2Var.f.length;
-            int i = this.l2;
-            if (i < length) {
-                if (keyEvent.getAction() != 1) {
-                    return isFocused();
-                }
-                if (keyCode == 67) {
-                    int length2 = on2Var.f[i].length();
-                    co2[] co2VarArr = on2Var.f;
-                    if (length2 == 1) {
-                        co2VarArr[i].F();
-                        on2Var.f[i].setText("");
-                        return true;
-                    }
-                    if (co2VarArr[i].length() == 0 && i > 0) {
-                        int i2 = i - 1;
-                        co2 co2Var = on2Var.f[i2];
-                        co2Var.setSelection(co2Var.length());
-                        for (int i3 = 0; i3 < i; i3++) {
-                            co2[] co2VarArr2 = on2Var.f;
-                            if (i3 == i2) {
-                                co2VarArr2[i2].requestFocus();
-                            } else {
-                                co2VarArr2[i3].clearFocus();
-                            }
-                        }
-                        on2Var.f[i2].F();
-                        on2Var.f[i2].setText("");
-                        return true;
-                    }
-                }
-                if (keyCode >= 7 && keyCode <= 16) {
-                    String num = Integer.toString(keyCode - 7);
-                    if (on2Var.f[i].getText() != null && num.equals(on2Var.f[i].getText().toString())) {
-                        if (i >= this.m2 - 1) {
-                            on2Var.a();
-                            return true;
-                        }
-                        on2Var.f[i + 1].requestFocus();
-                        return true;
-                    }
-                    if (on2Var.f[i].length() > 0) {
-                        on2Var.f[i].F();
-                    }
-                    on2Var.f[i].setText(num);
-                }
-                return true;
-            }
+    @Override // gi9
+    public final int b() {
+        switch (this.c) {
+            case 0:
+                return kn2.a().size();
+            default:
+                return ((fe7) this.f).N.size();
         }
-        return false;
+    }
+
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        byte b = this.c;
+        KeyEvent.Callback callback = this.f;
+        int i2 = 0;
+        switch (b) {
+            case 0:
+                nn2 nn2Var = (nn2) cj9Var.a;
+                kn2 kn2Var = (kn2) kn2.a().get(i);
+                boolean z = i == nn2Var.s;
+                nn2Var.setDrawable(new ln2(kn2Var, false));
+                nn2Var.b(kn2Var.equals(((on2) callback).b), z);
+                nn2Var.s = i;
+                break;
+            default:
+                fe7 fe7Var = (fe7) callback;
+                ArrayList arrayList = fe7Var.N;
+                fc7 fc7Var = (fc7) arrayList.get((b() - 1) - i);
+                yd2 yd2Var = (yd2) cj9Var.a;
+                ac7 j = fe7Var.j(fc7Var);
+                yd2Var.setInvalidatesParent(j != null);
+                yd2Var.K3(fc7Var, j, false, false, false);
+                if (!fe7Var.P.i() && arrayList.size() >= 10) {
+                    i2 = arrayList.size() % 10;
+                }
+                if (i == i2 && !fc7Var.z5()) {
+                    fe7Var.Q = yd2Var;
+                    Point point = bm.q;
+                    yd2Var.N3(point.x, point.y);
+                    fe7Var.R = fc7Var.i1();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        byte b = this.c;
+        Context context = this.d;
+        switch (b) {
+            case 0:
+                nn2 nn2Var = new nn2((Activity) context);
+                nn2Var.setLayoutParams(new oi9(bm.M(46.0f), bm.M(56.0f)));
+                nn2Var.setBackground(p0c.d0(553648127, 1, -1));
+                return new lh9(nn2Var);
+            default:
+                fe7 fe7Var = (fe7) this.f;
+                ee7 ee7Var = new ee7(fe7Var, context, fe7Var.c, (k0c) this.e);
+                ee7Var.setDelegate(new nm5((byte) 22));
+                return new lh9(ee7Var);
+        }
+    }
+
+    @Override // gi9
+    public final void y(cj9 cj9Var) {
+        switch (this.c) {
+            case 0:
+                nn2 nn2Var = (nn2) cj9Var.a;
+                ((no4) this.e).a(nn2Var);
+                int i = nn2Var.s;
+                if (i >= 0 && i < kn2.a().size()) {
+                    kn2 kn2Var = (kn2) kn2.a().get(nn2Var.s);
+                    nn2Var.setDrawable(new ln2(kn2Var, false));
+                    nn2Var.b(kn2Var.equals(((on2) this.f).b), false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // gi9
+    public final void z(cj9 cj9Var) {
+        switch (this.c) {
+            case 0:
+                no4 no4Var = (no4) this.e;
+                no4Var.d.remove((nn2) cj9Var.a);
+                break;
+        }
     }
 }

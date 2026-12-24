@@ -1,13 +1,81 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public interface oz {
-    void a(ei9 ei9Var);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class oz implements Map.Entry, Cloneable {
+    public String a;
+    public String b;
+    public pz c;
 
-    void b(ImageReceiver imageReceiver);
+    public final Object clone() {
+        try {
+            return (oz) super.clone();
+        } catch (CloneNotSupportedException e) {
+            cub.c(e);
+            return null;
+        }
+    }
 
-    void c(ImageReceiver imageReceiver);
+    @Override // java.util.Map.Entry
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && oz.class == obj.getClass()) {
+            oz ozVar = (oz) obj;
+            String str = this.a;
+            String str2 = ozVar.a;
+            if (str == null ? str2 != null : !str.equals(str2)) {
+                return false;
+            }
+            String str3 = this.b;
+            String str4 = ozVar.b;
+            if (str3 != null) {
+                return str3.equals(str4);
+            }
+            if (str4 == null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.a;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final int hashCode() {
+        String str = this.a;
+        int hashCode = (str != null ? str.hashCode() : 0) * 31;
+        String str2 = this.b;
+        return hashCode + (str2 != null ? str2.hashCode() : 0);
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        String str;
+        String str2 = (String) obj;
+        pz pzVar = this.c;
+        String str3 = this.a;
+        int c = pzVar.c(str3);
+        String str4 = "";
+        if (c != -1 && (str = pzVar.c[c]) != null) {
+            str4 = str;
+        }
+        int c2 = pzVar.c(str3);
+        if (c2 != -1) {
+            pzVar.c[c2] = str2;
+        }
+        this.b = str2;
+        return str4;
+    }
 }

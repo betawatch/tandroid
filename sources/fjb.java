@@ -1,29 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class fjb implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wjb b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class fjb extends ah2 {
-    public final /* synthetic */ boolean[] g1;
-    public final /* synthetic */ njb h1;
-    public final /* synthetic */ hjb i1;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fjb(hjb hjbVar, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, boolean[] zArr, njb njbVar) {
-        super(j, j2, tL_chatAdminRights, null, tL_chatBannedRights, str, 0, true, z, null);
-        this.i1 = hjbVar;
-        this.g1 = zArr;
-        this.h1 = njbVar;
+    public /* synthetic */ fjb(wjb wjbVar, int i, int i2, byte b) {
+        this.a = b;
+        this.b = wjbVar;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
-        if (!z && z2 && this.g1[0]) {
-            njb njbVar = this.h1;
-            if (d51.a(njbVar)) {
-                d51.C(this.i1.a.first_name, njbVar).j();
-            }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.d;
+        int i2 = this.c;
+        wjb wjbVar = this.b;
+        switch (b) {
+            case 0:
+                wjbVar.f(i2 + 1, i + 1);
+                break;
+            default:
+                if (!wjbVar.i && i2 == wjbVar.h) {
+                    if (wjbVar.m == i) {
+                        wjbVar.m = -1;
+                    }
+                    wjbVar.A = false;
+                    wjbVar.o();
+                    break;
+                }
+                break;
         }
     }
 }

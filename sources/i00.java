@@ -1,110 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class i00 extends LinearLayout implements r18 {
-    public final xf0 a;
-    public final ko b;
-    public final ko c;
-    public final ko d;
-    public final mq2[] e;
-    public boolean f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i00 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ey0 b;
 
-    public i00(Context context, f6c f6cVar) {
-        super(context);
-        this.e = new mq2[1];
-        setOrientation(0);
-        ko koVar = new ko(context, false, false, false);
-        this.c = koVar;
-        int i = j6c.A6;
-        m7c.U(koVar, i, f6cVar);
-        koVar.setTextSize(cm.M(15.0f));
-        koVar.setPadding(cm.M(12.0f), 0, cm.M(12.0f), 0);
-        koVar.setEllipsizeByGradient(true);
-        ko koVar2 = new ko(context, false, false, false);
-        this.d = koVar2;
-        m7c.U(koVar2, j6c.s6, f6cVar);
-        koVar2.setTextSize(cm.M(15.0f));
-        xf0 xf0Var = new xf0(context);
-        this.a = xf0Var;
-        ko koVar3 = new ko(context, false, false, false);
-        this.b = koVar3;
-        koVar3.setTextSize(cm.M(15.0f));
-        koVar3.setPadding(cm.M(20.0f), 0, 0, 0);
-        m7c.U(koVar3, i, f6cVar);
-        koVar3.setTypeface(cm.o());
-        koVar3.setGravity(17);
-        addView(koVar3, zdf.p(66, -2, 0.0f, 16));
-        addView(xf0Var, zdf.p(32, 32, 0.0f, 16));
-        addView(koVar, zdf.p(0, -2, 1.0f, 16));
-        addView(koVar2, zdf.q(-2, -2, 0.0f, 16, 0, 0, 20, 0));
+    public /* synthetic */ i00(ey0 ey0Var, byte b) {
+        this.a = b;
+        this.b = ey0Var;
     }
 
-    public final void a(int i, boolean z, boolean z2) {
-        ko koVar = this.b;
-        if (!z || i > 3) {
-            if (i >= 10000) {
-                koVar.setTextSize(cm.M(12.0f));
-            } else if (i >= 1000) {
-                koVar.setTextSize(cm.M(14.0f));
-            } else {
-                koVar.setTextSize(cm.M(15.0f));
-            }
-            koVar.c(Integer.toString(i), z2, true);
-            return;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        ey0 ey0Var = this.b;
+        switch (b) {
+            case 0:
+                ey0Var.run();
+                break;
+            default:
+                RectF rectF = ProfileActivity.g7;
+                ey0Var.run();
+                break;
         }
-        if (i == 1) {
-            koVar.c(m14.p("🥇", koVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
-        } else if (i == 2) {
-            koVar.c(m14.p("🥈", koVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
-        } else if (i == 3) {
-            koVar.c(m14.p("🥉", koVar.getPaint().getFontMetricsInt(), 20, null), z2, true);
-        }
-    }
-
-    public final void b(TLRPC.User user) {
-        ld0 ld0Var = new ld0((f6c) null);
-        ld0Var.q(user);
-        xf0 xf0Var = this.a;
-        xf0Var.g(user, ld0Var);
-        xf0Var.setRoundRadius(cm.M(16.0f));
-        this.c.setText(muc.r(user));
-    }
-
-    @Override // r18
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        this.b.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            canvas.drawLine(cm.M(112.0f), getMeasuredHeight() - 1, getMeasuredWidth() - cm.M(16.0f), getMeasuredHeight(), j6c.h0);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v18.e().b(this, v18.n4);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v18.e().n(this, v18.n4);
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(cm.M(52.0f), TLObject.FLAG_30));
     }
 }

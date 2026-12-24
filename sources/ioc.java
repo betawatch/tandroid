@@ -1,68 +1,32 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tlgen.TLMethod_stories_getPeerMaxIDs;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ioc {
-    public static volatile v93 e;
-    public final cn2 a;
-    public final cn2 b;
-    public final jh3 c;
-    public final vb0 d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class ioc implements Runnable {
+    public final /* synthetic */ joc a;
 
-    public ioc(cn2 cn2Var, cn2 cn2Var2, jh3 jh3Var, vb0 vb0Var, zjd zjdVar) {
-        this.a = cn2Var;
-        this.b = cn2Var2;
-        this.c = jh3Var;
-        this.d = vb0Var;
-        ((Executor) zjdVar.b).execute(new m6d(zjdVar, (byte) 29));
+    public ioc(joc jocVar) {
+        this.a = jocVar;
     }
 
-    public static ioc a() {
-        v93 v93Var = e;
-        if (v93Var != null) {
-            return (ioc) v93Var.f.get();
+    @Override // java.lang.Runnable
+    public final void run() {
+        joc jocVar = this.a;
+        int i = jocVar.a;
+        ArrayList arrayList = jocVar.d;
+        if (arrayList.isEmpty()) {
+            return;
         }
-        wzb.b("Not initialized!");
-        return null;
-    }
-
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (ioc.class) {
-                if (e == null) {
-                    zk0 zk0Var = new zk0();
-                    context.getClass();
-                    zk0Var.a = context;
-                    e = zk0Var.a();
-                }
-            }
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        arrayList.clear();
+        TLMethod_stories_getPeerMaxIDs tLMethod_stories_getPeerMaxIDs = new TLMethod_stories_getPeerMaxIDs();
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            tLMethod_stories_getPeerMaxIDs.id.add(pk7.u1(i).l1(((Long) arrayList2.get(i2)).longValue()));
         }
-    }
-
-    public final goc c(t71 t71Var) {
-        byte[] bytes;
-        Set unmodifiableSet = wz8.B(t71Var) ? DesugarCollections.unmodifiableSet(t71.d) : Collections.singleton(new k94("proto"));
-        p97 a = nc0.a();
-        t71Var.getClass();
-        a.b = "cct";
-        String str = t71Var.a;
-        String str2 = t71Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = ny6.n("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
-        }
-        a.c = bytes;
-        return new goc(unmodifiableSet, a.n(), this);
+        ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod_stories_getPeerMaxIDs, new tc((byte) 0), new ji7(this, arrayList2, (byte) 18));
     }
 }

@@ -1,49 +1,101 @@
 // default package
 
-import android.view.KeyEvent;
+import android.media.MediaExtractor;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.camera.Size;
+import org.telegram.ui.Components.AnimatedFileNative;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bn8 implements h25, m8, ck {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fn8 b;
+public final class bn8 implements Runnable {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ PhotoViewer d;
 
-    public /* synthetic */ bn8(fn8 fn8Var, byte b) {
-        this.a = b;
-        this.b = fn8Var;
+    public bn8(PhotoViewer photoViewer, String str, long j, int i) {
+        this.d = photoViewer;
+        this.a = str;
+        this.b = j;
+        this.c = i;
     }
 
-    @Override // ck
-    public final void B(int i, int i2, boolean z) {
-        byte b = this.a;
-        fn8 fn8Var = this.b;
-        switch (b) {
-            case 3:
-                fn8Var.h0(fn8Var.b, fn8Var.c, z, i);
-                fn8Var.finishFragment();
-                break;
-            default:
-                fn8Var.h0(fn8Var.b, fn8Var.c, z, i);
-                fn8Var.finishFragment();
-                break;
-        }
-    }
-
-    @Override // h25
-    public final boolean d(p07 p07Var) {
-        byte b = this.a;
-        fn8 fn8Var = this.b;
-        switch (b) {
-        }
-        return fn8Var.b.containsValue(p07Var);
-    }
-
-    @Override // m8
-    public final void o(KeyEvent keyEvent) {
-        fn8 fn8Var;
-        o8 o8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (o8Var = (fn8Var = this.b).O) != null && o8Var.isShowing()) {
-            fn8Var.O.d(true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.d.E8 == this) {
+            int B = MediaController.B(this.a);
+            int[] iArr = new int[11];
+            AnimatedFileNative.d(this.a, iArr, this.b);
+            boolean z = false;
+            this.d.r8 = (iArr[0] == 0 || ((iArr[10] != 0) && iArr[9] == 0)) ? false : true;
+            PhotoViewer photoViewer = this.d;
+            if (B == -1) {
+                B = iArr[3];
+            }
+            photoViewer.n8 = B;
+            photoViewer.o8 = B;
+            if (this.d.r8) {
+                PhotoViewer photoViewer2 = this.d;
+                int i = iArr[1];
+                photoViewer2.j8 = i;
+                photoViewer2.l8 = i;
+                PhotoViewer photoViewer3 = this.d;
+                int i2 = iArr[2];
+                photoViewer3.k8 = i2;
+                photoViewer3.m8 = i2;
+                PhotoViewer photoViewer4 = this.d;
+                int max = Math.max(photoViewer4.j8, this.d.k8);
+                if (max > 1280) {
+                    photoViewer4.g8 = 4;
+                } else if (max > 854) {
+                    photoViewer4.g8 = 3;
+                } else if (max > 640) {
+                    photoViewer4.g8 = 2;
+                } else {
+                    photoViewer4.g8 = 1;
+                }
+                PhotoViewer photoViewer5 = this.d;
+                int i3 = this.c;
+                if (i3 == -1) {
+                    i3 = photoViewer5.F1();
+                }
+                photoViewer5.f8 = i3;
+                PhotoViewer photoViewer6 = this.d;
+                if (photoViewer6.n8 != 0 && photoViewer6.d2 != 1) {
+                    Size h = photoViewer6.h();
+                    if (h.getWidth() == photoViewer6.j8 && h.getHeight() == photoViewer6.k8) {
+                        MediaController.r(h.getWidth(), h.getHeight(), photoViewer6.o8, false);
+                    } else {
+                        MediaController.r(h.getWidth(), h.getHeight(), MediaController.O(photoViewer6.k8, photoViewer6.j8, photoViewer6.o8, h.getHeight(), h.getWidth()), false);
+                    }
+                }
+                PhotoViewer photoViewer7 = this.d;
+                String str = this.a;
+                MediaExtractor mediaExtractor = new MediaExtractor();
+                try {
+                    try {
+                        mediaExtractor.setDataSource(str);
+                        int s = MediaController.s(mediaExtractor, false);
+                        if (s >= 0) {
+                            if (mediaExtractor.getTrackFormat(s).getString("mime").equals("video/avc")) {
+                                z = true;
+                            }
+                        }
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                    }
+                    mediaExtractor.release();
+                    photoViewer7.s8 = z;
+                } catch (Throwable th) {
+                    mediaExtractor.release();
+                    throw th;
+                }
+            }
+            if (this.d.E8 != this) {
+                return;
+            }
+            bm.g3(new w38(this, this, iArr, (byte) 16));
         }
     }
 }

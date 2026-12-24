@@ -1,31 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class am3 implements lr7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bp3 b;
+import android.content.Context;
+import android.view.MotionEvent;
 
-    public /* synthetic */ am3(bp3 bp3Var, byte b) {
-        this.a = b;
-        this.b = bp3Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class am3 extends ou4 {
+    public final /* synthetic */ byte L;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ am3(Context context, k0c k0cVar, byte b) {
+        super(context, k0cVar);
+        this.L = b;
     }
 
-    @Override // lr7
-    public final void a(int i) {
-        byte b = this.a;
-        bp3 bp3Var = this.b;
-        switch (b) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        switch (this.L) {
             case 0:
-                bp3Var.Z1 = i != 0;
-                ep7.f1().edit().putBoolean("askAboutContacts", bp3Var.Z1).apply();
-                bp3Var.J2(false);
+                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
+                    break;
+                }
                 break;
             default:
-                bp3Var.Z1 = i != 0;
-                ep7.f1().edit().putBoolean("askAboutContacts", bp3Var.Z1).commit();
-                bp3Var.J2(false);
+                if (motionEvent.getAction() != 0 || getAlpha() >= 0.25f) {
+                    break;
+                }
                 break;
         }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

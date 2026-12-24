@@ -1,21 +1,30 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.content.Context;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class pz1 implements ViewTreeObserver.OnDrawListener {
-    public final /* synthetic */ k3b a;
-    public final /* synthetic */ woa b;
+public final class pz1 extends pic {
+    public final /* synthetic */ qz1 l1;
 
-    public pz1(k3b k3bVar, woa woaVar) {
-        this.a = k3bVar;
-        this.b = woaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pz1(qz1 qz1Var, Context context, e eVar, djc djcVar, k0c k0cVar) {
+        super(context, eVar, djcVar, k0cVar);
+        this.l1 = qz1Var;
     }
 
-    @Override // android.view.ViewTreeObserver.OnDrawListener
-    public final void onDraw() {
-        k3b k3bVar = this.a;
-        k3bVar.post(new hq1(this, k3bVar, this.b, (byte) 7));
+    @Override // pic, ry0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        ChatActivityEnterView chatActivityEnterView = this.l1.a;
+        if (chatActivityEnterView.P3 == this) {
+            chatActivityEnterView.P3 = null;
+        }
+        xz1 xz1Var = chatActivityEnterView.O3;
+        if (xz1Var != null) {
+            xz1Var.n(false);
+        }
     }
 }

@@ -1,22 +1,11 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class foa implements RequestDelegate {
-    public final /* synthetic */ Runnable a;
-    public final /* synthetic */ goa b;
-
-    public foa(goa goaVar, Runnable runnable) {
-        this.b = goaVar;
-        this.a = runnable;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        cm.f3(new es9(this, tLObject, this.a, (byte) 22));
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class foa {
+    public int a;
+    public ArrayList b = new ArrayList();
+    public int c;
 }

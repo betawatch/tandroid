@@ -1,31 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class q8c implements x8c {
-    public boolean a;
-    public final /* synthetic */ zw1 b;
-
-    public q8c(zw1 zw1Var, boolean z) {
-        this.b = zw1Var;
-        this.a = z;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum q8c extends t9c {
+    public q8c() {
+        super("CommentStart", 44);
     }
 
-    @Override // x8c
-    public final boolean a() {
-        return this.a;
-    }
-
-    @Override // x8c
-    public final boolean i() {
-        return true;
-    }
-
-    @Override // x8c
-    public final void m(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        xw1 xw1Var = this.b.Ka;
-        xw1Var.r(xw1Var.f, xw1Var.g, z, Boolean.valueOf(z2), false);
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        t6c t6cVar = d7cVar.n;
+        char d = rl1Var.d();
+        s8c s8cVar = t9c.k0;
+        if (d == 0) {
+            d7cVar.m(this);
+            t6cVar.e.append((char) 65533);
+            d7cVar.c = s8cVar;
+            return;
+        }
+        if (d == '-') {
+            d7cVar.c = t9c.j0;
+            return;
+        }
+        o7c o7cVar = t9c.a;
+        if (d == '>') {
+            d7cVar.m(this);
+            d7cVar.i();
+            d7cVar.c = o7cVar;
+        } else if (d != 65535) {
+            t6cVar.e.append(d);
+            d7cVar.c = s8cVar;
+        } else {
+            d7cVar.l(this);
+            d7cVar.i();
+            d7cVar.c = o7cVar;
+        }
     }
 }

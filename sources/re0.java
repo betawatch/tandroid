@@ -1,31 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class re0 implements wc1 {
-    public final qe0[] a;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.widget.ImageView;
 
-    public re0(qe0[] qe0VarArr) {
-        this.a = qe0VarArr;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class re0 extends ImageView {
+    public long a;
+    public final /* synthetic */ se0 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public re0(se0 se0Var, Activity activity) {
+        super(activity);
+        this.b = se0Var;
+        this.a = 0L;
     }
 
-    @Override // wc1
-    public final void a(Throwable th) {
-        b();
-    }
-
-    public final void b() {
-        for (qe0 qe0Var : this.a) {
-            tu3 tu3Var = qe0Var.f;
-            if (tu3Var == null) {
-                j36.e("handle");
-                throw null;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        cqc cqcVar;
+        int action = motionEvent.getAction();
+        se0 se0Var = this.b;
+        if (action == 0) {
+            if (System.currentTimeMillis() < this.a + 350) {
+                return false;
             }
-            tu3Var.dispose();
+            this.a = System.currentTimeMillis();
+            se0Var.b = true;
+            se0Var.c = false;
+            bm.h3(new be(se0Var, xw7.U5, (byte) 9), 350L);
+        } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
+            se0Var.b = false;
+            if (!se0Var.c && (cqcVar = se0Var.d) != null) {
+                cqcVar.a(Boolean.FALSE);
+                try {
+                    se0Var.a.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
         }
-    }
-
-    public final String toString() {
-        return "DisposeHandlersOnCancel[" + this.a + ']';
+        super.onTouchEvent(motionEvent);
+        return true;
     }
 }

@@ -1,6 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.app.Activity;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.core.widget.NestedScrollView;
+import org.telegram.ui.ActionBar.a;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class rh8 extends m3c {
+public final class rh8 extends NestedScrollView {
+    public View W;
+    public final /* synthetic */ zh8 a0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rh8(zh8 zh8Var, Activity activity) {
+        super(activity);
+        this.a0 = zh8Var;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView
+    public final int c(Rect rect) {
+        if (this.W == null || this.a0.j1.getTop() != getPaddingTop()) {
+            return 0;
+        }
+        int c = super.c(rect);
+        int currentActionBarHeight = a.getCurrentActionBarHeight() - (((this.W.getTop() - getScrollY()) + rect.top) + c);
+        return currentActionBarHeight > 0 ? vu8.C(10.0f, currentActionBarHeight, c) : c;
+    }
+
+    @Override // androidx.core.widget.NestedScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void requestChildFocus(View view, View view2) {
+        this.W = view2;
+        super.requestChildFocus(view, view2);
+    }
 }

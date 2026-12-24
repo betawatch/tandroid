@@ -1,19 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class gga extends hga {
-    public final long d;
-    public final long e;
+import org.telegram.tgnet.tl.TL_update;
 
-    public gga(oi9 oi9Var, long j, long j2, long j3, long j4) {
-        super(oi9Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gga implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pia b;
+    public final /* synthetic */ TL_update.TL_updateNewMessage c;
+
+    public /* synthetic */ gga(pia piaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+        this.a = b;
+        this.b = piaVar;
+        this.c = tL_updateNewMessage;
     }
 
-    @Override // hga
-    public final hga a() {
-        return new gga(this.a, this.b, 0L, this.d, this.e);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
+        pia piaVar = this.b;
+        switch (b) {
+            case 0:
+                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+            case 1:
+                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+            default:
+                piaVar.getMessagesController().Z3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                break;
+        }
     }
 }

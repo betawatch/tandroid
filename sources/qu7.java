@@ -1,17 +1,31 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class qu7 extends Drawable.ConstantState {
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final int getChangingConfigurations() {
-        return 0;
+public final class qu7 extends y19 implements d16 {
+    private final Path b;
+    public final Matrix c;
+
+    public qu7(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
     }
 
-    @Override // android.graphics.drawable.Drawable.ConstantState
-    public final Drawable newDrawable() {
-        return new ru7();
+    @Override // d16
+    public final void d(b16 b16Var) {
+        if (getAlpha() <= 0.0f || !(getBackground() instanceof qm0)) {
+            return;
+        }
+        float scaleX = getScaleX();
+        float scaleY = getScaleY();
+        Matrix matrix = this.c;
+        matrix.setScale(scaleX, scaleY);
+        ((qm0) getBackground()).m().transform(matrix, this.b);
+        b16Var.a(this.b);
     }
 }

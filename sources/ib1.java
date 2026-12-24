@@ -1,161 +1,163 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.text.style.ImageSpan;
-import android.view.View;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Color;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ib1 extends yqc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ib1 {
+    public final float a;
+    public final float b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final float f;
 
-    static {
-        yqc.h(new ib1());
+    public ib1(float f, float f2, float f3, float f4, float f5, float f6) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
+        this.d = f4;
+        this.e = f5;
+        this.f = f6;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v10, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r12v12 */
-    /* JADX WARN: Type inference failed for: r12v9 */
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        byte b2;
-        boolean z2;
-        SpannableString spannableString;
-        int i;
-        boolean z3;
-        ?? r12;
-        int i2;
-        kb1 kb1Var = (kb1) zqcVar.H;
-        jb1 jb1Var = (jb1) view;
-        View.OnClickListener onClickListener = zqcVar.E;
-        int i3 = jb1Var.a;
-        de0 de0Var = jb1Var.b;
-        cb9 cb9Var = jb1Var.d;
-        ImageView imageView = jb1Var.c;
-        boolean z4 = kb1Var.e;
-        ArrayList arrayList = kb1Var.c;
-        ArrayList arrayList2 = kb1Var.b;
-        imageView.setImageResource(z4 ? R.drawable.menu_videocall : R.drawable.menu_call_create_2_24);
-        TLRPC.Message message = (TLRPC.Message) arrayList.get(0);
-        String str = on6.a0 ? "\u202b" : "";
-        if (arrayList.size() == 1) {
-            StringBuilder l = y40.l(str, "  ");
-            b2 = 1;
-            l.append(on6.t(message.date));
-            spannableString = new SpannableString(l.toString());
-            z2 = false;
-        } else {
-            b2 = 1;
-            z2 = false;
-            spannableString = new SpannableString(String.format(str.concat("  (%d) %s"), Integer.valueOf(arrayList.size()), on6.t(message.date)));
+    public static ib1 a(int i) {
+        zwc zwcVar = zwc.k;
+        float b = w13.b(Color.red(i));
+        float b2 = w13.b(Color.green(i));
+        float b3 = w13.b(Color.blue(i));
+        float[][] fArr = w13.d;
+        float[] fArr2 = fArr[0];
+        float f = (fArr2[2] * b3) + (fArr2[1] * b2) + (fArr2[0] * b);
+        float[] fArr3 = fArr[1];
+        float f2 = (fArr3[2] * b3) + (fArr3[1] * b2) + (fArr3[0] * b);
+        float[] fArr4 = fArr[2];
+        float f3 = (b3 * fArr4[2]) + (b2 * fArr4[1]) + (b * fArr4[0]);
+        float[][] fArr5 = w13.a;
+        float[] fArr6 = fArr5[0];
+        float f4 = (fArr6[2] * f3) + (fArr6[1] * f2) + (fArr6[0] * f);
+        float[] fArr7 = fArr5[1];
+        float f5 = (fArr7[2] * f3) + (fArr7[1] * f2) + (fArr7[0] * f);
+        float[] fArr8 = fArr5[2];
+        float f6 = (f3 * fArr8[2]) + (f2 * fArr8[1]) + (f * fArr8[0]);
+        float[] fArr9 = zwcVar.g;
+        float f7 = zwcVar.i;
+        float f8 = zwcVar.d;
+        float f9 = zwcVar.a;
+        float f10 = fArr9[0] * f4;
+        float f11 = fArr9[1] * f5;
+        float f12 = fArr9[2] * f6;
+        float f13 = zwcVar.h;
+        float pow = (float) Math.pow((Math.abs(f10) * f13) / 100.0d, 0.42d);
+        float pow2 = (float) Math.pow((Math.abs(f11) * f13) / 100.0d, 0.42d);
+        float pow3 = (float) Math.pow((Math.abs(f12) * f13) / 100.0d, 0.42d);
+        float signum = ((Math.signum(f10) * 400.0f) * pow) / (pow + 27.13f);
+        float signum2 = ((Math.signum(f11) * 400.0f) * pow2) / (pow2 + 27.13f);
+        float signum3 = ((Math.signum(f12) * 400.0f) * pow3) / (pow3 + 27.13f);
+        double d = signum3;
+        float f14 = ((float) (((signum2 * (-12.0d)) + (signum * 11.0d)) + d)) / 11.0f;
+        float f15 = ((float) ((signum + signum2) - (d * 2.0d))) / 9.0f;
+        float f16 = signum2 * 20.0f;
+        float A = o40.A(signum3, 21.0f, (signum * 20.0f) + f16, 20.0f);
+        float f17 = (((signum * 40.0f) + f16) + signum3) / 20.0f;
+        float atan2 = (((float) Math.atan2(f15, f14)) * 180.0f) / 3.1415927f;
+        if (atan2 < 0.0f) {
+            atan2 += 360.0f;
+        } else if (atan2 >= 360.0f) {
+            atan2 -= 360.0f;
         }
-        byte b3 = kb1Var.d;
-        Object obj = null;
-        if (b3 != 0) {
-            if (b3 == b2) {
-                if (jb1Var.h == null) {
-                    Drawable mutate = jb1Var.getContext().getResources().getDrawable(R.drawable.mini_call_in_16).mutate();
-                    i2 = 0;
-                    mutate.setBounds(0, 0, mutate.getIntrinsicWidth(), mutate.getIntrinsicHeight());
-                    m7c.x(cb9Var, mutate, j6c.u6, null, PorterDuff.Mode.MULTIPLY);
-                    jb1Var.h = mutate;
-                } else {
-                    i2 = 0;
-                }
-                spannableString.setSpan(new ImageSpan(jb1Var.h, i2), str.length(), str.length() + 1, 33);
-            } else if (b3 == 2) {
-                Drawable mutate2 = jb1Var.getContext().getResources().getDrawable(R.drawable.mini_call_in_16).mutate();
-                mutate2.setBounds(0, 0, mutate2.getIntrinsicWidth(), mutate2.getIntrinsicHeight());
-                mutate2.setColorFilter(new PorterDuffColorFilter(j6c.v0(null, j6c.l7, false), PorterDuff.Mode.MULTIPLY));
-                spannableString.setSpan(new ImageSpan(mutate2, 0), str.length(), str.length() + 1, 33);
-            } else if (b3 == 3) {
-                Drawable mutate3 = jb1Var.getContext().getResources().getDrawable(R.drawable.mini_call_out_16).mutate();
-                boolean z5 = z2;
-                mutate3.setBounds(z5 ? 1 : 0, z5 ? 1 : 0, mutate3.getIntrinsicWidth(), mutate3.getIntrinsicHeight());
-                mutate3.setColorFilter(new PorterDuffColorFilter(j6c.v0(null, j6c.l7, z5), PorterDuff.Mode.MULTIPLY));
-                spannableString.setSpan(new ImageSpan(mutate3, z5 ? 1 : 0), str.length(), str.length() + 1, 33);
-            }
-            obj = null;
-        } else {
-            if (jb1Var.f == null) {
-                Drawable mutate4 = jb1Var.getContext().getResources().getDrawable(R.drawable.mini_call_out_16).mutate();
-                i = 0;
-                mutate4.setBounds(0, 0, mutate4.getIntrinsicWidth(), mutate4.getIntrinsicHeight());
-                obj = null;
-                m7c.x(cb9Var, mutate4, j6c.u6, null, PorterDuff.Mode.MULTIPLY);
-                jb1Var.f = mutate4;
-            } else {
-                i = 0;
-                obj = null;
-            }
-            spannableString.setSpan(new ImageSpan(jb1Var.f, i), str.length(), str.length() + 1, 33);
-        }
-        if (kb1Var.a != 0) {
-            StringBuilder sb = new StringBuilder();
-            for (int i4 = 0; i4 < Math.min(3, arrayList2.size()); i4++) {
-                if (i4 > 0) {
-                    sb.append(", ");
-                }
-                sb.append(gl3.t((TLObject) arrayList2.get(i4)));
-            }
-            if (arrayList2.size() > 3) {
-                sb.append(" ");
-                r12 = 0;
-                sb.append(on6.G(arrayList2.size() - 3, "AndOther", new Object[0]));
-            } else {
-                r12 = 0;
-            }
-            ArrayList arrayList3 = new ArrayList(arrayList2);
-            arrayList3.add(ztc.h(i3).f());
-            cb9Var.setAllowEmojiStatus(r12);
-            cb9 cb9Var2 = jb1Var.d;
-            if (!arrayList2.isEmpty()) {
-                obj = arrayList2.get(r12);
-            }
-            cb9Var2.x(obj, null, sb.toString(), spannableString, false, false);
-            de0Var.setVisibility(r12);
-            cb9Var.n.f();
-            cb9Var.e = true;
-            int min = Math.min(3, arrayList3.size());
-            for (int i5 = 0; i5 < min; i5++) {
-                de0Var.b(i5, i3, (TLObject) arrayList3.get(i5));
-            }
-            z3 = false;
-            de0Var.a(false);
-        } else {
-            SpannableString spannableString2 = spannableString;
-            z3 = false;
-            cb9Var.setAllowEmojiStatus(true);
-            cb9 cb9Var3 = jb1Var.d;
-            if (!arrayList2.isEmpty()) {
-                obj = arrayList2.get(0);
-            }
-            cb9Var3.x(obj, null, null, spannableString2, false, false);
-            de0Var.setVisibility(8);
-            cb9Var.e = false;
-        }
-        imageView.setTag(kb1Var);
-        imageView.setOnClickListener(onClickListener);
-        boolean z6 = zqcVar.e;
-        ck2 ck2Var = jb1Var.e;
-        if (ck2Var == null) {
-            return;
-        }
-        ck2Var.a(z6, z3);
+        float f18 = (3.1415927f * atan2) / 180.0f;
+        float pow4 = ((float) Math.pow((f17 * zwcVar.b) / f9, f8 * zwcVar.j)) * 100.0f;
+        float pow5 = ((float) Math.pow(1.64d - Math.pow(0.29d, zwcVar.f), 0.73d)) * ((float) Math.pow((((((((float) (Math.cos((((((double) atan2) < 20.14d ? atan2 + 360.0f : atan2) * 3.141592653589793d) / 180.0d) + 2.0d) + 3.8d)) * 0.25f) * 3846.1538f) * zwcVar.e) * zwcVar.c) * ((float) Math.sqrt((f15 * f15) + (f14 * f14)))) / (A + 0.305f), 0.9d)) * ((float) Math.sqrt(pow4 / 100.0d));
+        float f19 = (1.7f * pow4) / ((0.007f * pow4) + 1.0f);
+        float log = ((float) Math.log((f7 * pow5 * 0.0228f) + 1.0f)) * 43.85965f;
+        double d2 = f18;
+        return new ib1(atan2, pow5, pow4, f19, log * ((float) Math.cos(d2)), log * ((float) Math.sin(d2)));
     }
 
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new jb1(context, i);
+    public static ib1 b(float f, float f2, float f3) {
+        float f4 = zwc.k.d;
+        float f5 = (1.7f * f) / ((0.007f * f) + 1.0f);
+        float log = ((float) Math.log((r0.i * f2 * 0.0228d) + 1.0d)) * 43.85965f;
+        double d = (3.1415927f * f3) / 180.0f;
+        return new ib1(f3, f2, f, f5, log * ((float) Math.cos(d)), log * ((float) Math.sin(d)));
+    }
+
+    public final int c(zwc zwcVar) {
+        float f;
+        float f2 = this.b;
+        double d = f2;
+        float f3 = this.c;
+        if (d != 0.0d) {
+            double d2 = f3;
+            if (d2 != 0.0d) {
+                f = f2 / ((float) Math.sqrt(d2 / 100.0d));
+                float f4 = zwcVar.f;
+                float f5 = zwcVar.h;
+                float pow = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f4), 0.73d), 1.1111111111111112d);
+                double d3 = (this.a * 3.1415927f) / 180.0f;
+                float cos = ((float) (Math.cos(2.0d + d3) + 3.8d)) * 0.25f;
+                float pow2 = zwcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / zwcVar.d) / zwcVar.j));
+                float f6 = cos * 3846.1538f * zwcVar.e * zwcVar.c;
+                float f7 = pow2 / zwcVar.b;
+                float sin = (float) Math.sin(d3);
+                float cos2 = (float) Math.cos(d3);
+                float y = (((0.305f + f7) * 23.0f) * pow) / (((pow * 108.0f) * sin) + o40.y(pow, 11.0f, cos2, f6 * 23.0f));
+                float f8 = cos2 * y;
+                float f9 = y * sin;
+                float f10 = f7 * 460.0f;
+                float A = o40.A(f9, 288.0f, (451.0f * f8) + f10, 1403.0f);
+                float c = o40.c(f9, 261.0f, f10 - (891.0f * f8), 1403.0f);
+                float c2 = o40.c(f9, 6300.0f, f10 - (f8 * 220.0f), 1403.0f);
+                float f11 = 100.0f / f5;
+                float signum = Math.signum(A) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(A) * 27.13d) / (400.0d - Math.abs(A))), 2.380952380952381d));
+                float signum2 = Math.signum(c) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c) * 27.13d) / (400.0d - Math.abs(c))), 2.380952380952381d));
+                float signum3 = Math.signum(c2) * f11 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c2) * 27.13d) / (400.0d - Math.abs(c2))), 2.380952380952381d));
+                float[] fArr = zwcVar.g;
+                float f12 = signum / fArr[0];
+                float f13 = signum2 / fArr[1];
+                float f14 = signum3 / fArr[2];
+                float[][] fArr2 = w13.b;
+                float[] fArr3 = fArr2[0];
+                float f15 = (fArr3[2] * f14) + (fArr3[1] * f13) + (fArr3[0] * f12);
+                float[] fArr4 = fArr2[1];
+                float f16 = (fArr4[2] * f14) + (fArr4[1] * f13) + (fArr4[0] * f12);
+                float[] fArr5 = fArr2[2];
+                return fp2.e(f15, f16, (f14 * fArr5[2]) + (f13 * fArr5[1]) + (f12 * fArr5[0]));
+            }
+        }
+        f = 0.0f;
+        float f42 = zwcVar.f;
+        float f52 = zwcVar.h;
+        float pow3 = (float) Math.pow(f / Math.pow(1.64d - Math.pow(0.29d, f42), 0.73d), 1.1111111111111112d);
+        double d32 = (this.a * 3.1415927f) / 180.0f;
+        float cos3 = ((float) (Math.cos(2.0d + d32) + 3.8d)) * 0.25f;
+        float pow22 = zwcVar.a * ((float) Math.pow(f3 / 100.0d, (1.0d / zwcVar.d) / zwcVar.j));
+        float f62 = cos3 * 3846.1538f * zwcVar.e * zwcVar.c;
+        float f72 = pow22 / zwcVar.b;
+        float sin2 = (float) Math.sin(d32);
+        float cos22 = (float) Math.cos(d32);
+        float y2 = (((0.305f + f72) * 23.0f) * pow3) / (((pow3 * 108.0f) * sin2) + o40.y(pow3, 11.0f, cos22, f62 * 23.0f));
+        float f82 = cos22 * y2;
+        float f92 = y2 * sin2;
+        float f102 = f72 * 460.0f;
+        float A2 = o40.A(f92, 288.0f, (451.0f * f82) + f102, 1403.0f);
+        float c3 = o40.c(f92, 261.0f, f102 - (891.0f * f82), 1403.0f);
+        float c22 = o40.c(f92, 6300.0f, f102 - (f82 * 220.0f), 1403.0f);
+        float f112 = 100.0f / f52;
+        float signum4 = Math.signum(A2) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(A2) * 27.13d) / (400.0d - Math.abs(A2))), 2.380952380952381d));
+        float signum22 = Math.signum(c3) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c3) * 27.13d) / (400.0d - Math.abs(c3))), 2.380952380952381d));
+        float signum32 = Math.signum(c22) * f112 * ((float) Math.pow((float) Math.max(0.0d, (Math.abs(c22) * 27.13d) / (400.0d - Math.abs(c22))), 2.380952380952381d));
+        float[] fArr6 = zwcVar.g;
+        float f122 = signum4 / fArr6[0];
+        float f132 = signum22 / fArr6[1];
+        float f142 = signum32 / fArr6[2];
+        float[][] fArr22 = w13.b;
+        float[] fArr32 = fArr22[0];
+        float f152 = (fArr32[2] * f142) + (fArr32[1] * f132) + (fArr32[0] * f122);
+        float[] fArr42 = fArr22[1];
+        float f162 = (fArr42[2] * f142) + (fArr42[1] * f132) + (fArr42[0] * f122);
+        float[] fArr52 = fArr22[2];
+        return fp2.e(f152, f162, (f142 * fArr52[2]) + (f132 * fArr52[1]) + (f122 * fArr52[0]));
     }
 }

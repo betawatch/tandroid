@@ -1,11 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class mb4 {
-    public final vc9 a;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public mb4(vc9 vc9Var) {
-        this.a = vc9Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class mb4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ mb4(Object obj, float f, float f2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = f2;
+    }
+
+    public final void a() {
+        ob4 ob4Var = (ob4) this.d;
+        if (ob4Var.h) {
+            ob4Var.d(this.b + this.c, 1.0f);
+            if (ob4Var.h) {
+                ob4Var.h = false;
+            }
+            ob4Var.b.o0(ob4Var.f, ob4Var.a);
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        switch (this.a) {
+            case 0:
+                a();
+                break;
+            default:
+                oxc oxcVar = (oxc) this.d;
+                oxcVar.P = false;
+                oxcVar.N = true;
+                oxcVar.a0 = this.b;
+                oxcVar.b0 = this.c;
+                oxcVar.requestLayout();
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                super.onAnimationStart(animator);
+                break;
+        }
+    }
+
+    private final void b(Animator animator) {
     }
 }

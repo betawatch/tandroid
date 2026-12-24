@@ -4,17 +4,17 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class RefererReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
     public final void onReceive(Context context, Intent intent) {
         try {
-            ep7 s1 = ep7.s1(ztc.w0);
+            pk7 u1 = pk7.u1(znc.t0);
             String string = intent.getExtras().getString("referrer");
             if (string != null) {
-                s1.z3 = string;
-                s1.d4.edit().putString("installReferer", string).commit();
+                u1.w3 = string;
+                u1.a4.edit().putString("installReferer", string).commit();
             }
         } catch (Exception unused) {
         }

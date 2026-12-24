@@ -1,44 +1,1108 @@
 // default package
 
-import android.view.ViewGroup;
+import android.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.util.StateSet;
+import j$.util.DesugarCollections;
+import j$.util.Objects;
+import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_messages_transcribeAudio;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class tfc extends an9 {
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public sfc e;
-    public int f;
-    public final /* synthetic */ ufc h;
+public abstract class tfc {
+    public static HashMap Q;
+    public static HashMap R;
+    public static ArrayList S;
+    public static rd1 X;
+    private Path D;
+    private Path E;
+    public int F;
+    public int G;
+    public float H;
+    public float I;
+    public Paint J;
+    public Paint K;
+    public Paint L;
+    public float M;
+    private Path N;
+    public float[] O;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public float e;
+    public Paint f;
+    public Paint g;
+    private Path h;
+    public boolean i;
+    public final gn j;
+    public boolean k;
+    public final gn l;
+    public int m;
+    public final cd9 n;
+    public int o;
+    public final cd9 p;
+    public tx9 q;
+    public final yd2 r;
+    public final t9a s;
+    public final Rect u;
+    public final Rect v;
+    public final boolean x;
+    public boolean y;
+    public boolean z;
+    public static final int[] P = {R.attr.state_enabled, R.attr.state_pressed};
+    public static final Set T = DesugarCollections.synchronizedSet(new HashSet());
+    public static final HashMap U = new HashMap();
+    public static final HashMap V = new HashMap();
+    public static final HashMap W = new HashMap();
+    public boolean w = false;
+    public boolean A = false;
+    public float B = 0.156f;
+    public final sb4 C = new sb4((byte) 1);
+    public long t = SystemClock.elapsedRealtime();
 
-    public tfc(ufc ufcVar) {
-        this.h = ufcVar;
+    public tfc(yd2 yd2Var, t9a t9aVar) {
+        boolean z = false;
+        z = false;
+        final byte b = 1;
+        this.r = yd2Var;
+        this.s = t9aVar;
+        Rect rect = new Rect(0, 0, bm.M(30.0f), bm.M(30.0f));
+        this.u = rect;
+        Rect rect2 = new Rect(rect);
+        this.v = rect2;
+        rect2.inset(bm.M(8.0f), bm.M(8.0f));
+        cd9 cd9Var = new cd9(org.telegram.messenger.beta.R.raw.transcribe_out, bm.M(26.0f), bm.M(26.0f));
+        this.p = cd9Var;
+        cd9Var.I(0);
+        cd9Var.setCallback(yd2Var);
+        final byte b2 = z ? (byte) 1 : (byte) 0;
+        cd9Var.O(19, new Runnable(this) { // from class: ofc
+            public final /* synthetic */ tfc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b2;
+                tfc tfcVar = this.b;
+                switch (b3) {
+                    case 0:
+                        tfcVar.p.stop();
+                        cd9 cd9Var2 = tfcVar.n;
+                        cd9Var2.stop();
+                        tfcVar.z = true;
+                        tfcVar.y = true;
+                        cd9Var2.I(0);
+                        break;
+                    default:
+                        tfcVar.n.stop();
+                        cd9 cd9Var3 = tfcVar.p;
+                        cd9Var3.stop();
+                        tfcVar.z = false;
+                        tfcVar.y = false;
+                        cd9Var3.I(0);
+                        break;
+                }
+            }
+        });
+        cd9Var.F(true);
+        cd9 cd9Var2 = new cd9(org.telegram.messenger.beta.R.raw.transcribe_in, bm.M(26.0f), bm.M(26.0f));
+        this.n = cd9Var2;
+        cd9Var2.I(0);
+        cd9Var2.setCallback(yd2Var);
+        cd9Var2.N(yd2Var);
+        cd9Var2.O(19, new Runnable(this) { // from class: ofc
+            public final /* synthetic */ tfc b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b;
+                tfc tfcVar = this.b;
+                switch (b3) {
+                    case 0:
+                        tfcVar.p.stop();
+                        cd9 cd9Var22 = tfcVar.n;
+                        cd9Var22.stop();
+                        tfcVar.z = true;
+                        tfcVar.y = true;
+                        cd9Var22.I(0);
+                        break;
+                    default:
+                        tfcVar.n.stop();
+                        cd9 cd9Var3 = tfcVar.p;
+                        cd9Var3.stop();
+                        tfcVar.z = false;
+                        tfcVar.y = false;
+                        cd9Var3.I(0);
+                        break;
+                }
+            }
+        });
+        cd9Var2.F(true);
+        this.y = false;
+        this.z = false;
+        if (yd2Var.getMessageObject() != null && znc.h(yd2Var.getMessageObject().K1).p()) {
+            z = true;
+        }
+        this.x = z;
+        a73 a73Var = a73.h;
+        this.l = new gn(250L, yd2Var, a73Var);
+        this.j = new gn(250L, yd2Var, a73Var);
     }
 
-    @Override // an9
-    public final boolean D(co9 co9Var) {
-        return true;
+    public static boolean A(fc7 fc7Var) {
+        if (fc7Var != null) {
+            int i = fc7Var.K1;
+            if (fc7Var.k == null || l(fc7Var) || F(fc7Var) || !TextUtils.isEmpty(fc7Var.k.voiceTranscription)) {
+                return false;
+            }
+            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+            pk7 u1 = pk7.u1(i);
+            if (!znc.h(i).p() && u1.K3 != 0 && connectionsManager.getCurrentTime() <= u1.K3 && u1.L3 <= 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // gn9
-    public final int b() {
-        return this.c.size();
+    public static void B(fc7 fc7Var) {
+        Integer valueOf = Integer.valueOf(v(fc7Var));
+        fc7 fc7Var2 = (fc7) U.remove(valueOf);
+        Runnable runnable = (Runnable) V.remove(valueOf);
+        q(valueOf);
+        if (fc7Var2 == null) {
+            return;
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+        HashMap hashMap = R;
+        if (hashMap != null) {
+            hashMap.remove(valueOf);
+        }
+        fc7[] fc7VarArr = {fc7Var2, fc7Var};
+        for (int i = 0; i < 2; i++) {
+            TLRPC.Message message = fc7VarArr[i].k;
+            if (message != null && message.voiceTranscriptionLocal && !message.voiceTranscriptionFinal) {
+                message.voiceTranscription = null;
+                message.voiceTranscriptionWords = null;
+                message.voiceTranscriptionLocal = false;
+                message.voiceTranscriptionOpen = false;
+            }
+        }
+        if (l21.a) {
+            zf4.b("local transcription of msg_id=" + fc7Var.i1() + " stopped");
+        }
+        xw7.f(fc7Var2.K1).k(xw7.C1, fc7Var2);
     }
 
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        ArrayList arrayList = this.c;
-        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
-        String str = (String) this.d.get(i);
-        fo5 fo5Var = (fo5) co9Var.a;
-        fo5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
-        fo5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    public static void C(fc7 fc7Var, rd2 rd2Var) {
+        int i = fc7Var.K1;
+        if (R == null) {
+            R = new HashMap();
+        }
+        Integer valueOf = Integer.valueOf(v(fc7Var));
+        R.put(valueOf, fc7Var);
+        U.put(valueOf, fc7Var);
+        uf4.I(i);
+        byte b = 0;
+        File P2 = uf4.P(fc7Var.k, false, true);
+        if (P2 != null && P2.exists()) {
+            D(fc7Var, P2.getAbsolutePath());
+            return;
+        }
+        String t = uf4.t(null, fc7Var.I0());
+        xw7 f = xw7.f(i);
+        qfc qfcVar = new qfc(t, f, fc7Var, rd2Var);
+        f.a(qfcVar, xw7.a2);
+        f.a(qfcVar, xw7.b2);
+        V.put(valueOf, new pfc(f, qfcVar, b));
+        uf4.I(i).a0(fc7Var.I0(), fc7Var, 3, 0);
     }
 
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        return new lm9(new fo5(viewGroup.getContext(), 1, 0, false));
+    public static void D(fc7 fc7Var, String str) {
+        boolean z;
+        int i = fc7Var.K1;
+        long E0 = fc7.E0(fc7Var.k);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        final ue3 w0 = DictationAsr.w0(iq3.g(E0));
+        if (l21.a) {
+            zf4.b("local transcription of msg_id=" + fc7Var.i1() + " with " + w0);
+        }
+        Integer valueOf = Integer.valueOf(v(fc7Var));
+        lp3 y = DictationAsr.y(i, E0, fc7Var);
+        HashMap hashMap = V;
+        rfc rfcVar = new rfc(valueOf, fc7Var, i, E0, elapsedRealtime);
+        boolean[] zArr = {false};
+        Context context = a.b;
+        ExecutorService executorService = DictationLid.a;
+        np3[] k0 = DictationAsr.k0();
+        int length = k0.length;
+        int i2 = 0;
+        while (true) {
+            if (i2 >= length) {
+                z = false;
+                break;
+            }
+            np3 np3Var = k0[i2];
+            if (DictationAsr.N(np3Var) && DictationAsr.V(np3Var)) {
+                z = true;
+                break;
+            }
+            i2++;
+        }
+        DictationLid.a(context, z, true);
+        if (w0 != null && !DictationAsr.S((np3) w0.b) && DictationAsr.N((np3) w0.b)) {
+            DictationAsr.O0((np3) w0.b, false, new op3() { // from class: hp3
+                @Override // op3
+                public final void a(boolean z2) {
+                    ue3 ue3Var = ue3.this;
+                    np3[] np3VarArr = DictationAsr.a;
+                    if (z2) {
+                        new Thread(new bp3(ue3Var, (byte) 0), "DictationAsr").start();
+                    }
+                }
+            });
+        }
+        new Thread(new di7((Object) str, (Object) zArr, (Object) rfcVar, (Object) w0, (Object) y, (byte) 28), "DictationAsrFile").start();
+        hashMap.put(valueOf, new sn1(zArr, (byte) 2));
+    }
+
+    public static void E(final fc7 fc7Var, boolean z, final rd2 rd2Var) {
+        String str;
+        if (fc7Var == null || fc7Var.k == null || !fc7Var.z4()) {
+            return;
+        }
+        final int i = fc7Var.K1;
+        final long elapsedRealtime = SystemClock.elapsedRealtime();
+        TLRPC.InputPeer o1 = pk7.u1(i).o1(fc7Var.k.peer_id);
+        final long m = qi3.m(o1);
+        TLRPC.Message message = fc7Var.k;
+        final int i2 = message.id;
+        final byte b = 1;
+        if (!z) {
+            B(fc7Var);
+            HashMap hashMap = R;
+            if (hashMap != null) {
+                hashMap.remove(Integer.valueOf(v(fc7Var)));
+            }
+            TLRPC.Message message2 = fc7Var.k;
+            message2.voiceTranscriptionOpen = false;
+            message2.voiceTranscriptionExpanded = true;
+            en7.a0(i).h2(m, i2, fc7Var.k);
+            bm.g3(new Runnable() { // from class: mfc
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = b;
+                    fc7 fc7Var2 = fc7Var;
+                    int i3 = i;
+                    switch (b2) {
+                        case 0:
+                            xw7 f = xw7.f(i3);
+                            Boolean bool = Boolean.TRUE;
+                            f.k(xw7.C1, fc7Var2, null, null, bool, bool);
+                            break;
+                        default:
+                            xw7.f(i3).k(xw7.C1, fc7Var2, null, null, Boolean.FALSE, null);
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        message.voiceTranscriptionExpanded = true;
+        if (message.voiceTranscription != null && message.voiceTranscriptionFinal && (!message.voiceTranscriptionLocal || F(fc7Var))) {
+            u(fc7Var);
+            fc7Var.k.voiceTranscriptionOpen = true;
+            en7.a0(i).h2(m, i2, fc7Var.k);
+            bm.g3(new Runnable() { // from class: mfc
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = r3;
+                    fc7 fc7Var2 = fc7Var;
+                    int i3 = i;
+                    switch (b2) {
+                        case 0:
+                            xw7 f = xw7.f(i3);
+                            Boolean bool = Boolean.TRUE;
+                            f.k(xw7.C1, fc7Var2, null, null, bool, bool);
+                            break;
+                        default:
+                            xw7.f(i3).k(xw7.C1, fc7Var2, null, null, Boolean.FALSE, null);
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        if (F(fc7Var)) {
+            ue3 w0 = DictationAsr.w0(iq3.g(fc7.E0(fc7Var.k)));
+            if (w0 == null) {
+                str = null;
+            } else {
+                if (!DictationAsr.m0((np3) w0.b)) {
+                    C(fc7Var, rd2Var);
+                    return;
+                }
+                str = w0.s();
+            }
+            s(fc7Var, str);
+            return;
+        }
+        if (m(fc7Var)) {
+            r(fc7Var);
+            return;
+        }
+        if (l21.a) {
+            zf4.b("sending Transcription request, msg_id=" + i2 + " dialog_id=" + m);
+        }
+        TLMethod_messages_transcribeAudio tLMethod_messages_transcribeAudio = new TLMethod_messages_transcribeAudio();
+        tLMethod_messages_transcribeAudio.peer = o1;
+        tLMethod_messages_transcribeAudio.msg_id = i2;
+        if (R == null) {
+            R = new HashMap();
+        }
+        final Integer valueOf = Integer.valueOf(v(fc7Var));
+        R.put(valueOf, fc7Var);
+        T.remove(valueOf);
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_messages_transcribeAudio, new RequestDelegate() { // from class: nfc
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                long j;
+                boolean z2;
+                String str2;
+                boolean remove = tfc.T.remove(valueOf);
+                int i3 = i2;
+                if (remove) {
+                    if (l21.a) {
+                        zf4.b("Transcription reply for msg_id=" + i3 + " dropped: on-device now");
+                        return;
+                    }
+                    return;
+                }
+                boolean z3 = tLObject instanceof TLRPC.TL_messages_transcribedAudio;
+                byte b2 = 9;
+                int i4 = i;
+                rd2 rd2Var2 = rd2Var;
+                fc7 fc7Var2 = fc7Var;
+                String str3 = "";
+                if (z3) {
+                    TLRPC.TL_messages_transcribedAudio tL_messages_transcribedAudio = (TLRPC.TL_messages_transcribedAudio) tLObject;
+                    String str4 = tL_messages_transcribedAudio.text;
+                    long j2 = tL_messages_transcribedAudio.transcription_id;
+                    boolean z4 = tL_messages_transcribedAudio.pending;
+                    boolean z5 = !z4;
+                    if (!TextUtils.isEmpty(str4)) {
+                        str3 = str4;
+                    } else if (z4) {
+                        str3 = null;
+                    }
+                    if ((tL_messages_transcribedAudio.flags & 2) != 0) {
+                        pk7 u1 = pk7.u1(i4);
+                        int i5 = tL_messages_transcribedAudio.trial_remains_num;
+                        if (i5 != u1.L3) {
+                            u1.L3 = i5;
+                            u1.a4.edit().putInt("transcribeAudioTrialCurrentNumber", u1.L3).apply();
+                        }
+                        pk7 u12 = pk7.u1(i4);
+                        int i6 = tL_messages_transcribedAudio.trial_remains_until_date;
+                        if (i6 != u12.K3) {
+                            u12.K3 = i6;
+                            u12.a4.edit().putInt("transcribeAudioTrialCooldownUntil", u12.K3).apply();
+                            bm.g3(new cg7(u12, b2));
+                        }
+                        bm.g3(new ijb(rd2Var2, tL_messages_transcribedAudio, (byte) 29));
+                    }
+                    HashMap hashMap2 = tfc.Q;
+                    if (hashMap2 == null) {
+                        hashMap2 = new HashMap();
+                        tfc.Q = hashMap2;
+                    }
+                    hashMap2.put(Long.valueOf(j2), fc7Var2);
+                    fc7Var2.k.voiceTranscriptionId = j2;
+                    j = j2;
+                    z2 = z5;
+                } else {
+                    if (tL_error != null && (str2 = tL_error.text) != null && str2.startsWith("FLOOD_WAIT_")) {
+                        pk7 u13 = pk7.u1(i4);
+                        if (u13.L3 != 0) {
+                            u13.L3 = 0;
+                            u13.a4.edit().putInt("transcribeAudioTrialCurrentNumber", u13.L3).apply();
+                        }
+                        pk7 u14 = pk7.u1(i4);
+                        int intValue = Utilities.z(tL_error.text).intValue() + ConnectionsManager.getInstance(i4).getCurrentTime();
+                        if (intValue != u14.K3) {
+                            u14.K3 = intValue;
+                            u14.a4.edit().putInt("transcribeAudioTrialCooldownUntil", u14.K3).apply();
+                            bm.g3(new cg7(u14, b2));
+                        }
+                        bm.g3(new h6c(fc7Var2, rd2Var2, i4, (byte) 1));
+                        return;
+                    }
+                    j = 0;
+                    z2 = true;
+                }
+                String str5 = str3;
+                long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
+                tfc.u(fc7Var2);
+                TLRPC.Message message3 = fc7Var2.k;
+                message3.voiceTranscriptionOpen = true;
+                message3.voiceTranscriptionFinal = z2;
+                message3.voiceTranscriptionLocal = false;
+                message3.voiceTranscriptionWords = null;
+                if (l21.a) {
+                    zf4.b("Transcription request sent, received final=" + z2 + " id=" + j + " text=" + str5);
+                }
+                en7 a0 = en7.a0(i4);
+                a0.a.b(new h00((Object) a0, i3, m, (Object) fc7Var2.k, (Object) str5, (byte) 6));
+                if (z2) {
+                    bm.h3(new lfc(fc7Var2, j, str5, (byte) 1), Math.max(0L, 350 - elapsedRealtime2));
+                }
+            }
+        }, znc.h(i).p() ? (byte) 0 : ConnectionsManager.USE_IPV4_ONLY);
+    }
+
+    public static boolean F(fc7 fc7Var) {
+        if (fc7Var != null) {
+            int i = fc7Var.K1;
+            if ((fc7.b5(fc7Var.k) || fc7Var.q4()) && ((m(fc7Var) || DictationAsr.T(i)) && DictationAsr.U(i) && fc7Var.P0() * 16000.0d * 4.0d < 3.145728E8d)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void a(Path path, int i, int i2, int i3, int i4, float f, float f2) {
+        float a = t7f.a(f, 0.0f, 1.0f);
+        float a2 = t7f.a(f2, 0.0f, 1.0f) - a;
+        if (a2 <= 0.0f) {
+            return;
+        }
+        if (i4 == 1) {
+            bm.P.set(i - i3, i2, i, i2 + i3);
+        } else if (i4 == 2) {
+            bm.P.set(i - i3, i2 - i3, i, i2);
+        } else if (i4 == 3) {
+            bm.P.set(i, i2 - i3, i + i3, i2);
+        } else if (i4 == 4) {
+            bm.P.set(i, i2, i + i3, i2 + i3);
+        }
+        path.addArc(bm.P, (a * 90.0f) + ((i4 * 90) - 180), a2 * 90.0f);
+    }
+
+    public static void b(Path path, int i, int i2, int i3, int i4, float f, float f2, float f3, float f4) {
+        if (f <= f2) {
+            float f5 = f4 - f3;
+            a(path, i, i2, i3, i4, Math.max(0.0f, f - f3) / f5, (Math.min(f2, f4) - f3) / f5);
+        } else {
+            float f6 = f4 - f3;
+            a(path, i, i2, i3, i4, (f - f3) / f6, 1.0f);
+            a(path, i, i2, i3, i4, 0.0f, (f2 - f3) / f6);
+        }
+    }
+
+    public static void c(Path path, int i, int i2, int i3, int i4, float f, float f2) {
+        if (i == i3 && i2 == i4) {
+            return;
+        }
+        float a = t7f.a(f, 0.0f, 1.0f);
+        if (t7f.a(f2, 0.0f, 1.0f) - a <= 0.0f) {
+            return;
+        }
+        path.moveTo(bm.Y1(a, i, i3), bm.Y1(a, i2, i4));
+        path.lineTo(bm.Y1(r8, i, i3), bm.Y1(r8, i2, i4));
+    }
+
+    public static void d(Path path, int i, int i2, int i3, int i4, float f, float f2, float f3, float f4) {
+        if (i == i3 && i2 == i4) {
+            return;
+        }
+        if (f <= f2) {
+            float f5 = f4 - f3;
+            c(path, i, i2, i3, i4, Math.max(0.0f, f - f3) / f5, (Math.min(f2, f4) - f3) / f5);
+        } else {
+            float f6 = f4 - f3;
+            c(path, i, i2, i3, i4, (f - f3) / f6, 1.0f);
+            c(path, i, i2, i3, i4, 0.0f, (f2 - f3) / f6);
+        }
+    }
+
+    public static boolean e(fc7 fc7Var) {
+        if (fc7Var == null) {
+            return false;
+        }
+        int i = fc7Var.K1;
+        if (fc7Var.k == null) {
+            return false;
+        }
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+        pk7 u1 = pk7.u1(i);
+        if (l(fc7Var)) {
+            return true;
+        }
+        if (u1.J3 <= 0 || fc7Var.P0() > u1.n4.e2.f()) {
+            return false;
+        }
+        return u1.K3 == 0 || connectionsManager.getCurrentTime() > u1.K3 || u1.L3 > 0;
+    }
+
+    public static void f(fc7 fc7Var) {
+        if (!k(fc7Var)) {
+            if (n(fc7Var)) {
+                E(fc7Var, false, null);
+                return;
+            }
+            return;
+        }
+        int i = fc7Var.K1;
+        Integer valueOf = Integer.valueOf(v(fc7Var));
+        TLRPC.Message message = fc7Var.k;
+        HashMap hashMap = R;
+        if (hashMap != null && hashMap.remove(valueOf) != null) {
+            T.add(valueOf);
+        }
+        HashMap hashMap2 = Q;
+        if (hashMap2 != null) {
+            long j = message.voiceTranscriptionId;
+            if (j != 0) {
+                hashMap2.remove(Long.valueOf(j));
+            }
+        }
+        message.voiceTranscription = null;
+        message.voiceTranscriptionWords = null;
+        message.voiceTranscriptionId = 0L;
+        message.voiceTranscriptionFinal = false;
+        message.voiceTranscriptionOpen = false;
+        en7 a0 = en7.a0(i);
+        a0.a.b(new h00((Object) a0, fc7Var.i1(), fc7.E0(fc7Var.k), (Object) message, (Object) null, (byte) 6));
+        if (l21.a) {
+            zf4.b("server transcription of msg_id=" + fc7Var.i1() + " pending while on-device now: transcribing on the device");
+        }
+        ue3 w0 = DictationAsr.w0(iq3.g(fc7.E0(fc7Var.k)));
+        int i2 = xw7.C1;
+        if (w0 == null || DictationAsr.m0((np3) w0.b)) {
+            xw7.f(i).k(i2, fc7Var, null, null, Boolean.FALSE, null);
+        } else {
+            C(fc7Var, null);
+            xw7.f(i).k(i2, fc7Var);
+        }
+    }
+
+    public static boolean h(fc7 fc7Var, long j, String str) {
+        try {
+            HashMap hashMap = Q;
+            fc7 fc7Var2 = fc7Var == null ? (hashMap == null || !hashMap.containsKey(Long.valueOf(j))) ? null : (fc7) Q.remove(Long.valueOf(j)) : fc7Var;
+            if (fc7Var2 != null && fc7Var2.k != null) {
+                HashMap hashMap2 = R;
+                if (hashMap2 != null) {
+                    hashMap2.remove(Integer.valueOf(v(fc7Var2)));
+                }
+                TLRPC.Message message = fc7Var2.k;
+                message.voiceTranscriptionFinal = true;
+                message.voiceTranscriptionLocal = false;
+                message.voiceTranscriptionWords = null;
+                en7 a0 = en7.a0(fc7Var2.K1);
+                a0.a.b(new h00((Object) a0, fc7Var2.i1(), fc7.E0(fc7Var2.k), (Object) fc7Var2.k, (Object) str, (byte) 6));
+                bm.g3(new lfc(fc7Var2, j, str, (byte) 0));
+                return true;
+            }
+        } catch (Exception unused) {
+        }
+        return false;
+    }
+
+    public static int i(int i) {
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+        pk7 u1 = pk7.u1(i);
+        if (u1.J3 <= 0) {
+            return 0;
+        }
+        return (u1.K3 == 0 || connectionsManager.getCurrentTime() > u1.K3) ? u1.J3 : u1.L3;
+    }
+
+    public static boolean k(fc7 fc7Var) {
+        if (fc7Var != null && fc7Var.k != null && F(fc7Var) && !m(fc7Var)) {
+            TLRPC.Message message = fc7Var.k;
+            if (!message.voiceTranscriptionLocal && !message.voiceTranscriptionFinal) {
+                if (!U.containsKey(Integer.valueOf(v(fc7Var)))) {
+                    return message.voiceTranscriptionOpen || o(fc7Var);
+                }
+            }
+        }
+        return false;
+    }
+
+    public static boolean l(fc7 fc7Var) {
+        if (fc7Var == null || fc7Var.k == null) {
+            return false;
+        }
+        pk7 u1 = pk7.u1(fc7Var.K1);
+        TLRPC.Chat M0 = u1.M0(Long.valueOf(fc7Var.y0()));
+        return bf2.n0(M0) && M0.level >= u1.n4.o2.f();
+    }
+
+    public static boolean m(fc7 fc7Var) {
+        return fc7Var != null && qi3.B(fc7.E0(fc7Var.k));
+    }
+
+    public static boolean n(fc7 fc7Var) {
+        TLRPC.Message message;
+        if (fc7Var != null && (message = fc7Var.k) != null && ((fc7.b5(message) || fc7Var.q4()) && fc7Var.z4())) {
+            TLRPC.Message message2 = fc7Var.k;
+            if (message2.voiceTranscriptionOpen && message2.voiceTranscriptionFinal && message2.voiceTranscription != null && message2.voiceTranscriptionLocal && !F(fc7Var) && ((znc.h(fc7Var.K1).p() || e(fc7Var)) && !o(fc7Var))) {
+                return true;
+            }
+        }
+        return k(fc7Var);
+    }
+
+    public static boolean o(fc7 fc7Var) {
+        TLRPC.Message message;
+        HashMap hashMap = R;
+        if (hashMap != null && (hashMap.containsValue(fc7Var) || R.containsKey(Integer.valueOf(v(fc7Var))))) {
+            return true;
+        }
+        HashMap hashMap2 = Q;
+        return (hashMap2 == null || fc7Var == null || (message = fc7Var.k) == null || !hashMap2.containsKey(Long.valueOf(message.voiceTranscriptionId))) ? false : true;
+    }
+
+    public static boolean p(fc7 fc7Var) {
+        if (!fc7Var.q4()) {
+            return true;
+        }
+        ArrayList arrayList = S;
+        return arrayList != null && arrayList.contains(Integer.valueOf(v(fc7Var)));
+    }
+
+    public static void q(Integer num) {
+        rd1 rd1Var;
+        HashMap hashMap = W;
+        hashMap.remove(num);
+        if (!hashMap.isEmpty() || (rd1Var = X) == null) {
+            return;
+        }
+        rd1Var.e();
+        X = null;
+    }
+
+    public static void r(fc7 fc7Var) {
+        q(Integer.valueOf(v(fc7Var)));
+        U.remove(Integer.valueOf(v(fc7Var)));
+        V.remove(Integer.valueOf(v(fc7Var)));
+        HashMap hashMap = R;
+        if (hashMap != null) {
+            hashMap.remove(Integer.valueOf(v(fc7Var)));
+        }
+        if (l21.a) {
+            zf4.b("local transcription of msg_id=" + fc7Var.i1() + " failed");
+        }
+        xw7.f(fc7Var.K1).k(xw7.C1, fc7Var);
+    }
+
+    public static void s(fc7 fc7Var, String str) {
+        r(fc7Var);
+        if (l21.a) {
+            zf4.b("local transcription of msg_id=" + fc7Var.i1() + ": no model and no auto-download, opening speech settings (lang=" + str + ")");
+        }
+        e T2 = LaunchActivity.T();
+        if (T2 != null) {
+            T2.presentFragment(new m0b(str));
+        }
+    }
+
+    public static void u(fc7 fc7Var) {
+        if (fc7Var == null || p(fc7Var)) {
+            return;
+        }
+        ArrayList arrayList = S;
+        if (arrayList == null) {
+            arrayList = new ArrayList(1);
+            S = arrayList;
+        }
+        arrayList.add(Integer.valueOf(v(fc7Var)));
+    }
+
+    public static int v(fc7 fc7Var) {
+        if (fc7Var == null) {
+            return 0;
+        }
+        return Objects.hash(Integer.valueOf(fc7Var.K1), Long.valueOf(fc7.E0(fc7Var.k)), Integer.valueOf(fc7Var.i1()));
+    }
+
+    public static void z(fc7 fc7Var, boolean z) {
+        TLRPC.Message message = fc7Var.k;
+        if (message != null) {
+            message.voiceTranscriptionForce = true;
+            en7.a0(fc7Var.K1).h2(fc7.E0(fc7Var.k), fc7Var.i1(), fc7Var.k);
+            if (z) {
+                bm.g3(new bu1(fc7Var, (byte) 4));
+            }
+        }
+    }
+
+    public final int G() {
+        return this.u.width();
+    }
+
+    public final void g(Canvas canvas, float f) {
+        float f2;
+        boolean z;
+        float[] fArr;
+        Rect rect = this.u;
+        this.v.set(rect.left - bm.M(8.0f), rect.top - bm.M(8.0f), bm.M(8.0f) + rect.right, bm.M(8.0f) + rect.bottom);
+        Path path = this.D;
+        if (path == null) {
+            this.D = new Path();
+        } else {
+            path.rewind();
+        }
+        RectF rectF = bm.P;
+        rectF.set(rect);
+        Path path2 = this.D;
+        float f3 = this.F;
+        path2.addRoundRect(rectF, f3, f3, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.D);
+        float f4 = this.e * f;
+        float f5 = 1.0f;
+        if (f4 > 0.0f) {
+            yd2 yd2Var = ((fd2) this).Y.a;
+            yd2Var.O3();
+            Paint d2 = yd2Var.T5.b6() ? yd2Var.d2(1.0f, 1) : yd2Var.g2("paintChatTimeBackground");
+            int alpha = d2.getAlpha();
+            d2.setAlpha((int) (alpha * f4));
+            canvas.drawRect(rect, d2);
+            d2.setAlpha(alpha);
+        }
+        Paint paint = this.f;
+        if (paint != null) {
+            int alpha2 = paint.getAlpha();
+            this.f.setAlpha((int) (alpha2 * f));
+            canvas.drawRect(rect, this.f);
+            this.f.setAlpha(alpha2);
+        }
+        tx9 tx9Var = this.q;
+        if (tx9Var != null) {
+            tx9Var.setBounds(rect);
+            this.q.draw(canvas);
+        }
+        canvas.restore();
+        boolean z2 = false;
+        float f6 = this.l.f(false, this.k ? 1.0f : 0.0f);
+        if (f6 > 0.0f) {
+            long elapsedRealtime = (long) ((SystemClock.elapsedRealtime() - this.t) * 0.75f);
+            float[] fArr2 = this.O;
+            if (fArr2 == null) {
+                fArr2 = new float[2];
+                this.O = fArr2;
+            }
+            long j = elapsedRealtime % 5400;
+            float f7 = (1520 * j) / 5400.0f;
+            fArr2[0] = f7 - 20.0f;
+            fArr2[1] = f7;
+            int i = 0;
+            while (true) {
+                fArr = this.O;
+                if (i >= 4) {
+                    break;
+                }
+                float f8 = fArr[1];
+                int i2 = i * 1350;
+                boolean z3 = z2;
+                sb4 sb4Var = this.C;
+                fArr[1] = (sb4Var.getInterpolation((j - i2) / 667.0f) * 250.0f) + f8;
+                float[] fArr3 = this.O;
+                fArr3[z3 ? 1 : 0] = (sb4Var.getInterpolation((j - (i2 + 667)) / 667.0f) * 250.0f) + fArr3[z3 ? 1 : 0];
+                i++;
+                f5 = f5;
+                z2 = z3 ? 1 : 0;
+            }
+            f2 = f5;
+            z = z2;
+            Path path3 = this.h;
+            if (path3 == null) {
+                this.h = new Path();
+            } else {
+                path3.rewind();
+            }
+            float max = Math.max(40.0f * f6, fArr[1] - fArr[z ? 1 : 0]);
+            float f9 = ((f2 - f6) * max * (this.k ? 0.0f : f2)) + fArr[z ? 1 : 0];
+            float f10 = (max * f6) + f9;
+            float f11 = f9 % 360.0f;
+            float f12 = f10 % 360.0f;
+            if (f11 < 0.0f) {
+                f11 += 360.0f;
+            }
+            float f13 = f11;
+            if (f12 < 0.0f) {
+                f12 += 360.0f;
+            }
+            float f14 = f12;
+            Path path4 = this.h;
+            int centerX = rect.centerX();
+            int i3 = rect.top;
+            d(path4, centerX, i3, rect.right - this.F, i3, f13, f14, 0.0f, this.H);
+            b(this.h, rect.right, rect.top, this.G, 1, f13, f14, this.H, this.I);
+            Path path5 = this.h;
+            int i4 = rect.right;
+            int i5 = rect.top;
+            int i6 = this.F;
+            int i7 = i5 + i6;
+            int i8 = rect.bottom - i6;
+            float f15 = this.I;
+            d(path5, i4, i7, i4, i8, f13, f14, f15, 180.0f - f15);
+            b(this.h, rect.right, rect.bottom, this.G, 2, f13, f14, 180.0f - this.I, 180.0f - this.H);
+            Path path6 = this.h;
+            int i9 = rect.right;
+            int i10 = this.F;
+            int i11 = i9 - i10;
+            int i12 = rect.bottom;
+            int i13 = rect.left + i10;
+            float f16 = this.H;
+            d(path6, i11, i12, i13, i12, f13, f14, 180.0f - f16, f16 + 180.0f);
+            b(this.h, rect.left, rect.bottom, this.G, 3, f13, f14, this.H + 180.0f, this.I + 180.0f);
+            Path path7 = this.h;
+            int i14 = rect.left;
+            int i15 = rect.bottom;
+            int i16 = this.F;
+            int i17 = i15 - i16;
+            int i18 = rect.top + i16;
+            float f17 = this.I;
+            d(path7, i14, i17, i14, i18, f13, f14, f17 + 180.0f, 360.0f - f17);
+            b(this.h, rect.left, rect.top, this.G, 4, f13, f14, 360.0f - this.I, 360.0f - this.H);
+            d(this.h, rect.left + this.F, rect.top, rect.centerX(), rect.top, f13, f14, 360.0f - this.H, 360.0f);
+            this.g.setStrokeWidth(bm.M(1.5f));
+            int alpha3 = this.g.getAlpha();
+            this.g.setAlpha((int) (alpha3 * f));
+            canvas.drawPath(this.h, this.g);
+            this.g.setAlpha(alpha3);
+            this.r.invalidate();
+        } else {
+            f2 = 1.0f;
+            z = false;
+        }
+        canvas.save();
+        canvas.translate(bm.M(-13.0f) + rect.centerX(), bm.M(-13.0f) + rect.centerY());
+        canvas.saveLayerAlpha(0.0f, 0.0f, bm.M(26.0f), bm.M(26.0f), xw7.d4, 31);
+        if (this.y) {
+            cd9 cd9Var = this.n;
+            cd9Var.setAlpha((int) (this.m * f));
+            cd9Var.draw(canvas);
+        } else {
+            cd9 cd9Var2 = this.p;
+            cd9Var2.setAlpha((int) (this.o * f));
+            cd9Var2.draw(canvas);
+        }
+        float e = this.j.e((!this.i || this.y || this.k) ? z : true);
+        if (e > 0.0f) {
+            canvas.save();
+            canvas.translate(bm.M(18.0f), bm.M(12.0f));
+            if (this.J == null) {
+                Paint paint2 = new Paint(1);
+                this.J = paint2;
+                paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+            }
+            RectF rectF2 = bm.P;
+            rectF2.set(0.0f, -bm.M(0.4f), bm.M(6.666f), bm.M(8.733f));
+            canvas.scale(e, e, rectF2.centerX(), rectF2.centerY());
+            canvas.drawRoundRect(rectF2, bm.M(2.0f), bm.M(2.0f), this.J);
+            Paint paint3 = this.K;
+            if (paint3 == null) {
+                paint3 = new Paint(1);
+                this.K = paint3;
+            }
+            paint3.setColor(this.c);
+            int i19 = (int) (e * 255.0f);
+            this.K.setAlpha(i19);
+            rectF2.set(0.0f, bm.M(3.33f), bm.M(6.666f), bm.M(8.33f));
+            canvas.drawRoundRect(rectF2, bm.M(1.33f), bm.M(1.33f), this.K);
+            if (this.N == null || Math.abs(this.M - bm.p) > 0.1f) {
+                this.M = bm.p;
+                Path path8 = new Path();
+                this.N = path8;
+                path8.moveTo(bm.M(1.66f), bm.M(3.33f));
+                this.N.lineTo(bm.M(1.66f), bm.M(2.0f));
+                rectF2.set(bm.M(1.66f), bm.M(0.33f), bm.M(4.99f), bm.M(3.6599998f));
+                this.N.arcTo(rectF2, -180.0f, 180.0f, z);
+                this.N.lineTo(bm.M(5.0f), bm.M(3.33f));
+            }
+            if (this.L == null) {
+                Paint paint4 = new Paint(1);
+                this.L = paint4;
+                paint4.setStyle(Paint.Style.STROKE);
+            }
+            this.L.setStrokeWidth(bm.M(f2));
+            this.L.setColor(this.c);
+            this.L.setAlpha(i19);
+            canvas.drawPath(this.N, this.L);
+            canvas.restore();
+        }
+        canvas.restore();
+        canvas.restore();
+    }
+
+    public final int j() {
+        return this.u.height();
+    }
+
+    public final void t() {
+        boolean z;
+        TLRPC.Message message;
+        yd2 yd2Var = this.r;
+        if (yd2Var != null) {
+            this.w = false;
+            fc7 messageObject = yd2Var.getMessageObject();
+            if (this.z && messageObject != null && (message = messageObject.k) != null && message.voiceTranscriptionExpanded && messageObject.R2 && messageObject.C()) {
+                tx9 tx9Var = this.q;
+                if (tx9Var != null) {
+                    tx9Var.setState(StateSet.NOTHING);
+                    yd2Var.invalidate();
+                }
+                this.A = false;
+                int i = messageObject.K1;
+                messageObject.k.voiceTranscriptionExpanded = false;
+                en7.a0(i).h2(fc7.E0(messageObject.k), messageObject.i1(), messageObject.k);
+                xw7 f = xw7.f(i);
+                Boolean bool = Boolean.TRUE;
+                f.k(xw7.C1, messageObject, null, null, bool, bool);
+                return;
+            }
+            boolean z2 = this.z;
+            boolean z3 = !z2;
+            boolean z4 = this.x;
+            if (z2) {
+                y(false, true);
+                w(false, true);
+                z = true;
+            } else {
+                z = !this.k;
+                if ((z4 || e(yd2Var.getMessageObject()) || F(yd2Var.getMessageObject())) && yd2Var.getMessageObject().z4()) {
+                    w(true, true);
+                }
+            }
+            tx9 tx9Var2 = this.q;
+            if (tx9Var2 != null) {
+                tx9Var2.setState(StateSet.NOTHING);
+                yd2Var.invalidate();
+            }
+            this.A = false;
+            if (z) {
+                if (z4 || z2) {
+                    if (!z2) {
+                        this.w = true;
+                    }
+                    E(yd2Var.getMessageObject(), z3, yd2Var.getDelegate());
+                } else if (e(yd2Var.getMessageObject()) || F(yd2Var.getMessageObject()) || !(yd2Var.getMessageObject() == null || yd2Var.getMessageObject().k == null || TextUtils.isEmpty(yd2Var.getMessageObject().k.voiceTranscription))) {
+                    E(yd2Var.getMessageObject(), z3, yd2Var.getDelegate());
+                } else if (yd2Var.getDelegate() != null) {
+                    if (pk7.u1(yd2Var.d6).J3 > 0) {
+                        yd2Var.getDelegate().d0(3);
+                    } else {
+                        yd2Var.getDelegate().d0(0);
+                    }
+                }
+            }
+        }
+    }
+
+    public final void w(boolean z, boolean z2) {
+        this.k = z;
+        t9a t9aVar = this.s;
+        if (!t9aVar.z && z && t9aVar.B.c <= 0.0f) {
+            t9aVar.A = SystemClock.elapsedRealtime();
+        }
+        t9aVar.z = z;
+        yd2 yd2Var = t9aVar.n;
+        if (yd2Var != null) {
+            yd2Var.invalidate();
+        }
+        gn gnVar = this.l;
+        if (!z2) {
+            gnVar.g(this.k, true);
+        } else if (gnVar.c <= 0.0f) {
+            this.t = SystemClock.elapsedRealtime();
+        }
+        yd2 yd2Var2 = this.r;
+        if (yd2Var2 != null) {
+            yd2Var2.invalidate();
+        }
+    }
+
+    public final void x(boolean z, boolean z2) {
+        yd2 yd2Var;
+        if (this.i != z && (yd2Var = this.r) != null) {
+            yd2Var.invalidate();
+        }
+        this.i = z;
+        if (z2) {
+            return;
+        }
+        this.j.g(z, true);
+    }
+
+    public final void y(boolean z, boolean z2) {
+        boolean z3 = this.z;
+        if (!z3 && z && this.w) {
+            this.w = false;
+            ((fd2) this).Y.a.T2 = true;
+        }
+        this.z = z;
+        cd9 cd9Var = this.p;
+        cd9 cd9Var2 = this.n;
+        if (!z2) {
+            this.y = z;
+            cd9Var2.stop();
+            cd9Var.stop();
+            cd9Var2.I(0);
+            cd9Var.I(0);
+        } else if (z) {
+            if (!z3) {
+                this.y = false;
+                cd9Var2.I(0);
+                cd9Var.I(0);
+                cd9Var.start();
+            }
+        } else if (z3) {
+            this.y = true;
+            cd9Var.I(0);
+            cd9Var2.I(0);
+            cd9Var2.start();
+        }
+        yd2 yd2Var = this.r;
+        if (yd2Var != null) {
+            yd2Var.invalidate();
+        }
     }
 }

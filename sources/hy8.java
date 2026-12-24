@@ -1,109 +1,152 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class hy8 extends FrameLayout {
-    public final bn a;
-    public final TextView b;
-    public final ek2 c;
-    public final /* synthetic */ jy8 d;
+public final class hy8 extends ai9 {
+    public final Context c;
+    public final /* synthetic */ iy8 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hy8(jy8 jy8Var, Context context) {
-        super(context);
-        this.d = jy8Var;
-        m7c.h(j6c.c5, null, this);
-        bn bnVar = new bn(getContext());
-        this.a = bnVar;
-        bnVar.setTextSize(1, 14.0f);
-        bnVar.setTypeface(cm.o());
-        int i = j6c.Z6;
-        m7c.X(bnVar, i, null);
-        bnVar.setSingleLine(true);
-        bnVar.setEllipsize(TextUtils.TruncateAt.END);
-        bnVar.setGravity((on6.a0 ? 5 : 3) | 16);
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        textView.setTextSize(1, 14.0f);
-        m7c.X(textView, i, null);
-        textView.setGravity((on6.a0 ? 5 : 3) | 16);
-        ek2 ek2Var = new ek2(this, getContext(), r7);
-        this.c = ek2Var;
-        ek2Var.setTextSize(cm.M(14.0f));
-        m7c.U(ek2Var, i, null);
-        ek2Var.setGravity(on6.a0 ? 3 : 5);
-        ek2Var.setOnClickListener(new k67(this, (byte) 28));
-        boolean z = on6.a0;
-        addView(bnVar, zdf.d(-2, -1.0f, (z ? 5 : 3) | 48, z ? 0 : 16, 0.0f, z ? 16 : 0, 0.0f));
-        addView(textView, zdf.d(-2, -1.0f, (on6.a0 ? 5 : 3) | 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(ek2Var, zdf.d(-2, -1.0f, (on6.a0 ? (byte) 3 : (byte) 5) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+    public hy8(iy8 iy8Var, Context context) {
+        this.d = iy8Var;
+        this.c = context;
     }
 
-    public final void a(String str, ArrayList arrayList, int i, int i2, int i3, boolean z) {
-        bn bnVar = this.a;
-        if (arrayList != null) {
-            v18.i(bnVar);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-            l47.h(arrayList, str, spannableStringBuilder, -1);
-            CharSequence m = m14.m(spannableStringBuilder, bnVar.getPaint().getFontMetricsInt(), false, null, 0);
-            ug7.H5(m, arrayList, bnVar.getPaint().getFontMetricsInt(), false);
-            bnVar.setText(m);
-        } else {
-            bnVar.setText(m14.m(str, bnVar.getPaint().getFontMetricsInt(), false, null, 0));
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        int i = cj9Var.f;
+        return i == 0 || i == 2 || i == 4;
+    }
+
+    @Override // gi9
+    public final int b() {
+        return this.d.e;
+    }
+
+    @Override // gi9
+    public final int d(int i) {
+        iy8 iy8Var = this.d;
+        if (i == iy8Var.x) {
+            return 4;
         }
-        String format = String.format("%d", Integer.valueOf(i));
-        SpannableStringBuilder spannableStringBuilder2 = on6.a0 ? new SpannableStringBuilder(fr1.o(i, "% – ")) : new SpannableStringBuilder(nk4.p(i, " – ", "%"));
-        spannableStringBuilder2.setSpan(new wqc(cm.o()), 3, format.length() + 3, 33);
-        this.b.setText(spannableStringBuilder2);
-        ek2 ek2Var = this.c;
-        if (i3 == 0) {
-            if (this.d.r1.quiz) {
-                ek2Var.c(on6.G(i2, "Answer", new Object[0]), z, true);
+        if (i == iy8Var.n) {
+            return 3;
+        }
+        if (i == iy8Var.f) {
+            return 2;
+        }
+        return (i == iy8Var.h || i == iy8Var.w) ? 1 : 0;
+    }
+
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        String M0;
+        iy8 iy8Var = this.d;
+        boolean z = iy8Var.E;
+        int i2 = cj9Var.f;
+        View view = cj9Var.a;
+        if (i2 == 0) {
+            xq6 xq6Var = (xq6) view;
+            if (!z) {
+                throw null;
+            }
+            long keyAt = iy8Var.getMessagesController().z0.keyAt(i - iy8Var.r);
+            xq6Var.setTag(Long.valueOf(keyAt));
+            if (keyAt <= 0) {
+                TLRPC.Chat M02 = iy8Var.getMessagesController().M0(Long.valueOf(-keyAt));
+                if (M02 != null) {
+                    int i3 = M02.participants_count;
+                    xq6Var.c(M02, null, i3 != 0 ? wi6.G(i3, "Members", new Object[0]) : M02.has_geo ? wi6.M0(2131748311, null) : !bf2.t0(M02) ? wi6.M0(2131748310, null) : wi6.M0(2131748307, null), i != iy8Var.s - 1);
+                    return;
+                }
+                return;
+            }
+            TLRPC.User Z1 = iy8Var.getMessagesController().Z1(Long.valueOf(keyAt));
+            if (Z1 != null) {
+                if (Z1.bot) {
+                    M0 = wi6.M0(2131753143, null).substring(0, 1).toUpperCase() + wi6.M0(2131753143, null).substring(1);
+                } else {
+                    String str = Z1.phone;
+                    M0 = (str == null || str.length() == 0) ? wi6.M0(2131747425, null) : m0c.k(new StringBuilder("+"), Z1.phone, mh8.g());
+                }
+                xq6Var.c(Z1, null, M0, i != iy8Var.s - 1);
+                return;
+            }
+            return;
+        }
+        if (i2 == 1) {
+            wxb wxbVar = (wxb) view;
+            if (i != iy8Var.h) {
+                if (i == iy8Var.w) {
+                    wxbVar.setFixedSize(12);
+                    wxbVar.setText("");
+                    return;
+                }
+                return;
+            }
+            if (z) {
+                wxbVar.setFixedSize(0);
+                wxbVar.setText(wi6.M0(2131753663, null));
                 return;
             } else {
-                ek2Var.c(on6.G(i2, "Vote", new Object[0]), z, true);
+                wxbVar.setFixedSize(8);
+                wxbVar.setText(null);
                 return;
             }
         }
-        if (i3 == 1) {
-            ek2Var.c(on6.M0(2131746777, null), z, true);
-        } else {
-            ek2Var.c(on6.M0(2131746781, null), z, true);
+        if (i2 == 2) {
+            uq6 uq6Var = (uq6) view;
+            uq6Var.a(p0c.p6, p0c.o6);
+            if (z) {
+                uq6Var.b(R.drawable.msg_contact_add, 5, wi6.M0(2131753678, null), false);
+                return;
+            } else {
+                wi6.M0(2131746462, null);
+                throw null;
+            }
+        }
+        if (i2 == 3) {
+            jm5 jm5Var = (jm5) view;
+            if (i == iy8Var.n) {
+                if (z) {
+                    jm5Var.setText(wi6.G(iy8Var.getMessagesController().A0, "BlockedUsersCount", new Object[0]));
+                } else {
+                    jm5Var.setText(wi6.M0(2131746434, null));
+                }
+            }
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = on6.a0;
-        TextView textView = this.b;
-        bn bnVar = this.a;
-        if (z2) {
-            int left = bnVar.getLeft() - textView.getMeasuredWidth();
-            textView.layout(left, textView.getTop(), textView.getMeasuredWidth() + left, textView.getBottom());
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        if (i != 0) {
+            Context context = this.c;
+            if (i == 1) {
+                frameLayout = new wxb(context);
+            } else if (i == 2) {
+                frameLayout = new uq6(context, null);
+            } else if (i != 4) {
+                jm5 jm5Var = new jm5(this.c, p0c.F6, 21, 11, false, null);
+                jm5Var.setHeight(43);
+                frameLayout = jm5Var;
+            } else {
+                gxb gxbVar = new gxb(viewGroup.getContext());
+                gxbVar.k(wi6.M0(2131747508, null), false);
+                gxbVar.g(-1, p0c.j7);
+                frameLayout = gxbVar;
+            }
         } else {
-            int right = bnVar.getRight();
-            textView.layout(right, textView.getTop(), textView.getMeasuredWidth() + right, textView.getBottom());
+            xq6 xq6Var = new xq6(7, 6, null, this.c, true);
+            xq6Var.setDelegate(new e78(this, (byte) 19));
+            frameLayout = xq6Var;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(cm.M(32.0f), TLObject.FLAG_30);
-        TextView textView = this.b;
-        measureChildWithMargins(textView, i, 0, makeMeasureSpec, 0);
-        ek2 ek2Var = this.c;
-        measureChildWithMargins(ek2Var, i, 0, makeMeasureSpec, 0);
-        measureChildWithMargins(this.a, i, cm.M(32.0f) + ek2Var.getMeasuredWidth() + textView.getMeasuredWidth(), makeMeasureSpec, 0);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cm.M(32.0f));
+        return new lh9(frameLayout);
     }
 }

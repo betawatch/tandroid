@@ -1,26 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x2b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t3b b;
+import android.view.View;
 
-    public /* synthetic */ x2b(t3b t3bVar, byte b) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class x2b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o6b b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ x2b(o6b o6bVar, int i, byte b) {
         this.a = b;
-        this.b = t3bVar;
+        this.b = o6bVar;
+        this.c = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        t3b t3bVar = this.b;
+        int i = this.c;
+        o6b o6bVar = this.b;
         switch (b) {
             case 0:
-                t3bVar.setVisibility(8);
+                o6bVar.Q2 = i;
+                w4b w4bVar = o6bVar.Q1;
+                w4bVar.E(w4bVar.getCurrentPosition() + (i > o6bVar.v1() ? 1 : -1));
+                break;
+            case 1:
+                o6bVar.Q2 = i;
+                w4b w4bVar2 = o6bVar.Q1;
+                w4bVar2.E(w4bVar2.getCurrentPosition() + (i > o6bVar.v1() ? 1 : -1));
+                break;
+            case 2:
+                o6bVar.Q2 = i;
+                w4b w4bVar3 = o6bVar.Q1;
+                w4bVar3.E(w4bVar3.getCurrentPosition() + (i > o6bVar.v1() ? 1 : -1));
                 break;
             default:
-                t3bVar.setVisibility(8);
+                o6bVar.Q2 = i;
+                w4b w4bVar4 = o6bVar.Q1;
+                w4bVar4.E(w4bVar4.getCurrentPosition() + (i > o6bVar.v1() ? 1 : -1));
                 break;
         }
     }

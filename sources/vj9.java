@@ -1,55 +1,36 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class vj9 extends mn9 {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class vj9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hk9 b;
+    public final /* synthetic */ wj9 b;
 
-    public /* synthetic */ vj9(hk9 hk9Var, byte b) {
+    public /* synthetic */ vj9(wj9 wj9Var, byte b) {
         this.a = b;
-        this.b = hk9Var;
+        this.b = wj9Var;
     }
 
-    @Override // mn9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, zn9 zn9Var) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        hk9 hk9Var = this.b;
+        wj9 wj9Var = this.b;
         switch (b) {
             case 0:
-                super.d(rect, view, recyclerView, zn9Var);
-                if (!hk9Var.n()) {
-                    int U = RecyclerView.U(view);
-                    if (U == 0) {
-                        rect.left = cm.M(6.0f);
-                    }
-                    rect.right = cm.M(4.0f);
-                    if (U == hk9Var.e0.b() - 1) {
-                        if ((!hk9Var.b0.isEmpty() && !ep7.s1(hk9Var.N).N3()) || hk9Var.n()) {
-                            rect.right = cm.M(2.0f);
-                            break;
-                        } else {
-                            rect.right = cm.M(6.0f);
-                            break;
-                        }
-                    }
-                } else {
-                    rect.left = 0;
-                    rect.right = 0;
-                    break;
+                SparseArray sparseArray = wj9Var.n;
+                int size = sparseArray.size();
+                for (int i = 0; i < size; i++) {
+                    ((zj9) sparseArray.valueAt(i)).getClass();
+                    zj9.a(null, null);
                 }
+                sparseArray.clear();
                 break;
             default:
-                int U2 = RecyclerView.U(view);
-                if (U2 == 0) {
-                    rect.left = cm.M(8.0f);
-                }
-                if (U2 == hk9Var.e0.b() - 1) {
-                    rect.right = cm.M(8.0f);
+                ck9 ck9Var = wj9Var.r;
+                if (ck9Var.E == wj9Var) {
+                    ck9Var.p();
                     break;
                 }
                 break;

@@ -1,280 +1,154 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
+import j$.util.Comparator$-CC;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import java.util.Collections;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_getMessages;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class m39 extends e implements r18 {
-    public final boolean H;
-    public bn9 a;
-    public ug6 b;
-    public l39 c;
-    public v84 d;
+public final class m39 {
+    public final int a;
+    public boolean b;
+    public boolean c;
     public int e;
-    public int f;
-    public int h;
-    public int n;
-    public int r;
-    public int s;
-    public int w;
-    public int x;
-    public final boolean y;
+    public long f;
+    public int g;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList h = new ArrayList();
 
-    public m39() {
-        super(null);
-        this.H = true;
-        this.y = true;
+    public m39(int i) {
+        this.a = i;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void addThemeColorKeys(HashSet hashSet) {
-        super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(j6c.p6));
-        hashSet.add(Integer.valueOf(j6c.o6));
-        hashSet.add(Integer.valueOf(j6c.g6));
-        hashSet.add(Integer.valueOf(j6c.A6));
-        hashSet.add(Integer.valueOf(j6c.F6));
-        hashSet.add(Integer.valueOf(j6c.O7));
-        hashSet.add(Integer.valueOf(j6c.N7));
-        hashSet.add(Integer.valueOf(j6c.M7));
-        hashSet.add(Integer.valueOf(j6c.L7));
-        hashSet.add(Integer.valueOf(j6c.K7));
-        hashSet.add(Integer.valueOf(j6c.J7));
-        hashSet.add(Integer.valueOf(j6c.I7));
-        hashSet.add(Integer.valueOf(j6c.D7));
-        hashSet.add(Integer.valueOf(j6c.V6));
-        hashSet.add(Integer.valueOf(j6c.c6));
-        hashSet.add(Integer.valueOf(j6c.n8));
-        hashSet.add(Integer.valueOf(j6c.u8));
-        hashSet.add(Integer.valueOf(j6c.p8));
-        hashSet.add(Integer.valueOf(j6c.m8));
+    public final void a() {
+        int i = 0;
+        this.b = false;
+        this.c = true;
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+        arrayList.clear();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        byte b = 1;
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        z2b z2bVar = this.simpleActionBar;
-        boolean z = this.H;
-        if (z == 1) {
-            z2bVar.setTitle(on6.M0(2131753667, null));
-        } else if (z == 2) {
-            z2bVar.setTitle(on6.M0(2131750688, null));
-        } else {
-            z2bVar.setTitle(on6.M0(2131747965, null));
+    public final void b(TLRPC.UserFull userFull) {
+        ArrayList arrayList = this.d;
+        if (userFull == null || (userFull.flags2 & 64) == 0) {
+            this.e++;
+            this.c = true;
+            arrayList.clear();
+            a();
+            return;
         }
-        this.simpleActionBar.setActionBarMenuOnItemClick(new h39(this, b));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        v84 v84Var = new v84(context, null);
-        this.d = v84Var;
-        if (z == 1) {
-            v84Var.setText(on6.M0(2131747849, null));
-        } else {
-            v84Var.setText(on6.M0(2131747833, null));
-        }
-        bn9 bn9Var = new bn9(context, null);
-        this.a = bn9Var;
-        bn9Var.y1();
-        this.a.setItemSelectorColorProvider(new j39(this));
-        this.a.setSectionsDrawBackground(true);
-        this.a.setEmptyView(this.d);
-        bn9 bn9Var2 = this.a;
-        ug6 ug6Var = new ug6(1, false);
-        this.b = ug6Var;
-        bn9Var2.setLayoutManager(ug6Var);
-        this.a.setVerticalScrollBarEnabled(false);
-        bn9 bn9Var3 = this.a;
-        l39 l39Var = new l39(this, context);
-        this.c = l39Var;
-        bn9Var3.setAdapter(l39Var);
-        this.a.setVerticalScrollbarPosition(on6.a0 ? 1 : 2);
-        frameLayout.addView(this.a, zdf.c(-1.0f, -1));
-        frameLayout.addView(this.d, zdf.c(-1.0f, -1));
-        this.a.setOnItemClickListener(new qo4(this, (byte) 26));
-        this.a.setOnItemLongClickListener(new j39(this));
-        if (z == 1) {
-            this.a.setOnScrollListener(new xu7(this, (byte) 9));
-            int i = getMessagesController().D0;
-            v84 v84Var2 = this.d;
-            if (i < 0) {
-                v84Var2.b();
-            } else {
-                v84Var2.c();
-            }
-        }
-        h0();
-        return this.fragmentView;
-    }
-
-    @Override // r18
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        bn9 bn9Var;
-        if (i != 2) {
-            if (i == v18.i0) {
-                this.d.c();
-                h0();
+        long j = userFull.personal_channel_id;
+        int i = userFull.personal_channel_message;
+        if (this.c || this.b) {
+            if (this.f == j && this.g == i) {
                 return;
             }
-            return;
+            this.c = false;
+            arrayList.clear();
         }
-        int intValue = ((Integer) objArr[0]).intValue();
-        int i3 = ep7.z5;
-        if (((intValue & 2) == 0 && (intValue & 1) == 0) || (bn9Var = this.a) == null) {
-            return;
-        }
-        int childCount = bn9Var.getChildCount();
-        for (int i4 = 0; i4 < childCount; i4++) {
-            View childAt = this.a.getChildAt(i4);
-            if (childAt instanceof ov6) {
-                ((ov6) childAt).d(intValue);
+        int i2 = this.e + 1;
+        this.e = i2;
+        this.b = true;
+        this.f = j;
+        this.g = i;
+        int i3 = this.a;
+        long e = znc.h(i3).e();
+        en7 a0 = en7.a0(i3);
+        a0.a.b(new nl7(this, i, a0, j, e, i2));
+    }
+
+    public final /* synthetic */ void c(TLObject tLObject, en7 en7Var, long j, int i, ArrayList arrayList) {
+        if (!(tLObject instanceof TLRPC.messages_Messages)) {
+            if (i != this.e) {
+                return;
             }
-        }
-    }
-
-    public final void g0(Long l, View view) {
-        if (getParentActivity() == null) {
+            a();
             return;
         }
-        y56 K = y56.K(this, view);
-        K.Z(new ColorDrawable(j6c.v0(null, j6c.X5, false)));
-        boolean z = this.H;
-        K.l(0, on6.M0(2131743433, null), new k39(this, l, r3), z);
-        boolean z2 = !z;
-        K.m(z ? (byte) 0 : (byte) 2131232429, new us6(this, l), on6.M0(2131745927, null), z2, true);
-        K.j0 = v18.T2;
-        K.c0();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final bn9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        id2 id2Var = new id2(this, (byte) 6);
-        arrayList.add(new o7c(this.a, 16, new Class[]{ov6.class, lv6.class, qq5.class}, (Paint) null, (Drawable[]) null, (n7c) null, j6c.X5));
-        arrayList.add(new o7c(this.d, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (n7c) null, j6c.W6));
-        arrayList.add(new o7c(this.d, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (n7c) null, j6c.b6));
-        arrayList.add(new o7c(this.a, 0, new Class[]{ov6.class}, new String[]{"statusColor"}, (Drawable[]) null, id2Var, j6c.s6));
-        arrayList.add(new o7c(this.a, 0, new Class[]{ov6.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, id2Var, j6c.h6));
-        return arrayList;
-    }
-
-    public final void h0() {
-        this.e = 0;
-        this.f = -1;
-        this.n = -1;
-        this.h = -1;
-        this.x = -1;
-        if (!this.y || getMessagesController().D0 >= 0) {
-            int i = this.e;
-            int i2 = i + 1;
-            this.e = i2;
-            this.f = i;
-            boolean z = this.H;
-            if (!z) {
-                throw null;
-            }
-            this.e = i + 2;
-            this.h = i2;
-            int size = getMessagesController().C0.size();
-            if (size != 0) {
-                if (z) {
-                    int i3 = this.e;
-                    this.e = i3 + 1;
-                    this.n = i3;
+        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        int i2 = this.a;
+        pk7.u1(i2).m4(messages_messages.users, false);
+        pk7.u1(i2).f4(messages_messages.chats, false);
+        en7Var.q1(messages_messages.users, messages_messages.chats, true, true);
+        en7Var.l1(3, 0, 0, -j, 0L, messages_messages, false);
+        if (i != this.e || messages_messages.messages.isEmpty()) {
+            return;
+        }
+        ArrayList arrayList2 = this.d;
+        arrayList2.clear();
+        Collections.sort(arrayList, Comparator$-CC.comparingInt(new hn((byte) 10)));
+        TLRPC.Message message = (TLRPC.Message) o40.h(1, messages_messages.messages);
+        long j2 = message.grouped_id;
+        if (j2 != 0) {
+            ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
+            int size = arrayList3.size();
+            int i3 = 0;
+            while (i3 < size) {
+                TLRPC.Message message2 = arrayList3.get(i3);
+                i3++;
+                TLRPC.Message message3 = message2;
+                if (message3.grouped_id == j2) {
+                    arrayList2.add(new fc7(i2, message3, false, true));
                 }
-                int i4 = this.e;
-                this.r = i4;
-                int i5 = i4 + size;
-                this.s = i5;
-                int i6 = i5 + 1;
-                this.e = i6;
-                this.w = i5;
-                if (!z) {
-                    this.e = i5 + 2;
-                    this.x = i6;
+            }
+        } else {
+            arrayList2.add(new fc7(i2, message, false, true));
+        }
+        if (arrayList2.isEmpty()) {
+            return;
+        }
+        a();
+    }
+
+    public final /* synthetic */ void d(int i, int i2, long j, en7 en7Var, ArrayList arrayList) {
+        if (i != this.e) {
+            return;
+        }
+        boolean isEmpty = arrayList.isEmpty();
+        int i3 = this.a;
+        if (!isEmpty) {
+            ArrayList arrayList2 = this.d;
+            arrayList2.clear();
+            Collections.sort(arrayList, Comparator$-CC.comparingInt(new hn((byte) 9)));
+            TLRPC.Message message = (TLRPC.Message) arrayList.get(arrayList.size() - 1);
+            long j2 = message.grouped_id;
+            if (j2 != 0) {
+                int size = arrayList.size();
+                int i4 = 0;
+                while (i4 < size) {
+                    Object obj = arrayList.get(i4);
+                    i4++;
+                    TLRPC.Message message2 = (TLRPC.Message) obj;
+                    if (message2.grouped_id == j2) {
+                        arrayList2.add(new fc7(i3, message2, false, true));
+                    }
                 }
             } else {
-                this.n = -1;
-                this.r = -1;
-                this.s = -1;
-                this.w = -1;
-                this.x = -1;
+                arrayList2.add(new fc7(i3, message, false, true));
+            }
+            if (!arrayList2.isEmpty()) {
+                a();
+                return;
             }
         }
-        l39 l39Var = this.c;
-        if (l39Var != null) {
-            l39Var.f();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        super.onFragmentCreate();
-        v18.f(this.currentAccount).b(this, 2);
-        if (this.H) {
-            v18.f(this.currentAccount).b(this, v18.i0);
-        }
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        v18.f(this.currentAccount).n(this, 2);
-        if (this.H) {
-            v18.f(this.currentAccount).n(this, v18.i0);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        l39 l39Var = this.c;
-        if (l39Var != null) {
-            l39Var.f();
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        try {
-            v84 v84Var = this.d;
-            if (v84Var != null) {
-                v84Var.setProgressBarColor(j6c.v0(null, j6c.b6, false));
+        TLMethod_channels_getMessages tLMethod_channels_getMessages = new TLMethod_channels_getMessages();
+        tLMethod_channels_getMessages.channel = pk7.u1(i3).h1(j);
+        for (int i5 = 10; i5 >= 0; i5--) {
+            int i6 = i2 - i5;
+            if (i6 >= 0) {
+                tLMethod_channels_getMessages.id.add(pk7.j1(i6));
             }
-        } catch (Exception e) {
-            pj4.g(e, true);
         }
-        try {
-            super.onThemeColorsChanged();
-        } catch (Exception e2) {
-            pj4.g(e2, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+        ConnectionsManager.getInstance(i3).sendRequest(tLMethod_channels_getMessages, new ej7(this, en7Var, j, i, arrayList));
     }
 }

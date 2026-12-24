@@ -1,34 +1,47 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class sf9 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tf9 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class sf9 implements Comparator {
+    public long a;
 
-    public /* synthetic */ sf9(tf9 tf9Var, byte b) {
-        this.a = b;
-        this.b = tf9Var;
-    }
-
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        tf9 tf9Var = this.b;
-        switch (b) {
-            case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(tf9Var.n - translationX), Math.round(tf9Var.r - translationY), Math.round(tf9Var.s - translationX), Math.round(tf9Var.w - translationY), tf9Var.x);
-                break;
-            default:
-                int height = view.getHeight();
-                outline.setRoundRect(tf9Var.e0, tf9Var.f0, view.getWidth() - tf9Var.e0, view.getHeight() - tf9Var.g0, ((height - r3) - tf9Var.g0) / 2.0f);
-                break;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        tf9 tf9Var = (tf9) obj;
+        tf9 tf9Var2 = (tf9) obj2;
+        if (this.a >= 0) {
+            boolean z = tf9Var.l;
+            if (z != tf9Var2.l) {
+                return z ? -1 : 1;
+            }
+            boolean z2 = tf9Var.P;
+            if (z2 != tf9Var2.P) {
+                return z2 ? -1 : 1;
+            }
+            if (z2 && (i3 = tf9Var.j) != (i4 = tf9Var2.j)) {
+                return i3 - i4;
+            }
+            i = tf9Var.a.lastDrawnPosition;
+            i2 = tf9Var2.a.lastDrawnPosition;
+        } else {
+            boolean z3 = tf9Var.l;
+            if (z3 != tf9Var2.l) {
+                return z3 ? -1 : 1;
+            }
+            int i5 = tf9Var.i;
+            int i6 = tf9Var2.i;
+            if (i5 != i6) {
+                return i6 - i5;
+            }
+            i = tf9Var.a.lastDrawnPosition;
+            i2 = tf9Var2.a.lastDrawnPosition;
         }
+        return i - i2;
     }
 }

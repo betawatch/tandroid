@@ -1,41 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum rec extends lfc {
-    public rec() {
-        super("DoctypeName", 52);
-    }
-
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        mcc mccVar = vccVar.m;
-        if (qm1Var.o()) {
-            mccVar.e.append(qm1Var.e());
-            return;
-        }
-        char d = qm1Var.d();
-        if (d == 0) {
-            vccVar.m(this);
-            mccVar.e.append((char) 65533);
-            return;
-        }
-        if (d != ' ') {
-            gdc gdcVar = lfc.a;
-            if (d == '>') {
-                vccVar.j();
-                vccVar.c = gdcVar;
-                return;
-            } else if (d == 65535) {
-                vccVar.l(this);
-                vccVar.j();
-                vccVar.c = gdcVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                mccVar.e.append(d);
-                return;
-            }
-        }
-        vccVar.c = lfc.u0;
-    }
+public final class rec {
+    public hf3 a;
+    public long b;
+    public long c;
+    public int d;
+    public int e;
+    public boolean k;
+    public qec m;
+    public boolean o;
+    public long p;
+    public boolean q;
+    public long[] f = new long[0];
+    public int[] g = new int[0];
+    public int[] h = new int[0];
+    public long[] i = new long[0];
+    public boolean[] j = new boolean[0];
+    public boolean[] l = new boolean[0];
+    public final m88 n = new m88();
 }

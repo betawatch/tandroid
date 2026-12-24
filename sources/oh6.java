@@ -1,34 +1,15 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.EditText;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class oh6 {
+    public final byte a;
+    public final int b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class oh6 extends EditText {
-    public final /* synthetic */ byte a;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oh6(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                break;
-            default:
-                if (motionEvent.getAction() == 1) {
-                    setCursorVisible(true);
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
+    /* JADX WARN: Multi-variable type inference failed */
+    public oh6(int i, long j) {
+        uaf.f(j >= 0);
+        this.a = i;
+        this.b = (int) j;
     }
 }

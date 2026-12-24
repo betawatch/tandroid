@@ -1,43 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class hff {
-    public static Integer a(String str) {
-        if (str == null) {
-            return null;
-        }
-        switch (str.hashCode()) {
-            case -1118317585:
-                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
-            case -962896020:
-                return str.equals("REPEAT_SINGLE") ? 2 : null;
-            case 1645938909:
-                return str.equals("REPEAT_ALL") ? 1 : null;
-            case 1645952171:
-                return str.equals("REPEAT_OFF") ? 0 : null;
-            default:
-                return null;
-        }
-    }
+import j$.util.concurrent.ConcurrentHashMap;
+import java.nio.charset.Charset;
 
-    public static String b(Integer num) {
-        if (num == null) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class hff {
+    public static final hff c = new hff();
+    public final ConcurrentHashMap b = new ConcurrentHashMap();
+    public final cq6 a = new cq6((byte) 1);
+
+    public final zff a(Class cls) {
+        zff l;
+        Class cls2;
+        Charset charset = i7f.a;
+        if (cls == null) {
+            hed.f("messageType");
             return null;
         }
-        int intValue = num.intValue();
-        if (intValue == 0) {
-            return "REPEAT_OFF";
+        ConcurrentHashMap concurrentHashMap = this.b;
+        zff zffVar = (zff) concurrentHashMap.get(cls);
+        if (zffVar != null) {
+            return zffVar;
         }
-        if (intValue == 1) {
-            return "REPEAT_ALL";
-        }
-        if (intValue == 2) {
-            return "REPEAT_SINGLE";
-        }
-        if (intValue != 3) {
+        Class cls3 = hgf.a;
+        if (!p6f.class.isAssignableFrom(cls) && (cls2 = hgf.a) != null && !cls2.isAssignableFrom(cls)) {
+            vi6.i("Message classes must extend GeneratedMessage or GeneratedMessageLite");
             return null;
         }
-        return "REPEAT_ALL_AND_SHUFFLE";
+        uff zzb = ((xbf) this.a.b).zzb(cls);
+        if ((zzb.d & 2) == 2) {
+            if (p6f.class.isAssignableFrom(cls)) {
+                l = new aef(hgf.d, h4f.a, zzb.a);
+            } else {
+                oif oifVar = hgf.b;
+                y3f y3fVar = h4f.b;
+                if (y3fVar == null) {
+                    cub.b("Protobuf runtime is not correctly loaded.");
+                    return null;
+                }
+                l = new aef(oifVar, y3fVar, zzb.a);
+            }
+        } else if (p6f.class.isAssignableFrom(cls)) {
+            l = (zzb.d & 1) == 1 ? tdf.l(zzb, ref.b, baf.b, hgf.d, h4f.a, wcf.b) : tdf.l(zzb, ref.b, baf.b, hgf.d, null, wcf.b);
+        } else if ((zzb.d & 1) == 1) {
+            vef vefVar = ref.a;
+            laf lafVar = baf.a;
+            oif oifVar2 = hgf.b;
+            y3f y3fVar2 = h4f.b;
+            if (y3fVar2 == null) {
+                cub.b("Protobuf runtime is not correctly loaded.");
+                return null;
+            }
+            l = tdf.l(zzb, vefVar, lafVar, oifVar2, y3fVar2, wcf.a);
+        } else {
+            l = tdf.l(zzb, ref.a, baf.a, hgf.c, null, wcf.a);
+        }
+        zff zffVar2 = (zff) concurrentHashMap.putIfAbsent(cls, l);
+        return zffVar2 != null ? zffVar2 : l;
     }
 }

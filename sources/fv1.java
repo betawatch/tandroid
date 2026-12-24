@@ -1,28 +1,31 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class fv1 extends ViewOutlineProvider {
-    public final /* synthetic */ float a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
+public final class fv1 extends r11 {
+    public final /* synthetic */ yd2 d;
+    public final /* synthetic */ jv1 e;
 
-    public fv1(float f, float f2, float f3) {
-        this.a = f;
-        this.b = f2;
-        this.c = f3;
+    public fv1(jv1 jv1Var, yd2 yd2Var) {
+        this.e = jv1Var;
+        this.d = yd2Var;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        float f = this.a;
-        float f2 = this.b;
-        float f3 = this.c;
-        outline.setOval((int) (f - f2), (int) (f3 - f2), (int) (f + f2), (int) (f3 + f2));
-        outline.setAlpha(0.28f);
+    @Override // r11
+    public final void c(boolean z) {
+        if (z) {
+            return;
+        }
+        bm.h3(new eq1(this.e.a, (byte) 9), 250L);
+    }
+
+    @Override // r11
+    public final void d() {
+        zv1 zv1Var = this.e.a;
+        yd2 yd2Var = this.d;
+        zv1Var.Ac = yd2Var.getMessageObject().i1();
+        zv1Var.Bc = 2;
+        zv1Var.Cc = null;
+        yd2Var.invalidate();
     }
 }

@@ -1,43 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class gj5 extends qt8 {
-    public final /* synthetic */ rk5 T;
+public final class gj5 extends su4 {
+    public final /* synthetic */ pj5 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gj5(rk5 rk5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
-        super(viewGroup, viewGroup2);
-        this.T = rk5Var;
+    public gj5(pj5 pj5Var, Context context, int i) {
+        super(context, i);
+        this.r = pj5Var;
     }
 
-    @Override // qt8
-    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
-        rk5 rk5Var = this.T;
-        oi5 oi5Var = rk5Var.k1;
-        qi5 qi5Var = rk5Var.r4;
-        if (f > 0.0f) {
-            float x = rk5Var.b.getX() + qi5Var.getX();
-            float y = rk5Var.b.getY() + qi5Var.getY();
-            RectF rectF = cm.P;
-            rectF.set(x, y, oi5Var.getMeasuredWidth() + x, oi5Var.getMeasuredHeight() + y);
-            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
-            canvas.translate(x, y);
-            qi5Var.draw(canvas);
-            canvas.restore();
-        }
+    @Override // su4
+    public final void a(wj5 wj5Var) {
+        super.a(wj5Var);
+        this.r.w0();
     }
 
-    @Override // qt8
-    public final void f() {
-        oi5 oi5Var = this.T.k1;
-        super.f();
-        for (int i = 0; i < oi5Var.getChildCount(); i++) {
-            oi5Var.getChildAt(i).invalidate();
+    @Override // su4
+    public final void b() {
+        super.b();
+        this.r.w0();
+    }
+
+    @Override // su4
+    public final void c(wj5 wj5Var) {
+        pj5 pj5Var = this.r;
+        if (wj5Var == pj5Var.Y) {
+            pj5Var.Y = null;
         }
+        if (wj5Var == pj5Var.Z) {
+            pj5Var.Z = null;
+        }
+        super.c(wj5Var);
+        pj5Var.w0();
     }
 }

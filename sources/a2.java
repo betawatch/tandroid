@@ -1,67 +1,84 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.WritableByteChannel;
-import java.util.ArrayList;
+import android.util.Log;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class a2 extends ui0 implements n01 {
-    public ui0 d;
-    public final String e;
+public final /* synthetic */ class a2 implements aw4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public a2(String str) {
-        this.a = null;
-        this.b = new ArrayList();
-        this.e = str;
+    public /* synthetic */ a2(rm5 rm5Var, String str) {
+        this.a = (byte) 5;
+        this.b = str;
     }
 
-    public final ByteBuffer d() {
-        ByteBuffer wrap;
-        long size = getSize();
-        String str = this.e;
-        if (size >= 4294967296L) {
-            byte[] bArr = new byte[16];
-            bArr[3] = 1;
-            bArr[4] = str.getBytes()[0];
-            bArr[5] = str.getBytes()[1];
-            bArr[6] = str.getBytes()[2];
-            bArr[7] = str.getBytes()[3];
-            wrap = ByteBuffer.wrap(bArr);
-            wrap.position(8);
-            wrap.putLong(getSize());
-        } else {
-            wrap = ByteBuffer.wrap(new byte[]{0, 0, 0, 0, str.getBytes()[0], str.getBytes()[1], str.getBytes()[2], str.getBytes()[3]});
-            wrap.putInt((int) getSize());
+    @Override // aw4
+    public final Object invoke(Object obj) {
+        byte b = this.a;
+        byte b2 = 2;
+        emc emcVar = emc.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return obj == ((z2) obj2) ? "(this Collection)" : String.valueOf(obj);
+            case 1:
+                g43 g43Var = (g43) obj2;
+                l33 l33Var = (l33) obj;
+                l33Var.getClass();
+                Executor executor = g43Var.g;
+                if (executor != null) {
+                    executor.execute(new c43(g43Var, l33Var, (byte) 0));
+                    return emcVar;
+                }
+                ry5.e("executor");
+                throw null;
+            case 2:
+                e53 e53Var = (e53) obj2;
+                vz4 vz4Var = (vz4) obj;
+                vz4Var.getClass();
+                e53Var.f().execute(new d53(e53Var, vz4Var, b2));
+                return emcVar;
+            case 3:
+                l53 l53Var = (l53) obj2;
+                l33 l33Var2 = (l33) obj;
+                l33Var2.getClass();
+                Executor executor2 = l53Var.g;
+                if (executor2 != null) {
+                    executor2.execute(new k53(l53Var, l33Var2, b2));
+                    return emcVar;
+                }
+                ry5.e("executor");
+                throw null;
+            case 4:
+                n03 n03Var = (n03) obj;
+                n03Var.getClass();
+                Log.w("FirebaseSessions", "CorruptionException in session data DataStore", n03Var);
+                return new ska(((tka) obj2).a.a(null), null, null);
+            case 5:
+                String str = (String) obj2;
+                ir7 ir7Var = (ir7) obj;
+                ir7Var.c(rm5.d, str);
+                rm5.f(ir7Var, str);
+                return null;
+            case 6:
+                ((or7) obj2).f(null);
+                return emcVar;
+            default:
+                hr8 hr8Var = (hr8) obj2;
+                int intValue = ((Integer) obj).intValue();
+                return hr8Var.e[intValue] + ": " + hr8Var.i(intValue).a();
         }
-        wrap.rewind();
-        return wrap;
     }
 
-    @Override // n01
-    public void getBox(WritableByteChannel writableByteChannel) {
-        writableByteChannel.write(d());
-        c(writableByteChannel);
+    public /* synthetic */ a2(or7 or7Var, nr7 nr7Var) {
+        this.a = (byte) 6;
+        this.b = or7Var;
     }
 
-    @Override // n01
-    public final mz2 getParent() {
-        return this.d;
-    }
-
-    @Override // n01
-    public long getSize() {
-        long b = b();
-        return b + (8 + b >= 4294967296L ? 16 : 8);
-    }
-
-    @Override // n01
-    public final String getType() {
-        return this.e;
-    }
-
-    @Override // n01
-    public final void setParent(mz2 mz2Var) {
-        this.d = (ui0) mz2Var;
+    public /* synthetic */ a2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

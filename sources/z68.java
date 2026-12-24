@@ -1,11 +1,38 @@
 // default package
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-@Retention(RetentionPolicy.RUNTIME)
-/* loaded from: classes.dex */
-public @interface z68 {
-    ue6 value();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class z68 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ l78 b;
+
+    public /* synthetic */ z68(l78 l78Var, byte b) {
+        this.a = b;
+        this.b = l78Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        l78 l78Var = this.b;
+        switch (b) {
+            case 0:
+                l78Var.E1 = 0.0f;
+                l78Var.C1.setAlpha(1.0f);
+                l78Var.C1.setVisibility(8);
+                l78Var.C1.k();
+                break;
+            case 1:
+                l78Var.W1.setTranslationY(0.0f);
+                break;
+            default:
+                l78Var.Z1 = false;
+                l78Var.W1.setTranslationY(0.0f);
+                l78Var.n0();
+                break;
+        }
+    }
 }

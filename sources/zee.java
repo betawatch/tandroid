@@ -1,45 +1,19 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class zee {
-    public static q7f a;
+public final class zee implements m08 {
+    public static final zee a = new zee();
 
-    public static pl0 a(Bitmap bitmap) {
-        try {
-            q7f q7fVar = a;
-            mif.i(q7fVar, "IBitmapDescriptorFactory is not initialized");
-            zve zveVar = (zve) q7fVar;
-            Parcel R = zveVar.R();
-            u6e.b(R, bitmap);
-            Parcel Q = zveVar.Q(R, 6);
-            ew5 T = l58.T(Q.readStrongBinder());
-            Q.recycle();
-            return new pl0(T, (byte) 0);
-        } catch (RemoteException e) {
-            hpd.i(e);
-            return null;
-        }
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)));
     }
 
-    public static pl0 b(int i) {
-        try {
-            q7f q7fVar = a;
-            mif.i(q7fVar, "IBitmapDescriptorFactory is not initialized");
-            zve zveVar = (zve) q7fVar;
-            Parcel R = zveVar.R();
-            R.writeInt(i);
-            Parcel Q = zveVar.Q(R, 1);
-            ew5 T = l58.T(Q.readStrongBinder());
-            Q.recycle();
-            return new pl0(T, (byte) 0);
-        } catch (RemoteException e) {
-            hpd.i(e);
-            return null;
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

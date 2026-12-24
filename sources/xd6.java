@@ -1,93 +1,113 @@
 // default package
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.PointF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class xd6 implements OnBackAnimationCallback {
-    public boolean b;
-    public boolean e;
-    public final /* synthetic */ LaunchActivity f;
-    public final ro a = new ro((int[]) null);
-    public boolean c = false;
-    public boolean d = false;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class xd6 extends e74 {
+    public final md6 s0;
+    public int t0;
+    public int u0;
+    public boolean v0;
+    public ld6 w0;
 
-    public xd6(LaunchActivity launchActivity) {
-        this.f = launchActivity;
+    public xd6(Context context, PointF pointF, int i, ld6 ld6Var, float f, int i2) {
+        super(context, pointF);
+        md6 md6Var = new md6(context, f);
+        this.s0 = md6Var;
+        md6Var.setMaxWidth(i2);
+        this.w0 = ld6Var;
+        md6Var.b(i, ld6Var, false);
+        m();
+        this.u0 = 3;
+        md6Var.c(3, this.t0);
+        addView(md6Var, n6f.e(-2, -2, 51));
+        setClipChildren(false);
+        setClipToPadding(false);
+        k();
     }
 
-    public final void onBackCancelled() {
-        ActionBarLayout actionBarLayout;
-        this.c = false;
-        this.d = false;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        if (cm.R1() || (actionBarLayout = this.f.s0) == null || !actionBarLayout.m1) {
-            return;
-        }
-        actionBarLayout.m1 = false;
-        actionBarLayout.d(true);
+    @Override // e74
+    public final d74 a() {
+        return new wd6(this, getContext());
     }
 
-    public final void onBackInvoked() {
-        this.d = true;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        boolean R1 = cm.R1();
-        LaunchActivity launchActivity = this.f;
-        if (R1) {
-            launchActivity.onBackPressed();
-            return;
-        }
-        if (launchActivity.d0(true)) {
-            ActionBarLayout actionBarLayout = launchActivity.s0;
-            if (actionBarLayout == null) {
-                launchActivity.onBackPressed();
-            } else if (!actionBarLayout.m1) {
-                actionBarLayout.E();
-            } else {
-                actionBarLayout.m1 = false;
-                actionBarLayout.d(false);
-            }
-        }
+    public int getColor() {
+        return this.t0;
     }
 
-    public final void onBackProgressed(BackEvent backEvent) {
-        ActionBarLayout actionBarLayout;
-        ActionBarLayout actionBarLayout2;
-        if (this.c && this.d) {
-            return;
-        }
-        float progress = backEvent.getProgress();
-        boolean z = this.e;
-        LaunchActivity launchActivity = this.f;
-        if (!z && progress > 0.015f) {
-            this.e = true;
-            if (!cm.R1() && launchActivity.d0(false) && (actionBarLayout2 = launchActivity.s0) != null && actionBarLayout2.F(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
-                this.a.d();
-                this.b = true;
-            }
-        }
-        float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
-        if (cm.R1() || (actionBarLayout = launchActivity.s0) == null || !actionBarLayout.m1) {
-            return;
-        }
-        float interpolation = i83.l.getInterpolation(max) * cm.M(56.0f);
-        actionBarLayout.o1 = max > 0.0f;
-        actionBarLayout.s.setTranslationX(interpolation);
-        actionBarLayout.setInnerTranslationX(interpolation);
+    @Override // e74
+    public float getMaxScale() {
+        return 1.5f;
     }
 
-    public final void onBackStarted(BackEvent backEvent) {
-        this.c = true;
-        this.d = false;
-        this.e = false;
+    public int getNextType() {
+        int i = this.u0 + 1;
+        return i == 4 ? !this.v0 ? 1 : 0 : i;
+    }
+
+    @Override // e74
+    public yg9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new yg9();
+        }
+        float scaleX = viewGroup.getScaleX();
+        float M = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredWidth());
+        float M2 = (bm.M(64.0f) / scaleX) + (getScale() * getMeasuredHeight());
+        float e = nu9.e(M, 2.0f, getPositionX(), scaleX);
+        return new yg9(e, nu9.e(M2, 2.0f, getPositionY(), scaleX), ((M * scaleX) + e) - e, M2 * scaleX);
+    }
+
+    @Override // e74
+    public float getStickyPaddingBottom() {
+        return this.s0.h;
+    }
+
+    @Override // e74
+    public float getStickyPaddingLeft() {
+        return this.s0.f;
+    }
+
+    @Override // e74
+    public float getStickyPaddingRight() {
+        return this.s0.f;
+    }
+
+    @Override // e74
+    public float getStickyPaddingTop() {
+        return this.s0.h;
+    }
+
+    public int getType() {
+        return this.u0;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        k();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        k();
+    }
+
+    public void setColor(int i) {
+        this.v0 = true;
+        this.t0 = i;
+    }
+
+    public void setMaxWidth(int i) {
+        this.s0.setMaxWidth(i);
+    }
+
+    public void setType(int i) {
+        this.u0 = i;
+        this.s0.c(i, this.t0);
     }
 }

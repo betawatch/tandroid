@@ -1,47 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
+import android.util.SparseArray;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class py7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pz7 b;
+    public final /* synthetic */ vy7 b;
     public final /* synthetic */ int c;
 
-    public /* synthetic */ py7(pz7 pz7Var, int i, byte b) {
+    public /* synthetic */ py7(vy7 vy7Var, int i, byte b) {
         this.a = b;
-        this.b = pz7Var;
+        this.b = vy7Var;
         this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        kz7 kz7Var;
         byte b = this.a;
         int i = this.c;
-        pz7 pz7Var = this.b;
+        vy7 vy7Var = this.b;
         switch (b) {
             case 0:
-                pz7Var.e2(i);
+                vy7Var.getClass();
+                xw7.e().k(xw7.O4, Integer.valueOf(vy7Var.currentAccount));
+                vy7Var.getNotificationCenter().k(xw7.f2, Integer.valueOf(i));
                 break;
             case 1:
-                if (!pz7Var.h && (kz7Var = pz7Var.b[i].g) != null) {
-                    kz7Var.post(new py7(pz7Var, i, (byte) 2));
+                xw7.e().k(xw7.O4, Integer.valueOf(vy7Var.currentAccount));
+                vy7Var.getNotificationCenter().k(xw7.f2, Integer.valueOf(i));
+                break;
+            case 2:
+                xw7.e().k(xw7.O4, Integer.valueOf(vy7Var.currentAccount));
+                vy7Var.getNotificationCenter().k(xw7.f2, Integer.valueOf(i));
+                break;
+            case 3:
+                xw7.e().k(xw7.O4, Integer.valueOf(vy7Var.currentAccount));
+                vy7Var.getNotificationCenter().k(xw7.f2, Integer.valueOf(i));
+                break;
+            case 4:
+                if (vy7Var.J == 0) {
+                    vy7Var.w.clear();
+                    xw7.e().k(xw7.l4, new Object[0]);
+                }
+                xw7.e().k(xw7.O4, Integer.valueOf(vy7Var.currentAccount));
+                vy7Var.getNotificationCenter().k(xw7.f2, Integer.valueOf(i));
+                break;
+            case 5:
+                kp6 kp6Var = vy7Var.c;
+                ArrayList arrayList = vy7Var.a;
+                int i2 = 0;
+                boolean z = false;
+                while (i2 < arrayList.size()) {
+                    fc7 fc7Var = (fc7) arrayList.get(i2);
+                    if (fc7Var.J && Math.abs(fc7Var.i1()) == i) {
+                        arrayList.remove(i2);
+                        SparseArray sparseArray = (SparseArray) kp6Var.f(fc7.E0(fc7Var.k));
+                        if (sparseArray != null) {
+                            sparseArray.remove(fc7Var.i1());
+                            if (sparseArray.size() <= 0) {
+                                kp6Var.l(fc7.E0(fc7Var.k));
+                            }
+                        }
+                        ArrayList arrayList2 = new ArrayList();
+                        arrayList2.add(Integer.valueOf(fc7Var.i1()));
+                        vy7Var.getMessagesStorage().F(arrayList2, fc7.E0(fc7Var.k));
+                        i2--;
+                        z = true;
+                    }
+                    i2++;
+                }
+                if (z) {
+                    vy7Var.Z(false);
                     break;
                 }
                 break;
-            case 2:
-                pz7Var.J1(i);
+            case 6:
+                vy7Var.getClass();
+                kp6 kp6Var2 = new kp6();
+                kp6Var2.k(0L, e7f.a(Integer.valueOf(i)));
+                vy7Var.M(kp6Var2, false);
                 break;
-            case 3:
-                pz7Var.L1(i);
-                pz7Var.J1(i);
-                pz7Var.e2(i);
+            case 7:
+                if (l21.a) {
+                    zf4.b("set last online from other device = " + i);
+                }
+                vy7Var.M = i;
                 break;
             default:
-                pz7Var.L1(i);
-                pz7Var.J1(i);
-                pz7Var.m2();
-                pz7Var.j2(i, false);
+                vy7Var.h(i);
                 break;
         }
     }

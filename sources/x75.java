@@ -1,106 +1,173 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_getPassword;
+import org.telegram.tlgen.TLMethod_payments_withdrawStarsRevenueToWallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class x75 extends jz0 {
-    public static final /* synthetic */ int k1 = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class x75 implements RequestDelegate {
+    public final /* synthetic */ byte a = 3;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
+    public final /* synthetic */ Object i;
 
-    public x75(Activity activity, e eVar) {
-        super(activity, true);
-        int i = 0;
-        this.x0 = false;
-        this.w0 = false;
-        LinearLayout m = nk4.m(activity, 1);
-        this.Q = m;
-        ei9 ei9Var = new ei9(activity);
-        ei9Var.setAutoRepeat(true);
-        ei9Var.f(R.raw.utyan_gigagroup, v18.E1, v18.E1, null);
-        ei9Var.d();
-        m.addView(ei9Var, zdf.t(v18.p2, v18.p2, 49, 17, 30, 17, 0));
-        TextView textView = new TextView(activity);
-        wz8.w(textView, 1, 24.0f);
-        wz8.y(textView, j6c.d5, null, null, 2131749256);
-        m.addView(textView, zdf.t(-2, -2, 49, 17, 18, 17, 0));
-        LinearLayout linearLayout = new LinearLayout(activity);
-        linearLayout.setOrientation(1);
-        m.addView(linearLayout, zdf.t(-2, -2, 1, 0, 12, 0, 0));
-        int i2 = 0;
-        while (true) {
-            byte b = 2;
-            if (i2 >= 3) {
-                int i3 = i;
-                w75 w75Var = new w75(activity);
-                View view = new View(activity);
-                w75Var.a = view;
-                int i4 = j6c.xi;
-                float[] fArr = new float[1];
-                fArr[i3] = 4.0f;
-                view.setBackground(b6c.f(i4, fArr));
-                w75Var.addView(view, zdf.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
-                TextView textView2 = new TextView(activity);
-                w75Var.b = textView2;
-                textView2.setLines(1);
-                textView2.setSingleLine(true);
-                textView2.setGravity(1);
-                textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity(17);
-                nk4.w(textView2, j6c.Bi, null, 1, 14.0f);
-                w75Var.addView(textView2, zdf.e(-2, -2, 17));
-                w75Var.setBackground(null);
-                w75Var.setText(on6.M0(2131749257, null));
-                view.setOnClickListener(new i65(this, activity, eVar, b));
-                m.addView(w75Var, zdf.t(-1, 50, 51, 0, 29, 0, 0));
-                TextView textView3 = new TextView(activity);
-                textView3.setTextSize(1, 14.0f);
-                wz8.y(textView3, j6c.h5, null, null, 2131749262);
-                textView3.setGravity(17);
-                m.addView(textView3, zdf.t(-2, 48, 49, 17, 0, 17, 16));
-                textView3.setOnClickListener(new kk3(this, (byte) 29));
-                return;
-            }
-            LinearLayout m2 = nk4.m(activity, i);
-            linearLayout.addView(m2, zdf.t(-2, -2, on6.a0 ? 5 : 3, 0, 8, 0, 0));
-            ImageView imageView = new ImageView(activity);
-            int i5 = j6c.l5;
-            m7c.s(imageView, i5, null, PorterDuff.Mode.MULTIPLY);
-            imageView.setImageResource(R.drawable.list_circle);
-            TextView textView4 = new TextView(activity);
-            int i6 = i;
-            textView4.setTextSize(1, 15.0f);
-            m7c.X(textView4, i5, null);
-            textView4.setGravity((on6.a0 ? 5 : 3) | 16);
-            textView4.setMaxWidth(cm.M(260.0f));
-            if (i2 == 0) {
-                textView4.setText(on6.M0(2131749260, null));
-            } else if (i2 == 1) {
-                textView4.setText(on6.M0(2131749259, null));
-            } else if (i2 == 2) {
-                textView4.setText(on6.M0(2131749258, null));
-            }
-            if (on6.a0) {
-                m2.addView(textView4, zdf.o(-2, -2));
-                m2.addView(imageView, zdf.k(8.0f, 7.0f, 0.0f, 0.0f, -2, -2));
-            } else {
-                m2.addView(imageView, zdf.k(0.0f, 8.0f, 8.0f, 0.0f, -2, -2));
-                m2.addView(textView4, zdf.o(-2, -2));
-            }
-            i2++;
-            i = i6;
+    public /* synthetic */ x75(de deVar, k5 k5Var, z26 z26Var, long j, Context context, e eVar, int i, TLRPC.Peer peer) {
+        this.e = deVar;
+        this.f = k5Var;
+        this.g = z26Var;
+        this.b = j;
+        this.h = context;
+        this.c = eVar;
+        this.d = i;
+        this.i = peer;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.i;
+        Object obj2 = this.h;
+        Object obj3 = this.g;
+        Object obj4 = this.c;
+        Object obj5 = this.f;
+        Object obj6 = this.e;
+        switch (b) {
+            case 0:
+                final ConnectionsManager connectionsManager = (ConnectionsManager) obj6;
+                final TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) obj5;
+                final e eVar = (e) obj4;
+                final vt0 vt0Var = (vt0) obj3;
+                final h00 h00Var = (h00) obj2;
+                final TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP = (TLRPC.TL_inputCheckPasswordSRP) obj;
+                final long j = this.b;
+                final int i = this.d;
+                bm.g3(new Runnable() { // from class: y75
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        TLRPC.TL_error tL_error2 = TLRPC.TL_error.this;
+                        ConnectionsManager connectionsManager2 = connectionsManager;
+                        TwoStepVerificationActivity twoStepVerificationActivity2 = twoStepVerificationActivity;
+                        e eVar2 = eVar;
+                        long j2 = j;
+                        vt0 vt0Var2 = vt0Var;
+                        h00 h00Var2 = h00Var;
+                        int i2 = i;
+                        if (tL_error2 == null) {
+                            TLMethod_payments_withdrawStarsRevenueToWallet tLMethod_payments_withdrawStarsRevenueToWallet = new TLMethod_payments_withdrawStarsRevenueToWallet();
+                            tLMethod_payments_withdrawStarsRevenueToWallet.ton = true;
+                            tLMethod_payments_withdrawStarsRevenueToWallet.peer = pk7.u1(i2).l1(znc.h(i2).e());
+                            tLMethod_payments_withdrawStarsRevenueToWallet.tmp_password = ((TL_account.tmpPassword) tLObject).tmp_password;
+                            connectionsManager2.sendRequest(tLMethod_payments_withdrawStarsRevenueToWallet, new ct0(i2, vt0Var2, tL_inputCheckPasswordSRP, twoStepVerificationActivity2, h00Var2, eVar2, j2));
+                            return;
+                        }
+                        if ("SRP_ID_INVALID".equals(tL_error2.text)) {
+                            connectionsManager2.sendRequest(new TLMethod_account_getPassword(), new z75(twoStepVerificationActivity2, eVar2, j2, vt0Var2, h00Var2, i2), 8);
+                            return;
+                        }
+                        byte b2 = 0;
+                        f85.a[i2] = false;
+                        twoStepVerificationActivity2.u0();
+                        if (f85.h(tL_error2, twoStepVerificationActivity2)) {
+                            return;
+                        }
+                        if (!"PASSWORD_MISSING".equals(tL_error2.text)) {
+                            if (!"PASSWORD_HASH_INVALID".equals(tL_error2.text)) {
+                                twoStepVerificationActivity2.finishFragment();
+                            }
+                            j41.e0(tL_error2);
+                            return;
+                        }
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, twoStepVerificationActivity2.getResourceProvider(), twoStepVerificationActivity2.getParentActivity());
+                        String M0 = wi6.M0(2131751253, null);
+                        de deVar = alertDialog$Builder.a;
+                        deVar.S = M0;
+                        deVar.U = wi6.M0(2131749192, null);
+                        alertDialog$Builder.g(wi6.M0(2131752564, null), null);
+                        alertDialog$Builder.j(wi6.M0(2131751247, null), new a85(twoStepVerificationActivity2, b2));
+                        twoStepVerificationActivity2.showDialog(deVar);
+                    }
+                });
+                break;
+            case 1:
+                bm.g3(new it0((de) obj6, tLObject, (k5) obj5, (z26) obj3, this.b, (Context) obj2, (e) obj4, this.d, (TLRPC.Peer) obj));
+                break;
+            case 2:
+                bm.g3(new it0((cqc) obj6, tLObject, this.d, (Context) obj5, (k0c) obj4, (j41) obj3, (Boolean) obj2, this.b, (d38) obj));
+                break;
+            default:
+                Context context = (Context) obj6;
+                k0c k0cVar = (k0c) obj5;
+                byte[] bArr = (byte[]) obj4;
+                Runnable runnable = (Runnable) obj3;
+                j41 j41Var = (j41) obj2;
+                Runnable runnable2 = (Runnable) obj;
+                if (tLObject == null) {
+                    if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                        bm.h3(new em9(runnable, j41Var, context, k0cVar, (byte) 1), 200L);
+                        break;
+                    }
+                } else if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption)) {
+                    if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported)) {
+                        if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+                            bm.h3(new b29((Object) runnable, (Object) j41Var, this.d, (byte) 5), 200L);
+                            break;
+                        }
+                    } else {
+                        bm.h3(new em9(runnable, j41Var, context, k0cVar, (byte) 0), 200L);
+                        break;
+                    }
+                } else {
+                    bm.g3(new wj3((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject, context, k0cVar, this.b, bArr, runnable, j41Var, runnable2, (byte) 1));
+                    break;
+                }
+                break;
         }
     }
 
-    public abstract void y0();
+    public /* synthetic */ x75(cqc cqcVar, int i, Context context, k0c k0cVar, j41 j41Var, Boolean bool, long j, d38 d38Var) {
+        this.e = cqcVar;
+        this.d = i;
+        this.f = context;
+        this.c = k0cVar;
+        this.g = j41Var;
+        this.h = bool;
+        this.b = j;
+        this.i = d38Var;
+    }
 
-    public void x0() {
+    public /* synthetic */ x75(Context context, k0c k0cVar, long j, byte[] bArr, Runnable runnable, j41 j41Var, Runnable runnable2, int i) {
+        this.e = context;
+        this.f = k0cVar;
+        this.b = j;
+        this.c = bArr;
+        this.g = runnable;
+        this.h = j41Var;
+        this.i = runnable2;
+        this.d = i;
+    }
+
+    public /* synthetic */ x75(ConnectionsManager connectionsManager, TwoStepVerificationActivity twoStepVerificationActivity, e eVar, long j, vt0 vt0Var, h00 h00Var, int i, TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
+        this.e = connectionsManager;
+        this.f = twoStepVerificationActivity;
+        this.c = eVar;
+        this.b = j;
+        this.g = vt0Var;
+        this.h = h00Var;
+        this.d = i;
+        this.i = tL_inputCheckPasswordSRP;
     }
 }

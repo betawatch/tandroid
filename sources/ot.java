@@ -1,29 +1,55 @@
 // default package
 
 import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ot implements Iterator {
+public final class ot implements Iterator, Map.Entry {
     public int a;
-    public int b;
+    public int b = -1;
     public boolean c;
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ pt d;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public ot(rt rtVar, byte b) {
-        this(rtVar.c);
-        this.d = b;
-        switch (b) {
-            case 1:
-                this.e = rtVar;
-                this(rtVar.c);
-                break;
-            default:
-                this.e = rtVar;
-                break;
+    public ot(pt ptVar) {
+        this.d = ptVar;
+        this.a = ptVar.c - 1;
+    }
+
+    @Override // java.util.Map.Entry
+    public final boolean equals(Object obj) {
+        if (!this.c) {
+            cub.b("This container does not support retaining Map.Entry objects");
+            return false;
         }
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            int i = this.b;
+            pt ptVar = this.d;
+            if (ry5.a(key, ptVar.f(i)) && ry5.a(entry.getValue(), ptVar.i(this.b))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        if (this.c) {
+            return this.d.f(this.b);
+        }
+        cub.b("This container does not support retaining Map.Entry objects");
+        return null;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        if (this.c) {
+            return this.d.i(this.b);
+        }
+        cub.b("This container does not support retaining Map.Entry objects");
+        return null;
     }
 
     @Override // java.util.Iterator
@@ -31,65 +57,52 @@ public final class ot implements Iterator {
         return this.b < this.a;
     }
 
-    @Override // java.util.Iterator
-    public final Object next() {
-        Object f;
-        if (!hasNext()) {
-            wd5.o();
-            return null;
+    @Override // java.util.Map.Entry
+    public final int hashCode() {
+        if (!this.c) {
+            cub.b("This container does not support retaining Map.Entry objects");
+            return 0;
         }
         int i = this.b;
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                f = ((rt) obj).f(i);
-                break;
-            case 1:
-                f = ((rt) obj).i(i);
-                break;
-            default:
-                f = ((tt) obj).b[i];
-                break;
+        pt ptVar = this.d;
+        Object f = ptVar.f(i);
+        Object i2 = ptVar.i(this.b);
+        return (f == null ? 0 : f.hashCode()) ^ (i2 != null ? i2.hashCode() : 0);
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            ad5.n();
+            return null;
         }
         this.b++;
         this.c = true;
-        return f;
+        return this;
     }
 
     @Override // java.util.Iterator
     public final void remove() {
         if (!this.c) {
-            wzb.b("Call next() before removing an element.");
+            cub.a();
             return;
         }
-        int i = this.b - 1;
-        this.b = i;
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                ((rt) obj).g(i);
-                break;
-            case 1:
-                ((rt) obj).g(i);
-                break;
-            default:
-                ((tt) obj).f(i);
-                break;
-        }
+        this.d.g(this.b);
+        this.b--;
         this.a--;
         this.c = false;
     }
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public ot(tt ttVar) {
-        this(ttVar.c);
-        this.d = (byte) 2;
-        this.e = ttVar;
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        if (this.c) {
+            return this.d.h(this.b, obj);
+        }
+        cub.b("This container does not support retaining Map.Entry objects");
+        return null;
     }
 
-    public ot(int i) {
-        this.a = i;
+    public final String toString() {
+        return getKey() + "=" + getValue();
     }
 }

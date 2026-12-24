@@ -1,20 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_communities;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class jo7 {
-    public final TL_communities.CommunityPeer a;
-    public final TLRPC.Chat b;
-    public final TLRPC.User c;
-    public final TLRPC.Dialog d;
+public abstract class jo7 implements Closeable, la6 {
+    public static final oh3 e = new oh3("MobileVisionBase", "");
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final bq6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
 
-    public jo7(TLRPC.Chat chat, TLRPC.Dialog dialog, TLRPC.User user, TL_communities.CommunityPeer communityPeer) {
-        this.a = communityPeer;
-        this.b = chat;
-        this.c = user;
-        this.d = dialog;
+    public jo7(bq6 bq6Var, Executor executor) {
+        this.b = bq6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        ((AtomicInteger) bq6Var.b).incrementAndGet();
+        bq6Var.a(executor, sud.a, cancellationTokenSource.getToken()).addOnFailureListener(klf.f);
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @c28(ca6.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.g(this.d);
+        }
+    }
+
+    public final synchronized Task d(fx5 fx5Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new fo7("This detector is already closed!", 14));
+        }
+        if (fx5Var.b < 32 || fx5Var.c < 32) {
+            return Tasks.forException(new fo7("InputImage width and height should be at least 32!", 3));
+        }
+        return this.b.a(this.d, new pva(this, fx5Var), this.c.getToken());
     }
 }

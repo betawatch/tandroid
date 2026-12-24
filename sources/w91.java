@@ -1,24 +1,39 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class w91 extends fwa {
-    public final /* synthetic */ r91 p0;
-    public final /* synthetic */ x91 q0;
+public final /* synthetic */ class w91 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ta1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w91(x91 x91Var, Context context, r91 r91Var) {
-        super(0, null, context);
-        this.q0 = x91Var;
-        this.p0 = r91Var;
+    public /* synthetic */ w91(ta1 ta1Var, byte b) {
+        this.a = b;
+        this.b = ta1Var;
     }
 
-    @Override // fwa
-    public final void a() {
-        aa1 aa1Var = this.q0.n;
-        r91 r91Var = this.p0;
-        aa1Var.b((f91) r91Var.getTag(), r91Var);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        switch (this.a) {
+            case 0:
+                Long l = (Long) view.getTag();
+                ta1 ta1Var = this.b;
+                ze2 g1 = ta1Var.getMessagesController().g1(l.longValue(), false, null);
+                TLRPC.Chat M0 = ta1Var.getMessagesController().M0(l);
+                ta1Var.M = M0;
+                if (g1 == null) {
+                    ta1Var.N = l;
+                    ta1Var.getMessagesController().g3(0, l.longValue(), true);
+                    break;
+                } else {
+                    syc.l(M0, null, false, null, ta1Var.getParentActivity(), ta1Var, ta1Var.getAccountInstance());
+                    break;
+                }
+            default:
+                ta1.k0(this.b);
+                break;
+        }
     }
 }

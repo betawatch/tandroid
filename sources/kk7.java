@@ -1,78 +1,125 @@
 // default package
 
 import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tlgen.TLMethod_account_saveMusic;
+import org.telegram.tlgen.TLMethod_users_getSavedMusic;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kk7 implements rvc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ep7 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class kk7 {
+    public final int a;
+    public final long b;
+    public final ArrayList c = new ArrayList();
+    public int d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ kk7(ep7 ep7Var, byte b) {
-        this.a = b;
-        this.b = ep7Var;
+    public kk7(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    @Override // rvc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        int i = 0;
-        ep7 ep7Var = this.b;
-        switch (b) {
-            case 0:
-                cm.f3(new uk7(ep7Var, (TL_account.TL_webBrowserSettings) obj2, (byte) 1));
-                break;
-            case 1:
-                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
-                    ep7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings);
-                    break;
-                }
-                break;
-            case 2:
-                TLRPC.Updates updates = (TLRPC.Updates) obj;
-                if (updates != null) {
-                    ep7Var.Z3(updates, false);
-                }
-                cm.f3(new qk7(ep7Var, (byte) 29));
-                break;
-            case 3:
-                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
-                if (updates2 != null) {
-                    ep7Var.Z3(updates2, false);
-                }
-                cm.f3(new pm7(ep7Var, (byte) 2));
-                break;
-            case 4:
-                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
-                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
-                    ep7Var.f5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
-                    break;
-                }
-                break;
-            case 5:
-                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
-                if (emojiGameInfo != null) {
-                    ep7Var.t5 = emojiGameInfo;
-                }
-                ArrayList arrayList = ep7Var.s5;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj3 = arrayList.get(i);
-                    i++;
-                    ((yvc) obj3).a(Boolean.valueOf(ep7Var.t5 instanceof TLRPC.TL_emojiGameDiceInfo));
-                }
-                ep7Var.s5 = null;
-                break;
-            default:
-                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
-                if (updates3 != null) {
-                    ep7Var.Z3(updates3, false);
-                    break;
-                }
-                break;
+    public final TLRPC.Document a() {
+        fc7 fc7Var;
+        ArrayList arrayList = this.c;
+        if (arrayList.isEmpty() || (fc7Var = (fc7) arrayList.get(0)) == null) {
+            return null;
         }
+        return fc7Var.I0();
+    }
+
+    public final void b() {
+        if (this.f || this.e) {
+            return;
+        }
+        this.f = true;
+        TLMethod_users_getSavedMusic tLMethod_users_getSavedMusic = new TLMethod_users_getSavedMusic();
+        int i = this.a;
+        tLMethod_users_getSavedMusic.id = pk7.u1(i).q1(this.b);
+        tLMethod_users_getSavedMusic.offset = this.c.size();
+        tLMethod_users_getSavedMusic.limit = 30;
+        ConnectionsManager.getInstance(i).sendRequest(tLMethod_users_getSavedMusic, new ef5(this, (byte) 13));
+    }
+
+    public final void c(int i, int i2) {
+        TLRPC.Document a = a();
+        ArrayList arrayList = this.c;
+        fc7 fc7Var = (fc7) arrayList.get(i2);
+        fc7 fc7Var2 = (fc7) arrayList.get(i);
+        arrayList.set(i, fc7Var);
+        arrayList.set(i2, fc7Var2);
+        if (a() != a) {
+            e();
+        }
+        fc7 fc7Var3 = i2 == 0 ? null : (fc7) arrayList.get(i2 - 1);
+        TLRPC.Document I0 = fc7Var2.I0();
+        TLRPC.Document I02 = fc7Var3 == null ? null : fc7Var3.I0();
+        TLMethod_account_saveMusic tLMethod_account_saveMusic = new TLMethod_account_saveMusic();
+        if (I0 == null) {
+            return;
+        }
+        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        tLMethod_account_saveMusic.id = tL_inputDocument;
+        tL_inputDocument.id = I0.id;
+        tL_inputDocument.access_hash = I0.access_hash;
+        byte[] bArr = I0.file_reference;
+        tL_inputDocument.file_reference = bArr;
+        if (bArr == null) {
+            tL_inputDocument.file_reference = new byte[0];
+        }
+        if (I02 != null) {
+            TLRPC.TL_inputDocument tL_inputDocument2 = new TLRPC.TL_inputDocument();
+            tLMethod_account_saveMusic.after_id = tL_inputDocument2;
+            tL_inputDocument2.id = I02.id;
+            tL_inputDocument2.access_hash = I02.access_hash;
+            byte[] bArr2 = I02.file_reference;
+            tL_inputDocument2.file_reference = bArr2;
+            if (bArr2 == null) {
+                tL_inputDocument2.file_reference = new byte[0];
+            }
+        }
+        tLMethod_account_saveMusic.unsave = false;
+        ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_account_saveMusic, null);
+    }
+
+    public final fc7 d(TLRPC.Document document) {
+        TLRPC.TL_message tL_message = new TLRPC.TL_message();
+        tL_message.id = hqa.p();
+        int i = this.a;
+        pk7 u1 = pk7.u1(i);
+        long j = this.b;
+        tL_message.peer_id = u1.A1(j);
+        tL_message.from_id = pk7.u1(i).A1(j);
+        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
+        tL_message.media = tL_messageMediaDocument;
+        tL_messageMediaDocument.document = document;
+        fc7 fc7Var = new fc7(i, tL_message, false, false);
+        fc7Var.L(true);
+        return fc7Var;
+    }
+
+    public final void e() {
+        TLRPC.Document a = a();
+        int i = this.a;
+        pk7 u1 = pk7.u1(i);
+        long j = this.b;
+        TLRPC.UserFull a2 = u1.a2(j);
+        if (a2 == null) {
+            return;
+        }
+        int i2 = a2.flags2;
+        if (a == null) {
+            a2.flags2 = i2 & (-2097153);
+            a2.saved_music = null;
+        } else {
+            a2.flags2 = i2 | TLObject.FLAG_21;
+            a2.saved_music = a;
+        }
+        en7.a0(i).p2(a2, false);
+        znc.h(i).u(true);
+        xw7.f(i).k(xw7.c4, Long.valueOf(j));
     }
 }

@@ -1,9 +1,49 @@
 // default package
 
-import android.os.Parcelable;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface c9a extends Parcelable {
-    public static final String NULL = "SAFE_PARCELABLE_NULL_STRING";
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class c9a extends FrameLayout {
+    private final Path a;
+    public final /* synthetic */ e9a b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c9a(e9a e9aVar, Activity activity) {
+        super(activity);
+        this.b = e9aVar;
+        this.a = new Path();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        e9a e9aVar = this.b;
+        RectF rectF = e9aVar.S;
+        if (view == e9aVar.O || view == e9aVar.y) {
+            canvas.save();
+            canvas.clipRect(0.0f, bm.V1(e9aVar.U, 0.0f, e9aVar.s), getWidth(), bm.V1(e9aVar.V, getHeight(), e9aVar.s));
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
+        }
+        if (view != e9aVar.Q) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(rectF.centerX() + e9aVar.O.getX(), rectF.centerY() + e9aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.clipRect(0.0f, bm.V1(e9aVar.U, 0.0f, e9aVar.s), getWidth(), bm.V1(e9aVar.V, getHeight(), e9aVar.s));
+        canvas.translate(-e9aVar.Q.getX(), -e9aVar.Q.getY());
+        canvas.translate(e9aVar.O.getX() + rectF.left, e9aVar.O.getY() + rectF.top);
+        canvas.scale(rectF.width() / e9aVar.Q.getMeasuredWidth(), rectF.height() / e9aVar.Q.getMeasuredHeight(), e9aVar.Q.getX(), e9aVar.Q.getY());
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
+    }
 }

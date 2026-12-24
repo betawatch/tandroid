@@ -1,267 +1,208 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
-import org.telegram.tgnet.ConnectionsManager;
+import android.app.Activity;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class wh3 extends di3 implements Comparable {
-    public final boolean H;
-    public final boolean I;
-    public final int J;
-    public final int K;
-    public final boolean L;
-    public final int M;
-    public final int N;
-    public final int O;
-    public final int P;
-    public final boolean Q;
-    public final boolean R;
-    public final boolean S;
-    public final byte e;
-    public final boolean f;
-    public final String h;
-    public final ai3 n;
-    public final boolean r;
-    public final int s;
-    public final int w;
-    public final int x;
-    public final int y;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class wh3 extends sz0 {
+    public final vh3 O1;
+    public final c81 P1;
+    public final vj2 Q1;
+    public x71 R1;
+    public final x95[] S1;
+    public final dj2[] T1;
+    public final LinearLayout U1;
+    public final u71 V1;
+    public final long W1;
+    public final m81 X1;
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00da  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00f2  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x010f  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x011a  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x011c  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x0111  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x0107 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x00e7 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public wh3(int i, nkc nkcVar, int i2, ai3 ai3Var, int i3, boolean z, uh3 uh3Var, int i4) {
-        super(i, nkcVar, i2);
-        int i5;
-        int i6;
-        boolean z2;
-        String[] K;
-        int i7;
-        int i8;
-        int i9;
-        ew4 ew4Var;
-        boolean z3;
-        ai3 ai3Var2;
-        boolean z4;
-        ukc ukcVar;
-        boolean z5;
-        this.n = ai3Var;
-        boolean z6 = ai3Var.z0;
-        hp9 hp9Var = ai3Var.v;
-        hp9 hp9Var2 = ai3Var.q;
-        int i10 = z6 ? 24 : 16;
-        byte b = 0;
-        this.H = false;
-        this.h = fi3.h(this.d.d);
-        this.r = le9.d(i3, false);
-        int i11 = 0;
-        while (true) {
-            int i12 = hp9Var2.d;
-            i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-            if (i11 >= i12) {
-                i6 = 0;
-                i11 = Integer.MAX_VALUE;
-                break;
-            } else {
-                i6 = fi3.g(this.d, (String) hp9Var2.get(i11), false);
-                if (i6 > 0) {
-                    break;
-                } else {
-                    i11++;
-                }
-            }
-        }
-        this.w = i11;
-        this.s = i6;
-        int i13 = this.d.f;
-        int i14 = ai3Var.s;
-        this.x = (i13 == 0 || i13 != i14) ? Integer.bitCount(i13 & i14) : Integer.MAX_VALUE;
-        this.y = fi3.f(this.d, ai3Var.r);
-        ew4 ew4Var2 = this.d;
-        int i15 = ew4Var2.f;
-        this.I = i15 == 0 || (i15 & 1) != 0;
-        this.L = (ew4Var2.e & 1) != 0;
-        String str = ew4Var2.t;
-        if (str != null) {
-            switch (str.hashCode()) {
-                case -2123537834:
-                    if (str.equals("audio/eac3-joc")) {
-                        z5 = false;
-                        break;
-                    }
-                    z5 = -1;
-                    break;
-                case 187078297:
-                    if (str.equals("audio/ac4")) {
-                        z5 = true;
-                        break;
-                    }
-                    z5 = -1;
-                    break;
-                case 1504698186:
-                    if (str.equals("audio/iamf")) {
-                        z5 = 2;
-                        break;
-                    }
-                    z5 = -1;
-                    break;
-                default:
-                    z5 = -1;
-                    break;
-            }
-            switch (z5) {
-                case false:
-                case true:
-                case true:
-                    z2 = true;
-                    break;
-            }
-            this.S = z2;
-            int i16 = ew4Var2.N;
-            this.M = i16;
-            this.N = ew4Var2.P;
-            int i17 = ew4Var2.k;
-            this.O = i17;
-            this.f = (i17 != -1 || i17 <= ai3Var.u) && (i16 == -1 || i16 <= ai3Var.t) && uh3Var.apply(ew4Var2);
-            K = ovc.K();
-            i7 = 0;
-            while (true) {
-                if (i7 >= K.length) {
-                    i8 = fi3.g(this.d, K[i7], false);
-                    if (i8 <= 0) {
-                        i7++;
-                    }
-                } else {
-                    i8 = 0;
-                    i7 = Integer.MAX_VALUE;
-                }
-            }
-            this.J = i7;
-            this.K = i8;
-            i9 = 0;
-            while (true) {
-                if (i9 < hp9Var.d) {
-                    String str2 = this.d.t;
-                    if (str2 == null || !str2.equals(hp9Var.get(i9))) {
-                        i9++;
-                    } else {
-                        i5 = i9;
-                    }
-                }
-            }
-            this.P = i5;
-            this.Q = (i3 & 384) != 128;
-            this.R = (i3 & 64) != 64;
-            ew4Var = this.d;
-            z3 = this.f;
-            ai3Var2 = this.n;
-            z4 = ai3Var2.B0;
-            ukcVar = ai3Var2.w;
-            if (le9.d(i3, z4) && ((z3 || ai3Var2.y0) && (ukcVar.a != 2 || fi3.j(ai3Var2, i3, ew4Var)))) {
-                b = (le9.d(i3, false) || !z3 || ew4Var.k == -1 || ai3Var2.G || ai3Var2.F || (!ai3Var2.C0 && z) || ukcVar.a == 2 || (i3 & i10) == 0) ? (byte) 1 : (byte) 2;
-            }
-            this.e = b;
-        }
-        z2 = false;
-        this.S = z2;
-        int i162 = ew4Var2.N;
-        this.M = i162;
-        this.N = ew4Var2.P;
-        int i172 = ew4Var2.k;
-        this.O = i172;
-        this.f = (i172 != -1 || i172 <= ai3Var.u) && (i162 == -1 || i162 <= ai3Var.t) && uh3Var.apply(ew4Var2);
-        K = ovc.K();
-        i7 = 0;
-        while (true) {
-            if (i7 >= K.length) {
-            }
-            i7++;
-        }
-        this.J = i7;
-        this.K = i8;
-        i9 = 0;
-        while (true) {
-            if (i9 < hp9Var.d) {
-            }
-            i9++;
-        }
-        this.P = i5;
-        this.Q = (i3 & 384) != 128;
-        this.R = (i3 & 64) != 64;
-        ew4Var = this.d;
-        z3 = this.f;
-        ai3Var2 = this.n;
-        z4 = ai3Var2.B0;
-        ukcVar = ai3Var2.w;
-        if (le9.d(i3, z4)) {
-            if (le9.d(i3, false)) {
-            }
-        }
-        this.e = b;
-    }
-
-    @Override // di3
-    public final int a() {
-        return this.e;
-    }
-
-    @Override // di3
-    public final boolean b(di3 di3Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r6v0 */
+    /* JADX WARN: Type inference failed for: r6v1, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r6v3 */
+    public wh3(i81 i81Var, c81 c81Var, m81 m81Var, vj2 vj2Var) {
+        super((e) i81Var, false, !m81Var.h(), (k0c) null);
+        String M0;
         int i;
         String str;
-        wh3 wh3Var = (wh3) di3Var;
-        ew4 ew4Var = wh3Var.d;
-        this.n.getClass();
-        ew4 ew4Var2 = this.d;
-        int i2 = ew4Var2.N;
-        if (i2 == -1 || i2 != ew4Var.N) {
-            return false;
+        ?? r6 = 1;
+        boolean z = false;
+        String str2 = null;
+        int i2 = 8;
+        this.S1 = new x95[8];
+        this.T1 = new dj2[8];
+        this.Q1 = vj2Var;
+        this.P1 = c81Var;
+        this.X1 = m81Var;
+        this.W1 = c81Var.a;
+        this.p0 = false;
+        S0();
+        this.p0 = true;
+        this.q1 = 0.2f;
+        Activity parentActivity = i81Var.getParentActivity();
+        F();
+        this.u0 = false;
+        LinearLayout linearLayout = new LinearLayout(parentActivity);
+        this.U1 = linearLayout;
+        linearLayout.setOrientation(1);
+        vh3 vh3Var = new vh3(getContext(), c81Var.a, vj2Var);
+        this.O1 = vh3Var;
+        linearLayout.addView(vh3Var, n6f.t(-2, -2, 1, 0, 16, 0, 16));
+        int i3 = 0;
+        dj2 dj2Var = null;
+        while (i3 < i2) {
+            if (i3 == 0) {
+                M0 = wi6.M0(2131748432, str2);
+                i = p0c.Uj;
+            } else if (i3 == r6) {
+                M0 = wi6.M0(2131748428, str2);
+                i = p0c.Qj;
+            } else if (i3 == 2) {
+                M0 = wi6.M0(2131748437, str2);
+                i = p0c.Rj;
+            } else if (i3 == 3) {
+                M0 = wi6.M0(2131748434, str2);
+                i = p0c.Sj;
+            } else if (i3 == 4) {
+                M0 = wi6.M0(2131748444, str2);
+                i = p0c.Vj;
+            } else if (i3 == 5) {
+                M0 = wi6.M0(2131748430, str2);
+                i = p0c.Wj;
+            } else if (i3 == 7) {
+                M0 = wi6.M0(2131748429, str2);
+                i = p0c.Xj;
+            } else {
+                M0 = wi6.M0(2131748435, str2);
+                i = p0c.Yj;
+            }
+            String str3 = M0;
+            int i4 = i;
+            d81 d81Var = (d81) c81Var.d.get(i3);
+            long j = d81Var != null ? d81Var.a : 0L;
+            x95[] x95VarArr = this.S1;
+            if (j > 0) {
+                x95 x95Var = new x95();
+                Paint paint = new Paint((int) r6);
+                x95Var.e = paint;
+                x95Var.b = r6;
+                x95Var.c = false;
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(bm.M(5.0f));
+                paint.setStrokeCap(Paint.Cap.ROUND);
+                paint.setStrokeJoin(Paint.Join.ROUND);
+                x95VarArr[i3] = x95Var;
+                x95 x95Var2 = this.S1[i3];
+                x95Var2.d = j;
+                x95Var2.a = i4;
+                dj2 dj2Var2 = new dj2(4, 21, null, parentActivity, false);
+                dj2Var2.setTag(Integer.valueOf(i3));
+                dj2Var2.setBackgroundDrawable(p0c.L0(false));
+                this.U1.addView(dj2Var2, n6f.o(-1, 50));
+                dj2Var2.e(str3, bm.j0(j, false, false), true, true, false);
+                if (dj2Var2.getTextView() != null) {
+                    r1c.X(dj2Var2.getTextView(), p0c.d5, null);
+                } else {
+                    dj2Var2.setTextColor(p0c.v0(null, p0c.d5, false));
+                }
+                int i5 = p0c.e7;
+                yi2 yi2Var = dj2Var2.r;
+                if (yi2Var != null) {
+                    yi2Var.b(i4, i4, i5);
+                }
+                dj2Var2.setOnClickListener(new bh3(this, m81Var, (byte) 1));
+                this.T1[i3] = dj2Var2;
+                dj2Var = dj2Var2;
+                str = null;
+            } else {
+                str = str2;
+                x95VarArr[i3] = str;
+                this.T1[i3] = str;
+            }
+            i3++;
+            str2 = str;
+            i2 = 8;
+            r6 = 1;
         }
-        return (this.H || ((str = ew4Var2.t) != null && TextUtils.equals(str, ew4Var.t))) && (i = ew4Var2.P) != -1 && i == ew4Var.P && this.Q == wh3Var.Q && this.R == wh3Var.R;
+        if (dj2Var != null) {
+            dj2Var.setNeedDivider(false);
+        }
+        vh3 vh3Var2 = this.O1;
+        x95[] x95VarArr2 = this.S1;
+        vh3Var2.b = x95VarArr2;
+        vh3Var2.G = m81Var;
+        vh3Var2.invalidate();
+        vh3Var2.c = new float[x95VarArr2.length];
+        vh3Var2.d = new float[x95VarArr2.length];
+        vh3Var2.e = new float[x95VarArr2.length];
+        vh3Var2.c(false);
+        if (vh3Var2.E > 1) {
+            vh3Var2.f = 0.0f;
+        } else {
+            vh3Var2.f = 1.0f;
+        }
+        u71 u71Var = new u71(this, getContext(), i81Var);
+        this.V1 = u71Var;
+        int M = bm.M(80.0f);
+        if (u71Var.x == null) {
+            u71Var.w = M;
+            int i6 = 0;
+            while (true) {
+                owc owcVar = u71Var.n;
+                if (i6 >= owcVar.getViewPages().length) {
+                    break;
+                }
+                bi9 a = u71Var.a(owcVar.getViewPages()[i6]);
+                if (a != null) {
+                    a.setPadding(a.getPaddingLeft(), 0, a.getPaddingRight(), M);
+                }
+                i6++;
+            }
+        }
+        this.V1.setCacheModel(m81Var);
+        this.V1.setDelegate(new vj2(this, m81Var, z, (byte) 23));
+        mz0 mz0Var = this.p1;
+        if (mz0Var != null) {
+            mz0Var.setChildLayout(this.V1);
+        } else {
+            U0();
+            this.U1.addView(this.R1, n6f.r(-1, 72, 80));
+        }
+        if (this.R1 != null) {
+            this.R1.a(this.O1.a(), true);
+        }
     }
 
-    @Override // java.lang.Comparable
-    /* renamed from: c, reason: merged with bridge method [inline-methods] */
-    public final int compareTo(wh3 wh3Var) {
-        f98 f98Var;
-        f98 a;
-        boolean z = this.r;
-        boolean z2 = this.f;
-        if (z2 && z) {
-            a = fi3.l;
-            f98Var = a;
-        } else {
-            f98 f98Var2 = fi3.l;
-            f98Var = f98Var2;
-            a = f98Var2.a();
+    @Override // sz0
+    public final ai9 C0(bi9 bi9Var) {
+        return new sy0(this, (byte) 1);
+    }
+
+    @Override // sz0
+    public final CharSequence F0() {
+        return this.n1.getMessagesController().c1(this.W1);
+    }
+
+    @Override // sz0
+    public final void L0(oya oyaVar) {
+        this.j1.l(new zq2(this, (byte) 5));
+        if (this.p1 != null) {
+            U0();
+            oyaVar.addView(this.R1, n6f.e(-1, 72, 80));
         }
-        boolean z3 = wh3Var.r;
-        int i = wh3Var.O;
-        ft2 d = ft2.a.d(z, z3);
-        Integer valueOf = Integer.valueOf(this.w);
-        Integer valueOf2 = Integer.valueOf(wh3Var.w);
-        jx7 jx7Var = jx7.c;
-        ft2 c = d.c(valueOf, valueOf2, jx7Var).a(this.s, wh3Var.s).a(this.x, wh3Var.x).c(Integer.valueOf(this.y), Integer.valueOf(wh3Var.y), jx7Var).d(this.L, wh3Var.L).d(this.I, wh3Var.I).c(Integer.valueOf(this.J), Integer.valueOf(wh3Var.J), jx7Var).a(this.K, wh3Var.K).d(z2, wh3Var.f).c(Integer.valueOf(this.P), Integer.valueOf(wh3Var.P), jx7Var);
-        boolean z4 = this.n.F;
-        int i2 = this.O;
-        if (z4) {
-            c = c.c(Integer.valueOf(i2), Integer.valueOf(i), f98Var.a());
+    }
+
+    public final void U0() {
+        x71 x71Var = new x71(getContext());
+        this.R1 = x71Var;
+        x71Var.a.setOnClickListener(new th3(this, (byte) 0));
+        vh3 vh3Var = this.O1;
+        if (vh3Var != null) {
+            this.R1.a(vh3Var.a(), true);
         }
-        ft2 c2 = c.d(this.Q, wh3Var.Q).d(this.R, wh3Var.R).d(this.S, wh3Var.S).c(Integer.valueOf(this.M), Integer.valueOf(wh3Var.M), a).c(Integer.valueOf(this.N), Integer.valueOf(wh3Var.N), a);
-        if (Objects.equals(this.h, wh3Var.h)) {
-            c2 = c2.c(Integer.valueOf(i2), Integer.valueOf(i), a);
-        }
-        return c2.f();
     }
 }

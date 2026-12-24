@@ -1,25 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ut1 extends f87 {
-    public final /* synthetic */ zw1 l;
+import android.graphics.Bitmap;
+import java.util.ArrayList;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ut1(zw1 zw1Var, xs1 xs1Var, at1 at1Var) {
-        super(xs1Var, at1Var);
-        this.l = zw1Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ut1 extends kn8 {
+    public final /* synthetic */ Bitmap a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ zv1 c;
+
+    public ut1(zv1 zv1Var, Bitmap bitmap, ArrayList arrayList) {
+        this.c = zv1Var;
+        this.a = bitmap;
+        this.b = arrayList;
     }
 
-    @Override // f87
-    public final void e(int i) {
-        if (this.l.wb) {
-            if (i == 0) {
-                i = 1;
-            } else if (i == 1) {
-                i = 0;
-            }
-        }
-        this.b = i;
+    @Override // kn8, qn8
+    public final void L(int i, fsc fscVar, boolean z, int i2, int i3, boolean z2) {
+        this.c.G((xv6) this.b.get(0), fscVar, z, i2, z2, 0L);
+    }
+
+    @Override // kn8, qn8
+    public final iu5 k(int i) {
+        return new iu5(this.a, null, 0);
     }
 }

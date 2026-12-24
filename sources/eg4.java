@@ -1,18 +1,15 @@
 // default package
 
-import java.util.ArrayList;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
 public final class eg4 {
-    public final ArrayList a;
+    public final long a;
     public final HashSet b;
-    public final ry7 c;
 
-    public eg4(ArrayList arrayList, HashSet hashSet, ry7 ry7Var) {
-        this.a = new ArrayList(arrayList);
-        this.b = new HashSet(hashSet);
-        this.c = ry7Var;
+    public eg4(long j, HashSet hashSet) {
+        this.a = j;
+        this.b = hashSet;
     }
 }

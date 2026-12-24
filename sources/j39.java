@@ -1,45 +1,107 @@
 // default package
 
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.os.Build;
 import android.view.View;
-import java.util.ArrayList;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class j39 implements h35, rm9, sn5 {
-    public final /* synthetic */ m39 a;
+public final class j39 {
+    public static final float[] n = new ColorMatrix().getArray();
+    public static final float[] o;
+    public static final gxf p;
+    public final m45 a;
+    public final l45 b;
+    public final sm0 c;
+    public final sm0 d;
+    public final sm0 e;
+    public final v55 f;
+    public final sm0 g;
+    public final oj9 h = new oj9(0, false);
+    public final oj9 i = new oj9(0, false);
+    public int j;
+    public boolean k;
+    public float l;
+    public float m;
 
-    public /* synthetic */ j39(m39 m39Var) {
-        this.a = m39Var;
+    static {
+        ColorMatrix colorMatrix = new ColorMatrix();
+        bm.i(colorMatrix, 0.65f);
+        bm.p2(colorMatrix, 0.5f);
+        o = colorMatrix.getArray();
+        p = new gxf((byte) 23);
     }
 
-    @Override // sn5
-    public final void a(ArrayList arrayList, boolean z, boolean z2) {
-        Iterator it = arrayList.iterator();
-        if (it.hasNext()) {
-            throw null;
+    public j39(x45 x45Var, oh0 oh0Var) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            oh0Var.m = true;
+            m45 m45Var = oh0Var.h;
+            this.a = m45Var;
+            this.b = m45Var != null ? m45Var.d(4) : null;
+        } else {
+            this.a = null;
+            this.b = null;
         }
-        this.a.h0();
+        p55 i39Var = new i39(this, null);
+        p55 i39Var2 = new i39(this, new h39(oh0Var.c));
+        this.c = a(x45Var, i39Var);
+        sm0 a = a(x45Var, i39Var2);
+        this.d = a;
+        a.k = true;
+        v55 v55Var = new v55(i39Var2, new h39(oh0Var.g));
+        this.f = v55Var;
+        sm0 a2 = a(x45Var, v55Var);
+        this.e = a2;
+        a2.k = true;
+        this.g = a(x45Var, new h39(oh0Var.c));
     }
 
-    @Override // rm9
-    public final boolean d(int i, View view) {
-        m39 m39Var = this.a;
-        if (i < m39Var.r || i >= m39Var.s) {
-            return false;
-        }
-        if (!m39Var.H) {
-            throw null;
-        }
-        m39Var.g0(Long.valueOf(m39Var.getMessagesController().C0.keyAt(i - m39Var.r)), view);
-        return true;
+    public final sm0 a(x45 x45Var, p55 p55Var) {
+        sm0 sm0Var = new sm0(p55Var, p55Var, p55Var);
+        sm0Var.j = x45Var;
+        sm0Var.g = this.h;
+        sm0Var.f = this.i;
+        return sm0Var;
     }
 
-    @Override // h35
-    public final Object m(Object obj) {
-        if (((Integer) obj).intValue() == this.a.x) {
-            return Integer.valueOf(j6c.p1(0.12f, j6c.v0(null, j6c.j7, false)));
+    public final void b() {
+        Iterator it = this.i.iterator();
+        while (it.hasNext()) {
+            ((qm0) it.next()).updateColors();
         }
-        return null;
+        Iterator it2 = this.h.iterator();
+        while (it2.hasNext()) {
+            ((View) it2.next()).invalidate();
+        }
+    }
+
+    public final void c(float f) {
+        m45 m45Var;
+        ColorMatrixColorFilter colorMatrixColorFilter;
+        if (this.l != f) {
+            this.l = f;
+            if (Build.VERSION.SDK_INT >= 31 && (m45Var = this.a) != null) {
+                if (f > 0.0f) {
+                    float[] fArr = n;
+                    int length = fArr.length;
+                    float[] fArr2 = new float[length];
+                    for (int i = 0; i < length; i++) {
+                        fArr2[i] = bm.V1(fArr[i], o[i], f);
+                    }
+                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
+                } else {
+                    colorMatrixColorFilter = null;
+                }
+                if (m45Var.k != colorMatrixColorFilter) {
+                    m45Var.k = colorMatrixColorFilter;
+                    for (int i2 = 0; i2 < m45Var.b; i2++) {
+                        ((k45) m45Var.a.get(i2)).c(colorMatrixColorFilter);
+                    }
+                }
+            }
+            b();
+        }
     }
 }

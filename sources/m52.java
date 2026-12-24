@@ -1,102 +1,195 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import java.nio.charset.StandardCharsets;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class m52 extends an9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public l52 f;
-    public int h;
-    public final /* synthetic */ q52 n;
+public final class m52 extends EditTextBoldCursor {
+    public final /* synthetic */ byte N1 = 2;
+    public final fm O1;
+    public int P1;
+    public final io Q1;
+    public final /* synthetic */ Object R1;
 
-    public m52(q52 q52Var, Context context) {
-        this.n = q52Var;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m52(e8d e8dVar, Activity activity) {
+        super(activity);
+        this.R1 = e8dVar;
+        this.P1 = 960;
+        this.O1 = new fm(this);
+        io ioVar = new io(false, true, true);
+        this.Q1 = ioVar;
+        ioVar.n(0.2f, 160L, a73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.b = 5;
+        ioVar.setCallback(this);
     }
 
-    @Override // an9
-    public final boolean D(co9 co9Var) {
-        return co9Var.f == 0;
-    }
-
-    public final Object E(int i) {
-        int i2 = i - 1;
-        if (i2 < 0 || i2 >= this.d.size()) {
-            return null;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        byte b = this.N1;
+        Object obj = this.R1;
+        fm fmVar = this.O1;
+        io ioVar = this.Q1;
+        switch (b) {
+            case 0:
+                super.dispatchDraw(canvas);
+                ioVar.u(fmVar.a(p0c.u0(this.P1 <= 0 ? p0c.j7 : p0c.J5, ((o52) obj).c), false));
+                int M = bm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                int height = getHeight() + getScrollY();
+                ioVar.setBounds(M - bm.M(48.0f), height - Math.min(bm.M(44.0f), getHeight()), M, height);
+                ioVar.draw(canvas);
+                break;
+            case 1:
+                super.dispatchDraw(canvas);
+                ioVar.u(fmVar.a(p0c.u0(this.P1 < 0 ? p0c.j7 : p0c.J5, ((bk6) obj).getResourceProvider()), false));
+                ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                ioVar.draw(canvas);
+                break;
+            case 2:
+                super.dispatchDraw(canvas);
+                ioVar.u(fmVar.a(p0c.u0(this.P1 < 0 ? p0c.j7 : p0c.J5, (k0c) obj), false));
+                ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+                ioVar.draw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                ioVar.u(fmVar.a(p0c.u0(this.P1 <= 0 ? p0c.j7 : p0c.J5, ((e8d) obj).getResourceProvider()), false));
+                int M2 = bm.M(48.0f) + ((getWidth() + getScrollX()) - getPaddingRight());
+                int height2 = getHeight() + getScrollY();
+                ioVar.setBounds(M2 - bm.M(48.0f), height2 - Math.min(bm.M(44.0f), getHeight()), M2, height2);
+                ioVar.draw(canvas);
+                break;
         }
-        return this.d.get(i2);
     }
 
-    @Override // gn9
-    public final int b() {
-        return this.d.size() + 2;
-    }
-
-    @Override // gn9
-    public final int d(int i) {
-        if (i == 0) {
-            return 1;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.N1) {
+            case 2:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(36.0f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        return i == b() - 1 ? 2 : 0;
     }
 
-    @Override // gn9
-    public final void f() {
-        super.f();
-        this.n.f0();
-    }
-
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        TLRPC.User user;
-        if (co9Var.f == 0) {
-            p52 p52Var = (p52) co9Var.a;
-            boolean z = i != b() + (-2);
-            Object E = E(i);
-            if (E instanceof dz2) {
-                dz2 dz2Var = (dz2) E;
-                user = dz2Var.m;
-                if (user == null) {
-                    p52Var.setCurrentId(dz2Var.a);
-                    p52Var.a(null, (CharSequence) this.e.get(i - 1), new i52(dz2Var, (byte) 1), z);
-                    user = null;
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, ex3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.N1;
+        io ioVar = this.Q1;
+        switch (b) {
+            case 0:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (ioVar != null) {
+                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+                    ioVar.a();
+                    int i4 = this.P1;
+                    ioVar.t(i4 <= 100 ? Integer.toString(i4) : "", isAttachedToWindow(), true);
+                    invalidate();
+                    break;
                 }
-            } else {
-                user = (TLRPC.User) E;
-            }
-            if (user != null) {
-                p52Var.a(user, (CharSequence) this.e.get(i - 1), new j52(user, (byte) 1), z);
-            }
-            boolean containsKey = this.n.Q.containsKey(g52.a(E));
-            ck2 ck2Var = p52Var.d;
-            if (ck2Var.getVisibility() != 0) {
-                ck2Var.setVisibility(0);
-            }
-            ck2Var.a(containsKey, false);
+                break;
+            case 1:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (ioVar != null) {
+                    this.P1 = 96 - charSequence.length();
+                    ioVar.a();
+                    ioVar.t(this.P1 <= 12 ? String.valueOf(this.P1) : "", true, true);
+                    break;
+                }
+                break;
+            case 2:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (ioVar != null) {
+                    this.P1 = 32 - charSequence.length();
+                    ioVar.a();
+                    ioVar.t(this.P1 <= 4 ? String.valueOf(this.P1) : "", true, true);
+                    break;
+                }
+                break;
+            default:
+                super.onTextChanged(charSequence, i, i2, i3);
+                if (ioVar != null) {
+                    this.P1 = 960 - charSequence.toString().getBytes(StandardCharsets.UTF_8).length;
+                    ioVar.a();
+                    int i5 = this.P1;
+                    ioVar.t(i5 <= 100 ? Integer.toString(i5) : "", isAttachedToWindow(), true);
+                    invalidate();
+                    break;
+                }
+                break;
         }
     }
 
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        View p52Var;
-        Context context = this.c;
-        if (i == 0) {
-            p52Var = new p52(context, this.n.c);
-        } else if (i != 1) {
-            p52Var = new View(context);
-            p52Var.setTag(-33024);
-        } else {
-            p52Var = new View(context);
-            p52Var.setLayoutParams(new on9(-1, cm.M(56.0f)));
-            p52Var.setTag(-33024);
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        switch (this.N1) {
+            case 0:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+            case 1:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+            case 2:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
+            default:
+                if (drawable == this.Q1 || super.verifyDrawable(drawable)) {
+                }
+                break;
         }
-        return new lm9(p52Var);
+        return true;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m52(Activity activity, k0c k0cVar) {
+        super(activity);
+        this.R1 = k0cVar;
+        this.O1 = new fm(this);
+        io ioVar = new io(false, true, true);
+        this.Q1 = ioVar;
+        ioVar.n(0.2f, 160L, a73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.setCallback(this);
+        ioVar.b = 5;
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m52(o52 o52Var, Context context) {
+        super(context);
+        this.R1 = o52Var;
+        this.P1 = 960;
+        this.O1 = new fm(this);
+        io ioVar = new io(false, true, true);
+        this.Q1 = ioVar;
+        ioVar.n(0.2f, 160L, a73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.b = 5;
+        ioVar.setCallback(this);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m52(bk6 bk6Var, Activity activity) {
+        super(activity);
+        this.R1 = bk6Var;
+        this.O1 = new fm(this);
+        io ioVar = new io(false, true, true);
+        this.Q1 = ioVar;
+        ioVar.n(0.2f, 160L, a73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.setCallback(this);
+        ioVar.b = 5;
     }
 }

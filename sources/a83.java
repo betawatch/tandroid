@@ -1,175 +1,177 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class a83 extends Drawable {
-    public final Drawable a;
-    public final RectF b = new RectF();
-    public final Paint c;
-    public final Paint d;
-    public int e;
-    public final int f;
-    public float g;
-    public boolean h;
-    public float i;
-    public float j;
-    public float k;
+public final class a83 extends ViewGroup {
+    public final y73 a;
+    public EditText b;
+    public final View[] c;
+    public View d;
+    public boolean e;
+    public boolean f;
+    public final x73 h;
+    public boolean n;
+    public final x73 r;
+    public int s;
+    public int w;
 
-    public a83(Context context, int i, int i2) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.a = context.getDrawable(i);
-        this.f = i2;
-        Paint.Style style = Paint.Style.STROKE;
-        fr1.r(paint, style, 1.7f);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint2.setColor(-16777216);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint2.setStyle(style);
-        paint2.setStrokeWidth(cm.O(2.5f));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (this.h != z) {
-            this.h = z;
-            if (z2) {
-                this.g = z ? 0.0f : 1.0f;
-            } else {
-                this.g = z ? 1.0f : 0.0f;
+    /* JADX WARN: Multi-variable type inference failed */
+    public a83(Context context) {
+        super(context);
+        String str;
+        this.c = new View[12];
+        int i = 0;
+        Object[] objArr = 0;
+        this.h = new x73(this, (byte) 0);
+        byte b = 1;
+        this.r = new x73(this, (byte) 1);
+        int i2 = 0;
+        while (i2 < 11) {
+            if (i2 != 9) {
+                switch (i2) {
+                    case 1:
+                        str = "ABC";
+                        break;
+                    case 2:
+                        str = "DEF";
+                        break;
+                    case 3:
+                        str = "GHI";
+                        break;
+                    case 4:
+                        str = "JKL";
+                        break;
+                    case 5:
+                        str = "MNO";
+                        break;
+                    case 6:
+                        str = "PQRS";
+                        break;
+                    case 7:
+                        str = "TUV";
+                        break;
+                    case 8:
+                        str = "WXYZ";
+                        break;
+                    case 9:
+                    default:
+                        str = "";
+                        break;
+                    case 10:
+                        str = "+";
+                        break;
+                }
+                String valueOf = String.valueOf(i2 != 10 ? i2 + 1 : 0);
+                this.c[i2] = new z73(context, valueOf, str);
+                this.c[i2].setOnClickListener(new cd1((Object) this, (Object) valueOf, (byte) 28));
+                addView(this.c[i2]);
             }
-            invalidateSelf();
+            i2++;
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0039  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x005e  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x003b  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        int v0;
-        int i;
-        boolean z = this.h;
-        if (z) {
-            float f = this.g;
-            if (f != 1.0f) {
-                this.g = f + 0.10666667f;
-                invalidateSelf();
-                if (this.g > 1.0f) {
-                    this.g = 1.0f;
-                }
-                int i2 = this.f;
-                v0 = i2 >= 0 ? -1 : j6c.v0(null, i2, false);
-                i = this.e;
-                Drawable drawable = this.a;
-                Paint paint = this.c;
-                if (i != v0) {
-                    this.e = v0;
-                    paint.setColor(v0);
-                    drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
-                }
-                if (this.g != 0.0f) {
-                    drawable.draw(canvas);
-                    return;
-                }
-                Rect bounds = drawable.getBounds();
-                RectF rectF = this.b;
-                rectF.set(bounds);
-                canvas.saveLayerAlpha(rectF, v18.d4, 31);
-                drawable.draw(canvas);
-                float O = cm.O(4.5f) + rectF.left + this.i + this.j;
-                float O2 = ((cm.O(4.5f) + rectF.top) - cm.M(1.0f)) + this.j;
-                float M = ((rectF.right - cm.M(3.0f)) + this.i) - this.k;
-                float M2 = ((rectF.bottom - cm.M(1.0f)) - cm.M(3.0f)) - this.k;
-                boolean z2 = this.h;
-                float f2 = this.g;
-                if (z2) {
-                    M = nk4.z(M, O, f2, O);
-                    M2 = nk4.z(M2, O2, f2, O2);
-                } else {
-                    O = nk4.z(1.0f, f2, M - O, O);
-                    O2 = nk4.z(1.0f, f2, M2 - O2, O2);
-                }
-                float f3 = M2;
-                float f4 = O2;
-                float f5 = M;
-                float strokeWidth = f4 - paint.getStrokeWidth();
-                float strokeWidth2 = f3 - paint.getStrokeWidth();
-                Paint paint2 = this.d;
-                float f6 = O;
-                canvas.drawLine(f6, strokeWidth, f5, strokeWidth2, paint2);
-                float strokeWidth3 = ((paint2.getStrokeWidth() - paint.getStrokeWidth()) / 2.0f) + 1.0f;
-                canvas.drawLine(f6, f4 - strokeWidth3, f5, f3 - strokeWidth3, paint2);
-                canvas.drawLine(f6, f4, f5, f3, paint);
-                canvas.restore();
+        y73 y73Var = new y73(this, context, new pr4(context, new m32(this, ViewConfiguration.get(context).getScaledTouchSlop(), b)), objArr == true ? 1 : 0);
+        this.a = y73Var;
+        y73Var.setImageResource(R.drawable.msg_clear_input);
+        r1c.s(y73Var, p0c.A6, null, PorterDuff.Mode.SRC_ATOP);
+        int M = bm.M(11.0f);
+        y73Var.setPadding(M, M, M, M);
+        y73Var.setOnClickListener(new f20(b));
+        this.c[11] = y73Var;
+        addView(y73Var);
+        while (true) {
+            View[] viewArr = this.c;
+            if (i >= viewArr.length) {
                 return;
             }
+            View view = viewArr[i];
+            if (view != null) {
+                bdf.b(view, 0.02f, 1.2f);
+                a(i, view);
+            }
+            i++;
         }
-        if (!z) {
-            float f7 = this.g;
-            if (f7 != 0.0f) {
-                this.g = f7 - 0.10666667f;
-                invalidateSelf();
-                if (this.g < 0.0f) {
-                    this.g = 0.0f;
-                }
+    }
+
+    public static void a(int i, View view) {
+        boolean z = i < 3;
+        int i2 = i % 3;
+        boolean z2 = i2 == 0;
+        boolean z3 = i2 == 2;
+        boolean z4 = i > 8;
+        int i3 = p0c.c6;
+        int v0 = p0c.v0(null, i3, false);
+        int p = fp2.p(p0c.v0(null, i3, false), 30);
+        float f = 12.0f;
+        int M = bm.M((z2 && z) ? 24.0f : 12.0f);
+        int M2 = bm.M((z3 && z) ? 24.0f : 12.0f);
+        int M3 = bm.M((z3 && z4) ? 24.0f : 12.0f);
+        if (z2 && z4) {
+            f = 24.0f;
+        }
+        tx9 h0 = p0c.h0(M, M2, M3, bm.M(f), v0, p, p);
+        n1c M4 = r1c.M(i3);
+        n1c g = r1c.g(i3, 30);
+        view.setBackground(h0);
+        r1c.j(view, h0, M4, g, null);
+    }
+
+    @Override // android.view.View
+    public final boolean canScrollHorizontally(int i) {
+        return true;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int E = vu8.E(32.0f, getWidth(), 3);
+        int E2 = vu8.E(42.0f, getHeight(), 4);
+        int i5 = 0;
+        while (true) {
+            View[] viewArr = this.c;
+            if (i5 >= viewArr.length) {
+                return;
+            }
+            int M = bm.M(6.0f) + E;
+            int M2 = bm.M(10.0f) + (M * (i5 % 3));
+            int M3 = bm.M(6.0f) + E2;
+            int M4 = bm.M(10.0f) + (M3 * (i5 / 3));
+            View view = viewArr[i5];
+            if (view != null) {
+                view.layout(M2, M4, M2 + E, M4 + E2);
+            }
+            i5++;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), View.MeasureSpec.getSize(i2));
+        int E = vu8.E(32.0f, getWidth(), 3);
+        int E2 = vu8.E(42.0f, getHeight(), 4);
+        for (View view : this.c) {
+            if (view != null) {
+                view.measure(View.MeasureSpec.makeMeasureSpec(E, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(E2, TLObject.FLAG_30));
             }
         }
-        int i22 = this.f;
-        if (i22 >= 0) {
-        }
-        i = this.e;
-        Drawable drawable2 = this.a;
-        Paint paint3 = this.c;
-        if (i != v0) {
-        }
-        if (this.g != 0.0f) {
-        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.a.getIntrinsicHeight();
+    public void setDispatchBackWhenEmpty(boolean z) {
+        this.e = z;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.a.getIntrinsicWidth();
+    public void setEditText(EditText editText) {
+        this.b = editText;
+        this.e = false;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        super.setBounds(i, i2, i3, i4);
-        this.a.setBounds(i, i2, i3, i4);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setViewToFindFocus(View view) {
+        this.d = view;
     }
 }

@@ -1,27 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class xa0 extends m33 {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+import android.content.Context;
 
-    public xa0(int i, int i2, String str, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class xa0 extends p43 {
+    public final Context a;
+    public final zl2 b;
+    public final zl2 c;
+    public final String d;
+
+    public xa0(Context context, zl2 zl2Var, zl2 zl2Var2, String str) {
+        if (context == null) {
+            hed.f("Null applicationContext");
+            throw null;
+        }
+        this.a = context;
+        if (zl2Var == null) {
+            hed.f("Null wallClock");
+            throw null;
+        }
+        this.b = zl2Var;
+        if (zl2Var2 == null) {
+            hed.f("Null monotonicClock");
+            throw null;
+        }
+        this.c = zl2Var2;
+        if (str != null) {
+            this.d = str;
+        } else {
+            hed.f("Null backendName");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof m33) {
-            xa0 xa0Var = (xa0) ((m33) obj);
-            if (this.a.equals(xa0Var.a) && this.b == xa0Var.b && this.c == xa0Var.c && this.d == xa0Var.d) {
+        if (obj instanceof p43) {
+            xa0 xa0Var = (xa0) ((p43) obj);
+            if (this.a.equals(xa0Var.a) && this.b.equals(xa0Var.b) && this.c.equals(xa0Var.c) && this.d.equals(xa0Var.d)) {
                 return true;
             }
         }
@@ -29,10 +48,17 @@ public final class xa0 extends m33 {
     }
 
     public final int hashCode() {
-        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003) ^ (this.d ? 1231 : 1237);
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode();
     }
 
     public final String toString() {
-        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
+        StringBuilder sb = new StringBuilder("CreationContext{applicationContext=");
+        sb.append(this.a);
+        sb.append(", wallClock=");
+        sb.append(this.b);
+        sb.append(", monotonicClock=");
+        sb.append(this.c);
+        sb.append(", backendName=");
+        return o40.l(sb, this.d, "}");
     }
 }

@@ -1,94 +1,60 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class vpd extends qpd implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final vpd x;
-    public transient upd n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+public final class vpd extends fqd {
+    public final transient fqd r;
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new vpd(objArr, objArr);
+    public vpd(fqd fqdVar) {
+        super((byte) 3);
+        this.r = fqdVar;
     }
 
-    public vpd(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // fqd, java.util.AbstractCollection, java.util.Collection, java.util.List
     public final boolean contains(Object obj) {
-        if (obj == null) {
-            return false;
+        return this.r.contains(obj);
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        fqd fqdVar = this.r;
+        onf.a(i, fqdVar.size());
+        return fqdVar.get((fqdVar.size() - 1) - i);
+    }
+
+    @Override // fqd, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
         }
-        int length = this.s.length;
-        return false;
+        return -1;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // fqd, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+        return -1;
     }
 
-    @Override // qpd
-    public final int f(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
     }
 
-    @Override // qpd
-    public final int g() {
-        return 0;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        upd updVar = this.n;
-        if (updVar == null) {
-            rpd rpdVar = tpd.n;
-            updVar = upd.s;
-            this.n = updVar;
-        }
-        return updVar.listIterator(0);
-    }
-
-    @Override // qpd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // qpd
-    public final Object[] k() {
+    @Override // fqd
+    public final fqd y() {
         return this.r;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 0;
+    @Override // fqd, java.util.List
+    /* renamed from: z, reason: merged with bridge method [inline-methods] */
+    public final fqd subList(int i, int i2) {
+        fqd fqdVar = this.r;
+        onf.b(i, i2, fqdVar.size());
+        return fqdVar.subList(fqdVar.size() - i2, fqdVar.size() - i).y();
     }
 }

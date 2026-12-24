@@ -1,45 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.LocaleList;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class bj6 extends x1 {
-    public final zi6 a;
-    public boolean b;
-    public int c;
+public final class bj6 implements aj6 {
+    public final LocaleList a;
 
-    public bj6(zi6 zi6Var) {
-        this.a = zi6Var;
+    public bj6(Object obj) {
+        this.a = (LocaleList) obj;
     }
 
-    @Override // x1
-    public final boolean b(hm0 hm0Var) {
-        if (!(hm0Var instanceof gj6)) {
-            return false;
-        }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
+    @Override // aj6
+    public final String a() {
+        return this.a.toLanguageTags();
     }
 
-    @Override // x1
-    public final hm0 e() {
+    @Override // aj6
+    public final Object b() {
         return this.a;
     }
 
-    @Override // x1
-    public final boolean f() {
-        return true;
+    public final boolean equals(Object obj) {
+        return this.a.equals(((aj6) obj).b());
     }
 
-    @Override // x1
-    public final fo2 h(bv3 bv3Var) {
-        if (bv3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return fo2.a(bv3Var.b);
+    @Override // aj6
+    public final Locale get(int i) {
+        return this.a.get(i);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @Override // aj6
+    public final int size() {
+        return this.a.size();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

@@ -1,51 +1,43 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class uy3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class uy3 implements ku5 {
+    public final /* synthetic */ vy3 a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ fc7 c;
+    public final /* synthetic */ wy3 d;
 
-    public /* synthetic */ uy3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public uy3(wy3 wy3Var, vy3 vy3Var, boolean z, fc7 fc7Var) {
+        this.d = wy3Var;
+        this.a = vy3Var;
+        this.b = z;
+        this.c = fc7Var;
     }
 
-    public final void a(int i, boolean z) {
-        za zaVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ((wy3) obj).b;
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    ((uy3) obj2).a(i, z);
-                }
-                break;
-            case 1:
-                b95 b95Var = (b95) obj;
-                b95Var.h++;
-                b95Var.j += z ? 1 : -1;
-                break;
-            case 2:
-                ((Runnable) obj).run();
-                break;
-            default:
-                vbd vbdVar = (vbd) obj;
-                x1b x1bVar = vbdVar.w;
-                if ((i == 1 || i == 3) && (zaVar = vbdVar.a) != null) {
-                    vbdVar.s = z;
-                    zaVar.removeCallbacks(x1bVar);
-                    x1bVar.run();
-                    break;
-                }
-                break;
+    @Override // ku5
+    public final void o(ImageReceiver imageReceiver) {
+        fc7 fc7Var;
+        if (this.b && (fc7Var = this.c) != null && fc7Var.L2() && imageReceiver.x() != null && imageReceiver.x().y == null) {
+            try {
+                this.d.H.performHapticFeedback(3, 1);
+            } catch (Exception unused) {
+            }
         }
+    }
+
+    @Override // ku5
+    public final void w(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        ImageReceiver imageReceiver2 = this.a.r;
+        if (imageReceiver2.x() != null) {
+            imageReceiver2.x().J(0, false, true);
+        }
+    }
+
+    @Override // ku5
+    public final void G(int i, Drawable drawable) {
     }
 }

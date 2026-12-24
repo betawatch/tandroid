@@ -1,37 +1,24 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m56 implements m8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ y56 b;
+public final class m56 extends b04 {
+    public final /* synthetic */ y56 z1;
 
-    public /* synthetic */ m56(y56 y56Var, byte b) {
-        this.a = b;
-        this.b = y56Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m56(y56 y56Var, Context context, y46 y46Var) {
+        super(y46Var, context, false, false);
+        this.z1 = y56Var;
     }
 
-    @Override // m8
-    public final void o(KeyEvent keyEvent) {
-        r56 r56Var;
-        r56 r56Var2;
-        byte b = this.a;
-        y56 y56Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (r56Var = y56Var.m) != null && r56Var.isShowing()) {
-                    y56Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (r56Var2 = y56Var.m) != null && r56Var2.isShowing()) {
-                    y56Var.v();
-                    break;
-                }
-                break;
+    @Override // b04
+    public final boolean A0(Integer num) {
+        if (num.intValue() != 6) {
+            return num.intValue() == 2;
         }
+        qd1 qd1Var = this.z1.B1;
+        return qd1Var != null && qd1Var.c();
     }
 }

@@ -1,45 +1,53 @@
 // default package
 
-import java.util.HashMap;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.Surface;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gu6 extends xod {
-    public final HashMap l;
-    public final HashMap m;
+public interface gu6 {
+    void e(int i, w63 w63Var, long j, int i2);
 
-    public gu6(ni0 ni0Var) {
-        super(new by6(ni0Var, false));
-        this.l = new HashMap();
-        this.m = new HashMap();
-    }
+    void f(int i, int i2, int i3, long j);
 
-    @Override // ni0
-    public final x57 c(sb7 sb7Var, re3 re3Var, long j) {
-        return this.k.c(sb7Var, re3Var, j);
-    }
+    void flush();
 
-    @Override // xod, ni0
-    public final uac h() {
-        return new fu6(((by6) this.k).o, (byte) 0);
-    }
+    void g(int i);
 
-    @Override // xod, ni0
-    public final boolean j() {
-        return false;
-    }
+    ByteBuffer getInputBuffer(int i);
 
-    @Override // ni0
-    public final void o(x57 x57Var) {
-        this.k.o(x57Var);
-        sb7 sb7Var = (sb7) this.m.remove(x57Var);
-        if (sb7Var != null) {
-            this.l.remove(sb7Var);
-        }
-    }
+    ByteBuffer getOutputBuffer(int i);
 
-    @Override // xod
-    public final sb7 z(sb7 sb7Var) {
-        return sb7Var;
-    }
+    MediaFormat getOutputFormat();
+
+    void h();
+
+    boolean i(zd3 zd3Var);
+
+    void j(int i, long j);
+
+    int k();
+
+    int l(MediaCodec.BufferInfo bufferInfo);
+
+    void m(e4c e4cVar);
+
+    void n(int i);
+
+    void o(Surface surface);
+
+    void p(ArrayList arrayList);
+
+    void q(wu6 wu6Var, Handler handler);
+
+    void r(ArrayList arrayList);
+
+    void release();
+
+    void setParameters(Bundle bundle);
 }

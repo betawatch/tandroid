@@ -1,16 +1,27 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class rt5 extends pt5 {
-    public final int c;
-    public final Map d;
+public final /* synthetic */ class rt5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ st5 b;
 
-    public rt5(int i, lb3 lb3Var, Map map) {
-        super(le9.l(i, "Response code: "), lb3Var, 2004);
-        this.c = i;
-        this.d = map;
+    public /* synthetic */ rt5(st5 st5Var, byte b) {
+        this.a = b;
+        this.b = st5Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        st5 st5Var = this.b;
+        switch (b) {
+            case 0:
+                st5Var.e.Q(true);
+                break;
+            default:
+                st5Var.e.Q(true);
+                break;
+        }
     }
 }

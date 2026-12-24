@@ -1,21 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class xv4 {
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final int e;
-    public final int f;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-    public xv4(String str, int i, boolean z, String str2, int i2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = z;
-        this.d = str2;
-        this.e = i2;
-        this.f = i3;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class xv4 extends LinkedHashMap {
+    public static final /* synthetic */ int b = 0;
+    public final /* synthetic */ byte a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ xv4(int i, float f, boolean z, byte b2) {
+        super(i, f, z);
+        this.a = b2;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final Matcher b(Pattern pattern, String str) {
+        Matcher matcher = (Matcher) get(pattern);
+        if (matcher != null) {
+            matcher.reset(str);
+            return matcher;
+        }
+        Matcher matcher2 = pattern.matcher(str);
+        put(pattern, matcher2);
+        return matcher2;
+    }
+
+    @Override // java.util.LinkedHashMap
+    public final boolean removeEldestEntry(Map.Entry entry) {
+        switch (this.a) {
+            case 0:
+                if (size() > 4) {
+                }
+                break;
+            case 1:
+                if (size() > 32) {
+                }
+                break;
+            case 2:
+                if (size() > 600) {
+                }
+                break;
+            case 3:
+                if (size() > 512) {
+                }
+                break;
+            case 4:
+                if (size() > 100) {
+                }
+                break;
+            default:
+                if (size() > 8192) {
+                }
+                break;
+        }
+        return false;
     }
 }

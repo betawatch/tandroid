@@ -1,78 +1,466 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.ChatActivityEnterView;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.MediaController;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ArticleViewer$WindowView;
+import org.telegram.ui.m;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class y implements ViewTreeObserver.OnPreDrawListener {
+public final class y extends si9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
 
-    public /* synthetic */ y(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
+    public y(fh1 fh1Var) {
+        this.a = (byte) 13;
+        this.b = fh1Var;
+        Typeface typeface = bm.a;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
+    @Override // si9
+    public final void a(RecyclerView recyclerView, int i) {
+        lh9 lh9Var;
+        lh9 lh9Var2;
+        lh9 lh9Var3;
+        int top;
+        lh9 lh9Var4;
+        lh9 lh9Var5;
+        int top2;
         byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        Object obj = this.b;
+        switch (b) {
+            case 4:
+                if (i == 0) {
+                    ((m) obj).M.Q0.U();
+                    break;
+                }
+                break;
+            case 5:
+                p30 p30Var = (p30) obj;
+                x20 x20Var = p30Var.n1;
+                if (i != 0) {
+                    if (i == 1) {
+                        bm.x1(p30Var.getCurrentFocus());
+                        break;
+                    }
+                } else {
+                    int M = bm.M(13.0f);
+                    int i2 = p30Var.p2;
+                    int i3 = p30Var.r0;
+                    if (((i2 - i3) - M) + i3 < a.getCurrentActionBarHeight() && x20Var.canScrollVertically(1) && (lh9Var = (lh9) x20Var.N(p30Var.k2 ? 1 : 0)) != null) {
+                        View view = lh9Var.a;
+                        if (view.getTop() > bm.M(7.0f)) {
+                            x20Var.C0(0, view.getTop() - bm.M(7.0f), null);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 13:
+                fh1 fh1Var = (fh1) obj;
+                if (i != 1) {
+                    if (i == 0) {
+                        fh1Var.T = false;
+                        fh1Var.W = false;
+                        fh1Var.R0(true);
+                        break;
+                    }
+                } else {
+                    fh1Var.T = true;
+                    fh1Var.W = true;
+                    break;
+                }
+                break;
+            case 15:
+                if (i == 1) {
+                    bm.x1(((zv1) obj).n1);
+                    break;
+                }
+                break;
+            case 18:
+                t32 t32Var = (t32) obj;
+                cv cvVar = t32Var.J;
+                u22 u22Var = t32Var.d;
+                if (i == 0) {
+                    int q0 = u22Var.q0();
+                    int i4 = u22Var.s;
+                    if (((u22Var.f3.b[0] - i4) - q0) + i4 < u22Var.N0() && (lh9Var2 = (lh9) cvVar.N(0)) != null) {
+                        View view2 = lh9Var2.a;
+                        if (view2.getTop() > bm.M(7.0f)) {
+                            cvVar.C0(0, view2.getTop() - bm.M(7.0f), null);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 20:
+                b52 b52Var = (b52) obj;
+                p42 p42Var = b52Var.K;
+                u22 u22Var2 = b52Var.d;
+                if (i == 0) {
+                    int q02 = u22Var2.q0();
+                    int i5 = u22Var2.s;
+                    if (((u22Var2.f3.b[0] - i5) - q02) + i5 < u22Var2.N0() && (lh9Var3 = (lh9) p42Var.N(0)) != null && (top = (lh9Var3.a.getTop() - u22Var2.T.c) - u22Var2.N0()) > 0) {
+                        p42Var.C0(0, top, null);
+                    }
+                }
+                if (i == 1 && b52Var.n0 && p42Var.getAdapter() == b52Var.P) {
+                    u22Var2.j(u22Var2.getCurrentFocus());
+                }
+                b52Var.j0 = i != 0;
+                break;
+            case 21:
+                c52 c52Var = (c52) obj;
+                bi9 bi9Var = c52Var.K;
+                u22 u22Var3 = c52Var.d;
+                if (i == 0) {
+                    int q03 = u22Var3.q0();
+                    int i6 = u22Var3.s;
+                    if (((u22Var3.f3.b[0] - i6) - q03) + i6 < u22Var3.N0() && (lh9Var4 = (lh9) bi9Var.N(0)) != null) {
+                        View view3 = lh9Var4.a;
+                        if (view3.getTop() > bm.M(7.0f)) {
+                            bi9Var.C0(0, view3.getTop() - bm.M(7.0f), null);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 22:
+                q82 q82Var = (q82) obj;
+                f1c f1cVar = q82Var.L;
+                u22 u22Var4 = q82Var.d;
+                if (i == 0) {
+                    int q04 = u22Var4.q0();
+                    int i7 = u22Var4.s;
+                    if (((u22Var4.f3.b[0] - i7) - q04) + i7 < u22Var4.N0() && (lh9Var5 = (lh9) f1cVar.N(1)) != null && (top2 = (lh9Var5.a.getTop() - u22Var4.T.c) - bm.M(65.0f)) > 0) {
+                        f1cVar.C0(0, top2, null);
+                    }
+                    int i8 = q82Var.i1;
+                    if (i8 >= 0) {
+                        q82Var.z0(i8);
+                        q82Var.i1 = -1;
+                        break;
+                    }
+                }
+                break;
+            case 25:
+                if (i == 1) {
+                    bm.x1(((xf2) obj).getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+            case 28:
+                if (i == 1) {
+                    bm.x1(((ji2) obj).getParentActivity().getCurrentFocus());
+                    break;
+                }
+                break;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:132:0x0239, code lost:
+    
+        if (r0.L() != false) goto L113;
+     */
+    @Override // si9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        dxa dxaVar;
+        int i3;
+        int i4;
+        ml4 ml4Var;
+        jn5 jn5Var;
+        byte b = this.a;
+        int i5 = 0;
+        boolean z = false;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                a1 a1Var = (a1) obj;
-                bn9 bn9Var = a1Var.m1;
-                pr5 pr5Var = (pr5) obj2;
-                if (a1Var.x2 == pr5Var && pr5Var.getParent() != null) {
-                    a1Var.e1(false);
-                } else if (bn9Var.getViewTreeObserver().isAlive()) {
-                    bn9Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                return true;
+                ((b1) obj).f1(true);
+                break;
             case 1:
-                pr5 pr5Var2 = (pr5) obj2;
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj;
-                if (pr5Var2.getParent() != null) {
-                    float f = ChatActivityEnterView.j9;
-                    chatActivityEnterView.y1(pr5Var2);
-                } else if (chatActivityEnterView.getViewTreeObserver().isAlive()) {
-                    chatActivityEnterView.getViewTreeObserver().removeOnPreDrawListener(this);
-                }
-                return true;
+                ((ch2) obj).run();
+                break;
             case 2:
-                ((kn3) obj).a.i0[0].a.getViewTreeObserver().removeOnPreDrawListener(this);
-                cm.g3((hw9) obj2, 100L);
-                return false;
-            case 3:
-                rk5 rk5Var = (rk5) obj;
-                rk5Var.I1.getViewTreeObserver().removeOnPreDrawListener(this);
-                rk5Var.h4 = null;
-                rk5Var.S3.h((cg2) obj2);
-                cm.Y3(rk5Var.d4);
-                rk5Var.b.requestLayout();
-                return false;
-            default:
-                ((ViewTreeObserver) obj2).removeOnPreDrawListener(this);
-                ih9 ih9Var = (ih9) obj;
-                d41 d41Var = ih9Var.a0;
-                if (d41Var != null) {
-                    int[] iArr = ih9.h0;
-                    d41Var.getLocationInWindow(iArr);
-                    float f2 = iArr[0];
-                    float translationY = iArr[1] - ih9Var.a0.getTranslationY();
-                    d41 d41Var2 = ih9Var.a0;
-                    float topOffset = translationY + (d41Var2.top ? d41Var2.getTopOffset() : -d41Var2.getBottomOffset());
-                    ih9Var.a.getLocationInWindow(iArr);
-                    float f3 = iArr[0];
-                    float f4 = iArr[1];
-                    ih9Var.b0 = (ih9Var.a0.a.getMeasuredWidth() / 2.0f) + (f2 - f3) + ih9Var.a0.a.getLeft();
-                    ih9Var.c0 = (ih9Var.a0.a.getMeasuredHeight() / 2.0f) + (topOffset - f4) + ih9Var.a0.a.getTop();
+                gt gtVar = (gt) obj;
+                if (!gtVar.J && !gtVar.r && gtVar.d.M0() > gtVar.F - 2) {
+                    gtVar.b0();
+                    break;
                 }
-                ih9Var.d();
-                return true;
+                break;
+            case 3:
+                o oVar = (o) obj;
+                if (oVar.j0.x.J1) {
+                    bm.x1(oVar.i0.c0);
+                    break;
+                }
+                break;
+            case 4:
+                o oVar2 = ((m) obj).M;
+                if (recyclerView.getChildCount() != 0) {
+                    recyclerView.invalidate();
+                    oVar2.Q0.F();
+                    px pxVar = oVar2.L;
+                    if (pxVar != null) {
+                        pxVar.c.invalidate();
+                    } else {
+                        ArticleViewer$WindowView articleViewer$WindowView = oVar2.g0;
+                        if (articleViewer$WindowView != null) {
+                            articleViewer$WindowView.invalidate();
+                        }
+                    }
+                    oVar2.d0();
+                    px pxVar2 = oVar2.L;
+                    if (pxVar2 == null || pxVar2.G) {
+                        oVar2.V(oVar2.K0 - i2);
+                        break;
+                    }
+                }
+                break;
+            case 5:
+                p30 p30Var = (p30) obj;
+                cc6 cc6Var = p30Var.o1;
+                p30Var.Q0();
+                p30Var.P0();
+                if (!p30Var.l1) {
+                    int K0 = cc6Var.K0();
+                    if (p30Var.k2) {
+                        K0 = Math.max(0, K0 - 1);
+                    }
+                    int abs = K0 != -1 ? Math.abs(cc6Var.M0() - K0) + 1 : 0;
+                    int b2 = recyclerView.getAdapter().b();
+                    MediaController.y();
+                    if (!hqa.L0) {
+                        if (K0 + abs > b2 - 10) {
+                            MediaController.y().N();
+                            break;
+                        }
+                    } else if (K0 < 10) {
+                        MediaController.y().N();
+                        break;
+                    }
+                }
+                break;
+            case 6:
+                kn0 kn0Var = (kn0) obj;
+                if (!kn0Var.a.canScrollVertically(1)) {
+                    if (TextUtils.isEmpty(kn0Var.w)) {
+                        kn0Var.e.d();
+                    } else {
+                        gb gbVar = kn0Var.f;
+                        if (gbVar != null) {
+                            gbVar.d();
+                        }
+                    }
+                }
+                if (kn0Var.a.J1) {
+                    bm.x1(kn0Var.fragmentView);
+                    break;
+                }
+                break;
+            case 7:
+                ry1 ry1Var = (ry1) obj;
+                View m = ry1Var.c.getLayoutManager().m(0);
+                float y = m != null ? m.getY() : 0.0f;
+                ry1Var.h = y >= 0.0f ? y : 0.0f;
+                ry1Var.b();
+                break;
+            case 8:
+                eu0 eu0Var = (eu0) obj;
+                ys0 ys0Var = eu0Var.n;
+                if (!recyclerView.canScrollVertically(1)) {
+                    eu0Var.removeCallbacks(ys0Var);
+                    eu0Var.post(ys0Var);
+                    break;
+                }
+                break;
+            case 9:
+                ((oya) obj).invalidate();
+                break;
+            case 10:
+                ((m51) obj).m0();
+                break;
+            case 11:
+                i81 i81Var = (i81) obj;
+                if (!i81Var.b.canScrollVertically(-1)) {
+                    dxaVar = ((e) i81Var).simpleActionBar;
+                    break;
+                }
+                z = true;
+                mn0 mn0Var = i81Var.T;
+                if (mn0Var != null) {
+                    mn0Var.a(z, true);
+                    break;
+                }
+                break;
+            case 12:
+                ((v91) obj).v0();
+                break;
+            case 13:
+                fh1 fh1Var = (fh1) obj;
+                fh1Var.w.invalidate();
+                if (i2 != 0 && fh1Var.T && !fh1Var.R && fh1Var.N.getTag() == null) {
+                    AnimatorSet animatorSet = fh1Var.S;
+                    if (animatorSet != null) {
+                        animatorSet.cancel();
+                    }
+                    fh1Var.N.setTag(1);
+                    AnimatorSet animatorSet2 = new AnimatorSet();
+                    fh1Var.S = animatorSet2;
+                    animatorSet2.setDuration(150L);
+                    fh1Var.S.playTogether(ObjectAnimator.ofFloat(fh1Var.N, "alpha", 1.0f));
+                    fh1Var.S.addListener(new l91((Object) this, (byte) 3));
+                    fh1Var.S.start();
+                }
+                fh1Var.M0(true);
+                fh1Var.h1();
+                break;
+            case 14:
+                wh1 wh1Var = (wh1) obj;
+                long j = wh1Var.S;
+                while (true) {
+                    if (i5 < wh1Var.c.getChildCount()) {
+                        if (!(wh1Var.c.getChildAt(i5) instanceof po4)) {
+                            i5++;
+                        }
+                    } else if (recyclerView.canScrollVertically(1)) {
+                    }
+                }
+                i3 = ((e) wh1Var).currentAccount;
+                pu0.g(i3).d(j).a();
+                i4 = ((e) wh1Var).currentAccount;
+                pu0.g(i4).e(j).a();
+                break;
+            case 16:
+                u22 u22Var = (u22) obj;
+                i22 i22Var = u22Var.H1;
+                if (i2 < 0 && recyclerView.getScrollState() == 2 && u22Var.S0 && u22Var.y0(recyclerView) && u22Var.E3 == null) {
+                    int currentItemTop = i22Var.getCurrentItemTop();
+                    int n0 = u22Var.n0(i22Var);
+                    if (currentItemTop != Integer.MAX_VALUE && currentItemTop > n0) {
+                        recyclerView.I0();
+                        recyclerView.scrollBy(0, currentItemTop - n0);
+                        break;
+                    }
+                }
+                break;
+            case 17:
+                e32 e32Var = (e32) obj;
+                e32Var.d.q1(e32Var, i2);
+                break;
+            case 18:
+                t32 t32Var = (t32) obj;
+                if (t32Var.J.getChildCount() > 0) {
+                    t32Var.d.q1(t32Var, i2);
+                    break;
+                }
+                break;
+            case 19:
+                i42 i42Var = (i42) obj;
+                i42Var.d.q1(i42Var, i2);
+                i42Var.g0();
+                break;
+            case 20:
+                b52 b52Var = (b52) obj;
+                x32 x32Var = b52Var.Q;
+                b52Var.d.q1(b52Var, i2);
+                b52Var.m0();
+                gi9 adapter = b52Var.K.getAdapter();
+                a52 a52Var = b52Var.P;
+                if (adapter == a52Var) {
+                    int K02 = x32Var.K0();
+                    int M0 = x32Var.M0();
+                    int abs2 = Math.abs(M0 - K02) + 1;
+                    int b3 = recyclerView.getAdapter().b();
+                    if (abs2 > 0 && M0 >= b3 - 10) {
+                        a52 a52Var2 = a52Var.Y.P;
+                        if (!a52Var2.T && !a52Var2.W && (ml4Var = a52Var.E) != null) {
+                            a52Var.Z(a52Var.y, a52Var.F, a52Var.G, ml4Var, a52Var.K, false);
+                            break;
+                        }
+                    }
+                }
+                break;
+            case 21:
+                c52 c52Var = (c52) obj;
+                c52Var.d.q1(c52Var, i2);
+                c52Var.M.setTranslationY(Math.max(0, c52Var.getCurrentItemTop()));
+                break;
+            case 22:
+                q82 q82Var = (q82) obj;
+                x32 x32Var2 = q82Var.N;
+                q82Var.d.q1(q82Var, i2);
+                h82 h82Var = q82Var.O;
+                if (h82Var != null && h82Var.s) {
+                    lrb delegate = h82Var.getDelegate();
+                    if (delegate instanceof ms8) {
+                        f1c f1cVar = q82Var.L;
+                        View I = f1cVar.I((ms8) delegate);
+                        cj9 W = I == null ? null : f1cVar.W(I);
+                        if (W != null) {
+                            View view = W.a;
+                            int b4 = W.b();
+                            if (h82Var.getDirection() == 0) {
+                                h82Var.setTranslationY((view.getY() - bm.M(166.0f)) + view.getMeasuredHeight());
+                            } else {
+                                h82Var.setTranslationY(view.getY());
+                            }
+                            if (b4 < x32Var2.K0() || b4 > x32Var2.M0()) {
+                                h82Var.f();
+                            }
+                        } else {
+                            h82Var.f();
+                        }
+                    } else {
+                        h82Var.f();
+                    }
+                }
+                if (i2 != 0 && (jn5Var = q82Var.P) != null) {
+                    jn5Var.a();
+                    break;
+                }
+                break;
+            case 23:
+                v82 v82Var = (v82) obj;
+                v82Var.d.q1(v82Var, i2);
+                v82Var.e0();
+                break;
+            case 24:
+                m92 m92Var = (m92) obj;
+                m92Var.d.q1(m92Var, i2);
+                break;
+            case 26:
+                ((dg2) obj).c(true);
+                break;
+            case 27:
+                vg2 vg2Var = (vg2) obj;
+                if (vg2Var.s1.L0() + 10 >= vg2Var.m1.b()) {
+                    vg2Var.G0();
+                    break;
+                }
+                break;
+            case 29:
+                rq2 rq2Var = (rq2) obj;
+                rq2Var.w.b(rq2Var.d);
+                break;
         }
+    }
+
+    public /* synthetic */ y(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    private final void c(RecyclerView recyclerView, int i, int i2) {
     }
 }

@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class e70 implements j58 {
+public final class e70 implements m08 {
     public static final e70 a = new e70();
-    public static final fi4 b = fi4.c("clearBlob");
-    public static final fi4 c = fi4.c("encryptedBlob");
+    public static final pe4 b = pe4.c("filename");
+    public static final pe4 c = pe4.c("contents");
 
-    @Override // g94
+    @Override // k64
     public final void a(Object obj, Object obj2) {
-        jd4 jd4Var = (jd4) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, ((nb0) jd4Var).a);
-        k58Var.a(c, ((nb0) jd4Var).b);
+        s13 s13Var = (s13) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, ((s90) s13Var).a);
+        n08Var.a(c, ((s90) s13Var).b);
     }
 }

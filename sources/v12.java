@@ -1,63 +1,115 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.style.ImageSpan;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class v12 extends de0 {
-    public final /* synthetic */ byte e;
+public final class v12 implements TextWatcher {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ e c;
+    public final /* synthetic */ u22 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ v12(byte b, Context context, boolean z) {
-        super(context, z);
-        this.e = b;
+    public v12(u22 u22Var, e eVar) {
+        this.d = u22Var;
+        this.c = eVar;
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.e) {
-            case 1:
-                if (!wt5.c) {
-                    super.invalidate();
-                    break;
-                } else {
-                    wt5.b.add(this);
-                    break;
-                }
-            default:
-                super.invalidate();
-                break;
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        int i;
+        u22 u22Var = this.d;
+        k0c k0cVar = u22Var.a;
+        jo joVar = u22Var.A0;
+        u12 u12Var = u22Var.Y1;
+        int i2 = u22Var.N2;
+        jo joVar2 = u22Var.B0;
+        if (this.b != TextUtils.isEmpty(editable)) {
+            i22 i22Var = u22Var.H1;
+            if (i22Var != null) {
+                i22Var.P(i22Var.getSelectedItemsCount());
+            }
+            this.b = !this.b;
+        }
+        boolean z2 = false;
+        if (this.a) {
+            for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
+                editable.removeSpan(imageSpan);
+            }
+            sy3.l(editable, u12Var.getEditText().getPaint().getFontMetricsInt(), false);
+            this.a = false;
+        }
+        int codePointCount = Character.codePointCount(editable, 0, editable.length());
+        u22Var.M0 = codePointCount;
+        u22Var.v0.a(codePointCount > 0, true);
+        int i3 = u22Var.L0;
+        if (i3 <= 0 || (i = i3 - u22Var.M0) > 100) {
+            joVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new l91(this, (byte) 14));
+            joVar.setAlpha(0.0f);
+            z = true;
+        } else {
+            if (i < -9999) {
+                i = -9999;
+            }
+            long j = i;
+            joVar2.c(wi6.E(j, ','), joVar2.getVisibility() == 0, true);
+            if (joVar2.getVisibility() != 0) {
+                joVar2.setVisibility(0);
+                joVar2.setAlpha(0.0f);
+                joVar2.setScaleX(0.5f);
+                joVar2.setScaleY(0.5f);
+            }
+            joVar2.animate().setListener(null).cancel();
+            joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+            if (i < 0) {
+                r1c.U(joVar2, p0c.j7, k0cVar);
+                z = false;
+            } else {
+                r1c.U(joVar2, p0c.s6, k0cVar);
+                z = true;
+            }
+            joVar.c(wi6.E(j, ','), false, true);
+            joVar.setAlpha(1.0f);
+        }
+        if (u22Var.d2 != z) {
+            u22Var.d2 = z;
+            u22Var.R1.invalidate();
+        }
+        if (!u22Var.i3 && !pk7.u1(i2).P3() && !znc.h(i2).p() && u22Var.M0 > pk7.u1(i2).n4.v1.f() && u22Var.M0 < pk7.u1(i2).n4.w1.f()) {
+            u22Var.i3 = true;
+            u22Var.b1(this.c);
+        }
+        if (u22Var.h1) {
+            if (u12Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(u12Var.getText().toString().trim())) {
+                z2 = true;
+            }
+            u22Var.Z0(z2);
+        }
+        u22Var.O(true);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        if (i3 - i2 >= 1) {
+            this.a = true;
+        }
+        u22 u22Var = this.d;
+        if (u22Var.G4 == null) {
+            u22Var.T();
+        }
+        if (u22Var.G4.getAdapter() != null) {
+            u22Var.G4.setReversed(true);
+            u22Var.G4.getAdapter().U(charSequence, u22Var.Y1.getEditText().getSelectionStart(), null, false, false);
+            u22Var.l1();
         }
     }
 
-    @Override // de0, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.e) {
-            case 0:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(cm.M(this.a.n == 0 ? 0 : fr1.i(r4, 1, 20, 24)), TLObject.FLAG_30), i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.e) {
-            case 1:
-                if (wt5.c) {
-                    wt5.b.add(this);
-                    break;
-                } else {
-                    super.invalidate(i, i2, i3, i4);
-                    break;
-                }
-            default:
-                super.invalidate(i, i2, i3, i4);
-                break;
-        }
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

@@ -1,150 +1,145 @@
 // default package
 
-import java.util.Locale;
-import java.util.concurrent.CountDownLatch;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.tgnet.NativeByteBuffer;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tp7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sr7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean[] d;
-    public final /* synthetic */ CountDownLatch e;
+public final class tp7 implements dy3 {
+    public final m88 a;
+    public final up7 b;
+    public final String c;
+    public final int d;
+    public final String e;
+    public wec f;
+    public String g;
+    public byte h = 0;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public int m;
+    public long n;
 
-    public /* synthetic */ tp7(sr7 sr7Var, long j, boolean[] zArr, CountDownLatch countDownLatch, byte b) {
-        this.a = b;
-        this.b = sr7Var;
-        this.c = j;
-        this.d = zArr;
-        this.e = countDownLatch;
+    public tp7(String str, int i, String str2) {
+        m88 m88Var = new m88(4);
+        this.a = m88Var;
+        m88Var.a[0] = -1;
+        this.b = new up7();
+        this.n = -9223372036854775807L;
+        this.c = str;
+        this.d = i;
+        this.e = str2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0035, code lost:
-    
-        if (r1 == null) goto L13;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:84:0x0110  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Exception e;
-        SQLiteCursor sQLiteCursor;
-        TLRPC.ChatFull chatFull;
-        NativeByteBuffer byteBufferValue;
-        byte b = this.a;
-        SQLiteCursor sQLiteCursor2 = null;
-        CountDownLatch countDownLatch = this.e;
-        boolean[] zArr = this.d;
-        long j = this.c;
-        sr7 sr7Var = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    sQLiteCursor = sr7Var.b.queryFinalized("SELECT info FROM chat_settings_v2 WHERE uid = " + j, new Object[0]);
-                    try {
-                        try {
-                            if (!sQLiteCursor.next() || (byteBufferValue = sQLiteCursor.byteBufferValue(0)) == null) {
-                                chatFull = null;
-                            } else {
-                                chatFull = TLRPC.ChatFull.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                                byteBufferValue.reuse();
-                            }
-                            sQLiteCursor.dispose();
-                            zArr[0] = (chatFull instanceof TLRPC.TL_channelFull) && chatFull.migrated_from_chat_id != 0;
-                            countDownLatch.countDown();
-                        } catch (Exception e2) {
-                            e = e2;
-                            sr7Var.p(e, true);
-                            if (sQLiteCursor != null) {
-                                sQLiteCursor.dispose();
-                            }
-                            countDownLatch.countDown();
-                            return;
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLiteCursor2 = sQLiteCursor;
-                        if (sQLiteCursor2 != null) {
-                            sQLiteCursor2.dispose();
-                        }
-                        countDownLatch.countDown();
-                        throw th;
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                    sQLiteCursor = null;
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (sQLiteCursor2 != null) {
-                    }
-                    countDownLatch.countDown();
-                    throw th;
-                }
-                countDownLatch.countDown();
-                return;
-            case 1:
-                try {
-                    try {
-                        long e4 = sr7Var.getUserConfig().e();
-                        sQLiteCursor2 = sr7Var.b.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + (-j) + " AND out = 0 ORDER BY mid DESC LIMIT 100", new Object[0]);
-                        while (true) {
-                            if (sQLiteCursor2.next()) {
-                                NativeByteBuffer byteBufferValue2 = sQLiteCursor2.byteBufferValue(0);
-                                if (byteBufferValue2 != null) {
-                                    TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
-                                    byteBufferValue2.reuse();
-                                    TLRPC.MessageAction messageAction = TLdeserialize.action;
-                                    if ((messageAction instanceof TLRPC.TL_messageActionChatAddUser) && messageAction.users.contains(Long.valueOf(e4))) {
-                                        zArr[0] = true;
-                                    }
-                                }
-                            }
-                        }
-                        sQLiteCursor2.dispose();
-                    } catch (Throwable th3) {
-                        if (sQLiteCursor2 != null) {
-                            sQLiteCursor2.dispose();
-                        }
-                        countDownLatch.countDown();
-                        throw th3;
-                    }
-                } catch (Exception e5) {
-                    sr7Var.p(e5, true);
-                    if (sQLiteCursor2 != null) {
-                        sQLiteCursor2.dispose();
-                    }
-                }
-                countDownLatch.countDown();
-                return;
-            default:
-                try {
-                    try {
-                        SQLiteDatabase sQLiteDatabase = sr7Var.b;
-                        Locale locale = Locale.US;
-                        sQLiteCursor2 = sQLiteDatabase.queryFinalized("SELECT random_id FROM randoms_v2 WHERE random_id = " + j, new Object[0]);
-                        if (sQLiteCursor2.next()) {
-                            zArr[0] = true;
-                        }
-                    } catch (Exception e6) {
-                        sr7Var.p(e6, true);
+    @Override // dy3
+    public final void b(m88 m88Var) {
+        this.f.getClass();
+        while (m88Var.a() > 0) {
+            byte b = this.h;
+            m88 m88Var2 = this.a;
+            if (b == 0) {
+                byte[] bArr = m88Var.a;
+                int i = m88Var.b;
+                int i2 = m88Var.c;
+                while (true) {
+                    if (i >= i2) {
+                        m88Var.N(i2);
                         break;
                     }
-                    sQLiteCursor2.dispose();
-                    countDownLatch.countDown();
-                    return;
-                } catch (Throwable th4) {
-                    if (sQLiteCursor2 != null) {
-                        sQLiteCursor2.dispose();
+                    byte b2 = bArr[i];
+                    boolean z = (b2 & 255) == 255;
+                    boolean z2 = this.k && (b2 & 224) == 224;
+                    this.k = z;
+                    if (z2) {
+                        m88Var.N(i + 1);
+                        this.k = false;
+                        m88Var2.a[1] = bArr[i];
+                        this.i = 2;
+                        this.h = (byte) 1;
+                        break;
                     }
-                    throw th4;
+                    i++;
                 }
+            } else if (b == 1) {
+                int min = Math.min(m88Var.a(), 4 - this.i);
+                m88Var.k(this.i, min, m88Var2.a);
+                int i3 = this.i + min;
+                this.i = i3;
+                if (i3 >= 4) {
+                    m88Var2.N(0);
+                    int m = m88Var2.m();
+                    up7 up7Var = this.b;
+                    if (up7Var.a(m)) {
+                        this.m = up7Var.c;
+                        if (!this.j) {
+                            this.l = (up7Var.g * 1000000) / up7Var.d;
+                            hs4 hs4Var = new hs4();
+                            hs4Var.a = this.g;
+                            hs4Var.r = yn7.n(this.e);
+                            hs4Var.s = yn7.n(up7Var.b);
+                            hs4Var.t = TLObject.FLAG_12;
+                            hs4Var.M = up7Var.e;
+                            hs4Var.O = up7Var.d;
+                            hs4Var.d = this.c;
+                            hs4Var.f = this.d;
+                            this.f.g(new is4(hs4Var));
+                            this.j = true;
+                        }
+                        m88Var2.N(0);
+                        this.f.e(4, m88Var2);
+                        this.h = (byte) 2;
+                    } else {
+                        this.i = 0;
+                        this.h = (byte) 1;
+                    }
+                }
+            } else {
+                if (b != 2) {
+                    cub.a();
+                    return;
+                }
+                int min2 = Math.min(m88Var.a(), this.m - this.i);
+                this.f.e(min2, m88Var);
+                int i4 = this.i + min2;
+                this.i = i4;
+                if (i4 >= this.m) {
+                    uaf.p(this.n != -9223372036854775807L);
+                    this.f.a(this.n, 1, this.m, 0, null);
+                    this.n += this.l;
+                    this.i = 0;
+                    this.h = (byte) 0;
+                }
+            }
         }
+    }
+
+    @Override // dy3
+    public final void d() {
+        this.h = (byte) 0;
+        this.i = 0;
+        this.k = false;
+        this.n = -9223372036854775807L;
+    }
+
+    @Override // dy3
+    public final void g(int i, long j) {
+        this.n = j;
+    }
+
+    @Override // dy3
+    public final void h(bb4 bb4Var, ljc ljcVar) {
+        ljcVar.a();
+        ljcVar.b();
+        this.g = ljcVar.e;
+        ljcVar.b();
+        this.f = bb4Var.r0(ljcVar.d, 1);
+    }
+
+    @Override // dy3
+    public final void e() {
+    }
+
+    @Override // dy3
+    public final void f() {
     }
 }

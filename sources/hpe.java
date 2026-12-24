@@ -1,13 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class hpe implements j58 {
-    public static final hpe a = new hpe();
-    public static final fi4 b = new fi4("identifiedLanguage", y40.o(cyb.m(pyd.class, new ixd(1))));
+import android.content.Context;
+import com.google.mlkit.nl.languageid.IdentifiedLanguage;
+import com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdentifier;
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicReference;
 
-    @Override // g94
-    public final void a(Object obj, Object obj2) {
-        ((k58) obj2).a(b, ((idf) obj).a);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class hpe extends it2 {
+    public ThickLanguageIdentifier d;
+    public final Context e;
+    public final ymd f;
+
+    public hpe(Context context, ymd ymdVar) {
+        super((byte) 1);
+        this.e = context;
+        this.f = ymdVar;
+        ymdVar.getClass();
+    }
+
+    @Override // it2
+    public final void d() {
+        raf.k(Thread.currentThread().equals(((AtomicReference) ((sl4) this.a).d).get()));
+        if (this.d == null) {
+            this.f.getClass();
+            ThickLanguageIdentifier thickLanguageIdentifier = new ThickLanguageIdentifier(this.e);
+            this.d = thickLanguageIdentifier;
+            thickLanguageIdentifier.b();
+        }
+    }
+
+    @Override // it2
+    public final void e() {
+        raf.k(Thread.currentThread().equals(((AtomicReference) ((sl4) this.a).d).get()));
+        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+        if (thickLanguageIdentifier != null) {
+            thickLanguageIdentifier.c();
+            this.d = null;
+        }
+    }
+
+    public final String h(String str) {
+        String str2;
+        if (this.d == null) {
+            d();
+        }
+        if (str.isEmpty()) {
+            return "und";
+        }
+        ThickLanguageIdentifier thickLanguageIdentifier = this.d;
+        raf.h(thickLanguageIdentifier);
+        ArrayList a = thickLanguageIdentifier.a(str);
+        int size = a.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                str2 = "";
+                break;
+            }
+            Object obj = a.get(i);
+            i++;
+            IdentifiedLanguage identifiedLanguage = (IdentifiedLanguage) obj;
+            if (!"unknown".equals(identifiedLanguage.a)) {
+                str2 = identifiedLanguage.a;
+                break;
+            }
+        }
+        return str2.isEmpty() ? "und" : "iw".equals(str2) ? "he" : str2;
     }
 }

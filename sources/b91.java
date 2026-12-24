@@ -1,165 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
+import android.graphics.drawable.ColorDrawable;
 import android.view.ViewGroup;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class b91 extends FrameLayout implements r18 {
-    public w81 a;
-    public final f6c b;
-    public final TextView c;
-    public final ko d;
-    public final xf0 e;
-    public boolean f;
-    public boolean h;
-    public ck2 n;
+public final class b91 extends s81 {
+    public gt2 n;
+    public final ArrayList r;
+    public jp2 s;
+    public final /* synthetic */ g91 w;
 
-    public b91(Context context, f6c f6cVar) {
-        super(context);
-        this.b = f6cVar;
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setSingleLine();
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setTextSize(1, 16.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((on6.a0 ? 5 : 3) | 16);
-        m7c.X(textView, j6c.A6, f6cVar);
-        boolean z = on6.a0;
-        addView(textView, zdf.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21.0f : 72.0f, 0.0f, z ? 72.0f : 21.0f, 0.0f));
-        ko koVar = new ko(context, true, true, !on6.a0);
-        this.d = koVar;
-        koVar.b(0.55f, 320L, i83.h);
-        koVar.setTextSize(cm.M(16.0f));
-        koVar.setGravity((on6.a0 ? 3 : 5) | 16);
-        m7c.U(koVar, j6c.C6, f6cVar);
-        boolean z2 = on6.a0;
-        addView(koVar, zdf.d(-2, -1.0f, (z2 ? 3 : 5) | 48, z2 ? 21.0f : 72.0f, 0.0f, z2 ? 72.0f : 21.0f, 0.0f));
-        xf0 xf0Var = new xf0(context);
-        this.e = xf0Var;
-        xf0Var.getAvatarDrawable().p = 0.8f;
-        addView(xf0Var, zdf.d(38, 38.0f, (on6.a0 ? 5 : 3) | 16, 17.0f, 0.0f, 17.0f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b91(g91 g91Var) {
+        super(g91Var, 1);
+        this.w = g91Var;
+        this.r = new ArrayList();
     }
 
-    @Override // r18
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TextView textView;
-        if (i != v18.n4 || (textView = this.c) == null) {
-            return;
-        }
-        textView.invalidate();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.f) {
-            canvas.drawLine(on6.a0 ? 0.0f : cm.M(72.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (on6.a0 ? cm.M(72.0f) : 0), getMeasuredHeight() - 1, j6c.h0);
-        }
-    }
-
-    public xf0 getImageView() {
-        return this.e;
-    }
-
-    public TextView getTextView() {
-        return this.c;
-    }
-
-    public ko getValueTextView() {
-        return this.d;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        v18.e().b(this, v18.n4);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        v18.e().n(this, v18.n4);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        String str;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        StringBuilder sb = new StringBuilder();
-        sb.append((Object) this.c.getText());
-        ko koVar = this.d;
-        if (koVar == null || koVar.getVisibility() != 0) {
-            str = "";
-        } else {
-            str = "\n" + ((Object) koVar.getText());
-        }
-        sb.append(str);
-        accessibilityNodeInfo.setText(sb.toString());
-        accessibilityNodeInfo.setEnabled(isEnabled());
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), cm.M(50.0f) + (this.f ? 1 : 0));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - cm.M(34.0f);
-        int i3 = measuredWidth / 2;
-        xf0 xf0Var = this.e;
-        if (xf0Var.getVisibility() == 0) {
-            xf0Var.measure(View.MeasureSpec.makeMeasureSpec(cm.M(38.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(38.0f), TLObject.FLAG_30));
-        }
-        ko koVar = this.d;
-        if (koVar.getVisibility() == 0) {
-            koVar.measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-            measuredWidth = (measuredWidth - koVar.getMeasuredWidth()) - cm.M(8.0f);
-        }
-        int M = cm.M(12.0f) + koVar.getMeasuredWidth();
-        boolean z = on6.a0;
-        TextView textView = this.c;
-        if (z) {
-            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).leftMargin = M;
-        } else {
-            ((ViewGroup.MarginLayoutParams) textView.getLayoutParams()).rightMargin = M;
-        }
-        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth - M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-        ck2 ck2Var = this.n;
-        if (ck2Var != null) {
-            ck2Var.measure(View.MeasureSpec.makeMeasureSpec(cm.M(24.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(24.0f), TLObject.FLAG_30));
-        }
-    }
-
-    public void setCanDisable(boolean z) {
-        this.h = z;
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        super.setEnabled(z);
-        float f = 1.0f;
-        this.c.setAlpha((z || !this.h) ? 1.0f : 0.5f);
-        ko koVar = this.d;
-        if (koVar.getVisibility() == 0) {
-            if (!z && this.h) {
-                f = 0.5f;
+    @Override // s81, r81
+    public final void F() {
+        super.F();
+        ArrayList arrayList = this.r;
+        arrayList.clear();
+        int i = 0;
+        while (true) {
+            ArrayList arrayList2 = this.e;
+            if (i >= arrayList2.size()) {
+                return;
             }
-            koVar.setAlpha(f);
+            arrayList.add(new xv6(0, ((z81) arrayList2.get(i)).d.a.getPath(), 0, ((z81) arrayList2.get(i)).d.d == 1, 0, 0));
+            i++;
         }
     }
 
-    public void setTextColor(int i) {
-        this.c.setTextColor(i);
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        if (this.s == null) {
+            jp2 jp2Var = new jp2(new ColorDrawable(p0c.v0(null, p0c.R9, false)), p0c.L4);
+            this.s = jp2Var;
+            jp2Var.x = true;
+        }
+        nua nuaVar = (nua) cj9Var.a;
+        l81 l81Var = ((z81) this.e.get(i)).d;
+        Object tag = nuaVar.getTag();
+        ImageReceiver imageReceiver = nuaVar.c;
+        boolean z = l81Var == tag;
+        nuaVar.setTag(l81Var);
+        int max = (int) Math.max(100.0f, bm.f1().x / bm.p);
+        byte b = l81Var.d;
+        File file = l81Var.a;
+        if (b == 1) {
+            imageReceiver.b0(gu5.g("vthumb://0:" + file.getAbsolutePath()), ho4.m(max, max, "_"), this.s, null, null, 0);
+            nuaVar.m(bm.j0(l81Var.c, false, false), true);
+        } else {
+            imageReceiver.b0(gu5.g("thumb://0:" + file.getAbsolutePath()), ho4.m(max, max, "_"), this.s, null, null, 0);
+            nuaVar.m(bm.j0(l81Var.c, false, false), false);
+        }
+        nuaVar.j(this.w.h.j.contains(l81Var), z);
     }
 
-    public void setTextValueColor(int i) {
-        this.d.setTextColor(i);
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        if (this.n == null) {
+            this.n = new gt2(viewGroup.getContext(), (k0c) null);
+        }
+        a91 a91Var = new a91(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
+        a91Var.setStyle(1);
+        return new lh9(a91Var);
     }
 }

@@ -1,135 +1,169 @@
 // default package
 
-import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ha3 extends uac {
-    public final long e;
-    public final long f;
-    public final long g;
-    public final int h;
-    public final long i;
-    public final long j;
-    public final long k;
-    public final aa3 l;
-    public final g57 m;
-    public final a57 n;
+public final class ha3 {
+    public final /* synthetic */ mr7 a;
+    public final /* synthetic */ jj9 b;
+    public final /* synthetic */ mj9 c;
+    public final /* synthetic */ eb3 d;
 
-    public ha3(long j, long j2, long j3, int i, long j4, long j5, long j6, aa3 aa3Var, g57 g57Var, a57 a57Var) {
-        nif.q(aa3Var.d == (a57Var != null));
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = i;
-        this.i = j4;
-        this.j = j5;
-        this.k = j6;
-        this.l = aa3Var;
-        this.m = g57Var;
-        this.n = a57Var;
+    public ha3(mr7 mr7Var, jj9 jj9Var, mj9 mj9Var, eb3 eb3Var) {
+        this.a = mr7Var;
+        this.b = jj9Var;
+        this.c = mj9Var;
+        this.d = eb3Var;
     }
 
-    @Override // uac
-    public final int b(Object obj) {
-        int intValue;
-        if ((obj instanceof Integer) && (intValue = ((Integer) obj).intValue() - this.h) >= 0 && intValue < h()) {
-            return intValue;
-        }
-        return -1;
-    }
-
-    @Override // uac
-    public final rac f(int i, rac racVar, boolean z) {
-        String str;
-        Integer num;
-        nif.j(i, h());
-        aa3 aa3Var = this.l;
-        if (z) {
-            str = aa3Var.b(i).a;
-            num = Integer.valueOf(this.h + i);
-        } else {
-            str = null;
-            num = null;
-        }
-        long d = aa3Var.d(i);
-        long X = ovc.X(aa3Var.b(i).b - aa3Var.b(0).b) - this.i;
-        ha haVar = ha.c;
-        racVar.h(str, num, 0, d, X, false);
-        return racVar;
-    }
-
-    @Override // uac
-    public final int h() {
-        return this.l.l.size();
-    }
-
-    @Override // uac
-    public final Object l(int i) {
-        nif.j(i, h());
-        return Integer.valueOf(this.h + i);
-    }
-
-    @Override // uac
-    public final tac m(int i, tac tacVar, long j) {
-        boolean z;
-        long j2;
-        boolean z2;
-        long j3;
-        ka3 b;
-        nif.j(i, 1);
-        aa3 aa3Var = this.l;
-        boolean z3 = aa3Var.d;
-        long j4 = this.k;
-        if (z3 && aa3Var.e != -9223372036854775807L && aa3Var.b == -9223372036854775807L) {
-            long j5 = 0;
-            if (j > 0) {
-                j4 += j;
-                if (j4 > this.j) {
-                    z = true;
-                    z2 = false;
-                    j4 = -9223372036854775807L;
-                    j2 = -9223372036854775807L;
-                    tacVar.b(tac.p, this.m, aa3Var, this.e, this.f, this.g, true, (aa3Var.d || aa3Var.e == j2 || aa3Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
-                    return tacVar;
+    /* JADX WARN: Code restructure failed: missing block: B:50:0x0084, code lost:
+    
+        if (r10.d(r0) != r6) goto L50;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00a9 A[Catch: all -> 0x00c9, TRY_LEAVE, TryCatch #2 {all -> 0x00c9, blocks: (B:27:0x004b, B:28:0x00a1, B:30:0x00a9), top: B:26:0x004b }] */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00be  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x008a A[Catch: all -> 0x00d4, TRY_LEAVE, TryCatch #0 {all -> 0x00d4, blocks: (B:40:0x0086, B:42:0x008a, B:45:0x00cc, B:46:0x00d3), top: B:39:0x0086 }] */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x00cc A[Catch: all -> 0x00d4, TRY_ENTER, TryCatch #0 {all -> 0x00d4, blocks: (B:40:0x0086, B:42:0x008a, B:45:0x00cc, B:46:0x00d3), top: B:39:0x0086 }] */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x0067  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0024  */
+    /* JADX WARN: Type inference failed for: r4v3, types: [mr7] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object a(o93 o93Var, oz2 oz2Var) {
+        ga3 ga3Var;
+        int i;
+        jj9 jj9Var;
+        mj9 mj9Var;
+        eb3 eb3Var;
+        or7 or7Var;
+        ow4 ow4Var;
+        mr7 mr7Var;
+        mr7 mr7Var2;
+        mj9 mj9Var2;
+        Object obj;
+        try {
+            if (oz2Var instanceof ga3) {
+                ga3Var = (ga3) oz2Var;
+                int i2 = ga3Var.n;
+                if ((i2 & TLObject.FLAG_31) != 0) {
+                    ga3Var.n = i2 - TLObject.FLAG_31;
+                    Object obj2 = ga3Var.f;
+                    i = ga3Var.n;
+                    j03 j03Var = j03.a;
+                    if (i != 0) {
+                        icf.b(obj2);
+                        ga3Var.a = o93Var;
+                        mr7 mr7Var3 = this.a;
+                        ga3Var.b = mr7Var3;
+                        jj9Var = this.b;
+                        ga3Var.c = jj9Var;
+                        mj9Var = this.c;
+                        ga3Var.d = mj9Var;
+                        eb3Var = this.d;
+                        ga3Var.e = eb3Var;
+                        ga3Var.n = 1;
+                        or7Var = (or7) mr7Var3;
+                        ow4Var = o93Var;
+                    } else {
+                        if (i != 1) {
+                            if (i != 2) {
+                                if (i != 3) {
+                                    cub.b("call to 'resume' before 'invoke' with coroutine");
+                                    return null;
+                                }
+                                obj = ga3Var.c;
+                                mj9Var2 = (mj9) ga3Var.b;
+                                mr7Var = (mr7) ga3Var.a;
+                                try {
+                                    icf.b(obj2);
+                                    mj9Var2.a = obj;
+                                    Object obj3 = mj9Var2.a;
+                                    ((or7) mr7Var).f(null);
+                                    return obj3;
+                                } catch (Throwable th) {
+                                    th = th;
+                                    ((or7) mr7Var).f(null);
+                                    throw th;
+                                }
+                            }
+                            eb3Var = (eb3) ga3Var.c;
+                            mj9Var2 = (mj9) ga3Var.b;
+                            mr7Var2 = (mr7) ga3Var.a;
+                            try {
+                                icf.b(obj2);
+                                if (!ry5.a(obj2, mj9Var2.a)) {
+                                    mr7Var = mr7Var2;
+                                    Object obj32 = mj9Var2.a;
+                                    ((or7) mr7Var).f(null);
+                                    return obj32;
+                                }
+                                ga3Var.a = mr7Var2;
+                                ga3Var.b = mj9Var2;
+                                ga3Var.c = obj2;
+                                ga3Var.n = 3;
+                                if (eb3Var.i(obj2, false, ga3Var) != j03Var) {
+                                    obj = obj2;
+                                    mr7Var = mr7Var2;
+                                    mj9Var2.a = obj;
+                                    Object obj322 = mj9Var2.a;
+                                    ((or7) mr7Var).f(null);
+                                    return obj322;
+                                }
+                                return j03Var;
+                            } catch (Throwable th2) {
+                                th = th2;
+                                mr7Var = mr7Var2;
+                                ((or7) mr7Var).f(null);
+                                throw th;
+                            }
+                        }
+                        eb3Var = ga3Var.e;
+                        mj9 mj9Var3 = ga3Var.d;
+                        jj9Var = (jj9) ga3Var.c;
+                        ?? r4 = (mr7) ga3Var.b;
+                        ow4 ow4Var2 = (ow4) ga3Var.a;
+                        icf.b(obj2);
+                        mj9Var = mj9Var3;
+                        ow4Var = ow4Var2;
+                        or7Var = r4;
+                    }
+                    if (!jj9Var.a) {
+                        throw new IllegalStateException("InitializerApi.updateData should not be called after initialization is complete.");
+                    }
+                    Object obj4 = mj9Var.a;
+                    ga3Var.a = or7Var;
+                    ga3Var.b = mj9Var;
+                    ga3Var.c = eb3Var;
+                    ga3Var.d = null;
+                    ga3Var.e = null;
+                    ga3Var.n = 2;
+                    Object invoke = ow4Var.invoke(obj4, ga3Var);
+                    if (invoke != j03Var) {
+                        mr7Var2 = or7Var;
+                        obj2 = invoke;
+                        mj9Var2 = mj9Var;
+                        if (!ry5.a(obj2, mj9Var2.a)) {
+                        }
+                    }
+                    return j03Var;
                 }
             }
-            long j6 = this.i + j4;
-            long d = aa3Var.d(0);
-            int i2 = 0;
-            while (i2 < aa3Var.l.size() - 1 && j6 >= d) {
-                j6 -= d;
-                i2++;
-                d = aa3Var.d(i2);
+            if (!jj9Var.a) {
             }
-            em8 b2 = aa3Var.b(i2);
-            List list = b2.c;
-            z = true;
-            int size = list.size();
-            j2 = -9223372036854775807L;
-            int i3 = 0;
-            while (true) {
-                if (i3 >= size) {
-                    j3 = j5;
-                    i3 = -1;
-                    break;
-                }
-                j3 = j5;
-                if (((ia) list.get(i3)).b == 2) {
-                    break;
-                }
-                i3++;
-                j5 = j3;
-            }
-            if (i3 != -1 && (b = ((vr9) ((ia) b2.c.get(i3)).c.get(0)).b()) != null && b.n1(d) != j3) {
-                j4 = (b.d(b.n0(j6, d)) + j4) - j6;
-            }
-        } else {
-            z = true;
-            j2 = -9223372036854775807L;
+        } catch (Throwable th3) {
+            th = th3;
+            mr7Var = or7Var;
+            ((or7) mr7Var).f(null);
+            throw th;
         }
-        z2 = false;
-        tacVar.b(tac.p, this.m, aa3Var, this.e, this.f, this.g, true, (aa3Var.d || aa3Var.e == j2 || aa3Var.b != j2) ? z2 : z, this.n, j4, this.j, 0, h() - 1, this.i);
-        return tacVar;
+        ga3Var = new ga3(this, oz2Var);
+        Object obj22 = ga3Var.f;
+        i = ga3Var.n;
+        j03 j03Var2 = j03.a;
+        if (i != 0) {
+        }
     }
 }

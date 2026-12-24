@@ -1,13 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class sv8 {
-    public final long a;
-    public final long b;
+import android.text.style.ClickableSpan;
+import android.text.style.URLSpan;
+import android.view.KeyEvent;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-    public sv8(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class sv8 implements td6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ KeyEvent.Callback b;
+
+    public /* synthetic */ sv8(KeyEvent.Callback callback, byte b) {
+        this.a = b;
+        this.b = callback;
+    }
+
+    @Override // td6
+    public final void a(ClickableSpan clickableSpan) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.b;
+        switch (b) {
+            case 0:
+                yv8 yv8Var = (yv8) callback;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(yv8Var.t2);
+                vv0 vv0Var = new vv0(yv8Var, (byte) 10);
+                e eVar = yv8Var.k2;
+                if (eVar != null) {
+                    vv0Var.setParentFragment(eVar);
+                }
+                new vv8(yv8Var, vv0Var, yv8Var.getContext(), yv8Var.H0, arrayList).show();
+                break;
+            case 1:
+                cxb cxbVar = (cxb) callback;
+                if (!(clickableSpan instanceof URLSpan)) {
+                    clickableSpan.onClick(cxbVar.a);
+                    break;
+                } else {
+                    s11.o(cxbVar.getContext(), ((URLSpan) clickableSpan).getURL(), false, null);
+                    break;
+                }
+            default:
+                ahc ahcVar = (ahc) callback;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(ahcVar.b);
+                    break;
+                }
+                break;
+        }
     }
 }

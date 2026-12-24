@@ -2,44 +2,44 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-final class zzlj extends gyb implements l05 {
+final class zzlj extends lsb implements ow4 {
     int zza;
     final /* synthetic */ zzly zzb;
     final /* synthetic */ String zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlj(zzly zzlyVar, String str, v03 v03Var) {
-        super(2, v03Var);
+    public zzlj(zzly zzlyVar, String str, nz2 nz2Var) {
+        super(2, nz2Var);
         this.zzb = zzlyVar;
         this.zzc = str;
     }
 
-    @Override // jh0
-    public final v03 create(Object obj, v03 v03Var) {
-        return new zzlj(this.zzb, this.zzc, v03Var);
+    @Override // yg0
+    public final nz2 create(Object obj, nz2 nz2Var) {
+        return new zzlj(this.zzb, this.zzc, nz2Var);
     }
 
-    @Override // l05
+    @Override // ow4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlj) create((q13) obj, (v03) obj2)).invokeSuspend(fsc.a);
+        return ((zzlj) create((i03) obj, (nz2) obj2)).invokeSuspend(emc.a);
     }
 
-    @Override // jh0
+    @Override // yg0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        wjf.b(obj);
+        icf.b(obj);
         if (i == 0) {
             zzly zzlyVar = this.zzb;
             this.zza = 1;
             obj = zzlyVar.zzv(this);
-            r13 r13Var = r13.a;
-            if (obj == r13Var) {
-                return r13Var;
+            j03 j03Var = j03.a;
+            if (obj == j03Var) {
+                return j03Var;
             }
         }
         ((WebView) obj).evaluateJavascript("recaptcha.m.Main.execute(\"" + this.zzc + "\")", null);
-        return fsc.a;
+        return emc.a;
     }
 }

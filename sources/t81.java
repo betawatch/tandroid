@@ -1,54 +1,50 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class t81 extends jz0 {
-    public static final /* synthetic */ int l1 = 0;
-    public final /* synthetic */ byte k1;
+public final class t81 extends kn8 {
+    public bi9 a;
+    public final /* synthetic */ g91 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t81(int i, f6c f6cVar, Context context, boolean z) {
-        super(i, f6cVar, context, z);
-        this.k1 = (byte) 2;
+    public t81(g91 g91Var) {
+        this.b = g91Var;
     }
 
-    @Override // jz0
-    public final boolean A() {
-        switch (this.k1) {
-            case 0:
-                return false;
-            default:
-                return super.A();
-        }
-    }
-
-    @Override // jz0
-    public final void k0() {
-        switch (this.k1) {
-            case 2:
-                super.k0();
-                try {
-                    int u0 = j6c.u0(j6c.b5, this.K0);
-                    if (this.I0 != u0) {
-                        E(u0);
-                        break;
-                    }
-                } catch (Exception e) {
-                    pj4.g(e, true);
-                    return;
-                }
+    @Override // kn8, qn8
+    public final rn8 M(fc7 fc7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        nua nuaVar;
+        bi9 listView = this.b.getListView();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= listView.getChildCount()) {
+                nuaVar = null;
                 break;
-            default:
-                super.k0();
+            }
+            View childAt = listView.getChildAt(i2);
+            if (RecyclerView.U(childAt) == i && (childAt instanceof nua)) {
+                nuaVar = (nua) childAt;
                 break;
+            }
+            i2++;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ t81(byte b, Context context, boolean z) {
-        super(context, z);
-        this.k1 = b;
+        if (nuaVar == null) {
+            return null;
+        }
+        int[] iArr = new int[2];
+        nuaVar.getLocationInWindow(iArr);
+        rn8 rn8Var = new rn8();
+        rn8Var.b = iArr[0];
+        rn8Var.c = iArr[1];
+        rn8Var.d = this.a;
+        ImageReceiver imageReceiver = nuaVar.c;
+        rn8Var.a = imageReceiver;
+        rn8Var.e = imageReceiver.o();
+        rn8Var.k = nuaVar.getScaleX();
+        return rn8Var;
     }
 }

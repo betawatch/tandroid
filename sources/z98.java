@@ -1,38 +1,70 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class z98 extends TextView {
-    public final /* synthetic */ aa8 a;
+public final /* synthetic */ class z98 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jb8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z98(aa8 aa8Var, Context context, int i) {
-        super(context);
-        this.a = aa8Var;
+    public /* synthetic */ z98(jb8 jb8Var, byte b) {
+        this.a = b;
+        this.b = jb8Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        aa8 aa8Var = this.a;
-        if (aa8Var.e.getAdapter() instanceof c74) {
-            ((c74) aa8Var.e.getAdapter()).getClass();
+    @Override // java.lang.Runnable
+    public final void run() {
+        ViewGroup viewGroup;
+        byte b = this.a;
+        int i = 0;
+        jb8 jb8Var = this.b;
+        switch (b) {
+            case 0:
+                ViewGroup[] viewGroupArr = jb8Var.a0;
+                if (viewGroupArr == null || (viewGroup = viewGroupArr[0]) == null || viewGroup.getVisibility() != 0) {
+                    return;
+                }
+                jb8Var.Z[0].requestFocus();
+                bm.I3(jb8Var.Z[0]);
+                return;
+            case 1:
+                jb8Var.presentFragment(jb8Var.i1, true);
+                jb8Var.i1 = null;
+                return;
+            case 2:
+                EditTextBoldCursor[] editTextBoldCursorArr = jb8Var.b0;
+                if (editTextBoldCursorArr != null) {
+                    jb8Var.M1(editTextBoldCursorArr[0]);
+                    return;
+                }
+                return;
+            case 3:
+                bm.I3(jb8Var.Z[2]);
+                return;
+            case 4:
+                jb8Var.B1();
+                return;
+            case 5:
+                break;
+            default:
+                jb8Var.finishFragment();
+                return;
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void setSelected(boolean z) {
-        super.setSelected(z);
-        Drawable background = getBackground();
-        aa8 aa8Var = this.a;
-        if (background != null) {
-            j6c.F1(background, aa8Var.b(z ? 0.1f : 0.05f), true);
+        while (i < jb8Var.d0.getChildCount()) {
+            View childAt = jb8Var.d0.getChildAt(i);
+            if (childAt instanceof ib8) {
+                jb8Var.d0.removeView(childAt);
+                i--;
+            }
+            i++;
         }
-        setTextColor(aa8Var.b(z ? 0.8f : 0.6f));
+        jb8Var.B1();
+        jb8Var.r1.clear();
+        jb8Var.q1.clear();
+        jb8Var.E.values.clear();
+        jb8Var.V1();
     }
 }

@@ -1,50 +1,37 @@
 // default package
 
-import android.view.View;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.GroupCallMessage;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Choreographer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class jl5 extends pg3 {
-    public final /* synthetic */ ll5 F;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class jl5 {
+    private static volatile Choreographer choreographer;
 
-    public jl5(ll5 ll5Var) {
-        this.F = ll5Var;
+    static {
+        Object ap9Var;
+        try {
+            ap9Var = new il5(a(Looper.getMainLooper()), false);
+        } catch (Throwable th) {
+            ap9Var = new ap9(th);
+        }
+        if (ap9Var instanceof ap9) {
+            ap9Var = null;
+        }
     }
 
-    @Override // pg3
-    public final float A(View view) {
-        return 0.6f;
-    }
-
-    @Override // r3b
-    public final void w(co9 co9Var) {
-        vk9 vk9Var;
-        kl5 kl5Var;
-        ll5 ll5Var = this.F;
-        il5 il5Var = ll5Var.W0;
-        int b = co9Var.b();
-        List list = il5Var.c;
-        GroupCallMessage groupCallMessage = null;
-        if (list != null && b >= 0 && b < list.size()) {
-            groupCallMessage = (GroupCallMessage) il5Var.c.get(b);
+    public static final Handler a(Looper looper) {
+        if (Build.VERSION.SDK_INT < 28) {
+            try {
+                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
+            } catch (NoSuchMethodException unused) {
+                return new Handler(looper);
+            }
         }
-        if (groupCallMessage == null || (vk9Var = groupCallMessage.visibleReaction) == null) {
-            return;
-        }
-        View view = co9Var.a;
-        if (!(view instanceof dl5) || (kl5Var = ll5Var.b1) == null) {
-            return;
-        }
-        rk5 rk5Var = ((ti5) kl5Var).a;
-        rk9 rk9Var = new rk9(rk5Var.getContext(), null, rk5Var.C1, (dl5) view, null, 0.0f, 0.0f, vk9Var, rk5Var.a, 1, false);
-        rk9.B = rk9Var;
-        ok9 ok9Var = rk9Var.i;
-        ok9Var.setTag(R.id.parent_tag, 1);
-        rk5Var.c.addView(ok9Var);
-        rk9Var.s = true;
-        rk9Var.y = System.currentTimeMillis();
+        Object invoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
+        invoke.getClass();
+        return (Handler) invoke;
     }
 }

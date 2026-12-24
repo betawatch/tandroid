@@ -1,11 +1,46 @@
 // default package
 
-import java.io.Closeable;
+import android.view.View;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface bb6 extends Closeable, df6, z88 {
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @z68(ue6.ON_DESTROY)
-    void close();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bb6 implements vd, rh9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qb6 b;
+
+    public /* synthetic */ bb6(qb6 qb6Var, byte b) {
+        this.a = b;
+        this.b = qb6Var;
+    }
+
+    @Override // rh9
+    public final boolean e(int i, View view) {
+        qb6 qb6Var = this.b;
+        qb6Var.j1.getOnItemClickListener().e(i, view);
+        if (qb6Var.Y1 != 19) {
+            try {
+                view.performHapticFeedback(0);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override // vd
+    public final void u(de deVar, int i) {
+        byte b = this.a;
+        qb6 qb6Var = this.b;
+        switch (b) {
+            case 0:
+                qb6Var.B2.presentFragment(new PremiumPreviewFragment(0, null));
+                qb6Var.dismiss();
+                deVar.dismiss();
+                break;
+            default:
+                deVar.dismiss();
+                qb6Var.V0();
+                break;
+        }
+    }
 }

@@ -1,188 +1,197 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class bja extends k01 implements r18 {
-    public final int R1;
-    public final reb S1;
-    public final HashSet T1;
-    public final zd4 U1;
-    public final FrameLayout V1;
-    public final f71 W1;
-    public y56 X1;
-    public final y95 Y1;
-    public final y95 Z1;
-    public ksc a2;
-    public u16 b2;
-    public boolean c2;
-    public int d2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class bja extends View implements h0c {
+    public static final uxa x;
+    public ImageReceiver a;
+    public ad0 b;
+    public tx9 c;
+    public Paint d;
+    public Paint e;
+    public l1b f;
+    public ValueAnimator h;
+    public float n;
+    public boolean r;
+    public boolean s;
+    public int w;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public bja(e eVar, long j, int i, l81 l81Var) {
-        super(r3, eVar, new j01(r4));
-        Activity parentActivity = eVar.getParentActivity();
-        j01 j01Var = new j01();
-        j01Var.f = 2;
-        j01Var.b = 3;
-        j01Var.g = eVar.getResourceProvider();
-        this.T1 = new HashSet();
-        this.b2 = u16.e;
-        Context context = getContext();
-        y95 y95Var = new y95();
-        this.Y1 = y95Var;
-        y95Var.a(j6c.u0(j6c.X5, this.K0));
-        jn0 jn0Var = new jn0(y95Var, y95Var, y95Var);
-        y95 y95Var2 = new y95();
-        this.Z1 = y95Var2;
-        int i2 = j6c.U6;
-        y95Var2.a(j6c.u0(i2, this.K0));
-        jn0 jn0Var2 = new jn0(y95Var2, y95Var2, y95Var2);
-        this.E1 = false;
-        this.D1 = cm.M(12.0f);
-        n0(j6c.u0(i2, this.K0));
-        O0();
-        this.R1 = i;
-        this.S1 = new reb(this.a, j, true);
-        this.n1.setActionBarMenuOnItemClick(new aja(this, this.n1.w().a(1, R.drawable.ic_ab_other), j));
-        f71 f71Var = new f71(this.K0, getContext(), true);
-        this.W1 = f71Var;
-        f71Var.i(on6.M0(2131750175, null), false, true);
-        f71Var.setEnabled(false);
-        f71Var.setStateListAnimator(null);
-        f71Var.f();
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.V1 = frameLayout;
-        int i3 = this.v0;
-        frameLayout.setPadding(i3, 0, i3, 0);
-        FrameLayout frameLayout2 = new FrameLayout(context);
-        frameLayout2.setPadding(cm.M(8.0f), cm.M(8.0f), cm.M(8.0f), cm.M(8.0f));
-        frameLayout2.addView(f71Var, zdf.c(-1.0f, -1));
-        frameLayout2.setOnClickListener(new g59(this, l81Var, (byte) 10));
-        hn0 c = jn0Var.c(frameLayout2, null, false);
-        c.q(pfe.j(this.K0));
-        c.s(cm.M(28.0f));
-        c.r(cm.M(5.0f));
-        frameLayout2.setBackground(c);
-        nkf.b(frameLayout2, 0.02f, 1.5f);
-        frameLayout.addView(frameLayout2, zdf.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
-        rn0 rn0Var = new rn0(jn0Var2.c(frameLayout, null, false));
-        rn0Var.b(cm.M(40.0f), true);
-        rn0Var.K = v18.w3;
-        frameLayout.setBackground(rn0Var);
-        this.b.addView(frameLayout, zdf.e(-1, -2, 80));
-        getContext();
-        zd4 zd4Var = new zd4(3, false);
-        this.U1 = zd4Var;
-        zd4Var.O = new ws0(this, (byte) 16);
-        this.m1.setPadding(cm.M(9.0f) + this.v0, 0, cm.M(9.0f) + this.v0, 0);
-        this.m1.setClipToPadding(false);
-        this.m1.setSelectorType(9);
-        this.m1.setSelectorDrawableColor(0);
-        this.m1.setLayoutManager(zd4Var);
-        this.m1.setOnItemClickListener(new fj9(this, (byte) 6));
-        this.m1.l(new xu7(this, (byte) 20));
-        pg3 pg3Var = new pg3();
-        pg3Var.m = false;
-        pg3Var.C = false;
-        pg3Var.o(i83.h);
-        pg3Var.n(350L);
-        this.m1.setItemAnimator(pg3Var);
-        this.a2.O(true);
-        v18.f(this.a).b(this, v18.J3);
-        T0();
+    static {
+        uxa uxaVar = new uxa(new d0a((byte) 26), new d0a((byte) 27));
+        uxaVar.c = 100.0f;
+        x = uxaVar;
     }
 
-    @Override // k01
-    public final an9 B0(bn9 bn9Var) {
-        ksc kscVar = new ksc(bn9Var, getContext(), this.a, 0, false, new zx8(this, (byte) 20), this.K0);
-        this.a2 = kscVar;
-        kscVar.r = false;
-        return kscVar;
-    }
-
-    @Override // k01
-    public final CharSequence E0() {
-        return on6.M0(2131750174, null);
-    }
-
-    public final void T0() {
-        this.m1.setPadding(cm.M(9.0f) + this.b2.a + this.v0, 0, cm.M(9.0f) + this.b2.c + this.v0, this.b2.d);
-        u16 u16Var = this.b2;
-        int i = u16Var.a;
-        int i2 = this.v0;
-        int i3 = u16Var.c + i2;
-        int i4 = u16Var.d;
-        this.V1.setPadding(i + i2, 0, i3, i4);
-    }
-
-    @Override // jz0
-    public final cod U(cod codVar) {
-        this.b2 = cm.I0(codVar, false);
-        T0();
-        return cod.b;
-    }
-
-    public final boolean U0() {
-        bn9 bn9Var = this.m1;
-        if (bn9Var != null && bn9Var.K) {
-            for (int i = 0; i < bn9Var.getChildCount(); i++) {
-                if (bn9Var.getChildAt(i) instanceof js4) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // r18
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ksc kscVar;
-        if (i != v18.J3 || (kscVar = this.a2) == null) {
+    public final void a(boolean z, boolean z2, float f) {
+        if (!z) {
+            this.n = f;
+            invalidate();
             return;
         }
-        kscVar.O(true);
-        if (U0()) {
-            this.S1.a();
+        l1b l1bVar = this.f;
+        if (l1bVar != null) {
+            l1bVar.d();
         }
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.s = false;
+        this.r = false;
+        float f2 = this.n;
+        if (!z2) {
+            ValueAnimator duration = ValueAnimator.ofFloat(f2, f).setDuration(200L);
+            this.h = duration;
+            duration.setInterpolator(a73.f);
+            this.h.addUpdateListener(new bca(this, (byte) 4));
+            this.h.addListener(new o29((Object) this, (byte) 19));
+            this.h.start();
+            return;
+        }
+        final float f3 = f2 * 100.0f;
+        l1b l1bVar2 = new l1b(this, x);
+        l1bVar2.b = f3;
+        l1bVar2.c = true;
+        this.f = l1bVar2;
+        final boolean z3 = f < this.n;
+        final float f4 = f * 100.0f;
+        this.s = z3;
+        this.r = !z3;
+        m1b m1bVar = new m1b(f4);
+        m1bVar.i = f4;
+        m1bVar.b(450.0f);
+        m1bVar.a(1.0f);
+        l1bVar2.m = m1bVar;
+        this.f.b(new sv3() { // from class: aja
+            @Override // sv3
+            public final void a(l1b l1bVar3, float f5, float f6) {
+                bja bjaVar = bja.this;
+                boolean z4 = z3;
+                if (z4) {
+                    if (f5 > f3 / 2.0f || !bjaVar.s) {
+                        return;
+                    }
+                } else if (f5 < f4 / 2.0f || !bjaVar.r) {
+                    return;
+                }
+                bjaVar.s = !z4;
+                bjaVar.r = z4;
+            }
+        });
+        this.f.a(new mx0(this, (byte) 10));
+        this.f.h();
     }
 
-    @Override // jz0, android.app.Dialog, android.content.DialogInterface, uh0
-    public final void dismiss() {
-        v18.f(this.a).n(this, v18.J3);
-        super.dismiss();
+    @Override // android.view.View
+    public final void drawableStateChanged() {
+        super.drawableStateChanged();
+        this.c.setState(getDrawableState());
     }
 
-    @Override // jz0
-    public final void k0() {
-        super.k0();
-        try {
-            y95 y95Var = this.Y1;
-            if (y95Var != null) {
-                y95Var.a(j6c.u0(j6c.X5, this.K0));
-            }
-            y95 y95Var2 = this.Z1;
-            if (y95Var2 != null) {
-                y95Var2.a(j6c.u0(j6c.U6, this.K0));
-            }
-            int u0 = j6c.u0(j6c.U6, this.K0);
-            if (this.c2 && u0 == this.d2) {
-                return;
-            }
-            this.c2 = true;
-            this.d2 = u0;
-            n0(u0);
-        } catch (Exception e) {
-            pj4.g(e, true);
+    public float getProgress() {
+        return this.n;
+    }
+
+    @Override // android.view.View
+    public final void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        this.c.jumpToCurrentState();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.H();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.J();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Paint paint = this.d;
+        Paint paint2 = this.e;
+        canvas.save();
+        float f = 1.0f;
+        if (this.r) {
+            f = 1.0f - this.n;
+        } else if (this.s) {
+            f = this.n;
         }
+        canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
+        super.onDraw(canvas);
+        this.a.g(canvas);
+        int i = (int) (this.n * 255.0f);
+        paint.setAlpha(i);
+        canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth(), getHeight()) / 2.0f, paint);
+        canvas.save();
+        paint2.setAlpha(i);
+        float strokeWidth = paint2.getStrokeWidth() + bm.M(10.0f);
+        canvas.drawLine(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth, paint2);
+        canvas.drawLine(strokeWidth, getHeight() - strokeWidth, getWidth() - strokeWidth, strokeWidth, paint2);
+        canvas.restore();
+        this.c.setBounds(0, 0, getWidth(), getHeight());
+        this.c.draw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getLayoutParams().width, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getLayoutParams().height, TLObject.FLAG_30));
+        this.a.g0(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+    }
+
+    public void setAvatar(TLObject tLObject) {
+        ad0 ad0Var = this.b;
+        setContentDescription(wi6.a0("AccDescrSendAsPeer", null, 2131754770, tLObject instanceof TLRPC.User ? moc.k((TLRPC.User) tLObject, true) : tLObject instanceof TLRPC.Chat ? ((TLRPC.Chat) tLObject).title : tLObject instanceof TLRPC.ChatInvite ? ((TLRPC.ChatInvite) tLObject).title : ""));
+        ad0Var.k(tLObject);
+        this.a.S(tLObject, ad0Var, null);
+    }
+
+    public void setProgress(float f) {
+        a(true, f != 0.0f, f);
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        this.d.setColor(p0c.v0(null, p0c.Of, false));
+        this.e.setColor(p0c.v0(null, p0c.Nf, false));
+        if (this.c != null) {
+            int p1 = p0c.p1(0.2f, p0c.v0(null, p0c.X5, false));
+            if (p1 != this.w) {
+                this.w = p1;
+                p0c.F1(this.c, p1, true);
+            }
+            invalidate();
+            return;
+        }
+        this.w = p0c.p1(0.2f, p0c.v0(null, p0c.X5, false));
+        int M = bm.M(18.0f);
+        int i = this.w;
+        tx9 h0 = p0c.h0(M, M, M, M, 0, i, i);
+        this.c = h0;
+        h0.setCallback(this);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return super.verifyDrawable(drawable) || this.c == drawable;
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

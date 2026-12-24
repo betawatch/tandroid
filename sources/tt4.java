@@ -1,48 +1,30 @@
 // default package
 
-import android.view.animation.Animation;
-import android.view.animation.Transformation;
+import android.text.TextUtils;
+import org.telegram.messenger.voip.GroupCallMessage;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class tt4 extends Animation {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ au4 e;
+public final class tt4 implements nh3 {
+    public final b6 a;
+    public final vg5 b;
 
-    public /* synthetic */ tt4(au4 au4Var, float f, float f2, int i, byte b) {
-        this.a = b;
-        this.e = au4Var;
-        this.b = f;
-        this.c = f2;
-        this.d = i;
+    public tt4(b6 b6Var, GroupCallMessage groupCallMessage) {
+        vg5 vg5Var = new vg5(b6Var.getContext());
+        this.b = vg5Var;
+        vg5Var.setBackgroundColor(fp2.p(-16777216, 34));
+        j1b j1bVar = vg5Var.w;
+        j1bVar.setMaxLines(1);
+        j1bVar.setSingleLine(true);
+        j1bVar.setEllipsize(TextUtils.TruncateAt.END);
+        vg5Var.set(groupCallMessage);
+        vg5Var.setAlpha(0.0f);
+        this.a = b6Var;
+        b6Var.addView(vg5Var);
     }
 
-    @Override // android.view.animation.Animation
-    public final void applyTransformation(float f, Transformation transformation) {
-        byte b = this.a;
-        int i = this.d;
-        au4 au4Var = this.e;
-        float f2 = this.c;
-        float f3 = this.b;
-        switch (b) {
-            case 0:
-                float z = nk4.z(f2, f3, f, f3);
-                au4Var.getClass();
-                au4Var.i.setX(z + (au4Var.f.getWidth() - i));
-                float f4 = 1.0f - f;
-                au4Var.l.setAlpha(f4);
-                au4Var.j.setAlpha(f4);
-                break;
-            default:
-                float z2 = nk4.z(f2, f3, f, f3);
-                au4Var.getClass();
-                au4Var.i.setX(z2 + (au4Var.f.getWidth() - i));
-                au4Var.l.setAlpha(f);
-                au4Var.j.setAlpha(f);
-                break;
-        }
+    @Override // nh3
+    public final void a() {
+        this.a.removeView(this.b);
     }
 }

@@ -1,192 +1,30 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.SystemClock;
-import android.os.Trace;
-import java.io.IOException;
+import android.content.Context;
+import android.view.View;
+import android.widget.ViewSwitcher;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class mm6 extends Handler implements Runnable {
-    public final int a;
-    public final nm6 b;
-    public final long c;
-    public km6 d;
-    public IOException e;
-    public int f;
-    public Thread h;
-    public boolean n;
-    public volatile boolean r;
-    public final /* synthetic */ p97 s;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class mm6 extends ViewSwitcher {
+    public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mm6(p97 p97Var, Looper looper, nm6 nm6Var, km6 km6Var, int i, long j) {
-        super(looper);
-        this.s = p97Var;
-        this.b = nm6Var;
-        this.d = km6Var;
-        this.a = i;
-        this.c = j;
+    public /* synthetic */ mm6(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    public final void a(boolean z) {
-        this.r = z;
-        this.e = null;
-        if (hasMessages(1)) {
-            this.n = true;
-            removeMessages(1);
-            if (!z) {
-                sendEmptyMessage(2);
-            }
-        } else {
-            synchronized (this) {
-                this.n = true;
-                this.b.g();
-                Thread thread = this.h;
-                if (thread != null) {
-                    thread.interrupt();
-                }
-            }
-        }
-        if (z) {
-            this.s.c = null;
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            km6 km6Var = this.d;
-            km6Var.getClass();
-            km6Var.o(this.b, elapsedRealtime, elapsedRealtime - this.c, true);
-            this.d = null;
-        }
-    }
-
-    public final void b() {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        km6 km6Var = this.d;
-        km6Var.getClass();
-        km6Var.G(this.b, elapsedRealtime, j, this.f);
-        this.e = null;
-        p97 p97Var = this.s;
-        pp9 pp9Var = (pp9) p97Var.b;
-        mm6 mm6Var = (mm6) p97Var.c;
-        mm6Var.getClass();
-        pp9Var.execute(mm6Var);
-    }
-
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        if (this.r) {
-            return;
-        }
-        int i = message.what;
-        if (i == 1) {
-            b();
-            return;
-        }
-        if (i == 4) {
-            throw ((Error) message.obj);
-        }
-        this.s.c = null;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - this.c;
-        km6 km6Var = this.d;
-        km6Var.getClass();
-        if (this.n) {
-            km6Var.o(this.b, elapsedRealtime, j, false);
-            return;
-        }
-        int i2 = message.what;
-        if (i2 == 2) {
-            try {
-                km6Var.x(this.b, elapsedRealtime, j);
-                return;
-            } catch (RuntimeException e) {
-                v0e.e("LoadTask", "Unexpected exception handling load completed", e);
-                this.s.d = new pm6(e);
-                return;
-            }
-        }
-        if (i2 == 3) {
-            IOException iOException = (IOException) message.obj;
-            this.e = iOException;
-            int i3 = this.f + 1;
-            this.f = i3;
-            lm6 V = km6Var.V(this.b, elapsedRealtime, j, iOException, i3);
-            byte b = V.a;
-            if (b == 3) {
-                this.s.d = this.e;
-                return;
-            }
-            if (b != 2) {
-                if (b == 1) {
-                    this.f = 1;
-                }
-                long j2 = V.b;
-                if (j2 == -9223372036854775807L) {
-                    j2 = Math.min((this.f - 1) * 1000, 5000);
-                }
-                p97 p97Var = this.s;
-                nif.q(((mm6) p97Var.c) == null);
-                p97Var.c = this;
-                if (j2 > 0) {
-                    sendEmptyMessageDelayed(1, j2);
-                } else {
-                    b();
-                }
-            }
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean z;
-        try {
-            synchronized (this) {
-                z = this.n;
-                this.h = Thread.currentThread();
-            }
-            if (!z) {
-                Trace.beginSection("load:".concat(this.b.getClass().getSimpleName()));
-                try {
-                    this.b.a();
-                    Trace.endSection();
-                } catch (Throwable th) {
-                    Trace.endSection();
-                    throw th;
-                }
-            }
-            synchronized (this) {
-                this.h = null;
-                Thread.interrupted();
-            }
-            if (this.r) {
-                return;
-            }
-            sendEmptyMessage(2);
-        } catch (IOException e) {
-            if (this.r) {
-                return;
-            }
-            obtainMessage(3, e).sendToTarget();
-        } catch (Error e2) {
-            if (!this.r) {
-                v0e.e("LoadTask", "Unexpected error loading stream", e2);
-                obtainMessage(4, e2).sendToTarget();
-            }
-            throw e2;
-        } catch (Exception e3) {
-            if (this.r) {
-                return;
-            }
-            v0e.e("LoadTask", "Unexpected exception loading stream", e3);
-            obtainMessage(3, new pm6(e3)).sendToTarget();
-        } catch (OutOfMemoryError e4) {
-            if (this.r) {
-                return;
-            }
-            v0e.e("LoadTask", "OutOfMemory error loading stream", e4);
-            obtainMessage(3, new pm6(e4)).sendToTarget();
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), TLObject.FLAG_31));
+                break;
+            default:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), TLObject.FLAG_31));
+                break;
         }
     }
 }

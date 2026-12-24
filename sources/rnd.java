@@ -1,27 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class rnd extends qnd {
-    public rnd() {
+public abstract class rnd {
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ rh0 c;
+    public final int d;
+    public final Bundle e;
+    public final /* synthetic */ rh0 f;
+
+    public rnd(rh0 rh0Var, int i, Bundle bundle) {
+        this.f = rh0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = rh0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override // qnd, snd
-    public void c(int i, u16 u16Var) {
-        this.c.setInsets(bod.a(i), u16Var.d());
+    public abstract boolean a();
+
+    public abstract void b(kv2 kv2Var);
+
+    public final void c() {
+        d();
+        rh0 rh0Var = this.c;
+        synchronized (rh0Var.q) {
+            rh0Var.q.remove(this);
+        }
     }
 
-    @Override // qnd, snd
-    public void d(int i, u16 u16Var) {
-        this.c.setInsetsIgnoringVisibility(bod.a(i), u16Var.d());
-    }
-
-    @Override // qnd, snd
-    public void j(int i, boolean z) {
-        this.c.setVisible(bod.a(i), z);
-    }
-
-    public rnd(cod codVar) {
-        super(codVar);
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
+        }
     }
 }

@@ -1,13 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class im0 {
-    public final byte[] a;
-    public final byte[] b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public interface im0 {
+    int H0();
 
-    public im0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
-    }
+    int P0();
+
+    int P1();
+
+    float S0();
+
+    float T0();
+
+    int j();
+
+    int r0();
+
+    float x1();
+
+    int y1();
 }

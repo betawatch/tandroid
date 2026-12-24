@@ -1,31 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class voa implements v31 {
-    public final /* synthetic */ w41 a;
-    public final /* synthetic */ xoa b;
+public final class voa extends yp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ tpa d;
 
-    public voa(xoa xoaVar, w41 w41Var) {
-        this.b = xoaVar;
-        this.a = w41Var;
+    public /* synthetic */ voa(tpa tpaVar, byte b) {
+        this.c = b;
+        this.d = tpaVar;
     }
 
-    @Override // v31
-    public final void a() {
-        this.b.H.add(this.a);
-    }
-
-    @Override // v31
-    public final void b() {
-        this.b.H.remove(this.a);
-    }
-
-    @Override // v31
-    public final void c() {
-    }
-
-    @Override // v31
-    public final void d(w41 w41Var) {
+    @Override // yp
+    public final int i(int i) {
+        byte b = this.c;
+        tpa tpaVar = this.d;
+        switch (b) {
+            case 0:
+                if (i == 0) {
+                    return tpaVar.y1.J;
+                }
+                return 1;
+            case 1:
+                qpa qpaVar = tpaVar.D1;
+                return (i == qpaVar.x || i == qpaVar.y || i == qpaVar.E || i == qpaVar.G || qpaVar.d(i) == 0) ? 4 : 1;
+            default:
+                if (i == 0) {
+                    return tpaVar.z1.J;
+                }
+                return 1;
+        }
     }
 }

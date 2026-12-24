@@ -6,9 +6,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ListTemplate implements r2c {
+public final class ListTemplate implements ywb {
     static final int MAX_ALLOWED_ITEMS = 100;
     static final int MAX_MESSAGES_PER_CONVERSATION = 10;
     private final ActionStrip mActionStrip;
@@ -19,64 +19,64 @@ public final class ListTemplate implements r2c {
     private final ItemList mSingleList;
     private final CarText mTitle;
 
-    public ListTemplate(qj6 qj6Var) {
-        this.mIsLoading = qj6Var.a;
-        this.mTitle = qj6Var.d;
-        this.mHeaderAction = qj6Var.e;
-        this.mSingleList = qj6Var.b;
-        this.mSectionedLists = yje.a(qj6Var.c);
-        this.mActionStrip = qj6Var.f;
-        this.mActions = yje.a(qj6Var.g);
+    public ListTemplate(ye6 ye6Var) {
+        this.mIsLoading = ye6Var.a;
+        this.mTitle = ye6Var.d;
+        this.mHeaderAction = ye6Var.e;
+        this.mSingleList = ye6Var.b;
+        this.mSectionedLists = zae.a(ye6Var.c);
+        this.mActionStrip = ye6Var.f;
+        this.mActions = zae.a(ye6Var.g);
     }
 
     public static List<SectionedItemList> getTruncatedCopy(List<SectionedItemList> list) {
-        rj6 rj6Var = new rj6();
-        rj6Var.a = 100;
+        ze6 ze6Var = new ze6();
+        ze6Var.a = 100;
         ArrayList arrayList = new ArrayList();
         for (SectionedItemList sectionedItemList : list) {
-            arrayList.add(SectionedItemList.create(truncate(sectionedItemList.getItemList(), rj6Var), sectionedItemList.getHeader().toCharSequence()));
-            if (rj6Var.a <= 0) {
+            arrayList.add(SectionedItemList.create(truncate(sectionedItemList.getItemList(), ze6Var), sectionedItemList.getHeader().toCharSequence()));
+            if (ze6Var.a <= 0) {
                 break;
             }
         }
         return arrayList;
     }
 
-    public static ItemList truncate(ItemList itemList, rj6 rj6Var) {
-        j56 j56Var = new j56(itemList);
-        ArrayList arrayList = j56Var.a;
+    public static ItemList truncate(ItemList itemList, ze6 ze6Var) {
+        r06 r06Var = new r06(itemList);
+        ArrayList arrayList = r06Var.a;
         arrayList.clear();
-        for (i56 i56Var : itemList.getItems()) {
-            if (!(i56Var instanceof ConversationItem)) {
-                if (rj6Var.a < 1) {
+        for (q06 q06Var : itemList.getItems()) {
+            if (!(q06Var instanceof ConversationItem)) {
+                if (ze6Var.a < 1) {
                     break;
                 }
-                Objects.requireNonNull(i56Var);
-                arrayList.add(i56Var);
-                rj6Var.a--;
+                Objects.requireNonNull(q06Var);
+                arrayList.add(q06Var);
+                ze6Var.a--;
             } else {
-                ConversationItem conversationItem = (ConversationItem) i56Var;
-                if (rj6Var.a < 2) {
+                ConversationItem conversationItem = (ConversationItem) q06Var;
+                if (ze6Var.a < 2) {
                     break;
                 }
-                z03 z03Var = new z03(conversationItem);
-                int i = rj6Var.a - 1;
-                rj6Var.a = i;
+                rz2 rz2Var = new rz2(conversationItem);
+                int i = ze6Var.a - 1;
+                ze6Var.a = i;
                 int min = Math.min(i, 10);
                 int size = conversationItem.getMessages().size();
                 int min2 = Math.min(size, min);
-                z03Var.f = conversationItem.getMessages().subList(size - min2, size);
-                arrayList.add(new ConversationItem(z03Var));
-                rj6Var.a -= min2;
+                rz2Var.f = conversationItem.getMessages().subList(size - min2, size);
+                arrayList.add(new ConversationItem(rz2Var));
+                ze6Var.a -= min2;
             }
         }
-        if (j56Var.c != null) {
+        if (r06Var.c != null) {
             int size2 = arrayList.size();
             if (size2 == 0) {
-                wzb.b("A selectable list cannot be empty");
+                cub.b("A selectable list cannot be empty");
                 return null;
             }
-            int i2 = j56Var.b;
+            int i2 = r06Var.b;
             if (i2 >= size2) {
                 throw new IllegalStateException("The selected item index (" + i2 + ") is larger than the size of the list (" + size2 + ")");
             }
@@ -85,18 +85,18 @@ public final class ListTemplate implements r2c {
             while (i3 < size3) {
                 Object obj = arrayList.get(i3);
                 i3++;
-                i56 i56Var2 = (i56) obj;
-                if (ItemList.getOnClickDelegate(i56Var2) != null) {
-                    wzb.b("Items that belong to selectable lists can't have an onClickListener. Use the OnSelectedListener of the list instead");
+                q06 q06Var2 = (q06) obj;
+                if (ItemList.getOnClickDelegate(q06Var2) != null) {
+                    cub.b("Items that belong to selectable lists can't have an onClickListener. Use the OnSelectedListener of the list instead");
                     return null;
                 }
-                if (ItemList.getToggle(i56Var2) != null) {
-                    wzb.b("Items that belong to selectable lists can't have a toggle");
+                if (ItemList.getToggle(q06Var2) != null) {
+                    cub.b("Items that belong to selectable lists can't have a toggle");
                     return null;
                 }
             }
         }
-        return new ItemList(j56Var);
+        return new ItemList(r06Var);
     }
 
     public boolean equals(Object obj) {
@@ -143,8 +143,8 @@ public final class ListTemplate implements r2c {
         return this.mIsLoading;
     }
 
-    public qj6 toBuilder() {
-        return new qj6(this);
+    public ye6 toBuilder() {
+        return new ye6(this);
     }
 
     public String toString() {

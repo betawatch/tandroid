@@ -1,38 +1,13 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class nd3 {
-    public static final LinkedHashMap a = new LinkedHashMap();
+public final class nd3 {
+    public final int a;
+    public final long b;
 
-    static {
-        SystemClock.elapsedRealtime();
-    }
-
-    public static synchronized void a(boolean z, boolean z2) {
-        synchronized (nd3.class) {
-            b();
-        }
-    }
-
-    public static synchronized void b() {
-        synchronized (nd3.class) {
-        }
-    }
-
-    public static synchronized void c() {
-        synchronized (nd3.class) {
-            b();
-        }
-    }
-
-    public static synchronized void d() {
-        synchronized (nd3.class) {
-            a.clear();
-            SystemClock.elapsedRealtime();
-        }
+    public nd3(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 }

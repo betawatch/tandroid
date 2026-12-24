@@ -3,44 +3,44 @@
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class e4 extends wu4 implements Runnable {
-    public uj6 n;
+public final class e4 extends cr4 implements Runnable {
+    public cf6 n;
     public Object r;
 
-    public static e4 o(uj6 uj6Var, h05 h05Var) {
+    public static e4 o(cf6 cf6Var, kw4 kw4Var) {
         e4 e4Var = new e4();
-        uj6Var.getClass();
-        e4Var.n = uj6Var;
-        e4Var.r = h05Var;
-        uj6Var.b(e4Var, bu3.a);
+        cf6Var.getClass();
+        e4Var.n = cf6Var;
+        e4Var.r = kw4Var;
+        cf6Var.b(e4Var, pr3.a);
         return e4Var;
     }
 
-    @Override // t2
+    @Override // u2
     public final void d() {
-        uj6 uj6Var = this.n;
+        cf6 cf6Var = this.n;
         boolean z = false;
-        if ((uj6Var != null) & (this.a instanceof h2)) {
+        if ((cf6Var != null) & (this.a instanceof i2)) {
             Object obj = this.a;
-            if ((obj instanceof h2) && ((h2) obj).a) {
+            if ((obj instanceof i2) && ((i2) obj).a) {
                 z = true;
             }
-            uj6Var.cancel(z);
+            cf6Var.cancel(z);
         }
         this.n = null;
         this.r = null;
     }
 
-    @Override // t2
+    @Override // u2
     public final String j() {
         String str;
-        uj6 uj6Var = this.n;
+        cf6 cf6Var = this.n;
         Object obj = this.r;
         String j = super.j();
-        if (uj6Var != null) {
-            str = "inputFuture=[" + uj6Var + "], ";
+        if (cf6Var != null) {
+            str = "inputFuture=[" + cf6Var + "], ";
         } else {
             str = "";
         }
@@ -55,19 +55,19 @@ public final class e4 extends wu4 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        uj6 uj6Var = this.n;
+        cf6 cf6Var = this.n;
         Object obj = this.r;
-        if (((this.a instanceof h2) | (uj6Var == null)) || (obj == null)) {
+        if (((this.a instanceof i2) | (cf6Var == null)) || (obj == null)) {
             return;
         }
         this.n = null;
-        if (uj6Var.isCancelled()) {
-            n(uj6Var);
+        if (cf6Var.isCancelled()) {
+            n(cf6Var);
             return;
         }
         try {
             try {
-                Object apply = ((h05) obj).apply(l9f.a(uj6Var));
+                Object apply = ((kw4) obj).apply(v1f.a(cf6Var));
                 this.r = null;
                 l(apply);
             } catch (Throwable th) {

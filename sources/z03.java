@@ -1,31 +1,69 @@
 // default package
 
-import androidx.car.app.messaging.model.ConversationItem;
-import androidx.car.app.model.CarIcon;
-import androidx.car.app.model.CarText;
+import android.view.View;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class z03 {
-    public final String a;
-    public final CarText b;
-    public final km8 c;
-    public final CarIcon d;
-    public final boolean e;
-    public List f;
-    public final y03 g;
-    public final ArrayList h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z03 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f13 b;
 
-    public z03(ConversationItem conversationItem) {
-        this.a = conversationItem.getId();
-        this.b = conversationItem.getTitle();
-        this.c = conversationItem.getSelf();
-        this.d = conversationItem.getIcon();
-        this.e = conversationItem.isGroupConversation();
-        this.g = conversationItem.getConversationCallbackDelegate();
-        this.f = conversationItem.getMessages();
-        this.h = new ArrayList(conversationItem.getActions());
+    public /* synthetic */ z03(f13 f13Var, byte b) {
+        this.a = b;
+        this.b = f13Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        f13 f13Var = this.b;
+        switch (b) {
+            case 0:
+                d65 d65Var = f13Var.b2;
+                if (d65Var != null) {
+                    ArrayList arrayList = new ArrayList(f13Var.a2.keySet());
+                    q82 q82Var = (q82) d65Var.a;
+                    ArrayList arrayList2 = q82Var.b1;
+                    arrayList2.clear();
+                    arrayList2.addAll(arrayList);
+                    int i = q82Var.X0;
+                    if (i >= 0) {
+                        q82Var.K.g(i);
+                    }
+                }
+                f13Var.dismiss();
+                break;
+            case 1:
+                d65 d65Var2 = f13Var.b2;
+                if (d65Var2 != null) {
+                    ArrayList arrayList3 = new ArrayList(f13Var.a2.keySet());
+                    q82 q82Var2 = (q82) d65Var2.a;
+                    ArrayList arrayList4 = q82Var2.b1;
+                    arrayList4.clear();
+                    arrayList4.addAll(arrayList3);
+                    int i2 = q82Var2.X0;
+                    if (i2 >= 0) {
+                        q82Var2.K.g(i2);
+                    }
+                }
+                f13Var.dismiss();
+                break;
+            case 2:
+                HashMap hashMap = f13Var.a2;
+                hashMap.clear();
+                f13Var.Y1.b();
+                f13Var.U1.O(true);
+                f13Var.V1.c(hashMap.size(), true);
+                break;
+            case 3:
+                f13Var.X0(view);
+                break;
+            default:
+                int i3 = f13.i2;
+                f13Var.X0(view);
+                break;
+        }
     }
 }

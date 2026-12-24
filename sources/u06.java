@@ -1,36 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class u06 extends uz5 {
-    public final /* synthetic */ d06 c;
+import android.view.KeyEvent;
 
-    public u06(d06 d06Var) {
-        this.c = d06Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u06 implements m8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g16 b;
+
+    public /* synthetic */ u06(g16 g16Var, byte b) {
+        this.a = b;
+        this.b = g16Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        d06 d06Var = this.c;
-        switch (d06Var.d) {
+    @Override // m8
+    public final void m(KeyEvent keyEvent) {
+        z06 z06Var;
+        z06 z06Var2;
+        byte b = this.a;
+        g16 g16Var = this.b;
+        switch (b) {
             case 0:
-                g58 g58Var = ((np9) d06Var.e).e;
-                nif.j(i, g58Var.c);
-                return new f58(g58Var, i);
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (z06Var = g16Var.m) != null && z06Var.isShowing()) {
+                    g16Var.v();
+                    break;
+                }
+                break;
             default:
-                g58 g58Var2 = ((np9) d06Var.e).e;
-                nif.j(i, g58Var2.c);
-                return g58Var2.a[i];
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (z06Var2 = g16Var.m) != null && z06Var2.isShowing()) {
+                    g16Var.v();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // pz5
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.size();
     }
 }

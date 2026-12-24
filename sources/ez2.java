@@ -1,35 +1,28 @@
 // default package
 
-import android.database.ContentObserver;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ez2 extends ContentObserver {
-    public final vc a;
-    public final /* synthetic */ gz2 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ez2 extends LinearLayout {
+    public final mf0 a;
+    public final xxa b;
+    public final k0c c;
+    public TLRPC.StickerSetCovered d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ez2(gz2 gz2Var) {
-        super(null);
-        this.b = gz2Var;
-        this.a = new vc((byte) 26);
-    }
-
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        return false;
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        super.onChange(z);
-        synchronized (this.b.f) {
-            if (this.b.d) {
-                return;
-            }
-            Utilities.e.a(this.a);
-            Utilities.e.c(this.a, 500L);
-        }
+    public ez2(Context context, k0c k0cVar) {
+        super(context);
+        this.c = k0cVar;
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        xxa xxaVar = new xxa(context);
+        this.b = xxaVar;
+        xxaVar.setTextSize(16);
+        xxaVar.setTextColor(-1);
+        setOrientation(0);
+        addView(mf0Var, n6f.t(24, 24, 17, 17, 0, 17, 0));
+        addView(xxaVar, n6f.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

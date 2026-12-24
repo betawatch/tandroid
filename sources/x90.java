@@ -1,40 +1,77 @@
 // default package
 
-import java.io.File;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class x90 {
-    public final w90 a;
+public final class x90 extends x13 {
+    public final String a;
     public final String b;
-    public final File c;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public x90(w90 w90Var, String str, File file) {
-        this.a = w90Var;
-        if (str == null) {
-            ild.c("Null sessionId");
-            throw null;
-        }
-        this.b = str;
-        this.c = file;
+    public x90(String str, String str2, String str3, String str4, String str5, String str6) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = str4;
+        this.e = str5;
+        this.f = str6;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof x90)) {
-            return false;
+        if (obj instanceof x13) {
+            x90 x90Var = (x90) ((x13) obj);
+            if (this.a.equals(x90Var.a) && this.b.equals(x90Var.b)) {
+                String str = x90Var.c;
+                String str2 = this.c;
+                if (str2 != null ? str2.equals(str) : str == null) {
+                    String str3 = x90Var.d;
+                    String str4 = this.d;
+                    if (str4 != null ? str4.equals(str3) : str3 == null) {
+                        String str5 = x90Var.e;
+                        String str6 = this.e;
+                        if (str6 != null ? str6.equals(str5) : str5 == null) {
+                            String str7 = x90Var.f;
+                            String str8 = this.f;
+                            if (str8 != null ? str8.equals(str7) : str7 == null) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
         }
-        x90 x90Var = (x90) obj;
-        return this.a.equals(x90Var.a) && this.b.equals(x90Var.b) && this.c.equals(x90Var.c);
+        return false;
     }
 
     public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode();
+        int hashCode = (((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003;
+        String str = this.c;
+        int hashCode2 = (hashCode ^ (str == null ? 0 : str.hashCode())) * (-721379959);
+        String str2 = this.d;
+        int hashCode3 = (hashCode2 ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
+        String str3 = this.e;
+        int hashCode4 = (hashCode3 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
+        String str4 = this.f;
+        return hashCode4 ^ (str4 != null ? str4.hashCode() : 0);
     }
 
     public final String toString() {
-        return "CrashlyticsReportWithSessionId{report=" + this.a + ", sessionId=" + this.b + ", reportFile=" + this.c + "}";
+        StringBuilder sb = new StringBuilder("Application{identifier=");
+        sb.append(this.a);
+        sb.append(", version=");
+        sb.append(this.b);
+        sb.append(", displayVersion=");
+        sb.append(this.c);
+        sb.append(", organization=null, installationUuid=");
+        sb.append(this.d);
+        sb.append(", developmentPlatform=");
+        sb.append(this.e);
+        sb.append(", developmentPlatformVersion=");
+        return o40.l(sb, this.f, "}");
     }
 }

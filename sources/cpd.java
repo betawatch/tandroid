@@ -1,109 +1,106 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class cpd implements xfa {
-    public final long a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long[] g;
+public final class cpd extends twd {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ sk9 s;
 
-    public cpd(long j, int i, long j2, long j3, long[] jArr) {
-        this.a = j;
-        this.b = i;
-        this.c = j2;
-        this.d = dgf.a(j3 - i, j2);
-        this.e = j3;
-        this.g = jArr;
-        this.f = j3 != -1 ? j + j3 : -1L;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cpd(sk9 sk9Var) {
+        super(sk9Var, true);
+        this.r = (byte) 4;
+        this.s = sk9Var;
     }
 
-    @Override // xfa
-    public final long a() {
-        return this.f;
-    }
-
-    @Override // xfa
-    public final long b() {
-        return this.a + this.b;
-    }
-
-    @Override // sfa
-    public final boolean c() {
-        return this.g != null;
-    }
-
-    @Override // xfa
-    public final long d(long j) {
-        long j2 = j - this.a;
-        if (!c() || j2 <= this.b) {
-            return 0L;
+    @Override // twd
+    public final void n() {
+        byte b = this.r;
+        sk9 sk9Var = this.s;
+        switch (b) {
+            case 0:
+                esd esdVar = sk9Var.c;
+                lsd o = o();
+                esdVar.getClass();
+                JSONObject jSONObject = new JSONObject();
+                long l = esdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "GET_STATUS");
+                    t77 t77Var = esdVar.f;
+                    if (t77Var != null) {
+                        jSONObject.put("mediaSessionId", t77Var.b);
+                    }
+                } catch (JSONException unused) {
+                }
+                esdVar.n(l, jSONObject.toString());
+                esdVar.p.a(l, o);
+                break;
+            case 1:
+                sk9Var.c.a(o(), -1, null);
+                break;
+            case 2:
+                sk9Var.c.a(o(), 1, null);
+                break;
+            case 3:
+                sk9Var.c.a(o(), 0, 2);
+                break;
+            case 4:
+                esd esdVar2 = sk9Var.c;
+                lsd o2 = o();
+                esdVar2.getClass();
+                JSONObject jSONObject2 = new JSONObject();
+                long l2 = esdVar2.l();
+                try {
+                    jSONObject2.put("requestId", l2);
+                    jSONObject2.put(TeXSymbolParser.TYPE_ATTR, "QUEUE_GET_ITEM_IDS");
+                    jSONObject2.put("mediaSessionId", esdVar2.p());
+                } catch (JSONException unused2) {
+                }
+                esdVar2.n(l2, jSONObject2.toString());
+                esdVar2.r.a(l2, o2);
+                break;
+            case 5:
+                esd esdVar3 = sk9Var.c;
+                lsd o3 = o();
+                esdVar3.getClass();
+                JSONObject jSONObject3 = new JSONObject();
+                long l3 = esdVar3.l();
+                try {
+                    jSONObject3.put("requestId", l3);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "PAUSE");
+                    jSONObject3.put("mediaSessionId", esdVar3.p());
+                } catch (JSONException unused3) {
+                }
+                esdVar3.n(l3, jSONObject3.toString());
+                esdVar3.k.a(l3, o3);
+                break;
+            default:
+                esd esdVar4 = sk9Var.c;
+                lsd o4 = o();
+                esdVar4.getClass();
+                JSONObject jSONObject4 = new JSONObject();
+                long l4 = esdVar4.l();
+                try {
+                    jSONObject4.put("requestId", l4);
+                    jSONObject4.put(TeXSymbolParser.TYPE_ATTR, "PLAY");
+                    jSONObject4.put("mediaSessionId", esdVar4.p());
+                } catch (JSONException unused4) {
+                }
+                esdVar4.n(l4, jSONObject4.toString());
+                esdVar4.l.a(l4, o4);
+                break;
         }
-        long[] jArr = this.g;
-        jArr.getClass();
-        double d = (j2 * 256.0d) / this.e;
-        int f = ovc.f(jArr, (long) d, true);
-        long j3 = this.c;
-        long j4 = (f * j3) / 100;
-        long j5 = jArr[f];
-        int i = f + 1;
-        long j6 = (j3 * i) / 100;
-        return Math.round((j5 == (f == 99 ? 256L : jArr[i]) ? 0.0d : (d - j5) / (r0 - j5)) * (j6 - j4)) + j4;
     }
 
-    @Override // sfa
-    public final boolean e() {
-        return false;
-    }
-
-    @Override // sfa
-    public final rfa f(long j) {
-        double d;
-        double d2;
-        boolean c = c();
-        int i = this.b;
-        long j2 = this.a;
-        if (!c) {
-            ufa ufaVar = new ufa(0L, j2 + i);
-            return new rfa(ufaVar, ufaVar);
-        }
-        long k = ovc.k(j, 0L, this.c);
-        double d3 = (k * 100.0d) / this.c;
-        double d4 = 0.0d;
-        if (d3 <= 0.0d) {
-            d = 256.0d;
-        } else if (d3 >= 100.0d) {
-            d = 256.0d;
-            d4 = 256.0d;
-        } else {
-            int i2 = (int) d3;
-            long[] jArr = this.g;
-            jArr.getClass();
-            double d5 = jArr[i2];
-            if (i2 == 99) {
-                d = 256.0d;
-                d2 = 256.0d;
-            } else {
-                d = 256.0d;
-                d2 = jArr[i2 + 1];
-            }
-            d4 = ((d2 - d5) * (d3 - i2)) + d5;
-        }
-        long j3 = this.e;
-        ufa ufaVar2 = new ufa(k, j2 + ovc.k(Math.round((d4 / d) * j3), i, j3 - 1));
-        return new rfa(ufaVar2, ufaVar2);
-    }
-
-    @Override // xfa
-    public final int g() {
-        return this.d;
-    }
-
-    @Override // sfa
-    public final long h() {
-        return this.c;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cpd(sk9 sk9Var, byte b) {
+        super(sk9Var, false);
+        this.r = b;
+        this.s = sk9Var;
     }
 }

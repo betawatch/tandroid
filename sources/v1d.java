@@ -1,24 +1,35 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class v1d {
-    public static cod a(View view) {
-        WindowInsets rootWindowInsets = view.getRootWindowInsets();
-        if (rootWindowInsets == null) {
-            return null;
-        }
-        cod h = cod.h(null, rootWindowInsets);
-        znd zndVar = h.a;
-        zndVar.r(h);
-        zndVar.d(view.getRootView());
-        return h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class v1d extends AnimatorListenerAdapter {
+    public final /* synthetic */ yd2 a;
+    public final /* synthetic */ gb7 b;
+    public final /* synthetic */ w1d c;
+
+    public v1d(w1d w1dVar, yd2 yd2Var, gb7 gb7Var) {
+        this.c = w1dVar;
+        this.a = yd2Var;
+        this.b = gb7Var;
     }
 
-    public static void b(View view, int i, int i2) {
-        view.setScrollIndicators(i, i2);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.a.setEnterTransitionInProgress(false);
+        gb7 gb7Var = this.b;
+        ArrayList arrayList = gb7Var.a;
+        w1d w1dVar = this.c;
+        arrayList.remove(w1dVar);
+        gb7Var.a();
+        gb7Var.c.invalidate();
+        ChatActivityEnterView.RecordCircle recordCircle = w1dVar.g;
+        if (recordCircle != null) {
+            recordCircle.O = false;
+        }
     }
 }

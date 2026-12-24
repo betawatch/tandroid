@@ -1,59 +1,110 @@
 package org.telegram.ui.Components;
 
 import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.text.style.ForegroundColorSpan;
 import android.view.View;
 import android.view.ViewGroup;
 import java.util.ArrayList;
+import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class d0 extends an9 {
-    public Context c;
-    public ArrayList d;
+public final class d0 extends ai9 {
+    public final Context c;
+    public int d;
+    public ArrayList e = new ArrayList();
+    public ArrayList f = new ArrayList();
+    public b29 h;
+    public String n;
+    public final /* synthetic */ ThemeEditorView.EditorAlert r;
 
-    @Override // an9
-    public final boolean D(co9 co9Var) {
+    public d0(ThemeEditorView.EditorAlert editorAlert, Context context) {
+        this.r = editorAlert;
+        this.c = context;
+    }
+
+    public static CharSequence E(String str, String str2) {
+        if (TextUtils.isEmpty(str)) {
+            return "";
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        String trim = str.trim();
+        String lowerCase = trim.toLowerCase();
+        int i = 0;
+        while (true) {
+            int indexOf = lowerCase.indexOf(str2, i);
+            if (indexOf == -1) {
+                break;
+            }
+            int length = str2.length() + indexOf;
+            if (i != 0) {
+                if (i != indexOf + 1) {
+                    spannableStringBuilder.append((CharSequence) trim.substring(i, indexOf));
+                }
+            } else if (indexOf != 0) {
+                spannableStringBuilder.append((CharSequence) trim.substring(0, indexOf));
+            }
+            String substring = trim.substring(indexOf, Math.min(trim.length(), length));
+            if (substring.startsWith(" ")) {
+                spannableStringBuilder.append((CharSequence) " ");
+            }
+            String trim2 = substring.trim();
+            int length2 = spannableStringBuilder.length();
+            spannableStringBuilder.append((CharSequence) trim2);
+            spannableStringBuilder.setSpan(new ForegroundColorSpan(-11697229), length2, trim2.length() + length2, 33);
+            i = length;
+        }
+        if (i != -1 && i < trim.length()) {
+            spannableStringBuilder.append((CharSequence) trim.substring(i));
+        }
+        return spannableStringBuilder;
+    }
+
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
         return true;
     }
 
-    @Override // gn9
+    @Override // gi9
     public final int b() {
-        ArrayList arrayList = this.d;
-        if (arrayList.isEmpty()) {
+        if (this.e.isEmpty()) {
             return 0;
         }
-        return arrayList.size() + 1;
+        return this.e.size() + 1;
     }
 
-    @Override // gn9
+    @Override // gi9
     public final int d(int i) {
         return i == 0 ? 1 : 0;
     }
 
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        if (co9Var.f == 0) {
-            o7c o7cVar = (o7c) ((ArrayList) this.d.get(i - 1)).get(0);
-            int c = o7cVar.e == j6c.ye ? 0 : o7cVar.c();
-            i3c i3cVar = (i3c) co9Var.a;
-            i3cVar.a.setText(gnf.c(o7cVar.e));
-            i3cVar.b = c;
-            i3cVar.setWillNotDraw(c == 0);
-            i3cVar.invalidate();
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        if (cj9Var.f == 0) {
+            int i2 = i - 1;
+            t1c t1cVar = (t1c) ((ArrayList) this.e.get(i2)).get(0);
+            int c = t1cVar.e == p0c.ye ? 0 : t1cVar.c();
+            nxb nxbVar = (nxb) cj9Var.a;
+            nxbVar.a.setText((CharSequence) this.f.get(i2));
+            nxbVar.b = c;
+            nxbVar.setWillNotDraw(c == 0);
+            nxbVar.invalidate();
         }
     }
 
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        View i3cVar;
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        View nxbVar;
         Context context = this.c;
         if (i != 0) {
-            i3cVar = new View(context);
-            i3cVar.setLayoutParams(new on9(-1, cm.M(56.0f)));
+            nxbVar = new View(context);
+            nxbVar.setLayoutParams(new oi9(-1, bm.M(56.0f)));
         } else {
-            i3cVar = new i3c(context);
-            i3cVar.setLayoutParams(new on9(-1, -2));
+            nxbVar = new nxb(context);
+            nxbVar.setLayoutParams(new oi9(-1, -2));
         }
-        return new lm9(i3cVar);
+        return new lh9(nxbVar);
     }
 }

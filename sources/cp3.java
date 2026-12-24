@@ -1,74 +1,115 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class cp3 extends View implements c6c {
-    public final fo0 a;
-    public final Paint b;
-    public final RectF c;
-    public final RectF d;
-    public final RectF e;
-    public final pi3 f;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cp3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ np3 c;
 
-    public cp3(Context context) {
-        super(context);
-        this.a = new fo0(380L, this, i83.h);
-        this.b = new Paint(1);
-        this.c = new RectF();
-        this.d = new RectF();
-        this.e = new RectF();
-        this.f = new pi3((Object) this, (byte) 12);
-        updateColors();
+    public /* synthetic */ cp3(boolean z, np3 np3Var, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = np3Var;
     }
 
-    @Override // android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        cm.g3(this.f, 3000L);
-    }
-
-    @Override // android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        cm.r(this.f);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f = this.a.e;
-        RectF rectF = this.d;
-        RectF rectF2 = this.c;
-        RectF rectF3 = this.e;
-        cm.Y1(f, rectF, rectF2, rectF3);
-        float X1 = cm.X1(f, cm.M(15.0f), 0);
-        canvas.drawRoundRect(rectF3, X1, X1, this.b);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int currentActionBarHeight = a.getCurrentActionBarHeight();
-        int paddingTop = getPaddingTop();
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(paddingTop + currentActionBarHeight, TLObject.FLAG_30));
-        this.c.set(0.0f, 0.0f, getMeasuredWidth(), paddingTop);
-        this.d.set(cm.M(12.0f), ((currentActionBarHeight / 2) + paddingTop) - cm.M(15.0f), cm.M(30.0f) + cm.M(12.0f), cm.M(30.0f) + r6);
-    }
-
-    @Override // c6c
-    public final void updateColors() {
-        this.b.setColor(j6c.v0(null, j6c.Ql, false));
-        invalidate();
-    }
-
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        CountDownLatch e;
+        int i2 = 0;
+        boolean z = false;
+        boolean z2 = false;
+        switch (this.a) {
+            case 0:
+                boolean z3 = this.b;
+                np3 np3Var = this.c;
+                np3[] np3VarArr = DictationAsr.a;
+                if (z3 == (np3Var.f != 0)) {
+                    ArrayList arrayList = new ArrayList(np3Var.o);
+                    np3Var.o.clear();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        ((op3) obj).a(z3);
+                    }
+                    return;
+                }
+                return;
+            default:
+                final boolean z4 = this.b;
+                np3 np3Var2 = this.c;
+                DictationAsr.D().mkdirs();
+                if (rq3.d() && (e = rq3.e()) != null) {
+                    try {
+                        e.await(20000L, TimeUnit.MILLISECONDS);
+                    } catch (InterruptedException unused) {
+                    }
+                }
+                final ArrayList a = rq3.a();
+                Future submit = DictationAsr.g.submit(new Callable() { // from class: ip3
+                    @Override // java.util.concurrent.Callable
+                    public final Object call() {
+                        ArrayList arrayList2 = a;
+                        boolean z5 = z4;
+                        np3[] np3VarArr2 = DictationAsr.a;
+                        return Integer.valueOf(DictationAsr.G("silero_vad.onnx", rq3.f(arrayList2, "silero-vad"), null, z5));
+                    }
+                });
+                int G = DictationAsr.G(np3Var2.b(), rq3.f(a, np3Var2.c), np3Var2, z4);
+                try {
+                    i = ((Integer) submit.get()).intValue();
+                } catch (Exception unused2) {
+                    i = -1;
+                }
+                int[] iArr = {i, G};
+                boolean z5 = true;
+                int i3 = 0;
+                boolean z6 = false;
+                while (i3 < 2) {
+                    int i4 = iArr[i3];
+                    boolean z7 = z5;
+                    if (i4 < 0) {
+                        z7 = false;
+                    }
+                    if (i4 > 0) {
+                        z6 = true;
+                    }
+                    i3++;
+                    z5 = z7;
+                    z6 = z6;
+                }
+                np3Var2.m = false;
+                if (z5) {
+                    pk7.e1().edit().putLong("tinyasr_checked_" + np3Var2.a, System.currentTimeMillis()).apply();
+                }
+                boolean N = DictationAsr.N(np3Var2);
+                synchronized (np3Var2.p) {
+                    if (N) {
+                        Iterator it = np3Var2.p.iterator();
+                        while (it.hasNext()) {
+                            DictationAsr.f0((String) it.next());
+                        }
+                    }
+                    np3Var2.p.clear();
+                }
+                if (!N) {
+                    bm.g3(new cp3(z2 ? 1 : 0, np3Var2, z ? 1 : 0));
+                } else if (z6 || np3Var2.f == 0) {
+                    np3Var2.l = true;
+                    DictationAsr.e.execute(new xo3(np3Var2, (byte) 0));
+                }
+                DictationAsr.v();
+                return;
+        }
     }
 }

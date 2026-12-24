@@ -1,22 +1,14 @@
 // default package
 
-import android.os.Bundle;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class l87 {
-    public final byte a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final Bundle e;
-
-    public l87(k87 k87Var) {
-        this.a = k87Var.a;
-        this.b = k87Var.b;
-        this.c = k87Var.c;
-        this.d = k87Var.d;
-        Bundle bundle = k87Var.e;
-        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class l87 extends bd0 {
+    @Override // bd0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.Q.getRealCount() > 1) {
+            super.onDraw(canvas);
+        }
     }
 }

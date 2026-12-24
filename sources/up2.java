@@ -1,76 +1,55 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.Components.q;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class up2 extends EditTextBoldCursor {
-    public final /* synthetic */ byte Q1;
-    public final /* synthetic */ int R1;
-    public final /* synthetic */ q S1;
+public final class up2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RectF d;
+    public final /* synthetic */ k0c e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ up2(q qVar, Context context, int i, byte b) {
+    public up2(Context context, k0c k0cVar) {
         super(context);
-        this.Q1 = b;
-        this.S1 = qVar;
-        this.R1 = i;
+        this.e = k0cVar;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.d = new RectF();
+        paint2.setColor(-1);
+        paint.setColor(p0c.u0(p0c.X5, k0cVar));
+        paint3.setColor(p0c.u0(p0c.fk, k0cVar));
     }
 
     @Override // android.view.View
-    public final boolean getGlobalVisibleRect(Rect rect, Point point) {
-        switch (this.Q1) {
-            case 1:
-                boolean globalVisibleRect = super.getGlobalVisibleRect(rect, point);
-                rect.bottom = cm.M(40.0f) + rect.bottom;
-                return globalVisibleRect;
-            default:
-                return super.getGlobalVisibleRect(rect, point);
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.Q1) {
-            case 1:
-                super.invalidate();
-                this.S1.I[this.R1 - 1].invalidate();
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.Q1) {
-            case 0:
-                EditTextBoldCursor[] editTextBoldCursorArr = this.S1.I;
-                if (getAlpha() == 1.0f && motionEvent.getAction() == 0) {
-                    int i = this.R1 + 1;
-                    if (editTextBoldCursorArr[i].isFocused()) {
-                        cm.H3(editTextBoldCursorArr[i]);
-                    } else {
-                        editTextBoldCursorArr[i].requestFocus();
-                    }
-                }
-                return false;
-            default:
-                if (getAlpha() != 1.0f) {
-                    return false;
-                }
-                if (isFocused()) {
-                    cm.H3(this);
-                    return super.onTouchEvent(motionEvent);
-                }
-                requestFocus();
-                return false;
-        }
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        int i = p0c.X5;
+        k0c k0cVar = this.e;
+        int u0 = p0c.u0(i, k0cVar);
+        Paint paint = this.a;
+        paint.setColor(u0);
+        int u02 = p0c.u0(p0c.fk, k0cVar);
+        Paint paint2 = this.c;
+        paint2.setColor(u02);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, width, height);
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
+        rectF.inset(bm.M(1.33f), bm.M(1.33f));
+        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
+        rectF.inset(bm.O(4.67f), bm.O(9.066f));
+        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
     }
 }

@@ -1,69 +1,221 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.text.Editable;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class rt1 extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zw1 b;
+public final class rt1 implements o22 {
+    public final /* synthetic */ zv1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ rt1(zw1 zw1Var, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = zw1Var;
+    public rt1(zv1 zv1Var) {
+        this.a = zv1Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 1:
-                zw1 zw1Var = this.b;
-                if (view == zw1Var.m3) {
-                    ImageView imageView = zw1Var.k3;
-                    int i5 = (imageView == null || imageView.getVisibility() == 8) ? 18 : 66;
-                    ImageView imageView2 = zw1Var.l3;
-                    if (imageView2 != null && imageView2.getVisibility() != 8) {
-                        i5 += 48;
+    @Override // o22
+    public final void E0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
+        l51 l51Var;
+        HashMap<Object, Object> hashMap;
+        int i4;
+        boolean z5;
+        int i5;
+        int i6;
+        ArrayList arrayList;
+        boolean z6;
+        HashMap<Object, Object> hashMap2;
+        boolean z7;
+        String str;
+        TLRPC.Message message;
+        zv1 zv1Var = this.a;
+        if (zv1Var.getParentActivity() == null || (l51Var = zv1Var.Z1) == null) {
+            return;
+        }
+        boolean z8 = l51Var.H0;
+        fc7 fc7Var = l51Var.L2;
+        zv1Var.I5 = fc7Var;
+        if (fc7Var != null && (message = fc7Var.k) != null) {
+            message.invert_media = z3;
+        }
+        if (i != 8 && i != 7 && (i != 4 || l51Var.p1.getSelectedPhotos().isEmpty())) {
+            l51 l51Var2 = zv1Var.Z1;
+            if (l51Var2 != null) {
+                l51Var2.X(i);
+            }
+            zv1Var.Ra(i);
+            return;
+        }
+        l51 l51Var3 = zv1Var.Z1;
+        if (l51Var3 != null && i != 8) {
+            l51Var3.V(true);
+        }
+        HashMap<Object, Object> selectedPhotos = zv1Var.Z1.p1.getSelectedPhotos();
+        ArrayList<Object> selectedPhotosOrder = zv1Var.Z1.p1.getSelectedPhotosOrder();
+        if (selectedPhotos.isEmpty()) {
+            hashMap = selectedPhotos;
+            i4 = 0;
+        } else {
+            int ceil = (int) Math.ceil(selectedPhotos.size() / 10.0f);
+            int i7 = 0;
+            while (i7 < ceil) {
+                int i8 = i7 * 10;
+                int min = Math.min(10, selectedPhotos.size() - i8);
+                ArrayList arrayList2 = new ArrayList();
+                int i9 = 0;
+                while (i9 < min) {
+                    int i10 = i8 + i9;
+                    if (i10 >= selectedPhotosOrder.size()) {
+                        hashMap2 = selectedPhotos;
+                        z7 = z8;
+                    } else {
+                        xv6 xv6Var = (xv6) selectedPhotos.get(selectedPhotosOrder.get(i10));
+                        oia oiaVar = new oia();
+                        oiaVar.b = xv6Var.h;
+                        boolean d = xv6Var.d();
+                        oiaVar.p = d;
+                        boolean z9 = xv6Var.b;
+                        if (z8 && d) {
+                            oiaVar.p = false;
+                            z9 = false;
+                        }
+                        if (z9 || (str = xv6Var.h) == null) {
+                            String str2 = xv6Var.I;
+                            if (str2 != null) {
+                                oiaVar.c = str2;
+                            }
+                        } else {
+                            oiaVar.c = str;
+                            if (!z8 && xv6Var.c()) {
+                                oiaVar.y = xv6Var.clone();
+                            }
+                        }
+                        oiaVar.e = xv6Var.c;
+                        oiaVar.f = xv6Var.g;
+                        oiaVar.g = xv6Var.e;
+                        oiaVar.o = z9;
+                        oiaVar.q = xv6Var.i();
+                        hashMap2 = selectedPhotos;
+                        z7 = z8;
+                        oiaVar.z = xv6Var.m;
+                        oiaVar.A = xv6Var.P;
+                        CharSequence charSequence = xv6Var.a;
+                        oiaVar.d = charSequence != null ? charSequence.toString() : null;
+                        oiaVar.i = xv6Var.n;
+                        oiaVar.j = xv6Var.r;
+                        oiaVar.h = xv6Var.x;
+                        oiaVar.k = xv6Var.s;
+                        oiaVar.r = xv6Var.L;
+                        oiaVar.t = pia.h(xv6Var.a);
+                        oiaVar.u = xv6Var.M;
+                        oiaVar.w = xv6Var.N;
+                        oiaVar.x = !z7 && xv6Var.c();
+                        arrayList2.add(oiaVar);
+                        xv6Var.e();
                     }
-                    ((ViewGroup.MarginLayoutParams) view.getLayoutParams()).leftMargin = cm.M(i5);
+                    i9++;
+                    z8 = z7;
+                    selectedPhotos = hashMap2;
                 }
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                break;
-            default:
-                super.measureChildWithMargins(view, i, i2, i3, i4);
-                break;
+                HashMap<Object, Object> hashMap3 = selectedPhotos;
+                boolean z10 = z8;
+                if (i7 == 0) {
+                    zv1Var.E6(((oia) arrayList2.get(0)).d, ((oia) arrayList2.get(0)).i);
+                    z5 = ((oia) arrayList2.get(0)).t;
+                } else {
+                    z5 = false;
+                }
+                fc7 fc7Var2 = zv1Var.I5;
+                if (fc7Var2 == null || !fc7Var2.B5()) {
+                    i5 = ceil;
+                    i6 = i7;
+                    pia.W(zv1Var.getAccountInstance(), arrayList2, zv1Var.m6, zv1Var.G5, zv1Var.n4, null, zv1Var.E5, i == 4 || z4, z, zv1Var.I5, null, z2, i2, i3, z5, null, zv1Var.W6(), j, z3, j2, zv1Var.i7(), zv1Var.z5, null, false);
+                } else {
+                    te7 te7Var = zv1Var.z5;
+                    if (te7Var == null) {
+                        te7Var = te7.b(zv1Var.I5.k.suggested_post);
+                    }
+                    te7 te7Var2 = te7Var;
+                    k5 accountInstance = zv1Var.getAccountInstance();
+                    int i11 = ceil;
+                    long j3 = zv1Var.m6;
+                    fc7 fc7Var3 = zv1Var.I5;
+                    int i12 = i7;
+                    fc7 fc7Var4 = zv1Var.n4;
+                    ov1 ov1Var = zv1Var.E5;
+                    if (i == 4 || z4) {
+                        arrayList = arrayList2;
+                        z6 = true;
+                    } else {
+                        arrayList = arrayList2;
+                        z6 = false;
+                    }
+                    i5 = i11;
+                    i6 = i12;
+                    pia.W(accountInstance, arrayList, j3, fc7Var3, fc7Var4, null, ov1Var, z6, z, null, null, z2, i2, i3, z5, null, zv1Var.W6(), j, z3, j2, zv1Var.i7(), te7Var2, null, false);
+                }
+                i7 = i6 + 1;
+                z8 = z10;
+                selectedPhotos = hashMap3;
+                ceil = i5;
+            }
+            hashMap = selectedPhotos;
+            i4 = 0;
+            zv1Var.D4();
+            zv1Var.b0.setFieldText("");
+        }
+        if (i2 != 0) {
+            int i13 = zv1Var.i4;
+            if (i13 == -1) {
+                zv1Var.i4 = i4;
+                i13 = i4;
+            }
+            zv1Var.i4 = hashMap.size() + i13;
+            zv1Var.rd(true);
         }
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        switch (this.a) {
-            case 2:
-                super.setTranslationY(f);
-                this.b.p1.invalidate();
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
-        }
+    @Override // o22
+    public final boolean I() {
+        return this.a.da();
     }
 
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                this.b.Nd.s(2, i == 0, getMeasuredWidth() > 0);
-                break;
-            default:
-                super.setVisibility(i);
-                break;
+    @Override // o22
+    public final boolean I0() {
+        return false;
+    }
+
+    @Override // o22
+    public final void T() {
+        this.a.b0.V();
+    }
+
+    @Override // o22
+    public final void s(p1 p1Var) {
+        this.a.y6(p1Var);
+    }
+
+    @Override // o22
+    public final void u0(TLRPC.User user) {
+        String p = moc.p(user);
+        zv1 zv1Var = this.a;
+        if (zv1Var.b0 == null || user == null || TextUtils.isEmpty(p)) {
+            return;
         }
+        zv1Var.b0.setFieldText("@" + p + " ");
+        zv1Var.b0.o1();
+    }
+
+    @Override // o22
+    public final void Q() {
+    }
+
+    @Override // o22
+    public final void j0(Object obj) {
+    }
+
+    @Override // o22
+    public final void m0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
     }
 }

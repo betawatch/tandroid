@@ -1,7 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class z8a {
-    public abstract void a(x8a x8aVar);
+import org.telegram.messenger.MediaController;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z8a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e9a b;
+
+    public /* synthetic */ z8a(e9a e9aVar, byte b) {
+        this.a = b;
+        this.b = e9aVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        e9a e9aVar = this.b;
+        switch (b) {
+            case 0:
+                z8a z8aVar = e9aVar.a0;
+                if (e9aVar.x != null) {
+                    e9aVar.b0 = r1.S() / e9aVar.x.U();
+                    d9a d9aVar = e9aVar.O;
+                    if (d9aVar != null) {
+                        d9aVar.Qc = (e9aVar.x.U() - e9aVar.x.S()) / 1000;
+                        e9aVar.O.l4();
+                        t9a seekBarWaveform = e9aVar.O.getSeekBarWaveform();
+                        if (seekBarWaveform != null) {
+                            float f = e9aVar.b0;
+                            seekBarWaveform.J = true;
+                            seekBarWaveform.K = f;
+                            yd2 yd2Var = seekBarWaveform.n;
+                            if (yd2Var != null) {
+                                yd2Var.invalidate();
+                            }
+                        }
+                    }
+                    if (e9aVar.x.c0()) {
+                        bm.r(z8aVar);
+                        bm.h3(z8aVar, 16L);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                e9aVar.c();
+                break;
+            case 2:
+                e9aVar.b();
+                break;
+            default:
+                if (e9aVar.d == null) {
+                    bm.g3(new z8a(e9aVar, (byte) 2));
+                    yd2 yd2Var2 = e9aVar.P;
+                    if (yd2Var2 != null) {
+                        yd2Var2.setVisibility(0);
+                        e9aVar.P.invalidate();
+                    }
+                }
+                MediaController.y().D0();
+                break;
+        }
+    }
 }

@@ -1,15 +1,14 @@
 // default package
 
-import android.view.MotionEvent;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public enum d8c extends t9c {
+    public d8c() {
+        super("ScriptDataDoubleEscapeEnd", 32);
+    }
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class d8c extends t4b {
-    @Override // t4b, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getParent() != null) {
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // t9c
+    public final void c(d7c d7cVar, rl1 rl1Var) {
+        t9c.a(d7cVar, rl1Var, t9c.L, t9c.S);
     }
 }

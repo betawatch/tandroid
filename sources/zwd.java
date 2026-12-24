@@ -1,35 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class zwd extends c4 {
-    public static final Parcelable.Creator<zwd> CREATOR = new evd((byte) 18);
-    public final String a;
+public final class zwd extends gtd {
+    public static final zwd r = new zwd(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    public zwd(String str) {
-        mif.h(str);
-        this.a = str;
+    public zwd(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof zwd) {
-            return this.a.equals(((zwd) obj).a);
-        }
-        return false;
+    @Override // gtd, dsd
+    public final int c(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // java.util.List
+    public final Object get(int i) {
+        cmf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 1, this.a);
-        hkf.s(parcel, r);
+    @Override // dsd
+    public final int i() {
+        return this.n;
+    }
+
+    @Override // dsd
+    public final int j() {
+        return 0;
+    }
+
+    @Override // dsd
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

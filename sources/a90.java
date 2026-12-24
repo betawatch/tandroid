@@ -1,17 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class a90 implements j58 {
-    public static final a90 a = new a90();
-    public static final fi4 b = new fi4("logSource", y40.o(y40.n(nc9.class, new yy(1))));
-    public static final fi4 c = new fi4("logEventDropped", y40.o(y40.n(nc9.class, new yy(2))));
+import android.os.Build;
 
-    @Override // g94
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class a90 implements m08 {
+    public static final a90 a = new a90();
+    public static final pe4 b = pe4.c("appId");
+    public static final pe4 c = pe4.c("deviceModel");
+    public static final pe4 d = pe4.c("sessionSdkVersion");
+    public static final pe4 e = pe4.c("osVersion");
+    public static final pe4 f = pe4.c("logEnvironment");
+    public static final pe4 g = pe4.c("androidAppInfo");
+
+    @Override // k64
     public final void a(Object obj, Object obj2) {
-        gq6 gq6Var = (gq6) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, gq6Var.a);
-        k58Var.a(c, gq6Var.b);
+        rs rsVar = (rs) obj;
+        n08 n08Var = (n08) obj2;
+        n08Var.a(b, rsVar.a);
+        n08Var.a(c, Build.MODEL);
+        n08Var.a(d, "3.0.8");
+        n08Var.a(e, Build.VERSION.RELEASE);
+        n08Var.a(f, il6.b);
+        n08Var.a(g, rsVar.b);
     }
 }

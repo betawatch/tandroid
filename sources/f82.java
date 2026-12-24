@@ -1,48 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class f82 extends t7 {
-    public final /* synthetic */ byte F0;
-    public final /* synthetic */ r18 G0;
+public final class f82 extends qe3 {
+    public final /* synthetic */ q82 F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ f82(FrameLayout frameLayout, Context context, s6 s6Var, f6c f6cVar, byte b) {
-        super(context, s6Var, 0, 0, false, f6cVar);
-        this.F0 = b;
-        this.G0 = (r18) frameLayout;
+    public f82(q82 q82Var) {
+        this.F = q82Var;
     }
 
-    @Override // t7, android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        byte b = this.F0;
-        r18 r18Var = this.G0;
-        switch (b) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) r18Var).R.getText());
-                break;
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((e25) r18Var).H.getText());
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((f9c) r18Var).h.getText());
-                break;
+    @Override // qe3
+    public final void P(cj9 cj9Var) {
+        if (cj9Var.b() == 0) {
+            q82 q82Var = this.F;
+            q82Var.d.q1(q82Var, 0);
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f82(f9c f9cVar, Context context, s6 s6Var) {
-        super(context, s6Var, 0);
-        this.F0 = (byte) 2;
-        this.G0 = f9cVar;
     }
 }

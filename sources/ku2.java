@@ -1,12 +1,31 @@
 // default package
 
-import com.google.firebase.components.ComponentRegistrar;
-import java.util.List;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class ku2 extends ju2 {
+    public double d;
+    public double e;
+    public double f;
+    public double g;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface ku2 {
-    public static final dr2 q = new dr2((byte) 2);
+    public final lu2 u(wu2 wu2Var) {
+        double d = this.d;
+        r(d >= this.e && d <= this.f, Double.valueOf(d));
+        lu2 lu2Var = new lu2(s(), this.d, this.e, this.f, this.g, this.a);
+        q(wu2Var, lu2Var);
+        return lu2Var;
+    }
 
-    List d(ComponentRegistrar componentRegistrar);
+    public final void v(double d) {
+        if (d >= 0.0d) {
+            this.g = d;
+        } else {
+            throw new IllegalArgumentException("precision " + d);
+        }
+    }
+
+    public final void w() {
+        this.e = 0.0d;
+        this.f = Double.MAX_VALUE;
+    }
 }

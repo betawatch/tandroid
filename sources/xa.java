@@ -2,44 +2,44 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xa implements wd, wvc {
+public final /* synthetic */ class xa implements vd, aqc {
     public final /* synthetic */ ib a;
 
     public /* synthetic */ xa(ib ibVar) {
         this.a = ibVar;
     }
 
-    @Override // wvc
-    public final void k(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        wt wtVar;
-        zqc zqcVar = (zqc) obj;
-        boolean J = zqcVar.J(ab.class);
+    @Override // aqc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        ut utVar;
+        ykc ykcVar = (ykc) obj;
+        boolean J = ykcVar.J(ab.class);
         ib ibVar = this.a;
         if (J) {
-            String charSequence = zqcVar.m.toString();
-            sd sdVar = ibVar.P;
-            if (sdVar != null) {
-                sdVar.a(charSequence);
+            String charSequence = ykcVar.m.toString();
+            rd rdVar = ibVar.M;
+            if (rdVar != null) {
+                rdVar.a(charSequence);
                 return;
             }
             return;
         }
-        if (!zqcVar.J(eb.class) || (wtVar = ibVar.R) == null) {
+        if (!ykcVar.J(eb.class) || (utVar = ibVar.O) == null) {
             return;
         }
         try {
-            wtVar.a(ib.a((ug7) zqcVar.I));
+            utVar.a(ib.a((fc7) ykcVar.I));
         } catch (Exception e) {
-            pj4.g(e, true);
+            zf4.g(e, true);
         }
     }
 
-    @Override // wd
-    public final void p(ee eeVar, int i) {
+    @Override // vd
+    public final void u(de deVar, int i) {
         ib ibVar = this.a;
         ibVar.getContext().getSharedPreferences("webhistory", 0).edit().remove("queries_json").apply();
-        ibVar.x.k3.O(true);
+        ibVar.x.g3.O(true);
     }
 }

@@ -1,63 +1,117 @@
 // default package
 
-import android.content.Context;
 import android.text.TextUtils;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tlgen.TLMethod_payments_getUnlistedStarGifts;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class vmc extends yqc {
-    static {
-        yqc.h(new vmc());
+public final class vmc {
+    public final boolean a;
+    public boolean d;
+    public boolean e;
+    public final /* synthetic */ wmc g;
+    public final ArrayList b = new ArrayList();
+    public String c = "";
+    public int f = -1;
+
+    public vmc(wmc wmcVar, boolean z) {
+        this.g = wmcVar;
+        this.a = z;
     }
 
-    public static zqc i(int i, String str, String str2, String str3, tmc tmcVar) {
-        return j(i, str, str2, str3, tmcVar, false, null, null);
-    }
-
-    public static zqc j(int i, String str, String str2, String str3, View.OnClickListener onClickListener, boolean z, View.OnClickListener onClickListener2, a0 a0Var) {
-        zqc M = zqc.M(vmc.class);
-        M.d = i;
-        M.m = str;
-        M.n = str2;
-        M.o = str3;
-        M.E = onClickListener;
-        M.e = z;
-        M.F = onClickListener2;
-        M.H = a0Var;
-        return M;
-    }
-
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        wmc wmcVar = (wmc) view;
-        CharSequence charSequence = zqcVar.m;
-        CharSequence charSequence2 = zqcVar.n;
-        CharSequence charSequence3 = zqcVar.o;
-        View.OnClickListener onClickListener = zqcVar.E;
-        boolean z2 = zqcVar.e;
-        View.OnClickListener onClickListener2 = zqcVar.F;
-        Object obj = zqcVar.H;
-        wmcVar.a(charSequence, charSequence2, charSequence3, onClickListener, z2, onClickListener2, obj instanceof View.OnClickListener ? (View.OnClickListener) obj : null);
-    }
-
-    @Override // yqc
-    public final boolean c(zqc zqcVar, zqc zqcVar2) {
-        return TextUtils.equals(zqcVar.m, zqcVar2.m) && TextUtils.equals(zqcVar.n, zqcVar2.n) && TextUtils.equals(zqcVar.o, zqcVar2.o) && zqcVar.F == zqcVar2.F;
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new wmc(context, f6cVar);
-    }
-
-    @Override // yqc
-    public final boolean e(zqc zqcVar, zqc zqcVar2) {
-        return zqcVar.d == zqcVar2.d;
-    }
-
-    @Override // yqc
-    public final boolean f() {
-        return false;
+    public final void a() {
+        String str;
+        String str2;
+        if (this.d || this.e) {
+            return;
+        }
+        this.d = true;
+        wmc wmcVar = this.g;
+        wn9 wn9Var = wmcVar.P1;
+        String str3 = this.c;
+        wn9Var.getClass();
+        TLMethod_payments_getUnlistedStarGifts tLMethod_payments_getUnlistedStarGifts = new TLMethod_payments_getUnlistedStarGifts();
+        tLMethod_payments_getUnlistedStarGifts.offerable = this.a;
+        tLMethod_payments_getUnlistedStarGifts.offset = str3;
+        tLMethod_payments_getUnlistedStarGifts.limit = 30;
+        ArrayList<Long> arrayList = tLMethod_payments_getUnlistedStarGifts.gift_ids;
+        ArrayList arrayList2 = wn9Var.b;
+        arrayList.addAll(arrayList2);
+        boolean m = wn9Var.m();
+        wn9Var.l(tLMethod_payments_getUnlistedStarGifts.attributes, !m);
+        if (!TextUtils.isEmpty(wn9Var.c)) {
+            boolean startsWith = wn9Var.c.startsWith("#");
+            String str4 = wn9Var.c;
+            String replace = startsWith ? str4.substring(1).replace(",", "") : str4.replace(",", "");
+            if (replace.matches("\\d{1,9}")) {
+                tLMethod_payments_getUnlistedStarGifts.gift_num = Integer.parseInt(replace);
+            } else {
+                String lowerCase = wn9Var.c.toLowerCase();
+                int i = 0;
+                if (!m && wn9Var.l.isEmpty()) {
+                    ArrayList arrayList3 = wn9Var.h;
+                    int size = arrayList3.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList3.get(i2);
+                        i2++;
+                        TL_stars.starGiftAttributeModel stargiftattributemodel = (TL_stars.starGiftAttributeModel) obj;
+                        if (stargiftattributemodel.document != null && (str2 = stargiftattributemodel.name) != null && str2.toLowerCase().contains(lowerCase)) {
+                            TL_stars.starGiftAttributeIdModel stargiftattributeidmodel = new TL_stars.starGiftAttributeIdModel();
+                            stargiftattributeidmodel.document_id = stargiftattributemodel.document.id;
+                            tLMethod_payments_getUnlistedStarGifts.attributes.add(stargiftattributeidmodel);
+                        }
+                    }
+                }
+                if (wn9Var.m.isEmpty()) {
+                    ArrayList arrayList4 = wn9Var.i;
+                    int size2 = arrayList4.size();
+                    int i3 = 0;
+                    while (i3 < size2) {
+                        Object obj2 = arrayList4.get(i3);
+                        i3++;
+                        TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = (TL_stars.starGiftAttributeBackdrop) obj2;
+                        String str5 = stargiftattributebackdrop.name;
+                        if (str5 != null && str5.toLowerCase().contains(lowerCase)) {
+                            TL_stars.starGiftAttributeIdBackdrop stargiftattributeidbackdrop = new TL_stars.starGiftAttributeIdBackdrop();
+                            stargiftattributeidbackdrop.backdrop_id = stargiftattributebackdrop.backdrop_id;
+                            tLMethod_payments_getUnlistedStarGifts.attributes.add(stargiftattributeidbackdrop);
+                        }
+                    }
+                }
+                if (wn9Var.n.isEmpty()) {
+                    ArrayList arrayList5 = wn9Var.j;
+                    int size3 = arrayList5.size();
+                    int i4 = 0;
+                    while (i4 < size3) {
+                        Object obj3 = arrayList5.get(i4);
+                        i4++;
+                        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) obj3;
+                        if (stargiftattributepattern.document != null && (str = stargiftattributepattern.name) != null && str.toLowerCase().contains(lowerCase)) {
+                            TL_stars.starGiftAttributeIdPattern stargiftattributeidpattern = new TL_stars.starGiftAttributeIdPattern();
+                            stargiftattributeidpattern.document_id = stargiftattributepattern.document.id;
+                            tLMethod_payments_getUnlistedStarGifts.attributes.add(stargiftattributeidpattern);
+                        }
+                    }
+                }
+                if (arrayList2.isEmpty()) {
+                    ArrayList arrayList6 = a9b.v(wn9Var.a, false).H;
+                    int size4 = arrayList6.size();
+                    while (i < size4) {
+                        Object obj4 = arrayList6.get(i);
+                        i++;
+                        TL_stars.StarGift starGift = (TL_stars.StarGift) obj4;
+                        String str6 = starGift.title;
+                        if (str6 != null && str6.toLowerCase().contains(lowerCase)) {
+                            tLMethod_payments_getUnlistedStarGifts.gift_ids.add(Long.valueOf(starGift.id));
+                        }
+                    }
+                }
+            }
+        }
+        this.f = ConnectionsManager.getInstance(wmcVar.a).sendRequest(tLMethod_payments_getUnlistedStarGifts, new mca(this, (byte) 19));
     }
 }

@@ -1,183 +1,316 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.Shader;
-import android.os.Build;
-import android.view.View;
-import android.widget.ScrollView;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract class rrb extends ScrollView implements c6c {
-    public final hn H;
-    public final LinearGradient I;
-    public final Paint J;
-    public final Matrix K;
-    public boolean L;
-    public int M;
-    public float N;
-    public int O;
-    public boolean P;
-    public final f6c a;
-    public final n7 b;
-    public final int c;
-    public final uja d;
-    public final ArrayList e;
-    public eo5 f;
-    public final frb h;
-    public boolean n;
-    public yvc r;
-    public final hn s;
-    public final LinearGradient w;
-    public final Paint x;
-    public final Matrix y;
+public final class rrb {
+    public final k0c a;
+    public StaticLayout b;
+    public final ArrayList c = new ArrayList(2);
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public final wja i;
 
-    public rrb(Context context, f6c f6cVar, frb frbVar) {
-        super(context);
-        this.e = new ArrayList();
-        i83 i83Var = i83.h;
-        this.s = new hn(this, 0L, 300L, i83Var);
-        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, cm.M(8.0f), new int[]{-16777216, 0}, new float[]{0.0f, 1.0f}, tileMode);
-        this.w = linearGradient;
-        Paint paint = new Paint(1);
-        this.x = paint;
-        this.y = new Matrix();
-        this.H = new hn(this, 0L, 300L, i83Var);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, 0.0f, cm.M(8.0f), new int[]{0, -16777216}, new float[]{0.0f, 1.0f}, tileMode);
-        this.I = linearGradient2;
-        Paint paint2 = new Paint(1);
-        this.J = paint2;
-        this.K = new Matrix();
-        paint.setShader(linearGradient);
-        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        paint2.setShader(linearGradient2);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.a = f6cVar;
-        this.h = frbVar;
-        setVerticalScrollBarEnabled(false);
-        cm.x3(this, j6c.v0(null, j6c.X5, false));
-        uja ujaVar = new uja(this, context);
-        this.d = ujaVar;
-        addView(ujaVar, zdf.c(-2.0f, -1));
-        n7 n7Var = new n7((byte) 8, context, this);
-        this.b = n7Var;
-        if (Build.VERSION.SDK_INT >= 25) {
-            n7Var.setRevealOnFocusHint(false);
-        }
-        n7Var.setTextSize(1, 16.0f);
-        m7c.l(n7Var, 34, j6c.Gi, f6cVar);
-        m7c.X(n7Var, j6c.A6, f6cVar);
-        int i = j6c.Hi;
-        m7c.l(n7Var, 30, i, f6cVar);
-        m7c.l(n7Var, 36, i, f6cVar);
-        n7Var.setCursorWidth(1.5f);
-        n7Var.setInputType(n7Var.getInputType() | v18.F2);
-        n7Var.setSingleLine(true);
-        n7Var.setBackgroundDrawable(null);
-        n7Var.setVerticalScrollBarEnabled(false);
-        n7Var.setHorizontalScrollBarEnabled(false);
-        n7Var.setTextIsSelectable(false);
-        n7Var.setPadding(0, 0, 0, 0);
-        n7Var.setImeOptions(268435462);
-        n7Var.setGravity((on6.a0 ? 5 : 3) | 16);
-        ujaVar.addView(n7Var);
-        n7Var.setHintText(on6.M0(2131745440, null));
-        this.c = (int) n7Var.getPaint().measureText(on6.M0(2131745440, null));
-        n7Var.addTextChangedListener(new xr6(this, (byte) 17));
+    public rrb(k0c k0cVar, wja wjaVar) {
+        this.a = k0cVar;
+        this.i = wjaVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float scrollY = getScrollY();
-        canvas.saveLayerAlpha(0.0f, scrollY, getWidth(), getHeight() + r0, v18.d4, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        float d = this.s.d(canScrollVertically(-1));
-        Matrix matrix = this.y;
-        matrix.reset();
-        matrix.postTranslate(0.0f, scrollY);
-        this.w.setLocalMatrix(matrix);
-        Paint paint = this.x;
-        paint.setAlpha((int) (d * 255.0f));
-        canvas.drawRect(0.0f, scrollY, getWidth(), cm.M(8.0f) + r0, paint);
-        float d2 = this.H.d(canScrollVertically(1));
-        Matrix matrix2 = this.K;
-        matrix2.reset();
-        matrix2.postTranslate(0.0f, (getHeight() + r0) - cm.M(8.0f));
-        this.I.setLocalMatrix(matrix2);
-        Paint paint2 = this.J;
-        paint2.setAlpha((int) (d2 * 255.0f));
-        canvas.drawRect(0.0f, (getHeight() + r0) - cm.M(8.0f), getWidth(), getHeight() + r0, paint2);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(150.0f), TLObject.FLAG_31));
-    }
-
-    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        if (this.L) {
-            this.L = false;
-            return false;
-        }
-        rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-        rect.top = le9.w(20.0f, this.M, rect.top);
-        rect.bottom = le9.w(50.0f, this.M, rect.bottom);
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    public void setContainerHeight(float f) {
-        this.N = f;
-        uja ujaVar = this.d;
-        if (ujaVar != null) {
-            ujaVar.requestLayout();
-        }
-    }
-
-    public void setOnSearchTextChange(yvc yvcVar) {
-        this.r = yvcVar;
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.n = true;
-        this.b.setText(charSequence);
-        this.n = false;
-    }
-
-    @Override // c6c
-    public final void updateColors() {
-        f6c f6cVar = this.a;
-        n7 n7Var = this.b;
-        if (n7Var != null) {
-            try {
-                n7Var.setHintColor(j6c.u0(j6c.Gi, f6cVar));
-                int i = j6c.Hi;
-                n7Var.setCursorColor(j6c.u0(i, f6cVar));
-                n7Var.setHandlesColor(j6c.u0(i, f6cVar));
-            } catch (Exception e) {
-                pj4.g(e, true);
-                return;
+    public static void b(StringBuilder sb, int i, boolean z) {
+        if (sb.length() > 0) {
+            if (z) {
+                sb.append(' ');
+                sb.append(wi6.M0(2131743822, null));
+                sb.append(' ');
+            } else {
+                sb.append(", ");
             }
         }
-        cm.x3(this, j6c.v0(null, j6c.X5, false));
+        sb.append(wi6.M0(i, null));
     }
 
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: Code restructure failed: missing block: B:133:0x01a6, code lost:
+    
+        r3 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:135:0x01ad, code lost:
+    
+        if (r8.document != null) goto L96;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:136:0x01af, code lost:
+    
+        r8 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:137:0x01b4, code lost:
+    
+        if (r3 == r8) goto L107;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:138:0x01b2, code lost:
+    
+        r8 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:139:0x01a9, code lost:
+    
+        r3 = r18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:140:0x0193, code lost:
+    
+        r2 = r2 | 8;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:145:0x0191, code lost:
+    
+        if (r11 != (r8.photo == null ? r18 : r17)) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:152:0x01c3, code lost:
+    
+        if (r3 == (r8 != null ? r18 : r17)) goto L107;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:160:0x0125, code lost:
+    
+        if (r14.b == r3.b) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x0180, code lost:
+    
+        if (r11.id != r12.id) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x0195, code lost:
+    
+        r3 = r3.document;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0197, code lost:
+    
+        if (r3 == null) goto L92;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x0199, code lost:
+    
+        r11 = r8.document;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x019b, code lost:
+    
+        if (r11 == null) goto L91;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x01a3, code lost:
+    
+        if (r3.id == r11.id) goto L107;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x01be  */
+    /* JADX WARN: Removed duplicated region for block: B:153:0x01c1  */
+    /* JADX WARN: Removed duplicated region for block: B:154:0x01ba  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x0138  */
+    /* JADX WARN: Removed duplicated region for block: B:45:0x0146  */
+    /* JADX WARN: Removed duplicated region for block: B:48:0x0154  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x015e  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x0163  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0166  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(fc7 fc7Var) {
+        float f;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        TLRPC.SuggestedPost suggestedPost;
+        TLRPC.SuggestedPost suggestedPost2;
+        int i5;
+        TLRPC.MessageMedia messageMedia;
+        TLRPC.MessageMedia messageMedia2;
+        int i6;
+        int i7;
+        TLRPC.Message message;
+        TLRPC.SuggestedPost suggestedPost3 = (fc7Var == null || (message = fc7Var.k) == null) ? null : message.suggested_post;
+        if (suggestedPost3 == null) {
+            return;
+        }
+        ik ikVar = te7.b(suggestedPost3).a;
+        k0c k0cVar = this.a;
+        Paint c = k0cVar != null ? k0cVar.c("paintChatActionText3") : null;
+        if (c == null) {
+            c = p0c.V0("paintChatActionText3");
+        }
+        TextPaint textPaint = (TextPaint) c;
+        this.g = bm.M(14.0f) << 1;
+        ArrayList arrayList = this.c;
+        arrayList.clear();
+        if (ikVar != null && !ikVar.l()) {
+            arrayList.add(new qrb(new dxb(wi6.M0(2131743825, null), textPaint), new dxb(wi6.g(ikVar.g()), textPaint)));
+        }
+        if (suggestedPost3.schedule_date > 0) {
+            arrayList.add(new qrb(new dxb(wi6.M0(2131743824, null), textPaint), new dxb(wi6.g(wi6.x(suggestedPost3.schedule_date, true)), textPaint)));
+        }
+        int size = arrayList.size();
+        float f2 = 0.0f;
+        float f3 = 0.0f;
+        int i8 = 0;
+        while (i8 < size) {
+            Object obj = arrayList.get(i8);
+            i8++;
+            qrb qrbVar = (qrb) obj;
+            f2 = Math.max(f2, qrbVar.a.j());
+            f3 = Math.max(f3, qrbVar.b.j());
+            int h = ((int) qrbVar.a.h()) + this.g;
+            this.g = h;
+            this.g = bm.M(7.0f) + h;
+        }
+        int M = (int) (f3 + f2 + bm.M(11.0f));
+        int max = Math.max(M, bm.M(160.0f));
+        String k = qi3.k(znc.t0, fc7Var.d1());
+        fc7 fc7Var2 = fc7Var.C;
+        TLRPC.Message message2 = fc7Var2 != null ? fc7Var2.k : null;
+        TLRPC.Message message3 = fc7Var.k;
+        if (message2 == null || (suggestedPost = message2.suggested_post) == null || message3 == null || (suggestedPost2 = message3.suggested_post) == null) {
+            f = 11.0f;
+            i = 1;
+            i2 = 0;
+            i3 = 0;
+        } else {
+            TL_stars.StarsAmount starsAmount = suggestedPost.price;
+            f = 11.0f;
+            TL_stars.StarsAmount starsAmount2 = suggestedPost2.price;
+            ik m = ik.m(starsAmount);
+            ik m2 = ik.m(starsAmount2);
+            if (m == m2) {
+                i = 1;
+                i2 = 0;
+            } else {
+                if (m == null || m2 == null) {
+                    i = 1;
+                    i2 = 0;
+                } else {
+                    i2 = 0;
+                    i = 1;
+                    if (m.a == m2.a) {
+                    }
+                }
+                i5 = i2;
+                i3 = i5 ^ 1;
+                if (suggestedPost.schedule_date != suggestedPost2.schedule_date) {
+                    i3 |= 2;
+                }
+                if (!TextUtils.equals(fc7Var.v, fc7Var.C.v)) {
+                    i3 |= 4;
+                }
+                if (!TextUtils.equals(fc7Var.z, fc7Var.C.z)) {
+                    i3 |= 4;
+                }
+                messageMedia = message2.media;
+                messageMedia2 = message3.media;
+                if (messageMedia instanceof TLRPC.TL_messageMediaEmpty) {
+                    messageMedia = null;
+                }
+                if (messageMedia2 instanceof TLRPC.TL_messageMediaEmpty) {
+                    messageMedia2 = null;
+                }
+                if (messageMedia != null) {
+                    i6 = i;
+                } else if (messageMedia2 != null) {
+                    if (messageMedia.getClass() == messageMedia2.getClass()) {
+                        TLRPC.Photo photo = messageMedia.photo;
+                        if (photo != null) {
+                            TLRPC.Photo photo2 = messageMedia2.photo;
+                            if (photo2 == null) {
+                                i7 = i2;
+                            }
+                        } else {
+                            i7 = i;
+                        }
+                    }
+                    i3 |= 8;
+                } else {
+                    i6 = i2;
+                }
+            }
+            i5 = i;
+            i3 = i5 ^ 1;
+            if (suggestedPost.schedule_date != suggestedPost2.schedule_date) {
+            }
+            if (!TextUtils.equals(fc7Var.v, fc7Var.C.v)) {
+            }
+            if (!TextUtils.equals(fc7Var.z, fc7Var.C.z)) {
+            }
+            messageMedia = message2.media;
+            messageMedia2 = message3.media;
+            if (messageMedia instanceof TLRPC.TL_messageMediaEmpty) {
+            }
+            if (messageMedia2 instanceof TLRPC.TL_messageMediaEmpty) {
+            }
+            if (messageMedia != null) {
+            }
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        if (i3 != 0) {
+            fc7 fc7Var3 = fc7Var.C;
+            if (fc7Var3 != null) {
+                qi3.k(znc.t0, fc7Var3.d1());
+            }
+            StringBuilder sb = new StringBuilder();
+            int i9 = i3 & 4;
+            int i10 = i3 & 2;
+            int i11 = i3 & 8;
+            int i12 = i3 & 1;
+            int i13 = (i9 != 0 ? 1 : i2) + (i10 != 0 ? 1 : i2) + (i11 != 0 ? 1 : i2) + (i12 != 0 ? 1 : i2);
+            if (i12 != 0) {
+                b(sb, 2131743818, i13 == 1 ? 1 : i2);
+                i4 = 1;
+            } else {
+                i4 = i2;
+            }
+            if (i10 != 0) {
+                i4++;
+                b(sb, 2131743816, i13 == i4 ? 1 : i2);
+            }
+            if (i9 != 0) {
+                i4++;
+                b(sb, 2131743817, i13 == i4 ? 1 : i2);
+            }
+            if (i11 != 0) {
+                b(sb, 2131743819, i13 == i4 + 1 ? 1 : i2);
+            }
+            if (fc7Var.Y3()) {
+                Object[] objArr = new Object[1];
+                objArr[i2] = sb;
+                spannableStringBuilder.append((CharSequence) wi6.a0(null, null, 2131743820, objArr));
+            } else {
+                Object[] objArr2 = new Object[2];
+                objArr2[i2] = k;
+                objArr2[1] = sb;
+                spannableStringBuilder.append((CharSequence) wi6.a0(null, null, 2131743821, objArr2));
+            }
+        } else if (fc7Var.Y3()) {
+            spannableStringBuilder.append((CharSequence) wi6.M0(2131743815, null));
+        } else {
+            Object[] objArr3 = new Object[i];
+            objArr3[i2] = k;
+            spannableStringBuilder.append((CharSequence) wi6.a0(null, null, 2131743823, objArr3));
+        }
+        this.b = new StaticLayout(bm.U2(spannableStringBuilder), textPaint, max, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        int i14 = i2;
+        int i15 = i14;
+        while (i14 < this.b.getLineCount()) {
+            i15 = (int) Math.max(i15, this.b.getLineWidth(i14));
+            i14++;
+        }
+        int height = this.b.getHeight() + this.g;
+        this.g = height;
+        this.g = bm.M(5.0f) + height;
+        int max2 = Math.max(M, i15) + (bm.M(24.0f) << 1);
+        this.h = max2;
+        this.d = (max2 - max) / 2;
+        this.e = (max2 - M) / 2;
+        this.f = (int) (bm.M(f) + r1 + f2);
     }
 }

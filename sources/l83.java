@@ -1,27 +1,16 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class l83 {
-    public static final g71 c = new g71(new p51(2), jx7.b);
-    public static final l83 d;
-    public static final String e;
-    public static final String f;
-    public final hp9 a;
-    public final long b;
-
-    static {
-        xu4 xu4Var = uz5.b;
-        d = new l83(0L, hp9.e);
-        String str = ovc.a;
-        e = "0";
-        f = "1";
-    }
-
-    public l83(long j, List list) {
-        this.a = uz5.x(c, list);
-        this.b = j;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class l83 extends de {
+    @Override // de
+    public final int f(int i) {
+        if (i == p0c.b5) {
+            return -14277082;
+        }
+        if (i == p0c.d5 || i == p0c.B5 || i == p0c.u5) {
+            return -1;
+        }
+        return p0c.u0(i, this.P0);
     }
 }

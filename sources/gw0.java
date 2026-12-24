@@ -1,43 +1,86 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gw0 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nx0 b;
-    public final /* synthetic */ String c;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import android.webkit.PermissionRequest;
+import java.util.Arrays;
 
-    public /* synthetic */ gw0(nx0 nx0Var, String str, byte b) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gw0 implements dw2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ gw0(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = nx0Var;
-        this.c = str;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // dw2
+    public final void accept(Object obj) {
         byte b = this.a;
-        String str = this.c;
-        nx0 nx0Var = this.b;
+        byte b2 = 1;
+        Object obj2 = this.d;
+        Object obj3 = this.c;
+        Object obj4 = this.b;
         switch (b) {
             case 0:
-                ix0 ix0Var = nx0Var.a;
-                if (ix0Var != null) {
-                    ix0Var.c(str);
-                    break;
+                nw0 nw0Var = (nw0) obj4;
+                PermissionRequest permissionRequest = (PermissionRequest) obj3;
+                String[] strArr = (String[]) obj2;
+                Boolean bool = (Boolean) obj;
+                if (nw0Var.a != null) {
+                    nw0Var.a = null;
+                    if (!bool.booleanValue()) {
+                        permissionRequest.deny();
+                        break;
+                    } else {
+                        gw0 gw0Var = new gw0(nw0Var, permissionRequest, strArr, b2);
+                        boolean z = vw0.R0;
+                        nw0Var.e.R.R(new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, gw0Var);
+                        break;
+                    }
                 }
                 break;
-            default:
-                nx0Var.R = false;
-                nx0Var.T = 0L;
-                nx0Var.a0 = false;
-                nx0Var.b = str;
-                nx0Var.a();
-                ix0 ix0Var2 = nx0Var.a;
-                if (ix0Var2 != null) {
-                    ix0Var2.onResume();
-                    nx0Var.a.loadUrl(str);
+            case 1:
+                nw0 nw0Var2 = (nw0) obj4;
+                PermissionRequest permissionRequest2 = (PermissionRequest) obj3;
+                String[] strArr2 = (String[]) obj2;
+                if (!((Boolean) obj).booleanValue()) {
+                    permissionRequest2.deny();
+                    break;
+                } else {
+                    permissionRequest2.grant(new String[]{strArr2[0], strArr2[1]});
+                    nw0Var2.e.R.U = true;
                     break;
                 }
+            default:
+                Path path = (Path) obj3;
+                float[] fArr = (float[]) obj2;
+                Canvas canvas = (Canvas) obj;
+                ew8 ew8Var = ((hw8) obj4).e;
+                View pressedChildView = ew8Var.getPressedChildView();
+                int b3 = pressedChildView == null ? -1 : ew8Var.W(pressedChildView).b();
+                path.rewind();
+                Rect selectorRect = ew8Var.getSelectorRect();
+                RectF rectF = bm.P;
+                rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
+                Arrays.fill(fArr, 0.0f);
+                if (b3 == 0) {
+                    Arrays.fill(fArr, 0, 4, bm.M(12.0f));
+                }
+                if (b3 == ew8Var.getAdapter().b() - 1) {
+                    Arrays.fill(fArr, 4, 8, bm.M(12.0f));
+                }
+                path.addRoundRect(rectF, fArr, Path.Direction.CW);
+                canvas.clipPath(path);
                 break;
         }
     }

@@ -1,52 +1,50 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import java.io.File;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_account_uploadRingtone;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class sx9 {
-    public final /* synthetic */ ky9 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class sx9 implements tw7 {
+    public final int a;
+    public final String b;
+    public boolean c;
 
-    public sx9(ky9 ky9Var) {
-        this.a = ky9Var;
+    public sx9(String str, int i) {
+        this.a = i;
+        this.b = str;
+        xw7.f(i).a(this, xw7.W1);
+        xw7.f(i).a(this, xw7.X1);
+        uf4.I(i).k0(false, ConnectionsManager.FileTypeAudio, str, true);
     }
 
-    public final void a(mm0 mm0Var) {
-        ky9 ky9Var = this.a;
-        ArrayList arrayList = ky9Var.x3;
-        int indexOf = arrayList.indexOf(mm0Var);
-        if (indexOf < 0 || !ky9.A3(mm0Var)) {
-            return;
-        }
-        int T3 = ky9Var.T3(indexOf);
-        if (T3 >= arrayList.size()) {
-            T3 = arrayList.size() - 1;
-        }
-        xw9 xw9Var = ky9Var.V3;
-        if (xw9Var != null) {
-            xw9Var.d();
-        }
-        while (T3 >= indexOf) {
-            arrayList.remove(T3);
-            T3--;
-        }
-        mm0 mm0Var2 = null;
-        mm0 mm0Var3 = indexOf > 0 ? (mm0) arrayList.get(indexOf - 1) : null;
-        if (mm0Var3 != null && !mm0Var3.i && !ky9.A3(mm0Var3) && !ky9.H3(mm0Var3.b)) {
-            mm0Var2 = mm0Var3;
-        }
-        if (arrayList.isEmpty()) {
-            mm0Var2 = new mm0(new TL_iv.pageBlockParagraph(), 0, 0);
-            arrayList.add(mm0Var2);
-        }
-        ky9Var.k3.O(false);
-        xw9 xw9Var2 = ky9Var.V3;
-        if (xw9Var2 != null) {
-            xw9Var2.h();
-        }
-        if (mm0Var2 != null) {
-            ky9Var.post(new ex9(ky9Var, mm0Var2, (byte) 23));
+    public final void a() {
+        int i = this.a;
+        xw7.f(i).n(this, xw7.W1);
+        xw7.f(i).n(this, xw7.X1);
+    }
+
+    @Override // tw7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == xw7.W1) {
+            String str = (String) objArr[0];
+            if (this.c || !str.equals(this.b)) {
+                return;
+            }
+            TLRPC.InputFile inputFile = (TLRPC.InputFile) objArr[1];
+            TLMethod_account_uploadRingtone tLMethod_account_uploadRingtone = new TLMethod_account_uploadRingtone();
+            tLMethod_account_uploadRingtone.file = inputFile;
+            tLMethod_account_uploadRingtone.file_name = inputFile.name;
+            String F = uf4.F(new File(inputFile.name));
+            tLMethod_account_uploadRingtone.mime_type = F;
+            if ("ogg".equals(F)) {
+                tLMethod_account_uploadRingtone.mime_type = "audio/ogg";
+            } else {
+                tLMethod_account_uploadRingtone.mime_type = "audio/mpeg";
+            }
+            ConnectionsManager.getInstance(this.a).sendRequest(tLMethod_account_uploadRingtone, new ef5(this, (byte) 28));
         }
     }
 }

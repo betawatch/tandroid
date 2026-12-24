@@ -13,17 +13,17 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public tva a;
+    public tpa a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        cm.v(this, getResources().getConfiguration());
-        cm.u3(getWindow());
+        bm.v(this, getResources().getConfiguration());
+        bm.v3(getWindow());
         requestWindowFeature(1);
         setTheme(R.style.Theme_TMessages_Transparent);
         super.onCreate(bundle);
@@ -56,16 +56,16 @@ public class ShareActivity extends Activity {
         TLdeserialize.readAttachPath(serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        ug7 ug7Var = new ug7(ztc.w0, TLdeserialize, false, true);
-        ug7Var.k.with_my_score = true;
+        fc7 fc7Var = new fc7(znc.t0, TLdeserialize, false, true);
+        fc7Var.k.with_my_score = true;
         try {
-            tva B0 = tva.B0(this, ug7Var, null, false, string2);
-            this.a = B0;
-            B0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new rp8(this, (byte) 8));
+            tpa C0 = tpa.C0(this, fc7Var, null, false, string2);
+            this.a = C0;
+            C0.setCanceledOnTouchOutside(true);
+            this.a.setOnDismissListener(new qk8(this, (byte) 8));
             this.a.show();
         } catch (Exception e) {
-            pj4.g(e, true);
+            zf4.g(e, true);
             finish();
         }
     }
@@ -74,14 +74,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            tva tvaVar = this.a;
-            if (tvaVar == null || !tvaVar.isShowing()) {
+            tpa tpaVar = this.a;
+            if (tpaVar == null || !tpaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            pj4.g(e, true);
+            zf4.g(e, true);
         }
     }
 }

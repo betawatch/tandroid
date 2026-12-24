@@ -1,94 +1,102 @@
 // default package
 
-import android.media.MediaCodec;
-import android.media.MediaExtractor;
-import android.view.Surface;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.webrtc.EglBase;
-import org.webrtc.SurfaceTextureHelper;
+import java.util.Arrays;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class a21 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c21 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class a21 extends b21 {
+    public static final List c = Arrays.asList(new a21(2), new a21(3), new a21(4), new a21(1), new a21(0));
+    public final /* synthetic */ byte b;
 
-    public /* synthetic */ a21(c21 c21Var, byte b) {
-        this.a = b;
-        this.b = c21Var;
+    public /* synthetic */ a21(byte b) {
+        this.b = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        c21 c21Var = this.b;
-        switch (b) {
+    public static a21 o(int i) {
+        List list = c;
+        if (i >= 0 && i <= list.size()) {
+            return (a21) list.get(i);
+        }
+        ad5.j("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        return null;
+    }
+
+    @Override // b21
+    public final float a() {
+        return 1.0f;
+    }
+
+    @Override // b21
+    public final int d() {
+        switch (this.b) {
             case 0:
-                c21Var.u = true;
-                c21Var.c.removeCallbacksAndMessages(null);
-                MediaExtractor mediaExtractor = c21Var.n;
-                if (mediaExtractor != null) {
-                    mediaExtractor.release();
-                    c21Var.n = null;
-                }
-                c21Var.m = -1L;
-                c21Var.r.clear();
-                MediaCodec mediaCodec = c21Var.g;
-                if (mediaCodec != null) {
-                    try {
-                        mediaCodec.stop();
-                    } catch (Throwable unused) {
-                    }
-                    c21Var.g.release();
-                    c21Var.g = null;
-                }
-                c21Var.h = null;
-                SurfaceTextureHelper surfaceTextureHelper = c21Var.d;
-                if (surfaceTextureHelper != null) {
-                    surfaceTextureHelper.stopListening();
-                    c21Var.d.dispose();
-                    c21Var.d = null;
-                }
-                Surface surface = c21Var.e;
-                if (surface != null) {
-                    surface.release();
-                    c21Var.e = null;
-                }
-                c21Var.b.quitSafely();
-                return;
+                return R.drawable.photo_arrowshape;
             case 1:
-                try {
-                    EglBase eglBase = VideoCapturerDevice.getEglBase();
-                    SurfaceTextureHelper create = SurfaceTextureHelper.create("BroadcastTileTexture", eglBase != null ? eglBase.getEglBaseContext() : null);
-                    c21Var.d = create;
-                    if (create == null) {
-                        throw new IllegalStateException("no SurfaceTextureHelper");
-                    }
-                    c21Var.e = new Surface(c21Var.d.getSurfaceTexture());
-                    c21Var.d.startListening(new b21(c21Var, b2));
-                    return;
-                } catch (Throwable th) {
-                    c21Var.v.b(c21Var.a, th);
-                    return;
-                }
+                return R.drawable.msg_msgbubble;
+            case 2:
+                return R.drawable.photo_circle;
+            case 3:
+                return R.drawable.photo_rectangle;
             default:
-                c21Var.t = false;
-                if (c21Var.u || c21Var.e == null) {
-                    return;
-                }
-                try {
-                    c21Var.a();
-                    if (c21Var.f.isEmpty() || c21Var.t || c21Var.u) {
-                        return;
-                    }
-                    c21Var.t = true;
-                    c21Var.c.postDelayed(new a21(c21Var, (byte) 2), 16L);
-                    return;
-                } catch (Throwable th2) {
-                    c21Var.v.b(c21Var.a, th2);
-                    return;
-                }
+                return R.drawable.photo_star;
+        }
+    }
+
+    @Override // b21
+    public final String h(int i) {
+        if (i == 0 || i == 1) {
+            return "shape";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brush";
+    }
+
+    public final int l() {
+        switch (this.b) {
+            case 0:
+                return R.drawable.photo_arrowshape;
+            case 1:
+                return R.drawable.msg_msgbubble2;
+            case 2:
+                return R.drawable.photo_circle_fill;
+            case 3:
+                return R.drawable.photo_rectangle_fill;
+            default:
+                return R.drawable.photo_star_fill;
+        }
+    }
+
+    public final String m() {
+        switch (this.b) {
+            case 0:
+                return wi6.M0(2131747269, null);
+            case 1:
+                return wi6.M0(2131747267, null);
+            case 2:
+                return wi6.M0(2131747266, null);
+            case 3:
+                return wi6.M0(2131747255, null);
+            default:
+                return wi6.M0(2131747254, null);
+        }
+    }
+
+    public final int n() {
+        switch (this.b) {
+            case 0:
+                return 4;
+            case 1:
+                return 3;
+            case 2:
+                return 0;
+            case 3:
+                return 1;
+            default:
+                return 2;
         }
     }
 }

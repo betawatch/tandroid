@@ -1,34 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
+import com.google.android.gms.common.api.Scope;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
 public abstract class rld {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+    public static final oy5 a;
+    public static final ap b;
 
-    public rld(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-    }
-
-    public abstract Canvas a();
-
-    public abstract void b();
-
-    public abstract void c(Canvas canvas, float f);
-
-    public abstract void d();
-
-    public boolean e() {
-        return true;
-    }
-
-    public void f() {
+    static {
+        yo yoVar = new yo();
+        oy5 oy5Var = new oy5((byte) 2);
+        a = oy5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new ap("SignIn.API", oy5Var, yoVar);
     }
 }

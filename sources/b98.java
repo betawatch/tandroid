@@ -1,43 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class b98 implements vc9 {
-    public static final tr7 c = new tr7(14);
-    public static final lu2 d = new lu2(6);
-    public aj3 a;
-    public volatile vc9 b;
+import android.animation.ValueAnimator;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public b98(tr7 tr7Var, vc9 vc9Var) {
-        this.a = tr7Var;
-        this.b = vc9Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class b98 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n98 b;
+
+    public /* synthetic */ b98(n98 n98Var, byte b) {
+        this.a = b;
+        this.b = n98Var;
     }
 
-    public final void a(aj3 aj3Var) {
-        vc9 vc9Var;
-        vc9 vc9Var2;
-        vc9 vc9Var3 = this.b;
-        lu2 lu2Var = d;
-        if (vc9Var3 != lu2Var) {
-            aj3Var.g(vc9Var3);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        n98 n98Var = this.b;
+        switch (b) {
+            case 0:
+                EditTextBoldCursor editTextBoldCursor = n98Var.r;
+                if (!n98Var.Q && n98Var.isAttachedToWindow() && n98Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
+                    editTextBoldCursor.requestFocus();
+                    bm.I3(editTextBoldCursor);
+                    break;
+                }
+                break;
+            default:
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(n98Var.b0, 0.0f);
+                n98Var.T = ofFloat;
+                ofFloat.addUpdateListener(new c98(n98Var, (byte) 0));
+                ofFloat.addListener(new t58(n98Var, (byte) 2));
+                ofFloat.setDuration(420L);
+                ofFloat.setInterpolator(a73.h);
+                ofFloat.start();
+                break;
         }
-        synchronized (this) {
-            vc9Var = this.b;
-            if (vc9Var != lu2Var) {
-                vc9Var2 = vc9Var;
-            } else {
-                this.a = new mt6(this.a, aj3Var, (byte) 14);
-                vc9Var2 = null;
-            }
-        }
-        if (vc9Var2 != null) {
-            aj3Var.g(vc9Var);
-        }
-    }
-
-    @Override // vc9
-    public final Object get() {
-        return this.b.get();
     }
 }

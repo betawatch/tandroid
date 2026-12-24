@@ -1,10 +1,13 @@
 // default package
 
-import android.content.Context;
-import java.util.concurrent.Executor;
+import android.media.MediaPlayer;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface bzc {
-    dzc a(Context context, rp2 rp2Var, czc czcVar, Executor executor, long j, boolean z);
+public final /* synthetic */ class bzc implements MediaPlayer.OnPreparedListener {
+    @Override // android.media.MediaPlayer.OnPreparedListener
+    public final void onPrepared(MediaPlayer mediaPlayer) {
+        VoIPPreNotificationService.lambda$startRinging$0(mediaPlayer);
+    }
 }

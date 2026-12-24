@@ -1,89 +1,28 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_keyboard;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iw0 implements yu7, vo3 {
-    public final /* synthetic */ nx0 a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ TL_keyboard.TL_buttonTypeRequestPeer d;
-    public final /* synthetic */ kx0 e;
+public final /* synthetic */ class iw0 implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zw3 b;
 
-    public /* synthetic */ iw0(nx0 nx0Var, boolean[] zArr, String str, TL_keyboard.TL_buttonTypeRequestPeer tL_buttonTypeRequestPeer, kx0 kx0Var) {
-        this.a = nx0Var;
-        this.b = zArr;
-        this.c = str;
-        this.d = tL_buttonTypeRequestPeer;
-        this.e = kx0Var;
+    public /* synthetic */ iw0(zw3 zw3Var, byte b) {
+        this.a = b;
+        this.b = zw3Var;
     }
 
-    @Override // vo3
-    public final boolean I() {
-        return false;
-    }
-
-    @Override // yu7
-    public final void a(ArrayList arrayList) {
-        if (arrayList.isEmpty()) {
-            return;
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        zw3 zw3Var = this.b;
+        switch (b) {
+            case 0:
+                bm.x1(zw3Var);
+                bm.h3((Runnable) obj, 80L);
+                break;
+            default:
+                zw3Var.I(((Integer) obj).intValue());
+                break;
         }
-        this.b[0] = true;
-        TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
-        nx0 nx0Var = this.a;
-        ep7.s1(nx0Var.Q);
-        tL_messages_sendBotRequestedPeer.peer = ep7.n1(nx0Var.b0);
-        String str = this.c;
-        tL_messages_sendBotRequestedPeer.webapp_req_id = str;
-        tL_messages_sendBotRequestedPeer.button_id = this.d.button_id;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            tL_messages_sendBotRequestedPeer.requested_peers.add(ep7.s1(nx0Var.Q).j1(((Long) obj).longValue()));
-        }
-        ConnectionsManager.getInstance(nx0Var.Q).sendRequestTyped(tL_messages_sendBotRequestedPeer, new tc((byte) 0), new aw0(nx0Var, this.e, str, (byte) 2));
-    }
-
-    @Override // vo3
-    public final boolean t(bp3 bp3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, lic licVar) {
-        byte b = 1;
-        if (!arrayList.isEmpty()) {
-            this.b[0] = true;
-            TLRPC.TL_messages_sendBotRequestedPeer tL_messages_sendBotRequestedPeer = new TLRPC.TL_messages_sendBotRequestedPeer();
-            nx0 nx0Var = this.a;
-            ep7.s1(nx0Var.Q);
-            tL_messages_sendBotRequestedPeer.peer = ep7.n1(nx0Var.b0);
-            String str = this.c;
-            tL_messages_sendBotRequestedPeer.webapp_req_id = str;
-            tL_messages_sendBotRequestedPeer.button_id = this.d.button_id;
-            HashSet hashSet = new HashSet();
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                hashSet.add(Long.valueOf(((rr7) obj).a));
-            }
-            Iterator it = hashSet.iterator();
-            while (it.hasNext()) {
-                tL_messages_sendBotRequestedPeer.requested_peers.add(ep7.s1(nx0Var.Q).j1(((Long) it.next()).longValue()));
-            }
-            ConnectionsManager.getInstance(nx0Var.Q).sendRequestTyped(tL_messages_sendBotRequestedPeer, new tc((byte) 0), new aw0(nx0Var, this.e, str, b));
-        }
-        bp3Var.finishFragment();
-        return true;
-    }
-
-    @Override // vo3
-    public final boolean v(bp3 bp3Var) {
-        return false;
     }
 }

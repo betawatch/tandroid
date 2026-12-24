@@ -1,33 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ye9 extends na {
+    public final vf9 c;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ye9 extends bn9 {
-    public q23 j3;
-    public lf9 k3;
+    public ye9(int i, vf9 vf9Var) {
+        super(i, false);
+        this.c = vf9Var;
+    }
 
-    @Override // bn9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        Canvas canvas2;
-        int i;
-        if (this.k3 != null) {
-            canvas2 = canvas;
-            i = canvas2.saveLayer(0.0f, 0.0f, getWidth(), getHeight(), null);
-        } else {
-            canvas2 = canvas;
-            i = -1;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        q23 q23Var = this.j3;
-        if (q23Var != null) {
-            q23Var.x(canvas2);
+        if (obj != null && ye9.class == obj.getClass()) {
+            ye9 ye9Var = (ye9) obj;
+            int i = this.a;
+            int i2 = ye9Var.a;
+            if (i == i2 && (i == 0 || i == 3)) {
+                vf9 vf9Var = this.c;
+                return vf9Var != null && vf9Var.equals(ye9Var.c);
+            }
+            if (i == i2) {
+                return true;
+            }
         }
-        super.dispatchDraw(canvas2);
-        lf9 lf9Var = this.k3;
-        if (lf9Var != null) {
-            lf9Var.x(canvas2);
-            canvas2.restoreToCount(i);
-        }
+        return false;
     }
 }

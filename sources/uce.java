@@ -1,25 +1,11 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
-
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class uce {
-    public static final wde a = new wde();
-    public static final xde b = new xde();
-
-    public void a(long j, Object obj) {
-        Object unmodifiableList;
-        List list = (List) vpe.l(j, obj);
-        if (list instanceof pce) {
-            unmodifiableList = ((pce) list).i();
-        } else if (wde.c.isAssignableFrom(list.getClass())) {
-            return;
-        } else {
-            unmodifiableList = DesugarCollections.unmodifiableList(list);
-        }
-        vpe.d(j, obj, unmodifiableList);
+    public static es2 a() {
+        es2 es2Var = new es2(true);
+        es2Var.y(null);
+        return es2Var;
     }
-
-    public abstract void b(x8e x8eVar, x8e x8eVar2, long j);
 }

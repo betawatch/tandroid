@@ -1,20 +1,17 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ixf implements eu9 {
-    public final Status a;
-    public final dvd b;
-
-    public ixf(Status status, dvd dvdVar) {
-        this.a = status;
-        this.b = dvdVar;
+public final class ixf {
+    public final boolean equals(Object obj) {
+        return obj == this || (obj instanceof ixf);
     }
 
-    @Override // eu9
-    public final Status a() {
-        return this.a;
+    public final int hashCode() {
+        return -535171828;
+    }
+
+    public final String toString() {
+        return "MLKitLoggingOptions{libraryName=subject-segmentation, enableFirelog=true, firelogEventType=1}";
     }
 }

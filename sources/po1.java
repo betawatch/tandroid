@@ -1,48 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class po1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zw1 b;
-    public final /* synthetic */ cba c;
-    public final /* synthetic */ String d;
+import android.view.View;
 
-    public /* synthetic */ po1(zw1 zw1Var, cba cbaVar, String str, byte b) {
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class po1 implements View.OnLongClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
+
+    public /* synthetic */ po1(zv1 zv1Var, byte b) {
         this.a = b;
-        this.b = zw1Var;
-        this.c = cbaVar;
-        this.d = str;
+        this.b = zv1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View.OnLongClickListener
+    public final boolean onLongClick(View view) {
+        fc7 fc7Var;
+        fc7 fc7Var2;
         byte b = this.a;
-        String str = this.d;
-        cba cbaVar = this.c;
-        zw1 zw1Var = this.b;
+        zv1 zv1Var = this.b;
         switch (b) {
             case 0:
-                cbaVar.dismiss();
-                cm.g(str);
-                d51.b0(zw1Var).i(on6.M0(2131745941, null)).j();
-                break;
+                return zv1Var.L9();
             case 1:
-                zw1Var.getClass();
-                cbaVar.dismiss();
-                cm.g(str);
-                d51.b0(zw1Var).i(on6.M0(2131742718, null)).j();
-                break;
-            case 2:
-                cbaVar.dismiss();
-                cm.g(str);
-                d51.b0(zw1Var).i(on6.M0(2131752528, null)).j();
-                break;
+                zv1 zv1Var2 = this.b;
+                byte b2 = zv1Var2.sc;
+                if (b2 == 1 && (fc7Var2 = zv1Var2.I5) != null) {
+                    zv1Var2.k(fc7Var2.i1(), 0, true, 0, true, 0);
+                    return true;
+                }
+                if (zv1Var2.y5 == null || b2 != 2 || (fc7Var = zv1Var2.G5) == null) {
+                    return false;
+                }
+                zv1Var2.k(fc7Var.i1(), 0, true, 0, true, 0);
+                return true;
             default:
-                cbaVar.dismiss();
-                cm.g("@".concat(str));
-                d51.b0(zw1Var).i(on6.M0(2131743187, null)).j();
-                break;
+                fc7 fc7Var3 = zv1Var.w5;
+                if (fc7Var3 == null) {
+                    return false;
+                }
+                if (!bm.g(fc7Var3.T0)) {
+                    return true;
+                }
+                new j41(u21.a(zv1Var.getParentActivity()), zv1Var.Ia).k(false).j();
+                return true;
         }
     }
 }

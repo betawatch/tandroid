@@ -1,43 +1,47 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ssd extends yo9 {
-    public final Context a;
-    public final /* synthetic */ ua5 b;
+public final class ssd extends c4 {
+    public static final Parcelable.Creator<ssd> CREATOR = new psd((byte) 3);
+    public final float a;
+    public final float b;
+    public final float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ssd(ua5 ua5Var, Context context) {
-        super(Looper.myLooper() == null ? Looper.getMainLooper() : Looper.myLooper(), (byte) 1);
-        this.b = ua5Var;
-        this.a = context.getApplicationContext();
+    public ssd(float f, float f2, float f3) {
+        this.a = f;
+        this.b = f2;
+        this.c = f3;
     }
 
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 39);
-            sb.append("Don't know how to handle this message: ");
-            sb.append(i);
-            Log.w("GoogleApiAvailability", sb.toString());
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int i2 = va5.a;
-        ua5 ua5Var = this.b;
-        Context context = this.a;
-        int c = ua5Var.c(context, i2);
-        int i3 = ob5.e;
-        if (c == 1 || c == 2 || c == 3 || c == 9) {
-            Intent a = ua5Var.a(c, context, "n");
-            ua5Var.g(context, c, a == null ? null : PendingIntent.getActivity(context, 0, a, 201326592));
+        if (!(obj instanceof ssd)) {
+            return false;
         }
+        ssd ssdVar = (ssd) obj;
+        return this.a == ssdVar.a && this.b == ssdVar.b && this.c == ssdVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Float.valueOf(this.a), Float.valueOf(this.b), Float.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeFloat(this.a);
+        ucf.q(parcel, 3, 4);
+        parcel.writeFloat(this.b);
+        ucf.q(parcel, 4, 4);
+        parcel.writeFloat(this.c);
+        ucf.s(parcel, r);
     }
 }

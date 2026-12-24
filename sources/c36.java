@@ -1,15 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface c36 {
-    Object a(oc3 oc3Var);
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    Object b(v03 v03Var);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class c36 extends FrameLayout {
+    public View a;
+    public TextView b;
 
-    Object c(xz4 xz4Var, v03 v03Var);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30));
+    }
 
-    du4 d();
-
-    Object e(l05 l05Var, v03 v03Var);
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
 }

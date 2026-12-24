@@ -1,41 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class s81 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ gfa c;
-    public final /* synthetic */ long[] d;
-    public final /* synthetic */ t81 e;
+import java.util.ArrayList;
 
-    public /* synthetic */ s81(boolean[] zArr, gfa gfaVar, long[] jArr, t81 t81Var, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = gfaVar;
-        this.d = jArr;
-        this.e = t81Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class s81 extends r81 {
+    public final ArrayList f;
+    public final /* synthetic */ g91 h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s81(g91 g91Var, int i) {
+        super(i);
+        this.h = g91Var;
+        this.f = new ArrayList();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                cm.f3(new s81(this.b, this.c, this.d, this.e, (byte) 1));
-                break;
-            default:
-                this.b[0] = true;
-                this.c.f(1.0f);
-                long[] jArr = this.d;
-                long j = jArr[0];
-                t81 t81Var = this.e;
-                if (j <= 0) {
-                    t81Var.dismiss();
-                    break;
-                } else {
-                    cm.g3(new rt0(t81Var, (byte) 15), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
-                    break;
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return !(this instanceof b91);
+    }
+
+    @Override // r81
+    public void F() {
+        ArrayList arrayList = this.f;
+        arrayList.clear();
+        ArrayList arrayList2 = this.e;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        m81 m81Var = this.h.h;
+        if (m81Var != null) {
+            byte b = this.d;
+            ArrayList arrayList3 = b == 1 ? m81Var.d : b == 2 ? m81Var.e : b == 3 ? m81Var.f : b == 5 ? m81Var.g : b == 4 ? m81Var.h : null;
+            if (arrayList3 != null) {
+                for (int i = 0; i < arrayList3.size(); i++) {
+                    l81 l81Var = (l81) arrayList3.get(i);
+                    z81 z81Var = new z81(2, true);
+                    z81Var.d = l81Var;
+                    arrayList2.add(z81Var);
                 }
+            }
         }
+        E(arrayList, arrayList2);
     }
 }

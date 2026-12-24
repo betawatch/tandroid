@@ -1,35 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ba0 extends y23 {
-    public final String a;
-    public final String b;
+public final class ba0 {
+    public long a;
+    public String b;
+    public ea0 c;
+    public oa0 d;
+    public pa0 e;
+    public ta0 f;
+    public byte g;
 
-    public ba0(String str, String str2) {
-        this.a = str;
-        this.b = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ca0 a() {
+        String str;
+        ea0 ea0Var;
+        oa0 oa0Var;
+        if (this.g == 1 && (str = this.b) != null && (ea0Var = this.c) != null && (oa0Var = this.d) != null) {
+            return new ca0(this.a, str, ea0Var, oa0Var, this.e, this.f);
         }
-        if (!(obj instanceof y23)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if ((this.g & 1) == 0) {
+            sb.append(" timestamp");
         }
-        ba0 ba0Var = (ba0) ((y23) obj);
-        return this.a.equals(ba0Var.a) && this.b.equals(ba0Var.b);
-    }
-
-    public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("CustomAttribute{key=");
-        sb.append(this.a);
-        sb.append(", value=");
-        return y40.k(sb, this.b, "}");
+        if (this.b == null) {
+            sb.append(" type");
+        }
+        if (this.c == null) {
+            sb.append(" app");
+        }
+        if (this.d == null) {
+            sb.append(" device");
+        }
+        cub.b(xu2.m("Missing required properties:", sb));
+        return null;
     }
 }

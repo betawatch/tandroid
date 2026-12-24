@@ -1,94 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.widget.Button;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ub9 extends Button {
-    public final RectF a;
-    public final Paint b;
-    public boolean c;
-    public float d;
-    public long e;
-    public int f;
+public final class ub9 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ m52 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ac9 c;
+    public final /* synthetic */ TextView d;
+    public final /* synthetic */ pv0 e;
+    public final /* synthetic */ cqc f;
+    public final /* synthetic */ de[] g;
+    public final /* synthetic */ View h;
 
-    public ub9(Context context) {
-        super(context);
-        setAllCaps(false);
-        setTextSize(1, 14.0f);
-        setTypeface(cm.o());
-        setOutlineProvider(null);
-        wof.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
-        int M = cm.M(60.0f);
-        setMinWidth(M);
-        setMinimumWidth(M);
-        this.a = new RectF();
-        Paint paint = new Paint(1);
-        this.b = paint;
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(cm.M(2.0f));
+    public ub9(m52 m52Var, int i, ac9 ac9Var, TextView textView, pv0 pv0Var, cqc cqcVar, de[] deVarArr, View view) {
+        this.a = m52Var;
+        this.b = i;
+        this.c = ac9Var;
+        this.d = textView;
+        this.e = pv0Var;
+        this.f = cqcVar;
+        this.g = deVarArr;
+        this.h = view;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.c != z) {
-            this.c = z;
-            if (!z2) {
-                this.d = z ? 1.0f : 0.0f;
-            }
-            this.e = System.currentTimeMillis();
-            invalidate();
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.c || this.d != 0.0f) {
-            int measuredWidth = getMeasuredWidth() - cm.M(11.0f);
-            float f = measuredWidth;
-            float M = cm.M(3.0f);
-            float M2 = cm.M(8.0f) + measuredWidth;
-            float M3 = cm.M(11.0f);
-            RectF rectF = this.a;
-            rectF.set(f, M, M2, M3);
-            int min = Math.min(v18.d4, (int) (this.d * 255.0f));
-            Paint paint = this.b;
-            paint.setAlpha(min);
-            canvas.drawArc(rectF, this.f, 220.0f, false, paint);
-            long currentTimeMillis = System.currentTimeMillis();
-            if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
-                long j = currentTimeMillis - this.e;
-                int i = (int) (this.f + ((360 * j) / 2000.0f));
-                this.f = i - ((i / 360) * 360);
-                boolean z = this.c;
-                float f2 = this.d;
-                if (z) {
-                    if (f2 < 1.0f) {
-                        float f3 = (j / 200.0f) + f2;
-                        this.d = f3;
-                        if (f3 > 1.0f) {
-                            this.d = 1.0f;
-                        }
-                    }
-                } else if (f2 > 0.0f) {
-                    float f4 = f2 - (j / 200.0f);
-                    this.d = f4;
-                    if (f4 < 0.0f) {
-                        this.d = 0.0f;
-                    }
-                }
-            }
-            this.e = currentTimeMillis;
-            postInvalidateOnAnimation();
+        m52 m52Var = this.a;
+        String obj = m52Var.getText().toString();
+        if (obj.length() <= 0 || obj.length() > 32) {
+            bm.D3(m52Var);
+            return true;
         }
-    }
-
-    public void setProgressColor(int i) {
-        this.b.setColor(i);
+        bc9 f = bc9.f(this.b);
+        ac9 ac9Var = this.c;
+        int i2 = ac9Var == null ? -1 : ac9Var.a;
+        ac9 d = f.d(obj);
+        if (d != null && d.a != i2) {
+            bm.D3(m52Var);
+            this.d.setText(wi6.M0(2131752637, null));
+            this.e.a(Boolean.TRUE);
+            return true;
+        }
+        this.f.a(obj);
+        de[] deVarArr = this.g;
+        de deVar = deVarArr[0];
+        if (deVar != null) {
+            deVar.dismiss();
+        }
+        if (deVarArr[0] == xb9.f) {
+            xb9.f = null;
+        }
+        View view = this.h;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

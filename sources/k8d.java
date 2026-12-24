@@ -1,69 +1,55 @@
 // default package
 
-import java.util.Locale;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class k8d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ s8d b;
+public final /* synthetic */ class k8d implements ko3, vd {
+    public final /* synthetic */ m8d a;
 
-    public /* synthetic */ k8d(s8d s8dVar, byte b) {
-        this.a = b;
-        this.b = s8dVar;
+    public /* synthetic */ k8d(m8d m8dVar) {
+        this.a = m8dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        s8d s8dVar = this.b;
-        switch (b) {
-            case 0:
-                s8dVar.h(true);
-                break;
-            case 1:
-                if (s8dVar.c == 2) {
-                    if (s8dVar.y != 0) {
-                        StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
-                        sb.append(s8dVar.y);
-                        sb.append(" in=");
-                        sb.append(s8dVar.w);
-                        sb.append("B out=");
-                        sb.append(s8dVar.x);
-                        sb.append("B (ratio ");
-                        sb.append(s8dVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(s8dVar.w / s8dVar.x)) : "-");
-                        sb.append(", expect 3.00 at 48 kHz) source=");
-                        le9.s(s8dVar.I == 2 ? "AudioRecorderV2" : "none", sb);
-                        break;
-                    } else {
-                        pj4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                if (s8dVar.c == 2) {
-                    s8dVar.x();
-                    break;
-                }
-                break;
-            case 3:
-                s8dVar.v();
-                zw1 zw1Var = s8dVar.b.a.H3;
-                if (zw1Var != null) {
-                    zw1Var.presentFragment(new k6b());
-                    break;
-                }
-                break;
-            default:
-                boolean z = s8dVar.c == 4;
-                s8dVar.j("field send preview", false);
-                j8d j8dVar = s8dVar.R;
-                if (j8dVar != null) {
-                    cm.g3(new gyc(s8dVar, j8dVar, (byte) 23), z ? 470L : 60L);
-                    break;
-                }
-                break;
+    @Override // ko3
+    public final void a(kp6 kp6Var, ArrayList arrayList) {
+        m8d m8dVar = this.a;
+        ArrayList arrayList2 = m8dVar.s;
+        if (m8dVar.r) {
+            return;
+        }
+        arrayList2.clear();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            lo3 lo3Var = (lo3) obj;
+            TLObject tLObject = lo3Var.a;
+            if ((tLObject instanceof TLRPC.User) && m8d.e0((TLRPC.User) tLObject)) {
+                arrayList2.add((TLRPC.User) lo3Var.a);
+            }
+        }
+        za zaVar = m8dVar.a;
+        if (zaVar != null) {
+            zaVar.g3.O(true);
+        }
+    }
+
+    @Override // vd
+    public final void u(de deVar, int i) {
+        m8d m8dVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            m8dVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 }

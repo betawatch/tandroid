@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class mle implements j58 {
+public final class mle implements m08 {
     public static final mle a = new mle();
-    public static final fi4 b = new fi4("durationMs", y40.o(cyb.l(nxd.class, new mwd(1))));
-    public static final fi4 c = new fi4("imageSource", y40.o(cyb.l(nxd.class, new mwd(2))));
-    public static final fi4 d = new fi4("imageFormat", y40.o(cyb.l(nxd.class, new mwd(3))));
-    public static final fi4 e = new fi4("imageByteSize", y40.o(cyb.l(nxd.class, new mwd(4))));
-    public static final fi4 f = new fi4("imageWidth", y40.o(cyb.l(nxd.class, new mwd(5))));
-    public static final fi4 g = new fi4("imageHeight", y40.o(cyb.l(nxd.class, new mwd(6))));
-    public static final fi4 h = new fi4("rotationDegrees", y40.o(cyb.l(nxd.class, new mwd(7))));
 
-    @Override // g94
-    public final void a(Object obj, Object obj2) {
-        yaf yafVar = (yaf) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, yafVar.a);
-        k58Var.a(c, yafVar.b);
-        k58Var.a(d, yafVar.c);
-        k58Var.a(e, yafVar.d);
-        k58Var.a(f, yafVar.e);
-        k58Var.a(g, yafVar.f);
-        k58Var.a(h, yafVar.g);
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 4)), 5)), 6)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

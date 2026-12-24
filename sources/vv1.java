@@ -1,39 +1,20 @@
 // default package
 
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vv1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jw1 b;
-    public final /* synthetic */ TLRPC.Chat c;
+public final class vv1 extends AnimatorListenerAdapter {
+    public final /* synthetic */ cp7 a;
 
-    public /* synthetic */ vv1(jw1 jw1Var, TLRPC.Chat chat, byte b) {
-        this.a = b;
-        this.b = jw1Var;
-        this.c = chat;
+    public vv1(cp7 cp7Var) {
+        this.a = cp7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Chat chat = this.c;
-        jw1 jw1Var = this.b;
-        switch (b) {
-            case 0:
-                d51.b0(jw1Var.a).Q(R.raw.contact_check, 36, on6.a0(null, null, 2131742255, chat.title)).k(true);
-                break;
-            case 1:
-                jw1Var.j(chat);
-                break;
-            case 2:
-                jw1Var.a(chat);
-                break;
-            default:
-                jw1Var.a.Ea(chat);
-                break;
-        }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        super.onAnimationEnd(animator);
+        this.a.u(1.0f);
     }
 }

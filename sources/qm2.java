@@ -1,109 +1,63 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
+import android.text.SpannableString;
+import android.text.style.CharacterStyle;
+import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class qm2 {
-    public int a;
-    public float b;
-    public float c;
-    public Object d;
-    public Object e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public class qm2 extends SpannableString {
+    public static final /* synthetic */ int b = 0;
+    public volatile boolean a;
 
-    public qm2(pm2 pm2Var) {
-        this.d = pm2Var;
+    public qm2(CharSequence charSequence) {
+        super(charSequence);
+        this.a = false;
     }
 
-    public final boolean a(View view, MotionEvent motionEvent) {
-        pm2 pm2Var = (pm2) this.d;
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            b(view, x, y);
-            if (pm2Var.b0(x, y)) {
-                this.a |= 1;
-                this.b = x;
-                this.c = y;
-                pm2Var.N();
-                if (pm2Var.r0() && view != null) {
-                    if (((nd2) this.e) != null) {
-                        wd5.i();
-                        return false;
-                    }
-                    this.a |= 2;
-                    nd2 nd2Var = new nd2(this, view, (byte) 18);
-                    this.e = nd2Var;
-                    view.postDelayed(nd2Var, pm2Var.getLongPressDuration());
-                    return true;
-                }
-            }
-        }
-        if (action == 1) {
-            int i = this.a;
-            if ((i & 1) != 0) {
-                if ((i & 4) != 0) {
-                    pm2Var.h(view, x, y);
-                    this.a &= -5;
-                } else {
-                    pm2Var.v(x, y);
-                    if ((this.a & 256) == 0 && view != null) {
-                        view.playSoundEffect(0);
-                    }
-                }
-                b(view, x, y);
-                return true;
-            }
-        } else if (action != 2) {
-            if (action == 3 && (this.a & 1) != 0) {
-                b(view, x, y);
-                return true;
-            }
-        } else if ((this.a & 1) != 0) {
-            pm2Var.m(x, y);
-            if ((this.a & 4) != 0) {
-                pm2Var.j0(view, x, y);
-                return true;
-            }
-            if (pm2Var.D() && Math.max(Math.abs(this.b - x), Math.abs(this.c - y)) > ViewConfiguration.get(view.getContext()).getScaledTouchSlop() * 1.89f) {
-                b(view, x, y);
-                return true;
-            }
-        }
-        return (this.a & 1) != 0;
+    public final int a(CharacterStyle characterStyle) {
+        return super.getSpanEnd(characterStyle);
     }
 
-    public final void b(View view, float f, float f2) {
-        pm2 pm2Var = (pm2) this.d;
-        int i = this.a;
-        if ((i & 2) != 0) {
-            this.a = i & (-3);
-            nd2 nd2Var = (nd2) this.e;
-            if (nd2Var == null) {
-                wd5.i();
-                return;
-            } else {
-                view.removeCallbacks(nd2Var);
-                this.e = null;
-            }
+    public final int b(CharacterStyle characterStyle) {
+        return super.getSpanStart(characterStyle);
+    }
+
+    public final Object[] c(int i, int i2, Class cls) {
+        return super.getSpans(i, i2, cls);
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanEnd(Object obj) {
+        if (this.a) {
+            return super.getSpanEnd(obj);
         }
-        int i2 = this.a;
-        if ((i2 & 8) != 0) {
-            this.a = i2 & (-9);
-            pm2Var.r(view, f, f2);
+        return -1;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanFlags(Object obj) {
+        if (this.a) {
+            return super.getSpanFlags(obj);
         }
-        int i3 = this.a;
-        if ((i3 & 4) != 0) {
-            pm2Var.h(view, f, f2);
-            i3 = this.a & (-5);
-            this.a = i3;
+        return 0;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int getSpanStart(Object obj) {
+        if (this.a) {
+            return super.getSpanStart(obj);
         }
-        if ((i3 & 1) != 0) {
-            pm2Var.R();
-            this.a &= -2;
-        }
+        return -1;
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public Object[] getSpans(int i, int i2, Class cls) {
+        return !this.a ? (Object[]) Array.newInstance((Class<?>) cls, 0) : super.getSpans(i, i2, cls);
+    }
+
+    @Override // android.text.SpannableString, android.text.Spanned
+    public int nextSpanTransition(int i, int i2, Class cls) {
+        return !this.a ? i2 : super.nextSpanTransition(i, i2, cls);
     }
 }

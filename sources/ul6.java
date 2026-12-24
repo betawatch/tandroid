@@ -1,54 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ul6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wl6 b;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ul6(wl6 wl6Var, byte b) {
-        this.a = b;
-        this.b = wl6Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ul6 implements OnSuccessListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ cp6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ TLRPC.auth_SentCode d;
+    public final /* synthetic */ Bundle e;
+    public final /* synthetic */ boolean f;
+
+    public /* synthetic */ ul6(cp6 cp6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = cp6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        wl6 wl6Var = this.b;
-        switch (b) {
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
             case 0:
-                wl6Var.u();
-                v18.f(wl6Var.e).k(v18.H2, Long.valueOf(wl6Var.s.id));
-                wl6Var.E(true);
-                break;
-            case 1:
-                wl6Var.A();
-                break;
-            case 2:
-                wl6Var.B();
-                break;
-            case 3:
-                v18.f(wl6Var.e).k(v18.H2, Long.valueOf(wl6Var.j()));
-                break;
-            case 4:
-            case 7:
-                wl6Var.G();
-                break;
-            case 5:
-                wl6Var.B();
-                break;
-            case 6:
-                if (!wl6Var.w) {
-                    wl6Var.x();
-                    break;
-                }
-                break;
-            case 8:
-                wl6Var.A();
+                this.b.C1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 break;
             default:
-                wl6Var.f();
+                this.b.D1(this.c, this.d, this.e, this.f, (m3a) obj);
                 break;
         }
+    }
+
+    public /* synthetic */ ul6(cp6 cp6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = cp6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

@@ -1,26 +1,38 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class ed5 extends PasscodeActivity {
-    public final /* synthetic */ boolean[] a0;
-    public final /* synthetic */ yvc b0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ed5 implements vpc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jg5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ed5(boolean[] zArr, yvc yvcVar) {
-        super(3);
-        this.a0 = zArr;
-        this.b0 = yvcVar;
+    public /* synthetic */ ed5(jg5 jg5Var, byte b) {
+        this.a = b;
+        this.b = jg5Var;
     }
 
-    @Override // org.telegram.ui.PasscodeActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.a0[0]) {
-            return;
+    @Override // vpc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        jg5 jg5Var = this.b;
+        TLRPC.Updates updates = (TLRPC.Updates) obj;
+        switch (b) {
+            case 0:
+                if (updates != null) {
+                    pk7.u1(jg5Var.j1.a).b4(updates, false);
+                } else {
+                    jg5Var.getClass();
+                }
+                bm.g3(new wc5(jg5Var, (byte) 8));
+                break;
+            default:
+                if (updates != null) {
+                    pk7.u1(jg5Var.j1.a).b4(updates, false);
+                    break;
+                }
+                break;
         }
-        this.b0.a("PASSCODE_FAILED");
     }
 }

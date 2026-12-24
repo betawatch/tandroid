@@ -1,144 +1,192 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Set;
-import java.util.SortedSet;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class g06 extends pz5 implements Set, j$.util.Set {
-    public static final /* synthetic */ int c = 0;
-    public transient uz5 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class g06 extends ai9 {
+    public ArrayList c = new ArrayList();
+    public ArrayList d = new ArrayList();
+    public final m6a e;
+    public int f;
+    public Runnable h;
+    public final /* synthetic */ k06 n;
 
-    public static int o(int i) {
-        int max = Math.max(i, 2);
-        if (max >= 751619276) {
-            nif.e("collection too large", max < 1073741824);
-            return TLObject.FLAG_30;
-        }
-        int highestOneBit = Integer.highestOneBit(max - 1) << 1;
-        while (highestOneBit * 0.7d < max) {
-            highestOneBit <<= 1;
-        }
-        return highestOneBit;
+    public g06(k06 k06Var) {
+        this.n = k06Var;
+        m6a m6aVar = new m6a(false);
+        this.e = m6aVar;
+        m6aVar.a = new c45((Object) this, (byte) 16);
     }
 
-    public static g06 p(int i, Object... objArr) {
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return cj9Var.f == 1;
+    }
+
+    @Override // gi9
+    public final int b() {
+        int size = this.c.size();
+        m6a m6aVar = this.e;
+        int size2 = m6aVar.d.size();
+        int size3 = m6aVar.e.size();
+        int i = size + size2;
+        if (size3 != 0) {
+            i += size3 + 1;
+        }
+        int i2 = i + 2;
+        this.f = i2;
+        return i2;
+    }
+
+    @Override // gi9
+    public final int d(int i) {
         if (i == 0) {
-            return op9.s;
+            return 2;
         }
+        if (i == this.f - 1) {
+            return 4;
+        }
+        return i + (-1) == this.e.d.size() + this.c.size() ? 0 : 1;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0095, code lost:
+    
+        if (r13.toString().startsWith("@" + r6) == false) goto L38;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00e7  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x00fe  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0112  */
+    /* JADX WARN: Removed duplicated region for block: B:55:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x0103  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x00ec  */
+    @Override // gi9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(cj9 cj9Var, int i) {
+        CharSequence charSequence;
+        long j;
+        m6a m6aVar = this.e;
+        ArrayList arrayList = m6aVar.d;
+        ArrayList arrayList2 = m6aVar.e;
+        int i2 = cj9Var.f;
+        View view = cj9Var.a;
+        CharSequence charSequence2 = null;
+        if (i2 == 0) {
+            ((vj5) view).setText(wi6.M0(2131749224, null));
+            return;
+        }
+        if (i2 != 1) {
+            if (i2 == 2) {
+                view.requestLayout();
+                return;
+            }
+            return;
+        }
+        xj5 xj5Var = (xj5) view;
+        int size = this.c.size();
+        int size2 = arrayList2.size();
+        int size3 = arrayList.size();
+        int i3 = i - 1;
+        TLObject tLObject = (i3 < 0 || i3 >= size) ? (i3 < size || i3 >= size3 + size) ? (i3 <= size + size3 || i3 > (size2 + size) + size3) ? null : (TLObject) arrayList2.get(((i3 - size) - size3) - 1) : (TLObject) arrayList.get(i3 - size) : (TLObject) this.c.get(i3);
+        if (tLObject != null) {
+            String K = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).username : bf2.K((TLRPC.Chat) tLObject, false);
+            if (i3 < size) {
+                charSequence = (CharSequence) this.d.get(i3);
+                if (charSequence != null && !TextUtils.isEmpty(K)) {
+                }
+                charSequence2 = charSequence;
+                charSequence = null;
+            } else if (i3 > size && !TextUtils.isEmpty(K)) {
+                String str = m6aVar.c;
+                if (str.startsWith("@")) {
+                    str = str.substring(1);
+                }
+                try {
+                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+                    spannableStringBuilder.append((CharSequence) "@");
+                    spannableStringBuilder.append((CharSequence) K);
+                    int C1 = bm.C1(K, str);
+                    if (C1 != -1) {
+                        int length = str.length();
+                        if (C1 == 0) {
+                            length++;
+                        } else {
+                            C1++;
+                        }
+                        spannableStringBuilder.setSpan(new fs4(p0c.k6, null), C1, length + C1, 33);
+                    }
+                    charSequence = spannableStringBuilder;
+                } catch (Exception unused) {
+                    charSequence = K;
+                }
+            }
+            Object object = xj5Var.getObject();
+            long j2 = !(object instanceof TLRPC.User) ? ((TLRPC.User) object).id : object instanceof TLRPC.Chat ? -((TLRPC.Chat) object).id : 0L;
+            xj5Var.d(tLObject, charSequence2, charSequence);
+            j = !(tLObject instanceof TLRPC.User) ? ((TLRPC.User) tLObject).id : tLObject instanceof TLRPC.Chat ? -((TLRPC.Chat) tLObject).id : 0L;
+            if (j == 0) {
+                k06 k06Var = this.n;
+                kp6 kp6Var = k06Var.J1;
+                if (kp6Var == null || kp6Var.h(j) < 0) {
+                    xj5Var.c(k06Var.V1.h(j) >= 0, j2 == j);
+                    xj5Var.setCheckBoxEnabled(true);
+                    return;
+                } else {
+                    xj5Var.c(true, j2 == j);
+                    xj5Var.setCheckBoxEnabled(false);
+                    return;
+                }
+            }
+            return;
+        }
+        charSequence = null;
+        Object object2 = xj5Var.getObject();
+        if (!(object2 instanceof TLRPC.User)) {
+        }
+        xj5Var.d(tLObject, charSequence2, charSequence);
+        if (!(tLObject instanceof TLRPC.User)) {
+        }
+        if (j == 0) {
+        }
+    }
+
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        View view;
+        Context context = viewGroup.getContext();
         if (i == 1) {
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            return new e4b(obj);
+            view = new xj5(context, 1, 0, false);
+        } else if (i == 2) {
+            view = new wb((byte) 18, context, this);
+        } else if (i != 4) {
+            vj5 vj5Var = new vj5(context);
+            r1c.h(p0c.Y6, null, vj5Var);
+            Drawable drawable = vj5Var.getResources().getDrawable(R.drawable.shadowdown);
+            vj5Var.a = drawable;
+            r1c.x(vj5Var, drawable, p0c.Ii, null, PorterDuff.Mode.MULTIPLY);
+            TextView textView = new TextView(vj5Var.getContext());
+            vj5Var.b = textView;
+            xu2.r(textView, 1, 14.0f);
+            r1c.X(textView, p0c.Ji, null);
+            textView.setGravity((wi6.a0 ? 5 : 3) | 16);
+            vj5Var.addView(textView, n6f.d(-1, -1.0f, (wi6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+            view = vj5Var;
+        } else {
+            view = new View(context);
         }
-        int o = o(i);
-        Object[] objArr2 = new Object[o];
-        int i2 = o - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                ild.c(le9.l(i5, "at index "));
-                return null;
-            }
-            int hashCode = obj2.hashCode();
-            int a = gaf.a(hashCode);
-            while (true) {
-                int i6 = a & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
-                }
-                if (obj3.equals(obj2)) {
-                    break;
-                }
-                a++;
-            }
-        }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new e4b(obj4);
-        }
-        if (o(i4) < o / 2) {
-            return p(i4, objArr);
-        }
-        int length = objArr.length;
-        if (i4 < (length >> 1) + (length >> 2)) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new op9(i3, i2, i4, objArr, objArr2);
-    }
-
-    public static g06 q(Collection collection) {
-        if ((collection instanceof g06) && !(collection instanceof SortedSet)) {
-            g06 g06Var = (g06) collection;
-            if (!g06Var.m()) {
-                return g06Var;
-            }
-        }
-        Object[] array = collection.toArray();
-        return p(array.length, array);
-    }
-
-    public static g06 t(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
-        nif.e("the total number of elements must fit in an int", objArr.length <= 2147483641);
-        int length = objArr.length + 6;
-        Object[] objArr2 = new Object[length];
-        objArr2[0] = obj;
-        objArr2[1] = obj2;
-        objArr2[2] = obj3;
-        objArr2[3] = obj4;
-        objArr2[4] = obj5;
-        objArr2[5] = obj6;
-        System.arraycopy(objArr, 0, objArr2, 6, objArr.length);
-        return p(length, objArr2);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof g06) && s() && ((g06) obj).s() && hashCode() != obj.hashCode()) {
-            return false;
-        }
-        return vkf.a(this, obj);
-    }
-
-    @Override // pz5
-    public uz5 f() {
-        uz5 uz5Var = this.b;
-        if (uz5Var != null) {
-            return uz5Var;
-        }
-        uz5 r = r();
-        this.b = r;
-        return r;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        return vkf.c(this);
-    }
-
-    public uz5 r() {
-        Object[] array = toArray(pz5.a);
-        xu4 xu4Var = uz5.b;
-        return uz5.o(array.length, array);
-    }
-
-    public final boolean s() {
-        return this instanceof op9;
+        return new lh9(view);
     }
 }

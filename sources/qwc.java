@@ -1,20 +1,19 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class qwc extends ImageReceiver {
-    public final /* synthetic */ rwc Q1;
+public final class qwc {
+    public final ViewGroup a;
+    public final pwc b;
+    public final RectF c = new RectF();
+    public boolean d;
+    public boolean e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qwc(rwc rwcVar) {
-        super(null);
-        this.Q1 = rwcVar;
-    }
-
-    @Override // org.telegram.messenger.ImageReceiver, zm
-    public final void invalidate() {
-        this.Q1.invalidate();
+    public qwc(ViewGroup viewGroup, pwc pwcVar) {
+        this.a = viewGroup;
+        this.b = pwcVar;
     }
 }

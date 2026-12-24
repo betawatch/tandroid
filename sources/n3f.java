@@ -1,23 +1,19 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class n3f {
-    public static ob3 a(vr9 vr9Var, String str, oi9 oi9Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = oof.d(str, oi9Var.c);
-        long j = oi9Var.a;
-        long j2 = oi9Var.b;
-        String a = vr9Var.a();
-        if (a == null) {
-            a = oof.d(((si0) vr9Var.b.get(0)).a, oi9Var.c).toString();
+public final class n3f implements m08 {
+    public static final n3f a = new n3f();
+
+    static {
+        m0c.y(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, m0c.t(m0c.p(m1e.class, new gzd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String str2 = a;
-        nif.l(d, "The uri must be set.");
-        return new ob3(d, 1, null, mp9.h, j, j2, str2, i);
+        throw null;
     }
 }

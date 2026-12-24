@@ -1,84 +1,64 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.RandomAccess;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class f25 extends AbstractList implements List, RandomAccess {
-    public final Object[] a;
-    public final q15[] b;
-    public final br4 c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class f25 extends oya {
+    public final /* synthetic */ k25 U;
 
-    public f25(List list, q15[] q15VarArr, br4 br4Var) {
-        this.a = list.toArray();
-        this.b = q15VarArr;
-        this.c = br4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f25(k25 k25Var, Context context) {
+        super(context, null);
+        this.U = k25Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
+    @Override // oya
+    public final boolean H() {
+        return false;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        Object[] objArr = this.a;
-        if (i < objArr.length) {
-            return objArr[i];
+    @Override // oya
+    public final boolean I() {
+        return false;
+    }
+
+    @Override // oya
+    public final void N(Drawable drawable) {
+        k25 k25Var = this.U;
+        k25Var.j1.a = k25Var.i1.c(drawable);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        if (view != this.M) {
+            return super.drawChild(canvas, view, j);
         }
-        return this.c.A(this.b[i - objArr.length]);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final int indexOf(Object obj) {
-        int binarySearch;
-        int i = 0;
-        while (true) {
-            Object[] objArr = this.a;
-            if (i >= objArr.length) {
-                if (!(obj instanceof p07)) {
-                    return -1;
-                }
-                q15 C = this.c.C((p07) obj);
-                q15[] q15VarArr = this.b;
-                if (C != null && (binarySearch = Arrays.binarySearch(q15VarArr, C, q15.k)) >= 0 && q15VarArr[binarySearch] == C) {
-                    return objArr.length + binarySearch;
-                }
-                if (C == null) {
-                    return -1;
-                }
-                for (int i2 = 0; i2 < q15VarArr.length; i2++) {
-                    if (q15VarArr[i2].a == C.a) {
-                        return objArr.length + i2;
-                    }
-                }
-                return -1;
-            }
-            if (objArr[i] == obj) {
-                return i;
-            }
-            i++;
+        k25 k25Var = this.U;
+        p55 p55Var = k25Var.j1.a;
+        if (p55Var instanceof t55) {
+            t55 t55Var = (t55) p55Var;
+            int width = getWidth();
+            int height = getHeight();
+            t55Var.h = width;
+            t55Var.n = height;
         }
+        k25Var.j1.f(0.0f, 0.0f, getWidth(), getHeight(), canvas);
+        return false;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final int lastIndexOf(Object obj) {
-        return indexOf(obj);
+    @Override // oya
+    public final Drawable getNewDrawable() {
+        Drawable drawable = this.U.t1;
+        return drawable != null ? drawable : super.getNewDrawable();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.length + this.b.length;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
-        sb.append(this.a.length);
-        sb.append(" + ");
-        return cyb.h(sb, this.b.length, "]");
+    @Override // oya, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.U.z0();
     }
 }

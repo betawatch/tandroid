@@ -1,51 +1,30 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class oxd implements t4e {
-    public transient nvd a;
-    public transient e3 b;
+public final class oxd extends gtd {
+    public final transient Object[] h;
+    public final transient boolean n;
+    public final transient boolean r;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
-        }
-        qxd qxdVar = (qxd) this;
-        e3 e3Var2 = new e3(qxdVar, qxdVar.c, (byte) 2);
-        this.b = e3Var2;
-        return e3Var2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public oxd(int i, Object[] objArr) {
+        super((byte) 0);
+        this.h = objArr;
+        this.n = i;
+        this.r = true;
     }
 
-    public final Set b() {
-        nvd nvdVar = this.a;
-        if (nvdVar != null) {
-            return nvdVar;
-        }
-        qxd qxdVar = (qxd) this;
-        nvd nvdVar2 = new nvd(qxdVar, qxdVar.c);
-        this.a = nvdVar2;
-        return nvdVar2;
+    @Override // java.util.List
+    public final Object get(int i) {
+        cmf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
+        obj.getClass();
+        return obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof t4e) {
-            return a().equals(((oxd) ((t4e) obj)).a());
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return ((bt2) ((e3) a()).d).hashCode();
-    }
-
-    public final String toString() {
-        return ((bt2) ((e3) a()).d).toString();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

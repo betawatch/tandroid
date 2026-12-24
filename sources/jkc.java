@@ -1,58 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class jkc {
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final long f;
-    public final ew4 g;
-    public final boolean h;
-    public final wz5 i;
-    public final wz5 j;
-    public final int k;
-    public final int l;
-    public final boolean m;
-    public final lkc[] n;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-    public jkc(hkc hkcVar) {
-        this.a = hkcVar.a;
-        this.b = hkcVar.b;
-        this.c = hkcVar.c;
-        this.d = hkcVar.d;
-        this.e = hkcVar.e;
-        this.f = hkcVar.f;
-        ew4 ew4Var = hkcVar.g;
-        ew4Var.getClass();
-        this.g = ew4Var;
-        this.h = hkcVar.h;
-        this.n = hkcVar.i;
-        this.k = hkcVar.j;
-        this.i = hkcVar.k;
-        this.j = hkcVar.l;
-        this.m = hkcVar.m;
-        this.l = hkcVar.n;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class jkc extends d6 {
+    public final /* synthetic */ lkc a;
+
+    public jkc(lkc lkcVar) {
+        this.a = lkcVar;
     }
 
-    public final hkc a() {
-        hkc hkcVar = new hkc();
-        hkcVar.a = this.a;
-        hkcVar.b = this.b;
-        hkcVar.c = this.c;
-        hkcVar.d = this.d;
-        hkcVar.e = this.e;
-        hkcVar.f = this.f;
-        hkcVar.g = this.g;
-        hkcVar.h = this.h;
-        hkcVar.i = this.n;
-        hkcVar.j = this.k;
-        hkcVar.k = this.i;
-        hkcVar.l = this.j;
-        hkcVar.m = this.m;
-        hkcVar.n = this.l;
-        return hkcVar;
+    @Override // d6
+    public final void b(int i) {
+        tr5 tr5Var;
+        lkc lkcVar = this.a;
+        if (i == -1) {
+            if (lkcVar.J >= 0) {
+                tr5Var = ((e) lkcVar).parentLayout;
+                if (tr5Var.getFragmentStack().size() == 1) {
+                    lkcVar.I0();
+                    return;
+                }
+            }
+            lkcVar.finishFragment();
+            return;
+        }
+        if (i == 2) {
+            lkcVar.D0();
+            return;
+        }
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lkcVar.getParentActivity());
+            TL_account.Password password = lkcVar.U;
+            String M0 = (password == null || !password.has_password) ? wi6.M0(2131752553, null) : wi6.M0(2131752561, null);
+            String M02 = wi6.M0(2131752560, null);
+            String M03 = wi6.M0(2131754946, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.U = M0;
+            deVar.S = M02;
+            alertDialog$Builder.j(M03, new ztb(this, (byte) 9));
+            alertDialog$Builder.g(wi6.M0(2131752564, null), null);
+            lkcVar.showDialog(deVar);
+            TextView textView = (TextView) deVar.d(-1);
+            if (textView != null) {
+                r1c.X(textView, p0c.k7, null);
+            }
+        }
     }
 }

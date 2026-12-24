@@ -1,44 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum qec extends lfc {
-    public qec() {
-        super("BeforeDoctypeName", 51);
-    }
+public final class qec {
+    public final boolean a;
+    public final String b;
+    public final vec c;
+    public final short d;
+    public final byte[] e;
 
-    @Override // lfc
-    public final void c(vcc vccVar, qm1 qm1Var) {
-        mcc mccVar = vccVar.m;
-        boolean o = qm1Var.o();
-        rec recVar = lfc.t0;
-        if (o) {
-            mccVar.s();
-            vccVar.c = recVar;
-            return;
-        }
-        char d = qm1Var.d();
-        if (d == 0) {
-            vccVar.m(this);
-            mccVar.s();
-            mccVar.e.append((char) 65533);
-            vccVar.c = recVar;
-            return;
-        }
-        if (d != ' ') {
-            if (d == 65535) {
-                vccVar.l(this);
-                mccVar.s();
-                vccVar.j();
-                vccVar.c = lfc.a;
-                return;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x004d, code lost:
+    
+        if (r6.equals("cbc1") == false) goto L25;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public qec(boolean z, String str, int i, byte[] bArr, int i2, int i3, byte[] bArr2) {
+        char c = 0;
+        int i4 = 1;
+        uaf.f((i == 0) ^ (bArr2 == null));
+        this.a = z;
+        this.b = str;
+        this.d = i;
+        this.e = bArr2;
+        if (str != null) {
+            switch (str.hashCode()) {
+                case 3046605:
+                    break;
+                case 3046671:
+                    if (str.equals("cbcs")) {
+                        c = 1;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3049879:
+                    if (str.equals("cenc")) {
+                        c = 2;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                case 3049895:
+                    if (str.equals("cens")) {
+                        c = 3;
+                        break;
+                    }
+                    c = 65535;
+                    break;
+                default:
+                    c = 65535;
+                    break;
             }
-            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                return;
+            switch (c) {
+                case 0:
+                case 1:
+                    i4 = 2;
+                    break;
+                case 2:
+                case 3:
+                    break;
+                default:
+                    rtd.f("TrackEncryptionBox", "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
+                    break;
             }
-            mccVar.s();
-            mccVar.e.append(d);
-            vccVar.c = recVar;
         }
+        this.c = new vec(i4, i2, i3, bArr);
     }
 }

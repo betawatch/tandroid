@@ -1,32 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class dab implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pcb b;
-    public final /* synthetic */ TLRPC.TL_payments_paymentResult c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class dab extends ClickableSpan {
+    public final /* synthetic */ ry0[] a;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ dab(pcb pcbVar, TLRPC.TL_payments_paymentResult tL_payments_paymentResult, byte b) {
-        this.a = b;
-        this.b = pcbVar;
-        this.c = tL_payments_paymentResult;
+    public dab(ry0[] ry0VarArr, Context context, boolean z) {
+        this.a = ry0VarArr;
+        this.b = context;
+        this.c = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = this.c;
-        pcb pcbVar = this.b;
-        switch (b) {
-            case 0:
-                ep7.s1(pcbVar.a).Z3(tL_payments_paymentResult.updates, false);
-                break;
-            default:
-                ep7.s1(pcbVar.a).Z3(tL_payments_paymentResult.updates, false);
-                break;
-        }
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        s11.u(this.b, wi6.M0(this.c ? 2131744408 : 2131744405, null));
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

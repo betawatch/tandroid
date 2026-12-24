@@ -1,15 +1,99 @@
 // default package
 
-import android.view.View;
+import android.os.AsyncTask;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Semaphore;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface zmd {
-    void V();
+public final class zmd {
+    public zh6 a;
+    public boolean b = false;
+    public boolean c = false;
+    public boolean d = true;
+    public boolean e = false;
+    public Executor f;
+    public volatile ly g;
+    public volatile ly h;
+    public final Semaphore i;
+    public final Set j;
 
-    View X();
+    public zmd(SignInHubActivity signInHubActivity, Set set) {
+        signInHubActivity.getApplicationContext();
+        this.i = new Semaphore(0);
+        this.j = set;
+    }
 
-    void q(cod codVar);
+    public final void a() {
+        if (this.h != null || this.g == null) {
+            return;
+        }
+        this.g.getClass();
+        if (this.f == null) {
+            this.f = AsyncTask.THREAD_POOL_EXECUTOR;
+        }
+        ly lyVar = this.g;
+        Executor executor = this.f;
+        if (lyVar.b == 1) {
+            lyVar.b = 2;
+            executor.execute(lyVar.a);
+            return;
+        }
+        int F = vu8.F(lyVar.b);
+        if (F == 1) {
+            cub.b("Cannot execute task: the task is already running.");
+        } else if (F != 2) {
+            cub.b("We should never reach this state");
+        } else {
+            cub.b("Cannot execute task: the task has already been executed (a task can be executed only once)");
+        }
+    }
 
-    void y();
+    public final boolean b() {
+        if (this.g == null) {
+            return false;
+        }
+        boolean z = this.b;
+        if (!z) {
+            if (z) {
+                c();
+            } else {
+                this.e = true;
+            }
+        }
+        ly lyVar = this.h;
+        ly lyVar2 = this.g;
+        if (lyVar != null) {
+            lyVar2.getClass();
+            this.g = null;
+            return false;
+        }
+        lyVar2.getClass();
+        ly lyVar3 = this.g;
+        lyVar3.c.set(true);
+        boolean cancel = lyVar3.a.cancel(false);
+        if (cancel) {
+            this.h = this.g;
+        }
+        this.g = null;
+        return cancel;
+    }
+
+    public final void c() {
+        b();
+        this.g = new ly(this);
+        a();
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(64);
+        Class<?> cls = getClass();
+        sb.append(cls.getSimpleName());
+        sb.append("{");
+        sb.append(Integer.toHexString(System.identityHashCode(cls)));
+        sb.append(" id=0}");
+        return sb.toString();
+    }
 }

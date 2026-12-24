@@ -1,219 +1,137 @@
 // default package
 
-import android.graphics.RectF;
-import android.provider.Settings;
-import android.view.WindowManager;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import java.io.File;
+import org.telegram.messenger.MediaController;
 import org.telegram.messenger.a;
-import org.telegram.ui.PhotoViewer;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
-import org.telegram.ui.b0;
-import org.telegram.ui.v;
-import org.telegram.ui.z;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pr8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class pr8 extends mr8 {
+    public final String b;
+    public final Uri c;
+    public final String d;
+    public final long e;
+    public final String f;
+    public final Drawable h;
+    public final StaticLayout n;
 
-    public /* synthetic */ pr8(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public pr8(String str) {
+        long j;
+        this.b = str;
+        this.c = null;
+        File file = new File(str);
+        try {
+            j = file.length();
+        } catch (Throwable unused) {
+            j = 0;
+        }
+        this.e = j;
+        String name = file.getName();
+        this.d = name;
+        String[] split = name.split("\\.");
+        String str2 = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str2;
+        int p1 = bm.p1(name, false);
+        if (p1 != 0) {
+            this.h = a.b.getResources().getDrawable(p1);
+        } else {
+            this.h = null;
+        }
+        if (TextUtils.isEmpty(str2)) {
+            this.n = null;
+            return;
+        }
+        TextPaint textPaint = new TextPaint(1);
+        nu9.p(textPaint, bm.M(13.0f));
+        textPaint.setColor(p0c.v0(null, p0c.kj, false));
+        this.n = new StaticLayout(TextUtils.ellipsize(str2, textPaint, bm.M(34.0f), TextUtils.TruncateAt.END), textPaint, bm.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                PhotoViewer photoViewer = ((dq8) obj).a;
-                photoViewer.K2 = false;
-                b0d b0dVar = photoViewer.J2;
-                if (b0dVar != null) {
-                    b0dVar.g0();
+    public static or8 d(View view, String str, String str2, TLRPC.Document document, fc7 fc7Var) {
+        or8 or8Var = new or8();
+        or8Var.a.setColor(p0c.v0(null, p0c.A6, false));
+        or8Var.b.setColor(p0c.v0(null, p0c.s6, false));
+        or8Var.d = true;
+        RadialProgress2 radialProgress2 = new RadialProgress2(view, null);
+        or8Var.c = radialProgress2;
+        radialProgress2.setCircleRadius(bm.M(21.0f));
+        or8Var.c.f(p0c.Te, p0c.Ue, p0c.fd, p0c.gd);
+        if (fc7.T3(document)) {
+            if (fc7.g3(document)) {
+                TLRPC.PhotoSize y = uf4.y(document.thumbs, bm.M(22.0f), true, null, false);
+                or8Var.c.i(uf4.y(document.thumbs, bm.M(44.0f), true, y, true), y, document, fc7Var);
+            } else {
+                String u0 = fc7.u0(document, true);
+                boolean isEmpty = TextUtils.isEmpty(u0);
+                RadialProgress2 radialProgress22 = or8Var.c;
+                if (isEmpty) {
+                    radialProgress22.h(null, null, null);
+                } else {
+                    radialProgress22.g(u0);
                 }
-                photoViewer.L2 = null;
-                break;
-            case 1:
-                PhotoViewer photoViewer2 = ((v) ((ra8) obj).b).r;
-                photoViewer2.u7.e();
-                Runnable runnable = photoViewer2.r4;
-                if (runnable != null) {
-                    runnable.run();
-                    photoViewer2.r4 = null;
-                }
-                photoViewer2.H1(true);
-                break;
-            case 2:
-                PhotoViewer photoViewer3 = ((gr8) obj).b;
-                Runnable runnable2 = photoViewer3.r4;
-                if (runnable2 != null) {
-                    runnable2.run();
-                    photoViewer3.r4 = null;
-                    break;
-                }
-                break;
-            case 3:
-                ((gs8) obj).y.e(true);
-                break;
-            case 4:
-                ((ks8) obj).d = true;
-                break;
-            case 5:
-                z zVar = (z) obj;
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) zVar.a.R0.getLayoutParams();
-                ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
-                int E = wz8.E(34.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
-                PhotoViewer photoViewer4 = zVar.a;
-                int i = E + (!photoViewer4.s ? cm.m : 0);
-                if (i != layoutParams.topMargin) {
-                    layoutParams.topMargin = i;
-                    photoViewer4.R0.setLayoutParams(layoutParams);
-                }
-                FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) zVar.a.S0.getLayoutParams();
-                int E2 = wz8.E(40.0f, org.telegram.ui.ActionBar.a.getCurrentActionBarHeight(), 2);
-                PhotoViewer photoViewer5 = zVar.a;
-                int i2 = E2 + (photoViewer5.s ? 0 : cm.m);
-                if (layoutParams2.topMargin != i2) {
-                    layoutParams2.topMargin = i2;
-                    photoViewer5.S0.setLayoutParams(layoutParams2);
-                    break;
-                }
-                break;
-            case 6:
-                ((ws8) obj).h = null;
-                break;
-            case 7:
-                ws8 ws8Var = (ws8) ((lu4) obj).c;
-                ws8Var.d.p0(ws8Var.e, false);
-                break;
-            case 8:
-                yr8 yr8Var = (yr8) obj;
-                if (yr8Var.y) {
-                    yr8Var.h("pollPosition();");
-                }
-                if (yr8Var.K) {
-                    cm.g3(yr8Var.P, 500L);
-                    break;
-                }
-                break;
-            case 9:
-                vg3 vg3Var = (vg3) obj;
-                ArrayList arrayList = (ArrayList) vg3Var.c;
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    zt8 zt8Var = (zt8) arrayList.get(i3);
-                    nt4 nt4Var = zt8Var.e;
-                    if (nt4Var != null && zt8Var.c == 1 && nt4Var.i && !nt4Var.O) {
-                        if ((!nt4Var.d && nt4Var.b.t() && Settings.canDrawOverlays(nt4Var.c)) != nt4Var.h) {
-                            nt4Var.m();
-                            nt4Var.a();
-                        }
-                    }
-                }
-                vg3Var.d();
-                break;
-            case 10:
-                ((wt8) obj).e0();
-                break;
-            case 11:
-                zt8 zt8Var2 = (zt8) obj;
-                if (zt8Var2.c == 1) {
-                    zt8Var2.a.h0();
-                    break;
-                }
-                break;
-            case 12:
-                ((lv8) obj).u--;
-                break;
-            case 13:
-                ((dw8) obj).f();
-                break;
-            case 14:
-                cm.H3(((lw8) obj).a);
-                break;
-            case 15:
-                ((m09) ((j09) obj).c).x0();
-                break;
-            case 16:
-                PremiumPreviewFragment premiumPreviewFragment = ((b0) obj).c;
-                premiumPreviewFragment.showDialog(new bp5(premiumPreviewFragment.getParentActivity(), premiumPreviewFragment.getResourceProvider(), (x0) null));
-                break;
-            case 17:
-                u19 u19Var = (u19) obj;
-                int size = 1073741823 - (1073741823 % u19Var.j3.size());
-                ug6 ug6Var = u19Var.k3;
-                u19Var.x3 = size;
-                ug6Var.g1(size, (u19Var.getMeasuredHeight() - u19Var.getChildAt(0).getMeasuredHeight()) >> 1);
-                u19Var.G1(null, false);
-                break;
-            case 18:
-                ((gtb) obj).r();
-                break;
-            case 19:
-                g49 g49Var = (g49) obj;
-                gf6 gf6Var = g49Var.f;
-                if (g49Var.b == 0) {
-                    g49Var.c = true;
-                    gf6Var.e(ue6.ON_PAUSE);
-                }
-                if (g49Var.a == 0 && g49Var.c) {
-                    gf6Var.e(ue6.ON_STOP);
-                    g49Var.d = true;
-                    break;
-                }
-                break;
-            case 20:
-                RectF rectF = ProfileActivity.v7;
-                ((t49) obj).a(0);
-                break;
-            case 21:
-                s59 s59Var = (s59) obj;
-                s59Var.Y0(s59Var.getTabProgress());
-                break;
-            case 22:
-                v59 v59Var = (v59) obj;
-                v59Var.G.getNotificationCenter().j(v59Var.F);
-                break;
-            case 23:
-                ProfileActivity profileActivity = (ProfileActivity) ((gfa) obj).c;
-                if (profileActivity.w5 != 1.0f) {
-                    e69 e69Var = profileActivity.r0;
-                    while (e69Var.H0.k(r2) != e69Var.getRealCount() - 1) {
-                        r2++;
-                    }
-                    e69Var.x(r2, true);
-                    break;
-                }
-                break;
-            case 24:
-                ProfileActivity profileActivity2 = ((z69) obj).b;
-                RectF rectF2 = ProfileActivity.v7;
-                profileActivity2.getMessagesController().s5(profileActivity2.h1, 0, true, new es2(profileActivity2, true, b2));
-                break;
-            case 25:
-                ((w79) obj).c();
-                break;
-            case 26:
-                ((n89) obj).a();
-                break;
-            case 27:
-                k89 k89Var = (k89) obj;
-                k89Var.f.add(k89Var.c);
-                k89Var.a();
-                break;
-            case 28:
-                Runnable[] runnableArr = (Runnable[]) obj;
-                runnableArr[0].run();
-                runnableArr[0] = null;
-                break;
-            default:
-                ((ab9) obj).invalidate();
-                break;
+            }
+            or8Var.c.setIcon(0, false, false);
+        } else {
+            or8Var.c.setIcon(5, false, false);
         }
+        if (str == null) {
+            str = "";
+        }
+        or8Var.e = str;
+        or8Var.f = str2;
+        or8Var.m = -1;
+        or8Var.g = null;
+        or8Var.h = null;
+        or8Var.invalidateSelf();
+        view.addOnAttachStateChangeListener(new nr8(or8Var));
+        return or8Var;
+    }
+
+    @Override // mr8
+    public final void c(Canvas canvas, int i, int i2) {
+        Drawable drawable = this.h;
+        if (drawable != null) {
+            drawable.setBounds(0, 0, i, i2);
+            drawable.draw(canvas);
+            canvas.save();
+            canvas.translate((i - bm.M(34.0f)) / 2.0f, bm.M(15.0f));
+            this.n.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public pr8(Uri uri) {
+        this.b = null;
+        this.c = uri;
+        String x = MediaController.x(uri);
+        this.d = x;
+        String[] split = x.split("\\.");
+        String str = split.length > 1 ? split[split.length - 1] : "?";
+        this.f = str;
+        this.e = 0L;
+        int p1 = bm.p1(x, false);
+        if (p1 != 0) {
+            this.h = a.b.getResources().getDrawable(p1);
+        } else {
+            this.h = null;
+        }
+        if (!TextUtils.isEmpty(str)) {
+            TextPaint textPaint = new TextPaint(1);
+            nu9.p(textPaint, bm.M(13.0f));
+            textPaint.setColor(p0c.v0(null, p0c.kj, false));
+            this.n = new StaticLayout(TextUtils.ellipsize(str, textPaint, bm.M(34.0f), TextUtils.TruncateAt.END), textPaint, bm.M(34.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+            return;
+        }
+        this.n = null;
     }
 }

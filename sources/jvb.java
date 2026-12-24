@@ -1,52 +1,37 @@
 // default package
 
+import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public abstract class jvb extends ivb {
-    public static Integer b(String str) {
-        boolean z;
-        int i;
-        int i2;
-        str.getClass();
-        int length = str.length();
-        if (length == 0) {
-            return null;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class jvb extends ViewGroup.MarginLayoutParams {
+    public lvb a;
+    public lvb b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jvb() {
+        super(-2, -2);
+        lvb lvbVar = lvb.e;
+        this.a = lvbVar;
+        this.b = lvbVar;
+        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
+        this.a = lvbVar;
+        this.b = lvbVar;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        int i3 = 0;
-        char charAt = str.charAt(0);
-        int i4 = -2147483647;
-        if (j36.b(charAt, 48) < 0) {
-            i = 1;
-            if (length == 1) {
-                return null;
-            }
-            if (charAt == '+') {
-                z = false;
-            } else {
-                if (charAt != '-') {
-                    return null;
-                }
-                i4 = TLObject.FLAG_31;
-                z = true;
-            }
-        } else {
-            z = false;
-            i = 0;
+        if (obj == null || jvb.class != obj.getClass()) {
+            return false;
         }
-        int i5 = -59652323;
-        while (i < length) {
-            int digit = Character.digit((int) str.charAt(i), 10);
-            if (digit < 0) {
-                return null;
-            }
-            if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
-                return null;
-            }
-            i3 = i2 - digit;
-            i++;
-        }
-        return z ? Integer.valueOf(i3) : Integer.valueOf(-i3);
+        jvb jvbVar = (jvb) obj;
+        return this.b.equals(jvbVar.b) && this.a.equals(jvbVar.a);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

@@ -1,18 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class ynf {
-    public static long a(jd8 jd8Var, int i, int i2) {
-        jd8Var.N(i);
-        if (jd8Var.a() < 5) {
-            return -9223372036854775807L;
-        }
-        int m = jd8Var.m();
-        if ((8388608 & m) != 0 || ((2096896 & m) >> 8) != i2 || (m & 32) == 0 || jd8Var.A() < 7 || jd8Var.a() < 7 || (jd8Var.A() & 16) != 16) {
-            return -9223372036854775807L;
-        }
-        jd8Var.k(0, 6, new byte[6]);
-        return ((r0[0] & 255) << 25) | ((r0[1] & 255) << 17) | ((r0[2] & 255) << 9) | ((r0[3] & 255) << 1) | ((r0[4] & 255) >> 7);
+public final class ynf extends c4 implements cp9 {
+    public static final Parcelable.Creator<ynf> CREATOR = new ejf(12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
+
+    @Override // cp9
+    public final Status a() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 1, this.a, i);
+        ucf.p(parcel, 2, this.b);
+        ucf.m(parcel, 3, this.c);
+        ucf.s(parcel, r);
     }
 }

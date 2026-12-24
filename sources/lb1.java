@@ -1,32 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraSession;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class lb1 extends yqc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lb1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ CameraController b;
+    public final /* synthetic */ CameraSession c;
 
-    static {
-        yqc.h(new lb1());
+    public /* synthetic */ lb1(CameraController cameraController, CameraSession cameraSession, byte b) {
+        this.a = b;
+        this.b = cameraController;
+        this.c = cameraSession;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        mb1 mb1Var = (mb1) view;
-        TLRPC.Chat chat = (TLRPC.Chat) zqcVar.H;
-        View.OnClickListener onClickListener = zqcVar.E;
-        mb1Var.c = chat;
-        ub9 ub9Var = mb1Var.b;
-        ub9Var.setTag(Long.valueOf(chat.id));
-        mb1Var.a.x(chat, null, null, (!dg2.T(chat) || chat.megagroup) ? chat.has_geo ? on6.M0(2131748324, null) : !dg2.t0(chat) ? on6.M0(2131748323, null).toLowerCase() : on6.M0(2131748320, null).toLowerCase() : !dg2.t0(chat) ? on6.M0(2131752293, null).toLowerCase() : on6.M0(2131752282, null).toLowerCase(), false, false);
-        ub9Var.setOnClickListener(onClickListener);
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new mb1(context);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        CameraSession cameraSession = this.c;
+        CameraController cameraController = this.b;
+        switch (b) {
+            case 0:
+                cameraController.lambda$stopPreview$8(cameraSession);
+                break;
+            default:
+                cameraController.lambda$startPreview$7(cameraSession);
+                break;
+        }
     }
 }

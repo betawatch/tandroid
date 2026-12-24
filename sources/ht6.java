@@ -1,66 +1,166 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.drawable.BitmapDrawable;
-import android.view.ViewGroup;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ht6 implements h17, g17 {
+    public final f77 a;
+    public final long b;
+    public final ue3 c;
+    public bi0 d;
+    public h17 e;
+    public g17 f;
+    public long h = -9223372036854775807L;
+    public boolean n;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ht6 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ it6 b;
-
-    public /* synthetic */ ht6(it6 it6Var, byte b) {
-        this.a = b;
-        this.b = it6Var;
+    public ht6(f77 f77Var, ue3 ue3Var, long j) {
+        this.a = f77Var;
+        this.c = ue3Var;
+        this.b = j;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        it6 it6Var = this.b;
-        switch (b) {
-            case 0:
-                if (cm.D1()) {
-                    it6Var.h.requestFocus();
-                    break;
-                }
-                break;
-            default:
-                if (it6Var.getParent() instanceof ViewGroup) {
-                    ((ViewGroup) it6Var.getParent()).removeView(it6Var);
-                }
-                it6Var.c.setVisibility(0);
-                break;
+    @Override // g17
+    public final void a(h17 h17Var) {
+        g17 g17Var = this.f;
+        String str = spc.a;
+        g17Var.a(this);
+    }
+
+    public final void b(f77 f77Var) {
+        long j = this.h;
+        if (j == -9223372036854775807L) {
+            j = this.b;
+        }
+        bi0 bi0Var = this.d;
+        bi0Var.getClass();
+        h17 c = bi0Var.c(f77Var, this.c, j);
+        this.e = c;
+        if (this.n) {
+            c.e();
+        }
+        if (this.f != null) {
+            this.e.q(this, j);
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                it6 it6Var = this.b;
-                it6Var.c.setVisibility(8);
-                int measuredWidth = (int) (it6Var.b.getMeasuredWidth() / 10.0f);
-                int measuredHeight = (int) (it6Var.b.getMeasuredHeight() / 10.0f);
-                Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                canvas.scale(0.1f, 0.1f);
-                canvas.drawColor(j6c.v0(null, j6c.X5, false));
-                it6Var.b.draw(canvas);
-                Utilities.stackBlurBitmap(createBitmap, Math.max(8, Math.max(measuredWidth, measuredHeight) / v18.f2));
-                it6Var.d.setBackground(new BitmapDrawable(it6Var.getContext().getResources(), createBitmap));
-                it6Var.d.setAlpha(0.0f);
-                it6Var.d.setVisibility(0);
-                it6Var.b.addView(it6Var);
-                break;
-            default:
-                super.onAnimationStart(animator);
-                break;
+    @Override // h17
+    public final long c(aa4[] aa4VarArr, boolean[] zArr, t3a[] t3aVarArr, boolean[] zArr2, long j) {
+        long j2 = this.h;
+        if (j2 != -9223372036854775807L && j == this.b) {
+            j = j2;
         }
+        this.h = -9223372036854775807L;
+        h17 h17Var = this.e;
+        String str = spc.a;
+        return h17Var.c(aa4VarArr, zArr, t3aVarArr, zArr2, j);
+    }
+
+    @Override // h17
+    public final void e() {
+        this.n = true;
+        h17 h17Var = this.e;
+        if (h17Var != null) {
+            h17Var.e();
+        }
+    }
+
+    @Override // gja
+    public final void f(hja hjaVar) {
+        g17 g17Var = this.f;
+        String str = spc.a;
+        g17Var.f(this);
+    }
+
+    @Override // hja
+    public final boolean g() {
+        h17 h17Var = this.e;
+        return h17Var != null && h17Var.g();
+    }
+
+    @Override // hja
+    public final long h() {
+        h17 h17Var = this.e;
+        String str = spc.a;
+        return h17Var.h();
+    }
+
+    @Override // h17
+    public final long i(long j, w9a w9aVar) {
+        h17 h17Var = this.e;
+        String str = spc.a;
+        return h17Var.i(j, w9aVar);
+    }
+
+    @Override // h17
+    public final void k() {
+        h17 h17Var = this.e;
+        if (h17Var != null) {
+            h17Var.k();
+            return;
+        }
+        bi0 bi0Var = this.d;
+        if (bi0Var != null) {
+            bi0Var.k();
+        }
+    }
+
+    @Override // h17
+    public final long l(long j) {
+        h17 h17Var = this.e;
+        String str = spc.a;
+        return h17Var.l(j);
+    }
+
+    @Override // h17
+    public final void n(long j) {
+        h17 h17Var = this.e;
+        String str = spc.a;
+        h17Var.n(j);
+    }
+
+    @Override // h17
+    public final long p() {
+        h17 h17Var = this.e;
+        String str = spc.a;
+        return h17Var.p();
+    }
+
+    @Override // h17
+    public final void q(g17 g17Var, long j) {
+        this.f = g17Var;
+        h17 h17Var = this.e;
+        if (h17Var != null) {
+            long j2 = this.h;
+            if (j2 == -9223372036854775807L) {
+                j2 = this.b;
+            }
+            h17Var.q(this, j2);
+        }
+    }
+
+    @Override // h17
+    public final tec s() {
+        h17 h17Var = this.e;
+        String str = spc.a;
+        return h17Var.s();
+    }
+
+    @Override // hja
+    public final boolean t(ei6 ei6Var) {
+        h17 h17Var = this.e;
+        return h17Var != null && h17Var.t(ei6Var);
+    }
+
+    @Override // hja
+    public final long v() {
+        h17 h17Var = this.e;
+        String str = spc.a;
+        return h17Var.v();
+    }
+
+    @Override // hja
+    public final void w(long j) {
+        h17 h17Var = this.e;
+        String str = spc.a;
+        h17Var.w(j);
     }
 }

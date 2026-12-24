@@ -1,64 +1,62 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.SessionsActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class bsa implements pc1 {
-    public TLObject a = null;
-    public TLRPC.TL_error b = null;
-    public final /* synthetic */ SessionsActivity c;
+public final class bsa extends po4 {
+    public final /* synthetic */ qra V;
+    public final /* synthetic */ kua W;
 
-    public bsa(SessionsActivity sessionsActivity) {
-        this.c = sessionsActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bsa(kua kuaVar, Context context, k0c k0cVar, qra qraVar) {
+        super(context, k0cVar);
+        this.W = kuaVar;
+        this.V = qraVar;
     }
 
-    @Override // pc1
-    public final void C(String str) {
-        TLObject tLObject = this.a;
-        byte b = 0;
-        if (!(tLObject instanceof TLRPC.TL_authorization)) {
-            if (this.b != null) {
-                cm.f3(new asa(this, b));
-                return;
+    @Override // po4
+    public final int getColumnsCount() {
+        return this.W.c1[kua.m0(this.V.y) ? 1 : 0];
+    }
+
+    @Override // po4
+    public final int getViewType() {
+        setIsSingleCell(false);
+        int i = this.V.y;
+        if (i == 0 || i == 5) {
+            return 2;
+        }
+        if (i == 1) {
+            return 3;
+        }
+        if (i != 2 && i != 4) {
+            if (i == 3) {
+                return 5;
             }
-            return;
+            if (i != 7) {
+                if (i == 6) {
+                    if (this.W.w0.getTabsCount() == 1) {
+                        setIsSingleCell(true);
+                        return 1;
+                    }
+                } else if (kua.m0(i)) {
+                    return 27;
+                }
+                return 1;
+            }
         }
-        TLRPC.TL_authorization tL_authorization = (TLRPC.TL_authorization) tLObject;
-        boolean z = tL_authorization.password_pending;
-        SessionsActivity sessionsActivity = this.c;
-        if (z) {
-            sessionsActivity.e.add(0, tL_authorization);
-            sessionsActivity.Y = 4;
-            sessionsActivity.w0(false);
-        } else {
-            sessionsActivity.d.add(0, tL_authorization);
-        }
-        sessionsActivity.y0();
-        sessionsActivity.a.f();
-        sessionsActivity.r.m(0L, this.a, 11);
+        return 6;
     }
 
-    @Override // pc1
-    public final boolean M(String str, ic1 ic1Var) {
-        this.a = null;
-        this.b = null;
-        cm.g3(new es9(this, str, ic1Var, (byte) 25), 750L);
-        return true;
-    }
-
-    @Override // pc1
-    public final String O0() {
-        return null;
-    }
-
-    @Override // pc1
-    public final void onDismiss() {
-    }
-
-    @Override // pc1
-    public final void x1(pu7 pu7Var) {
+    @Override // po4, android.view.View
+    public final void onDraw(Canvas canvas) {
+        kua kuaVar = this.W;
+        Paint paint = kuaVar.H0;
+        paint.setColor(kuaVar.d0(p0c.X5));
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.onDraw(canvas);
     }
 }

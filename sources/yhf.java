@@ -1,28 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class yhf extends ahf {
-    @Override // ahf
-    public final void a(odf odfVar, odf odfVar2, long j) {
-        lff lffVar = (lff) jqf.l(odfVar, j);
-        lff lffVar2 = (lff) jqf.l(odfVar2, j);
-        int size = lffVar.size();
-        int size2 = lffVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!lffVar.zza()) {
-                lffVar = lffVar.zza(size2 + size);
-            }
-            lffVar.addAll(lffVar2);
+public abstract class yhf {
+    public static final nja a(nja njaVar, eyf eyfVar) {
+        njaVar.getClass();
+        eyfVar.getClass();
+        if (!ry5.a(njaVar.e(), pja.b)) {
+            return njaVar.isInline() ? a(njaVar.i(0), eyfVar) : njaVar;
         }
-        if (size > 0) {
-            lffVar2 = lffVar;
-        }
-        jqf.d(j, odfVar, lffVar2);
+        nde.a(njaVar);
+        return njaVar;
     }
 
-    @Override // ahf
-    public final void b(long j, Object obj) {
-        ((lff) jqf.l(obj, j)).zzb();
+    public static final yhd b(q36 q36Var, nja njaVar) {
+        njaVar.getClass();
+        gdf e = njaVar.e();
+        if (e instanceof jt8) {
+            return yhd.f;
+        }
+        if (ry5.a(e, zpb.c)) {
+            return yhd.d;
+        }
+        if (!ry5.a(e, zpb.d)) {
+            return yhd.c;
+        }
+        nja a = a(njaVar.i(0), q36Var.b);
+        gdf e2 = a.e();
+        if ((e2 instanceof dx8) || ry5.a(e2, pja.c)) {
+            return yhd.e;
+        }
+        throw new w36("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
     }
 }

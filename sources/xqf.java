@@ -1,29 +1,38 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class xqf implements pqf {
-    public final ArrayList a;
+public final class xqf extends xxf {
+    private static final xqf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private gqf zzg;
 
-    public xqf(Context context, kqf kqfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        kqfVar.getClass();
-        arrayList.add(new trf(context, kqfVar));
+    static {
+        xqf xqfVar = new xqf();
+        zzb = xqfVar;
+        xxf.e(xqf.class, xqfVar);
     }
 
-    @Override // pqf
-    public final void a(iga igaVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((pqf) obj).a(igaVar);
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new uzf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new xqf();
+        }
+        if (i2 == 4) {
+            return new xre(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

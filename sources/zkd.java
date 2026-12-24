@@ -1,15 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class zkd {
-    public final k83 a;
-    public final long b;
-    public final long c;
+import java.util.Arrays;
 
-    public zkd(k83 k83Var, long j, long j2) {
-        this.a = k83Var;
-        this.b = j;
-        this.c = j2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class zkd {
+    public final hp a;
+    public final vb4 b;
+
+    public /* synthetic */ zkd(hp hpVar, vb4 vb4Var) {
+        this.a = hpVar;
+        this.b = vb4Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof zkd)) {
+            return false;
+        }
+        zkd zkdVar = (zkd) obj;
+        return o9f.a(this.a, zkdVar.a) && o9f.a(this.b, zkdVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    public final String toString() {
+        xq4 xq4Var = new xq4(this);
+        xq4Var.l(this.a, "key");
+        xq4Var.l(this.b, "feature");
+        return xq4Var.toString();
     }
 }

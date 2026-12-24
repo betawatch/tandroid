@@ -1,73 +1,71 @@
 // default package
 
-import android.hardware.camera2.CameraAccessException;
-import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraDevice;
-import android.hardware.camera2.CaptureRequest;
-import android.view.Surface;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class d3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o3a b;
-    public final /* synthetic */ boolean c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class d3a extends g3a implements Iterator {
+    public e3a a;
+    public e3a b;
+    public final /* synthetic */ byte c;
 
-    public /* synthetic */ d3a(o3a o3aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = o3aVar;
-        this.c = z;
+    public d3a(e3a e3aVar, e3a e3aVar2, byte b) {
+        this.c = b;
+        this.a = e3aVar2;
+        this.b = e3aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        CameraDevice cameraDevice;
-        m3a m3aVar;
-        Surface surface;
-        byte b = this.a;
-        boolean z = false;
-        boolean z2 = this.c;
-        switch (b) {
-            case 0:
-                o3a o3aVar = this.b;
-                r3a r3aVar = o3aVar.j;
-                if (o3aVar.P != z2) {
-                    o3aVar.P = z2;
-                    CameraCaptureSession cameraCaptureSession = o3aVar.A;
-                    StringBuilder sb = new StringBuilder("standby torch requested: enabled=");
-                    sb.append(z2);
-                    sb.append(", available=");
-                    m3a m3aVar2 = o3aVar.s0;
-                    if (m3aVar2 != null && m3aVar2.b == k5a.b && o3a.D(m3aVar2.c)) {
-                        z = true;
-                    }
-                    sb.append(z);
-                    sb.append(", standbyId=");
-                    CameraDevice cameraDevice2 = o3aVar.r0;
-                    sb.append(cameraDevice2 != null ? cameraDevice2.getId() : null);
-                    r3aVar.b(sb.toString());
-                    if (o3aVar.n0 && cameraCaptureSession != null && (cameraDevice = o3aVar.r0) != null && (m3aVar = o3aVar.s0) != null && (surface = o3aVar.u) != null) {
-                        try {
-                            CaptureRequest.Builder v = o3aVar.v(cameraDevice, surface, m3aVar, false, false);
-                            o3aVar.C = v;
-                            cameraCaptureSession.setRepeatingRequest(v.build(), o3aVar.A1, o3aVar.n);
-                            break;
-                        } catch (CameraAccessException | IllegalArgumentException | IllegalStateException e) {
-                            r3aVar.b("standby torch request failed: " + e.getMessage());
-                            return;
-                        }
-                    }
-                }
-                break;
-            default:
-                o3a o3aVar2 = this.b;
-                o3aVar2.O = z2;
-                o3aVar2.Q = o3aVar2.G();
-                o3aVar2.R = 0;
-                o3aVar2.S = 0;
-                o3aVar2.j.b("torch requested: enabled=" + z2 + ", available=" + o3aVar2.G() + ", cameraId=" + o3aVar2.o + ", facing=" + o3aVar2.F);
-                o3aVar2.a();
-                break;
+    @Override // g3a
+    public final void a(e3a e3aVar) {
+        e3a e3aVar2;
+        e3a e3aVar3 = this.a;
+        e3a e3aVar4 = null;
+        if (e3aVar3 == e3aVar && e3aVar == this.b) {
+            this.b = null;
+            this.a = null;
+            e3aVar3 = null;
         }
+        e3a e3aVar5 = e3aVar3;
+        if (e3aVar3 == e3aVar) {
+            switch (this.c) {
+                case 0:
+                    e3aVar2 = e3aVar3.d;
+                    break;
+                default:
+                    e3aVar2 = e3aVar3.c;
+                    break;
+            }
+            e3aVar5 = e3aVar2;
+            this.a = e3aVar5;
+        }
+        e3a e3aVar6 = this.b;
+        if (e3aVar6 == e3aVar) {
+            if (e3aVar6 != e3aVar5 && e3aVar5 != null) {
+                e3aVar4 = b(e3aVar6);
+            }
+            this.b = e3aVar4;
+        }
+    }
+
+    public final e3a b(e3a e3aVar) {
+        switch (this.c) {
+            case 0:
+                return e3aVar.c;
+            default:
+                return e3aVar.d;
+        }
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != null;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        e3a e3aVar = this.b;
+        e3a e3aVar2 = this.a;
+        this.b = (e3aVar == e3aVar2 || e3aVar2 == null) ? null : b(e3aVar);
+        return e3aVar;
     }
 }

@@ -1,22 +1,46 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Bundle;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_phone_createConferenceCall;
+import org.telegram.tlgen.TLMethod_users_getFullUser;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class na1 {
-    public ug7 a;
-    public ArrayList b;
-    public int c;
-    public boolean f;
-    public int h;
-    public float i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public float n;
-    public float d = 1.0f;
-    public float e = 1.0f;
-    public boolean g = true;
+public final class na1 extends pj5 {
+    public final /* synthetic */ int w0;
+    public final /* synthetic */ e x0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public na1(Bundle bundle, int i, e eVar) {
+        super(bundle);
+        this.w0 = i;
+        this.x0 = eVar;
+    }
+
+    @Override // pj5
+    public final void s0(HashSet hashSet) {
+        int size = hashSet.size();
+        int i = this.w0;
+        if (size == 1) {
+            TLRPC.User Z1 = pk7.u1(i).Z1((Long) hashSet.iterator().next());
+            TLRPC.UserFull a2 = pk7.u1(i).a2(Z1.id);
+            if (a2 == null) {
+                TLMethod_users_getFullUser tLMethod_users_getFullUser = new TLMethod_users_getFullUser();
+                tLMethod_users_getFullUser.id = pk7.u1(i).q1(Z1.id);
+                ConnectionsManager.getInstance(i).sendRequest(tLMethod_users_getFullUser, new aj7((Object) this, i, (Object) Z1, (byte) 2));
+                return;
+            }
+            syc.m(Z1, false, a2.video_calls_available, getParentActivity(), a2, k5.a(i));
+        } else {
+            TLMethod_phone_createConferenceCall tLMethod_phone_createConferenceCall = new TLMethod_phone_createConferenceCall();
+            tLMethod_phone_createConferenceCall.random_id = Utilities.b.nextInt();
+            ConnectionsManager.getInstance(i).sendRequest(tLMethod_phone_createConferenceCall, new aj7(i, (Object) hashSet, (Object) this.x0, (byte) 3));
+        }
+        finishFragment();
+    }
 }

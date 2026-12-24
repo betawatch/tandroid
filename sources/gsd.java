@@ -1,22 +1,31 @@
 // default package
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface gsd {
-    void a();
+public final class gsd extends n3 implements Serializable {
+    public final Object b;
+    public final m3 c;
 
-    fi0 b(fi0 fi0Var);
+    public gsd(Object obj, m3 m3Var) {
+        super((byte) 2, false);
+        this.b = obj;
+        this.c = m3Var;
+    }
 
-    boolean c(fud fudVar);
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
 
-    void d();
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        return this.c;
+    }
 
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        throw new UnsupportedOperationException();
+    }
 }

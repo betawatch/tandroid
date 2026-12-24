@@ -1,48 +1,52 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class c69 implements xg2 {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ ah2 b;
-    public final /* synthetic */ ProfileActivity c;
+public final class c69 extends gxb {
+    public final qbb b0;
+    public final int c0;
+    public final zm8 d0;
 
-    public c69(ProfileActivity profileActivity, TLRPC.Chat chat, ah2 ah2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = ah2Var;
+    public c69(int i, k0c k0cVar, Context context) {
+        super(context, k0cVar);
+        this.b0 = new qbb(1, 15);
+        this.d0 = new zm8(this, (byte) 27);
+        this.c0 = i == 1 ? p0c.Ok : p0c.vk;
     }
 
-    @Override // xg2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.c;
-        profileActivity.P.m(-profileActivity.i1, user, profileActivity.I2.megagroup ? 10 : 9);
+    @Override // gxb, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean e = nf6.e(131072);
+        zm8 zm8Var = this.d0;
+        if (e) {
+            qbb qbbVar = this.b0;
+            qbbVar.d();
+            qbbVar.a(canvas, p0c.v0(null, this.c0, false));
+            tj2.e().a(15, zm8Var);
+        } else {
+            tj2.e().h(zm8Var);
+        }
+        super.dispatchDraw(canvas);
     }
 
-    @Override // xg2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.h1));
-        if (X1 == null || (chat = this.a) == null || profileActivity.h1 == 0) {
-            return;
-        }
-        ah2 ah2Var = this.b;
-        if (!ah2Var.U || ah2Var.getParentLayout() == null) {
-            return;
-        }
-        for (e eVar : ah2Var.getParentLayout().getFragmentStack()) {
-            if (eVar instanceof ci1) {
-                ci1 ci1Var = (ci1) eVar;
-                ci1Var.h1();
-                cm.f3(new yf8(ci1Var, X1, chat, (byte) 21));
-                return;
-            }
-        }
+    @Override // gxb, android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        tj2.e().h(this.d0);
+    }
+
+    @Override // gxb, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        fd9 fd9Var = this.e;
+        float width = (fd9Var.getWidth() / 2.0f) + fd9Var.getX();
+        float height = ((fd9Var.getHeight() / 2.0f) + (fd9Var.getY() + fd9Var.getPaddingTop())) - bm.M(3.0f);
+        RectF rectF = bm.P;
+        rectF.set(width - bm.M(16.0f), height - bm.M(16.0f), width + bm.M(16.0f), height + bm.M(16.0f));
+        this.b0.g(rectF);
     }
 }

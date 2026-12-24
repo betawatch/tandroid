@@ -1,9 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.util.LruCache;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class fuf {
-    public static boolean a(byte b) {
-        return b > -65;
+public final class fuf extends LruCache {
+    public final /* synthetic */ l17 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fuf(l17 l17Var) {
+        super(20);
+        this.a = l17Var;
+    }
+
+    @Override // android.util.LruCache
+    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = this.a.g;
+        Integer num = (Integer) obj;
+        if (z) {
+            raf.h(arrayList);
+            arrayList.add(num);
+        }
     }
 }

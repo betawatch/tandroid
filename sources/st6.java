@@ -1,52 +1,72 @@
 // default package
 
-import org.telegram.ui.Components.RadialProgressView;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class st6 {
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public int E;
+    public float F;
+    public float G;
+    public float H;
+    public float I;
+    public float J;
+    public float K;
+    public float L;
+    public float M;
+    public float N;
+    public float O;
+    public byte[] P;
+    public int Q;
+    public int R;
+    public int S;
+    public int T;
+    public long U;
+    public long V;
+    public gjc W;
+    public boolean X;
+    public boolean Y;
+    public boolean Z;
+    public boolean a;
+    public boolean a0;
+    public String b;
+    public boolean b0;
+    public String c;
+    public String c0;
+    public int d;
+    public wec d0;
+    public long e;
+    public is4 e0;
+    public int f;
+    public int f0;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public byte[] k;
+    public vec l;
+    public byte[] m;
+    public iu3 n;
+    public int o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
+    public float v;
+    public float w;
+    public float x;
+    public byte[] y;
+    public int z;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class st6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ah3 b;
-    public final /* synthetic */ it6 c;
-
-    public /* synthetic */ st6(byte b, ah3 ah3Var, it6 it6Var) {
-        this.a = b;
-        this.b = ah3Var;
-        this.c = it6Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        it6 it6Var = this.c;
-        ah3 ah3Var = this.b;
-        switch (b) {
-            case 0:
-                int i = it6.J;
-                it6Var.a();
-                cm.g3(new st6((byte) 1, ah3Var, it6Var), 150L);
-                break;
-            default:
-                tt6 tt6Var = (tt6) ah3Var.a;
-                tt6Var.h(null);
-                RadialProgressView radialProgressView = tt6Var.k0.R.d;
-                RadialProgressView radialProgressView2 = it6Var.h.d;
-                radialProgressView.getClass();
-                radialProgressView.a = radialProgressView2.a;
-                radialProgressView.b = radialProgressView2.b;
-                radialProgressView.L = radialProgressView2.L;
-                radialProgressView.M = radialProgressView2.M;
-                radialProgressView.N = radialProgressView2.N;
-                radialProgressView.c = radialProgressView2.c;
-                radialProgressView.n = radialProgressView2.n;
-                radialProgressView.e = radialProgressView2.e;
-                radialProgressView.H = radialProgressView2.H;
-                radialProgressView.J = radialProgressView2.J;
-                radialProgressView.K = radialProgressView2.K;
-                radialProgressView.d = radialProgressView2.d;
-                radialProgressView.I = radialProgressView2.I;
-                radialProgressView.b(85L);
-                break;
+    public final byte[] a(String str) {
+        byte[] bArr = this.m;
+        if (bArr != null) {
+            return bArr;
         }
+        throw p88.a("Missing CodecPrivate for codec " + str, null);
     }
 }

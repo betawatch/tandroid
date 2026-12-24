@@ -1,129 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.TextureView;
-import org.telegram.messenger.ImageReceiver;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class yf7 extends bf2 {
-    public final xn0 qe;
-    public final float[] re;
-    private final Path se;
-    public final Paint te;
-    public final Rect ue;
-    public final RectF ve;
-    public final /* synthetic */ zf7 we;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class yf7 implements vpc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pk7 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yf7(zf7 zf7Var, Context context, int i, bg7 bg7Var) {
-        super(context, i, false, null, bg7Var);
-        this.we = zf7Var;
-        this.qe = new xn0(zf7Var.d, this, 10, false);
-        this.re = new float[8];
-        this.se = new Path();
-        Paint paint = new Paint();
-        this.te = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.ue = new Rect();
-        this.ve = new RectF();
+    public /* synthetic */ yf7(pk7 pk7Var, byte b) {
+        this.a = b;
+        this.b = pk7Var;
     }
 
-    @Override // bf2
-    public final Paint a2(float f, int i) {
-        if (i == 1) {
-            this.we.h.A0 = true;
-            Paint c = this.qe.c(f);
-            if (c != null) {
-                return c;
-            }
-        }
-        return this.Q.b(f, i);
-    }
-
-    @Override // bf2
-    public final boolean k1(Canvas canvas) {
-        f20 f20Var;
-        float[] fArr;
-        ImageReceiver photoImage = getPhotoImage();
-        zf7 zf7Var = this.we;
-        zb8 zb8Var = zf7Var.h;
-        if (!zf7Var.f || photoImage == null || (((f20Var = zf7Var.e) == null || !f20Var.g || !f20Var.d || !zb8Var.C0) && !zb8Var.z0 && (zb8Var.B0 == null || !zb8Var.R0.m0))) {
-            return super.k1(canvas);
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // vpc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
         int i = 0;
-        while (true) {
-            int[] iArr = photoImage.a1;
-            int length = iArr.length;
-            fArr = this.re;
-            if (i >= length) {
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        pk7 pk7Var = this.b;
+        switch (b) {
+            case 0:
+                bm.g3(new dg7(pk7Var, (TL_account.TL_webBrowserSettings) obj2, objArr == true ? 1 : 0));
                 break;
-            }
-            int i2 = i << 1;
-            float f = iArr[i];
-            fArr[i2] = f;
-            fArr[i2 + 1] = f;
-            i++;
+            case 1:
+                TL_account.WebBrowserSettings webBrowserSettings = (TL_account.WebBrowserSettings) obj;
+                if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
+                    pk7Var.h5((TL_account.TL_webBrowserSettings) webBrowserSettings);
+                    break;
+                }
+                break;
+            case 2:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                if (updates != null) {
+                    pk7Var.b4(updates, false);
+                }
+                bm.g3(new ai7(pk7Var, (byte) 2));
+                break;
+            case 3:
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj;
+                if (updates2 != null) {
+                    pk7Var.b4(updates2, false);
+                }
+                bm.g3(new ai7(pk7Var, objArr2 == true ? 1 : 0));
+                break;
+            case 4:
+                TL_account.WebBrowserSettings webBrowserSettings2 = (TL_account.WebBrowserSettings) obj;
+                if (webBrowserSettings2 instanceof TL_account.TL_webBrowserSettings) {
+                    pk7Var.h5((TL_account.TL_webBrowserSettings) webBrowserSettings2);
+                    break;
+                }
+                break;
+            case 5:
+                TLRPC.EmojiGameInfo emojiGameInfo = (TLRPC.EmojiGameInfo) obj;
+                if (emojiGameInfo != null) {
+                    pk7Var.q5 = emojiGameInfo;
+                }
+                ArrayList arrayList = pk7Var.p5;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj3 = arrayList.get(i);
+                    i++;
+                    ((cqc) obj3).a(Boolean.valueOf(pk7Var.q5 instanceof TLRPC.TL_emojiGameDiceInfo));
+                }
+                pk7Var.p5 = null;
+                break;
+            default:
+                TLRPC.Updates updates3 = (TLRPC.Updates) obj;
+                if (updates3 != null) {
+                    pk7Var.b4(updates3, false);
+                    break;
+                }
+                break;
         }
-        RectF rectF = cm.P;
-        rectF.set(photoImage.O0, photoImage.P0, photoImage.v(), photoImage.w());
-        this.se.rewind();
-        this.se.addRoundRect(rectF, fArr, Path.Direction.CW);
-        TextureView textureView = zb8Var.B0;
-        if (textureView == null || !zb8Var.R0.m0) {
-            canvas.drawPath(this.se, this.te);
-            return true;
-        }
-        Bitmap bitmap = textureView.getBitmap();
-        if (bitmap == null) {
-            return super.k1(canvas);
-        }
-        canvas.save();
-        canvas.clipPath(this.se);
-        canvas.translate(-getX(), -getY());
-        float max = Math.max(photoImage.Q0 / zb8Var.D0, photoImage.R0 / zb8Var.E0);
-        canvas.translate(photoImage.q() - ((zb8Var.D0 * max) / 2.0f), photoImage.r() - ((zb8Var.E0 * max) / 2.0f));
-        canvas.scale((zb8Var.D0 / zb8Var.B0.getWidth()) * max, (zb8Var.E0 / zb8Var.B0.getHeight()) * max);
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        Rect rect = this.ue;
-        rect.set(0, 0, width, height);
-        float width2 = zb8Var.B0.getWidth();
-        float height2 = zb8Var.B0.getHeight();
-        RectF rectF2 = this.ve;
-        rectF2.set(0.0f, 0.0f, width2, height2);
-        canvas.drawBitmap(bitmap, rect, rectF2, (Paint) null);
-        canvas.restore();
-        return true;
-    }
-
-    @Override // bf2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        zf7 zf7Var = this.we;
-        f20 f20Var = zf7Var.e;
-        if ((f20Var != null && f20Var.g && f20Var.d) || zf7Var.h.z0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v18.d4, 31);
-        } else {
-            canvas2 = canvas;
-            canvas2.save();
-        }
-        c1(canvas2);
-        canvas2.restore();
-    }
-
-    @Override // bf2, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
     }
 }

@@ -1,77 +1,168 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.HorizontalScrollView;
+import java.io.Closeable;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class jg4 extends HorizontalScrollView {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class jg4 implements dm2 {
+    public final File a;
+    public final rja b;
+    public final AtomicBoolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jg4(Context context, byte b) {
-        super(context);
-        this.a = b;
+    public jg4(File file, rja rjaVar) {
+        rjaVar.getClass();
+        this.a = file;
+        this.b = rjaVar;
+        this.c = new AtomicBoolean(false);
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onInterceptTouchEvent(motionEvent);
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                int mode = View.MeasureSpec.getMode(i);
-                int size = View.MeasureSpec.getSize(i);
-                if (mode != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, 0), i2);
-                    int measuredWidth = getMeasuredWidth();
-                    if (mode == Integer.MIN_VALUE) {
-                        measuredWidth = Math.min(measuredWidth, size);
+    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(6:5|6|7|(1:(1:(5:11|12|13|14|15)(2:25|26))(3:27|28|29))(2:40|(6:44|45|47|48|(1:50)|51)(2:42|43))|30|31))|69|6|7|(0)(0)|30|31|(3:(1:21)|(0)|(1:36))) */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x0083, code lost:
+    
+        r8 = new java.io.FileInputStream(r7.a);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x008a, code lost:
+    
+        r0.a = r8;
+        r0.b = null;
+        r0.e = 2;
+        r7 = r1.m(r8);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x0094, code lost:
+    
+        if (r7 != r5) goto L45;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x0097, code lost:
+    
+        r8 = r7;
+        r7 = r8;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x009e, code lost:
+    
+        r7 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x009f, code lost:
+    
+        r8 = r7;
+        r7 = r8;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x00ac, code lost:
+    
+        return r1.d();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x0078, code lost:
+    
+        r7 = r1;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0045  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
+    /* JADX WARN: Type inference failed for: r1v0, types: [int] */
+    /* JADX WARN: Type inference failed for: r1v1 */
+    /* JADX WARN: Type inference failed for: r1v11, types: [jg4] */
+    /* JADX WARN: Type inference failed for: r1v5 */
+    /* JADX WARN: Type inference failed for: r1v9 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static Object a(jg4 jg4Var, oz2 oz2Var) {
+        ig4 ig4Var;
+        ?? r1;
+        Throwable th;
+        FileInputStream fileInputStream;
+        FileInputStream fileInputStream2;
+        if (oz2Var instanceof ig4) {
+            ig4Var = (ig4) oz2Var;
+            int i = ig4Var.e;
+            if ((i & TLObject.FLAG_31) != 0) {
+                ig4Var.e = i - TLObject.FLAG_31;
+                Object obj = ig4Var.c;
+                r1 = ig4Var.e;
+                j03 j03Var = j03.a;
+                if (r1 != 0) {
+                    icf.b(obj);
+                    if (jg4Var.c.get()) {
+                        cub.b("This scope has already been closed.");
+                        return null;
                     }
-                    setMeasuredDimension(measuredWidth, getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
-                }
-            case 2:
-                int mode2 = View.MeasureSpec.getMode(i);
-                int size2 = View.MeasureSpec.getSize(i);
-                if (mode2 != 1073741824) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(size2, 0), i2);
-                    int measuredWidth2 = getMeasuredWidth();
-                    if (mode2 == Integer.MIN_VALUE) {
-                        measuredWidth2 = Math.min(measuredWidth2, size2);
+                    try {
+                        fileInputStream2 = new FileInputStream(jg4Var.a);
+                    } catch (FileNotFoundException unused) {
+                        File file = jg4Var.a;
+                        rja rjaVar = jg4Var.b;
+                        if (!file.exists()) {
+                        }
                     }
-                    setMeasuredDimension(measuredWidth2, getMeasuredHeight());
-                    break;
-                } else {
-                    super.onMeasure(i, i2);
-                    break;
+                    try {
+                        rja rjaVar2 = jg4Var.b;
+                        ig4Var.a = jg4Var;
+                        ig4Var.b = fileInputStream2;
+                        ig4Var.e = 1;
+                        Object m = rjaVar2.m(fileInputStream2);
+                        if (m != j03Var) {
+                            fileInputStream = fileInputStream2;
+                            obj = m;
+                        }
+                        return j03Var;
+                    } catch (Throwable th2) {
+                        r1 = jg4Var;
+                        fileInputStream = fileInputStream2;
+                        th = th2;
+                        throw th;
+                    }
                 }
-            default:
-                super.onMeasure(i, i2);
-                break;
+                if (r1 != 1) {
+                    if (r1 != 2) {
+                        cub.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    Closeable closeable = (Closeable) ig4Var.a;
+                    try {
+                        icf.b(obj);
+                        nae.a(closeable, null);
+                        return obj;
+                    } catch (Throwable th3) {
+                        Throwable th4 = th3;
+                        try {
+                            throw th;
+                        } finally {
+                        }
+                    }
+                }
+                fileInputStream = ig4Var.b;
+                r1 = (jg4) ig4Var.a;
+                try {
+                    icf.b(obj);
+                } catch (Throwable th5) {
+                    th = th5;
+                    try {
+                        throw th;
+                    } finally {
+                    }
+                }
+                nae.a(fileInputStream, null);
+                return obj;
+            }
         }
+        ig4Var = new ig4(jg4Var, oz2Var);
+        Object obj2 = ig4Var.c;
+        r1 = ig4Var.e;
+        j03 j03Var2 = j03.a;
+        if (r1 != 0) {
+        }
+        nae.a(fileInputStream, null);
+        return obj2;
     }
 
-    @Override // android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                return (canScrollHorizontally(1) || canScrollHorizontally(-1)) && super.onTouchEvent(motionEvent);
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
+    @Override // dm2
+    public final void close() {
+        this.c.set(true);
     }
 }

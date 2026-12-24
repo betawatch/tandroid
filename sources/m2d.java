@@ -1,19 +1,15 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public final class m2d {
-    public final LinkedHashMap a = new LinkedHashMap();
+    public final l2d a;
 
-    public final void a() {
-        LinkedHashMap linkedHashMap = this.a;
-        Iterator it = linkedHashMap.values().iterator();
-        while (it.hasNext()) {
-            ((h2d) it.next()).a();
-        }
-        linkedHashMap.clear();
+    public m2d(l2d l2dVar) {
+        this.a = l2dVar;
+    }
+
+    public final String toString() {
+        return "WaiterEB(" + this.a + ')';
     }
 }

@@ -1,22 +1,15 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class dvd extends c4 {
-    public static final Parcelable.Creator<dvd> CREATOR = new pzd(13);
-    public final String a;
-
-    public dvd(String str) {
-        this.a = str;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.l(parcel, 2, this.a);
-        hkf.s(parcel, r);
+public abstract class dvd {
+    public static Task a(BasePendingResult basePendingResult, zg8 zg8Var) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        basePendingResult.b(new kmd(basePendingResult, taskCompletionSource, zg8Var));
+        return taskCompletionSource.getTask();
     }
 }

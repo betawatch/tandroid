@@ -1,65 +1,52 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zy0 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+public final class zy0 {
+    public final dz0 a;
+    public final RectF b = new RectF();
+    public final float[] c = new float[8];
+    private final Path d = new Path();
+    public final Paint e = new Paint(1);
 
-    public /* synthetic */ zy0(Object obj, int i, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = i;
+    public zy0(dz0 dz0Var) {
+        this.a = dz0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int i;
-        byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                ((jz0) obj).r0(i2, intValue, intValue);
-                break;
-            case 1:
-                yz3 yz3Var = (yz3) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yz3Var.d.setTranslationY(floatValue);
-                float f = 1.0f - (floatValue / i2);
-                yz3Var.b0 = f;
-                if (i2 > 0 && ((i = yz3Var.O) == 2 || i == 3)) {
-                    yz3Var.d.setAlpha(f);
-                }
-                yz3Var.c();
-                break;
-            case 2:
-                Float f2 = (Float) valueAnimator.getAnimatedValue();
-                fm9 fm9Var = (fm9) ((g62) obj).d;
-                fm9Var.b.put(i2, f2);
-                fm9Var.d = true;
-                fm9Var.a.invalidate();
-                break;
-            case 3:
-                b7b b7bVar = (b7b) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b7bVar.n = floatValue2;
-                b7bVar.setAlpha((int) ((1.0f - floatValue2) * i2));
-                b7bVar.p = true;
-                b7bVar.invalidateSelf();
-                break;
-            default:
-                bf2 bf2Var = (bf2) obj;
-                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                if (bf2Var.getMessageObject() != null && bf2Var.getMessageObject().f1() == i2) {
-                    bf2Var.setSelectedBackgroundProgress(floatValue3);
-                    break;
-                }
-                break;
+    public final void a(Canvas canvas, boolean z, boolean z2, int i, float f) {
+        dz0 dz0Var = this.a;
+        int i2 = (int) ((z2 ? 0 : (int) dz0Var.H) * f);
+        int M = bm.M(10.0f) * Math.min(1, i2 / bm.M(60.0f));
+        if (i2 <= 0) {
+            return;
         }
+        float[] fArr = this.c;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float f2 = M;
+        fArr[7] = f2;
+        fArr[6] = f2;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        this.d.rewind();
+        float y = (dz0Var.getY() + dz0Var.getHeight()) - i2;
+        RectF rectF = this.b;
+        rectF.set(0.0f, 0.0f, i, y);
+        this.d.addRoundRect(rectF, fArr, Path.Direction.CW);
+        Paint paint = this.e;
+        paint.setAlpha(0);
+        if (z) {
+            paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(1.0f), TLObject.FLAG_28);
+            canvas.drawPath(this.d, paint);
+        }
+        canvas.clipPath(this.d);
     }
 }

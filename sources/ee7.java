@@ -1,68 +1,49 @@
 // default package
 
-import android.content.DialogInterface;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.Window;
+import android.content.Context;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ee7 implements DialogInterface.OnKeyListener, DialogInterface.OnClickListener, DialogInterface.OnDismissListener, we7 {
-    public de7 a;
-    public fe b;
-    public jj6 c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class ee7 extends yd2 {
+    public int Ae;
+    public int Be;
+    public final /* synthetic */ fe7 Ce;
+    public int ze;
 
-    @Override // we7
-    public final boolean P(de7 de7Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ee7(fe7 fe7Var, Context context, int i, k0c k0cVar) {
+        super(context, i, true, null, k0cVar);
+        this.Ce = fe7Var;
+        this.ze = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Ae = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.Be = -1;
+    }
+
+    @Override // yd2
+    public final c1b i3() {
+        return c1b.d(1, this, this.Ce.F);
+    }
+
+    @Override // android.view.View
+    public final boolean isPressed() {
         return false;
     }
 
-    @Override // we7
-    public final void f(de7 de7Var, boolean z) {
-        fe feVar;
-        if ((z || de7Var == this.a) && (feVar = this.b) != null) {
-            feVar.dismiss();
+    @Override // yd2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (!this.Ab.x0 || i2 == 0 || this.ze == Integer.MAX_VALUE || i4 == 0 || this.Ae == Integer.MAX_VALUE) {
+            return;
         }
-    }
-
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        de7 de7Var = this.a;
-        jj6 jj6Var = this.c;
-        ij6 ij6Var = jj6Var.f;
-        if (ij6Var == null) {
-            ij6Var = new ij6(jj6Var);
-            jj6Var.f = ij6Var;
-        }
-        de7Var.q(ij6Var.getItem(i), null, 0);
-    }
-
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        this.c.f(this.a, true);
-    }
-
-    @Override // android.content.DialogInterface.OnKeyListener
-    public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
-        Window window;
-        View decorView;
-        KeyEvent.DispatcherState keyDispatcherState;
-        View decorView2;
-        KeyEvent.DispatcherState keyDispatcherState2;
-        de7 de7Var = this.a;
-        if (i == 82 || i == 4) {
-            if (keyEvent.getAction() == 0 && keyEvent.getRepeatCount() == 0) {
-                Window window2 = this.b.getWindow();
-                if (window2 != null && (decorView2 = window2.getDecorView()) != null && (keyDispatcherState2 = decorView2.getKeyDispatcherState()) != null) {
-                    keyDispatcherState2.startTracking(keyEvent, this);
-                    return true;
-                }
-            } else if (keyEvent.getAction() == 1 && !keyEvent.isCanceled() && (window = this.b.getWindow()) != null && (decorView = window.getDecorView()) != null && (keyDispatcherState = decorView.getKeyDispatcherState()) != null && keyDispatcherState.isTracking(keyEvent)) {
-                de7Var.c(true);
-                dialogInterface.dismiss();
-                return true;
+        if (this.Be == (getMessageObject() == null ? 0 : getMessageObject().i1())) {
+            if (!this.Ce.A0) {
+                setTranslationY(-(i2 - this.ze));
+                animate().translationY(0.0f).setDuration(320L).setInterpolator(a73.h).start();
             }
+            this.ze = getTop();
+            this.Ae = getBottom();
+            this.Be = getMessageObject() != null ? getMessageObject().i1() : 0;
         }
-        return de7Var.performShortcut(i, keyEvent, 0);
     }
 }

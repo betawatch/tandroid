@@ -1,63 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class a0c extends wcb {
-    public Paint[] r;
-    public final /* synthetic */ byte s;
-    public final /* synthetic */ boolean w;
+public final class a0c extends Drawable {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ int b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public a0c(Context context, int i, int i2) {
-        super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+    public a0c(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // wcb
-    public final void a() {
-        vcb vcbVar = new vcb(this.s);
-        this.a = vcbVar;
-        vcbVar.N = v18.q1;
-        int i = 0;
-        vcbVar.L = false;
-        vcbVar.G = false;
-        vcbVar.J = true;
-        vcbVar.H = true;
-        vcbVar.I = false;
-        vcbVar.m = true;
-        vcbVar.h = true;
-        if (this.w) {
-            vcbVar.k = cm.M(24.0f);
-        }
-        this.r = new Paint[20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i >= paintArr.length) {
-                vcb vcbVar2 = this.a;
-                vcbVar2.l = new f42(this, (byte) 11);
-                vcbVar2.r = (byte) 17;
-                vcbVar2.s = (byte) 18;
-                vcbVar2.t = (byte) 19;
-                vcbVar2.P = j6c.A6;
-                vcbVar2.c();
-                return;
-            }
-            paintArr[i] = new Paint(1);
-            this.r[i].setColorFilter(new PorterDuffColorFilter(lq2.f(i / (this.r.length - 1), -13729319, -14238726), PorterDuff.Mode.SRC_IN));
-            i++;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        int max = Math.max(bounds.width(), bounds.height()) / 2;
+        int i = this.a;
+        int i2 = this.b;
+        canvas.drawCircle((bounds.centerX() - i) + i2, bounds.centerY(), max + i + i2, p0c.z);
     }
 
-    @Override // wcb
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

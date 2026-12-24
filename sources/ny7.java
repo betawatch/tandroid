@@ -1,31 +1,12 @@
 // default package
 
-import android.view.View;
+import android.graphics.ImageDecoder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ny7 implements em9, i68 {
-    public final /* synthetic */ pz7 a;
-
-    public /* synthetic */ ny7(pz7 pz7Var) {
-        this.a = pz7Var;
-    }
-
-    @Override // i68
-    public final cod J0(View view, cod codVar) {
-        u16 I0 = cm.I0(codVar, false);
-        int i = I0.d;
-        pz7 pz7Var = this.a;
-        pz7Var.K = i;
-        pz7Var.T = codVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        pz7Var.h2(false);
-        view.post(new qy7(pz7Var, (byte) 2));
-        return cod.b;
-    }
-
-    @Override // em9
-    public final void e() {
-        this.a.m2();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ny7 implements ImageDecoder.OnHeaderDecodedListener {
+    @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
+    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
+        imageDecoder.setPostProcessor(new qy7());
     }
 }

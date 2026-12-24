@@ -1,47 +1,78 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r39 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w39 b;
+public final class r39 implements wvc {
+    public final /* synthetic */ a19 a;
 
-    public /* synthetic */ r39(w39 w39Var, byte b) {
-        this.a = b;
-        this.b = w39Var;
+    public r39(a19 a19Var) {
+        this.a = a19Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        w39 w39Var = this.b;
-        switch (b) {
-            case 0:
-                w39Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w39Var.invalidate();
-                break;
-            case 1:
-                w39Var.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float M = w39Var.M + cm.M(28.0f);
-                float M2 = w39Var.N + cm.M(52.0f);
-                float f = w39Var.H;
-                w39Var.K = M - (M * f);
-                w39Var.L = M2 - (f * M2);
-                w39Var.invalidate();
-                break;
-            case 2:
-                w39Var.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                int M3 = (cm.q.x - cm.M(36.0f)) - cm.M(52.0f);
-                u39 u39Var = w39Var.c;
-                u39Var.getLayoutParams().width = cm.M(52.0f) + ((int) (M3 * w39Var.I));
-                u39Var.requestLayout();
-                break;
-            default:
-                w39Var.s = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                w39Var.e();
-                break;
+    @Override // wvc
+    public final void a(int i) {
+        a19 a19Var = this.a;
+        int i2 = a19Var.p1;
+        boolean z = i >= i2;
+        if (i != i2) {
+            a19Var.p1 = i;
         }
+        yj7 yj7Var = a19Var.T0;
+        if (yj7Var != null) {
+            x39 x39Var = a19Var.E0;
+            yj7Var.b(i - (x39Var != null ? x39Var.j() : 0), z);
+        }
+    }
+
+    @Override // wvc
+    public final void b(float f, int i, int i2) {
+        gu5 gu5Var;
+        a19 a19Var = this.a;
+        a19Var.B(f, i);
+        if (i2 == 0) {
+            int k = a19Var.E0.k(i);
+            a19Var.getCurrentItemView();
+            int childCount = a19Var.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = a19Var.getChildAt(i3);
+                if (childAt instanceof mf0) {
+                    x39 x39Var = a19Var.E0;
+                    int k2 = x39Var.k(x39Var.d.indexOf(childAt));
+                    ImageReceiver imageReceiver = ((mf0) childAt).getImageReceiver();
+                    boolean z = imageReceiver.u0;
+                    if (k2 >= 0 && k2 < a19Var.X0.size()) {
+                        if (k2 == k) {
+                            if (!z) {
+                                imageReceiver.u0 = true;
+                                imageReceiver.u0(false);
+                            }
+                            gu5 gu5Var2 = (gu5) a19Var.X0.get(k2);
+                            if (gu5Var2 != null) {
+                                uf4 I = uf4.I(a19Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = gu5Var2.f;
+                                if (tL_fileLocationToBeDeprecated != null) {
+                                    uf4.K.b(new z24(I, tL_fileLocationToBeDeprecated, (byte) 18));
+                                }
+                            }
+                        } else if (z) {
+                            fn l = imageReceiver.l();
+                            if (l != null && (gu5Var = (gu5) a19Var.X0.get(k2)) != null) {
+                                l.y(gu5Var.j, false, true);
+                            }
+                            imageReceiver.u0 = false;
+                            imageReceiver.v0();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // wvc
+    public final void c(int i) {
     }
 }

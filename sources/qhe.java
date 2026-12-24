@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class qhe {
-    public static final Object a(i13 i13Var, Object obj, Object obj2, l05 l05Var, v03 v03Var) {
-        Object c = r3e.c(i13Var, obj2);
-        try {
-            v7b v7bVar = new v7b(v03Var, i13Var);
-            oqc.a(2, l05Var);
-            Object invoke = l05Var.invoke(obj, v7bVar);
-            r3e.a(i13Var, c);
-            if (invoke == r13.a) {
-                v03Var.getClass();
-            }
-            return invoke;
-        } catch (Throwable th) {
-            r3e.a(i13Var, c);
-            throw th;
+public final class qhe implements m08 {
+    public static final qhe a = new qhe();
+
+    static {
+        m0c.y(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, m0c.u(m0c.q(q3e.class, new i2e(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

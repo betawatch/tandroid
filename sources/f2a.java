@@ -1,25 +1,16 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class f2a {
-    public final TL_iv.PageBlock a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final boolean e;
-
-    public f2a(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
-        this.a = pageBlock;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = z2;
-    }
-
-    public f2a(TL_iv.PageBlock pageBlock, int i, int i2) {
-        this(pageBlock, i, i2, false, false);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class f2a extends ws4 {
+    @Override // ws4, wec
+    public final void g(is4 is4Var) {
+        hs4 a = is4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = TLObject.FLAG_13;
+        super.g(new is4(a));
     }
 }

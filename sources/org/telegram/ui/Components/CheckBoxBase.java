@@ -15,19 +15,21 @@ import android.graphics.Shader;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public class CheckBoxBase {
-    public static Paint I;
-    public static Paint J;
+    public static Paint K;
+    public static Paint L;
     public int A;
-    public float B;
-    public String C;
-    public dk2 D;
-    public sf7 E;
-    public f6c F;
-    public h35 G;
-    public long H;
+    public int B;
+    public int C;
+    public float D;
+    public String E;
+    public aj2 F;
+    public eb7 G;
+    public k0c H;
+    public kz4 I;
+    public long J;
     public View a;
     public final Paint d;
     public final Paint f;
@@ -53,23 +55,24 @@ public class CheckBoxBase {
     private Path j = new Path();
     public boolean k = true;
     public float m = 1.0f;
-    public int r = j6c.e7;
+    public int r = p0c.e7;
 
-    public CheckBoxBase(int i, f6c f6cVar, View view) {
-        int i2 = j6c.Wc;
+    public CheckBoxBase(int i, k0c k0cVar, View view) {
+        int i2 = p0c.Wc;
         this.s = i2;
         this.t = i2;
-        this.u = j6c.b5;
+        this.u = p0c.b5;
         this.v = 0.0f;
         this.w = 1.0f;
         this.z = true;
-        this.G = new dz1((byte) 14);
-        this.H = 200L;
-        this.F = f6cVar;
+        this.A = -1;
+        this.I = new i32((byte) 11);
+        this.J = 200L;
+        this.H = k0cVar;
         this.a = view;
-        this.B = i;
-        if (I == null) {
-            I = new Paint(1);
+        this.D = i;
+        if (K == null) {
+            K = new Paint(1);
         }
         Paint paint = new Paint(1);
         this.d = paint;
@@ -77,26 +80,27 @@ public class CheckBoxBase {
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(cm.M(1.9f));
+        paint.setStrokeWidth(bm.M(1.9f));
         Paint paint2 = new Paint(1);
         this.f = paint2;
         paint2.setStyle(style);
-        paint2.setStrokeWidth(cm.M(1.2f));
+        paint2.setStrokeWidth(bm.M(1.2f));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0044  */
-    /* JADX WARN: Removed duplicated region for block: B:197:0x062f  */
-    /* JADX WARN: Removed duplicated region for block: B:200:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:232:0x014a  */
-    /* JADX WARN: Removed duplicated region for block: B:244:0x0095  */
-    /* JADX WARN: Removed duplicated region for block: B:246:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:247:0x003c  */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0071  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00b4  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x01a7  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x0246 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:81:0x0332  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x003a  */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x004e  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0058  */
+    /* JADX WARN: Removed duplicated region for block: B:208:0x06a3  */
+    /* JADX WARN: Removed duplicated region for block: B:211:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:230:0x0262  */
+    /* JADX WARN: Removed duplicated region for block: B:245:0x0197  */
+    /* JADX WARN: Removed duplicated region for block: B:257:0x00c2  */
+    /* JADX WARN: Removed duplicated region for block: B:259:0x005b  */
+    /* JADX WARN: Removed duplicated region for block: B:260:0x0050  */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00e2  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x0238  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x028b A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x0381  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -105,404 +109,409 @@ public class CheckBoxBase {
         float f2;
         float f3;
         boolean z;
+        float f4;
         Rect rect;
         int i;
-        int i2;
-        float f4;
         float f5;
-        Canvas canvas2;
-        int i3;
-        int i4;
-        int i5;
-        Paint paint;
-        int i6;
         float f6;
+        Canvas canvas2;
+        int i2;
+        int i3;
+        Paint paint;
+        int i4;
+        float f7;
+        int i5;
+        int i6;
         int i7;
         int i8;
-        boolean z2;
+        Paint paint2;
         int i9;
-        float f7;
-        float f8;
         int i10;
-        sf7 sf7Var;
         int i11;
+        float f8;
+        float f9;
         int i12;
         int i13;
-        RectF rectF;
         int i14;
         int i15;
-        float M = cm.M(this.B / 2.0f);
-        int i16 = this.A;
-        if (i16 == 12 || i16 == 13) {
-            M = cm.M(10.0f);
-        } else if (i16 != 0 && i16 != 11) {
+        int i16;
+        RectF rectF;
+        int i17;
+        int i18;
+        int i19 = this.A;
+        this.B = i19 >= 0 ? p0c.u0(i19, this.H) | 16777216 : 0;
+        float M = bm.M(this.D / 2.0f);
+        int i20 = this.C;
+        if (i20 == 12 || i20 == 13) {
+            M = bm.M(10.0f);
+        } else if (i20 != 0 && i20 != 11) {
             f = M;
-            f2 = M - cm.M(0.2f);
-            float f9 = !this.n ? 1.0f : this.o;
-            f3 = f9 < 0.5f ? 1.0f : f9 / 0.5f;
+            f2 = M - bm.M(0.2f);
+            float f10 = !this.n ? 1.0f : this.o;
+            f3 = f10 < 0.5f ? 1.0f : f10 / 0.5f;
             Rect rect2 = this.b;
             int centerX = rect2.centerX();
             int centerY = rect2.centerY();
-            z = !this.i && f3 > 0.0f && f9 >= 0.5f && !this.n && this.C == null;
+            z = !this.i && f3 > 0.0f && f10 >= 0.5f && !this.n && this.E == null;
             if (z) {
+                f4 = f10;
                 rect = rect2;
-                i = centerX;
-                i2 = centerY;
-                f4 = 0.0f;
-                f5 = f9;
+                i = centerY;
+                f5 = 0.0f;
+                f6 = 2.0f;
                 canvas2 = canvas;
+                i2 = centerX;
             } else {
-                float f10 = centerX;
-                float f11 = centerY;
-                f4 = 0.0f;
+                float f11 = centerX;
+                float f12 = centerY;
+                f4 = f10;
                 rect = rect2;
-                i = centerX;
-                i2 = centerY;
-                f5 = f9;
+                f6 = 2.0f;
+                i = centerY;
+                f5 = 0.0f;
                 canvas2 = canvas;
-                canvas2.saveLayerAlpha(f10 - f, f11 - f, f10 + f, f11 + f, v18.d4, 31);
+                i2 = centerX;
+                canvas2.saveLayerAlpha((f11 - f) - bm.M(1.0f), (f12 - f) - bm.M(1.0f), f11 + f + bm.M(1.0f), f12 + f + bm.M(1.0f), xw7.d4, 31);
             }
             i3 = this.s;
-            boolean z3 = this.z;
-            Paint paint2 = this.f;
-            if (i3 >= 0) {
-                if (z3) {
-                    I.setColor(Color.argb((int) (this.m * 25.0f), 0, 0, 0));
-                    if (this.A == 8) {
-                        paint2.setColor(j6c.u0(this.t, this.F));
+            boolean z2 = this.z;
+            Paint paint3 = this.f;
+            if (i3 < 0) {
+                if (z2) {
+                    int i21 = this.C;
+                    if (i21 == 12 || i21 == 13) {
+                        K.setColor(p0c.u0(i3, this.H));
+                        K.setAlpha((int) (this.m * 255.0f));
+                        paint3.setColor(p0c.u0(this.r, this.H));
+                    } else if (i21 == 6 || i21 == 7) {
+                        K.setColor(p0c.u0(this.t, this.H));
+                        paint3.setColor(p0c.u0(this.r, this.H));
+                    } else if (i21 == 10 || i21 == 14) {
+                        paint3.setColor(p0c.u0(this.t, this.H));
                     } else {
-                        i4 = -1;
-                        paint2.setColor(cm.T0(f5, this.m, -1, j6c.u0(this.r, this.F)));
-                    }
-                } else {
-                    i4 = -1;
-                    if (this.x != 0) {
-                        paint2.setColor(0);
-                    } else {
-                        int i17 = this.t;
-                        if (i17 < 0) {
-                            i17 = this.r;
-                        }
-                        paint2.setColor(cm.T0(f5, this.m, 16777215, j6c.u0(i17, this.F)));
-                    }
-                }
-                if (this.z || (i15 = this.A) < 0 || i15 == 12 || i15 == 13) {
-                    i5 = i4;
-                    paint = paint2;
-                    i6 = i2;
-                    f6 = 1.0f;
-                    i7 = 7;
-                } else if (i15 == 8 || i15 == 10 || i15 == 14) {
-                    i6 = i2;
-                    if (this.v > f4) {
-                        float M2 = f - cm.M(1.5f);
-                        float U1 = cm.U1(M2, this.v, this.w);
-                        float f12 = i;
-                        float f13 = i6;
-                        f6 = 1.0f;
-                        i7 = 7;
-                        i5 = -1;
-                        canvas2.drawRoundRect(f12 - M2, f13 - M2, f12 + M2, f13 + M2, U1, U1, paint2);
-                        paint = paint2;
-                    } else {
-                        paint = paint2;
-                        f6 = 1.0f;
-                        i7 = 7;
-                        i5 = -1;
-                        canvas2.drawCircle(i, i6, f - cm.M(1.5f), paint);
-                    }
-                } else {
-                    if (i15 == 6 || i15 == 7) {
-                        i6 = i2;
-                        float f14 = i;
-                        float f15 = i6;
-                        canvas2.drawCircle(f14, f15, f - cm.M(1.0f), I);
-                        canvas2.drawCircle(f14, f15, f - cm.M(1.5f), paint2);
-                        paint = paint2;
-                        f6 = 1.0f;
-                        i7 = 7;
-                    } else {
-                        i6 = i2;
-                        canvas2.drawCircle(i, i6, f, I);
-                        i7 = 7;
-                        paint = paint2;
-                        f6 = 1.0f;
-                    }
-                    i5 = -1;
-                }
-                I.setColor(j6c.u0(this.r, this.F));
-                i8 = this.A;
-                if (i8 != i5 && i8 != i7 && i8 != 8 && i8 != 9 && i8 != 10 && i8 != 14) {
-                    if (i8 == 12 && i8 != 13) {
-                        if (i8 == 0 || i8 == 11) {
-                            canvas2.drawCircle(i, i6, f, paint);
+                        int i22 = this.B;
+                        Paint paint4 = K;
+                        if (i22 != 0) {
+                            paint4.setColor(0);
+                            paint3.setColor(p0c.p1(1.0f - (f10 >= 0.5f ? 1.0f : f4 / 0.5f), this.B));
                         } else {
-                            float f16 = i;
-                            float f17 = f16 - f2;
-                            float f18 = i6;
-                            float f19 = f18 - f2;
-                            float f20 = f16 + f2;
-                            float f21 = f18 + f2;
-                            RectF rectF2 = this.c;
-                            rectF2.set(f17, f19, f20, f21);
-                            int i18 = this.A;
-                            if (i18 == 6) {
-                                i11 = (int) ((-360.0f) * f5);
-                                i12 = 0;
-                            } else if (i18 == 1) {
-                                i11 = (int) ((-270.0f) * f5);
-                                i12 = -90;
-                            } else {
-                                i11 = (int) (270.0f * f5);
-                                if (on6.a0) {
-                                    i11 = -i11;
-                                }
-                                i12 = 90;
-                            }
-                            if (i18 == 6) {
-                                int u0 = j6c.u0(this.u, this.F);
-                                int alpha = Color.alpha(u0);
-                                paint.setColor(u0);
-                                paint.setAlpha((int) (alpha * f5));
-                                i13 = i11;
-                                rectF = rectF2;
-                                i14 = i12;
-                                canvas2.drawArc(rectF, i12, i11, false, paint);
-                                int u02 = j6c.u0(j6c.R9, this.F);
-                                int alpha2 = Color.alpha(u02);
-                                paint.setColor(u02);
-                                paint.setAlpha((int) (alpha2 * f5));
-                            } else {
-                                i13 = i11;
-                                rectF = rectF2;
-                                i14 = i12;
-                            }
-                            canvas2 = canvas;
-                            canvas2.drawArc(rectF, i14, i13, false, paint);
+                            int indexOfKey = p0c.dm.indexOfKey(p0c.Wc);
+                            paint4.setColor(((indexOfKey >= 0 ? p0c.dm.valueAt(indexOfKey) : p0c.W) & 16777215) | 671088640);
+                            paint3.setColor(p0c.u0(this.r, this.H));
                         }
-                        if (f3 > f4) {
-                            float f22 = f5 < 0.5f ? 0.0f : (f5 - 0.5f) / 0.5f;
-                            int i19 = this.A;
-                            if (i19 == 9) {
-                                I.setColor(j6c.u0(this.t, this.F));
-                            } else if (i19 == 11 || i19 == 6 || i19 == i7 || i19 == 10 || ((!this.z && this.s >= 0) || i19 == 14)) {
-                                I.setColor(j6c.u0(this.s, this.F));
-                            } else {
-                                int i20 = this.x;
-                                Paint paint3 = I;
-                                if (i20 != 0) {
-                                    paint3.setColor(i20);
-                                } else {
-                                    paint3.setColor(j6c.u0(this.k ? j6c.c7 : j6c.d7, this.F));
-                                }
-                            }
-                            if (this.n) {
-                                I.setColor(paint.getColor());
-                            } else if (this.h < f6) {
-                                I.setColor(lq2.f(this.h, paint.getColor(), I.getColor()));
-                            }
-                            boolean z4 = this.y;
-                            Paint paint4 = this.d;
-                            if (z4 || (i10 = this.r) < 0) {
-                                paint4.setColor(j6c.u0(j6c.e7, this.F));
-                            } else {
-                                paint4.setColor(j6c.u0(i10, this.F));
-                            }
-                            if (this.h < f6 && j6c.I.o()) {
-                                paint4.setColor(lq2.f(this.h, I.getColor(), paint4.getColor()));
-                            }
-                            if (this.A != -1) {
-                                float M3 = cm.M(this.B) / 2.0f;
-                                int save = canvas2.save();
-                                canvas2.translate(i - M3, i6 - M3);
-                                boolean z5 = f3 < f6;
-                                if (z5) {
-                                    canvas2.saveLayerAlpha(0.0f, 0.0f, cm.M(this.B), cm.M(this.B), v18.d4, 31);
-                                }
-                                Paint paint5 = (Paint) this.G.m(null);
-                                int i21 = this.A;
-                                if (i21 == 12 || i21 == 13) {
-                                    canvas2 = canvas;
-                                    int alpha3 = paint5.getAlpha();
-                                    paint5.setAlpha((int) (f3 * 255.0f));
-                                    canvas2.drawCircle(M3, M3, f * f3, paint5);
-                                    if (paint5 != I) {
-                                        paint5.setAlpha(alpha3);
-                                    }
-                                } else if (this.v > 0.0f) {
-                                    float M4 = f - cm.M(0.5f);
-                                    float U12 = cm.U1(M4, this.v, this.w);
-                                    float f23 = M3 - M4;
-                                    float f24 = M3 + M4;
-                                    canvas.drawRoundRect(f23, f23, f24, f24, U12, U12, paint5);
-                                    float f25 = (f6 - f3) * M4;
-                                    float U13 = cm.U1(f25, this.v, this.w);
-                                    if (!z5 || f25 <= 0.0f) {
-                                        canvas2 = canvas;
-                                    } else {
-                                        float f26 = M3 - f25;
-                                        float f27 = M3 + f25;
-                                        canvas2 = canvas;
-                                        canvas2.drawRoundRect(f26, f26, f27, f27, U13, U13, j6c.ym);
-                                    }
-                                } else {
-                                    canvas2 = canvas;
-                                    float M5 = f - cm.M(0.5f);
-                                    canvas2.drawCircle(M3, M3, M5, paint5);
-                                    float f28 = (f6 - f3) * M5;
-                                    if (z5 && f28 > 0.0f) {
-                                        canvas2.drawCircle(M3, M3, f28, j6c.ym);
-                                    }
-                                }
-                                canvas2.restoreToCount(save);
-                            }
-                            if (this.n) {
-                                if (J == null) {
-                                    Paint paint6 = new Paint(1);
-                                    J = paint6;
-                                    paint6.setStyle(Paint.Style.STROKE);
-                                    J.setStrokeCap(Paint.Cap.ROUND);
-                                    J.setStrokeJoin(Paint.Join.ROUND);
-                                    J.setPathEffect(new DashPathEffect(new float[]{cm.M(0.66f), cm.M(4.0f)}, 0.0f));
-                                }
-                                J.setStrokeWidth(cm.M(1.66f));
-                                J.setColor(j6c.u0(j6c.G6, this.F));
-                                canvas2.drawCircle(i, i6, cm.M(9.0f), J);
-                            } else if (f22 != 0.0f) {
-                                if (this.C != null) {
-                                    if (this.g == null) {
-                                        i9 = 1;
-                                        TextPaint textPaint = new TextPaint(1);
-                                        this.g = textPaint;
-                                        textPaint.setTypeface(cm.o());
-                                    } else {
-                                        i9 = 1;
-                                    }
-                                    int length = this.C.length();
-                                    if (length == 0 || length == i9 || length == 2) {
-                                        f7 = 14.0f;
-                                        f8 = 18.0f;
-                                    } else if (length != 3) {
-                                        f7 = 8.0f;
-                                        f8 = 15.75f;
-                                    } else {
-                                        f8 = 16.5f;
-                                        f7 = 10.0f;
-                                    }
-                                    this.g.setTextSize(cm.M(f7));
-                                    this.g.setColor(j6c.u0(this.r, this.F));
-                                    canvas2.save();
-                                    float f29 = i;
-                                    canvas2.scale(f22, f6, f29, i6);
-                                    String str = this.C;
-                                    canvas2.drawText(str, f29 - (this.g.measureText(str) / 2.0f), cm.M(f8), this.g);
-                                    canvas2.restore();
-                                } else {
-                                    float f30 = f6;
-                                    this.j.reset();
-                                    int i22 = this.A;
-                                    float f31 = i22 == -1 ? 1.4f : i22 == 5 ? 0.8f : f30;
-                                    float M6 = cm.M(9.0f * f31) * f22;
-                                    float M7 = cm.M(f31 * 4.0f) * f22;
-                                    int M8 = i - cm.M(1.5f);
-                                    int M9 = cm.M(4.0f) + i6;
-                                    float sqrt = (float) Math.sqrt((M7 * M7) / 2.0f);
-                                    float f32 = M8;
-                                    float f33 = M9;
-                                    this.j.moveTo(f32 - sqrt, f33 - sqrt);
-                                    this.j.lineTo(f32, f33);
-                                    float sqrt2 = (float) Math.sqrt((M6 * M6) / 2.0f);
-                                    this.j.lineTo(f32 + sqrt2, f33 - sqrt2);
-                                    if (z || this.e != f30) {
-                                        canvas2.save();
-                                        float f34 = this.e;
-                                        canvas2.scale(f34, f34, i, i6);
-                                        z2 = true;
-                                    } else {
-                                        z2 = false;
-                                    }
-                                    canvas2.drawPath(this.j, paint4);
-                                    if (z2) {
-                                        canvas2.restore();
-                                    }
-                                }
-                            }
-                        }
-                        if (z) {
-                            return;
-                        }
-                        canvas2.restore();
-                        return;
                     }
-                    paint.setStyle(Paint.Style.FILL);
-                    sf7Var = this.E;
-                    if (sf7Var == null && sf7Var.m()) {
-                        sf7 sf7Var2 = this.E;
-                        Shader shader = sf7Var2.a;
-                        Matrix matrix = sf7Var2.k;
-                        matrix.reset();
-                        this.E.a();
-                        matrix.postTranslate(f4, (-this.E.r) + rect.top);
-                        shader.setLocalMatrix(matrix);
-                        paint.setShader(shader);
-                    } else {
-                        paint.setShader(null);
-                    }
-                    canvas2.drawCircle(i, i6, (f - cm.M(f6)) * this.m, paint);
-                    paint.setStyle(Paint.Style.STROKE);
-                }
-                f4 = 0.0f;
-                if (f3 > f4) {
-                }
-                if (z) {
-                }
-            } else if (z3) {
-                int i23 = this.A;
-                if (i23 == 12 || i23 == 13) {
-                    I.setColor(j6c.u0(i3, this.F));
-                    I.setAlpha((int) (this.m * 255.0f));
-                    paint2.setColor(j6c.u0(this.r, this.F));
-                } else if (i23 == 6 || i23 == 7) {
-                    I.setColor(j6c.u0(this.t, this.F));
-                    paint2.setColor(j6c.u0(this.r, this.F));
-                } else if (i23 == 10 || i23 == 14) {
-                    paint2.setColor(j6c.u0(this.t, this.F));
                 } else {
-                    Paint paint7 = I;
-                    int indexOfKey = j6c.dm.indexOfKey(j6c.Wc);
-                    paint7.setColor(((indexOfKey >= 0 ? j6c.dm.valueAt(indexOfKey) : j6c.W) & 16777215) | 671088640);
-                    paint2.setColor(j6c.u0(this.r, this.F));
+                    int i23 = this.t;
+                    if (i23 < 0) {
+                        i23 = this.r;
+                    }
+                    paint3.setColor(bm.U0(f4, this.m, 16777215, p0c.u0(i23, this.H)));
                 }
+            } else if (z2) {
+                K.setColor(Color.argb((int) (this.m * 25.0f), 0, 0, 0));
+                if (this.C == 8) {
+                    paint3.setColor(p0c.u0(this.t, this.H));
+                } else {
+                    paint3.setColor(bm.U0(f4, this.m, -1, p0c.u0(this.r, this.H)));
+                }
+            } else if (this.x != 0) {
+                paint3.setColor(0);
             } else {
                 int i24 = this.t;
                 if (i24 < 0) {
                     i24 = this.r;
                 }
-                paint2.setColor(cm.T0(f5, this.m, 16777215, j6c.u0(i24, this.F)));
+                paint3.setColor(bm.U0(f4, this.m, 16777215, p0c.u0(i24, this.H)));
             }
-            i4 = -1;
-            if (this.z) {
+            if (this.z && (i18 = this.C) >= 0 && i18 != 12 && i18 != 13) {
+                if (i18 != 8 || i18 == 10 || i18 == 14) {
+                    if (this.v <= f5) {
+                        float M2 = f - bm.M(1.5f);
+                        float V1 = bm.V1(M2, this.v, this.w);
+                        float f13 = i2;
+                        float f14 = i;
+                        i4 = 0;
+                        f7 = 1.0f;
+                        i5 = 8;
+                        i6 = -1;
+                        i7 = 7;
+                        canvas2.drawRoundRect(f13 - M2, f14 - M2, f13 + M2, f14 + M2, V1, V1, paint3);
+                        paint = paint3;
+                    } else {
+                        paint = paint3;
+                        i4 = 0;
+                        f7 = 1.0f;
+                        i5 = 8;
+                        i6 = -1;
+                        i7 = 7;
+                        canvas2.drawCircle(i2, i, f - bm.M(1.5f), paint);
+                    }
+                    K.setColor(p0c.u0(this.r, this.H));
+                    i8 = this.C;
+                    if (i8 != i6 || i8 == i7 || i8 == i5 || i8 == 9 || i8 == 10 || i8 == 14) {
+                        paint2 = paint;
+                        i9 = 6;
+                    } else {
+                        if (i8 != 12 && i8 != 13) {
+                            if (i8 == 0 || i8 == 11) {
+                                paint2 = paint;
+                                i9 = 6;
+                                canvas2.drawCircle(i2, i, f, paint2);
+                            } else {
+                                float f15 = i2;
+                                float f16 = i;
+                                RectF rectF2 = this.c;
+                                rectF2.set(f15 - f2, f16 - f2, f15 + f2, f16 + f2);
+                                int i25 = this.C;
+                                if (i25 == 6) {
+                                    i14 = (int) ((-360.0f) * f4);
+                                    i15 = i4;
+                                } else if (i25 == 1) {
+                                    i14 = (int) ((-270.0f) * f4);
+                                    i15 = -90;
+                                } else {
+                                    i14 = (int) (270.0f * f4);
+                                    if (wi6.a0) {
+                                        i14 = -i14;
+                                    }
+                                    i15 = 90;
+                                }
+                                if (i25 == 6) {
+                                    int u0 = p0c.u0(this.u, this.H);
+                                    int alpha = Color.alpha(u0);
+                                    paint.setColor(u0);
+                                    paint.setAlpha((int) (alpha * f4));
+                                    int i26 = i14;
+                                    float f17 = i26;
+                                    i16 = i26;
+                                    rectF = rectF2;
+                                    i17 = i15;
+                                    i9 = 6;
+                                    canvas2.drawArc(rectF, i15, f17, false, paint);
+                                    int u02 = p0c.u0(p0c.R9, this.H);
+                                    int alpha2 = Color.alpha(u02);
+                                    paint.setColor(u02);
+                                    paint.setAlpha((int) (alpha2 * f4));
+                                } else {
+                                    i9 = 6;
+                                    i16 = i14;
+                                    rectF = rectF2;
+                                    i17 = i15;
+                                }
+                                canvas2 = canvas;
+                                canvas2.drawArc(rectF, i17, i16, false, paint);
+                                paint2 = paint;
+                            }
+                            if (f3 > f5) {
+                                float f18 = f4 < 0.5f ? 0.0f : (f4 - 0.5f) / 0.5f;
+                                int i27 = this.C;
+                                if (i27 == 9) {
+                                    K.setColor(p0c.u0(this.t, this.H));
+                                } else if (i27 == 11 || i27 == i9 || i27 == 7 || i27 == 10 || ((!this.z && this.s >= 0) || i27 == 14)) {
+                                    K.setColor(p0c.u0(this.s, this.H));
+                                } else {
+                                    int i28 = this.x;
+                                    Paint paint5 = K;
+                                    if (i28 != 0) {
+                                        paint5.setColor(i28);
+                                    } else {
+                                        paint5.setColor(p0c.u0(this.k ? p0c.c7 : p0c.d7, this.H));
+                                    }
+                                }
+                                if (this.n) {
+                                    K.setColor(paint2.getColor());
+                                } else if (this.h < f7) {
+                                    K.setColor(fp2.f(this.h, paint2.getColor(), K.getColor()));
+                                }
+                                boolean z3 = this.y;
+                                Paint paint6 = this.d;
+                                if (z3 || (i13 = this.r) < 0) {
+                                    paint6.setColor(p0c.u0(p0c.e7, this.H));
+                                } else {
+                                    paint6.setColor(p0c.u0(i13, this.H));
+                                }
+                                if (this.h < f7 && p0c.I.o()) {
+                                    paint6.setColor(fp2.f(this.h, K.getColor(), paint6.getColor()));
+                                }
+                                if (this.C != -1) {
+                                    float M3 = bm.M(this.D) / f6;
+                                    int save = canvas2.save();
+                                    canvas2.translate(i2 - M3, i - M3);
+                                    int i29 = f3 < f7 ? 1 : i4;
+                                    if (i29 != 0) {
+                                        i12 = save;
+                                        canvas2.saveLayerAlpha(-bm.M(f7), -bm.M(f7), bm.M(this.D + f7), bm.M(this.D + f7), xw7.d4, 31);
+                                    } else {
+                                        i12 = save;
+                                    }
+                                    Paint paint7 = (Paint) this.I.k(null);
+                                    int i30 = this.C;
+                                    if (i30 == 12 || i30 == 13) {
+                                        canvas2 = canvas;
+                                        int alpha3 = paint7.getAlpha();
+                                        paint7.setAlpha((int) (f3 * 255.0f));
+                                        canvas2.drawCircle(M3, M3, f * f3, paint7);
+                                        if (paint7 != K) {
+                                            paint7.setAlpha(alpha3);
+                                        }
+                                    } else if (this.v > 0.0f) {
+                                        float M4 = f - bm.M(0.5f);
+                                        float V12 = bm.V1(M4, this.v, this.w);
+                                        float f19 = M3 - M4;
+                                        float f20 = M3 + M4;
+                                        canvas.drawRoundRect(f19, f19, f20, f20, V12, V12, paint7);
+                                        float f21 = (f7 - f3) * M4;
+                                        float V13 = bm.V1(f21, this.v, this.w);
+                                        if (i29 == 0 || f21 <= 0.0f) {
+                                            canvas2 = canvas;
+                                        } else {
+                                            float f22 = M3 - f21;
+                                            float f23 = M3 + f21;
+                                            canvas2 = canvas;
+                                            canvas2.drawRoundRect(f22, f22, f23, f23, V13, V13, p0c.ym);
+                                        }
+                                    } else {
+                                        canvas2 = canvas;
+                                        float strokeWidth = f + (this.B != 0 ? paint2.getStrokeWidth() / f6 : -bm.M(0.5f));
+                                        canvas2.drawCircle(M3, M3, strokeWidth, paint7);
+                                        float f24 = (f7 - f3) * strokeWidth;
+                                        if (i29 != 0 && f24 > 0.0f) {
+                                            canvas2.drawCircle(M3, M3, f24, p0c.ym);
+                                        }
+                                    }
+                                    canvas2.restoreToCount(i12);
+                                }
+                                if (this.n) {
+                                    if (L == null) {
+                                        Paint paint8 = new Paint(1);
+                                        L = paint8;
+                                        paint8.setStyle(Paint.Style.STROKE);
+                                        L.setStrokeCap(Paint.Cap.ROUND);
+                                        L.setStrokeJoin(Paint.Join.ROUND);
+                                        Paint paint9 = L;
+                                        float M5 = bm.M(0.66f);
+                                        float M6 = bm.M(4.0f);
+                                        float[] fArr = new float[2];
+                                        fArr[i4] = M5;
+                                        fArr[1] = M6;
+                                        paint9.setPathEffect(new DashPathEffect(fArr, 0.0f));
+                                    }
+                                    L.setStrokeWidth(bm.M(1.66f));
+                                    L.setColor(p0c.u0(p0c.G6, this.H));
+                                    canvas2.drawCircle(i2, i, bm.M(9.0f), L);
+                                } else if (f18 != 0.0f) {
+                                    if (this.E != null) {
+                                        if (this.g == null) {
+                                            i11 = 1;
+                                            TextPaint textPaint = new TextPaint(1);
+                                            this.g = textPaint;
+                                            textPaint.setTypeface(bm.o());
+                                        } else {
+                                            i11 = 1;
+                                        }
+                                        int length = this.E.length();
+                                        if (length == 0 || length == i11 || length == 2) {
+                                            f8 = 14.0f;
+                                            f9 = 18.0f;
+                                        } else if (length != 3) {
+                                            f8 = 8.0f;
+                                            f9 = 15.75f;
+                                        } else {
+                                            f9 = 16.5f;
+                                            f8 = 10.0f;
+                                        }
+                                        this.g.setTextSize(bm.M(f8));
+                                        this.g.setColor(p0c.u0(this.r, this.H));
+                                        canvas2.save();
+                                        float f25 = i2;
+                                        canvas2.scale(f18, f7, f25, i);
+                                        String str = this.E;
+                                        canvas2.drawText(str, f25 - (this.g.measureText(str) / f6), bm.M(f9), this.g);
+                                        canvas2.restore();
+                                    } else {
+                                        float f26 = f7;
+                                        this.j.reset();
+                                        int i31 = this.C;
+                                        float f27 = i31 == -1 ? 1.4f : i31 == 5 ? 0.8f : f26;
+                                        float M7 = bm.M(9.0f * f27) * f18;
+                                        float M8 = bm.M(f27 * 4.0f) * f18;
+                                        int M9 = i2 - bm.M(1.5f);
+                                        int M10 = bm.M(4.0f) + i;
+                                        float sqrt = (float) Math.sqrt((M8 * M8) / f6);
+                                        float f28 = M9;
+                                        float f29 = M10;
+                                        this.j.moveTo(f28 - sqrt, f29 - sqrt);
+                                        this.j.lineTo(f28, f29);
+                                        float sqrt2 = (float) Math.sqrt((M7 * M7) / f6);
+                                        this.j.lineTo(f28 + sqrt2, f29 - sqrt2);
+                                        if (z || this.e != f26) {
+                                            canvas2.save();
+                                            float f30 = this.e;
+                                            canvas2.scale(f30, f30, i2, i);
+                                            i10 = 1;
+                                        } else {
+                                            i10 = i4;
+                                        }
+                                        canvas2.drawPath(this.j, paint6);
+                                        if (i10 != 0) {
+                                            canvas2.restore();
+                                        }
+                                    }
+                                }
+                            }
+                            if (z) {
+                                canvas2.restore();
+                                return;
+                            }
+                            return;
+                        }
+                        paint2 = paint;
+                        i9 = 6;
+                        paint2.setStyle(Paint.Style.FILL);
+                        eb7 eb7Var = this.G;
+                        if (eb7Var == null || !eb7Var.l()) {
+                            paint2.setShader(null);
+                        } else {
+                            eb7 eb7Var2 = this.G;
+                            Shader shader = eb7Var2.a;
+                            Matrix matrix = eb7Var2.k;
+                            matrix.reset();
+                            this.G.a();
+                            matrix.postTranslate(f5, (-this.G.r) + rect.top);
+                            shader.setLocalMatrix(matrix);
+                            paint2.setShader(shader);
+                        }
+                        canvas2.drawCircle(i2, i, (f - bm.M(f7)) * this.m, paint2);
+                        paint2.setStyle(Paint.Style.STROKE);
+                    }
+                    f5 = 0.0f;
+                    if (f3 > f5) {
+                    }
+                    if (z) {
+                    }
+                } else if (i18 == 6 || i18 == 7) {
+                    float f31 = i2;
+                    float f32 = i;
+                    canvas2.drawCircle(f31, f32, f - bm.M(1.0f), K);
+                    canvas2.drawCircle(f31, f32, f - bm.M(1.5f), paint3);
+                } else {
+                    canvas2.drawCircle(i2, i, f, K);
+                }
             }
-            i5 = i4;
-            paint = paint2;
-            i6 = i2;
-            f6 = 1.0f;
+            paint = paint3;
+            i4 = 0;
+            f7 = 1.0f;
+            i5 = 8;
+            i6 = -1;
             i7 = 7;
-            I.setColor(j6c.u0(this.r, this.F));
-            i8 = this.A;
-            if (i8 != i5) {
-                if (i8 == 12) {
-                }
-                paint.setStyle(Paint.Style.FILL);
-                sf7Var = this.E;
-                if (sf7Var == null) {
-                }
-                paint.setShader(null);
-                canvas2.drawCircle(i, i6, (f - cm.M(f6)) * this.m, paint);
-                paint.setStyle(Paint.Style.STROKE);
+            K.setColor(p0c.u0(this.r, this.H));
+            i8 = this.C;
+            if (i8 != i6) {
             }
-            f4 = 0.0f;
-            if (f3 > f4) {
+            paint2 = paint;
+            i9 = 6;
+            f5 = 0.0f;
+            if (f3 > f5) {
             }
             if (z) {
             }
@@ -511,7 +520,7 @@ public class CheckBoxBase {
         f2 = f;
         if (!this.n) {
         }
-        if (f9 < 0.5f) {
+        if (f10 < 0.5f) {
         }
         Rect rect22 = this.b;
         int centerX2 = rect22.centerX();
@@ -521,24 +530,41 @@ public class CheckBoxBase {
         if (z) {
         }
         i3 = this.s;
-        boolean z32 = this.z;
-        Paint paint22 = this.f;
-        if (i3 >= 0) {
+        boolean z22 = this.z;
+        Paint paint32 = this.f;
+        if (i3 < 0) {
         }
-        i4 = -1;
         if (this.z) {
+            if (i18 != 8) {
+            }
+            if (this.v <= f5) {
+            }
+            K.setColor(p0c.u0(this.r, this.H));
+            i8 = this.C;
+            if (i8 != i6) {
+            }
+            paint2 = paint;
+            i9 = 6;
+            f5 = 0.0f;
+            if (f3 > f5) {
+            }
+            if (z) {
+            }
         }
-        i5 = i4;
-        paint = paint22;
-        i6 = i2;
-        f6 = 1.0f;
+        paint = paint32;
+        i4 = 0;
+        f7 = 1.0f;
+        i5 = 8;
+        i6 = -1;
         i7 = 7;
-        I.setColor(j6c.u0(this.r, this.F));
-        i8 = this.A;
-        if (i8 != i5) {
+        K.setColor(p0c.u0(this.r, this.H));
+        i8 = this.C;
+        if (i8 != i6) {
         }
-        f4 = 0.0f;
-        if (f3 > f4) {
+        paint2 = paint;
+        i9 = 6;
+        f5 = 0.0f;
+        if (f3 > f5) {
         }
         if (z) {
         }
@@ -564,22 +590,22 @@ public class CheckBoxBase {
     }
 
     public final void d(int i) {
-        if (this.A == i) {
+        if (this.C == i) {
             return;
         }
-        this.A = i;
+        this.C = i;
         Paint paint = this.f;
         if (i == 12 || i == 13) {
-            paint.setStrokeWidth(cm.M(1.0f));
+            paint.setStrokeWidth(bm.M(1.0f));
         } else if (i == 4 || i == 5) {
-            paint.setStrokeWidth(cm.M(1.9f));
+            paint.setStrokeWidth(bm.M(1.9f));
             if (i == 5) {
-                this.d.setStrokeWidth(cm.M(1.5f));
+                this.d.setStrokeWidth(bm.M(1.5f));
             }
         } else if (i == 3) {
-            paint.setStrokeWidth(cm.M(3.0f));
+            paint.setStrokeWidth(bm.M(3.0f));
         } else if (i != 0) {
-            paint.setStrokeWidth(cm.M(1.5f));
+            paint.setStrokeWidth(bm.M(1.5f));
         }
         b();
     }
@@ -599,12 +625,11 @@ public class CheckBoxBase {
     }
 
     public final void f(int i, boolean z, boolean z2) {
-        byte b = 1;
         if (i >= 0) {
             String valueOf = String.valueOf(i + 1);
-            String str = this.C;
+            String str = this.E;
             if (str == null || !str.equals(valueOf)) {
-                this.C = valueOf;
+                this.E = valueOf;
                 b();
             }
         }
@@ -623,9 +648,9 @@ public class CheckBoxBase {
         }
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
         this.p = ofFloat;
-        ofFloat.addListener(new bk2(this, b));
-        this.p.setInterpolator(i83.g);
-        this.p.setDuration(this.H);
+        ofFloat.addListener(new zi2(this, (byte) 0));
+        this.p.setInterpolator(a73.g);
+        this.p.setDuration(this.J);
         this.p.start();
     }
 
@@ -673,10 +698,10 @@ public class CheckBoxBase {
     }
 
     public final void l(float f) {
-        if (this.B == f) {
+        if (this.D == f) {
             return;
         }
-        this.B = f;
+        this.D = f;
         b();
     }
 
@@ -684,9 +709,9 @@ public class CheckBoxBase {
         if (this.o != f) {
             this.o = f;
             b();
-            dk2 dk2Var = this.D;
-            if (dk2Var != null) {
-                dk2Var.e();
+            aj2 aj2Var = this.F;
+            if (aj2Var != null) {
+                aj2Var.d();
             }
         }
     }

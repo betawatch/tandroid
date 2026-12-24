@@ -1,42 +1,57 @@
 // default package
 
-import android.graphics.drawable.GradientDrawable;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public abstract /* synthetic */ class qf0 {
-    public static final /* synthetic */ int[] a;
+public final /* synthetic */ class qf0 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k0c b;
+    public final /* synthetic */ Context c;
 
-    static {
-        int[] iArr = new int[GradientDrawable.Orientation.values().length];
-        a = iArr;
-        try {
-            iArr[GradientDrawable.Orientation.TOP_BOTTOM.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public /* synthetic */ qf0(fn3 fn3Var, k0c k0cVar, Context context) {
+        this.a = (byte) 1;
+        this.b = k0cVar;
+        this.c = context;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k0c k0cVar = this.b;
+        Context context = this.c;
+        switch (b) {
+            case 0:
+                new vab(context, k0cVar).show();
+                break;
+            case 1:
+                de[] deVarArr = new de[1];
+                SpannableStringBuilder U2 = bm.U2(bm.L2(wi6.M0(2131754160, null), k0cVar, new gj0(deVarArr, (byte) 8)));
+                Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(U2);
+                while (matcher.find()) {
+                    U2.setSpan(new ol(deVarArr, context, matcher.group(1)), matcher.start(), matcher.end(), 33);
+                }
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, k0cVar, context);
+                String M0 = wi6.M0(2131754159, null);
+                de deVar = alertDialog$Builder.a;
+                deVar.S = M0;
+                deVar.U = U2;
+                alertDialog$Builder.j(wi6.M0(2131754161, null), null);
+                deVarArr[0] = alertDialog$Builder.o();
+                break;
+            default:
+                s4d.O0(context, k0cVar);
+                break;
         }
-        try {
-            a[GradientDrawable.Orientation.TR_BL.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            a[GradientDrawable.Orientation.RIGHT_LEFT.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BR_TL.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BOTTOM_TOP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            a[GradientDrawable.Orientation.BL_TR.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            a[GradientDrawable.Orientation.LEFT_RIGHT.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
+    }
+
+    public /* synthetic */ qf0(Context context, k0c k0cVar, byte b) {
+        this.a = b;
+        this.c = context;
+        this.b = k0cVar;
     }
 }

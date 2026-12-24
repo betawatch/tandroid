@@ -1,215 +1,25 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.opengl.GLES20;
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import org.telegram.ui.PhotoViewer;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public interface s01 {
+    void a(String str);
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class s01 implements g1d {
-    public int a;
-    public boolean b;
-    public Object c;
-    public Object d;
+    void b(float f);
 
-    public s01(byte b) {
-        switch (b) {
-            case 3:
-                this.c = new Object();
-                this.d = new rt(0);
-                break;
-            default:
-                this.c = ByteBuffer.allocateDirect(2048).order(ByteOrder.nativeOrder());
-                this.d = new float[4];
-                break;
-        }
-    }
+    void c(z01 z01Var);
 
-    public final jpa a(lra lraVar) {
-        jpa jpaVar;
-        synchronized (this.c) {
-            int d = d();
-            jpaVar = new jpa(d, lraVar);
-            if (this.b) {
-                jpaVar.o();
-            } else {
-                ((rt) this.d).put(Integer.valueOf(d), jpaVar);
-            }
-        }
-        return jpaVar;
-    }
+    void d(long j);
 
-    public final void b(int i) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        Object obj = h1d.j0;
-        if (i == 2) {
-            Drawable[] drawableArr = PhotoViewer.i9;
-            photoViewer.m();
-            boolean z = true;
-            if (photoViewer.g2 == 1) {
-                photoViewer.k();
-                photoViewer.f8 = -1L;
-            }
-            yr8 yr8Var = photoViewer.j0;
-            if (yr8Var == null || !yr8Var.y) {
-                b0d b0dVar = photoViewer.J2;
-                if (b0dVar == null || !b0dVar.c0()) {
-                    z = false;
-                }
-            } else {
-                z = yr8Var.K;
-            }
-            this.b = z;
-            if (z) {
-                photoViewer.K2 = false;
-                photoViewer.p1();
-                photoViewer.i0.invalidate();
-            }
-        }
-    }
+    void e(j01 j01Var);
 
-    public final void c(int i) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        p88 p88Var = (p88) this.c;
-        if (p88Var != null) {
-            cm.r(p88Var);
-            ((p88) this.c).run();
-        }
-        Drawable[] drawableArr = PhotoViewer.i9;
-        photoViewer.m();
-        int i2 = photoViewer.g2;
-        if (i2 == 1 && photoViewer.D2 != null) {
-            Object obj = h1d.j0;
-            if (i == 2) {
-                photoViewer.k();
-                photoViewer.f8 = photoViewer.F8;
-                if (photoViewer.g8 == this.a) {
-                    photoViewer.n();
-                    return;
-                }
-                return;
-            }
-        }
-        if (i2 == 1 || this.b) {
-            photoViewer.K2 = false;
-            photoViewer.r1();
-        }
-    }
+    void f();
 
-    public final int d() {
-        int i;
-        synchronized (this.c) {
-            i = this.a;
-            this.a = i + 1;
-        }
-        return i;
-    }
+    void g(long j, int i, long j2);
 
-    public final void e(float f) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        b0d b0dVar = photoViewer.J2;
-        if (b0dVar == null) {
-            return;
-        }
-        if (b0dVar.c0()) {
-            photoViewer.K2 = false;
-            photoViewer.J2.f0();
-            photoViewer.i0.invalidate();
-        }
-        h(2);
-        f(f);
-        photoViewer.t3.h(false, 1.0f);
-        photoViewer.c8.setProgress(f);
-        photoViewer.P2();
-    }
+    long h();
 
-    public final void f(float f) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        this.a = (int) (photoViewer.s8 * f);
-        if (hwa.o() != 2) {
-            if (((p88) this.c) == null) {
-                p88 p88Var = new p88(this, (byte) 26);
-                this.c = p88Var;
-                cm.g3(p88Var, 100L);
-                return;
-            }
-            return;
-        }
-        photoViewer.C1(this.a);
-        if (photoViewer.g2 == 1) {
-            long j = this.a;
-            photoViewer.h8 = j;
-            if (photoViewer.g8 != j) {
-                photoViewer.g8 = -1L;
-            }
-        }
-        this.c = null;
-    }
+    qh i(w01 w01Var, v01 v01Var);
 
-    public final int g(float[] fArr) {
-        float[] fArr2 = (float[]) this.d;
-        ByteBuffer byteBuffer = (ByteBuffer) this.c;
-        if (this.a == 0) {
-            int[] iArr = new int[1];
-            GLES20.glGenTextures(1, iArr, 0);
-            int i = iArr[0];
-            this.a = i;
-            GLES20.glBindTexture(3553, i);
-            GLES20.glTexParameteri(3553, 10241, 9728);
-            GLES20.glTexParameteri(3553, 10240, 9728);
-            GLES20.glTexParameteri(3553, 10242, 10497);
-            GLES20.glTexParameteri(3553, 10243, 33071);
-        }
-        boolean z = this.b;
-        int i2 = 0;
-        while (true) {
-            if (!z) {
-                System.arraycopy(fArr, 0, fArr2, 0, 4);
-                byteBuffer.position(0);
-                for (int i3 = 0; i3 < 512; i3++) {
-                    int max = Math.max(0, Math.min(65535, Math.round(u5a.b(i3, fArr) * 2.0f * 65535.0f)));
-                    byteBuffer.put((byte) (max >> 8)).put((byte) (max & v18.d4)).put((byte) 0).put((byte) -1);
-                }
-                byteBuffer.position(0);
-                GLES20.glBindTexture(3553, this.a);
-                GLES20.glTexImage2D(3553, 0, 6408, 512, 1, 0, 6408, 5121, (ByteBuffer) this.c);
-                this.b = true;
-            } else {
-                if (i2 >= 4) {
-                    break;
-                }
-                z = fArr2[i2] == fArr[i2];
-                i2++;
-            }
-        }
-        return this.a;
-    }
-
-    public final void h(int i) {
-        PhotoViewer photoViewer = (PhotoViewer) this.d;
-        if (photoViewer.g2 == 1) {
-            if (i == 0) {
-                float progress = photoViewer.c8.getProgress();
-                photoViewer.G8 = progress;
-                photoViewer.F8 = (long) (photoViewer.s8 * 1000.0f * progress);
-            } else if (photoViewer.G1 != null) {
-                if (photoViewer.c8.getLeftProgress() > photoViewer.G8 || photoViewer.c8.getRightProgress() < photoViewer.G8) {
-                    photoViewer.G1.setVideoThumbVisible(false);
-                    float f = photoViewer.s8 * 1000.0f;
-                    if (i == 1) {
-                        photoViewer.F8 = (long) (photoViewer.c8.getLeftProgress() * f);
-                    } else {
-                        photoViewer.F8 = (long) (photoViewer.c8.getRightProgress() * f);
-                    }
-                    photoViewer.f8 = -1L;
-                }
-            }
-        }
-    }
-
-    public s01(PhotoViewer photoViewer) {
-        this.d = photoViewer;
-    }
+    r01 j(Runnable runnable, long j);
 }

@@ -1,62 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.content.Context;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class iua extends kua {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ hua g;
-    public final /* synthetic */ lua h;
+public final class iua extends hua {
+    public final /* synthetic */ jua H;
 
-    public /* synthetic */ iua(lua luaVar, hua huaVar, byte b) {
-        this.f = b;
-        this.h = luaVar;
-        this.g = huaVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iua(jua juaVar, Context context, int i) {
+        super(juaVar.d, context, i, false);
+        this.H = juaVar;
     }
 
-    @Override // kua
-    public final void a() {
-        byte b = this.f;
-        lua luaVar = this.h;
-        switch (b) {
-            case 0:
-                cua cuaVar = luaVar.h;
-                float f = cuaVar.i;
-                float f2 = cuaVar.j;
-                this.d = f;
-                this.e = f2;
-                break;
-            default:
-                cua cuaVar2 = luaVar.h;
-                float f3 = cuaVar2.d;
-                float f4 = cuaVar2.e;
-                this.d = f3;
-                this.e = f4;
-                break;
-        }
-    }
-
-    @Override // kua
-    public final void b(float f, float f2) {
-        byte b = this.f;
-        hua huaVar = this.g;
-        lua luaVar = this.h;
-        switch (b) {
-            case 0:
-                cua cuaVar = luaVar.h;
-                cuaVar.i = f;
-                cuaVar.j = f2;
-                this.d = f;
-                this.e = f2;
-                huaVar.a();
-                break;
-            default:
-                cua cuaVar2 = luaVar.h;
-                cuaVar2.d = f;
-                cuaVar2.e = f2;
-                this.d = f;
-                this.e = f2;
-                huaVar.a();
-                break;
+    @Override // hua, gi9
+    public final void f() {
+        super.f();
+        jua juaVar = this.H;
+        kua kuaVar = juaVar.d;
+        int i = juaVar.a;
+        int[] iArr = kua.f2;
+        gta Q = kuaVar.Q(i);
+        if (Q != null) {
+            dsa dsaVar = Q.r;
+            rhb rhbVar = this.s;
+            dsaVar.e(rhbVar != null && (rhbVar.k() || (kuaVar.f0() && this.s.g() > 0)), true);
         }
     }
 }

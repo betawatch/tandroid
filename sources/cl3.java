@@ -1,45 +1,25 @@
 // default package
 
-import android.app.Dialog;
-import android.view.View;
+import android.content.Context;
+import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class cl3 extends i9f {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ ax4 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class cl3 extends kj3 {
+    public final /* synthetic */ om3 P0;
 
-    public cl3(dl3 dl3Var, cl3 cl3Var) {
-        this.b = dl3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cl3(om3 om3Var, Context context, om3 om3Var2, int i, int i2) {
+        super(context, om3Var2, i, i2);
+        this.P0 = om3Var;
     }
 
-    @Override // i9f
-    public final View b(int i) {
-        byte b = this.a;
-        ax4 ax4Var = this.b;
-        switch (b) {
-            case 0:
-                Dialog dialog = ((dl3) ax4Var).z0;
-                if (dialog != null) {
-                    return dialog.findViewById(i);
-                }
-                return null;
-            default:
-                throw new IllegalStateException("Fragment " + ax4Var + " does not have a view");
-        }
-    }
-
-    @Override // i9f
-    public final boolean c() {
-        switch (this.a) {
-            case 0:
-                return ((dl3) this.b).D0;
-            default:
-                return false;
-        }
-    }
-
-    public cl3(ax4 ax4Var) {
-        this.b = ax4Var;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        a aVar;
+        aVar = ((e) this.P0).actionBar;
+        return !aVar.C() && super.dispatchTouchEvent(motionEvent);
     }
 }

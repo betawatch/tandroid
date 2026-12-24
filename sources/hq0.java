@@ -1,180 +1,192 @@
 // default package
 
-import android.app.Activity;
+import android.animation.ObjectAnimator;
+import android.graphics.Paint;
+import android.util.Property;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class hq0 extends FrameLayout {
-    public final /* synthetic */ kq0 a;
+public abstract class hq0 extends FrameLayout {
+    public ObjectAnimator a;
+    public mb9 b;
+    public cv c;
+    public Paint d;
+    public float e;
+    public boolean f;
+    public float h;
+    public boolean n;
+    public qm0 r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hq0(kq0 kq0Var, Activity activity) {
-        super(activity);
-        this.a = kq0Var;
-        final byte b = 0;
-        setWillNotDraw(false);
-        iq0 iq0Var = new iq0(kq0Var, getContext());
-        iq0 iq0Var2 = new iq0(kq0Var, getContext());
-        iq0 iq0Var3 = new iq0(kq0Var, getContext());
-        iq0Var.b(R.drawable.filled_boost_plus, on6.M0(2131753651, null));
-        iq0Var2.b(R.drawable.filled_gift_premium, on6.M0(2131749255, null));
-        iq0Var3.b(R.drawable.filled_info, on6.M0(2131750789, null));
-        iq0Var.setOnClickListener(new View.OnClickListener(this) { // from class: gq0
-            public final /* synthetic */ hq0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                f6c f6cVar;
-                byte b2 = b;
-                hq0 hq0Var = this.b;
-                switch (b2) {
-                    case 0:
-                        kq0 kq0Var2 = hq0Var.a;
-                        long j = kq0Var2.V;
-                        cj1 cj1Var = kq0Var2.Y;
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = kq0Var2.X;
-                        int i = ig6.Q2;
-                        if (cj1Var != null && tL_premium_boostsStatus != null && kq0Var2.getParentActivity() != null) {
-                            ig6 ig6Var = new ig6(19, kq0Var2.getCurrentAccount(), kq0Var2.getResourceProvider(), kq0Var2.getParentActivity(), kq0Var2);
-                            ig6Var.m1(cj1Var);
-                            ig6Var.l1(tL_premium_boostsStatus, true);
-                            ig6Var.n1(j);
-                            ig6Var.a2 = null;
-                            kq0Var2.showDialog(ig6Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        kq0 kq0Var3 = hq0Var.a;
-                        kq0Var3.G0(true);
-                        long j2 = kq0Var3.V;
-                        f6cVar = ((e) kq0Var3).resourceProvider;
-                        cp0.x0(kq0Var3, f6cVar, j2, null);
-                        cp0.n1.J0 = new n1(hq0Var, (byte) 5);
-                        break;
-                    default:
-                        kq0 kq0Var4 = hq0Var.a;
-                        ig6 ig6Var2 = new ig6(31, kq0Var4.W, kq0Var4.getResourceProvider(), hq0Var.getContext(), kq0Var4);
-                        ig6Var2.l1(kq0Var4.X, true);
-                        ig6Var2.n1(kq0Var4.V);
-                        kq0Var4.showDialog(ig6Var2);
-                        break;
-                }
-            }
-        });
-        final byte b2 = 1;
-        iq0Var2.setOnClickListener(new View.OnClickListener(this) { // from class: gq0
-            public final /* synthetic */ hq0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                f6c f6cVar;
-                byte b22 = b2;
-                hq0 hq0Var = this.b;
-                switch (b22) {
-                    case 0:
-                        kq0 kq0Var2 = hq0Var.a;
-                        long j = kq0Var2.V;
-                        cj1 cj1Var = kq0Var2.Y;
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = kq0Var2.X;
-                        int i = ig6.Q2;
-                        if (cj1Var != null && tL_premium_boostsStatus != null && kq0Var2.getParentActivity() != null) {
-                            ig6 ig6Var = new ig6(19, kq0Var2.getCurrentAccount(), kq0Var2.getResourceProvider(), kq0Var2.getParentActivity(), kq0Var2);
-                            ig6Var.m1(cj1Var);
-                            ig6Var.l1(tL_premium_boostsStatus, true);
-                            ig6Var.n1(j);
-                            ig6Var.a2 = null;
-                            kq0Var2.showDialog(ig6Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        kq0 kq0Var3 = hq0Var.a;
-                        kq0Var3.G0(true);
-                        long j2 = kq0Var3.V;
-                        f6cVar = ((e) kq0Var3).resourceProvider;
-                        cp0.x0(kq0Var3, f6cVar, j2, null);
-                        cp0.n1.J0 = new n1(hq0Var, (byte) 5);
-                        break;
-                    default:
-                        kq0 kq0Var4 = hq0Var.a;
-                        ig6 ig6Var2 = new ig6(31, kq0Var4.W, kq0Var4.getResourceProvider(), hq0Var.getContext(), kq0Var4);
-                        ig6Var2.l1(kq0Var4.X, true);
-                        ig6Var2.n1(kq0Var4.V);
-                        kq0Var4.showDialog(ig6Var2);
-                        break;
-                }
-            }
-        });
-        final byte b3 = 2;
-        iq0Var3.setOnClickListener(new View.OnClickListener(this) { // from class: gq0
-            public final /* synthetic */ hq0 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                f6c f6cVar;
-                byte b22 = b3;
-                hq0 hq0Var = this.b;
-                switch (b22) {
-                    case 0:
-                        kq0 kq0Var2 = hq0Var.a;
-                        long j = kq0Var2.V;
-                        cj1 cj1Var = kq0Var2.Y;
-                        TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = kq0Var2.X;
-                        int i = ig6.Q2;
-                        if (cj1Var != null && tL_premium_boostsStatus != null && kq0Var2.getParentActivity() != null) {
-                            ig6 ig6Var = new ig6(19, kq0Var2.getCurrentAccount(), kq0Var2.getResourceProvider(), kq0Var2.getParentActivity(), kq0Var2);
-                            ig6Var.m1(cj1Var);
-                            ig6Var.l1(tL_premium_boostsStatus, true);
-                            ig6Var.n1(j);
-                            ig6Var.a2 = null;
-                            kq0Var2.showDialog(ig6Var);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        kq0 kq0Var3 = hq0Var.a;
-                        kq0Var3.G0(true);
-                        long j2 = kq0Var3.V;
-                        f6cVar = ((e) kq0Var3).resourceProvider;
-                        cp0.x0(kq0Var3, f6cVar, j2, null);
-                        cp0.n1.J0 = new n1(hq0Var, (byte) 5);
-                        break;
-                    default:
-                        kq0 kq0Var4 = hq0Var.a;
-                        ig6 ig6Var2 = new ig6(31, kq0Var4.W, kq0Var4.getResourceProvider(), hq0Var.getContext(), kq0Var4);
-                        ig6Var2.l1(kq0Var4.X, true);
-                        ig6Var2.n1(kq0Var4.V);
-                        kq0Var4.showDialog(ig6Var2);
-                        break;
-                }
-            }
-        });
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(0);
-        linearLayout.addView(iq0Var, zdf.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
-        if (ep7.s1(kq0Var.W).q4.Y1.f && dg2.N(kq0Var.m0)) {
-            linearLayout.addView(iq0Var2, zdf.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
+    public final void a() {
+        ObjectAnimator objectAnimator = this.a;
+        if (objectAnimator != null) {
+            objectAnimator.removeAllListeners();
+            this.a.cancel();
+            this.a = null;
         }
-        linearLayout.addView(iq0Var3, zdf.k(6.0f, 0.0f, 6.0f, 0.0f, -2, -2));
-        addView(linearLayout, zdf.d(-2, -2.0f, 1, 0.0f, 19.0f, 0.0f, 0.0f));
+    }
+
+    public final void b() {
+        cv cvVar = this.c;
+        qm0 qm0Var = this.r;
+        if (qm0Var != null) {
+            qm0Var.setBounds(0, ((int) this.h) - bm.M(25.0f), getMeasuredWidth(), bm.M(5.0f) + getMeasuredHeight());
+            cvVar.invalidateOutline();
+            cvVar.invalidate();
+        }
+    }
+
+    public final void c() {
+        if (this.f) {
+            return;
+        }
+        this.f = true;
+        a();
+        cv cvVar = this.c;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cvVar, (Property<cv, Float>) FrameLayout.TRANSLATION_Y, cvVar.getTranslationY(), (getMeasuredHeight() - this.h) + bm.M(40.0f));
+        this.a = ofFloat;
+        ofFloat.addListener(new h0(this, (byte) 25));
+        this.a.setDuration(150L);
+        this.a.setInterpolator(a73.f);
+        this.a.start();
+        lq0 lq0Var = ((ry1) this).w.m0;
+        if (lq0Var != null) {
+            lq0Var.setOpened(false);
+        }
+    }
+
+    public final void d(boolean z) {
+        if (this.f) {
+            return;
+        }
+        cv cvVar = this.c;
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(cvVar, (Property<cv, Float>) FrameLayout.TRANSLATION_Y, cvVar.getTranslationY(), 0.0f);
+        this.a = ofFloat;
+        if (z) {
+            ofFloat.setDuration(320L);
+            this.a.setInterpolator(new OvershootInterpolator(0.8f));
+        } else {
+            ofFloat.setDuration(150L);
+            this.a.setInterpolator(a73.f);
+        }
+        this.a.start();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0 || motionEvent.getY() >= this.h - bm.M(24.0f)) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return false;
+    }
+
+    public bi9 getListView() {
+        return this.c;
+    }
+
+    @Override // android.view.ViewGroup
+    public int getNestedScrollAxes() {
+        return this.b.b();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        cv cvVar = this.c;
+        super.onMeasure(i, i2);
+        if (this.n && !this.f) {
+            cvVar.setTranslationY(bm.M(16.0f) + (cvVar.getMeasuredHeight() - cvVar.getPaddingTop()));
+            d(true);
+            this.n = false;
+        }
+        b();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedFling(View view, float f, float f2, boolean z) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedPreFling(View view, float f, float f2) {
+        return false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
+        cv cvVar = this.c;
+        if (this.f) {
+            return;
+        }
+        a();
+        float translationY = cvVar.getTranslationY();
+        if (translationY <= 0.0f || i2 <= 0) {
+            return;
+        }
+        float f = translationY - i2;
+        iArr[1] = i2;
+        cvVar.setTranslationY(f >= 0.0f ? f : 0.0f);
+        invalidate();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        cv cvVar = this.c;
+        if (this.f) {
+            return;
+        }
+        a();
+        if (i4 != 0) {
+            float translationY = cvVar.getTranslationY() - i4;
+            if (translationY < 0.0f) {
+                translationY = 0.0f;
+            }
+            cvVar.setTranslationY(translationY);
+            invalidate();
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScrollAccepted(View view, View view2, int i) {
+        this.b.b = i;
+        if (this.f) {
+            return;
+        }
+        a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onStartNestedScroll(View view, View view2, int i) {
+        return !this.f && i == 2;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+        this.b.b = 0;
+        boolean z = this.f;
+        if (z || z) {
+            return;
+        }
+        if (this.c.getTranslationY() > bm.M(16.0f)) {
+            c();
+        } else {
+            d(false);
+        }
+    }
+
+    public void setBackgroundDrawable(qm0 qm0Var) {
+        this.r = qm0Var;
+        qm0Var.s(bm.M(22.0f));
+        this.r.r(bm.M(5.0f));
+        cv cvVar = this.c;
+        km0 km0Var = qm0Var.T;
+        if (km0Var == null) {
+            km0Var = new km0(qm0Var, (byte) 0);
+            qm0Var.T = km0Var;
+        }
+        cvVar.setOutlineProvider(km0Var);
     }
 }

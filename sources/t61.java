@@ -1,250 +1,149 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.os.Bundle;
-import android.os.IBinder;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.ArrayList;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.TLRPC;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class t61 implements hvc, wd, w13, cob, yj6, qo7, mb7, kx2, OnSuccessListener, f7b {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class t61 implements Iterator {
+    public final /* synthetic */ byte a = 2;
+    public int b = 0;
+    public final int c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ t61(av8 av8Var, int i) {
-        this.a = (byte) 5;
-        this.c = av8Var;
-        this.b = i;
+    public t61(jwd jwdVar) {
+        this.d = jwdVar;
+        this.c = jwdVar.size();
     }
 
-    @Override // hvc
-    public final void a(int i, ArrayList arrayList) {
-        byte b = this.a;
-        int i2 = 0;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
             case 0:
-                u61 u61Var = (u61) obj;
-                ArrayList arrayList2 = u61Var.k;
-                ArrayList arrayList3 = u61Var.j;
-                if (z) {
-                    u61Var.f = i;
-                    arrayList3.clear();
-                    arrayList3.addAll(arrayList);
-                    while (i2 < arrayList3.size()) {
-                        arrayList2.remove(arrayList3.get(i2));
-                        i2++;
-                    }
-                } else {
-                    u61Var.g = i;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    while (i2 < arrayList2.size()) {
-                        arrayList3.remove(arrayList2.get(i2));
-                        i2++;
-                    }
+                if (this.b < this.c) {
                 }
-                u61Var.e.run();
+                break;
+            case 1:
+                if (this.b < this.c) {
+                }
+                break;
+            case 2:
+                if (this.b < this.c) {
+                }
+                break;
+            case 3:
+                if (this.b < this.c) {
+                }
+                break;
+            case 4:
+                if (this.b < this.c) {
+                }
                 break;
             default:
-                bn4 bn4Var = (bn4) obj;
-                LongSparseIntArray longSparseIntArray = bn4Var.L;
-                bn4Var.H = i;
-                if (z) {
-                    bn4Var.C0(bn4Var.J, arrayList, true);
-                    bn4Var.J = arrayList;
-                    for (int i3 = 0; i3 < bn4Var.J.size(); i3++) {
-                        bn4Var.K.remove(bn4Var.J.get(i3));
-                    }
-                    ArrayList arrayList4 = new ArrayList();
-                    int size = longSparseIntArray.size();
-                    for (int i4 = 0; i4 < size; i4++) {
-                        long keyAt = longSparseIntArray.keyAt(i4);
-                        Long valueOf = Long.valueOf(keyAt);
-                        if (!gl3.B(keyAt) && !bn4Var.J.contains(valueOf)) {
-                            arrayList4.add(valueOf);
-                        }
-                    }
-                    int size2 = arrayList4.size();
-                    for (int i5 = 0; i5 < size2; i5++) {
-                        longSparseIntArray.delete(((Long) arrayList4.get(i5)).longValue());
-                    }
-                } else {
-                    bn4Var.C0(bn4Var.K, arrayList, false);
-                    bn4Var.K = arrayList;
-                    for (int i6 = 0; i6 < bn4Var.K.size(); i6++) {
-                        Long l = (Long) bn4Var.K.get(i6);
-                        bn4Var.J.remove(l);
-                        longSparseIntArray.delete(l.longValue());
-                    }
+                if (this.b < this.c) {
                 }
-                bn4Var.t0();
-                bn4Var.s0(false);
-                bn4Var.K0();
                 break;
         }
-    }
-
-    @Override // kx2
-    public final void accept(Object obj) {
-        ((cw8) obj).i0((e10) this.c, this.b);
-    }
-
-    @Override // qo7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        d86 d86Var = (d86) this.c;
-        byte b = 0;
-        if (tL_error != null && "INVITE_REQUEST_SENT".equals(tL_error.text)) {
-            d86Var.setOnDismissListener(new z76(d86Var, this.b, b));
-        }
-        d86Var.dismiss();
         return false;
     }
 
-    @Override // cob
-    public final void h(boolean z) {
-        zl3 zl3Var = (zl3) this.c;
-        if (this.b || !z) {
-            return;
-        }
-        boolean z2 = zl3Var.b == 1;
-        vnb vnbVar = zl3Var.s;
-        if (z2) {
-            if (!vnbVar.z) {
-                return;
-            }
-        } else if (!vnbVar.p) {
-            return;
-        }
-        vnbVar.S(z2);
-    }
-
-    @Override // mb7
-    public final Object i(w97 w97Var, v87 v87Var, int i) {
-        long k;
-        int i2;
+    @Override // java.util.Iterator
+    public final Object next() {
         byte b = this.a;
-        long j = -9223372036854775807L;
-        int i3 = -1;
-        boolean z = this.b;
-        Object obj = this.c;
+        int i = this.c;
+        Object obj = this.d;
         switch (b) {
-            case 9:
-                try {
-                    hp9 u = uz5.u(g57.a(v87Var.c, (Bundle) obj));
-                    if (z) {
-                        k = -9223372036854775807L;
-                        i2 = -1;
-                    } else {
-                        w97Var.t();
-                        int l0 = w97Var.t.l0();
-                        w97Var.t();
-                        k = w97Var.t.k();
-                        i2 = l0;
-                    }
-                    return w97Var.o(v87Var, u, i2, k);
-                } catch (RuntimeException e) {
-                    v0e.h("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-                    return l9f.b(e);
+            case 0:
+                int i2 = this.b;
+                if (i2 < i) {
+                    this.b = i2 + 1;
+                    return Byte.valueOf(((w61) obj).m(i2));
                 }
-            default:
-                try {
-                    uz5 a = f51.a((IBinder) obj);
-                    sz5 p = uz5.p();
-                    for (int i4 = 0; i4 < a.size(); i4++) {
-                        Bundle bundle = (Bundle) a.get(i4);
-                        bundle.getClass();
-                        p.c(g57.a(v87Var.c, bundle));
-                    }
-                    hp9 g = p.g();
-                    if (!z) {
-                        w97Var.t();
-                        i3 = w97Var.t.l0();
-                        w97Var.t();
-                        j = w97Var.t.k();
-                    }
-                    return w97Var.o(v87Var, g, i3, j);
-                } catch (RuntimeException e2) {
-                    v0e.h("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e2);
-                    return l9f.b(e2);
-                }
-        }
-    }
-
-    @Override // yj6
-    public final void invoke(Object obj) {
-        ((pv8) obj).E(((av8) this.c).a, this.b ? 1 : 0);
-    }
-
-    @Override // f7b
-    public final void m(b7b b7bVar, float f, float f2) {
-        h7b h7bVar = (h7b) this.c;
-        if (h7bVar.d || h7bVar.e || h7bVar.f || !this.b) {
-            return;
-        }
-        h7bVar.c(f, f2);
-    }
-
-    @Override // w13
-    public final void n(long j) {
-        jo joVar = ((hf2) this.c).a.F3;
-        if (joVar != null) {
-            joVar.t(on6.M((int) j, this.b), true, true);
-        }
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        SharedPreferences.Editor edit = djf.a((Context) this.c).edit();
-        edit.putBoolean("proxy_retention", this.b);
-        edit.apply();
-    }
-
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.c;
-        switch (b) {
+                ad5.n();
+                return null;
             case 1:
-                ((c91) obj).y0(z);
-                break;
-            case 2:
-                zw1 zw1Var = (zw1) obj;
-                ot1 ot1Var = zw1Var.d0;
-                if (ot1Var != null) {
-                    if (!z) {
-                        ot1Var.G();
-                        break;
-                    } else {
-                        zw1Var.finishFragment();
-                        break;
-                    }
+                try {
+                    int i3 = this.b;
+                    this.b = i3 + 1;
+                    return Byte.valueOf(((jwd) obj).j(i3));
+                } catch (IndexOutOfBoundsException e) {
+                    throw new NoSuchElementException(e.getMessage());
                 }
-                break;
-            case 7:
-                rk5 rk5Var = ((sj5) obj).b;
-                rk5Var.S2.C(0, null);
-                rk5Var.X0().j(z ? 101 : 40, 0L, null);
-                break;
+            case 2:
+                int i4 = this.b;
+                if (i4 < i) {
+                    this.b = i4 + 1;
+                    return Byte.valueOf(((cee) obj).i(i4));
+                }
+                ad5.n();
+                return null;
+            case 3:
+                int i5 = this.b;
+                if (i5 < i) {
+                    this.b = i5 + 1;
+                    return Byte.valueOf(((ste) obj).i(i5));
+                }
+                ad5.n();
+                return null;
+            case 4:
+                int i6 = this.b;
+                if (i6 < i) {
+                    this.b = i6 + 1;
+                    return Byte.valueOf(((u1f) obj).k(i6));
+                }
+                ad5.n();
+                return null;
             default:
-                r7a r7aVar = (r7a) obj;
-                r7aVar.c.C(0, null);
-                r7aVar.M.j(z ? 101 : 40, 0L, null);
-                break;
+                int i7 = this.b;
+                if (i7 < i) {
+                    this.b = i7 + 1;
+                    return Byte.valueOf(((zwf) obj).i(i7));
+                }
+                ad5.n();
+                return null;
         }
     }
 
-    public /* synthetic */ t61(byte b, Object obj, boolean z) {
-        this.a = b;
-        this.c = obj;
-        this.b = z;
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
+    }
+
+    public t61(cee ceeVar) {
+        this.d = ceeVar;
+        this.c = ceeVar.j();
+    }
+
+    public t61(ste steVar) {
+        this.d = steVar;
+        this.c = steVar.k();
+    }
+
+    public t61(zwf zwfVar) {
+        this.d = zwfVar;
+        this.c = zwfVar.j();
+    }
+
+    public t61(u1f u1fVar) {
+        this.d = u1fVar;
+        this.c = u1fVar.i();
+    }
+
+    public t61(w61 w61Var) {
+        this.d = w61Var;
+        this.c = w61Var.size();
     }
 }

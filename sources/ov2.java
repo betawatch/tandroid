@@ -1,37 +1,43 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ov2 implements RequestDelegate {
+public final /* synthetic */ class ov2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ ConnectionsManager b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ ov2(ConferenceCall conferenceCall, long j, byte b) {
+    public /* synthetic */ ov2(ConnectionsManager connectionsManager, int i, byte b) {
         this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
+        this.b = connectionsManager;
+        this.c = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
+        int i = this.c;
+        ConnectionsManager connectionsManager = this.b;
         switch (b) {
             case 0:
-                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                connectionsManager.lambda$failNotRunningRequest$1(i);
                 break;
             case 1:
-                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
+                connectionsManager.lambda$cancelRequestsForGuid$11(i);
+                break;
+            case 2:
+                connectionsManager.cancelRequest(i, true);
+                break;
+            case 3:
+                connectionsManager.cancelRequest(i, true);
+                break;
+            case 4:
+                connectionsManager.cancelRequest(i, true);
                 break;
             default:
-                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
+                connectionsManager.cancelRequest(i, true);
                 break;
         }
     }

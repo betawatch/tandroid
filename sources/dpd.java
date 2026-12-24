@@ -1,73 +1,26 @@
 // default package
 
-import java.util.Random;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class dpd extends Random {
-    public long a;
-    public long b;
+public final /* synthetic */ class dpd implements Continuation, xfc, byf {
+    public static final /* synthetic */ dpd a = new dpd();
 
-    @Override // java.util.Random
-    public final int next(int i) {
-        return ((int) nextLong()) >>> (32 - i);
+    @Override // xfc
+    public final Object apply(Object obj) {
+        return ((v7f) obj).a();
     }
 
-    @Override // java.util.Random
-    public final boolean nextBoolean() {
-        return nextLong() >= 0;
-    }
-
-    @Override // java.util.Random
-    public final void nextBytes(byte[] bArr) {
-        int length = bArr.length;
-        int i = 0;
-        while (i < length) {
-            long nextLong = (int) nextLong();
-            int min = Math.min(length - i, 8);
-            while (true) {
-                int i2 = min - 1;
-                if (min > 0) {
-                    bArr[i] = (byte) nextLong;
-                    nextLong >>>= 8;
-                    i++;
-                    min = i2;
-                }
-            }
+    @Override // com.google.android.gms.tasks.Continuation
+    public final /* synthetic */ Object then(Task task) {
+        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
+        if (intent != null) {
+            return new gm2(intent);
         }
-    }
-
-    @Override // java.util.Random
-    public final double nextDouble() {
-        return (nextLong() >>> 11) * 1.1102230246251565E-16d;
-    }
-
-    @Override // java.util.Random
-    public final float nextFloat() {
-        return (((int) nextLong()) >>> 8) * 5.9604645E-8f;
-    }
-
-    @Override // java.util.Random
-    public final int nextInt() {
-        return (int) nextLong();
-    }
-
-    @Override // java.util.Random
-    public final long nextLong() {
-        long j = this.a;
-        long j2 = this.b;
-        long j3 = j + j2;
-        long j4 = j2 ^ j;
-        this.a = (Long.rotateLeft(j, 55) ^ j4) ^ (j4 << 14);
-        this.b = Long.rotateLeft(j4, 36);
-        return j3;
-    }
-
-    @Override // java.util.Random
-    public final void setSeed(long j) {
-        if (this.a == 0 && this.b == 0) {
-            return;
-        }
-        cq4.i("No seed set");
+        return null;
     }
 }

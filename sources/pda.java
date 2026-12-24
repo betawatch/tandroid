@@ -1,16 +1,594 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class pda extends pg3 {
-    public final /* synthetic */ io3 F;
+import android.content.res.Configuration;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.util.Pair;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
+import j$.util.Map;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tlgen.TLMethod_channels_getParticipants;
+import org.telegram.tlgen.TLMethod_contacts_search;
+import org.telegram.tlgen.TLMethod_help_getCountriesList;
+import org.telegram.ui.ActionBar.e;
 
-    public pda(io3 io3Var) {
-        this.F = io3Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class pda extends sz0 {
+    public final l61 O1;
+    public final oda P1;
+    public final ec5 Q1;
+    public final sda R1;
+    public final Paint S1;
+    public final ArrayList T1;
+    public final ArrayList U1;
+    public final HashSet V1;
+    public final HashSet W1;
+    public final ArrayList X1;
+    public final ArrayList Y1;
+    public final HashMap Z1;
+    public final ArrayList a2;
+    public final ArrayList b2;
+    public final LinkedHashMap c2;
+    public final gn d2;
+    public String e2;
+    public jda f2;
+    public int g2;
+    public final TLRPC.Chat h2;
+    public byte i2;
+    public go0 j2;
+    public int k2;
+    public jo0 l2;
+    public final ke7 m2;
+
+    public pda(e eVar, long j) {
+        super(eVar, false);
+        this.S1 = new Paint(1);
+        this.T1 = new ArrayList();
+        ArrayList arrayList = new ArrayList();
+        this.U1 = arrayList;
+        this.V1 = new HashSet();
+        this.W1 = new HashSet();
+        this.X1 = new ArrayList();
+        this.Y1 = new ArrayList();
+        this.Z1 = new HashMap();
+        this.a2 = new ArrayList();
+        this.b2 = new ArrayList();
+        this.c2 = new LinkedHashMap();
+        this.g2 = bm.M(134.0f);
+        this.m2 = new ke7(this, (byte) 26);
+        this.s0 = 0;
+        this.h2 = pk7.u1(this.a).M0(Long.valueOf(-j));
+        ((ViewGroup) this.k1.getParent()).removeView(this.k1);
+        ViewGroup viewGroup = this.b;
+        a73 a73Var = a73.h;
+        this.d2 = new gn(viewGroup, 0L, 350L, a73Var);
+        sda sdaVar = new sda(getContext(), this.H0);
+        this.R1 = sdaVar;
+        sdaVar.setOnCloseClickListener(new kda(this, (byte) 7));
+        sdaVar.setText(F0());
+        sdaVar.setCloseImageVisible(true);
+        sdaVar.f.c(false, 0.0f);
+        oda odaVar = new oda(this, getContext(), this.H0);
+        this.P1 = odaVar;
+        int i = p0c.b5;
+        r1c.h(i, this.H0, odaVar);
+        odaVar.setOnSearchTextChange(new mda(this, (byte) 0));
+        this.Q1 = new ec5(getContext(), this.H0);
+        f1();
+        ViewGroup viewGroup2 = this.b;
+        int i2 = this.s0;
+        viewGroup2.addView(sdaVar, n6f.f(-2.0f, -1, 55, i2, 0, i2, 0));
+        ViewGroup viewGroup3 = this.b;
+        int i3 = this.s0;
+        viewGroup3.addView(odaVar, n6f.f(-2.0f, -1, 55, i3, 0, i3, 0));
+        is0 is0Var = new is0(getContext(), this.H0, (bi9) null);
+        is0Var.setClickable(true);
+        is0Var.setOrientation(1);
+        is0Var.setPadding(bm.M(10.0f), bm.M(10.0f), bm.M(10.0f), bm.M(10.0f));
+        r1c.h(i, this.H0, is0Var);
+        l61 l61Var = new l61(this.H0, getContext(), true);
+        this.O1 = l61Var;
+        l61Var.setOnClickListener(new lda(this, (byte) 1));
+        is0Var.addView(l61Var, n6f.r(-1, 48, 87));
+        ViewGroup viewGroup4 = this.b;
+        int i4 = this.s0;
+        viewGroup4.addView(is0Var, n6f.f(-2.0f, -1, 87, i4, 0, i4, 0));
+        jda jdaVar = this.f2;
+        bi9 bi9Var = this.j1;
+        jdaVar.n = arrayList;
+        jdaVar.f = bi9Var;
+        int i5 = this.s0;
+        bi9Var.setPadding(i5, 0, i5, bm.M(60.0f));
+        this.j1.l(new eq7(this, (byte) 22));
+        this.j1.setOnItemClickListener(new gh9((Object) this, (byte) 29));
+        qe3 qe3Var = new qe3();
+        qe3Var.n(350L);
+        qe3Var.o(a73Var);
+        qe3Var.C = false;
+        qe3Var.m = false;
+        this.j1.setItemAnimator(qe3Var);
+        this.j1.i(new ks(this, (byte) 11));
+        e1(false, true);
+        W0(1, null, true);
+        W0(3, null, true);
     }
 
-    @Override // pg3
-    public final void P(co9 co9Var) {
-        this.F.invalidate();
+    public static boolean X0(TLRPC.TL_help_country tL_help_country, String str) {
+        if (TextUtils.isEmpty(str)) {
+            return true;
+        }
+        if (!vu8.B(tL_help_country)) {
+            return false;
+        }
+        String lowerCase = bm.M3(tL_help_country.default_name).toLowerCase();
+        if (lowerCase.startsWith(str) || nu9.t(" ", str, lowerCase)) {
+            return true;
+        }
+        String lowerCase2 = bm.M3(tL_help_country.iso2).toLowerCase();
+        return lowerCase2.startsWith(str) || nu9.t(" ", str, lowerCase2);
+    }
+
+    @Override // sz0
+    public final ai9 C0(bi9 bi9Var) {
+        jda jdaVar = new jda(this.H0, getContext(), true);
+        this.f2 = jdaVar;
+        return jdaVar;
+    }
+
+    @Override // ry0
+    public final void E() {
+        super.E();
+        bm.r(this.m2);
+    }
+
+    @Override // sz0
+    public final CharSequence F0() {
+        byte b = this.i2;
+        return b != 1 ? b != 2 ? b != 3 ? "" : wi6.M0(2131753275, null) : wi6.M0(2131753590, null) : wi6.M0(2131749399, null);
+    }
+
+    @Override // sz0
+    public final void I0(Canvas canvas, int i) {
+        this.k2 = i;
+        float f = bm.m;
+        sda sdaVar = this.R1;
+        sdaVar.setTranslationY(Math.max(i, (((sdaVar.getMeasuredHeight() - bm.m) - bm.M(40.0f)) / 2.0f) + f));
+        float translationY = sdaVar.getTranslationY() + sdaVar.getMeasuredHeight();
+        this.P1.setTranslationY(translationY);
+        this.j1.setTranslationY((r2.getMeasuredHeight() + sdaVar.getMeasuredHeight()) - bm.M(16.0f));
+        int u0 = p0c.u0(p0c.b5, this.H0);
+        Paint paint = this.S1;
+        paint.setColor(u0);
+        int max = Math.max(0, i);
+        boolean z = max < bm.m;
+        gn gnVar = this.d2;
+        int Y1 = bm.Y1(gnVar.e(z), max, 0);
+        RectF rectF = bm.P;
+        rectF.set(this.s0, Y1, this.b.getWidth() - this.s0, bm.M(14.0f) + this.b.getHeight());
+        float M = (1.0f - gnVar.c) * bm.M(14.0f);
+        canvas.drawRoundRect(rectF, M, M, paint);
+    }
+
+    public final void U0() {
+        if (TextUtils.isEmpty(this.e2)) {
+            return;
+        }
+        this.e2 = null;
+        this.P1.setText("");
+        bm.r(this.m2);
+        ArrayList arrayList = this.X1;
+        arrayList.clear();
+        arrayList.addAll(vo0.f(this.h2.id));
+        e1(false, false);
+        e1(true, true);
+    }
+
+    public final /* synthetic */ void V0(boolean z, Pair pair) {
+        if (z) {
+            Map map = (Map) pair.first;
+            HashMap hashMap = this.Z1;
+            hashMap.putAll(map);
+            this.a2.addAll((Collection) pair.second);
+            Map.-EL.forEach(hashMap, new b13(this, (byte) 1));
+        }
+        if (this.i2 == 3) {
+            e1(true, true);
+            a1(true);
+        }
+    }
+
+    @Override // ry0
+    public final void W(Configuration configuration) {
+        d1(false, true);
+    }
+
+    public final void W0(int i, String str, boolean z) {
+        byte b = 2;
+        TLRPC.Chat chat = this.h2;
+        byte b2 = 1;
+        if (i == 1) {
+            long j = chat.id;
+            nda ndaVar = new nda(this, z, (byte) 0);
+            pk7 u1 = pk7.u1(znc.t0);
+            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(znc.t0);
+            TLMethod_channels_getParticipants tLMethod_channels_getParticipants = new TLMethod_channels_getParticipants();
+            tLMethod_channels_getParticipants.channel = u1.h1(j);
+            TLRPC.ChannelParticipantsFilter tL_channelParticipantsRecent = str == null ? new TLRPC.TL_channelParticipantsRecent() : new TLRPC.TL_channelParticipantsSearch();
+            tLMethod_channels_getParticipants.filter = tL_channelParticipantsRecent;
+            if (str == null) {
+                str = "";
+            }
+            tL_channelParticipantsRecent.q = str;
+            tLMethod_channels_getParticipants.offset = 0;
+            tLMethod_channels_getParticipants.limit = 50;
+            connectionsManager.sendRequest(tLMethod_channels_getParticipants, new km(u1, ndaVar, b));
+            return;
+        }
+        if (i != 2) {
+            if (i != 3) {
+                return;
+            }
+            nda ndaVar2 = new nda(this, z, (byte) 1);
+            ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(znc.t0);
+            TLMethod_help_getCountriesList tLMethod_help_getCountriesList = new TLMethod_help_getCountriesList();
+            tLMethod_help_getCountriesList.lang_code = wi6.D0().B != null ? wi6.D0().B.c() : Locale.getDefault().getCountry();
+            connectionsManager2.sendRequest(tLMethod_help_getCountriesList, new tf(ndaVar2, (byte) 4));
+            return;
+        }
+        long j2 = chat.id;
+        mda mdaVar = new mda(this, b2);
+        pk7 u12 = pk7.u1(znc.t0);
+        ConnectionsManager connectionsManager3 = ConnectionsManager.getInstance(znc.t0);
+        TLMethod_contacts_search tLMethod_contacts_search = new TLMethod_contacts_search();
+        tLMethod_contacts_search.q = str;
+        tLMethod_contacts_search.limit = 50;
+        connectionsManager3.sendRequest(tLMethod_contacts_search, new ig7((Object) u12, j2, (Object) mdaVar, (byte) 1));
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void Y0(int i, ArrayList arrayList) {
+        this.i2 = i;
+        this.e2 = null;
+        HashSet hashSet = this.W1;
+        hashSet.clear();
+        HashSet hashSet2 = this.V1;
+        hashSet2.clear();
+        ArrayList arrayList2 = this.X1;
+        arrayList2.clear();
+        LinkedHashMap linkedHashMap = this.c2;
+        linkedHashMap.clear();
+        if (i == 1) {
+            arrayList2.addAll(this.Y1);
+        } else if (i == 2) {
+            arrayList2.addAll(vo0.f(this.h2.id));
+        }
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                TLObject tLObject = (TLObject) obj;
+                long j = tLObject instanceof TLRPC.TL_inputPeerChat ? -((TLRPC.TL_inputPeerChat) tLObject).chat_id : 0L;
+                if (tLObject instanceof TLRPC.TL_inputPeerChannel) {
+                    j = -((TLRPC.TL_inputPeerChannel) tLObject).channel_id;
+                }
+                if (tLObject instanceof TLRPC.Chat) {
+                    j = -((TLRPC.Chat) tLObject).id;
+                }
+                if (tLObject instanceof TLRPC.User) {
+                    j = ((TLRPC.User) tLObject).id;
+                }
+                if (tLObject instanceof TLRPC.TL_help_country) {
+                    j = ((TLRPC.TL_help_country) tLObject).default_name.hashCode();
+                }
+                hashSet2.add(Long.valueOf(j));
+                linkedHashMap.put(Long.valueOf(j), tLObject);
+            }
+        }
+        hashSet.addAll(hashSet2);
+        oda odaVar = this.P1;
+        odaVar.setText("");
+        odaVar.d.b(false);
+        odaVar.b(false, hashSet2, new kda(this, (byte) 5), this.b2);
+        f1();
+        e1(false, true);
+        this.R1.setText(F0());
+        c1(false);
+        a1(false);
+    }
+
+    public final void Z0(boolean z) {
+        HashSet hashSet = this.V1;
+        if (hashSet.size() != 0 || z) {
+            byte b = this.i2;
+            LinkedHashMap linkedHashMap = this.c2;
+            if (b == 1) {
+                ArrayList arrayList = new ArrayList();
+                for (TLObject tLObject : linkedHashMap.values()) {
+                    if (tLObject instanceof TLRPC.User) {
+                        TLRPC.User user = (TLRPC.User) tLObject;
+                        if (hashSet.contains(Long.valueOf(user.id))) {
+                            arrayList.add(user);
+                        }
+                    }
+                }
+                jo0 jo0Var = this.l2;
+                if (jo0Var != null) {
+                    jo0Var.c.h1.E(0);
+                    hp0 hp0Var = jo0Var.a;
+                    ArrayList arrayList2 = hp0Var.U1;
+                    arrayList2.clear();
+                    arrayList2.addAll(arrayList);
+                    if (arrayList.isEmpty()) {
+                        int i = wo0.w;
+                        hp0Var.Z1 = 0;
+                    } else {
+                        int i2 = wo0.w;
+                        hp0Var.Z1 = 1;
+                    }
+                    hp0Var.e2 = 0;
+                    hp0Var.b1(false, true);
+                    hp0Var.a1(true);
+                    hp0Var.S0();
+                    return;
+                }
+                return;
+            }
+            if (b == 2) {
+                ArrayList arrayList3 = new ArrayList();
+                for (TLObject tLObject2 : linkedHashMap.values()) {
+                    if (tLObject2 instanceof TLRPC.Chat) {
+                        TLRPC.Chat chat = (TLRPC.Chat) tLObject2;
+                        if (hashSet.contains(Long.valueOf(-chat.id))) {
+                            arrayList3.add(chat);
+                        }
+                    }
+                }
+                jo0 jo0Var2 = this.l2;
+                if (jo0Var2 != null) {
+                    ko0 ko0Var = jo0Var2.c;
+                    ko0Var.h1.E(0);
+                    hp0 hp0Var2 = jo0Var2.a;
+                    boolean z2 = !ko0Var.d;
+                    ArrayList arrayList4 = hp0Var2.T1;
+                    arrayList4.clear();
+                    arrayList4.addAll(arrayList3);
+                    hp0Var2.b1(z2, true);
+                    return;
+                }
+                return;
+            }
+            if (b == 3) {
+                ArrayList arrayList5 = new ArrayList();
+                ArrayList arrayList6 = this.b2;
+                int size = arrayList6.size();
+                int i3 = 0;
+                while (i3 < size) {
+                    Object obj = arrayList6.get(i3);
+                    i3++;
+                    TLRPC.TL_help_country tL_help_country = (TLRPC.TL_help_country) obj;
+                    if (hashSet.contains(Long.valueOf(tL_help_country.default_name.hashCode()))) {
+                        arrayList5.add(tL_help_country);
+                    }
+                }
+                jo0 jo0Var3 = this.l2;
+                if (jo0Var3 != null) {
+                    jo0Var3.c.h1.E(0);
+                    hp0 hp0Var3 = jo0Var3.a;
+                    ArrayList arrayList7 = hp0Var3.V1;
+                    arrayList7.clear();
+                    arrayList7.addAll(arrayList5);
+                    hp0Var3.b1(false, true);
+                }
+            }
+        }
+    }
+
+    public final void a1(boolean z) {
+        bi9 bi9Var = this.j1;
+        if (!z) {
+            bi9Var.B0(0);
+            return;
+        }
+        ec6 ec6Var = new ec6(getContext(), 2, 0.6f);
+        ec6Var.a = 1;
+        ec6Var.p = bm.M(38.0f);
+        bi9Var.getLayoutManager().v0(ec6Var);
+    }
+
+    public final void b1() {
+        byte b = this.i2;
+        String G = b != 1 ? b != 2 ? b != 3 ? "" : wi6.G((int) vo0.i(), "BoostingSelectUpToWarningCountriesPlural", new Object[0]) : wi6.G((int) vo0.g(), "BoostingSelectUpToWarningChannelsGroupsPlural", new Object[0]) : wi6.M0(2131753259, null);
+        jo0 jo0Var = this.l2;
+        if (jo0Var != null) {
+            new j41(jo0Var.c.c, jo0Var.b).Q(R.raw.chats_infotip, 36, G).k(true);
+        }
+    }
+
+    public final void c1(boolean z) {
+        l61 l61Var = this.O1;
+        l61Var.setShowZero(false);
+        byte b = this.i2;
+        l61Var.i(b != 1 ? (b == 2 || b == 3) ? wi6.M0(2131745536, null) : "" : wi6.M0(2131753276, null), z, true);
+        HashSet hashSet = this.V1;
+        l61Var.c(hashSet.size(), z);
+        l61Var.setEnabled(hashSet.size() > 0);
+    }
+
+    public final void d1(boolean z, boolean z2) {
+        int i;
+        jda jdaVar;
+        ArrayList arrayList = this.T1;
+        arrayList.clear();
+        ArrayList arrayList2 = this.U1;
+        arrayList.addAll(arrayList2);
+        arrayList2.clear();
+        if (this.i2 == 1) {
+            String M0 = wi6.M0(2131749241, null);
+            ida idaVar = new ida(9, false);
+            idaVar.h = (byte) 1;
+            idaVar.i = R.drawable.menu_random;
+            idaVar.f = M0;
+            arrayList2.add(idaVar);
+        }
+        ida idaVar2 = new ida(10, false);
+        ec5 ec5Var = this.Q1;
+        idaVar2.p = ec5Var;
+        arrayList2.add(idaVar2);
+        byte b = this.i2;
+        HashSet hashSet = this.V1;
+        if (b == 3) {
+            ArrayList arrayList3 = this.a2;
+            int size = arrayList3.size();
+            i = 0;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList3.get(i2);
+                i2++;
+                String str = (String) obj;
+                ArrayList arrayList4 = new ArrayList();
+                for (TLRPC.TL_help_country tL_help_country : (List) this.Z1.get(str)) {
+                    if (TextUtils.isEmpty(this.e2) || X0(tL_help_country, bm.M3(this.e2).toLowerCase())) {
+                        i += bm.M(44.0f);
+                        boolean contains = hashSet.contains(Long.valueOf(tL_help_country.default_name.hashCode()));
+                        ida idaVar3 = new ida(6, true);
+                        idaVar3.e = tL_help_country;
+                        idaVar3.j = contains;
+                        arrayList4.add(idaVar3);
+                        arrayList3 = arrayList3;
+                    }
+                }
+                ArrayList arrayList5 = arrayList3;
+                if (!arrayList4.isEmpty()) {
+                    int M = bm.M(32.0f) + i;
+                    String upperCase = str.toUpperCase();
+                    ida idaVar4 = new ida(7, false);
+                    idaVar4.f = upperCase;
+                    arrayList2.add(idaVar4);
+                    arrayList2.addAll(arrayList4);
+                    i = M;
+                }
+                arrayList3 = arrayList5;
+            }
+        } else {
+            i = 0;
+        }
+        ArrayList arrayList6 = this.X1;
+        int size2 = arrayList6.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList6.get(i3);
+            i3++;
+            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
+            i += bm.M(56.0f);
+            boolean contains2 = hashSet.contains(Long.valueOf(qi3.m(inputPeer)));
+            ida idaVar5 = new ida(3, true);
+            idaVar5.d = inputPeer;
+            idaVar5.c = null;
+            idaVar5.j = contains2;
+            arrayList2.add(idaVar5);
+        }
+        if (arrayList2.isEmpty()) {
+            arrayList2.add(new ida(5, false));
+            i += bm.M(150.0f);
+        }
+        byte b2 = 0;
+        int max = Math.max(0, ((int) (bm.q.y * 0.6f)) - i);
+        ida idaVar6 = new ida(-1, false);
+        idaVar6.k = max;
+        arrayList2.add(idaVar6);
+        if (hashSet.size() > 0 && this.i2 != 3) {
+            ec5Var.a(wi6.M0(2131743107, null), new lda(this, b2));
+        } else if (z) {
+            ec5Var.setRightText(null);
+        } else {
+            mj mjVar = ec5Var.b;
+            mjVar.c(null, false, true);
+            mjVar.setOnClickListener(null);
+            mjVar.setVisibility(0);
+        }
+        if (!z2 || (jdaVar = this.f2) == null) {
+            return;
+        }
+        if (z) {
+            jdaVar.E(arrayList, arrayList2);
+        } else {
+            jdaVar.f();
+        }
+    }
+
+    @Override // ry0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        go0 go0Var = this.j2;
+        if (go0Var != null) {
+            go0Var.run();
+        }
+    }
+
+    public final void e1(boolean z, boolean z2) {
+        d1(z, z2);
+        int i = 0;
+        while (true) {
+            bi9 bi9Var = this.j1;
+            if (i >= bi9Var.getChildCount()) {
+                c1(z);
+                return;
+            }
+            View childAt = bi9Var.getChildAt(i);
+            if (childAt instanceof aea) {
+                int U = RecyclerView.U(childAt) - 1;
+                if (U >= 0) {
+                    ArrayList arrayList = this.U1;
+                    if (U < arrayList.size()) {
+                        ida idaVar = (ida) arrayList.get(U);
+                        aea aeaVar = (aea) childAt;
+                        aeaVar.c(idaVar.j, z);
+                        aeaVar.i(z, 1.0f);
+                    }
+                }
+                i++;
+            }
+            if (childAt instanceof rda) {
+                ((rda) childAt).c(this.V1.contains(Long.valueOf(r0.getCountry().default_name.hashCode())), true);
+            }
+            i++;
+        }
+    }
+
+    public final void f1() {
+        String H;
+        byte b = this.i2;
+        ec5 ec5Var = this.Q1;
+        if (b == 1) {
+            TLRPC.Chat chat = this.h2;
+            H = wi6.H(',', bf2.V(chat) ? "Subscribers" : "Members", Math.max(0, this.f2.F(chat) - 1));
+            ec5Var.setLayerHeight(32);
+        } else if (b == 2) {
+            H = wi6.G((int) vo0.g(), "BoostingSelectUpToGroupChannelPlural", new Object[0]);
+            ec5Var.setLayerHeight(32);
+        } else if (b != 3) {
+            H = "";
+        } else {
+            H = wi6.G((int) vo0.i(), "BoostingSelectUpToCountriesPlural", new Object[0]);
+            ec5Var.setLayerHeight(1);
+        }
+        ec5Var.setText(H);
     }
 }

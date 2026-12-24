@@ -1,33 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class srf {
-    public o9e a(tee teeVar) {
-        return (o9e) t9e.d.getAndSet(teeVar, o9e.d);
+public final class srf extends xxf {
+    private static final srf zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
+    private boolean zzg;
+    private boolean zzh;
+    private int zzi;
+    private int zzj;
+    private boolean zzk;
+
+    static {
+        srf srfVar = new srf();
+        zzb = srfVar;
+        xxf.e(srf.class, srfVar);
     }
 
-    public w9e b(tee teeVar) {
-        return (w9e) t9e.c.getAndSet(teeVar, w9e.c);
-    }
-
-    public void c(w9e w9eVar, w9e w9eVar2) {
-        t9e.b.lazySet(w9eVar, w9eVar2);
-    }
-
-    public void d(w9e w9eVar, Thread thread) {
-        t9e.a.lazySet(w9eVar, thread);
-    }
-
-    public boolean e(tee teeVar, o9e o9eVar, o9e o9eVar2) {
-        return urf.a(t9e.d, teeVar, o9eVar, o9eVar2);
-    }
-
-    public boolean f(cae caeVar, Object obj, Object obj2) {
-        return urf.a(t9e.e, caeVar, obj, obj2);
-    }
-
-    public boolean g(cae caeVar, w9e w9eVar, w9e w9eVar2) {
-        return urf.a(t9e.c, caeVar, w9eVar, w9eVar2);
+    @Override // xxf
+    public final Object h(int i, xxf xxfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            kif kifVar = kif.w;
+            return new uzf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", kifVar, "zzj", kifVar, "zzk"});
+        }
+        if (i2 == 3) {
+            return new srf();
+        }
+        if (i2 == 4) {
+            return new xre(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

@@ -1,30 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class c6e extends q2e {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+import android.os.Build;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public c6e(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public abstract class c6e {
+    public static int a(rk0 rk0Var, qk0 qk0Var) {
+        byte b = rk0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (qk0Var != null) {
+            return 15;
+        }
+        return xw7.d4;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        pwf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public static boolean b(int i) {
+        return (i & 32768) != 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    public static boolean c(int i) {
+        if (i == 15 || i == 255) {
+            return true;
+        }
+        if (i == 32768) {
+            return Build.VERSION.SDK_INT >= 30;
+        }
+        if (i != 32783) {
+            return i == 33023 || i == 0;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        return i2 < 28 || i2 > 29;
     }
 }

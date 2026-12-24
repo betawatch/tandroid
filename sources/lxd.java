@@ -1,41 +1,37 @@
 // default package
 
-import android.content.Context;
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class lxd {
-    public final Context a;
-    public final String b;
-    public final bwd c;
-    public final qf1 d;
-    public final s2e e;
+public final class lxd extends bud {
+    public final transient rxd h;
+    public final transient oxd n;
 
-    public lxd(Context context, qf1 qf1Var, s2e s2eVar) {
-        String g;
-        boolean isEmpty = DesugarCollections.unmodifiableList(qf1Var.b).isEmpty();
-        String str = qf1Var.a;
-        if (isEmpty) {
-            g = ehe.a(str);
-        } else {
-            List unmodifiableList = DesugarCollections.unmodifiableList(qf1Var.b);
-            if (str == null) {
-                nn6.k("applicationId cannot be null");
-                throw null;
-            }
-            if (unmodifiableList == null) {
-                nn6.k("namespaces cannot be null");
-                throw null;
-            }
-            g = hsa.g(new hsa(str, unmodifiableList));
-        }
-        this.c = new bwd(this);
-        this.a = context.getApplicationContext();
-        mif.f(g);
-        this.b = g;
-        this.d = qf1Var;
-        this.e = s2eVar;
+    public lxd(rxd rxdVar, oxd oxdVar) {
+        super((byte) 0);
+        this.h = rxdVar;
+        this.n = oxdVar;
+    }
+
+    @Override // dsd
+    public final int c(Object[] objArr) {
+        return this.n.c(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
     }
 }

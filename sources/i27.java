@@ -1,55 +1,109 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.support.v4.media.MediaMetadataCompat;
+import android.support.v4.media.session.PlaybackStateCompat;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class i27 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l47 b;
-    public final /* synthetic */ TLRPC.messages_Messages c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ ArrayList f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ int w;
+public final class i27 implements IBinder.DeathRecipient {
+    public final fw6 a = new fw6(this);
+    public hd3 b;
+    public gw6 c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ dq e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ i27(l47 l47Var, TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
-        this.a = b;
-        this.b = l47Var;
-        this.c = messages_messages;
-        this.d = i;
-        this.e = j;
-        this.f = arrayList;
-        this.h = i2;
-        this.n = i3;
-        this.r = z;
-        this.s = i4;
-        this.w = i5;
+    public i27(dq dqVar, byte b) {
+        this.d = b;
+        this.e = dqVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    public final void a(MediaMetadataCompat mediaMetadataCompat) {
+        byte b = this.d;
+        dq dqVar = this.e;
+        switch (b) {
             case 0:
-                cm.f3(new i27(this.b, this.c, this.d ? 1 : 0, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
+                l27 l27Var = (l27) dqVar;
+                l27Var.m0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                l27Var.r();
+                l27Var.q(false);
                 break;
             default:
-                TLRPC.messages_Messages messages_messages = this.c;
-                int i = messages_messages.count;
-                l47 l47Var = this.b;
-                ep7 messagesController = l47Var.getMessagesController();
-                ArrayList<TLRPC.User> arrayList = messages_messages.users;
-                boolean z = this.d;
-                messagesController.k4(arrayList, z);
-                l47Var.getMessagesController().d4(messages_messages.chats, z);
-                l47Var.getNotificationCenter().k(35, Long.valueOf(this.e), Integer.valueOf(i), this.f, Integer.valueOf(this.h), Integer.valueOf(this.n), Boolean.valueOf(this.r), Boolean.valueOf(this.s != 0), Integer.valueOf(this.w));
+                g37 g37Var = (g37) dqVar;
+                g37Var.c0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
+                g37Var.f();
+                g37Var.k();
                 break;
         }
+    }
+
+    public final void b(PlaybackStateCompat playbackStateCompat) {
+        switch (this.d) {
+            case 0:
+                l27 l27Var = (l27) this.e;
+                l27Var.l0 = playbackStateCompat;
+                l27Var.q(false);
+                break;
+        }
+    }
+
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        e(8, null, null);
+    }
+
+    public final void d() {
+        byte b = this.d;
+        dq dqVar = this.e;
+        switch (b) {
+            case 0:
+                l27 l27Var = (l27) dqVar;
+                xq4 xq4Var = l27Var.j0;
+                if (xq4Var != null) {
+                    xq4Var.o0(l27Var.k0);
+                    l27Var.j0 = null;
+                    break;
+                }
+                break;
+            default:
+                g37 g37Var = (g37) dqVar;
+                xq4 xq4Var2 = g37Var.a0;
+                if (xq4Var2 != null) {
+                    xq4Var2.o0(g37Var.b0);
+                    g37Var.a0 = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void e(int i, Object obj, Bundle bundle) {
+        hd3 hd3Var = this.b;
+        if (hd3Var != null) {
+            Message obtainMessage = hd3Var.obtainMessage(i, obj);
+            obtainMessage.setData(bundle);
+            obtainMessage.sendToTarget();
+        }
+    }
+
+    public final void f(Handler handler) {
+        if (handler != null) {
+            hd3 hd3Var = new hd3(this, handler.getLooper());
+            this.b = hd3Var;
+            hd3Var.b = true;
+        } else {
+            hd3 hd3Var2 = this.b;
+            if (hd3Var2 != null) {
+                hd3Var2.b = false;
+                hd3Var2.removeCallbacksAndMessages(null);
+                this.b = null;
+            }
+        }
+    }
+
+    public final void c(PlaybackStateCompat playbackStateCompat) {
     }
 }

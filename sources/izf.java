@@ -1,26 +1,15 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class izf implements eu9 {
-    public final Status a;
-    public final ws b;
-    public final String c;
-    public final String d;
-    public final boolean e;
+public final class izf {
+    public final Executor a;
+    public final Runnable b;
 
-    public izf(Status status, ws wsVar, String str, String str2, boolean z) {
-        this.a = status;
-        this.b = wsVar;
-        this.c = str;
-        this.d = str2;
-        this.e = z;
-    }
-
-    @Override // eu9
-    public final Status a() {
-        return this.a;
+    public /* synthetic */ izf(Runnable runnable, Executor executor) {
+        this.a = executor;
+        this.b = runnable;
     }
 }

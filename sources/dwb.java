@@ -1,33 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class dwb extends fwb {
-    public final fwb c;
-    public final fwb d;
-    public final double[] e;
-    public final fwb[] f;
+import android.graphics.Canvas;
 
-    public dwb(fwb fwbVar, fwb fwbVar2, double[] dArr, fwb[] fwbVarArr) {
-        this.c = fwbVar;
-        this.d = fwbVar2;
-        this.e = dArr;
-        this.f = fwbVarArr;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class dwb extends yd2 {
+    @Override // yd2
+    public final void K3(fc7 fc7Var, ac7 ac7Var, boolean z, boolean z2, boolean z3) {
+        hqa.y();
+        try {
+            super.K3(fc7Var, ac7Var, z, z2, z3);
+        } finally {
+            hqa.x();
+        }
     }
 
-    @Override // fwb
-    public final Object c(l55 l55Var) {
-        float f = fwb.f(this.c.c(l55Var), 0.0f);
-        fwb fwbVar = this.d;
-        int i = 0;
-        while (true) {
-            double[] dArr = this.e;
-            if (i >= dArr.length || f < dArr[i]) {
-                break;
-            }
-            fwbVar = this.f[i];
-            i++;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        hqa.y();
+        try {
+            super.draw(canvas);
+        } finally {
+            hqa.x();
         }
-        return fwbVar.c(l55Var);
+    }
+
+    @Override // yd2
+    public final int getParentWidth() {
+        return vu8.E(128.0f, bm.q.x, 2);
+    }
+
+    @Override // android.view.View
+    public final boolean isPressed() {
+        return false;
+    }
+
+    @Override // yd2, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        hqa.y();
+        try {
+            super.onLayout(z, i, i2, i3, i4);
+        } finally {
+            hqa.x();
+        }
+    }
+
+    @Override // yd2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        hqa.y();
+        try {
+            super.onMeasure(i, i2);
+        } finally {
+            hqa.x();
+        }
+    }
+
+    @Override // yd2
+    public final void s4() {
     }
 }

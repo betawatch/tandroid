@@ -1,35 +1,41 @@
 // default package
 
-import android.view.KeyEvent;
-import android.webkit.JsPromptResult;
-import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class dx0 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ JsPromptResult b;
-    public final /* synthetic */ lz3 c;
-    public final /* synthetic */ ee d;
+public final /* synthetic */ class dx0 implements cqc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ by0 b;
 
-    public dx0(boolean[] zArr, JsPromptResult jsPromptResult, lz3 lz3Var, ee eeVar) {
-        this.a = zArr;
-        this.b = jsPromptResult;
-        this.c = lz3Var;
-        this.d = eeVar;
+    public /* synthetic */ dx0(by0 by0Var, byte b) {
+        this.a = b;
+        this.b = by0Var;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        if (i != 6) {
-            return false;
+    @Override // cqc
+    public final void a(Object obj) {
+        byte b = this.a;
+        by0 by0Var = this.b;
+        switch (b) {
+            case 0:
+                Boolean bool = (Boolean) obj;
+                tx0 tx0Var = by0Var.E;
+                if (tx0Var != null) {
+                    if (!bool.booleanValue()) {
+                        tx0Var.Q = System.currentTimeMillis();
+                        tx0Var.v("secondary_button_pressed", null);
+                        break;
+                    } else {
+                        tx0Var.Q = System.currentTimeMillis();
+                        tx0Var.v("main_button_pressed", null);
+                        break;
+                    }
+                }
+                break;
+            default:
+                bm.g3(new d40(by0Var, (TLRPC.UserFull) obj, (byte) 21));
+                break;
         }
-        boolean[] zArr = this.a;
-        if (!zArr[0]) {
-            zArr[0] = true;
-            this.b.confirm(this.c.getText().toString());
-            this.d.dismiss();
-        }
-        return true;
     }
 }

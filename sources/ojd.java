@@ -1,95 +1,64 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.view.TextureView;
-import android.view.ViewGroup;
-import android.widget.ImageView;
+import android.os.IBinder;
+import android.os.IInterface;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Set;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ojd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vjd b;
-
-    public /* synthetic */ ojd(vjd vjdVar, byte b) {
-        this.a = b;
-        this.b = vjdVar;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ojd extends k65 {
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        iBinder.getClass();
+        int i = xjd.b;
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.firebase.pnv.internal.IFpnvService");
+        return queryLocalInterface instanceof zjd ? (zjd) queryLocalInterface : new vjd(iBinder);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        vjd vjdVar = this.b;
-        switch (b) {
-            case 0:
-                rjd rjdVar = vjdVar.j0;
-                b0d b0dVar = vjdVar.a;
-                if (b0dVar != null && b0dVar.c0()) {
-                    rjdVar.c((int) (b0dVar.S() / 1000));
-                    rjdVar.x = (int) (b0dVar.J() / 1000);
-                    rjdVar.invalidate();
-                    cm.g3(vjdVar.m0, 1000L);
-                    break;
-                }
-                break;
-            default:
-                rjd rjdVar2 = vjdVar.j0;
-                ImageView imageView = vjdVar.e;
-                TextureView textureView = vjdVar.d;
-                vjdVar.d0 = false;
-                Bitmap bitmap = vjdVar.h;
-                if (bitmap != null) {
-                    bitmap.recycle();
-                    vjdVar.h = null;
-                }
-                vjdVar.W = true;
-                if (imageView != null) {
-                    try {
-                        int width = textureView.getWidth();
-                        int height = textureView.getHeight();
-                        Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                        Bitmap a = qe1.a(width, height);
-                        vjdVar.h = a;
-                        textureView.getBitmap(a);
-                    } catch (Throwable th) {
-                        Bitmap bitmap2 = vjdVar.h;
-                        if (bitmap2 != null) {
-                            bitmap2.recycle();
-                            vjdVar.h = null;
-                        }
-                        pj4.g(th, true);
-                    }
-                    if (vjdVar.h != null) {
-                        imageView.setVisibility(0);
-                        imageView.setImageBitmap(vjdVar.h);
-                    } else {
-                        imageView.setImageDrawable(null);
-                    }
-                }
-                vjdVar.b0 = true;
-                vjdVar.n();
-                vjdVar.o();
-                vjdVar.k();
-                vjdVar.m();
-                ViewGroup viewGroup = (ViewGroup) rjdVar2.getParent();
-                if (viewGroup != null) {
-                    viewGroup.removeView(rjdVar2);
-                }
-                sjd sjdVar = vjdVar.w;
-                rjd rjdVar3 = vjdVar.j0;
-                boolean z = vjdVar.b0;
-                int i = vjdVar.k0;
-                int i2 = vjdVar.l0;
-                vjdVar.c.getVideoRotation();
-                TextureView f = sjdVar.f(rjdVar3, z, i, i2, vjdVar.M);
-                vjdVar.n = f;
-                f.setVisibility(4);
-                ViewGroup viewGroup2 = (ViewGroup) textureView.getParent();
-                if (viewGroup2 != null) {
-                    viewGroup2.removeView(textureView);
-                }
-                rjdVar2.d(false, false);
-                break;
+    @Override // rh0
+    public final void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        if (fileDescriptor == null || strArr == null) {
+            return;
         }
+        super.e(str, fileDescriptor, printWriter, strArr);
+    }
+
+    @Override // rh0
+    public final vb4[] f() {
+        return axd.b;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // rh0
+    public final void j(tp5 tp5Var, Set set) {
+        if (set != null) {
+            super.j(tp5Var, set);
+        }
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.firebase.pnv.internal.IFpnvService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.firebase.fpnv.service.START";
+    }
+
+    @Override // rh0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,23 +1,84 @@
 // default package
 
-import android.app.Activity;
+import android.content.SharedPreferences;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class y59 extends tva {
-    public final /* synthetic */ z59 T2;
+public final class y59 extends d6 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ b69 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y59(z59 z59Var, Activity activity, String str) {
-        super(activity, null, str, false, null, false, null);
-        this.T2 = z59Var;
+    public y59(b69 b69Var, String str) {
+        this.b = b69Var;
+        this.a = str;
     }
 
-    @Override // tva
-    public final void G0(cu6 cu6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            cm.g3(new k39(this, cu6Var, i, (byte) 12), 250L);
+    @Override // d6
+    public final void b(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        b69 b69Var = this.b;
+        long j = b69Var.h;
+        long j2 = b69Var.f;
+        String str = this.a;
+        if (i == -1) {
+            if (!b69Var.n && b69Var.r) {
+                i8 = ((e) b69Var).currentAccount;
+                pk7.u1(i8).Z3.edit().putInt("notify2_" + str, 0).apply();
+            }
+        } else if (i == 1) {
+            i2 = ((e) b69Var).currentAccount;
+            SharedPreferences sharedPreferences = pk7.u1(i2).Z3;
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            edit.putBoolean("custom_" + str, true);
+            i3 = ((e) b69Var).currentAccount;
+            TLRPC.Dialog dialog = (TLRPC.Dialog) pk7.u1(i3).T.f(j2);
+            if (b69Var.r) {
+                edit.putInt("notify2_" + str, 0);
+                if (j == 0) {
+                    i7 = ((e) b69Var).currentAccount;
+                    en7.a0(i7).J1(j2, 0L);
+                    if (dialog != null) {
+                        dialog.notify_settings = new TLRPC.TL_peerNotifySettings();
+                    }
+                }
+            } else {
+                edit.putInt("notify2_" + str, 2);
+                if (j == 0) {
+                    i4 = ((e) b69Var).currentAccount;
+                    vy7.n(i4).N(j2);
+                    i5 = ((e) b69Var).currentAccount;
+                    en7.a0(i5).J1(j2, 1L);
+                    if (dialog != null) {
+                        TLRPC.TL_peerNotifySettings tL_peerNotifySettings = new TLRPC.TL_peerNotifySettings();
+                        dialog.notify_settings = tL_peerNotifySettings;
+                        tL_peerNotifySettings.mute_until = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    }
+                }
+            }
+            edit.apply();
+            i6 = ((e) b69Var).currentAccount;
+            vy7.n(i6).c0(b69Var.f, b69Var.h, true);
+            if (b69Var.s != null) {
+                iz7 iz7Var = new iz7();
+                iz7Var.d = j2;
+                iz7Var.b = true;
+                int g = j47.g("notify2_", str, sharedPreferences, 0);
+                iz7Var.c = g;
+                if (g != 0) {
+                    iz7Var.a = j47.g("notifyuntil_", str, sharedPreferences, 0);
+                }
+                b69Var.s.b(iz7Var);
+            }
         }
+        b69Var.finishFragment();
     }
 }

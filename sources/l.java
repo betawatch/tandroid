@@ -1,40 +1,55 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l implements yvc {
+public final /* synthetic */ class l implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ a1 b;
-    public final /* synthetic */ z0 c;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    public /* synthetic */ l(a1 a1Var, z0 z0Var, byte b) {
+    public /* synthetic */ l(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = a1Var;
-        this.c = z0Var;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // yvc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        z0 z0Var = this.c;
-        a1 a1Var = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                if (a1Var.o2 != null) {
-                    z0Var.c(0, true);
-                    a1Var.l1(null);
-                    break;
-                }
+                bm.x1(editTextBoldCursor);
+                break;
+            case 1:
+                editTextBoldCursor.requestFocus();
+                bm.I3(editTextBoldCursor);
+                break;
+            case 2:
+                editTextBoldCursor.requestFocus();
+                bm.I3(editTextBoldCursor);
+                break;
+            case 3:
+                bm.I3(editTextBoldCursor);
+                break;
+            case 4:
+                bm.I3(editTextBoldCursor);
+                break;
+            case 5:
+                editTextBoldCursor.requestFocus();
+                bm.I3(editTextBoldCursor);
+                break;
+            case 6:
+                bm.I3(editTextBoldCursor);
+                break;
+            case 7:
+                editTextBoldCursor.requestFocus();
+                bm.I3(editTextBoldCursor);
                 break;
             default:
-                TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                if (a1Var.o2 != aiComposeTone) {
-                    z0Var.d(aiComposeTone, true);
-                    a1Var.l1(aiComposeTone);
-                    break;
-                }
+                editTextBoldCursor.requestFocus();
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
+                bm.I3(editTextBoldCursor);
                 break;
         }
     }

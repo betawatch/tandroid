@@ -1,34 +1,34 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class gkd {
-    public final String a;
-    public final LinkedHashMap b;
+public final class gkd extends ukd {
+    public final /* synthetic */ byte b = 0;
+    public final /* synthetic */ Object c;
 
-    public gkd(String str) {
-        if (!mnf.a(str)) {
-            nn6.k("'name' is not a valid token.");
-            throw null;
-        }
-        this.a = str;
-        this.b = new LinkedHashMap();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gkd(hkd hkdVar, hkd hkdVar2) {
+        super(hkdVar2);
+        this.c = hkdVar;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
-            sb.append("; ");
-            sb.append((String) entry.getKey());
-            String str = (String) entry.getValue();
-            if (str != null && str.length() != 0) {
-                sb.append("=");
-                sb.append(str);
-            }
+    @Override // ukd
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((hkd) obj).i(1);
+                break;
+            default:
+                ((ph0) obj).a(new kv2(16, null, null));
+                break;
         }
-        return sb.toString();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gkd(kkd kkdVar, tkd tkdVar, ph0 ph0Var) {
+        super(tkdVar);
+        this.c = ph0Var;
     }
 }

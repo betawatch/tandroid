@@ -1,62 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class r91 extends FrameLayout {
-    public final ck2 a;
-    public final FrameLayout b;
-    public final TextView c;
-    public boolean d;
-    public byte e;
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ m91 h;
+public final class r91 extends AnimatorListenerAdapter {
+    public final /* synthetic */ u91 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ s91 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r91(m91 m91Var, Context context, byte b) {
-        super(context);
-        this.f = b;
-        this.h = m91Var;
-        ck2 ck2Var = new ck2(21, null, context);
-        this.a = ck2Var;
-        ck2Var.setDrawBackgroundAsArc(14);
-        ck2Var.b(j6c.c7, j6c.a7, j6c.e7);
-        View view = new View(getContext());
-        view.setOnClickListener(new o91(this, (byte) 0));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        m7c.X(textView, j6c.h6, null);
-        if (on6.a0) {
-            addView(ck2Var, zdf.d(24, 24.0f, 21, 0.0f, 0.0f, 18.0f, 0.0f));
-            addView(view, zdf.d(40, 40.0f, 21, 0.0f, 0.0f, 0.0f, 0.0f));
-            addView(frameLayout, zdf.d(-1, -2.0f, 0, 90.0f, 0.0f, 40.0f, 0.0f));
-            addView(textView, zdf.d(69, -2.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-            return;
-        }
-        addView(ck2Var, zdf.d(24, 24.0f, 19, 18.0f, 0.0f, 0.0f, 0.0f));
-        addView(view, zdf.d(40, 40.0f, 19, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(frameLayout, zdf.d(-1, -2.0f, 0, 48.0f, 0.0f, 90.0f, 0.0f));
-        addView(textView, zdf.d(69, -2.0f, 21, 0.0f, 0.0f, 21.0f, 0.0f));
+    public r91(s91 s91Var, u91 u91Var, float f, float f2, float f3, int i, boolean z) {
+        this.h = s91Var;
+        this.a = u91Var;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = i;
+        this.f = z;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            if (on6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - cm.M(48.0f), getMeasuredHeight() - 1, j6c.h0);
-            } else {
-                canvas.drawLine(getMeasuredWidth() - cm.M(90.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, j6c.h0);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        float f = this.b;
+        u91 u91Var = this.a;
+        u91Var.a = f;
+        u91Var.b = this.c;
+        u91Var.c = this.d;
+        this.h.invalidate();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        s91 s91Var = this.h;
+        SparseArray sparseArray = s91Var.w;
+        int i = this.e;
+        sparseArray.remove(i);
+        if (this.f) {
+            return;
         }
+        s91Var.x.remove(i);
     }
 }

@@ -1,17 +1,7 @@
 // default package
 
-import android.net.Uri;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class fs5 {
-    public final Uri a;
-    public final long b;
-    public final int c;
-
-    public fs5(Uri uri, long j, int i) {
-        this.a = uri;
-        this.b = j;
-        this.c = i;
-    }
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public interface fs5 {
+    void a(o39 o39Var);
 }

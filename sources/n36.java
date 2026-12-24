@@ -1,226 +1,255 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.SurfaceTexture;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.opengl.GLES20;
-import android.opengl.GLUtils;
-import javax.microedition.khronos.egl.EGL10;
-import javax.microedition.khronos.egl.EGLConfig;
-import javax.microedition.khronos.egl.EGLContext;
-import javax.microedition.khronos.egl.EGLDisplay;
-import javax.microedition.khronos.egl.EGLSurface;
-import org.telegram.messenger.Intro;
-import org.telegram.messenger.beta.R;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class n36 extends ju3 {
-    public static final /* synthetic */ int H = 0;
-    public final SurfaceTexture a;
-    public EGL10 b;
-    public EGLDisplay c;
-    public EGLConfig d;
-    public EGLContext e;
-    public EGLSurface f;
+public abstract class n36 extends LinearLayout {
+    public final jm5 a;
+    public final kxb b;
+    public final kxb c;
+    public final wxb d;
+    public final wxb e;
+    public boolean f;
     public boolean h;
-    public final int[] n;
-    public float r;
-    public long s;
-    public final wd5 w;
-    public final rz3 x;
-    public final /* synthetic */ o36 y;
+    public TLRPC.Chat n;
+    public ValueAnimator r;
+    public float s;
+    public final int w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public n36(o36 o36Var, SurfaceTexture surfaceTexture) {
-        super("EGLThread", true);
-        this.y = o36Var;
-        this.n = new int[24];
-        this.w = new wd5((byte) 17);
-        this.x = new rz3(this, (byte) 17);
-        this.a = surfaceTexture;
-    }
+    public n36(Context context, TLRPC.Chat chat) {
+        super(context);
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights2;
+        this.w = -2146483649;
+        this.n = chat;
+        this.f = chat.join_to_send;
+        this.h = chat.join_request;
+        final byte b = 1;
+        setOrientation(1);
+        jm5 jm5Var = new jm5(context, 20);
+        this.a = jm5Var;
+        jm5Var.setText(wi6.M0(2131752257, null));
+        r1c.h(p0c.X5, null, jm5Var);
+        addView(jm5Var);
+        kxb kxbVar = new kxb(context, 20);
+        this.b = kxbVar;
+        String M0 = wi6.M0(2131752256, null);
+        boolean z = this.f;
+        kxbVar.f(M0, z, z);
+        kxbVar.setEnabled(chat.creator || ((tL_chatAdminRights2 = chat.admin_rights) != null && tL_chatAdminRights2.ban_users));
+        kxbVar.setOnClickListener(new View.OnClickListener(this) { // from class: k36
+            public final /* synthetic */ n36 b;
 
-    public final void a(int i, int i2, int i3, boolean z) {
-        Drawable drawable = this.y.getParentActivity().getResources().getDrawable(i);
-        if (drawable instanceof BitmapDrawable) {
-            int[] iArr = this.n;
-            if (z) {
-                GLES20.glDeleteTextures(1, iArr, i2);
-                GLES20.glGenTextures(1, iArr, i2);
+            {
+                this.b = this;
             }
-            Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
-            GLES20.glBindTexture(3553, iArr[i2]);
-            GLES20.glTexParameteri(3553, 10241, 9729);
-            GLES20.glTexParameteri(3553, 10240, 9729);
-            GLES20.glTexParameteri(3553, 10242, 33071);
-            GLES20.glTexParameteri(3553, 10243, 33071);
-            if (i3 == 0) {
-                GLUtils.texImage2D(3553, 0, bitmap, 0);
-                return;
-            }
-            Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(createBitmap);
-            Paint paint = new Paint(5);
-            paint.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
-            canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-            GLUtils.texImage2D(3553, 0, createBitmap, 0);
-            createBitmap.recycle();
-        }
-    }
 
-    public final void b(h35 h35Var, int i, boolean z) {
-        int[] iArr = this.n;
-        if (z) {
-            GLES20.glDeleteTextures(1, iArr, i);
-            GLES20.glGenTextures(1, iArr, i);
-        }
-        Bitmap bitmap = (Bitmap) h35Var.m(null);
-        GLES20.glBindTexture(3553, iArr[i]);
-        GLES20.glTexParameteri(3553, 10241, 9729);
-        GLES20.glTexParameteri(3553, 10240, 9729);
-        GLES20.glTexParameteri(3553, 10242, 33071);
-        GLES20.glTexParameteri(3553, 10243, 33071);
-        GLUtils.texImage2D(3553, 0, bitmap, 0);
-        bitmap.recycle();
-    }
-
-    public final void c() {
-        int[] iArr = this.n;
-        Intro.setPowerfulTextures(iArr[17], iArr[18], iArr[16], iArr[15]);
-    }
-
-    public final void d() {
-        int[] iArr = this.n;
-        Intro.setTelegramTextures(iArr[22], iArr[21], iArr[23]);
-    }
-
-    public final void finish() {
-        if (this.f != null) {
-            EGL10 egl10 = this.b;
-            EGLDisplay eGLDisplay = this.c;
-            EGLSurface eGLSurface = EGL10.EGL_NO_SURFACE;
-            egl10.eglMakeCurrent(eGLDisplay, eGLSurface, eGLSurface, EGL10.EGL_NO_CONTEXT);
-            this.b.eglDestroySurface(this.c, this.f);
-            this.f = null;
-        }
-        EGLContext eGLContext = this.e;
-        if (eGLContext != null) {
-            this.b.eglDestroyContext(this.c, eGLContext);
-            this.e = null;
-        }
-        EGLDisplay eGLDisplay2 = this.c;
-        if (eGLDisplay2 != null) {
-            this.b.eglTerminate(eGLDisplay2);
-            this.c = null;
-        }
-    }
-
-    @Override // ju3, java.lang.Thread, java.lang.Runnable
-    public final void run() {
-        EGL10 egl10 = (EGL10) EGLContext.getEGL();
-        this.b = egl10;
-        EGLDisplay eglGetDisplay = egl10.eglGetDisplay(EGL10.EGL_DEFAULT_DISPLAY);
-        this.c = eglGetDisplay;
-        boolean z = false;
-        if (eglGetDisplay == EGL10.EGL_NO_DISPLAY) {
-            if (g31.a) {
-                y40.x(this.b, new StringBuilder("eglGetDisplay failed "));
-            }
-            finish();
-        } else if (this.b.eglInitialize(eglGetDisplay, new int[2])) {
-            int[] iArr = new int[1];
-            EGLConfig[] eGLConfigArr = new EGLConfig[1];
-            o36 o36Var = this.y;
-            if (!this.b.eglChooseConfig(this.c, w84.l(o36Var.getParentActivity()).i() ? new int[]{12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 24, 12344} : new int[]{12352, 4, 12324, 8, 12323, 8, 12322, 8, 12321, 8, 12325, 24, 12326, 0, 12338, 1, 12337, 2, 12344}, eGLConfigArr, 1, iArr)) {
-                if (g31.a) {
-                    y40.x(this.b, new StringBuilder("eglChooseConfig failed "));
-                }
-                finish();
-            } else if (iArr[0] > 0) {
-                EGLConfig eGLConfig = eGLConfigArr[0];
-                this.d = eGLConfig;
-                EGLContext eglCreateContext = this.b.eglCreateContext(this.c, eGLConfig, EGL10.EGL_NO_CONTEXT, new int[]{12440, 2, 12344});
-                this.e = eglCreateContext;
-                if (eglCreateContext == null) {
-                    if (g31.a) {
-                        y40.x(this.b, new StringBuilder("eglCreateContext failed "));
-                    }
-                    finish();
-                } else {
-                    SurfaceTexture surfaceTexture = this.a;
-                    if (surfaceTexture != null) {
-                        EGLSurface eglCreateWindowSurface = this.b.eglCreateWindowSurface(this.c, this.d, surfaceTexture, null);
-                        this.f = eglCreateWindowSurface;
-                        if (eglCreateWindowSurface == null || eglCreateWindowSurface == EGL10.EGL_NO_SURFACE) {
-                            if (g31.a) {
-                                y40.x(this.b, new StringBuilder("createWindowSurface failed "));
-                            }
-                            finish();
-                        } else if (this.b.eglMakeCurrent(this.c, eglCreateWindowSurface, eglCreateWindowSurface, this.e)) {
-                            int[] iArr2 = this.n;
-                            GLES20.glGenTextures(23, iArr2, 0);
-                            a(R.drawable.intro_fast_arrow_shadow, 0, 0, false);
-                            a(R.drawable.intro_fast_arrow, 1, 0, false);
-                            a(R.drawable.intro_fast_body, 2, 0, false);
-                            a(R.drawable.intro_fast_spiral, 3, 0, false);
-                            a(R.drawable.intro_ic_bubble_dot, 4, 0, false);
-                            a(R.drawable.intro_ic_bubble, 5, 0, false);
-                            a(R.drawable.intro_ic_cam_lens, 6, 0, false);
-                            a(R.drawable.intro_ic_cam, 7, 0, false);
-                            a(R.drawable.intro_ic_pencil, 8, 0, false);
-                            a(R.drawable.intro_ic_pin, 9, 0, false);
-                            a(R.drawable.intro_ic_smile_eye, 10, 0, false);
-                            a(R.drawable.intro_ic_smile, 11, 0, false);
-                            a(R.drawable.intro_ic_videocam, 12, 0, false);
-                            a(R.drawable.intro_knot_down, 13, 0, false);
-                            a(R.drawable.intro_knot_up, 14, 0, false);
-                            a(R.drawable.intro_powerful_infinity_white, 15, 0, false);
-                            a(R.drawable.intro_powerful_infinity, 16, 0, false);
-                            a(R.drawable.intro_powerful_mask, 17, j6c.v0(null, j6c.X5, false), false);
-                            a(R.drawable.intro_powerful_star, 18, 0, false);
-                            a(R.drawable.intro_private_door, 19, 0, false);
-                            a(R.drawable.intro_private_screw, 20, 0, false);
-                            a(R.drawable.intro_tg_plane, 21, 0, false);
-                            b(new wd5((byte) 18), 22, false);
-                            b(this.w, 23, false);
-                            d();
-                            c();
-                            Intro.setPrivateTextures(iArr2[19], iArr2[20]);
-                            Intro.setFreeTextures(iArr2[14], iArr2[13]);
-                            Intro.setFastTextures(iArr2[2], iArr2[3], iArr2[1], iArr2[0]);
-                            Intro.setIcTextures(iArr2[4], iArr2[5], iArr2[6], iArr2[7], iArr2[8], iArr2[9], iArr2[10], iArr2[11], iArr2[12]);
-                            Intro.onSurfaceCreated();
-                            o36Var.N = System.currentTimeMillis() - 1000;
-                            z = true;
-                        } else {
-                            if (g31.a) {
-                                y40.x(this.b, new StringBuilder("eglMakeCurrent failed "));
-                            }
-                            finish();
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = r2;
+                n36 n36Var = this.b;
+                byte b3 = 0;
+                switch (b2) {
+                    case 0:
+                        boolean z2 = n36Var.f;
+                        boolean z3 = !z2;
+                        if (n36Var.b(z3, new m36(n36Var, n36Var.h, z2, b3))) {
+                            n36Var.setJoinRequest(false);
+                            n36Var.setJoinToSend(z3);
+                            break;
                         }
-                    } else {
-                        finish();
-                    }
+                        break;
+                    default:
+                        boolean z4 = n36Var.h;
+                        boolean z5 = !z4;
+                        if (n36Var.a(z5, new l36(n36Var, z4, b3))) {
+                            n36Var.setJoinRequest(z5);
+                            break;
+                        }
+                        break;
                 }
-            } else {
-                if (g31.a) {
-                    pj4.d("eglConfig not initialized");
+            }
+        });
+        addView(kxbVar);
+        kxb kxbVar2 = new kxb(context, 20);
+        this.c = kxbVar2;
+        kxbVar2.f(wi6.M0(2131752261, null), this.h, false);
+        kxbVar2.setPivotY(0.0f);
+        kxbVar2.setEnabled(chat.creator || ((tL_chatAdminRights = chat.admin_rights) != null && tL_chatAdminRights.ban_users));
+        kxbVar2.setOnClickListener(new View.OnClickListener(this) { // from class: k36
+            public final /* synthetic */ n36 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                n36 n36Var = this.b;
+                byte b3 = 0;
+                switch (b2) {
+                    case 0:
+                        boolean z2 = n36Var.f;
+                        boolean z3 = !z2;
+                        if (n36Var.b(z3, new m36(n36Var, n36Var.h, z2, b3))) {
+                            n36Var.setJoinRequest(false);
+                            n36Var.setJoinToSend(z3);
+                            break;
+                        }
+                        break;
+                    default:
+                        boolean z4 = n36Var.h;
+                        boolean z5 = !z4;
+                        if (n36Var.a(z5, new l36(n36Var, z4, b3))) {
+                            n36Var.setJoinRequest(z5);
+                            break;
+                        }
+                        break;
                 }
-                finish();
             }
-        } else {
-            if (g31.a) {
-                y40.x(this.b, new StringBuilder("eglInitialize failed "));
-            }
-            finish();
+        });
+        addView(kxbVar2);
+        wxb wxbVar = new wxb(12, null, context);
+        this.d = wxbVar;
+        wxbVar.setText(wi6.M0(2131752255, null));
+        addView(wxbVar);
+        wxb wxbVar2 = new wxb(12, null, context);
+        this.e = wxbVar2;
+        wxbVar2.setText(wi6.M0(2131752260, null));
+        addView(wxbVar2);
+        boolean z2 = this.f;
+        this.s = z2 ? 1.0f : 0.0f;
+        kxbVar2.setVisibility(z2 ? (byte) 0 : (byte) 8);
+        d(this.s);
+    }
+
+    public abstract boolean a(boolean z, l36 l36Var);
+
+    public boolean b(boolean z, m36 m36Var) {
+        return true;
+    }
+
+    public final void c(boolean z) {
+        this.a.setVisibility(z ? 0 : 8);
+        this.b.setVisibility(z ? 0 : 8);
+        if (!z) {
+            this.f = true;
+            this.c.setVisibility(0);
+            d(1.0f);
         }
+        requestLayout();
+    }
+
+    public final void d(float f) {
+        this.s = f;
+        kxb kxbVar = this.c;
+        kxbVar.setAlpha(f);
+        float f2 = 1.0f - f;
+        kxbVar.setTranslationY((-bm.M(16.0f)) * f2);
+        kxbVar.setScaleY(1.0f - (0.1f * f2));
+        int M = kxbVar.getMeasuredHeight() <= 0 ? bm.M(50.0f) : kxbVar.getMeasuredHeight();
+        wxb wxbVar = this.d;
+        wxbVar.setAlpha(f2);
+        float f3 = (-M) * f2;
+        wxbVar.setTranslationY(((-bm.M(4.0f)) * f) + f3);
+        wxb wxbVar2 = this.e;
+        wxbVar2.setAlpha(f);
+        wxbVar2.setTranslationY((bm.M(4.0f) * f2) + f3);
+        requestLayout();
+    }
+
+    public float getBottomInfoMargin() {
+        return (this.e.getAlpha() * r2.getHeight()) + (this.d.getAlpha() * r0.getHeight());
+    }
+
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5;
+        kxb kxbVar = this.b;
+        if (kxbVar.getVisibility() == 0) {
+            int i6 = i3 - i;
+            jm5 jm5Var = this.a;
+            int measuredHeight = jm5Var.getMeasuredHeight();
+            jm5Var.layout(0, 0, i6, measuredHeight);
+            i5 = kxbVar.getMeasuredHeight() + measuredHeight;
+            kxbVar.layout(0, measuredHeight, i6, i5);
+        } else {
+            i5 = 0;
+        }
+        int i7 = i3 - i;
+        kxb kxbVar2 = this.c;
+        int measuredHeight2 = kxbVar2.getMeasuredHeight() + i5;
+        kxbVar2.layout(0, i5, i7, measuredHeight2);
+        wxb wxbVar = this.d;
+        wxbVar.layout(0, measuredHeight2, i7, wxbVar.getMeasuredHeight() + measuredHeight2);
+        wxb wxbVar2 = this.e;
+        wxbVar2.layout(0, measuredHeight2, i7, wxbVar2.getMeasuredHeight() + measuredHeight2);
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        float measuredHeight;
+        jm5 jm5Var = this.a;
+        int i3 = this.w;
+        jm5Var.measure(i, i3);
+        kxb kxbVar = this.b;
+        kxbVar.measure(i, i3);
+        kxb kxbVar2 = this.c;
+        kxbVar2.measure(i, i3);
+        this.d.measure(i, i3);
+        this.e.measure(i, i3);
+        if (kxbVar.getVisibility() == 0) {
+            measuredHeight = (kxbVar2.getMeasuredHeight() * this.s) + kxbVar.getMeasuredHeight() + jm5Var.getMeasuredHeight();
+        } else {
+            measuredHeight = kxbVar2.getMeasuredHeight();
+        }
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (measuredHeight + bm.Y1(this.s, r3.getMeasuredHeight(), r4.getMeasuredHeight())), TLObject.FLAG_30));
+    }
+
+    public void setChat(TLRPC.Chat chat) {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        TLRPC.TL_chatAdminRights tL_chatAdminRights2;
+        this.n = chat;
+        boolean z = true;
+        this.b.setEnabled(chat.creator || ((tL_chatAdminRights2 = chat.admin_rights) != null && tL_chatAdminRights2.ban_users));
+        TLRPC.Chat chat2 = this.n;
+        if (!chat2.creator && ((tL_chatAdminRights = chat2.admin_rights) == null || !tL_chatAdminRights.ban_users)) {
+            z = false;
+        }
+        this.c.setEnabled(z);
+    }
+
+    public void setJoinRequest(boolean z) {
         this.h = z;
-        super.run();
+        this.c.setChecked(z);
+    }
+
+    public void setJoinToSend(boolean z) {
+        this.f = z;
+        kxb kxbVar = this.b;
+        kxbVar.setChecked(z);
+        kxbVar.setDivider(this.f);
+        boolean z2 = this.h;
+        kxb kxbVar2 = this.c;
+        kxbVar2.setChecked(z2);
+        ValueAnimator valueAnimator = this.r;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, this.f ? 1.0f : 0.0f);
+        this.r = ofFloat;
+        ofFloat.setDuration(200L);
+        this.r.setInterpolator(a73.f);
+        this.r.addUpdateListener(new kd4((Object) this, (byte) 26));
+        this.r.addListener(new xx4((Object) this, (byte) 16));
+        kxbVar2.setVisibility(0);
+        this.r.start();
     }
 }

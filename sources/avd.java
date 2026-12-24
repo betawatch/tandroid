@@ -1,29 +1,70 @@
 // default package
 
-import android.content.Context;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class avd implements t2e, hy3, ju2, z4g {
-    @Override // hy3
-    public final int a(Context context, String str, boolean z) {
-        return jy3.d(context, str, z);
+public final class avd extends twd {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ double s;
+    public final /* synthetic */ sk9 t;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ avd(sk9 sk9Var, double d, byte b) {
+        super(sk9Var, false);
+        this.r = b;
+        this.t = sk9Var;
+        this.s = d;
     }
 
-    @Override // hy3
-    public final int b(Context context, String str) {
-        return jy3.a(context, str);
-    }
-
-    @Override // t2e
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
-    }
-
-    @Override // ju2
-    public final Object x(pp2 pp2Var) {
-        return new vp9(pp2Var.e(ewe.class));
+    @Override // twd
+    public final void n() {
+        byte b = this.r;
+        double d = this.s;
+        sk9 sk9Var = this.t;
+        switch (b) {
+            case 0:
+                esd esdVar = sk9Var.c;
+                lsd o = o();
+                esdVar.getClass();
+                if (Double.isInfinite(d) || Double.isNaN(d)) {
+                    throw new IllegalArgumentException("Volume cannot be " + d);
+                }
+                JSONObject jSONObject = new JSONObject();
+                long l = esdVar.l();
+                try {
+                    jSONObject.put("requestId", l);
+                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "SET_VOLUME");
+                    jSONObject.put("mediaSessionId", esdVar.p());
+                    JSONObject jSONObject2 = new JSONObject();
+                    jSONObject2.put("level", d);
+                    jSONObject.put("volume", jSONObject2);
+                } catch (JSONException unused) {
+                }
+                esdVar.n(l, jSONObject.toString());
+                esdVar.n.a(l, o);
+                return;
+            default:
+                esd esdVar2 = sk9Var.c;
+                lsd o2 = o();
+                if (esdVar2.f == null) {
+                    throw new rrd();
+                }
+                JSONObject jSONObject3 = new JSONObject();
+                long l2 = esdVar2.l();
+                try {
+                    jSONObject3.put("requestId", l2);
+                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SET_PLAYBACK_RATE");
+                    jSONObject3.put("playbackRate", d);
+                    raf.i(esdVar2.f, "mediaStatus should not be null");
+                    jSONObject3.put("mediaSessionId", esdVar2.f.b);
+                } catch (JSONException unused2) {
+                }
+                esdVar2.n(l2, jSONObject3.toString());
+                esdVar2.u.a(l2, o2);
+                return;
+        }
     }
 }

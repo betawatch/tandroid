@@ -1,55 +1,119 @@
 // default package
 
-import android.view.View;
-import org.telegram.messenger.ImageReceiver;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ee0 implements wi6, fk3 {
-    public final ImageReceiver a;
-    public final ld0 b;
-    public long c;
-    public boolean d;
-    public final /* synthetic */ fe0 e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ee0 implements za4 {
+    public final /* synthetic */ byte a;
+    public final m88 b;
+    public final eya c;
 
-    public ee0(fe0 fe0Var, View view) {
-        this.e = fe0Var;
-        ImageReceiver imageReceiver = new ImageReceiver(view);
-        this.a = imageReceiver;
-        imageReceiver.p0(fe0Var.e / 2);
-        ld0 ld0Var = new ld0((f6c) null);
-        this.b = ld0Var;
-        ld0Var.s(cm.M(22.0f));
-    }
-
-    @Override // fk3
-    public final void a() {
-        if (this.d) {
-            this.d = false;
-            this.a.J();
+    public ee0(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new m88(4);
+                this.c = new eya(-1, -1, "image/webp");
+                break;
+            default:
+                this.b = new m88(4);
+                this.c = new eya(-1, -1, "image/avif");
+                break;
         }
-        this.c = 0L;
     }
 
-    @Override // wi6
-    public final int b(boolean z) {
-        if (z) {
-            return 0;
+    @Override // za4
+    public final za4 a() {
+        byte b = this.a;
+        return this;
+    }
+
+    @Override // za4
+    public final int b(ab4 ab4Var, b31 b31Var) {
+        byte b = this.a;
+        eya eyaVar = this.c;
+        switch (b) {
         }
-        return -this.e.f;
+        return eyaVar.b(ab4Var, b31Var);
     }
 
-    public final boolean equals(Object obj) {
-        return (obj instanceof ee0) && this.c == ((ee0) obj).c;
+    @Override // za4
+    public final boolean c(ab4 ab4Var) {
+        byte b = this.a;
+        m88 m88Var = this.b;
+        switch (b) {
+            case 0:
+                sd3 sd3Var = (sd3) ab4Var;
+                sd3Var.a(4, false);
+                m88Var.K(4);
+                sd3Var.d(m88Var.a, 0, 4, false);
+                if (m88Var.C() == 1718909296) {
+                    m88Var.K(4);
+                    sd3Var.d(m88Var.a, 0, 4, false);
+                    if (m88Var.C() == 1635150182) {
+                    }
+                }
+                break;
+            default:
+                m88Var.K(4);
+                sd3 sd3Var2 = (sd3) ab4Var;
+                sd3Var2.d(m88Var.a, 0, 4, false);
+                if (m88Var.C() == 1380533830) {
+                    sd3Var2.a(4, false);
+                    m88Var.K(4);
+                    sd3Var2.d(m88Var.a, 0, 4, false);
+                    if (m88Var.C() == 1464156752) {
+                    }
+                }
+                break;
+        }
+        return false;
     }
 
-    @Override // wi6
-    public final int getHeight() {
-        return this.e.e;
+    @Override // za4
+    public final void d(long j, long j2) {
+        byte b = this.a;
+        eya eyaVar = this.c;
+        switch (b) {
+            case 0:
+                eyaVar.d(j, j2);
+                break;
+            default:
+                eyaVar.d(j, j2);
+                break;
+        }
     }
 
-    @Override // wi6
-    public final int getWidth() {
-        return this.e.e;
+    @Override // za4
+    public final List e() {
+        byte b = this.a;
+        jv5 jv5Var = lv5.b;
+        return gk9.e;
+    }
+
+    @Override // za4
+    public final void f(bb4 bb4Var) {
+        byte b = this.a;
+        eya eyaVar = this.c;
+        switch (b) {
+            case 0:
+                eyaVar.f(bb4Var);
+                break;
+            default:
+                eyaVar.f(bb4Var);
+                break;
+        }
+    }
+
+    @Override // za4
+    public final void release() {
+        byte b = this.a;
+    }
+
+    private final void g() {
+    }
+
+    private final void h() {
     }
 }

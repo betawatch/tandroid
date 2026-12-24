@@ -1,68 +1,53 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ld4 {
-    public boolean a;
-    public StaticLayout b;
-    public StaticLayout c;
-    public int d;
-    public int e;
-    public float f;
-    public float g;
-    public float h;
-    public float i;
+public final class ld4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a(bf2 bf2Var) {
-        TLRPC.Message message;
-        String str;
-        SpannableStringBuilder e = mob.e(new Object[0], 2131750833, false);
-        ug7 messageObject = bf2Var.getMessageObject();
-        if (messageObject != null && (message = messageObject.k) != null) {
-            TLRPC.MessageMedia messageMedia = message.media;
-            if (messageMedia instanceof TLRPC.TL_messageMediaStory) {
-                TLRPC.User X1 = ep7.s1(bf2Var.g6).X1(Long.valueOf(((TLRPC.TL_messageMediaStory) messageMedia).user_id));
-                String str2 = X1 == null ? "DELETED" : X1.first_name;
-                int R0 = (int) ((cm.R1() ? cm.R0() : bf2Var.getParentWidth()) * 0.4f);
-                int ceil = (int) Math.ceil(j6c.R2.measureText(on6.M0(2131750435, null).concat(" ")));
-                if (str2 == null) {
-                    str2 = "";
+    public /* synthetic */ ld4(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = i;
+        this.c = obj2;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.c;
+        int i = this.b;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                sd4 sd4Var = (sd4) obj2;
+                sd4Var.H = i;
+                sd4Var.I = 0.0f;
+                ((nz3) obj).run();
+                for (int i2 = 0; i2 < sd4Var.getChildCount(); i2++) {
+                    sd4Var.getChildAt(i2).setAlpha(0.0f);
+                    sd4Var.getChildAt(i2).setTranslationY(bm.M(6.0f));
                 }
-                String str3 = (String) TextUtils.ellipsize(str2.replace('\n', ' '), j6c.S2, R0 - ceil, TextUtils.TruncateAt.END);
-                String M0 = on6.M0(2131750431, null);
-                int indexOf = M0.indexOf("%1$s");
-                String format = String.format(M0, str3);
-                if (indexOf >= 0) {
-                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(format);
-                    spannableStringBuilder.setSpan(new wqc(cm.o()), indexOf, str3.length() + indexOf, 33);
-                    str = spannableStringBuilder;
-                } else {
-                    str = format;
-                }
-                TextPaint textPaint = j6c.T2;
-                int M = cm.M(10.0f) + ((int) (textPaint.measureText(e, 0, e.length()) + 1.0f));
-                Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-                this.b = new StaticLayout(e, textPaint, M, alignment, 1.0f, 0.0f, false);
-                this.c = new StaticLayout(str, textPaint, cm.M(10.0f) + ((int) (textPaint.measureText((CharSequence) str, 0, str.length()) + 1.0f)), alignment, 1.0f, 0.0f, false);
-                this.e = 0;
-                this.h = cm.M(4.0f);
-                this.i = cm.M(12.0f);
-                this.e = (int) xv2.i(this.h, 2.0f, cm.M(4.0f) + this.c.getHeight() + cm.M(2.0f) + this.b.getHeight() + cm.M(4.0f), this.e);
-                this.d = bf2Var.getExtraTextX() + cm.M(20.0f) + cm.M(12.0f) + Math.max(this.b.getWidth(), this.c.getWidth());
-                return;
-            }
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                sd4Var.K = ofFloat;
+                ofFloat.addUpdateListener(new kd4((Object) this, (byte) 1));
+                ofFloat.addListener(new zi2(this, (byte) 24));
+                ofFloat.setDuration(360L);
+                ofFloat.setInterpolator(a73.h);
+                ofFloat.start();
+                break;
+            default:
+                kq kqVar = (kq) obj2;
+                ((bi9) kqVar.d).scrollBy(0, i - ((int[]) obj)[0]);
+                kqVar.c = null;
+                break;
         }
-        this.h = cm.M(4.0f);
-        this.i = cm.M(12.0f);
-        this.e = 0;
-        this.d = 0;
     }
 }

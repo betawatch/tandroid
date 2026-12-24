@@ -1,96 +1,157 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReference;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class eta {
-    public final lac a;
-    public final pb3 b;
-    public final AtomicReference c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class eta extends ai9 {
+    public final Context c;
+    public final m6a e;
+    public dta f;
+    public final TLRPC.Chat n;
+    public final /* synthetic */ kua s;
+    public ArrayList d = new ArrayList();
+    public int h = 0;
+    public int r = 0;
 
-    public eta(i13 i13Var, lac lacVar, pb3 pb3Var) {
-        i13Var.getClass();
-        lacVar.getClass();
-        pb3Var.getClass();
-        this.a = lacVar;
-        this.b = pb3Var;
-        this.c = new AtomicReference();
-        lge.b(h1f.a(i13Var), new cta(this, null, (byte) 0));
+    public eta(kua kuaVar, Context context) {
+        this.s = kuaVar;
+        this.c = context;
+        m6a m6aVar = new m6a(true);
+        this.e = m6aVar;
+        m6aVar.a = new cta(this);
+        this.n = kuaVar.p1.f();
     }
 
-    public final qqa a() {
-        AtomicReference atomicReference = this.c;
-        if (atomicReference.get() == null) {
-            Object a = ige.a(new cta(this, null, (byte) 1));
-            while (!atomicReference.compareAndSet(null, a) && atomicReference.get() == null) {
+    @Override // gi9
+    public final void A(cj9 cj9Var) {
+        View view = cj9Var.a;
+        if (view instanceof xq6) {
+            ((xq6) view).a();
+        }
+    }
+
+    @Override // ai9
+    public final boolean D(cj9 cj9Var) {
+        return true;
+    }
+
+    public final TLObject E(int i) {
+        m6a m6aVar = this.e;
+        int size = m6aVar.g.size();
+        if (i < 0 || i >= size) {
+            return null;
+        }
+        return (TLObject) m6aVar.g.get(i);
+    }
+
+    public final void F(String str, boolean z) {
+        if (this.f != null) {
+            Utilities.g.a(this.f);
+            this.f = null;
+        }
+        this.d.clear();
+        this.e.f(null, null);
+        this.e.g(null, true, false, true, false, bf2.T(this.n) ? this.n.id : 0L, false, 2, 0);
+        f();
+        byte b = 0;
+        int i = 0;
+        while (true) {
+            gta[] gtaVarArr = this.s.V;
+            if (i >= gtaVarArr.length) {
+                break;
             }
+            if (gtaVarArr[i].y == 7 && !TextUtils.isEmpty(str)) {
+                this.s.V[i].r.e(true, z);
+            }
+            i++;
         }
-        Object obj = atomicReference.get();
-        obj.getClass();
-        return (qqa) obj;
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        wr3 wr3Var = Utilities.g;
+        dta dtaVar = new dta(this, str, b);
+        this.f = dtaVar;
+        wr3Var.c(dtaVar, 300L);
     }
 
-    public final boolean b() {
-        Long l = a().e;
-        Integer num = a().d;
-        if (l == null || num == null) {
-            return true;
-        }
-        this.a.getClass();
-        return lac.a().c - l.longValue() >= ((long) num.intValue());
+    @Override // gi9
+    public final int b() {
+        return this.h;
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(7:5|6|7|(1:(1:10)(2:16|17))(4:18|19|20|(1:22))|11|12|13))|25|6|7|(0)(0)|11|12|13) */
-    /* JADX WARN: Code restructure failed: missing block: B:23:0x0041, code lost:
-    
-        r4 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0042, code lost:
-    
-        android.util.Log.w("FirebaseSessions", "Failed to update config values: " + r4);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(qqa qqaVar, w03 w03Var) {
-        dta dtaVar;
-        int i;
-        if (w03Var instanceof dta) {
-            dtaVar = (dta) w03Var;
-            int i2 = dtaVar.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                dtaVar.c = i2 - TLObject.FLAG_31;
-                Object obj = dtaVar.a;
-                i = dtaVar.c;
-                if (i != 0) {
-                    wjf.b(obj);
-                    pb3 pb3Var = this.b;
-                    wb3 wb3Var = new wb3(qqaVar, null);
-                    dtaVar.c = 1;
-                    Object a = pb3Var.a(wb3Var, dtaVar);
-                    r13 r13Var = r13.a;
-                    if (a == r13Var) {
-                        return r13Var;
-                    }
-                } else {
-                    if (i != 1) {
-                        wzb.b("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    wjf.b(obj);
+    @Override // gi9
+    public final int d(int i) {
+        return 22;
+    }
+
+    @Override // gi9
+    public final void f() {
+        int size = this.e.g.size();
+        this.h = size;
+        if (size > 0) {
+            kua kuaVar = this.s;
+            if (kuaVar.J0) {
+                gta gtaVar = kuaVar.V[0];
+                if (gtaVar.y == 7 && gtaVar.h.getAdapter() != this) {
+                    kuaVar.D1(false);
                 }
-                return fsc.a;
             }
         }
-        dtaVar = new dta(this, w03Var);
-        Object obj2 = dtaVar.a;
-        i = dtaVar.c;
-        if (i != 0) {
+        super.f();
+    }
+
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        TLRPC.User Z1;
+        SpannableStringBuilder spannableStringBuilder;
+        kua kuaVar = this.s;
+        e eVar = kuaVar.h1;
+        TLObject E = E(i);
+        if (E instanceof TLRPC.ChannelParticipant) {
+            Z1 = eVar.getMessagesController().Z1(Long.valueOf(fc7.F1(((TLRPC.ChannelParticipant) E).peer)));
+        } else if (!(E instanceof TLRPC.ChatParticipant)) {
+            return;
+        } else {
+            Z1 = eVar.getMessagesController().Z1(Long.valueOf(((TLRPC.ChatParticipant) E).user_id));
         }
-        return fsc.a;
+        moc.p(Z1);
+        m6a m6aVar = this.e;
+        m6aVar.g.size();
+        String str = m6aVar.n;
+        if (str != null) {
+            String r = moc.r(Z1);
+            spannableStringBuilder = new SpannableStringBuilder(r);
+            int C1 = bm.C1(r, str);
+            if (C1 != -1) {
+                spannableStringBuilder.setSpan(new fs4(p0c.k6, kuaVar.r1), C1, str.length() + C1, 33);
+            }
+        } else {
+            spannableStringBuilder = null;
+        }
+        View view = cj9Var.a;
+        if (view instanceof xq6) {
+            xq6 xq6Var = (xq6) view;
+            xq6Var.setTag(Integer.valueOf(i));
+            xq6Var.c(Z1, spannableStringBuilder, null, false);
+        }
+    }
+
+    @Override // gi9
+    public final cj9 x(ViewGroup viewGroup, int i) {
+        kua kuaVar = this.s;
+        xq6 xq6Var = new xq6(9, 5, kuaVar.r1, this.c, true);
+        r1c.h(p0c.X5, kuaVar.r1, xq6Var);
+        xq6Var.setDelegate(new cta(this));
+        return new lh9(xq6Var);
     }
 }

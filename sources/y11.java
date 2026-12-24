@@ -1,33 +1,61 @@
 // default package
 
-import android.media.MediaDataSource;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class y11 extends MediaDataSource {
-    public final byte[] a;
-
-    public y11(byte[] bArr) {
-        this.a = bArr;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class y11 extends b21 {
+    @Override // b21
+    public final float a() {
+        return 0.7f;
     }
 
-    @Override // android.media.MediaDataSource
-    public final long getSize() {
-        return this.a.length;
+    @Override // b21
+    public final int b() {
+        return -13318311;
     }
 
-    @Override // android.media.MediaDataSource
-    public final int readAt(long j, byte[] bArr, int i, int i2) {
-        byte[] bArr2 = this.a;
-        if (j >= bArr2.length) {
-            return -1;
+    @Override // b21
+    public final float c() {
+        return 0.5f;
+    }
+
+    @Override // b21
+    public final int d() {
+        return R.raw.photo_neon;
+    }
+
+    @Override // b21
+    public final float f() {
+        return 0.2f;
+    }
+
+    @Override // b21
+    public final float g() {
+        return 1.45f;
+    }
+
+    @Override // b21
+    public final String h(int i) {
+        if (i == 0) {
+            return "blitWithMaskLight";
         }
-        int min = (int) Math.min(i2, bArr2.length - j);
-        System.arraycopy(bArr2, (int) j, bArr, i, min);
-        return min;
+        if (i == 1) {
+            return "compositeWithMaskLight";
+        }
+        if (i != 2) {
+            return null;
+        }
+        return "brushLight";
     }
 
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    @Override // b21
+    public final float j() {
+        return 0.07f;
+    }
+
+    @Override // b21
+    public final int k() {
+        return R.drawable.paint_neon_brush;
     }
 }

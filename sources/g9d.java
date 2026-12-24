@@ -1,27 +1,82 @@
 // default package
 
-import android.media.VolumeProvider;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+import java.io.File;
+import org.telegram.messenger.ApplicationLoaderImpl;
+import org.telegram.messenger.a;
+import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class g9d extends VolumeProvider {
-    public final /* synthetic */ k44 a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class g9d implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g9d(k44 k44Var, int i, int i2, int i3, String str) {
-        super(i, i2, i3, str);
-        this.a = k44Var;
+    public /* synthetic */ g9d(Object obj, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
     }
 
-    @Override // android.media.VolumeProvider
-    public final void onAdjustVolume(int i) {
-        k44 k44Var = this.a;
-        ((la5) ((re3) k44Var.f).d).a.post(new ja5(k44Var, i, (byte) 1));
-    }
-
-    @Override // android.media.VolumeProvider
-    public final void onSetVolumeTo(int i) {
-        k44 k44Var = this.a;
-        ((la5) ((re3) k44Var.f).d).a.post(new ja5(k44Var, i, (byte) 0));
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        int i = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                h9d h9dVar = (h9d) obj;
+                EditText editText = h9dVar.a;
+                TextView[] textViewArr = h9dVar.O;
+                TextView textView = textViewArr[i];
+                if (textView != null && !TextUtils.isEmpty(textView.getText())) {
+                    String charSequence = textViewArr[i].getText().toString();
+                    editText.setText(charSequence);
+                    editText.setSelection(charSequence.length());
+                    h9dVar.a();
+                    h9dVar.a();
+                    Runnable runnable = h9dVar.r;
+                    if (runnable != null) {
+                        editText.post(runnable);
+                        break;
+                    }
+                }
+                break;
+            default:
+                mnc mncVar = (mnc) obj;
+                int i2 = mncVar.b.i.q;
+                if (i2 != 2) {
+                    if (i2 != 3) {
+                        File g = a.a.g();
+                        if (g != null) {
+                            bm.w2(g, "Telegram.apk", "application/vnd.android.package-archive", mncVar.d, null, false);
+                            break;
+                        }
+                    } else {
+                        ((ApplicationLoaderImpl) a.a).getClass();
+                        yi0 e = yi0.e();
+                        if (e.j) {
+                            HttpGetFileTask httpGetFileTask = e.l;
+                            if (httpGetFileTask != null) {
+                                httpGetFileTask.cancel(false);
+                            }
+                            e.j = false;
+                            xw7.e().k(xw7.Y4, new Object[0]);
+                        }
+                        mncVar.updateAppUpdateViews(i, true);
+                        break;
+                    }
+                } else {
+                    ((ApplicationLoaderImpl) a.a).getClass();
+                    yi0.e().b(false);
+                    mncVar.updateAppUpdateViews(i, true);
+                    break;
+                }
+                break;
+        }
     }
 }

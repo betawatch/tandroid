@@ -1,14 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class np4 extends gu9 {
-    public final float c;
-    public final int d;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public np4(float f, float f2, float f3, int i) {
-        super(f, f2);
-        this.c = f3;
-        this.d = i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class np4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tp4 b;
+
+    public /* synthetic */ np4(tp4 tp4Var, byte b) {
+        this.a = b;
+        this.b = tp4Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        tp4 tp4Var = this.b;
+        switch (b) {
+            case 0:
+                tp4Var.a.c(false, true);
+                break;
+            default:
+                tp4Var.y = null;
+                break;
+        }
     }
 }

@@ -1,173 +1,84 @@
 // default package
 
-import android.util.SparseArray;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public class hl4 extends tg5 {
-    public final SparseArray Q;
-    public int R;
-    public int S;
-    public int T;
-    public final int U;
-    public final bn9 V;
-    public boolean W;
-    public boolean X;
+public final class hl4 extends FrameLayout implements h0c {
+    public xxa a;
+    public ImageView b;
+    public jp2 c;
+    public int d;
+    public int e;
 
-    public hl4(int i, zj5 zj5Var) {
-        super(i, false);
-        this.Q = new SparseArray();
-        this.R = -1;
-        this.W = true;
-        this.X = true;
-        this.V = zj5Var;
-        this.U = 0;
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.H6));
+        hashSet.add(Integer.valueOf(p0c.e7));
     }
 
-    public boolean A1() {
-        return true;
-    }
-
-    @Override // nn9
-    public final void P() {
-        this.Q.clear();
-        z1();
-    }
-
-    @Override // tg5, nn9
-    public final void U(RecyclerView recyclerView, int i, int i2) {
-        super.U(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override // tg5, nn9
-    public final void V(RecyclerView recyclerView) {
-        this.Q.clear();
-        z1();
-        super.V(recyclerView);
-    }
-
-    @Override // tg5, nn9
-    public final void W(RecyclerView recyclerView, int i, int i2) {
-        super.W(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override // tg5, nn9
-    public final void X(RecyclerView recyclerView, int i, int i2) {
-        super.X(recyclerView, i, i2);
-        z1();
-    }
-
-    @Override // nn9
-    public final void Y() {
-        z1();
-    }
-
-    @Override // tg5, nn9
-    public final void Z(RecyclerView recyclerView, int i, int i2, Object obj) {
-        super.Z(recyclerView, i, i2, obj);
-        z1();
-    }
-
-    @Override // nn9
-    public final void c0(bl2 bl2Var, zn9 zn9Var, int i, int i2) {
-        int i3 = this.S;
-        this.T = View.MeasureSpec.getSize(i);
-        int size = View.MeasureSpec.getSize(i2);
-        this.S = size;
-        if (i3 != size) {
-            z1();
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        ImageView imageView = this.b;
+        int i5 = i3 - i;
+        xxa xxaVar = this.a;
+        int textHeight = ((i4 - i2) - xxaVar.getTextHeight()) / 2;
+        if (wi6.a0) {
+            M = (getMeasuredWidth() - xxaVar.getMeasuredWidth()) - bm.M(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
+        } else {
+            M = bm.M(imageView.getVisibility() == 0 ? 64.0f : 23.0f);
         }
-        super.c0(bl2Var, zn9Var, i, i2);
+        xxaVar.layout(M, textHeight, xxaVar.getMeasuredWidth() + M, xxaVar.getMeasuredHeight() + textHeight);
+        int M2 = !wi6.a0 ? bm.M(20.0f) : (i5 - imageView.getMeasuredWidth()) - bm.M(20.0f);
+        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
     }
 
-    @Override // ug6, nn9
-    public final boolean e() {
-        return this.X;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = bm.a;
+        this.a.measure(vu8.g(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, bm.M(50.0f));
     }
 
-    @Override // tg5
-    public final void v1(int i, View view, boolean z) {
-        if (this.V.J(view).b() == A() - 1) {
-            ((ViewGroup.MarginLayoutParams) ((on9) view.getLayoutParams())).height = Math.max(this.R, 0);
-        }
-        super.v1(i, view, z);
-    }
-
-    public final void z1() {
-        bn9 bn9Var;
-        gn9 adapter;
-        int i;
-        bn9 bn9Var2;
-        if (this.S <= 0 || !A1() || (adapter = (bn9Var = this.V).getAdapter()) == null) {
-            return;
-        }
-        int i2 = this.J;
-        boolean z = true;
-        int b = adapter.b() - 1;
-        zp zpVar = this.O;
-        boolean z2 = true;
-        int i3 = 0;
-        int i4 = 0;
-        int i5 = 0;
-        while (true) {
-            i = this.U;
-            if (i3 >= b) {
-                bn9Var2 = bn9Var;
-                break;
-            }
-            int i6 = zpVar.i(i3);
-            i4 += i6;
-            if (i6 == i2 || i4 > i2) {
-                z2 = z;
-                i4 = i6;
-            }
-            if (z2) {
-                int d = adapter.d(i3);
-                SparseArray sparseArray = this.Q;
-                co9 co9Var = (co9) sparseArray.get(d, null);
-                if (co9Var == null) {
-                    co9Var = adapter.a(bn9Var, d);
-                    View view = co9Var.a;
-                    sparseArray.put(d, co9Var);
-                    if (view.getLayoutParams() == null) {
-                        view.setLayoutParams(n());
+    @Override // h0c
+    public final void updateColors() {
+        ImageView imageView = this.b;
+        if (imageView != null) {
+            try {
+                if (imageView.getDrawable() instanceof jp2) {
+                    jp2 jp2Var = (jp2) imageView.getDrawable();
+                    int v0 = p0c.v0(null, p0c.H6, false);
+                    int v02 = p0c.v0(null, p0c.e7, false);
+                    if (jp2Var == this.c && v0 == this.d && v02 == this.e) {
+                        return;
                     }
+                    this.c = jp2Var;
+                    this.d = v0;
+                    this.e = v02;
+                    Drawable drawable = jp2Var.a;
+                    if (drawable != null) {
+                        drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
+                    }
+                    Drawable drawable2 = jp2Var.b;
+                    if (drawable2 != null) {
+                        drawable2.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.MULTIPLY));
+                    }
+                    imageView.invalidate();
                 }
-                View view2 = co9Var.a;
-                if (this.W) {
-                    adapter.t(co9Var, i3);
-                }
-                on9 on9Var = (on9) view2.getLayoutParams();
-                bn9Var2 = bn9Var;
-                view2.measure(nn9.s(d(), this.T, this.k, D() + C() + ((ViewGroup.MarginLayoutParams) on9Var).leftMargin + ((ViewGroup.MarginLayoutParams) on9Var).rightMargin, ((ViewGroup.MarginLayoutParams) on9Var).width), nn9.s(this.X, this.S, this.l, B() + E() + ((ViewGroup.MarginLayoutParams) on9Var).topMargin + ((ViewGroup.MarginLayoutParams) on9Var).bottomMargin, ((ViewGroup.MarginLayoutParams) on9Var).height));
-                i5 += view2.getMeasuredHeight();
-                if (i5 >= (this.S - i) - bn9Var2.getPaddingBottom()) {
-                    break;
-                } else {
-                    z2 = false;
-                }
-            } else {
-                bn9Var2 = bn9Var;
+            } catch (Exception e) {
+                zf4.g(e, true);
             }
-            i3++;
-            bn9Var = bn9Var2;
-            z = true;
         }
-        this.R = Math.max(0, ((this.S - i5) - i) - bn9Var2.getPaddingBottom());
-    }
-
-    public hl4(int i, int i2, bn9 bn9Var) {
-        super(i);
-        this.Q = new SparseArray();
-        this.R = -1;
-        this.W = true;
-        this.X = true;
-        this.V = bn9Var;
-        this.U = i2;
     }
 }

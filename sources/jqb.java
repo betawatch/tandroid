@@ -1,29 +1,38 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jqb implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oqb b;
+public final class jqb extends mqb {
+    public final mqb c;
+    public final Object[][] d;
+    public final mqb[] e;
+    public final mqb f;
 
-    public /* synthetic */ jqb(oqb oqbVar, byte b) {
-        this.a = b;
-        this.b = oqbVar;
+    public jqb(mqb mqbVar, Object[][] objArr, mqb[] mqbVarArr, mqb mqbVar2) {
+        this.c = mqbVar;
+        this.d = objArr;
+        this.e = mqbVarArr;
+        this.f = mqbVar2;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        oqb oqbVar = this.b;
-        switch (b) {
-            case 0:
-                oqbVar.U0();
-                break;
-            default:
-                oqbVar.X0();
-                break;
+    @Override // mqb
+    public final Object c(r15 r15Var) {
+        Object c = this.c.c(r15Var);
+        if (c != null) {
+            int i = 0;
+            while (true) {
+                Object[][] objArr = this.d;
+                if (i >= objArr.length) {
+                    break;
+                }
+                for (Object obj : objArr[i]) {
+                    if (mqb.b(c, obj)) {
+                        return this.e[i].c(r15Var);
+                    }
+                }
+                i++;
+            }
         }
+        return this.f.c(r15Var);
     }
 }

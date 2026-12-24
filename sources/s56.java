@@ -1,93 +1,82 @@
 // default package
 
-import android.view.MotionEvent;
-import android.view.VelocityTracker;
-import android.view.View;
-import android.widget.OverScroller;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class s56 implements View.OnTouchListener {
-    public boolean a;
-    public boolean b;
-    public float c;
-    public float d;
-    public VelocityTracker e;
-    public final /* synthetic */ OverScroller f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ Runnable[] n;
-    public final /* synthetic */ View.OnTouchListener r;
-    public final /* synthetic */ y56 s;
+public final class s56 extends x64 {
+    public final Paint h;
+    public long n;
+    public float r;
+    public float s;
+    public final /* synthetic */ sm8 w;
 
-    public s56(y56 y56Var, OverScroller overScroller, int i, Runnable[] runnableArr, View.OnTouchListener onTouchListener) {
-        this.s = y56Var;
-        this.f = overScroller;
-        this.h = i;
-        this.n = runnableArr;
-        this.r = onTouchListener;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s56(sm8 sm8Var, Context context, pr4 pr4Var) {
+        super(context, pr4Var);
+        this.w = sm8Var;
+        Paint paint = new Paint();
+        this.h = paint;
+        setWillNotDraw(false);
+        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setColor(-1);
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        VelocityTracker velocityTracker;
-        y56 y56Var = this.s;
-        u56 u56Var = y56Var.E;
-        int actionMasked = motionEvent.getActionMasked();
-        OverScroller overScroller = this.f;
-        if (actionMasked == 0) {
-            boolean z = (u56Var == null || ((motionEvent.getX() > 0.0f ? 1 : (motionEvent.getX() == 0.0f ? 0 : -1)) >= 0 && (motionEvent.getX() > ((float) view.getWidth()) ? 1 : (motionEvent.getX() == ((float) view.getWidth()) ? 0 : -1)) < 0 && (motionEvent.getY() > 0.0f ? 1 : (motionEvent.getY() == 0.0f ? 0 : -1)) >= 0 && (motionEvent.getY() > ((float) view.getHeight()) ? 1 : (motionEvent.getY() == ((float) view.getHeight()) ? 0 : -1)) < 0)) ? false : true;
-            this.a = z;
-            if (z) {
-                overScroller.forceFinished(true);
-                this.b = false;
-                float rawY = motionEvent.getRawY();
-                this.d = rawY;
-                this.c = rawY;
-                VelocityTracker velocityTracker2 = this.e;
-                if (velocityTracker2 != null) {
-                    velocityTracker2.recycle();
-                }
-                VelocityTracker obtain = VelocityTracker.obtain();
-                this.e = obtain;
-                obtain.addMovement(motionEvent);
-                return true;
-            }
-        } else if (this.a) {
-            VelocityTracker velocityTracker3 = this.e;
-            if (velocityTracker3 != null) {
-                velocityTracker3.addMovement(motionEvent);
-            }
-            float rawY2 = motionEvent.getRawY();
-            if (actionMasked == 2) {
-                if (!this.b && Math.abs(rawY2 - this.c) > this.h) {
-                    this.b = true;
-                    this.d = rawY2;
-                }
-                if (this.b && u56Var != null) {
-                    y56Var.e0 = Math.max(0.0f, Math.min(y56Var.d0, (y56Var.e0 + this.d) - rawY2));
-                    this.d = rawY2;
-                    u56Var.invalidate();
-                    return true;
-                }
-            } else if (actionMasked == 1 || actionMasked == 3) {
-                this.a = false;
-                boolean z2 = this.b;
-                if (z2 && (velocityTracker = this.e) != null && u56Var != null) {
-                    velocityTracker.computeCurrentVelocity(1000);
-                    overScroller.fling(0, (int) y56Var.e0, 0, (int) (-this.e.getYVelocity()), 0, 0, 0, (int) y56Var.d0);
-                    u56Var.postOnAnimation(this.n[0]);
-                } else if (actionMasked == 1 && !z2) {
-                    y56Var.v();
-                }
-                VelocityTracker velocityTracker4 = this.e;
-                if (velocityTracker4 != null) {
-                    velocityTracker4.recycle();
-                    this.e = null;
-                    return true;
-                }
-            }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        Canvas canvas2;
+        super.onDraw(canvas);
+        long min = Math.min(16L, System.currentTimeMillis() - this.n);
+        this.n = System.currentTimeMillis();
+        sm8 sm8Var = this.w;
+        e74 e74Var = sm8Var.t0;
+        if (e74Var == null || e74Var.r || !e74Var.n) {
+            i = 0;
+            i2 = 0;
+        } else {
+            i = e74Var.getStickyX();
+            i2 = sm8Var.t0.getStickyY();
         }
-        View.OnTouchListener onTouchListener = this.r;
-        return onTouchListener != null && onTouchListener.onTouch(view, motionEvent);
+        float f = this.r;
+        if (i != 0) {
+            if (f != 1.0f) {
+                this.r = j47.w(min, 150.0f, f, 1.0f);
+                invalidate();
+            }
+        } else if (f != 0.0f) {
+            this.r = xr1.w(min, 150.0f, f, 0.0f);
+            invalidate();
+        }
+        float f2 = this.s;
+        if (i2 != 0) {
+            if (f2 != 1.0f) {
+                this.s = j47.w(min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        } else if (f2 != 0.0f) {
+            this.s = xr1.w(min, 150.0f, f2, 0.0f);
+            invalidate();
+        }
+        float f3 = this.s;
+        Paint paint = this.h;
+        if (f3 != 0.0f) {
+            paint.setAlpha((int) (f3 * 255.0f));
+            float measuredHeight = getMeasuredHeight() / 2.0f;
+            canvas2 = canvas;
+            canvas2.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, paint);
+        } else {
+            canvas2 = canvas;
+        }
+        float f4 = this.r;
+        if (f4 != 0.0f) {
+            paint.setAlpha((int) (f4 * 255.0f));
+            float measuredWidth = getMeasuredWidth() / 2.0f;
+            canvas2.drawLine(measuredWidth, 0.0f, measuredWidth, getMeasuredHeight(), paint);
+        }
     }
 }

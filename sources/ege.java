@@ -1,17 +1,26 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class ege {
-    public static final yfe a;
-    public static final yfe b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        yfe yfeVar = null;
-        try {
-            yfeVar = (yfe) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = yfeVar;
-        b = new yfe();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ege extends c4 {
+    public static final Parcelable.Creator<ege> CREATOR = new u8e((byte) 28);
+    public final int a;
+    public final String b;
+
+    public ege(int i, String str) {
+        this.a = i;
+        this.b = str;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.l(parcel, 3, this.b);
+        ucf.s(parcel, r);
     }
 }

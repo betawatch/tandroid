@@ -1,12 +1,31 @@
 // default package
 
-import android.content.Context;
-import java.util.List;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface z06 {
-    List a();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class z06 extends o8 {
+    public final /* synthetic */ ViewGroup p;
+    public final /* synthetic */ g16 q;
 
-    Object b(Context context);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z06(g16 g16Var, View view, ViewGroup viewGroup) {
+        super(view, -2, -2);
+        this.q = g16Var;
+        this.p = viewGroup;
+    }
+
+    @Override // o8, android.widget.PopupWindow
+    public final void dismiss() {
+        d(true);
+        ViewGroup viewGroup = this.p;
+        g16 g16Var = this.q;
+        g16Var.w(viewGroup);
+        Runnable runnable = g16Var.p;
+        if (runnable != null) {
+            runnable.run();
+            g16Var.p = null;
+        }
+    }
 }

@@ -1,164 +1,180 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.ui.ProfileActivity;
+import android.widget.FrameLayout;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.r;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class mu1 extends t3b {
-    public final /* synthetic */ byte R0;
-    public final Object S0;
+public final class mu1 extends kb {
+    public final /* synthetic */ nu1 x;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mu1(Context context, AtomicReference atomicReference) {
-        super(context);
-        this.R0 = (byte) 1;
-        this.S0 = atomicReference;
+    public mu1(nu1 nu1Var, nu1 nu1Var2) {
+        super(nu1Var2);
+        this.x = nu1Var;
     }
 
-    @Override // t3b
-    public final boolean k(CharSequence charSequence) {
-        t3b t3bVar;
-        switch (this.R0) {
-            case 1:
-                AtomicReference atomicReference = (AtomicReference) this.S0;
-                if (atomicReference != null && (t3bVar = (t3b) atomicReference.get()) != null) {
-                    t3bVar.k(charSequence);
+    @Override // kb
+    public final boolean b() {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        zv1 zv1Var = this.x.o0;
+        tr5 parentLayout = zv1Var.getParentLayout();
+        if (zv1Var.tb) {
+            return false;
+        }
+        z = ((e) zv1Var).inPreviewMode;
+        if (z) {
+            return false;
+        }
+        z2 = ((e) zv1Var).inBubbleMode;
+        if (z2 || bm.E || parentLayout == null || zv1Var.Ta > 0 || System.currentTimeMillis() - zv1Var.ia < 250) {
+            return false;
+        }
+        if ((zv1Var == parentLayout.getLastFragment() && ((ActionBarLayout) parentLayout).y()) || ((ActionBarLayout) parentLayout).n) {
+            return false;
+        }
+        z3 = ((e) zv1Var).isPaused;
+        if (z3 || !zv1Var.g6) {
+            return false;
+        }
+        l51 l51Var = zv1Var.Z1;
+        if (l51Var != null && l51Var.isShowing()) {
+            return false;
+        }
+        ps1 ps1Var = zv1Var.b0;
+        return ps1Var == null || ps1Var.getTrendingStickersAlert() == null || !zv1Var.b0.getTrendingStickersAlert().isShowing();
+    }
+
+    @Override // kb
+    public final void e(float f, float f2, boolean z) {
+        a aVar;
+        in5 in5Var;
+        nu1 nu1Var = this.x;
+        zv1 zv1Var = nu1Var.o0;
+        if (zv1Var.getParentLayout() == null || !((ActionBarLayout) zv1Var.getParentLayout()).n) {
+            zv1Var.X9 = f;
+            l51 l51Var = zv1Var.Z1;
+            if (l51Var == null || !l51Var.isShowing()) {
+                aVar = ((e) zv1Var).actionBar;
+                aVar.setTranslationY(f);
+                gt1 gt1Var = zv1Var.bc;
+                if (gt1Var != null) {
+                    gt1Var.setTranslationY(zv1Var.X9 + (zv1Var.E1 != null ? r1.getCurrentHeight() : 0));
                 }
-                return l(charSequence, false);
-            default:
-                return super.k(charSequence);
-        }
-    }
-
-    @Override // t3b, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.R0) {
-            case 2:
-                super.onAttachedToWindow();
-                ((oj8) this.S0).s.a();
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // t3b, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.R0) {
-            case 2:
-                super.onDetachedFromWindow();
-                ((oj8) this.S0).s.b();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // t3b, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.R0) {
-            case 3:
-                int rightDrawableX = getRightDrawableX();
-                super.onDraw(canvas);
-                if (rightDrawableX != getRightDrawableX()) {
-                    ((ProfileActivity) this.S0).c4();
-                    break;
+                in5 in5Var2 = zv1Var.M1;
+                if (in5Var2 != null) {
+                    in5Var2.setTranslationY(f);
                 }
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // t3b, android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.R0) {
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) this.S0;
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                if (isFocusable()) {
-                    if (profileActivity.h != null || profileActivity.n != null) {
-                        StringBuilder sb = new StringBuilder(getText());
-                        if (profileActivity.n != null) {
-                            if (sb.length() > 0) {
-                                sb.append(", ");
-                            }
-                            sb.append(profileActivity.n);
-                        }
-                        if (profileActivity.h != null) {
-                            if (sb.length() > 0) {
-                                sb.append(", ");
-                            }
-                            sb.append(profileActivity.h);
-                        }
-                        accessibilityNodeInfo.setText(sb);
-                        break;
-                    }
+                in5 in5Var3 = zv1Var.L1;
+                if (in5Var3 != null) {
+                    in5Var3.setTranslationY(f);
                 }
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // t3b
-    public final void setTextColor(int i) {
-        switch (this.R0) {
-            case 3:
-                ProfileActivity profileActivity = (ProfileActivity) this.S0;
-                profileActivity.a6 = i;
-                super.setTextColor(lq2.f(profileActivity.X5, i, profileActivity.q2(j6c.A6)));
-                break;
-            default:
-                super.setTextColor(i);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        t3b t3bVar;
-        byte b = this.R0;
-        Object obj = this.S0;
-        switch (b) {
-            case 0:
-                super.setTranslationY(f);
-                zw1 zw1Var = (zw1) obj;
-                if (this == zw1Var.V2[0] && zw1Var.Z2[1] != null) {
-                    if (zw1Var.f5 && f < 0.0f) {
-                        zw1Var.R2.setTranslationY(f / 2.0f);
-                        break;
-                    } else {
-                        zw1Var.R2.setTranslationY(0.0f);
-                        break;
-                    }
+                FrameLayout frameLayout = zv1Var.g1;
+                if (frameLayout != null) {
+                    frameLayout.setTranslationY(f / 2.0f);
                 }
-                break;
-            case 1:
-                AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (t3bVar = (t3b) atomicReference.get()) != null) {
-                    t3bVar.setTranslationY(f);
+                zv1Var.S.setTranslationY(f / 2.0f);
+                int i = (int) f;
+                zv1Var.n1.setBackgroundTranslation(i);
+                r rVar = zv1Var.r3;
+                if (rVar != null) {
+                    float f3 = 0.5f * f;
+                    rVar.y0 = f3;
+                    rVar.w.setTranslationY(rVar.z0 + f3);
                 }
-                super.setTranslationY(f);
-                break;
-            default:
-                super.setTranslationY(f);
-                break;
+                k91 k91Var = zv1Var.O2;
+                if (k91Var != null) {
+                    fm0 fm0Var = (fm0) k91Var.b;
+                    fm0Var.u = f;
+                    fm0Var.d.invalidate();
+                }
+                zv1Var.setFragmentPanTranslationOffset(i);
+                zv1Var.L7();
+                zv1Var.N7();
+            } else {
+                nu1Var.setNonNoveTranslation(f);
+            }
+            zv1Var.B0.invalidate();
+            b41 b41Var = b41.x;
+            if (b41Var != null && zv1Var.hd != null) {
+                b41Var.l();
+            }
+            if (bm.S1() && (zv1Var.getParentActivity() instanceof LaunchActivity)) {
+                e lastFragment = ((LaunchActivity) zv1Var.getParentActivity()).O().getLastFragment();
+                if (lastFragment instanceof om3) {
+                    om3 om3Var = (om3) lastFragment;
+                    om3Var.x1 = f;
+                    om3Var.v5();
+                }
+            }
+            in5 in5Var4 = zv1Var.I2;
+            if (in5Var4 != null && in5Var4.W) {
+                in5Var4.z(zv1Var.b0.getAudioVideoButtonContainer(), false);
+            }
+            js1 js1Var = zv1Var.n2;
+            if (js1Var == null || (in5Var = js1Var.B0) == null) {
+                return;
+            }
+            in5Var.A();
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ mu1(byte b, Context context, Object obj) {
-        super(context);
-        this.R0 = b;
-        this.S0 = obj;
+    @Override // kb
+    public final void f() {
+        ow1 ow1Var;
+        zv1 zv1Var = this.x.o0;
+        ps1 ps1Var = zv1Var.b0;
+        if (ps1Var != null && (ow1Var = ps1Var.v0) != null) {
+            ow1Var.run();
+            ps1Var.v0 = null;
+        }
+        in5 in5Var = zv1Var.I2;
+        if (in5Var == null || !in5Var.W) {
+            return;
+        }
+        in5Var.z(zv1Var.b0.getAudioVideoButtonContainer(), false);
+    }
+
+    @Override // kb
+    public final void g(boolean z) {
+        gx1 gx1Var;
+        zv1 zv1Var = this.x.o0;
+        zv1Var.S4 = true;
+        ps1 ps1Var = zv1Var.b0;
+        if (ps1Var != null) {
+            if (z && (gx1Var = ps1Var.W) != null) {
+                bm.r(gx1Var);
+                ps1Var.W.run();
+            }
+            ek1 ek1Var = ps1Var.a0;
+            if (ek1Var != null) {
+                bm.r(ek1Var);
+                ps1Var.a0.run();
+            }
+        }
+        in5 in5Var = zv1Var.v2;
+        if (in5Var != null) {
+            in5Var.f(false);
+        }
+        in5 in5Var2 = zv1Var.Q1;
+        if (in5Var2 != null) {
+            in5Var2.f(true);
+        }
+    }
+
+    @Override // kb
+    public final int i() {
+        nu1 nu1Var = this.x;
+        zv1 zv1Var = nu1Var.o0;
+        if (nu1Var.getKeyboardHeight() > bm.M(20.0f) || !zv1Var.b0.U0()) {
+            return 0;
+        }
+        return zv1Var.b0.getEmojiPadding();
     }
 }

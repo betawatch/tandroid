@@ -1,122 +1,102 @@
 // default package
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.TreeMap;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
 /* loaded from: classes.dex */
-public abstract class huf {
-    public static final t5f a(i6f i6fVar) {
-        try {
-            ixc d = i6fVar.d();
-            if (d == null) {
-                throw new q4f("Parser being asked to parse an empty input stream");
-            }
-            try {
-                byte b = d.b;
-                byte b2 = d.a;
-                int i = 0;
-                if (b2 == Byte.MIN_VALUE) {
-                    long a = i6fVar.a();
-                    if (a > 1000) {
-                        throw new q4f("Parser being asked to read a large CBOR array");
-                    }
-                    b(b, a);
-                    t5f[] t5fVarArr = new t5f[(int) a];
-                    while (i < a) {
-                        t5fVarArr[i] = a(i6fVar);
-                        i++;
-                    }
-                    return new y3f(z7e.B(t5fVarArr));
-                }
-                if (b2 != -96) {
-                    if (b2 == -64) {
-                        throw new q4f("Tags are currently unsupported");
-                    }
-                    if (b2 == -32) {
-                        return new d4f(i6fVar.e());
-                    }
-                    if (b2 == 0 || b2 == 32) {
-                        long b3 = i6fVar.b();
-                        b(b, b3 > 0 ? b3 : ~b3);
-                        return new v4f(b3);
-                    }
-                    if (b2 == 64) {
-                        i6fVar.k((byte) 64);
-                        byte[] m = i6fVar.m();
-                        int length = m.length;
-                        b(b, length);
-                        return new e4f(q0f.o(length, m));
-                    }
-                    if (b2 != 96) {
-                        throw new q4f("Unidentifiable major type: " + ((b2 >> 5) & 7));
-                    }
-                    i6fVar.k((byte) 96);
-                    String str = new String(i6fVar.m(), StandardCharsets.UTF_8);
-                    b(b, str.length());
-                    return new i5f(str);
-                }
-                long c = i6fVar.c();
-                if (c > 1000) {
-                    throw new q4f("Parser being asked to read a large CBOR map");
-                }
-                b(b, c);
-                int i2 = (int) c;
-                iga[] igaVarArr = new iga[i2];
-                t5f t5fVar = null;
-                int i3 = 0;
-                while (i3 < c) {
-                    t5f a2 = a(i6fVar);
-                    if (t5fVar != null && a2.compareTo(t5fVar) <= 0) {
-                        throw new lo2("Keys in CBOR Map not in strictly ascending natural order:\nPrevious key: " + t5fVar.toString() + "\nCurrent key: " + a2.toString());
-                    }
-                    igaVarArr[i3] = new iga(a2, a(i6fVar), (byte) 25);
-                    i3++;
-                    t5fVar = a2;
-                }
-                TreeMap treeMap = new TreeMap();
-                while (i < i2) {
-                    iga igaVar = igaVarArr[i];
-                    if (treeMap.containsKey((t5f) igaVar.b)) {
-                        throw new lo2("Attempted to add duplicate key to canonical CBOR Map.");
-                    }
-                    treeMap.put((t5f) igaVar.b, (t5f) igaVar.c);
-                    i++;
-                }
-                return new e5f(p9e.c(treeMap));
-            } catch (IOException | RuntimeException e) {
-                throw new q4f(e);
-            }
-        } catch (IOException e2) {
-            throw new q4f(e2);
-        }
+public final class huf extends c4 {
+    public static final Parcelable.Creator<huf> CREATOR = new ejf(22);
+    public final String a;
+    public final int b;
+    public final int c;
+    public final String d;
+    public final String e;
+    public final boolean f;
+    public final String h;
+    public final boolean n;
+    public final int r;
+
+    public huf(String str, int i, int i2, String str2, jqe jqeVar) {
+        raf.h(str);
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.h = str2;
+        this.d = null;
+        this.e = null;
+        this.f = true;
+        this.n = false;
+        this.r = jqeVar.a;
     }
 
-    public static final void b(byte b, long j) {
-        switch (b) {
-            case 24:
-                if (j < 24) {
-                    throw new lo2(wz8.n(j, "Integer value ", " after add info could have been represented in 0 additional bytes, but used 1"));
-                }
-                return;
-            case 25:
-                if (j < 256) {
-                    throw new lo2(wz8.n(j, "Integer value ", " after add info could have been represented in 0-1 additional bytes, but used 2"));
-                }
-                return;
-            case 26:
-                if (j < 65536) {
-                    throw new lo2(wz8.n(j, "Integer value ", " after add info could have been represented in 0-2 additional bytes, but used 4"));
-                }
-                return;
-            case 27:
-                if (j < 4294967296L) {
-                    throw new lo2(wz8.n(j, "Integer value ", " after add info could have been represented in 0-4 additional bytes, but used 8"));
-                }
-                return;
-            default:
-                return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof huf) {
+            huf hufVar = (huf) obj;
+            if (o9f.a(this.a, hufVar.a) && this.b == hufVar.b && this.c == hufVar.c && o9f.a(this.h, hufVar.h) && o9f.a(this.d, hufVar.d) && o9f.a(this.e, hufVar.e) && this.f == hufVar.f && this.n == hufVar.n && this.r == hufVar.r) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c), this.h, this.d, this.e, Boolean.valueOf(this.f), Boolean.valueOf(this.n), Integer.valueOf(this.r)});
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("PlayLoggerContext[package=");
+        sb.append(this.a);
+        sb.append(",packageVersionCode=");
+        sb.append(this.b);
+        sb.append(",logSource=");
+        sb.append(this.c);
+        sb.append(",logSourceName=");
+        sb.append(this.h);
+        sb.append(",uploadAccount=");
+        sb.append(this.d);
+        sb.append(",loggingId=");
+        sb.append(this.e);
+        sb.append(",logAndroidId=");
+        sb.append(this.f);
+        sb.append(",isAnonymous=");
+        sb.append(this.n);
+        sb.append(",qosTier=");
+        return nu9.l(sb, this.r, "]");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        ucf.l(parcel, 5, this.d);
+        ucf.l(parcel, 6, this.e);
+        ucf.q(parcel, 7, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        ucf.l(parcel, 8, this.h);
+        ucf.q(parcel, 9, 4);
+        parcel.writeInt(this.n ? 1 : 0);
+        ucf.q(parcel, 10, 4);
+        parcel.writeInt(this.r);
+        ucf.s(parcel, r);
+    }
+
+    public huf(String str, int i, int i2, String str2, String str3, boolean z, String str4, boolean z2, int i3) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = str2;
+        this.e = str3;
+        this.f = z;
+        this.h = str4;
+        this.n = z2;
+        this.r = i3;
     }
 }

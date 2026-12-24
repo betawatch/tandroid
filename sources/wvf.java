@@ -1,28 +1,17 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class wvf extends kpd implements awf {
-    public final uvf Z(l58 l58Var, iwf iwfVar) {
-        uvf uvfVar;
-        Parcel R = R();
-        int i = x6e.a;
-        R.writeStrongBinder(l58Var);
-        R.writeInt(1);
-        iwfVar.writeToParcel(R, 0);
-        Parcel T = T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        if (readStrongBinder == null) {
-            uvfVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.label.aidls.IImageLabeler");
-            uvfVar = queryLocalInterface instanceof uvf ? (uvf) queryLocalInterface : new uvf(readStrongBinder, "com.google.mlkit.vision.label.aidls.IImageLabeler", (byte) 7);
-        }
-        T.recycle();
-        return uvfVar;
+public final class wvf extends aof {
+    public final /* synthetic */ kxf n;
+
+    public wvf(kxf kxfVar) {
+        this.n = kxfVar;
+    }
+
+    @Override // aof
+    public final String a() {
+        jqf jqfVar = (jqf) this.n.a.get();
+        return jqfVar == null ? "Completer object has been garbage collected, future will fail soon" : ho4.x("tag=[", String.valueOf(jqfVar.a), "]");
     }
 }

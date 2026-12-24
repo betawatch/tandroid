@@ -1,58 +1,50 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.io.Serializable;
+import java.util.Arrays;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yt2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fu2 b;
+public final class yt2 extends h48 implements Serializable {
+    public final Comparator[] a;
 
-    public /* synthetic */ yt2(fu2 fu2Var, byte b) {
-        this.a = b;
-        this.b = fu2Var;
+    public yt2(m61 m61Var, m61 m61Var2) {
+        this.a = new Comparator[]{m61Var, m61Var2};
     }
 
-    public final void a() {
-        byte b = this.a;
-        fu2 fu2Var = this.b;
-        switch (b) {
-            case 0:
-                Bundle c = ((pp) fu2Var.e.d).c("android:support:activity-result");
-                if (c != null) {
-                    zt2 zt2Var = fu2Var.x;
-                    HashMap hashMap = zt2Var.b;
-                    HashMap hashMap2 = zt2Var.a;
-                    Bundle bundle = zt2Var.g;
-                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
-                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
-                    if (stringArrayList != null && integerArrayList != null) {
-                        zt2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
-                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
-                        for (int i = 0; i < stringArrayList.size(); i++) {
-                            String str = stringArrayList.get(i);
-                            if (hashMap.containsKey(str)) {
-                                Integer num = (Integer) hashMap.remove(str);
-                                if (!bundle.containsKey(str)) {
-                                    hashMap2.remove(num);
-                                }
-                            }
-                            Integer num2 = integerArrayList.get(i);
-                            num2.intValue();
-                            String str2 = stringArrayList.get(i);
-                            hashMap2.put(num2, str2);
-                            zt2Var.b.put(str2, num2);
-                        }
-                        break;
-                    }
-                }
-                break;
-            default:
-                cx4 cx4Var = (cx4) ((dx4) fu2Var).N.a;
-                cx4Var.d.b(cx4Var, cx4Var, null);
-                break;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        int i = 0;
+        while (true) {
+            Comparator[] comparatorArr = this.a;
+            if (i >= comparatorArr.length) {
+                return 0;
+            }
+            int compare = comparatorArr[i].compare(obj, obj2);
+            if (compare != 0) {
+                return compare;
+            }
+            i++;
         }
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof yt2) {
+            return Arrays.equals(this.a, ((yt2) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(this.a);
+    }
+
+    public final String toString() {
+        return o40.l(new StringBuilder("Ordering.compound("), Arrays.toString(this.a), ")");
     }
 }

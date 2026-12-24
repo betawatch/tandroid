@@ -1,17 +1,47 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class oz7 implements h46 {
+    public final h46 a;
+    public final oja b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class oz7 {
-    public final ug7 a;
-    public final TLRPC.PhotoSize b;
-    public final int c;
+    public oz7(h46 h46Var) {
+        h46Var.getClass();
+        this.a = h46Var;
+        this.b = new oja(h46Var.d());
+    }
 
-    public oz7(ug7 ug7Var, TLRPC.PhotoSize photoSize, int i) {
-        this.a = ug7Var;
-        this.b = photoSize;
-        this.c = i;
+    @Override // h46
+    public final void b(k40 k40Var, Object obj) {
+        if (obj != null) {
+            k40Var.j(this.a, obj);
+        } else {
+            k40Var.g();
+        }
+    }
+
+    @Override // h46
+    public final Object c(kzf kzfVar) {
+        if (kzfVar.i()) {
+            return kzfVar.l(this.a);
+        }
+        return null;
+    }
+
+    @Override // h46
+    public final nja d() {
+        return this.b;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return obj != null && oz7.class == obj.getClass() && ry5.a(this.a, ((oz7) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

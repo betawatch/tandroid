@@ -4,24 +4,24 @@ import android.app.Activity;
 import android.content.Context;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 final class at {
-    private final bqd a;
-    private final bqd b;
+    private final zid a;
+    private final zid b;
 
-    public at(bqd bqdVar, bqd bqdVar2) {
-        this.a = bqdVar;
-        this.b = bqdVar2;
+    public at(zid zidVar, zid zidVar2) {
+        this.a = zidVar;
+        this.b = zidVar2;
     }
 
-    public final as a(Activity activity, TaskCompletionSource taskCompletionSource, npd npdVar) {
+    public final as a(Activity activity, TaskCompletionSource taskCompletionSource, lid lidVar) {
         Context context = (Context) this.a.a();
         context.getClass();
         k kVar = (k) this.b.a();
         kVar.getClass();
         activity.getClass();
-        npdVar.getClass();
-        return new as(context, kVar, activity, taskCompletionSource, npdVar);
+        lidVar.getClass();
+        return new as(context, kVar, activity, taskCompletionSource, lidVar);
     }
 }

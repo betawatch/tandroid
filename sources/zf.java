@@ -1,34 +1,64 @@
 // default package
 
 import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zf implements DialogInterface.OnShowListener {
+public final /* synthetic */ class zf implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dk b;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ zf(dk dkVar, byte b) {
-        this.a = b;
-        this.b = dkVar;
+    public /* synthetic */ zf(int i, int[] iArr, ek5 ek5Var) {
+        this.a = (byte) 1;
+        this.b = i;
+        this.c = iArr;
+        this.d = ek5Var;
     }
 
-    @Override // android.content.DialogInterface.OnShowListener
-    public final void onShow(DialogInterface dialogInterface) {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
         byte b = this.a;
-        dk dkVar = this.b;
+        Object obj = this.d;
+        int i = this.b;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                dkVar.requestFocus();
-                cm.H3(dkVar);
+                an1 an1Var = (an1) obj;
+                for (int i2 : (int[]) obj2) {
+                    if (i2 != 0) {
+                        ConnectionsManager.getInstance(i).cancelRequest(i2, true);
+                    }
+                }
+                if (an1Var != null) {
+                    an1Var.run();
+                    break;
+                }
                 break;
             case 1:
-                dkVar.requestFocus();
-                cm.H3(dkVar);
+                ek5 ek5Var = (ek5) obj;
+                String str = LaunchActivity.G1;
+                ConnectionsManager.getInstance(i).cancelRequest(((int[]) obj2)[0], true);
+                if (ek5Var != null) {
+                    ek5Var.run();
+                    break;
+                }
                 break;
             default:
-                cm.f3(new b1(dkVar, (byte) 12));
+                ((pk7) obj2).getConnectionsManager().cancelRequest(i, true);
+                ((e) obj).setVisibleDialog(null);
                 break;
         }
+    }
+
+    public /* synthetic */ zf(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
     }
 }

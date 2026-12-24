@@ -10,7 +10,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public class GoogleApiActivity extends Activity implements DialogInterface.OnCancelListener {
     public static final /* synthetic */ int b = 0;
@@ -24,12 +24,12 @@ public class GoogleApiActivity extends Activity implements DialogInterface.OnCan
             this.a = 0;
             setResult(i2, intent);
             if (booleanExtra) {
-                za5 e = za5.e(this);
+                t65 e = t65.e(this);
                 if (i2 == -1) {
-                    yo9 yo9Var = e.y;
-                    yo9Var.sendMessage(yo9Var.obtainMessage(3));
+                    yj9 yj9Var = e.y;
+                    yj9Var.sendMessage(yj9Var.obtainMessage(3));
                 } else if (i2 == 0) {
-                    e.h(new sw2(13, null, null), getIntent().getIntExtra("failing_client_id", -1));
+                    e.h(new kv2(13, null, null), getIntent().getIntExtra("failing_client_id", -1));
                 }
             }
         } else if (i == 2) {
@@ -70,7 +70,7 @@ public class GoogleApiActivity extends Activity implements DialogInterface.OnCan
                 finish();
                 return;
             } else {
-                ua5.e.d(this, num.intValue(), this);
+                o65.e.d(this, num.intValue(), this);
                 this.a = 1;
                 return;
             }
@@ -84,10 +84,10 @@ public class GoogleApiActivity extends Activity implements DialogInterface.OnCan
                 e = e;
                 ActivityNotFoundException activityNotFoundException = e;
                 if (extras.getBoolean("notify_manager", true)) {
-                    za5.e(googleApiActivity).h(new sw2(22, null, null), googleApiActivity.getIntent().getIntExtra("failing_client_id", -1));
+                    t65.e(googleApiActivity).h(new kv2(22, null, null), googleApiActivity.getIntent().getIntExtra("failing_client_id", -1));
                 } else {
                     String obj = pendingIntent.toString();
-                    String o = ny6.o("Activity not found while launching ", obj, ".", new StringBuilder(obj.length() + 36));
+                    String o = j47.o("Activity not found while launching ", obj, ".", new StringBuilder(obj.length() + 36));
                     if (Build.FINGERPRINT.contains("generic")) {
                         o = o.concat(" This may occur when resolving Google Play services connection issues on emulators with Google APIs but not Google Play Store.");
                     }

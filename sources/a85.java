@@ -1,46 +1,42 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tlgen.TLMethod_account_declinePasswordReset;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a85 implements Runnable {
+public final /* synthetic */ class a85 implements vd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b85 b;
-    public final /* synthetic */ ug7 c;
-    public final /* synthetic */ TLRPC.TL_messageMediaGiveawayResults d;
+    public final /* synthetic */ TwoStepVerificationActivity b;
 
-    public /* synthetic */ a85(b85 b85Var, ug7 ug7Var, TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults, byte b) {
+    public /* synthetic */ a85(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
         this.a = b;
-        this.b = b85Var;
-        this.c = ug7Var;
-        this.d = tL_messageMediaGiveawayResults;
+        this.b = twoStepVerificationActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // vd
+    public final void u(de deVar, int i) {
         byte b = this.a;
-        TLRPC.TL_messageMediaGiveawayResults tL_messageMediaGiveawayResults = this.d;
-        ug7 ug7Var = this.c;
-        b85 b85Var = this.b;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
         switch (b) {
             case 0:
-                cm.f3(new a85(b85Var, ug7Var, tL_messageMediaGiveawayResults, (byte) 1));
+                twoStepVerificationActivity.presentFragment(new lkc(6, null));
+                break;
+            case 1:
+                twoStepVerificationActivity.finishFragment();
+                break;
+            case 2:
+                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TLMethod_account_declinePasswordReset(), new xjc(twoStepVerificationActivity, (byte) 0));
+                break;
+            case 3:
+                twoStepVerificationActivity.d0();
+                break;
+            case 4:
+                twoStepVerificationActivity.A0();
                 break;
             default:
-                bf2 bf2Var = b85Var.c;
-                if (ug7.B0(ug7Var.k) != (-tL_messageMediaGiveawayResults.channel_id)) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", tL_messageMediaGiveawayResults.channel_id);
-                    bundle.putInt("message_id", tL_messageMediaGiveawayResults.launch_msg_id);
-                    LaunchActivity.Q().presentFragment(new zw1(bundle));
-                    break;
-                } else {
-                    bf2Var.getDelegate().H(bf2Var, tL_messageMediaGiveawayResults.launch_msg_id, 0.0f, 0.0f, false);
-                    break;
-                }
+                twoStepVerificationActivity.A0();
+                break;
         }
     }
 }

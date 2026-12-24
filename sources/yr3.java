@@ -1,109 +1,41 @@
 // default package
 
+import android.util.SparseIntArray;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
 public final class yr3 {
-    public final String a;
-    public final String[] b;
-    public volatile String[] c;
-    public volatile String[] d;
-    public volatile long e;
-    public volatile long f;
-    public long g;
+    public static ArrayList j;
+    public static yr3 k;
+    public static final ArrayList l = new ArrayList();
+    public static final pw m = new pw(6);
+    public ArrayList a;
+    public SparseIntArray b;
+    public ArrayList c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
     public boolean h;
-    public int j;
-    public boolean l;
-    public boolean m;
-    public volatile float n;
-    public final Object i = new Object();
-    public final ArrayList k = new ArrayList();
-    public final ArrayList o = new ArrayList();
-    public final HashSet p = new HashSet();
+    public p1 i;
 
-    public yr3(String str, String[] strArr, String[] strArr2, long j) {
-        this.a = str;
-        this.b = strArr;
-        this.c = strArr2;
-        this.e = j;
-    }
-
-    public final String a(String str) {
-        StringBuilder sb = new StringBuilder();
-        for (String str2 : str.split(",")) {
-            if (sb.length() > 0) {
-                sb.append(',');
-            }
-            sb.append(DictationAsr.A0(this, str2));
+    public static void a(Runnable runnable) {
+        if (Thread.currentThread() != a.d.getLooper().getThread()) {
+            boolean z = l21.a;
+            zf4.g(new RuntimeException("wrong thread"), true);
+            return;
         }
-        return sb.toString();
-    }
-
-    public final String b() {
-        return y40.k(new StringBuilder(), this.a, ".tzf");
-    }
-
-    public final boolean c(String str) {
-        String o = DictationAsr.o(str);
-        for (String str2 : this.b) {
-            if (str2.equals(o)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final String[] d(String str) {
-        String[] strArr = this.c;
-        String[] strArr2 = this.d;
-        ArrayList arrayList = new ArrayList();
-        for (String str2 : strArr2 != null ? strArr2 : strArr) {
-            if (DictationAsr.o(str2).equals(str)) {
-                arrayList.add(str2);
-            }
-        }
-        if (strArr2 != null) {
-            ArrayList arrayList2 = new ArrayList(arrayList.size());
-            for (String str3 : strArr) {
-                int size = arrayList.size();
-                int i = 0;
-                while (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    String str4 = (String) obj;
-                    if (str4.equalsIgnoreCase(str3) && !arrayList2.contains(str4)) {
-                        arrayList2.add(str4);
-                    }
-                }
-            }
-            if (arrayList2.isEmpty()) {
-                String z0 = DictationAsr.z0(arrayList);
-                if (z0 != null) {
-                    arrayList.remove(z0);
-                    arrayList.add(0, z0);
-                }
+        if (j == null) {
+            ArrayList arrayList = l;
+            if (arrayList.isEmpty()) {
+                j = new ArrayList(100);
             } else {
-                int size2 = arrayList.size();
-                int i2 = 0;
-                while (i2 < size2) {
-                    Object obj2 = arrayList.get(i2);
-                    i2++;
-                    String str5 = (String) obj2;
-                    if (!arrayList2.contains(str5)) {
-                        arrayList2.add(str5);
-                    }
-                }
-                arrayList = arrayList2;
+                j = (ArrayList) ho4.l(1, arrayList);
             }
+            bm.g3(m);
         }
-        String[] strArr3 = DictationAsr.d[0];
-        if (DictationAsr.o(strArr3[0]).equals(str)) {
-            Collections.sort(arrayList, new i11(strArr3, (byte) 3));
-        }
-        return (String[]) arrayList.toArray(new String[0]);
+        j.add(runnable);
     }
 }

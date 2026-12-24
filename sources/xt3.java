@@ -1,15 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class xt3 {
-    public final int a;
-    public int b;
-    public final boolean c;
+public final class xt3 implements a03 {
+    public final /* synthetic */ a03 a;
+    public final Throwable b;
 
-    public xt3(int i, int i2, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = z;
+    public xt3(a03 a03Var, Throwable th) {
+        this.a = a03Var;
+        this.b = th;
+    }
+
+    @Override // a03
+    public final Object fold(Object obj, ow4 ow4Var) {
+        return this.a.fold(obj, ow4Var);
+    }
+
+    @Override // a03
+    public final yz2 get(zz2 zz2Var) {
+        return this.a.get(zz2Var);
+    }
+
+    @Override // a03
+    public final a03 minusKey(zz2 zz2Var) {
+        return this.a.minusKey(zz2Var);
+    }
+
+    @Override // a03
+    public final a03 plus(a03 a03Var) {
+        return this.a.plus(a03Var);
     }
 }

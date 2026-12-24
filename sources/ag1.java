@@ -1,173 +1,37 @@
 // default package
 
-import android.text.Layout;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
-import android.text.style.UnderlineSpan;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ag1 {
-    public final ArrayList a;
-    public final ArrayList b;
-    public final StringBuilder c;
-    public int d;
-    public int e;
-    public int f;
-    public byte g;
-    public byte h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ag1 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bg1 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ag1(int i, int i2) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        ArrayList arrayList2 = new ArrayList();
-        this.b = arrayList2;
-        StringBuilder sb = new StringBuilder();
-        this.c = sb;
-        this.g = i;
-        arrayList.clear();
-        arrayList2.clear();
-        sb.setLength(0);
-        this.d = 15;
-        this.e = 0;
-        this.f = 0;
-        this.h = i2;
+    public /* synthetic */ ag1(bg1 bg1Var, byte b) {
+        this.a = b;
+        this.b = bg1Var;
     }
 
-    public final void a(char c) {
-        StringBuilder sb = this.c;
-        if (sb.length() < 32) {
-            sb.append(c);
-        }
-    }
-
-    public final void b() {
-        StringBuilder sb = this.c;
-        int length = sb.length();
-        if (length > 0) {
-            sb.delete(length - 1, length);
-            ArrayList arrayList = this.a;
-            for (int size = arrayList.size() - 1; size >= 0; size--) {
-                zf1 zf1Var = (zf1) arrayList.get(size);
-                int i = zf1Var.c;
-                if (i != length) {
-                    return;
-                }
-                zf1Var.c = i - 1;
-            }
-        }
-    }
-
-    public final k83 c(int i) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.b;
-            if (i2 >= arrayList.size()) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        bg1 bg1Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bg1Var.n = floatValue;
+                bg1Var.f.setTranslationX(floatValue * bm.M(16.0f));
+                bg1Var.d.setAlpha(bg1Var.n);
                 break;
-            }
-            spannableStringBuilder.append((CharSequence) arrayList.get(i2));
-            spannableStringBuilder.append('\n');
-            i2++;
-        }
-        spannableStringBuilder.append((CharSequence) d());
-        if (spannableStringBuilder.length() == 0) {
-            return null;
-        }
-        int i3 = this.e + this.f;
-        int length = (32 - i3) - spannableStringBuilder.length();
-        int i4 = i3 - length;
-        int i5 = i;
-        if (i5 == Integer.MIN_VALUE) {
-            i5 = (this.g != 2 || (Math.abs(i4) >= 3 && length >= 0)) ? (this.g != 2 || i4 <= 0) ? 0 : 2 : 1;
-        }
-        float B = i5 != 1 ? i5 != 2 ? y40.B(i3, 32.0f, 0.8f, 0.1f) : y40.B(32 - length, 32.0f, 0.8f, 0.1f) : 0.5f;
-        int i6 = this.d;
-        if (i6 > 7) {
-            i6 -= 17;
-        } else if (this.g == 1) {
-            i6 -= this.h - 1;
-        }
-        return new k83(spannableStringBuilder, Layout.Alignment.ALIGN_NORMAL, null, null, i6, 1, TLObject.FLAG_31, B, i5, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, false, -16777216, TLObject.FLAG_31, 0.0f, 0);
-    }
-
-    public final SpannableString d() {
-        int i;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.c);
-        int length = spannableStringBuilder.length();
-        int i2 = -1;
-        int i3 = -1;
-        int i4 = -1;
-        int i5 = -1;
-        int i6 = 0;
-        int i7 = 0;
-        boolean z = false;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i6 >= arrayList.size()) {
+            default:
+                bg1Var.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int i = p0c.t6;
+                k0c k0cVar = bg1Var.b;
+                int f = fp2.f(bg1Var.G, p0c.u0(i, k0cVar), p0c.u0(p0c.h6, k0cVar));
+                bg1Var.e.b(f);
+                bg1Var.f.setTextColor(f);
                 break;
-            }
-            zf1 zf1Var = (zf1) arrayList.get(i6);
-            boolean z2 = zf1Var.b;
-            int i8 = zf1Var.a;
-            if (i8 != 8) {
-                if (i8 == 7) {
-                    z = true;
-                } else {
-                    i5 = bg1.B[i8];
-                    z = false;
-                }
-            }
-            int i9 = zf1Var.c;
-            i6++;
-            if (i9 != (i6 < arrayList.size() ? ((zf1) arrayList.get(i6)).c : length)) {
-                if (i2 == -1) {
-                    i = 33;
-                    if (z2) {
-                        i2 = i9;
-                    }
-                } else if (z2) {
-                    i = 33;
-                } else {
-                    i = 33;
-                    spannableStringBuilder.setSpan(new UnderlineSpan(), i2, i9, 33);
-                    i2 = -1;
-                }
-                if (i3 != -1) {
-                    if (!z) {
-                        spannableStringBuilder.setSpan(new StyleSpan(2), i3, i9, i);
-                        i3 = -1;
-                    }
-                } else if (z) {
-                    i3 = i9;
-                }
-                if (i5 != i4) {
-                    if (i4 != -1) {
-                        spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, i9, 33);
-                    }
-                    i4 = i5;
-                    i7 = i9;
-                }
-            }
         }
-        if (i2 != -1 && i2 != length) {
-            spannableStringBuilder.setSpan(new UnderlineSpan(), i2, length, 33);
-        }
-        if (i3 != -1 && i3 != length) {
-            spannableStringBuilder.setSpan(new StyleSpan(2), i3, length, 33);
-        }
-        if (i7 != length && i4 != -1) {
-            spannableStringBuilder.setSpan(new ForegroundColorSpan(i4), i7, length, 33);
-        }
-        return new SpannableString(spannableStringBuilder);
-    }
-
-    public final boolean e() {
-        return this.a.isEmpty() && this.b.isEmpty() && this.c.length() == 0;
     }
 }

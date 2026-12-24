@@ -1,53 +1,48 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class to5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vo5 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class to5 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public /* synthetic */ to5(vo5 vo5Var, String str, int i, byte b) {
-        this.a = b;
-        this.b = vo5Var;
+    public to5(int i, String str, int i2, String str2, String str3, String str4) {
+        this.a = i;
+        this.b = i2;
         this.c = str;
-        this.d = i;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = null;
-        switch (this.a) {
-            case 0:
-                vo5 vo5Var = this.b;
-                String str = this.c;
-                int i = this.d;
-                if (vo5Var.e != null) {
-                    vo5Var.e = null;
-                    cm.f3(new to5(vo5Var, str, i, (byte) 1));
-                    break;
-                }
-                break;
-            default:
-                vo5 vo5Var2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                vo5Var2.e = null;
-                if (!dg2.T(vo5Var2.x.O1) && vo5Var2.x.P1 != null) {
-                    arrayList = new ArrayList(vo5Var2.x.P1.participants.participants);
-                }
-                ArrayList arrayList2 = arrayList;
-                if (arrayList2 != null) {
-                    Utilities.g.b(new i17((Object) vo5Var2, (Object) str2, i2, (Object) arrayList2, (byte) 27));
-                } else {
-                    vo5Var2.h = false;
-                }
-                vo5Var2.d.g(str2, dg2.w(3, vo5Var2.x.O1), false, true, false, dg2.T(vo5Var2.x.O1) ? vo5Var2.x.O1.id : 0L, false, 2, i2);
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && to5.class == obj.getClass()) {
+            to5 to5Var = (to5) obj;
+            if (this.a == to5Var.a && this.b == to5Var.b && TextUtils.equals(this.c, to5Var.c) && TextUtils.equals(this.d, to5Var.d) && TextUtils.equals(this.e, to5Var.e) && TextUtils.equals(this.f, to5Var.f)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = ((this.a * 31) + this.b) * 31;
+        String str = this.c;
+        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.d;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.e;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.f;
+        return hashCode3 + (str4 != null ? str4.hashCode() : 0);
     }
 }

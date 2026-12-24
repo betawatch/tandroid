@@ -1,27 +1,59 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class i2f extends c4 {
-    public static final Parcelable.Creator<i2f> CREATOR = new s7f((byte) 1);
-    public final int a;
-    public final boolean b;
+public final class i2f extends bod {
+    public uje b;
 
-    public i2f(int i, boolean z) {
-        this.a = i;
-        this.b = z;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        hkf.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        hkf.s(parcel, r);
+    @Override // bod
+    public final void T(gwe gweVar) {
+        String str;
+        int i = gweVar.a;
+        switch (i) {
+            case 4000:
+                str = "TARGET_NODE_NOT_CONNECTED";
+                break;
+            case 4001:
+                str = "DUPLICATE_LISTENER";
+                break;
+            case 4002:
+                str = "UNKNOWN_LISTENER";
+                break;
+            case 4003:
+                str = "DATA_ITEM_TOO_LARGE";
+                break;
+            case 4004:
+                str = "INVALID_TARGET_NODE";
+                break;
+            case 4005:
+                str = "ASSET_UNAVAILABLE";
+                break;
+            case 4006:
+                str = "DUPLICATE_CAPABILITY";
+                break;
+            case 4007:
+                str = "UNKNOWN_CAPABILITY";
+                break;
+            case 4008:
+                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
+                break;
+            case 4009:
+                str = "UNSUPPORTED_BY_TARGET";
+                break;
+            case 4010:
+                str = "ACCOUNT_KEY_CREATION_FAILED";
+                break;
+            default:
+                str = kbe.a(i);
+                break;
+        }
+        qle qleVar = new qle(new Status(i, str, null, null), gweVar.b);
+        uje ujeVar = this.b;
+        if (ujeVar != null) {
+            ujeVar.a(qleVar);
+            this.b = null;
+        }
     }
 }

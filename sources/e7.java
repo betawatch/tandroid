@@ -8,10 +8,10 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.Components.q;
+import org.telegram.ui.Components.p;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class e7 extends ImageView {
     public final /* synthetic */ byte a;
@@ -42,9 +42,9 @@ public final class e7 extends ImageView {
         switch (this.a) {
             case 2:
                 super.invalidate();
-                mi5 mi5Var = (mi5) this.b;
-                mi5Var.j0.invalidate();
-                mi5Var.invalidate();
+                de5 de5Var = (de5) this.b;
+                de5Var.g0.invalidate();
+                de5Var.invalidate();
                 break;
             default:
                 super.invalidate();
@@ -87,7 +87,7 @@ public final class e7 extends ImageView {
             case 4:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 accessibilityNodeInfo.setCheckable(true);
-                accessibilityNodeInfo.setChecked(((mqc) this.b).n.getTransformationMethod() == null);
+                accessibilityNodeInfo.setChecked(((lkc) this.b).n.getTransformationMethod() == null);
                 break;
             default:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
@@ -112,7 +112,7 @@ public final class e7 extends ImageView {
         switch (this.a) {
             case 1:
                 super.setAlpha(f);
-                ((q) this.b).y.invalidate();
+                ((p) this.b).y.invalidate();
                 break;
             default:
                 super.setAlpha(f);
@@ -126,23 +126,23 @@ public final class e7 extends ImageView {
             case 3:
                 super.setTranslationY(f);
                 PhotoViewer photoViewer = (PhotoViewer) this.b;
-                ArrayList arrayList = photoViewer.l1;
+                ArrayList arrayList = photoViewer.i1;
                 if (arrayList != null) {
                     int size = arrayList.size();
                     int i = 0;
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((pr5) obj).setTranslationY(f);
+                        ((in5) obj).setTranslationY(f);
                     }
                 }
-                wq8 wq8Var = photoViewer.k1;
-                if (wq8Var != null) {
-                    wq8Var.setTranslationY(f);
+                wl8 wl8Var = photoViewer.h1;
+                if (wl8Var != null) {
+                    wl8Var.setTranslationY(f);
                 }
-                sl6 sl6Var = photoViewer.j1;
-                if (sl6Var != null) {
-                    sl6Var.setTranslationY(f);
+                ah6 ah6Var = photoViewer.g1;
+                if (ah6Var != null) {
+                    ah6Var.setTranslationY(f);
                     break;
                 }
                 break;

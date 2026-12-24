@@ -1,68 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class bya extends js4 {
-    public final /* synthetic */ qxa b0;
-    public final /* synthetic */ m0b c0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class bya extends oz2 {
+    public or7 a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ dya d;
+    public int e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bya(m0b m0bVar, Context context, f6c f6cVar, qxa qxaVar) {
-        super(context, f6cVar);
-        this.c0 = m0bVar;
-        this.b0 = qxaVar;
+    public bya(dya dyaVar, nz2 nz2Var) {
+        super(nz2Var);
+        this.d = dyaVar;
     }
 
-    @Override // js4
-    public final int getColumnsCount() {
-        return this.c0.d1[m0b.l0(this.b0.y) ? 1 : 0];
-    }
-
-    @Override // js4
-    public final int getViewType() {
-        setIsSingleCell(false);
-        int i = this.b0.y;
-        if (i == 0 || i == 5) {
-            return 2;
-        }
-        if (i == 1) {
-            return 3;
-        }
-        if (i != 2 && i != 4) {
-            if (i == 3) {
-                return 5;
-            }
-            if (i != 7) {
-                if (i == 6) {
-                    if (this.c0.z0.getTabsCount() == 1) {
-                        setIsSingleCell(true);
-                        return 1;
-                    }
-                } else if (m0b.l0(i)) {
-                    return 27;
-                }
-                return 1;
-            }
-        }
-        return 6;
-    }
-
-    @Override // js4, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        m0b m0bVar = this.c0;
-        Paint paint = m0bVar.K0;
-        if (m0bVar.N1 == null) {
-            paint.setColor(m0bVar.c0(j6c.X5));
-            canvas2 = canvas;
-            canvas2.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint);
-        } else {
-            canvas2 = canvas;
-        }
-        super.onDraw(canvas2);
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.e(null, this);
     }
 }

@@ -1,13 +1,106 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class x71 {
-    public final long a;
-    public int b;
+import android.content.Context;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-    public x71(long j, int i) {
-        this.a = j;
-        this.b = i;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public class x71 extends FrameLayout implements h0c {
+    public final kd a;
+    public final io b;
+    public final io c;
+
+    public x71(Context context) {
+        super(context);
+        kd kdVar = new kd((byte) 6, context, this);
+        this.a = kdVar;
+        int i = p0c.xi;
+        kdVar.setBackground(g0c.f(i, 24.0f));
+        kdVar.setImportantForAccessibility(1);
+        bdf.b(kdVar, 0.02f, 1.2f);
+        if (wi6.a0) {
+            TextView textView = new TextView(context);
+            textView.setText(wi6.M0(2131752054, null));
+            textView.setGravity(17);
+            xu2.r(textView, 1, 14.0f);
+            r1c.X(textView, p0c.Bi, null);
+            kdVar.addView(textView, n6f.e(-2, -1, 17));
+        }
+        io ioVar = new io(true, true, true);
+        this.b = ioVar;
+        a73 a73Var = a73.h;
+        ioVar.n(0.25f, 300L, a73Var);
+        ioVar.setCallback(kdVar);
+        ioVar.w(bm.M(14.0f));
+        ioVar.t(wi6.M0(2131752054, null), true, true);
+        ioVar.b = 5;
+        ioVar.x(bm.o());
+        int i2 = p0c.Bi;
+        ioVar.u(p0c.v0(null, i2, false));
+        io ioVar2 = new io(true, true, true);
+        this.c = ioVar2;
+        ioVar2.n(0.25f, 300L, a73Var);
+        ioVar2.setCallback(kdVar);
+        ioVar2.w(bm.M(14.0f));
+        ioVar2.x(bm.o());
+        ioVar2.u(p0c.s(p0c.v0(null, i, false), p0c.p1(0.7f, p0c.v0(null, i2, false))));
+        ioVar2.t("", true, true);
+        kdVar.setContentDescription(TextUtils.concat(ioVar.i, "\t", ioVar2.i));
+        addView(kdVar, n6f.d(-1, 48.0f, xw7.D1, 16.0f, 16.0f, 16.0f, 16.0f));
+    }
+
+    public final void a(long j, boolean z) {
+        String M0 = z ? wi6.M0(2131752054, null) : wi6.M0(2131752006, null);
+        io ioVar = this.b;
+        ioVar.t(M0, true, true);
+        String j0 = j <= 0 ? "" : bm.j0(j, false, false);
+        io ioVar2 = this.c;
+        ioVar2.t(j0, true, true);
+        setDisabled(j <= 0);
+        kd kdVar = this.a;
+        kdVar.invalidate();
+        kdVar.setContentDescription(TextUtils.concat(ioVar.i, "\t", ioVar2.i));
+    }
+
+    @Override // h0c
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(p0c.xi));
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    public void setDisabled(boolean z) {
+        kd kdVar = this.a;
+        kdVar.animate().cancel();
+        kdVar.animate().alpha(z ? 0.65f : 1.0f).start();
+        kdVar.setClickable(!z);
+    }
+
+    @Override // h0c
+    public final void updateColors() {
+        try {
+            io ioVar = this.b;
+            if (ioVar != null) {
+                ioVar.u(p0c.v0(null, p0c.Bi, false));
+            }
+            io ioVar2 = this.c;
+            if (ioVar2 != null) {
+                ioVar2.u(p0c.s(p0c.v0(null, p0c.xi, false), p0c.p1(0.7f, p0c.v0(null, p0c.Bi, false))));
+            }
+            kd kdVar = this.a;
+            if (kdVar != null) {
+                kdVar.invalidate();
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

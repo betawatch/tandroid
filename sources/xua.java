@@ -1,116 +1,53 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.FrameLayout;
+import android.util.Log;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class xua extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tva b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class xua extends lsb implements qw4 {
+    public boolean a;
+    public /* synthetic */ kq4 b;
+    public /* synthetic */ Throwable c;
+    public final /* synthetic */ cva d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xua(tva tvaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = tvaVar;
+    public xua(cva cvaVar, nz2 nz2Var) {
+        super(3, nz2Var);
+        this.d = cvaVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                tva tvaVar = this.b;
-                hn0 hn0Var = tvaVar.Q2;
-                hn0Var.setBounds(0, (int) tvaVar.o2, getMeasuredWidth(), getMeasuredHeight());
-                hn0Var.draw(canvas);
-                canvas.save();
-                canvas.clipRect(0.0f, tvaVar.o2, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
-        }
+    @Override // qw4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        xua xuaVar = new xua(this.d, (nz2) obj3);
+        xuaVar.b = (kq4) obj;
+        xuaVar.c = (Throwable) obj2;
+        return xuaVar.invokeSuspend(emc.a);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                tva tvaVar = this.b;
-                xua xuaVar = tvaVar.l1;
-                float f = tvaVar.p2;
-                if (f != 0.0f && f != xuaVar.getTop() + tvaVar.p2) {
-                    ValueAnimator valueAnimator = tvaVar.q2;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    float top = tvaVar.p2 - (xuaVar.getTop() + tvaVar.o2);
-                    tvaVar.o2 = top;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
-                    tvaVar.q2 = ofFloat;
-                    ofFloat.addUpdateListener(new vha(this, (byte) 7));
-                    tvaVar.q2.setInterpolator(i83.f);
-                    tvaVar.q2.setDuration(200L);
-                    tvaVar.q2.start();
-                    tvaVar.p2 = 0.0f;
-                }
-                tvaVar.M1[1].setTranslationY((-(xuaVar.getMeasuredHeight() - cm.M(48.0f))) + tvaVar.o2 + tvaVar.n2 + ((1.0f - getAlpha()) * (xuaVar.getMeasuredHeight() - cm.M(48.0f))));
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        boolean z = this.a;
+        if (!z) {
+            icf.b(obj);
+            kq4 kq4Var = this.b;
+            Throwable th = this.c;
+            wka a = this.d.b.a(null);
+            ska skaVar = new ska(a, null, null);
+            Log.d("FirebaseSessions", "Init session datastore failed with exception message: " + th.getMessage() + ". Emit fallback session " + a.a);
+            this.b = null;
+            this.a = true;
+            Object c = kq4Var.c(skaVar, this);
+            j03 j03Var = j03.a;
+            if (c == j03Var) {
+                return j03Var;
+            }
+        } else {
+            if (!z) {
+                cub.b("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+            icf.b(obj);
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(on6.G(this.b.O1.m(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                if (i != 0) {
-                    this.b.M1[1].setTranslationY(0.0f);
-                    break;
-                }
-                break;
-            default:
-                super.setVisibility(i);
-                break;
-        }
+        return emc.a;
     }
 }

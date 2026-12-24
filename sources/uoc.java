@@ -1,50 +1,32 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class uoc extends bn9 {
-    public final /* synthetic */ bpc j3;
-    public final /* synthetic */ epc k3;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class uoc extends c4 {
+    public static final Parcelable.Creator<uoc> CREATOR = new psd((byte) 20);
+    public final boolean a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uoc(epc epcVar, Context context, bpc bpcVar) {
-        super(context, null);
-        this.k3 = epcVar;
-        this.j3 = bpcVar;
+    public uoc(boolean z) {
+        this.a = z;
     }
 
-    @Override // bn9
-    public final boolean K0(float f) {
-        return f >= ((float) (cm.M(58.0f) + this.k3.I));
+    public final boolean equals(Object obj) {
+        return (obj instanceof uoc) && this.a == ((uoc) obj).a;
     }
 
-    @Override // bn9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.k3.J = true;
-        return super.dispatchTouchEvent(motionEvent);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
     }
 
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return super.onInterceptTouchEvent(motionEvent) || this.j3.d(this, motionEvent);
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.k3.P != null) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // bn9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.k3.L) {
-            return;
-        }
-        super.requestLayout();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

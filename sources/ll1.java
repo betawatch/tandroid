@@ -1,46 +1,49 @@
 // default package
 
-import android.app.Activity;
-import android.widget.FrameLayout;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class ll1 extends kl1 {
+    public final /* synthetic */ byte a;
+    public final char b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ll1 extends FrameLayout {
-    public final qsc a;
-    public final f6c b;
-    public final int c;
-    public final int d;
-    public final ce e;
-    public final /* synthetic */ nl1 f;
+    public /* synthetic */ ll1(char c, byte b) {
+        this.a = b;
+        this.b = c;
+    }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ll1(nl1 nl1Var, Activity activity, int i, int i2, int i3, ce ceVar, f6c f6cVar) {
-        super(activity);
-        this.f = nl1Var;
-        this.d = i;
-        this.c = i2;
-        this.b = f6cVar;
-        this.e = ceVar;
-        qsc qscVar = new qsc(activity, i2, i3, true, new c(this, (byte) 25), new wf1((Object) this, (byte) 3), null, f6cVar);
-        this.a = qscVar;
-        setClipChildren(false);
-        setClipToPadding(false);
-        qscVar.setClipToPadding(false);
-        qscVar.z1(cm.M(12.0f), cm.M(16.0f), false);
-        qscVar.k3.r = false;
-        qscVar.setCaptureSectionsDecoratorAllowed(true);
-        qscVar.setOverScrollMode(0);
-        addView(qscVar, zdf.c(-1.0f, -1));
-        qscVar.setOnScrollListener(new kl1(this, ceVar, (byte) 0));
-        b95 b95Var = nl1Var.y.g1;
-        if (b95Var != null) {
-            b95Var.b(qscVar);
+    @Override // ol1
+    public final boolean b(char c) {
+        switch (this.a) {
+            case 0:
+                if (c == this.b) {
+                }
+                break;
+            default:
+                if (c != this.b) {
+                }
+                break;
+        }
+        return false;
+    }
+
+    @Override // kl1, ol1
+    public final ol1 c() {
+        switch (this.a) {
+            case 0:
+                return new ll1(this.b, (byte) 1);
+            default:
+                return new ll1(this.b, (byte) 0);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.k3.O(false);
+    public final String toString() {
+        byte b = this.a;
+        char c = this.b;
+        switch (b) {
+            case 0:
+                return "CharMatcher.is('" + ol1.d(c) + "')";
+            default:
+                return "CharMatcher.isNot('" + ol1.d(c) + "')";
+        }
     }
 }

@@ -1,93 +1,167 @@
 // default package
 
-import java.lang.reflect.Method;
-import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class am2 {
-    public static final am2 c = new am2();
-    public final HashMap a = new HashMap();
-    public final HashMap b = new HashMap();
+public final class am2 extends sw5 {
+    public static final Pattern e = dt6.n;
 
-    public static void b(HashMap hashMap, zl2 zl2Var, ue6 ue6Var, Class cls) {
-        ue6 ue6Var2 = (ue6) hashMap.get(zl2Var);
-        if (ue6Var2 == null) {
-            hashMap.put(zl2Var, ue6Var);
-            return;
+    /* JADX WARN: Removed duplicated region for block: B:27:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x0177  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x01cf  */
+    @Override // sw5
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final jq6 b() {
+        boolean z;
+        String str;
+        String str2;
+        int i = this.d + 1;
+        this.d = i;
+        dt6 dt6Var = this.a;
+        g01 g01Var = dt6Var.i;
+        if (g01Var == null) {
+            return e("]");
         }
-        if (ue6Var == ue6Var2) {
-            return;
+        exb exbVar = (exb) g01Var.e;
+        boolean z2 = g01Var.a;
+        if (!g01Var.c) {
+            dt6Var.i = (g01) g01Var.f;
+            return e("]");
         }
-        throw new IllegalArgumentException("Method " + zl2Var.b.getName() + " in " + cls.getName() + " already declared with different @OnLifecycleEvent value: previous value " + ue6Var2 + ", new value " + ue6Var);
+        dt6Var.g = i;
+        if (dt6Var.d() == '(') {
+            this.d++;
+            d();
+            dt6 dt6Var2 = this.a;
+            int i2 = this.d;
+            dt6Var2.g = i2;
+            int a = b7f.a(i2, dt6Var2.f);
+            if (a == -1) {
+                str = null;
+            } else {
+                char d = dt6Var2.d();
+                String str3 = dt6Var2.f;
+                int i3 = dt6Var2.g;
+                String substring = d == '<' ? str3.substring(i3 + 1, a - 1) : str3.substring(i3, a);
+                dt6Var2.g = a;
+                str = r74.a(substring);
+            }
+            this.d = this.a.g;
+            if (str != null) {
+                d();
+                String str4 = this.c;
+                int i4 = this.d;
+                if (e.matcher(str4.substring(i4 - 1, i4)).matches()) {
+                    dt6 dt6Var3 = this.a;
+                    int i5 = this.d;
+                    dt6Var3.g = i5;
+                    int c = b7f.c(i5, dt6Var3.f);
+                    if (c == -1) {
+                        str2 = null;
+                    } else {
+                        String substring2 = dt6Var3.f.substring(dt6Var3.g + 1, c - 1);
+                        dt6Var3.g = c;
+                        str2 = r74.a(substring2);
+                    }
+                    this.d = this.a.g;
+                    d();
+                } else {
+                    str2 = null;
+                }
+                dt6 dt6Var4 = this.a;
+                dt6Var4.g = this.d;
+                if (dt6Var4.d() == ')') {
+                    this.d++;
+                    z = true;
+                } else {
+                    this.d = i;
+                    z = false;
+                }
+                if (!z) {
+                    int i6 = this.d;
+                    dt6 dt6Var5 = this.a;
+                    dt6Var5.g = i6;
+                    if (i6 < dt6Var5.f.length() && dt6Var5.f.charAt(dt6Var5.g) == '[') {
+                        int i7 = dt6Var5.g + 1;
+                        int b = b7f.b(i7, dt6Var5.f);
+                        int i8 = b - i7;
+                        if (b != -1 && i8 <= 999 && b < dt6Var5.f.length() && dt6Var5.f.charAt(b) == ']') {
+                            dt6Var5.g = b + 1;
+                        }
+                    }
+                    int i9 = this.a.g;
+                    this.d = i9;
+                    int i10 = i9 - i6;
+                    String substring3 = i10 > 2 ? this.c.substring(i6, i10 + i6) : !g01Var.d ? this.c.substring(g01Var.b, i) : null;
+                    if (substring3 != null) {
+                        Pattern pattern = r74.a;
+                        String replaceAll = r74.c.matcher(substring3.substring(1, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
+                        dt6 dt6Var6 = this.a;
+                        dt6Var6.getClass();
+                        nd6 nd6Var = (nd6) ((Map) dt6Var6.a.c).get(replaceAll);
+                        if (nd6Var != null) {
+                            str = nd6Var.h;
+                            str2 = nd6Var.i;
+                            z = true;
+                        }
+                    }
+                }
+                if (z) {
+                    this.d = i;
+                    dt6 dt6Var7 = this.a;
+                    dt6Var7.i = (g01) dt6Var7.i.f;
+                    return e("]");
+                }
+                bt5 bt5Var = z2 ? new bt5(str, str2, (byte) 0) : new bt5(str, str2, (byte) 1);
+                jq6 jq6Var = (jq6) exbVar.f;
+                while (jq6Var != null) {
+                    jq6 jq6Var2 = (jq6) jq6Var.f;
+                    bt5Var.b(jq6Var);
+                    jq6Var = jq6Var2;
+                }
+                gh3 gh3Var = (gh3) g01Var.g;
+                dt6 dt6Var8 = this.a;
+                dt6Var8.g = this.d;
+                dt6Var8.e(gh3Var);
+                this.d = this.a.g;
+                jq6 jq6Var3 = (jq6) bt5Var.c;
+                jq6 jq6Var4 = (jq6) bt5Var.d;
+                if (jq6Var3 != jq6Var4) {
+                    i4f.b(jq6Var3, jq6Var4);
+                }
+                exbVar.g();
+                dt6 dt6Var9 = this.a;
+                g01 g01Var2 = (g01) dt6Var9.i.f;
+                dt6Var9.i = g01Var2;
+                if (!z2) {
+                    while (g01Var2 != null) {
+                        if (!g01Var2.a) {
+                            g01Var2.c = false;
+                        }
+                        g01Var2 = (g01) g01Var2.f;
+                    }
+                }
+                return bt5Var;
+            }
+            z = false;
+        } else {
+            z = false;
+            str = null;
+        }
+        str2 = null;
+        if (!z) {
+        }
+        if (z) {
+        }
     }
 
-    public final yl2 a(Class cls, Method[] methodArr) {
-        int i;
-        Class superclass = cls.getSuperclass();
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = this.a;
-        if (superclass != null) {
-            yl2 yl2Var = (yl2) hashMap2.get(superclass);
-            if (yl2Var == null) {
-                yl2Var = a(superclass, null);
-            }
-            hashMap.putAll(yl2Var.b);
-        }
-        for (Class<?> cls2 : cls.getInterfaces()) {
-            yl2 yl2Var2 = (yl2) hashMap2.get(cls2);
-            if (yl2Var2 == null) {
-                yl2Var2 = a(cls2, null);
-            }
-            for (Map.Entry entry : yl2Var2.b.entrySet()) {
-                b(hashMap, (zl2) entry.getKey(), (ue6) entry.getValue(), cls);
-            }
-        }
-        if (methodArr == null) {
-            try {
-                methodArr = cls.getDeclaredMethods();
-            } catch (NoClassDefFoundError e) {
-                throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e);
-            }
-        }
-        boolean z = false;
-        for (Method method : methodArr) {
-            z68 z68Var = (z68) method.getAnnotation(z68.class);
-            if (z68Var != null) {
-                Class<?>[] parameterTypes = method.getParameterTypes();
-                if (parameterTypes.length <= 0) {
-                    i = 0;
-                } else {
-                    if (!ef6.class.isAssignableFrom(parameterTypes[0])) {
-                        nn6.k("invalid parameter type. Must be one and instanceof LifecycleOwner");
-                        return null;
-                    }
-                    i = 1;
-                }
-                ue6 value = z68Var.value();
-                if (parameterTypes.length > 1) {
-                    if (!ue6.class.isAssignableFrom(parameterTypes[1])) {
-                        nn6.k("invalid parameter type. second arg must be an event");
-                        return null;
-                    }
-                    if (value != ue6.ON_ANY) {
-                        nn6.k("Second arg is supported only for ON_ANY value");
-                        return null;
-                    }
-                    i = 2;
-                }
-                if (parameterTypes.length > 2) {
-                    nn6.k("cannot have more than 2 params");
-                    return null;
-                }
-                b(hashMap, new zl2(i, method), value, cls);
-                z = true;
-            }
-        }
-        yl2 yl2Var3 = new yl2(hashMap);
-        hashMap2.put(cls, yl2Var3);
-        this.b.put(cls, Boolean.valueOf(z));
-        return yl2Var3;
+    @Override // sw5
+    public final char c() {
+        return ']';
     }
 }

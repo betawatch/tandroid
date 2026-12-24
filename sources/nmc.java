@@ -1,14 +1,42 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class nmc extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
-    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (cm.q.y * 0.33f), View.MeasureSpec.getSize(i2)), TLObject.FLAG_30));
+public final class nmc extends yp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ pmc d;
+    public final /* synthetic */ ma4 e;
+
+    public /* synthetic */ nmc(pmc pmcVar, ma4 ma4Var, byte b) {
+        this.c = b;
+        this.d = pmcVar;
+        this.e = ma4Var;
+    }
+
+    @Override // yp
+    public final int i(int i) {
+        int i2;
+        int i3;
+        byte b = this.c;
+        pmc pmcVar = this.d;
+        ma4 ma4Var = this.e;
+        switch (b) {
+            case 0:
+                mmc mmcVar = (mmc) ma4Var;
+                jmc jmcVar = pmcVar.g3;
+                if (jmcVar == null) {
+                    return mmcVar.J;
+                }
+                ykc G = jmcVar.G(i);
+                return (G == null || (i2 = G.v) == -1) ? mmcVar.J : i2;
+            default:
+                mmc mmcVar2 = (mmc) ma4Var;
+                jmc jmcVar2 = pmcVar.g3;
+                if (jmcVar2 == null) {
+                    return mmcVar2.J;
+                }
+                ykc G2 = jmcVar2.G(i);
+                return (G2 == null || (i3 = G2.v) == -1) ? mmcVar2.J : i3;
+        }
     }
 }

@@ -1,82 +1,70 @@
 // default package
 
-import android.util.Log;
-import java.io.File;
-import java.io.IOException;
-import java.nio.charset.Charset;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class qg9 implements qj4 {
-    public static final Charset c = Charset.forName("UTF-8");
-    public final File a;
-    public pg9 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class qg9 extends FrameLayout {
+    public final ud0 a;
+    public final TextView b;
+    public lg9 c;
 
-    public qg9(File file) {
-        this.a = file;
+    public qg9(int i, k0c k0cVar, Context context) {
+        super(context);
+        this.a = new ud0(i, this, bm.M(24.0f), bm.M(10.0f), bm.O(1.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        r1c.X(textView, p0c.y8, k0cVar);
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        textView.setGravity(19);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTextSize(1, 16.0f);
+        setPadding(bm.M(16.0f), 0, bm.M(68.0f), 0);
+        addView(textView, n6f.g());
     }
 
-    @Override // qj4
-    public final void b() {
-        yq2.b(this.b, "There was a problem closing the Crashlytics log file.");
-        this.b = null;
+    public final pmc a(e eVar, long j, int i, byte[] bArr, int i2, cqc cqcVar) {
+        lg9 lg9Var = this.c;
+        if (lg9Var != null) {
+            return lg9Var;
+        }
+        pg9 pg9Var = new pg9(eVar.getCurrentAccount(), eVar.getMessagesController().l1(j), i, bArr, new j69(this, (byte) 9), cqcVar);
+        bm.h3(new j69(pg9Var, (byte) 10), 1000L);
+        lg9 lg9Var2 = new lg9(eVar, new kg9(pg9Var, (byte) 0), i2);
+        this.c = lg9Var2;
+        lg9Var2.g3.r = false;
+        lg9Var2.l(new lk1(this, pg9Var, (byte) 10));
+        return this.c;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0085 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0072  */
-    @Override // qj4
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final String c() {
-        xg0 xg0Var;
-        byte[] bArr;
-        File file = this.a;
-        if (file.exists()) {
-            if (this.b == null) {
-                try {
-                    this.b = new pg9(file);
-                } catch (IOException e) {
-                    Log.e("FirebaseCrashlytics", "Could not open log file: " + file, e);
-                }
-            }
-            pg9 pg9Var = this.b;
-            if (pg9Var != null) {
-                int[] iArr = {0};
-                int i = 16;
-                if (pg9Var.c != 0) {
-                    mg9 mg9Var = pg9Var.e;
-                    int i2 = mg9Var.b;
-                    int i3 = pg9Var.d.b;
-                    int i4 = mg9Var.c;
-                    i = i2 >= i3 ? 16 + (i2 - i3) + 4 + i4 : (((i2 + 4) + i4) + pg9Var.b) - i3;
-                }
-                byte[] bArr2 = new byte[i];
-                try {
-                    pg9Var.a(new lu4(bArr2, iArr, (byte) 25));
-                } catch (IOException e2) {
-                    Log.e("FirebaseCrashlytics", "A problem occurred while reading the Crashlytics log file.", e2);
-                }
-                xg0Var = new xg0(iArr[0], bArr2);
-                if (xg0Var != null) {
-                    bArr = null;
-                } else {
-                    int i5 = xg0Var.b;
-                    bArr = new byte[i5];
-                    System.arraycopy(xg0Var.a, 0, bArr, 0, i5);
-                }
-                if (bArr == null) {
-                    return new String(bArr, c);
-                }
-                return null;
-            }
-        }
-        xg0Var = null;
-        if (xg0Var != null) {
-        }
-        if (bArr == null) {
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int width = getWidth() - bm.M(11.0f);
+        ud0 ud0Var = this.a;
+        ud0Var.setBounds(width - ((int) ud0Var.c.d.f.a), bm.M(12.0f), getWidth() - bm.M(11.0f), bm.M(24.0f) + bm.M(12.0f));
+        ud0Var.c(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    public void setText(String str) {
+        this.b.setText(str);
     }
 }

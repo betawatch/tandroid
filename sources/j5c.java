@@ -1,22 +1,15 @@
 // default package
 
-import org.telegram.messenger.voip.OrientationHelper;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class j5c extends OrientationHelper {
-    public final /* synthetic */ l5c a;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final class j5c {
+    public final Bitmap a;
+    public final gn b;
 
-    public j5c(l5c l5cVar) {
-        this.a = l5cVar;
-    }
-
-    @Override // org.telegram.messenger.voip.OrientationHelper
-    public final void onOrientationUpdate(int i) {
-        l5c l5cVar = this.a;
-        if (l5cVar.x) {
-            return;
-        }
-        l5cVar.f();
+    public j5c(k5c k5cVar, Bitmap bitmap) {
+        this.b = new gn(0.0f, k5cVar.q, 0L, 240L, a73.h);
+        this.a = bitmap;
     }
 }

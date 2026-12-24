@@ -1,35 +1,33 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class i6d implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ AtomicBoolean b;
+    public final /* synthetic */ FutureTask c;
 
-    public /* synthetic */ i6d(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ i6d(AtomicBoolean atomicBoolean, FutureTask futureTask, byte b) {
         this.a = b;
-        this.b = voIPService;
-        this.c = tL_error;
+        this.b = atomicBoolean;
+        this.c = futureTask;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        VoIPService voIPService = this.b;
+        FutureTask futureTask = this.c;
+        AtomicBoolean atomicBoolean = this.b;
         switch (b) {
             case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
+                WalletEngine2.lambda$emulateSend$21(atomicBoolean, futureTask);
                 break;
             default:
-                voIPService.lambda$startGroupCall$25(tL_error);
+                WalletEngine2.lambda$emulateSendNFT$26(atomicBoolean, futureTask);
                 break;
         }
     }

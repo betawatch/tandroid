@@ -1,29 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class xs2 extends zs2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ bt2 h;
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xs2(bt2 bt2Var, byte b) {
-        super(bt2Var);
-        this.f = b;
-        this.h = bt2Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class xs2 extends Activity implements ma6, p46 {
+    public final oa6 a = new oa6(this);
+
+    @Override // android.app.Activity, android.view.Window.Callback
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (cvc.d(decorView, keyEvent)) {
+            return true;
+        }
+        return l5f.a(this, decorView, this, keyEvent);
     }
 
-    @Override // zs2
-    public final Object a(int i) {
-        byte b = this.f;
-        bt2 bt2Var = this.h;
-        switch (b) {
-            case 0:
-                return bt2Var.g(i);
-            case 1:
-                return new at2(bt2Var, i);
-            default:
-                return bt2Var.l(i);
+    @Override // android.app.Activity, android.view.Window.Callback
+    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (cvc.d(decorView, keyEvent)) {
+            return true;
         }
+        return super.dispatchKeyShortcutEvent(keyEvent);
+    }
+
+    @Override // p46
+    public final boolean i(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override // android.app.Activity
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        int i = pm9.b;
+        nm9.b(this);
+    }
+
+    @Override // android.app.Activity
+    public void onSaveInstanceState(Bundle bundle) {
+        bundle.getClass();
+        oa6 oa6Var = this.a;
+        oa6Var.d("setCurrentState");
+        oa6Var.f(da6.c);
+        super.onSaveInstanceState(bundle);
     }
 }

@@ -1,29 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public enum paf implements dxd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF39(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF47(5);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    paf(int i) {
-        this.a = i;
-    }
-
-    @Override // dxd
-    public final int zza() {
-        return this.a;
+public abstract class paf {
+    public static final void a(int i, int i2, nja njaVar) {
+        njaVar.getClass();
+        ArrayList arrayList = new ArrayList();
+        int i3 = i2 & (~i);
+        for (int i4 = 0; i4 < 32; i4++) {
+            if ((i3 & 1) != 0) {
+                arrayList.add(njaVar.g(i4));
+            }
+            i3 >>>= 1;
+        }
+        throw new do7(njaVar.a(), arrayList);
     }
 }

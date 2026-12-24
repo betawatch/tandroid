@@ -1,71 +1,48 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
+import android.graphics.Bitmap;
+import android.util.LruCache;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class cy4 implements ay4 {
-    public final /* synthetic */ dy4 a;
+public final class cy4 extends LruCache {
+    public final /* synthetic */ byte a;
 
-    public cy4(dy4 dy4Var) {
-        this.a = dy4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ cy4(int i, byte b) {
+        super(i);
+        this.a = b;
     }
 
-    @Override // ay4
-    public final boolean a(ArrayList arrayList, ArrayList arrayList2) {
-        boolean U;
-        dy4 dy4Var = this.a;
-        ArrayList arrayList3 = dy4Var.n;
-        if (dy4.K(2)) {
-            Log.v("FragmentManager", "FragmentManager has the following pending actions inside of prepareBackStackState: " + dy4Var.a);
-        }
-        if (dy4Var.d.isEmpty()) {
-            Log.i("FragmentManager", "Ignoring call to start back stack pop because the back stack is empty.");
-            U = false;
-        } else {
-            ef0 ef0Var = (ef0) y40.g(1, dy4Var.d);
-            dy4Var.h = ef0Var;
-            ArrayList arrayList4 = ef0Var.a;
-            int size = arrayList4.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList4.get(i);
-                i++;
-                ax4 ax4Var = ((ty4) obj).b;
-                if (ax4Var != null) {
-                    ax4Var.y = true;
+    @Override // android.util.LruCache
+    public final void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
+        switch (this.a) {
+            case 0:
+                String str = (String) obj;
+                Bitmap bitmap = (Bitmap) obj2;
+                if (!bitmap.isRecycled() && !dy4.f0.containsKey(str)) {
+                    bitmap.recycle();
+                    break;
                 }
-            }
-            U = dy4Var.U(arrayList, arrayList2, -1, 0);
+                break;
+            default:
+                super.entryRemoved(z, obj, obj2, obj3);
+                break;
         }
-        if (!arrayList3.isEmpty() && arrayList.size() > 0) {
-            ((Boolean) arrayList2.get(arrayList.size() - 1)).getClass();
-            LinkedHashSet linkedHashSet = new LinkedHashSet();
-            int size2 = arrayList.size();
-            int i2 = 0;
-            while (i2 < size2) {
-                Object obj2 = arrayList.get(i2);
-                i2++;
-                linkedHashSet.addAll(dy4.F((ef0) obj2));
-            }
-            int size3 = arrayList3.size();
-            int i3 = 0;
-            while (i3 < size3) {
-                Object obj3 = arrayList3.get(i3);
-                i3++;
-                if (obj3 != null) {
-                    nhc.g();
-                    return false;
-                }
-                Iterator it = linkedHashSet.iterator();
-                if (it.hasNext()) {
-                    throw null;
-                }
-            }
+    }
+
+    @Override // android.util.LruCache
+    public final int sizeOf(Object obj, Object obj2) {
+        switch (this.a) {
+            case 1:
+                return ((l55) obj2).d;
+            case 2:
+                return ((Bitmap) obj2).getByteCount() / 1024;
+            case 3:
+                dp8 dp8Var = (dp8) obj2;
+                return Math.max(1, ip8.a(dp8Var.q) + ip8.a(dp8Var.o) + ip8.a(dp8Var.n) + ip8.a(dp8Var.m) + ip8.a(dp8Var.l) + ip8.a(dp8Var.k) + ip8.a(dp8Var.j));
+            default:
+                return super.sizeOf(obj, obj2);
         }
-        return U;
     }
 }

@@ -1,67 +1,66 @@
 // default package
 
-import android.graphics.Paint;
-import android.util.Pair;
-import java.util.Arrays;
-import java.util.List;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public abstract class fv2 {
-    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
-    public static final Paint b = new Paint(2);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fv2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i57 b;
+    public final /* synthetic */ g47 c;
 
-    public static dv2 a(String str, Integer num, Integer num2) {
-        Pair c;
-        if (str == null || (c = c(str)) == null) {
-            return null;
-        }
-        if (num == null) {
-            num = (Integer) c.first;
-        }
-        ev2 ev2Var = new ev2(num.intValue(), 0);
-        if (num2 == null) {
-            num2 = (Integer) c.second;
-        }
-        ev2 ev2Var2 = new ev2(num2.intValue(), 1);
-        dv2 dv2Var = new dv2();
-        dv2Var.c = ev2Var;
-        dv2Var.d = ev2Var2;
-        return dv2Var;
+    public /* synthetic */ fv2(i57 i57Var, g47 g47Var, byte b) {
+        this.a = b;
+        this.b = i57Var;
+        this.c = g47Var;
     }
 
-    public static int b(String str) {
-        if (str == null) {
-            return -1;
-        }
-        return a.indexOf(str.substring(str.length() - 2));
-    }
-
-    public static Pair c(String str) {
-        int i;
-        String[] split;
-        if (str.startsWith("🤝")) {
-            if (str.length() != 2) {
-                if (str.length() == 4) {
-                    i = b(str);
-                    r3 = i >= 0 ? i : -1;
-                    split = str.split("\u200d");
-                    if (split.length == 2 || !split[0].startsWith("🫱") || !split[1].startsWith("🫲")) {
-                        return null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        g47 g47Var = this.c;
+        i57 i57Var = this.b;
+        switch (b) {
+            case 0:
+                if (!i57Var.i()) {
+                    if (i57Var.x) {
+                        if (!i57.j(g47Var)) {
+                            if (i57Var.h(g47Var)) {
+                                i57Var.x = false;
+                            }
+                        }
                     }
-                    if (split[0].length() != 2 && (split[0].length() != 4 || (i = b(split[0])) < 0)) {
-                        return null;
-                    }
-                    if (split[1].length() == 2 || (split[1].length() == 4 && (r3 = b(split[1])) >= 0)) {
-                        return new Pair(Integer.valueOf(i), Integer.valueOf(r3));
-                    }
-                    return null;
+                    i57Var.e.getClass();
+                    break;
                 }
-            }
-            return new Pair(Integer.valueOf(r3), Integer.valueOf(r3));
+                break;
+            case 1:
+                i57Var.g.S(g47Var, TLObject.FLAG_31, 1, c77.X(new o67((byte) 8)));
+                break;
+            case 2:
+                i57Var.g.S(g47Var, TLObject.FLAG_31, 9, c77.X(new o67((byte) 13)));
+                break;
+            case 3:
+                i57Var.g.S(g47Var, TLObject.FLAG_31, 7, c77.X(new o67((byte) 10)));
+                break;
+            case 4:
+                i57Var.g.S(g47Var, TLObject.FLAG_31, 12, c77.X(new o67((byte) 12)));
+                break;
+            case 5:
+                i57Var.g.S(g47Var, TLObject.FLAG_31, 11, c77.X(new o67((byte) 9)));
+                break;
+            case 6:
+                i57Var.g.S(g47Var, TLObject.FLAG_31, 3, c77.X(new o67((byte) 14)));
+                break;
+            case 7:
+                i57Var.g.S(g47Var, TLObject.FLAG_31, 1, c77.X(new o67((byte) 8)));
+                break;
+            case 8:
+                i57Var.g.Q(g47Var, TLObject.FLAG_31);
+                break;
+            default:
+                i57Var.g.Q(g47Var, TLObject.FLAG_31);
+                break;
         }
-        i = -1;
-        split = str.split("\u200d");
-        return split.length == 2 ? null : null;
     }
 }

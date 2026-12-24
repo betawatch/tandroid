@@ -1,56 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class fqe implements Cloneable {
-    public final dse a;
-    public dse b;
+public final class fqe implements m08 {
+    public static final fqe a = new fqe();
 
-    public fqe(dse dseVar) {
-        this.a = dseVar;
-        if (dseVar.m()) {
-            nn6.k("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (dse) dseVar.d(4);
+    static {
+        m0c.y(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, m0c.r(m0c.n(lqd.class, new ipd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final dse a() {
-        boolean m = this.b.m();
-        dse dseVar = this.b;
-        if (m) {
-            dseVar.getClass();
-            j0f.c.a(dseVar.getClass()).zzf(dseVar);
-            dseVar.j();
-            dseVar = this.b;
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        dseVar.getClass();
-        if (dse.c(dseVar, true)) {
-            return dseVar;
-        }
-        throw new w3f();
-    }
-
-    public final void b() {
-        if (this.b.m()) {
-            return;
-        }
-        dse dseVar = (dse) this.a.d(4);
-        j0f.c.a(dseVar.getClass()).zzg(dseVar, this.b);
-        this.b = dseVar;
-    }
-
-    public final Object clone() {
-        fqe fqeVar = (fqe) this.a.d(5);
-        boolean m = this.b.m();
-        dse dseVar = this.b;
-        if (m) {
-            dseVar.getClass();
-            j0f.c.a(dseVar.getClass()).zzf(dseVar);
-            dseVar.j();
-            dseVar = this.b;
-        }
-        fqeVar.b = dseVar;
-        return fqeVar;
+        throw null;
     }
 }

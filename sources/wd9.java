@@ -1,66 +1,44 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class wd9 extends c4 {
-    public static final Parcelable.Creator<wd9> CREATOR;
-    public final ae9 a;
-    public final q0f b;
-    public final ArrayList c;
+public final class wd9 {
+    public final gz4 a;
+    public final String b;
+    public final Object[] c;
+    public final int d;
 
-    static {
-        o8e.y(2, hae.a, hae.b);
-        CREATOR = new evd((byte) 27);
-    }
-
-    public wd9(String str, byte[] bArr, ArrayList arrayList) {
-        q0f q0fVar = q0f.c;
-        q0f o = q0f.o(bArr.length, bArr);
-        mif.h(str);
-        try {
-            this.a = ae9.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (zd9 e) {
-            throw new IllegalArgumentException(e);
+    public wd9(gz4 gz4Var, String str, Object[] objArr) {
+        this.a = gz4Var;
+        this.b = str;
+        this.c = objArr;
+        char charAt = str.charAt(0);
+        if (charAt < 55296) {
+            this.d = charAt;
+            return;
+        }
+        int i = charAt & 8191;
+        int i2 = 13;
+        int i3 = 1;
+        while (true) {
+            int i4 = i3 + 1;
+            char charAt2 = str.charAt(i3);
+            if (charAt2 < 55296) {
+                this.d = i | (charAt2 << i2);
+                return;
+            } else {
+                i |= (charAt2 & 8191) << i2;
+                i2 += 13;
+                i3 = i4;
+            }
         }
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof wd9)) {
-            return false;
+    public final int a() {
+        int i = this.d;
+        if ((i & 1) != 0) {
+            return 1;
         }
-        wd9 wd9Var = (wd9) obj;
-        ArrayList arrayList = wd9Var.c;
-        if (!this.a.equals(wd9Var.a) || !ghf.a(this.b, wd9Var.b)) {
-            return false;
-        }
-        ArrayList arrayList2 = this.c;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
-    }
-
-    public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = oee.b(this.b.p());
-        return y40.k(cyb.j("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        this.a.getClass();
-        hkf.l(parcel, 2, "public-key");
-        hkf.c(parcel, 3, this.b.p());
-        hkf.p(parcel, 4, this.c);
-        hkf.s(parcel, r);
+        return (i & 4) == 4 ? 3 : 2;
     }
 }

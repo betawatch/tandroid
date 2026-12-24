@@ -3,32 +3,32 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class dc extends yqc {
+public final class dc extends xkc {
     static {
-        yqc.h(new dc());
+        xkc.h(new dc());
     }
 
-    public static zqc i(int i, String str, String str2) {
-        zqc M = zqc.M(dc.class);
+    public static ykc i(int i, String str, String str2) {
+        ykc M = ykc.M(dc.class);
         M.k = i;
         M.m = str;
         M.n = str2;
         return M;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        ((ec) view).a(zqcVar.k, zqcVar.m, zqcVar.n);
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        ((ec) view).a(ykcVar.k, ykcVar.m, ykcVar.n);
     }
 
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new ec(f6cVar, context, false);
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new ec(k0cVar, context, false);
     }
 
-    @Override // yqc
+    @Override // xkc
     public final boolean f() {
         return false;
     }

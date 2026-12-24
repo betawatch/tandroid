@@ -1,12 +1,31 @@
 // default package
 
-import android.content.ClipData;
-import android.view.ContentInfo;
+import androidx.car.app.messaging.model.ConversationItem;
+import androidx.car.app.model.CarIcon;
+import androidx.car.app.model.CarText;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class rz2 {
-    public static /* synthetic */ ContentInfo.Builder a(ClipData clipData, int i) {
-        return new ContentInfo.Builder(clipData, i);
+public final class rz2 {
+    public final String a;
+    public final CarText b;
+    public final ih8 c;
+    public final CarIcon d;
+    public final boolean e;
+    public List f;
+    public final qz2 g;
+    public final ArrayList h;
+
+    public rz2(ConversationItem conversationItem) {
+        this.a = conversationItem.getId();
+        this.b = conversationItem.getTitle();
+        this.c = conversationItem.getSelf();
+        this.d = conversationItem.getIcon();
+        this.e = conversationItem.isGroupConversation();
+        this.g = conversationItem.getConversationCallbackDelegate();
+        this.f = conversationItem.getMessages();
+        this.h = new ArrayList(conversationItem.getActions());
     }
 }

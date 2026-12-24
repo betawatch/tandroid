@@ -1,11 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
+import android.net.Uri;
+import java.util.UUID;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
 public final class g07 {
-    public String a;
-    public String b;
-    public int c;
-    public String d;
-    public ug7 e;
+    public UUID a;
+    public Uri b;
+    public boolean d;
+    public boolean f;
+    public lv5 g;
+    public byte[] h;
+    public pv5 c = lk9.h;
+    public boolean e = true;
+
+    public g07() {
+        jv5 jv5Var = lv5.b;
+        this.g = gk9.e;
+    }
 }

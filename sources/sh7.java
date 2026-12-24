@@ -1,18 +1,29 @@
 // default package
 
-import android.graphics.RectF;
+import j$.util.function.Consumer$-CC;
+import java.util.ArrayList;
+import java.util.function.Consumer;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class sh7 {
-    public final byte a;
-    public final y2c b;
-    public final RectF c = new RectF();
-    public final RectF d = new RectF();
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sh7 implements Consumer {
+    public final /* synthetic */ pk7 a;
+    public final /* synthetic */ long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public sh7(int i, String str) {
-        this.a = i;
-        this.b = new y2c(str, 14.0f, cm.o());
+    public /* synthetic */ sh7(pk7 pk7Var, long j) {
+        this.a = pk7Var;
+        this.b = j;
+    }
+
+    @Override // java.util.function.Consumer
+    /* renamed from: accept */
+    public final void x(Object obj) {
+        pk7 pk7Var = this.a;
+        pk7Var.getClass();
+        bm.g3(new if7(pk7Var, (ArrayList) obj, this.b, (byte) 2));
+    }
+
+    public final /* synthetic */ Consumer andThen(Consumer consumer) {
+        return Consumer$-CC.$default$andThen(this, consumer);
     }
 }

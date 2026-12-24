@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class d4e {
-    public static final lf4 a;
-    public static final lf4 b;
-    public static final lf4[] c;
+public final class d4e implements m08 {
+    public static final d4e a = new d4e();
 
     static {
-        lf4 lf4Var = new lf4("CLIENT_TELEMETRY", 1L);
-        a = lf4Var;
-        lf4 lf4Var2 = new lf4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = lf4Var2;
-        c = new lf4[]{lf4Var, lf4Var2};
+        m0c.y(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, m0c.s(m0c.o(nrd.class, new gqd(1)), 2)), 3)), 4)), 5)));
+    }
+
+    @Override // k64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

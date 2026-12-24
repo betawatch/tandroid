@@ -1,33 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class o4f implements j58 {
-    public static final o4f a = new o4f();
-    public static final fi4 b = new fi4("durationMs", y40.o(cyb.n(i8e.class, new d6e(1))));
-    public static final fi4 c = new fi4("errorCode", y40.o(cyb.n(i8e.class, new d6e(2))));
-    public static final fi4 d = new fi4("isColdCall", y40.o(cyb.n(i8e.class, new d6e(3))));
-    public static final fi4 e = new fi4("autoManageModelOnBackground", y40.o(cyb.n(i8e.class, new d6e(4))));
-    public static final fi4 f = new fi4("autoManageModelOnLowMemory", y40.o(cyb.n(i8e.class, new d6e(5))));
-    public static final fi4 g = new fi4("isNnApiEnabled", y40.o(cyb.n(i8e.class, new d6e(6))));
-    public static final fi4 h = new fi4("eventsCount", y40.o(cyb.n(i8e.class, new d6e(7))));
-    public static final fi4 i = new fi4("otherErrors", y40.o(cyb.n(i8e.class, new d6e(8))));
-    public static final fi4 j = new fi4("remoteConfigValueForAcceleration", y40.o(cyb.n(i8e.class, new d6e(9))));
-    public static final fi4 k = new fi4("isAccelerated", y40.o(cyb.n(i8e.class, new d6e(10))));
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-    @Override // g94
-    public final void a(Object obj, Object obj2) {
-        buf bufVar = (buf) obj;
-        k58 k58Var = (k58) obj2;
-        k58Var.a(b, bufVar.a);
-        k58Var.a(c, bufVar.b);
-        k58Var.a(d, bufVar.c);
-        k58Var.a(e, null);
-        k58Var.a(f, null);
-        k58Var.a(g, null);
-        k58Var.a(h, null);
-        k58Var.a(i, null);
-        k58Var.a(j, null);
-        k58Var.a(k, null);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public abstract class o4f {
+    public static List a(int... iArr) {
+        return iArr.length == 0 ? Collections.EMPTY_LIST : new xy5(0, iArr.length, iArr);
+    }
+
+    public static int b(long j) {
+        int i = (int) j;
+        uaf.d(j, "Out of range: %s", ((long) i) == j);
+        return i;
+    }
+
+    public static int c(byte b, byte b2, byte b3, byte b4) {
+        return (b << 24) | ((b2 & 255) << 16) | ((b3 & 255) << 8) | (b4 & 255);
+    }
+
+    public static int d(long j) {
+        return j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
+    }
+
+    public static int[] e(Collection collection) {
+        if (collection instanceof xy5) {
+            xy5 xy5Var = (xy5) collection;
+            return Arrays.copyOfRange(xy5Var.a, xy5Var.b, xy5Var.c);
+        }
+        Object[] array = collection.toArray();
+        int length = array.length;
+        int[] iArr = new int[length];
+        for (int i = 0; i < length; i++) {
+            Object obj = array[i];
+            obj.getClass();
+            iArr[i] = ((Number) obj).intValue();
+        }
+        return iArr;
+    }
+
+    public static Integer f(String str) {
+        Long l;
+        byte b;
+        byte b2;
+        str.getClass();
+        if (!str.isEmpty()) {
+            int i = str.charAt(0) == '-' ? 1 : 0;
+            if (i != str.length()) {
+                int i2 = i + 1;
+                char charAt = str.charAt(i);
+                if (charAt < 128) {
+                    b = mp6.a[charAt];
+                } else {
+                    byte[] bArr = mp6.a;
+                    b = -1;
+                }
+                if (b >= 0 && b < 10) {
+                    long j = -b;
+                    while (true) {
+                        if (i2 < str.length()) {
+                            int i3 = i2 + 1;
+                            char charAt2 = str.charAt(i2);
+                            if (charAt2 < 128) {
+                                b2 = mp6.a[charAt2];
+                            } else {
+                                byte[] bArr2 = mp6.a;
+                                b2 = -1;
+                            }
+                            if (b2 < 0 || b2 >= 10 || j < -922337203685477580L) {
+                                break;
+                            }
+                            long j2 = j * 10;
+                            long j3 = b2;
+                            if (j2 < Long.MIN_VALUE + j3) {
+                                break;
+                            }
+                            j = j2 - j3;
+                            i2 = i3;
+                        } else if (i != 0) {
+                            l = Long.valueOf(j);
+                        } else if (j != Long.MIN_VALUE) {
+                            l = Long.valueOf(-j);
+                        }
+                    }
+                }
+            }
+        }
+        l = null;
+        if (l == null || l.longValue() != l.intValue()) {
+            return null;
+        }
+        return Integer.valueOf(l.intValue());
     }
 }

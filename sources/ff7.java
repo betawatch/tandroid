@@ -1,13 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class ff7 {
-    public final sb7 a;
-    public final x57 b;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
 
-    public ff7(sb7 sb7Var, x57 x57Var) {
-        this.a = sb7Var;
-        this.b = x57Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ff7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pk7 b;
+    public final /* synthetic */ j74 c;
+    public final /* synthetic */ ConcurrentHashMap d;
+    public final /* synthetic */ ConcurrentHashMap e;
+
+    public /* synthetic */ ff7(pk7 pk7Var, j74 j74Var, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2, byte b) {
+        this.a = b;
+        this.b = pk7Var;
+        this.c = j74Var;
+        this.d = concurrentHashMap;
+        this.e = concurrentHashMap2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ConcurrentHashMap concurrentHashMap = this.e;
+        ConcurrentHashMap concurrentHashMap2 = this.d;
+        j74 j74Var = this.c;
+        pk7 pk7Var = this.b;
+        byte b2 = 0;
+        switch (b) {
+            case 0:
+                j74Var.b(pk7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                bm.g3(new hg7(pk7Var, j74Var, b2));
+                break;
+            case 1:
+                j74Var.b(pk7Var.currentAccount, concurrentHashMap2, concurrentHashMap, 0);
+                bm.g3(new hg7(pk7Var, j74Var, (byte) 2));
+                break;
+            default:
+                pk7 pk7Var2 = this.b;
+                en7 messagesStorage = pk7Var2.getMessagesStorage();
+                j74 j74Var2 = this.c;
+                ArrayList arrayList = j74Var2.a;
+                ff7 ff7Var = new ff7(pk7Var2, j74Var2, this.d, this.e, (byte) 1);
+                messagesStorage.getClass();
+                if (!arrayList.isEmpty()) {
+                    messagesStorage.J(new lz6(messagesStorage, arrayList, ff7Var, (byte) 3));
+                    break;
+                }
+                break;
+        }
     }
 }

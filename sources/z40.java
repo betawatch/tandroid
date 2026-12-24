@@ -1,19 +1,47 @@
 // default package
 
-import android.content.Context;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class z40 implements hy3 {
-    public int a;
+public final class z40 extends d4 {
+    public int f;
+    public byte h;
+    public long n;
 
-    @Override // hy3
-    public final int a(Context context, String str, boolean z) {
-        return 0;
+    @Override // b2, vz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(e());
+        ByteBuffer allocate = ByteBuffer.allocate(28);
+        allocate.position(6);
+        r4f.d(1, allocate);
+        r4f.d(0, allocate);
+        r4f.d(0, allocate);
+        allocate.putInt(0);
+        r4f.d(this.f, allocate);
+        r4f.d(this.h, allocate);
+        r4f.d(0, allocate);
+        r4f.d(0, allocate);
+        boolean equals = this.e.equals("mlpa");
+        long j = this.n;
+        if (equals) {
+            allocate.putInt((int) j);
+        } else {
+            allocate.putInt((int) (j << 16));
+        }
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        d(writableByteChannel);
     }
 
-    @Override // hy3
-    public final int b(Context context, String str) {
-        return this.a;
+    @Override // b2, vz0
+    public final long getSize() {
+        long b = b();
+        return 28 + b + (b + 36 >= 4294967296L ? 16 : 8);
+    }
+
+    @Override // ii0
+    public final String toString() {
+        return "AudioSampleEntry{bytesPerSample=0, bytesPerFrame=0, bytesPerPacket=0, samplesPerPacket=0, packetSize=0, compressionId=0, soundVersion=0, sampleRate=" + this.n + ", sampleSize=" + ((int) this.h) + ", channelCount=" + this.f + ", boxes=" + this.b + '}';
     }
 }

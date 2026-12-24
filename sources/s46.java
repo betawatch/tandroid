@@ -1,33 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s46 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n7 b;
+public final class s46 {
+    public static final s46 a;
+    public static final s46 b;
+    public static final s46 c;
+    public static final s46 d;
+    public static final /* synthetic */ s46[] e;
 
-    public /* synthetic */ s46(n7 n7Var, byte b) {
-        this.a = b;
-        this.b = n7Var;
+    static {
+        s46 s46Var = new s46("STATE_FULLY_HIDDEN", 0);
+        a = s46Var;
+        s46 s46Var2 = new s46("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
+        b = s46Var2;
+        s46 s46Var3 = new s46("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
+        c = s46Var3;
+        s46 s46Var4 = new s46("STATE_FULLY_VISIBLE", 3);
+        d = s46Var4;
+        e = new s46[]{s46Var, s46Var2, s46Var3, s46Var4};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        n7 n7Var = this.b;
-        switch (b) {
-            case 0:
-                cm.H3(n7Var);
-                break;
-            case 1:
-                cm.H3(n7Var);
-                break;
-            case 2:
-                cm.H3(n7Var);
-                break;
-            default:
-                cm.H3(n7Var);
-                break;
-        }
+    public static s46 valueOf(String str) {
+        return (s46) Enum.valueOf(s46.class, str);
+    }
+
+    public static s46[] values() {
+        return (s46[]) e.clone();
     }
 }

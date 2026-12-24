@@ -1,80 +1,36 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class vc2 extends an9 {
-    public final /* synthetic */ wc2 c;
+public final class vc2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ yd2 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ bd2 f;
 
-    public vc2(wc2 wc2Var) {
-        this.c = wc2Var;
+    public vc2(bd2 bd2Var, yd2 yd2Var, float f, float f2, float f3, float f4) {
+        this.f = bd2Var;
+        this.a = yd2Var;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
     }
 
-    @Override // an9
-    public final boolean D(co9 co9Var) {
-        return co9Var.f == 1;
-    }
-
-    @Override // gn9
-    public final int b() {
-        return this.c.m3.R.size() + 2;
-    }
-
-    @Override // gn9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        yd2 yd2Var = this.a;
+        yd2Var.getTransitionParams().e();
+        yd2Var.getPhotoImage().g0(this.b, this.c, this.d, this.e);
+        yb2 yb2Var = this.f.P;
+        if (yb2Var != null) {
+            yb2Var.h.setAlpha(1.0f);
         }
-        return i <= this.c.m3.R.size() ? 1 : 2;
-    }
-
-    @Override // gn9
-    public final void t(co9 co9Var, int i) {
-        wc2 wc2Var = this.c;
-        xc2 xc2Var = wc2Var.m3;
-        int i2 = co9Var.f;
-        View view = co9Var.a;
-        if (i2 == 0) {
-            qq5 qq5Var = (qq5) view;
-            m7c.h(j6c.X5, wc2Var.r2, qq5Var);
-            qq5Var.setText(on6.M0(2131743166, null));
-            return;
-        }
-        if (i2 != 1) {
-            if (i2 == 2) {
-                ((r3c) view).setText(on6.M0(2131743165, null));
-                return;
-            }
-            return;
-        }
-        TLRPC.TL_username tL_username = (TLRPC.TL_username) xc2Var.R.get(i - 1);
-        yg1 yg1Var = (yg1) view;
-        if (yg1Var.L) {
-            xc2Var.S = null;
-        }
-        yg1Var.a(tL_username, i < xc2Var.R.size(), false, 0L);
-        if (tL_username == null || !tL_username.editable) {
-            return;
-        }
-        xc2Var.S = yg1Var;
-    }
-
-    @Override // gn9
-    public final co9 x(ViewGroup viewGroup, int i) {
-        wc2 wc2Var = this.c;
-        f6c f6cVar = wc2Var.r2;
-        if (i == 0) {
-            return new lm9(new qq5(wc2Var.getContext(), f6cVar));
-        }
-        if (i == 1) {
-            return new lm9(new ug1(this, wc2Var.getContext(), f6cVar));
-        }
-        if (i != 2) {
-            return null;
-        }
-        return new lm9(new r3c(12, f6cVar, wc2Var.getContext()));
+        yd2Var.invalidate();
     }
 }

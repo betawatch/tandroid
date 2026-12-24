@@ -1,54 +1,52 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ya2 extends job {
-    public final /* synthetic */ byte S = 1;
-    public final /* synthetic */ View T;
+public final /* synthetic */ class ya2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ eb2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ya2(wtc wtcVar) {
-        super(null, false);
-        this.T = wtcVar;
+    public /* synthetic */ ya2(eb2 eb2Var, byte b) {
+        this.a = b;
+        this.b = eb2Var;
     }
 
-    @Override // job
-    public final void f(long j) {
-        byte b = this.S;
-        View view = this.T;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        eb2 eb2Var = this.b;
         switch (b) {
             case 0:
-                za2 za2Var = (za2) view;
-                za2Var.L.getOrCreateStoryViewer().H(za2Var.getContext(), j, new wf1(this, (byte) 20));
+                eb2Var.l0();
                 break;
             case 1:
-                ((ej9) view).b(j);
+                eb2Var.b.dismiss();
+                eb2Var.finishFragment();
+                break;
+            case 2:
+                eb2Var.k0();
+                break;
+            case 3:
+                eb2Var.e.setImageDrawable(eb2Var.r);
+                eb2Var.d0.o(R.drawable.msg_addphoto, wi6.M0(2131752168, "ChatSetPhotoOrVideo"), true);
+                TLRPC.User user = eb2Var.E0;
+                if (user != null) {
+                    user.photo = null;
+                    eb2Var.getMessagesController().l4(eb2Var.E0, true, false);
+                }
+                eb2Var.Q0 = true;
+                if (eb2Var.T0 == null) {
+                    eb2Var.T0 = new cd9(R.raw.camera_outline, bm.M(50.0f), bm.M(50.0f), false, null);
+                }
+                eb2Var.d0.e.setTranslationX(-bm.M(8.0f));
+                eb2Var.d0.e.setAnimation(eb2Var.T0);
                 break;
             default:
-                wtc wtcVar = (wtc) view;
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    Q.getOrCreateStoryViewer().getClass();
-                    Q.getOrCreateStoryViewer().H(wtcVar.getContext(), j, dob.a((bn9) wtcVar.getParent()));
-                    break;
-                }
+                eb2Var.O.setChecked(eb2Var.y0.autotranslation);
                 break;
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ya2(ej9 ej9Var, f6c f6cVar) {
-        super(f6cVar, false);
-        this.T = ej9Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ya2(za2 za2Var) {
-        super(null, true);
-        this.T = za2Var;
     }
 }

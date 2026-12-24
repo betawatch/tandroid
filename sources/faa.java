@@ -1,54 +1,34 @@
 // default package
 
-import android.os.Bundle;
-import java.util.Map;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class faa implements jaa {
-    public final pp a;
-    public boolean b;
-    public Bundle c;
-    public final bzb d;
+public final class faa extends eaa {
+    public final ArrayList j;
 
-    public faa(pp ppVar, n2d n2dVar) {
-        ppVar.getClass();
-        this.a = ppVar;
-        this.d = new bzb(new qk4(n2dVar, (byte) 3));
-    }
-
-    public final void a() {
-        if (this.b) {
-            return;
-        }
-        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        if (c != null) {
-            bundle.putAll(c);
-        }
-        this.c = bundle;
-        this.b = true;
+    public faa(od9 od9Var, long j, long j2, long j3, long j4, ArrayList arrayList, long j5, ArrayList arrayList2, long j6, long j7) {
+        super(od9Var, j, j2, j3, j4, arrayList, j5, j6, j7);
+        this.j = arrayList2;
     }
 
     @Override // jaa
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        for (Map.Entry entry : ((gaa) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((daa) entry.getValue()).e.c();
-            if (!j36.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
-            }
-        }
-        this.b = false;
-        return bundle;
+    public final jaa a() {
+        return new faa(this.a, this.b, 0L, this.d, this.e, this.f, this.i, this.j, this.g, this.h);
+    }
+
+    @Override // eaa
+    public final long e(long j) {
+        return this.j.size();
+    }
+
+    @Override // eaa
+    public final od9 i(rm9 rm9Var, long j) {
+        return (od9) this.j.get((int) (j - this.d));
+    }
+
+    @Override // eaa
+    public final boolean j() {
+        return true;
     }
 }

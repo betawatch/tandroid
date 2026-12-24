@@ -1,53 +1,42 @@
 // default package
 
-import java.util.Iterator;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pm1 implements upc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zv1 b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class pm1 implements Iterable {
-    public final char a;
-    public final char b;
-
-    static {
-        new pm1((char) 1, (char) 0);
+    public /* synthetic */ pm1(zv1 zv1Var, byte b) {
+        this.a = b;
+        this.b = zv1Var;
     }
 
-    public pm1(char c, char c2) {
-        this.a = c;
-        this.b = (char) xif.a(c, c2, 1);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof pm1)) {
-            return false;
+    @Override // upc
+    public final Object run() {
+        byte b = this.a;
+        zv1 zv1Var = this.b;
+        switch (b) {
+            case 0:
+                return zv1Var.getSimpleMenuOverlay();
+            default:
+                if (nf6.e(65536) && wzb.c()) {
+                    wzb wzbVar = zv1Var.z0;
+                    if (wzbVar == null || wzbVar.e) {
+                        if (zv1Var.getParentActivity() != null && wzb.c() && zv1Var.B0 != null && zv1Var.n1 != null) {
+                            wzb wzbVar2 = zv1Var.z0;
+                            if (wzbVar2 != null) {
+                                bm.F2(wzbVar2);
+                            }
+                            wzb wzbVar3 = new wzb(zv1Var.getParentActivity(), new ek1(zv1Var, r1, (byte) 3));
+                            zv1Var.z0 = wzbVar3;
+                            wzb[] wzbVarArr = {wzbVar3};
+                            nu1 nu1Var = zv1Var.n1;
+                            nu1Var.addView(wzbVar3, nu1Var.indexOfChild(zv1Var.B0) + 1, n6f.c(-1.0f, -1));
+                        }
+                    }
+                    return zv1Var.z0;
+                }
+                return null;
         }
-        char c = this.a;
-        char c2 = this.b;
-        if (j36.b(c, c2) > 0) {
-            pm1 pm1Var = (pm1) obj;
-            if (j36.b(pm1Var.a, pm1Var.b) > 0) {
-                return true;
-            }
-        }
-        pm1 pm1Var2 = (pm1) obj;
-        return c == pm1Var2.a && c2 == pm1Var2.b;
-    }
-
-    public final int hashCode() {
-        char c = this.a;
-        char c2 = this.b;
-        if (j36.b(c, c2) > 0) {
-            return -1;
-        }
-        return (c * 31) + c2;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new om1(this.a, this.b);
-    }
-
-    public final String toString() {
-        return this.a + ".." + this.b;
     }
 }

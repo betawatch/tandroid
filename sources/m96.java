@@ -1,16 +1,32 @@
 // default package
 
-import android.app.KeyguardManager;
-import android.content.Context;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class m96 {
-    public static KeyguardManager a(Context context) {
-        return (KeyguardManager) context.getSystemService(KeyguardManager.class);
+public final class m96 implements x79 {
+    public static final Object c = new Object();
+    public volatile Object a = c;
+    public volatile x79 b;
+
+    public m96(x79 x79Var) {
+        this.b = x79Var;
     }
 
-    public static boolean b(KeyguardManager keyguardManager) {
-        return keyguardManager.isDeviceSecure();
+    @Override // x79
+    public final Object get() {
+        Object obj;
+        Object obj2 = this.a;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
+        }
+        synchronized (this) {
+            obj = this.a;
+            if (obj == obj3) {
+                obj = this.b.get();
+                this.a = obj;
+                this.b = null;
+            }
+        }
+        return obj;
     }
 }

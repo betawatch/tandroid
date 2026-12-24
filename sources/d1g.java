@@ -1,26 +1,47 @@
 // default package
 
-import android.util.LruCache;
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class d1g extends LruCache {
-    public final /* synthetic */ t47 a;
+public final class d1g extends c4 {
+    public static final Parcelable.Creator<d1g> CREATOR = new ynd((byte) 6);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d1g(t47 t47Var) {
-        super(20);
-        this.a = t47Var;
+    public d1g(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // android.util.LruCache
-    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = (ArrayList) this.a.g;
-        Integer num = (Integer) obj;
-        if (z) {
-            mif.h(arrayList);
-            arrayList.add(num);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof d1g)) {
+            return false;
+        }
+        d1g d1gVar = (d1g) obj;
+        return this.a == d1gVar.a && this.b == d1gVar.b && this.c == d1gVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        ucf.s(parcel, r);
     }
 }

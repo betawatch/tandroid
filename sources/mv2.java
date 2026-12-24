@@ -1,32 +1,40 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class mv2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
+public final class mv2 extends c4 {
+    public static final Parcelable.Creator<mv2> CREATOR = new t0f((byte) 24);
+    public final wx9 a;
+    public final boolean b;
+    public final boolean c;
+    public final int[] d;
+    public final int e;
+    public final int[] f;
 
-    public /* synthetic */ mv2(ConferenceCall conferenceCall, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
+    public mv2(wx9 wx9Var, boolean z, boolean z2, int[] iArr, int i, int[] iArr2) {
+        this.a = wx9Var;
+        this.b = z;
+        this.c = z2;
+        this.d = iArr;
+        this.e = i;
+        this.f = iArr2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$checkParticipants$1();
-                break;
-            case 1:
-                conferenceCall.lambda$checkEmojiHash$0();
-                break;
-            default:
-                conferenceCall.poll();
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.k(parcel, 1, this.a, i);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        ucf.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        ucf.g(parcel, 4, this.d);
+        ucf.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        ucf.g(parcel, 6, this.f);
+        ucf.s(parcel, r);
     }
 }

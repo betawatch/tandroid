@@ -1,49 +1,24 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpReceiver;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class m2a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n2a b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class m2a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeDisposer {
+    public final /* synthetic */ RtpReceiver a;
 
-    public /* synthetic */ m2a(n2a n2aVar, byte b) {
-        this.a = b;
-        this.b = n2aVar;
+    public /* synthetic */ m2a(RtpReceiver rtpReceiver) {
+        this.a = rtpReceiver;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        n2a n2aVar = this.b;
-        switch (b) {
-            case 0:
-                if (n2aVar.h != null) {
-                    n2aVar.h = null;
-                    n2aVar.e = 0.0f;
-                    n2aVar.g();
-                    n2aVar.n.e();
-                    ao3 ao3Var = n2aVar.a;
-                    if (ao3Var != null) {
-                        ao3Var.onPause();
-                        n2aVar.a.onFragmentDestroy();
-                        n2aVar.removeAllViews();
-                        n2aVar.a = null;
-                        v18.e().k(v18.w4, new Object[0]);
-                    }
-                    n2aVar.d(false);
-                    break;
-                }
-                break;
-            default:
-                if (n2aVar.h != null) {
-                    n2aVar.h = null;
-                    n2aVar.d(true);
-                    break;
-                }
-                break;
-        }
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        this.a.lambda$dispose$2(j);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        this.a.lambda$SetObserver$3(j);
     }
 }

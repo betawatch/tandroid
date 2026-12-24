@@ -1,48 +1,45 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qs2 implements mr7, jr7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ r18 d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class qs2 implements o4a {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ qs2(ee eeVar, e eVar, int i, long j, boolean z) {
-        this.d = eeVar;
-        this.e = eVar;
-        this.a = i;
-        this.b = j;
-        this.c = z;
+    public /* synthetic */ qs2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // jr7
-    public final void m(boolean z) {
-        bp3 bp3Var = (bp3) this.d;
-        TLRPC.Chat chat = (TLRPC.Chat) this.e;
-        bp3Var.h4(this.a, this.b, chat, this.c, z);
-    }
-
-    @Override // mr7
-    public final void run(long j) {
-        ee eeVar = (ee) this.d;
-        e eVar = (e) this.e;
-        eeVar.dismiss();
-        if (j == 0) {
-            return;
+    @Override // o4a
+    public final Bundle c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bundle bundle = new Bundle();
+                ss2 ss2Var = ((ys2) obj).x;
+                ss2Var.getClass();
+                HashMap hashMap = ss2Var.b;
+                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(ss2Var.d));
+                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) ss2Var.g.clone());
+                return bundle;
+            case 1:
+                ht4 ht4Var = (ht4) obj;
+                while (ht4.v(ht4Var.u())) {
+                }
+                ht4Var.L.e(ca6.ON_STOP);
+                return new Bundle();
+            case 2:
+                return ((hu4) obj).Y();
+            default:
+                return i4a.a((i4a) obj);
         }
-        ep7.s1(this.a).Z2(-j, this.b, false, this.c, new zz((Object) eVar, j, (byte) 1));
-    }
-
-    public /* synthetic */ qs2(bp3 bp3Var, int i, TLRPC.Chat chat, long j, boolean z) {
-        this.d = bp3Var;
-        this.a = i;
-        this.e = chat;
-        this.b = j;
-        this.c = z;
     }
 }

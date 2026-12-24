@@ -1,77 +1,213 @@
 // default package
 
+import android.os.Build;
+import android.util.Log;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
+import java.util.Collections;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class t18 extends ArrayList {
-    public HashSet a;
+public final class t18 {
+    public final Runnable a;
+    public final kt b = new kt();
+    public zt4 c;
+    public final OnBackInvokedCallback d;
+    public OnBackInvokedDispatcher e;
+    public boolean f;
+    public boolean g;
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        if (this.a.add(obj)) {
-            return super.add(obj);
+    public t18(Runnable runnable) {
+        OnBackInvokedCallback a;
+        this.a = runnable;
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 33) {
+            if (i >= 34) {
+                a = q18.a.a(new m18(this, (byte) 0), new m18(this, (byte) 1), new n18(this, (byte) 0), new n18(this, (byte) 1));
+            } else {
+                a = o18.a.a(new n18(this, (byte) 2));
+            }
+            this.d = a;
         }
-        return false;
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        Iterator it = collection.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            if (add(it.next())) {
-                z = true;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v6 */
+    /* JADX WARN: Type inference failed for: r2v7 */
+    /* JADX WARN: Type inference failed for: r2v8, types: [java.lang.Object] */
+    public final void a() {
+        zt4 zt4Var;
+        zt4 zt4Var2 = this.c;
+        if (zt4Var2 == null) {
+            kt ktVar = this.b;
+            ListIterator listIterator = ktVar.listIterator(ktVar.c);
+            while (true) {
+                if (listIterator.hasPrevious()) {
+                    zt4Var = listIterator.previous();
+                    if (((zt4) zt4Var).a) {
+                        break;
+                    }
+                } else {
+                    zt4Var = 0;
+                    break;
+                }
+            }
+            zt4Var2 = zt4Var;
+        }
+        this.c = null;
+        if (zt4Var2 == null) {
+            this.a.run();
+            return;
+        }
+        hu4 hu4Var = zt4Var2.d;
+        if (hu4.K(3)) {
+            Log.d("FragmentManager", "handleOnBackPressed. PREDICTIVE_BACK = true fragment manager " + hu4Var);
+        }
+        zt4 zt4Var3 = hu4Var.j;
+        ArrayList arrayList = hu4Var.n;
+        hu4Var.i = true;
+        hu4Var.A(true);
+        int i = 0;
+        hu4Var.i = false;
+        if (hu4Var.h == null) {
+            if (zt4Var3.a) {
+                if (hu4.K(3)) {
+                    Log.d("FragmentManager", "Calling popBackStackImmediate via onBackPressed callback");
+                }
+                hu4Var.S();
+                return;
+            } else {
+                if (hu4.K(3)) {
+                    Log.d("FragmentManager", "Calling onBackPressed via onBackPressed callback");
+                }
+                hu4Var.g.a();
+                return;
             }
         }
-        return z;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final void clear() {
-        this.a.clear();
-        super.clear();
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.a.contains(obj);
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        if (this.a.remove(obj)) {
-            return super.remove(obj);
+        if (!arrayList.isEmpty()) {
+            LinkedHashSet linkedHashSet = new LinkedHashSet(hu4.F(hu4Var.h));
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                if (obj != null) {
+                    gic.e();
+                    return;
+                }
+                Iterator it = linkedHashSet.iterator();
+                if (it.hasNext()) {
+                    throw null;
+                }
+            }
         }
-        return false;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        if (this.a.add(obj)) {
-            super.add(i, obj);
+        ArrayList arrayList2 = hu4Var.h.a;
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            Object obj2 = arrayList2.get(i3);
+            i3++;
+            et4 et4Var = ((xu4) obj2).b;
+            if (et4Var != null) {
+                et4Var.y = false;
+            }
+        }
+        Iterator it2 = hu4Var.f(0, 1, new ArrayList(Collections.singletonList(hu4Var.h))).iterator();
+        while (it2.hasNext()) {
+            lf3 lf3Var = (lf3) it2.next();
+            ArrayList arrayList3 = lf3Var.c;
+            if (hu4.K(3)) {
+                Log.d("FragmentManager", "SpecialEffectsController: Completing Back ");
+            }
+            lf3Var.d(arrayList3);
+            ArrayList arrayList4 = new ArrayList();
+            int size3 = arrayList3.size();
+            int i4 = 0;
+            while (i4 < size3) {
+                Object obj3 = arrayList3.get(i4);
+                i4++;
+                ((g0b) obj3).getClass();
+                io2.d(null, arrayList4);
+            }
+            List k = co2.k(co2.m(arrayList4));
+            int size4 = k.size();
+            for (int i5 = 0; i5 < size4; i5++) {
+                ((f0b) k.get(i5)).a(lf3Var.a);
+            }
+            int size5 = arrayList3.size();
+            for (int i6 = 0; i6 < size5; i6++) {
+                ((g0b) arrayList3.get(i6)).getClass();
+            }
+            List k2 = co2.k(arrayList3);
+            if (k2.size() > 0) {
+                ((g0b) k2.get(0)).getClass();
+                throw null;
+            }
+        }
+        ArrayList arrayList5 = hu4Var.h.a;
+        int size6 = arrayList5.size();
+        while (i < size6) {
+            Object obj4 = arrayList5.get(i);
+            i++;
+            et4 et4Var2 = ((xu4) obj4).b;
+            if (et4Var2 != null && et4Var2.W == null) {
+                hu4Var.g(et4Var2).j();
+            }
+        }
+        hu4Var.h = null;
+        hu4Var.h0();
+        if (hu4.K(3)) {
+            Log.d("FragmentManager", "Op is being set to null");
+            Log.d("FragmentManager", "OnBackPressedCallback enabled=" + zt4Var3.a + " for  FragmentManager " + hu4Var);
         }
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        Object remove = super.remove(i);
-        if (remove != null) {
-            this.a.remove(remove);
+    public final void b(boolean z) {
+        OnBackInvokedCallback onBackInvokedCallback;
+        OnBackInvokedDispatcher onBackInvokedDispatcher = this.e;
+        if (onBackInvokedDispatcher == null || (onBackInvokedCallback = this.d) == null) {
+            return;
         }
-        return remove;
+        boolean z2 = this.f;
+        o18 o18Var = o18.a;
+        if (z) {
+            if (z2) {
+                return;
+            }
+            o18Var.b(onBackInvokedDispatcher, 0, onBackInvokedCallback);
+            this.f = true;
+            return;
+        }
+        if (z2) {
+            o18Var.c(onBackInvokedDispatcher, onBackInvokedCallback);
+            this.f = false;
+        }
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public final void c() {
+        boolean z = this.g;
+        boolean z2 = false;
+        kt ktVar = this.b;
+        if (ktVar == null || !ktVar.isEmpty()) {
+            Iterator it = ktVar.iterator();
+            while (true) {
+                if (!it.hasNext()) {
+                    break;
+                } else if (((zt4) it.next()).a) {
+                    z2 = true;
+                    break;
+                }
+            }
+        }
+        this.g = z2;
+        if (z2 == z || Build.VERSION.SDK_INT < 33) {
+            return;
+        }
+        b(z2);
     }
 }

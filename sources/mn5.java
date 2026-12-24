@@ -1,37 +1,42 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mn5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xn5 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class mn5 extends bk2 {
+    public byte[] s;
+    public volatile boolean w;
+    public byte[] x;
 
-    public /* synthetic */ mn5(xn5 xn5Var, byte b) {
-        this.a = b;
-        this.b = xn5Var;
+    @Override // vh6
+    public final void a() {
+        try {
+            this.r.open(this.b);
+            int i = 0;
+            int i2 = 0;
+            while (i != -1 && !this.w) {
+                byte[] bArr = this.s;
+                if (bArr.length < i2 + TLObject.FLAG_14) {
+                    bArr = Arrays.copyOf(bArr, bArr.length + TLObject.FLAG_14);
+                    this.s = bArr;
+                }
+                i = this.r.read(bArr, i2, TLObject.FLAG_14);
+                if (i != -1) {
+                    i2 += i;
+                }
+            }
+            if (!this.w) {
+                this.x = Arrays.copyOf(this.s, i2);
+            }
+        } finally {
+            pve.a(this.r);
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xn5 xn5Var = this.b;
-        switch (b) {
-            case 0:
-                xn5Var.finishFragment();
-                break;
-            case 1:
-                xn5Var.r0();
-                xn5Var.n0();
-                break;
-            case 2:
-                xn5Var.getClass();
-                xn5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
-            default:
-                xn5Var.n.postOnAnimation(new mn5(xn5Var, (byte) 1));
-                break;
-        }
+    @Override // vh6
+    public final void c() {
+        this.w = true;
     }
 }

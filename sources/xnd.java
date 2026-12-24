@@ -1,39 +1,22 @@
 // default package
 
-import android.view.View;
-import android.view.WindowInsets;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public class xnd extends wnd {
-    public static final cod r;
+public final class xnd extends c4 {
+    public static final Parcelable.Creator<xnd> CREATOR = new psd(13);
+    public final String a;
 
-    static {
-        WindowInsets windowInsets;
-        windowInsets = WindowInsets.CONSUMED;
-        r = cod.h(null, windowInsets);
+    public xnd(String str) {
+        this.a = str;
     }
 
-    public xnd(cod codVar, WindowInsets windowInsets) {
-        super(codVar, windowInsets);
-    }
-
-    @Override // tnd, znd
-    public u16 f(int i) {
-        return u16.c(this.c.getInsets(aod.a(i)));
-    }
-
-    @Override // tnd, znd
-    public u16 g(int i) {
-        return u16.c(this.c.getInsetsIgnoringVisibility(aod.a(i)));
-    }
-
-    @Override // tnd, znd
-    public boolean p(int i) {
-        return this.c.isVisible(aod.a(i));
-    }
-
-    @Override // tnd, znd
-    public final void d(View view) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.l(parcel, 2, this.a);
+        ucf.s(parcel, r);
     }
 }

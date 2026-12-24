@@ -1,43 +1,36 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.PasscodeActivity;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class dr6 extends on2 {
-    public final /* synthetic */ byte h;
-    public final /* synthetic */ Object n;
+public final /* synthetic */ class dr6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ or6 b;
+    public final /* synthetic */ TLRPC.TL_chatInviteExported c;
+    public final /* synthetic */ TLRPC.TL_error d;
+    public final /* synthetic */ TLObject e;
+    public final /* synthetic */ boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ dr6(byte b, Context context, Object obj) {
-        super(context);
-        this.h = b;
-        this.n = obj;
+    public /* synthetic */ dr6(or6 or6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject, boolean z, byte b) {
+        this.a = b;
+        this.b = or6Var;
+        this.c = tL_chatInviteExported;
+        this.d = tL_error;
+        this.e = tLObject;
+        this.f = z;
     }
 
-    @Override // on2
-    public final void a() {
-        byte b = this.h;
-        Object obj = this.n;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                ((fr6) obj).h(null);
+                or6 or6Var = this.b;
+                or6Var.getNotificationCenter().d(new dr6(or6Var, this.c, this.d, this.e, this.f, (byte) 1));
                 break;
-            case 1:
-                ((yr6) obj).h(null);
-                break;
-            case 2:
-                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (!passcodeActivity.I) {
-                    postDelayed(new p88(this, (byte) 5), 260L);
-                    break;
-                } else {
-                    passcodeActivity.C0();
-                    break;
-                }
             default:
-                ((mqc) obj).K0();
+                this.b.h0(this.c, this.d, this.e, this.f);
                 break;
         }
     }

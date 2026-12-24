@@ -4,15 +4,15 @@ import android.content.Context;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class bc extends yqc {
+public final class bc extends xkc {
     static {
-        yqc.h(new bc());
+        xkc.h(new bc());
     }
 
-    public static zqc i(int i, int i2, CharSequence charSequence, String str) {
-        zqc M = zqc.M(bc.class);
+    public static ykc i(int i, int i2, CharSequence charSequence, String str) {
+        ykc M = ykc.M(bc.class);
         M.d = i;
         M.A = i2;
         M.k = R.drawable.filled_earn_stars;
@@ -21,13 +21,13 @@ public final class bc extends yqc {
         return M;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        ((cc) view).a(zqcVar.A, zqcVar.k, zqcVar.m, zqcVar.n);
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        ((cc) view).a(ykcVar.A, ykcVar.k, ykcVar.m, ykcVar.n);
     }
 
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new cc(context, f6cVar);
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        return new cc(context, k0cVar);
     }
 }

@@ -1,37 +1,71 @@
 // default package
 
-import android.content.DialogInterface;
-import java.lang.ref.WeakReference;
+import android.content.Context;
+import android.graphics.Point;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gl0 implements DialogInterface.OnClickListener {
-    public final /* synthetic */ byte a = 0;
-    public final Object b;
+public final class gl0 extends rxa {
+    public final Context r;
+    public final int s;
 
-    public gl0(hl0 hl0Var) {
-        this.b = new WeakReference(hl0Var);
+    public gl0(Context context) {
+        super(new ic3[1], new el0[1]);
+        this.r = context;
+        this.s = -1;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                WeakReference weakReference = (WeakReference) obj;
-                if (weakReference.get() != null) {
-                    ((hl0) weakReference.get()).e(true);
-                    break;
+    @Override // rxa
+    public final kc3 g() {
+        return new el0(this);
+    }
+
+    @Override // dc3
+    public final String getName() {
+        return "BitmapFactoryImageDecoder";
+    }
+
+    @Override // rxa
+    public final gc3 i(ic3 ic3Var, kc3 kc3Var, boolean z) {
+        el0 el0Var = (el0) kc3Var;
+        ByteBuffer byteBuffer = ic3Var.c;
+        byteBuffer.getClass();
+        uaf.p(byteBuffer.hasArray());
+        uaf.f(byteBuffer.arrayOffset() == 0);
+        try {
+            int i = this.s;
+            if (i == -1) {
+                Context context = this.r;
+                if (context != null) {
+                    Point y = spc.y(context);
+                    int i2 = y.x;
+                    int i3 = y.y;
+                    is4 is4Var = ic3Var.a;
+                    if (is4Var != null) {
+                        int i4 = is4Var.V;
+                        if (i4 != -1) {
+                            i2 *= i4;
+                        }
+                        int i5 = is4Var.W;
+                        if (i5 != -1) {
+                            i3 *= i5;
+                        }
+                    }
+                    i = (Math.max(i2, i3) << 1) - 1;
+                } else {
+                    i = TLObject.FLAG_12;
                 }
-                break;
-            default:
-                ((sp4) obj).G0.e(true);
-                break;
+            }
+            el0Var.a = fz.h(byteBuffer.remaining(), i, byteBuffer.array());
+            el0Var.timeUs = ic3Var.e;
+            return null;
+        } catch (p88 e) {
+            return new ct5("Could not decode image data with BitmapFactory.", e);
+        } catch (IOException e2) {
+            return new ct5(e2);
         }
-    }
-
-    public gl0(sp4 sp4Var) {
-        this.b = sp4Var;
     }
 }

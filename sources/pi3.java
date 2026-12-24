@@ -1,214 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import android.view.Choreographer;
-import android.widget.ImageView;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
-import org.webrtc.EglBase;
-import org.webrtc.EglBase10Impl;
-import org.webrtc.EglBase14Impl;
-import org.webrtc.EglRenderer;
+import android.text.SpannableStringBuilder;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pi3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class pi3 {
+    public static final SparseArray a = new SparseArray(6);
 
-    public /* synthetic */ pi3(wi3 wi3Var, vi3 vi3Var) {
-        this.a = (byte) 0;
-        this.b = wi3Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        int i;
-        byte b = this.a;
-        byte b2 = 0;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((wi3) obj).h.Z();
-                break;
-            case 1:
-                ((syc) obj).g0();
-                break;
-            case 2:
-                ((zi3) obj).i.l0();
-                break;
-            case 3:
-                jz0[] jz0VarArr = (jz0[]) obj;
-                jz0 jz0Var = jz0VarArr[0];
-                if (jz0Var != null) {
-                    jz0Var.dismiss();
-                    jz0VarArr[0] = null;
-                    break;
-                }
-                break;
-            case 4:
-                bw3 q = bw3.q(((k5) obj).a);
-                q.getMessagesStorage().a.b(new xv3(q, b2));
-                break;
-            case 5:
-                ((aq3) obj).updateColors();
-                break;
-            case 6:
-                ((vrc) obj).updateColors();
-                break;
-            case 7:
-                ((o9) obj).updateColors();
-                break;
-            case 8:
-                ((bp3) ((xj2) obj).b).j0.setAlpha(1.0f);
-                break;
-            case 9:
-                Bundle bundle = new Bundle();
-                bp3 bp3Var = ((mo3) obj).a;
-                i = ((e) bp3Var).currentAccount;
-                bundle.putLong("user_id", ztc.h(i).e());
-                bundle.putBoolean("my_profile", true);
-                bp3Var.presentFragment(new ProfileActivity(bundle, null));
-                break;
-            case 10:
-                bp3 bp3Var2 = ((po3) obj).L0;
-                bp3Var2.showDialog(new m09((e) bp3Var2, 9, true));
-                bp3Var2.D0.setIsEditing(false);
-                bp3Var2.l5(false);
-                break;
-            case 11:
-                bp3 bp3Var3 = ((so3) obj).b;
-                bp3Var3.D0.setIsEditing(true);
-                bp3Var3.l5(true);
-                break;
-            case 12:
-                cp3 cp3Var = (cp3) obj;
-                cp3Var.a.a(!r0.f, true);
-                cm.g3(cp3Var.f, 3000L);
-                break;
-            case 13:
-                ((yda) obj).W(false);
-                break;
-            case 14:
-                gr3 gr3Var = ((er3) obj).d;
-                gr3Var.s = false;
-                gr3Var.w = null;
-                Choreographer.getInstance().removeFrameCallback(gr3Var);
-                gr3Var.J = 0L;
-                zcd zcdVar = (zcd) gr3Var;
-                add addVar = zcdVar.P;
-                if (addVar.d == zcdVar) {
-                    addVar.h();
-                    break;
-                }
-                break;
-            case 15:
-                ((ir3) obj).d(null, null);
-                break;
-            case 16:
-                cm.H3((yz1) obj);
-                break;
-            case 17:
-                ((lw3) obj).a(false);
-                break;
-            case 18:
-                ((vy3) obj).a();
-                break;
-            case 19:
-                cm.w1(((rla) obj).b.getEditText());
-                break;
-            case 20:
-                ((yz3) obj).e();
-                break;
-            case 21:
-                ((h04) obj).removeSelfFromStack();
-                break;
-            case 22:
-                ((EglBase10Impl.EglConnection) obj).lambda$new$0();
-                break;
-            case 23:
-                ((EglBase14Impl.EglConnection) obj).lambda$new$0();
-                break;
-            case 24:
-                ((EglRenderer) obj).renderFrameOnRenderThread();
-                break;
-            case 25:
-                ((EglBase.EglConnection) obj).release();
-                break;
-            case 26:
-                l21.u(((f14) ((rv) obj).b).getContext(), "https://play.google.com/store/apps/details?id=com.google.android.webview");
-                break;
-            case 27:
-                f14 f14Var = ((e14) obj).a;
-                f14Var.q1.setVisibility(4);
-                f14Var.p1.setVisibility(4);
-                ImageView imageView = f14Var.v1;
-                imageView.setEnabled(true);
-                imageView.setAlpha(1.0f);
-                break;
-            case 28:
-                q14 q14Var = (q14) obj;
-                ArrayList arrayList = q14Var.y;
-                ArrayList arrayList2 = q14Var.x;
-                if (q14Var.r != 0) {
-                    TLRPC.TL_sendMessageEmojiInteraction tL_sendMessageEmojiInteraction = new TLRPC.TL_sendMessageEmojiInteraction();
-                    tL_sendMessageEmojiInteraction.msg_id = q14Var.r;
-                    tL_sendMessageEmojiInteraction.emoticon = q14Var.w;
-                    tL_sendMessageEmojiInteraction.interaction = new TLRPC.TL_dataJSON();
-                    JSONObject jSONObject = new JSONObject();
-                    try {
-                        jSONObject.put("v", 1);
-                        JSONArray jSONArray = new JSONArray();
-                        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                            JSONObject jSONObject2 = new JSONObject();
-                            jSONObject2.put("i", ((Integer) arrayList.get(i2)).intValue() + 1);
-                            jSONObject2.put("t", ((Long) arrayList2.get(i2)).longValue() / 1000.0f);
-                            jSONArray.put(i2, jSONObject2);
-                        }
-                        jSONObject.put("a", jSONArray);
-                        tL_sendMessageEmojiInteraction.interaction.data = jSONObject.toString();
-                        TLRPC.TL_messages_setTyping tL_messages_setTyping = new TLRPC.TL_messages_setTyping();
-                        long j = q14Var.N;
-                        if (j != 0) {
-                            tL_messages_setTyping.top_msg_id = (int) j;
-                            tL_messages_setTyping.flags |= 1;
-                        }
-                        tL_messages_setTyping.action = tL_sendMessageEmojiInteraction;
-                        tL_messages_setTyping.peer = ep7.s1(q14Var.b).j1(q14Var.M);
-                        ConnectionsManager.getInstance(q14Var.b).sendRequest(tL_messages_setTyping, null);
-                        q14Var.r = 0;
-                        q14Var.w = null;
-                        q14Var.s = 0L;
-                        arrayList2.clear();
-                        arrayList.clear();
-                    } catch (JSONException e) {
-                        q14Var.r = 0;
-                        q14Var.w = null;
-                        q14Var.s = 0L;
-                        arrayList2.clear();
-                        arrayList.clear();
-                        pj4.g(e, true);
-                    }
-                }
-                q14Var.H = null;
-                break;
-            default:
-                w41.e();
-                m09 m09Var = new m09((e) new nw0((xb8) obj), 14, false);
-                m09Var.setOnDismissListener(new h5((byte) 6));
-                m09Var.show();
-                break;
+    public static SpannableStringBuilder a(int i, CharSequence charSequence, boolean z) {
+        SpannableStringBuilder spannableStringBuilder = charSequence instanceof SpannableStringBuilder ? (SpannableStringBuilder) charSequence : new SpannableStringBuilder(charSequence);
+        if (z) {
+            spannableStringBuilder.insert(0, (CharSequence) "* \u2068");
+        } else {
+            spannableStringBuilder.insert(0, (CharSequence) "* ");
         }
-    }
-
-    public /* synthetic */ pi3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+        SparseArray sparseArray = a;
+        gp2 gp2Var = (gp2) sparseArray.get(i);
+        if (gp2Var == null) {
+            gp2Var = new gp2(i, 0);
+            gp2Var.a(p0c.Rl);
+            sparseArray.put(i, gp2Var);
+        }
+        spannableStringBuilder.setSpan(gp2Var, 0, 1, 33);
+        if (z) {
+            spannableStringBuilder.append((char) 8297);
+        }
+        return spannableStringBuilder;
     }
 }

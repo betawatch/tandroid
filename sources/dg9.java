@@ -1,21 +1,75 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.os.CountDownTimer;
+import android.view.View;
+import java.util.ArrayList;
+import java.util.Date;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class dg9 {
-    public final long[] a = new long[TLObject.FLAG_12];
-    public final boolean[] b = new boolean[TLObject.FLAG_12];
-    public final float[] c = new float[TLObject.FLAG_12];
-    public final float[] d = new float[TLObject.FLAG_12];
-    public final float[] e = new float[TLObject.FLAG_12];
-    public final float[] f = new float[TLObject.FLAG_12];
-    public final float[] g = new float[TLObject.FLAG_12];
-    public final float[] h = new float[TLObject.FLAG_12];
-    public final float[] i = new float[TLObject.FLAG_12];
-    public final float[] j = new float[TLObject.FLAG_12];
-    public final int[] k = new int[TLObject.FLAG_12];
-    public final int[] l = new int[TLObject.FLAG_12];
-    public int m;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class dg9 extends CountDownTimer {
+    public final /* synthetic */ ig9 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dg9(ig9 ig9Var) {
+        super(Long.MAX_VALUE, 1000L);
+        this.a = ig9Var;
+    }
+
+    @Override // android.os.CountDownTimer
+    public final void onTick(long j) {
+        ig9 ig9Var = this.a;
+        bi9 bi9Var = ig9Var.j1;
+        ArrayList arrayList = ig9Var.P1;
+        ArrayList arrayList2 = new ArrayList(arrayList.size());
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_stories.TL_myBoost tL_myBoost = (TL_stories.TL_myBoost) obj;
+            if (tL_myBoost.cooldown_until_date > 0) {
+                arrayList2.add(tL_myBoost);
+            }
+            if (tL_myBoost.cooldown_until_date * 1000 < System.currentTimeMillis()) {
+                tL_myBoost.cooldown_until_date = 0;
+            }
+        }
+        if (arrayList2.isEmpty()) {
+            return;
+        }
+        for (int i2 = 0; i2 < bi9Var.getChildCount(); i2++) {
+            View childAt = bi9Var.getChildAt(i2);
+            if (childAt instanceof aea) {
+                aea aeaVar = (aea) childAt;
+                if (arrayList2.contains(aeaVar.getBoost())) {
+                    xxa xxaVar = aeaVar.e;
+                    og0 og0Var = aeaVar.d;
+                    int i3 = aeaVar.K.cooldown_until_date;
+                    if (i3 > 0) {
+                        aeaVar.setSubtitle(wi6.a0(null, null, 2131753581, aea.f((i3 * 1000) - System.currentTimeMillis())));
+                        og0Var.setAlpha(0.65f);
+                        xxaVar.setAlpha(0.65f);
+                        aeaVar.i(false, 0.3f);
+                    } else {
+                        aeaVar.setSubtitle(wi6.a0(null, null, 2131753648, wi6.D0().n0().format(new Date(aeaVar.K.expires * 1000))));
+                        if (og0Var.getAlpha() < 1.0f) {
+                            og0Var.animate().alpha(1.0f).start();
+                            xxaVar.animate().alpha(1.0f).start();
+                            aeaVar.i(true, 1.0f);
+                        } else {
+                            og0Var.setAlpha(1.0f);
+                            xxaVar.setAlpha(1.0f);
+                            aeaVar.i(false, 1.0f);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // android.os.CountDownTimer
+    public final void onFinish() {
+    }
 }

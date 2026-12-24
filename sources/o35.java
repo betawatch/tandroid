@@ -1,34 +1,44 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class o35 implements eib {
-    public final cwc a;
-    public final TaskCompletionSource b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class o35 extends o6b {
+    public final /* synthetic */ byte C3 = 0;
+    public final /* synthetic */ sz0 D3;
 
-    public o35(cwc cwcVar, TaskCompletionSource taskCompletionSource) {
-        this.a = cwcVar;
-        this.b = taskCompletionSource;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o35(a45 a45Var, Context context, int i, long j, k0c k0cVar) {
+        super(context, i, j, k0cVar, null);
+        this.D3 = a45Var;
     }
 
-    @Override // eib
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override // eib
-    public final boolean b(cc0 cc0Var) {
-        if (cc0Var.b == 4 && !this.a.a(cc0Var)) {
-            String str = cc0Var.c;
-            if (str != null) {
-                this.b.setResult(new tb0(cc0Var.e, cc0Var.f, str));
-                return true;
-            }
-            ild.c("Null token");
+    @Override // ry0
+    public final int J() {
+        switch (this.C3) {
+            case 1:
+                return ((o6b) this.D3).J();
+            default:
+                return super.J();
         }
-        return false;
+    }
+
+    @Override // o6b, ry0, jh0
+    public final j41 j() {
+        switch (this.C3) {
+            case 0:
+                a45 a45Var = (a45) this.D3;
+                return new j41(a45Var.c, a45Var.H0);
+            default:
+                return super.j();
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o35(o6b o6bVar, Context context, int i, long j, k0c k0cVar, View view) {
+        super(context, i, j, k0cVar, view);
+        this.D3 = o6bVar;
     }
 }

@@ -1,31 +1,32 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
+import android.content.Context;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vhd implements OnFailureListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f71 b;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class vhd {
+    public static final vhd b;
+    public fl0 a;
 
-    public /* synthetic */ vhd(f71 f71Var, byte b) {
-        this.a = b;
-        this.b = f71Var;
+    static {
+        vhd vhdVar = new vhd();
+        vhdVar.a = null;
+        b = vhdVar;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        byte b = this.a;
-        f71 f71Var = this.b;
-        switch (b) {
-            case 0:
-                pj4.d("wear-auth: /answer send failed: " + exc.getMessage());
-                f71Var.setLoading(false);
-                break;
-            default:
-                pj4.d("wear-auth: /token send failed: " + exc.getMessage());
-                f71Var.setLoading(false);
-                break;
+    public static fl0 a(Context context) {
+        fl0 fl0Var;
+        vhd vhdVar = b;
+        synchronized (vhdVar) {
+            fl0Var = vhdVar.a;
+            if (fl0Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                fl0Var = new fl0(context, (byte) 2);
+                vhdVar.a = fl0Var;
+            }
         }
+        return fl0Var;
     }
 }

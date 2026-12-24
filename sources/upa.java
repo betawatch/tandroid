@@ -1,25 +1,33 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class upa {
-    public float[] a;
-    public Bitmap g;
-    public w95 h;
-    public Bitmap i;
-    public boolean j;
-    public int m;
-    public Bitmap n;
-    public Canvas o;
-    public final x95 b = new x95();
-    public final y95 c = new y95();
-    public final y95 d = new y95();
-    public final Paint e = new Paint(2);
-    public final Paint f = new Paint(5);
-    public float k = 1.0f;
-    public int l = -1;
+public final class upa extends ad0 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ FrameLayout N;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ upa(FrameLayout frameLayout, k0c k0cVar, byte b) {
+        super(k0cVar);
+        this.M = b;
+        this.N = frameLayout;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.M;
+        FrameLayout frameLayout = this.N;
+        switch (b) {
+            case 0:
+                super.invalidateSelf();
+                ((wpa) frameLayout).a.invalidate();
+                break;
+            default:
+                super.invalidateSelf();
+                ((dqa) frameLayout).a.invalidate();
+                break;
+        }
+    }
 }

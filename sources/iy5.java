@@ -1,39 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class iy5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ky5 b;
-    public final /* synthetic */ Boolean c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class iy5 {
+    public final int a;
+    public final int b;
 
-    public /* synthetic */ iy5(ky5 ky5Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = ky5Var;
-        this.c = bool;
+    public iy5(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Boolean bool = this.c;
-        ky5 ky5Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                ky5Var.h.u.remove(ky5Var.a.e);
-                cm.f3(new iy5(ky5Var, bool, b2));
-                break;
-            default:
-                boolean booleanValue = bool.booleanValue();
-                dy5 dy5Var = ky5Var.a;
-                if (!booleanValue) {
-                    v18.f(dy5Var.o).k(v18.b2, dy5Var.e, 2);
-                    break;
-                } else {
-                    v18.f(dy5Var.o).k(v18.a2, dy5Var.e, dy5Var.p);
-                    break;
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && iy5.class == obj.getClass()) {
+            iy5 iy5Var = (iy5) obj;
+            if (this.a == iy5Var.a && this.b == iy5Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return (this.a * 31) + this.b;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("IntSize(");
+        sb.append(this.a);
+        sb.append(", ");
+        return nu9.l(sb, this.b, ")");
     }
 }

@@ -1,26 +1,20 @@
 // default package
 
-import android.view.MotionEvent;
+import android.util.Base64;
+import org.json.JSONObject;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mb5 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gfa b;
+public final class mb5 {
+    public final String a;
+    public final byte[] b;
+    public final byte[] c;
+    public TL_wallet.walletOwnershipProof d;
 
-    public /* synthetic */ mb5(gfa gfaVar, byte b) {
-        this.a = b;
-        this.b = gfaVar;
-    }
-
-    public final Boolean a(MotionEvent motionEvent) {
-        byte b = this.a;
-        gfa gfaVar = this.b;
-        switch (b) {
-            case 0:
-                return gfaVar.c(motionEvent);
-            default:
-                return gfaVar.d(motionEvent);
-        }
+    public mb5(JSONObject jSONObject) {
+        this.a = jSONObject.getString("clientId");
+        this.b = jSONObject.has("challengeAnswer") ? Base64.decode(jSONObject.getString("challengeAnswer"), 2) : null;
+        this.c = jSONObject.has("body") ? Base64.decode(jSONObject.getString("body"), 2) : null;
     }
 }

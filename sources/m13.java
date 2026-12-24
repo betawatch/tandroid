@@ -1,22 +1,30 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public abstract class m13 {
-    public static final Collection a;
+public final /* synthetic */ class m13 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ je1 b;
+    public final /* synthetic */ rd1 c;
 
-    static {
-        try {
-            Iterator it = Arrays.asList(new zk()).iterator();
-            it.getClass();
-            a = kpa.a(new hx2(new lpa(it, (byte) 1)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
+    public /* synthetic */ m13(je1 je1Var, rd1 rd1Var, byte b) {
+        this.a = b;
+        this.b = je1Var;
+        this.c = rd1Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        rd1 rd1Var = this.c;
+        je1 je1Var = this.b;
+        switch (b) {
+            case 0:
+                je1Var.a(rd1Var);
+                break;
+            default:
+                je1Var.a(rd1Var);
+                break;
         }
     }
 }

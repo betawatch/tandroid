@@ -1,14 +1,62 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class ld2 extends FrameLayout {
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+public final class ld2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yd2 b;
+
+    public /* synthetic */ ld2(yd2 yd2Var, byte b) {
+        this.a = b;
+        this.b = yd2Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean H2;
+        switch (this.a) {
+            case 0:
+                rd2 rd2Var = this.b.kb;
+                if (rd2Var != null) {
+                    rd2Var.t();
+                    break;
+                }
+                break;
+            default:
+                yd2 yd2Var = this.b;
+                ld2 ld2Var = yd2Var.Ob;
+                fc7 fc7Var = yd2Var.T5;
+                if (fc7Var != null && (H2 = yd2Var.H2(fc7Var)) != yd2Var.k3) {
+                    yd2Var.k3 = H2;
+                    if (H2) {
+                        fc7 fc7Var2 = yd2Var.T5;
+                        yd2Var.T5 = null;
+                        yd2Var.K3(fc7Var2, yd2Var.K, yd2Var.F, yd2Var.E, yd2Var.G);
+                    } else {
+                        bm.h3(ld2Var, 1000L);
+                        yd2Var.xb = true;
+                        int M = yd2Var.g7 - bm.M(91.0f);
+                        yd2Var.h3 = new StaticLayout(TextUtils.ellipsize(wi6.M0(2131753951, null), p0c.B2, M, TextUtils.TruncateAt.END), p0c.B2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                    }
+                }
+                if (!yd2Var.k3) {
+                    RectF rectF = yd2Var.f4;
+                    yd2Var.invalidate(((int) rectF.left) - 5, ((int) rectF.top) - 5, ((int) rectF.right) + 5, ((int) rectF.bottom) + 5);
+                    if (yd2Var.xb) {
+                        bm.h3(ld2Var, 1000L);
+                        break;
+                    }
+                } else {
+                    yd2Var.invalidate();
+                    yd2Var.xb = false;
+                    break;
+                }
+                break;
+        }
     }
 }

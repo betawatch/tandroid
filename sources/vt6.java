@@ -1,69 +1,118 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class vt6 extends View implements c6c {
-    public final TextPaint a;
-    public final Paint b;
-    public final String c;
-    public final Rect d;
-    public View e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class vt6 implements nn7 {
+    public final String a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    public vt6(Context context) {
-        super(context);
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = new Paint(1);
-        this.d = new Rect();
-        this.c = on6.M0(2131748409, null);
-        textPaint.setTextSize(cm.M(14.0f));
-        updateColors();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        View view = this.e;
-        Rect rect = this.d;
-        float width = view != null ? ((((getWidth() - rect.width()) - cm.M(8.0f)) - this.e.getPaddingLeft()) - this.e.getPaddingRight()) / 2.0f : cm.M(64.0f);
-        Paint paint = this.b;
-        canvas.drawLine((((getWidth() - rect.width()) / 2.0f) - cm.M(8.0f)) - width, getHeight() / 2.0f, ((getWidth() - rect.width()) / 2.0f) - cm.M(8.0f), getHeight() / 2.0f, paint);
-        canvas.drawLine(((rect.width() + getWidth()) / 2.0f) + cm.M(8.0f), getHeight() / 2.0f, ((rect.width() + getWidth()) / 2.0f) + cm.M(8.0f) + width, getHeight() / 2.0f, paint);
-        canvas.drawText(this.c, (getWidth() - rect.width()) / 2.0f, (rect.height() + getHeight()) / 2.0f, this.a);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        View view = this.e;
-        if (view != null) {
-            i = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(view.getMeasuredWidth()), TLObject.FLAG_30);
+    public vt6(String str, byte[] bArr, int i, int i2) {
+        boolean z;
+        byte b;
+        str.getClass();
+        switch (str) {
+            case "com.android.capture.fps":
+                if (i2 == 23 && bArr.length == 4) {
+                    z = true;
+                }
+                uaf.f(z);
+                break;
+            case "auxiliary.tracks.interleaved":
+                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
+                    z = true;
+                }
+                uaf.f(z);
+                break;
+            case "auxiliary.tracks.length":
+            case "auxiliary.tracks.offset":
+                if (i2 == 78 && bArr.length == 8) {
+                    z = true;
+                }
+                uaf.f(z);
+                break;
+            case "auxiliary.tracks.map":
+                uaf.f(i2 == 0);
+                break;
         }
-        super.onMeasure(i, i2);
-        String str = this.c;
-        this.a.getTextBounds(str, 0, str.length(), this.d);
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    public void setMeasureAfter(View view) {
-        this.e = view;
+    @Override // nn7
+    public final is4 a() {
+        return null;
     }
 
-    @Override // c6c
-    public final void updateColors() {
-        this.a.setColor(j6c.v0(null, j6c.s6, false));
-        this.b.setColor(j6c.v0(null, j6c.rj, false));
-        invalidate();
+    @Override // nn7
+    public final byte[] c() {
+        return null;
     }
 
-    @Override // c6c
-    public final void addColorKeys(HashSet hashSet) {
+    public final ArrayList d() {
+        uaf.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
+        byte[] bArr = this.b;
+        byte b = bArr[1];
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < b; i = ho4.g(bArr[i + 2] & 255, i, 1, arrayList)) {
+        }
+        return arrayList;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || vt6.class != obj.getClass()) {
+            return false;
+        }
+        vt6 vt6Var = (vt6) obj;
+        return this.a.equals(vt6Var.a) && Arrays.equals(this.b, vt6Var.b) && this.c == vt6Var.c && this.d == vt6Var.d;
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + xu2.h(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        String sb;
+        String str = this.a;
+        byte[] bArr = this.b;
+        int i = this.d;
+        if (i == 0) {
+            if (str.equals("auxiliary.tracks.map")) {
+                ArrayList d = d();
+                StringBuilder r = ho4.r("track types = ");
+                new o36(String.valueOf(',')).a(r, d.iterator());
+                sb = r.toString();
+            }
+            sb = spc.g0(bArr);
+        } else if (i == 1) {
+            sb = spc.r(bArr);
+        } else if (i == 23) {
+            uaf.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
+            sb = String.valueOf(Float.intBitsToFloat(o4f.c(bArr[0], bArr[1], bArr[2], bArr[3])));
+        } else if (i == 67) {
+            uaf.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
+            sb = String.valueOf(o4f.c(bArr[0], bArr[1], bArr[2], bArr[3]));
+        } else if (i != 75) {
+            if (i == 78) {
+                sb = String.valueOf(new m88(bArr).G());
+            }
+            sb = spc.g0(bArr);
+        } else {
+            sb = String.valueOf(bArr[0] & 255);
+        }
+        return ho4.q("mdta: key=", str, ", value=", sb);
+    }
+
+    @Override // nn7
+    public final void b(v07 v07Var) {
     }
 }

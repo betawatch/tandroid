@@ -1,50 +1,53 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final class tz3 extends i84 {
-    public int X2;
-    public boolean Y2;
-    public boolean Z2;
-    public final /* synthetic */ yz3 a3;
+public final class tz3 extends neb {
+    public final /* synthetic */ boolean H3;
+    public final /* synthetic */ uz3 I3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tz3(yz3 yz3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, f6c f6cVar, boolean z4) {
-        super(eVar, z, false, false, context, z2, null, null, z3, f6cVar, false, z4);
-        this.a3 = yz3Var;
+    public tz3(uz3 uz3Var, Context context, int i, k0c k0cVar, boolean z) {
+        super(i, k0cVar, context);
+        this.I3 = uz3Var;
+        this.H3 = z;
     }
 
-    @Override // i84, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        yz3 yz3Var = this.a3;
-        int i = yz3Var.O;
-        if (i == 2 || i == 3) {
-            yz3Var.h(canvas, this);
+    @Override // neb
+    public final keb[] M1(keb[] kebVarArr) {
+        if (kebVarArr != null && this.H3) {
+            int i = 0;
+            while (true) {
+                if (i >= kebVarArr.length) {
+                    i = -1;
+                    break;
+                }
+                keb kebVar = kebVarArr[i];
+                if (kebVar != null && kebVar.b) {
+                    break;
+                }
+                i++;
+            }
+            if (i >= 0) {
+                int length = kebVarArr.length;
+                keb[] kebVarArr2 = new keb[length];
+                kebVarArr2[0] = kebVarArr[i];
+                int i2 = 1;
+                while (i2 < length) {
+                    kebVarArr2[i2] = kebVarArr[i2 <= i ? i2 - 1 : i2];
+                    i2++;
+                }
+                return kebVarArr2;
+            }
         }
-        super.dispatchDraw(canvas);
+        return kebVarArr;
     }
 
-    @Override // i84, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        yz3 yz3Var = this.a3;
-        if (yz3Var.b()) {
-            int i6 = i4 - i2;
-            if (!this.Y2 && yz3Var.y) {
-                this.Z2 = true;
-            }
-            if (this.Z2 && (i5 = this.X2) > 0 && i6 > 0 && i6 != i5) {
-                setTranslationY(i6 - i5);
-                wz8.u(animate().translationY(0.0f), kb.w, 250L);
-                this.Z2 = false;
-            }
-            this.Y2 = yz3Var.y;
-            this.X2 = i6;
-        }
+    @Override // neb
+    public final void P1(int i) {
+        super.P1(i);
+        this.I3.d(false);
     }
 }

@@ -1,39 +1,78 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final class j96 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ k96 c;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class j96 extends c4 {
+    public static final Parcelable.Creator<j96> CREATOR = new psd((byte) 26);
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final v53 d;
 
-    public j96(k96 k96Var, boolean z, View view) {
-        this.c = k96Var;
-        this.a = z;
-        this.b = view;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        k96 k96Var = this.c;
-        if (z) {
-            k96Var.b = view.getRootView();
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public j96() {
+        this(false, r1.toString(), false, null);
+        Locale locale = Locale.getDefault();
+        Pattern pattern = af1.a;
+        StringBuilder sb = new StringBuilder(20);
+        sb.append(locale.getLanguage());
+        String country = locale.getCountry();
+        if (!TextUtils.isEmpty(country)) {
+            sb.append('-');
+            sb.append(country);
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(k96Var.j);
-        view2.addOnLayoutChangeListener(k96Var.i);
+        String variant = locale.getVariant();
+        if (!TextUtils.isEmpty(variant)) {
+            sb.append('-');
+            sb.append(variant);
+        }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        k96 k96Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(k96Var.j);
-        view2.removeOnLayoutChangeListener(k96Var.i);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof j96)) {
+            return false;
+        }
+        j96 j96Var = (j96) obj;
+        return this.a == j96Var.a && af1.d(this.b, j96Var.b) && this.c == j96Var.c && af1.d(this.d, j96Var.d);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
+    }
+
+    public final String toString() {
+        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = ucf.r(parcel, 20293);
+        ucf.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        ucf.l(parcel, 3, this.b);
+        ucf.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        ucf.k(parcel, 5, this.d, i);
+        ucf.s(parcel, r);
+    }
+
+    public j96(boolean z, String str, boolean z2, v53 v53Var) {
+        this.a = z;
+        this.b = str;
+        this.c = z2;
+        this.d = v53Var;
     }
 }

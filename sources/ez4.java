@@ -1,70 +1,58 @@
 // default package
 
-import android.graphics.Bitmap;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ez4 implements h05 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class ez4 implements Cloneable {
+    public final gz4 a;
+    public gz4 b;
 
-    public /* synthetic */ ez4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ez4(gz4 gz4Var) {
+        this.a = gz4Var;
+        if (gz4Var.g()) {
+            vi6.i("Default instance must be immutable.");
+            throw null;
+        }
+        this.b = gz4Var.i();
     }
 
-    @Override // h05
-    public final Object apply(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                iz4 iz4Var = (iz4) obj2;
-                jkc jkcVar = (jkc) obj;
-                if (jkcVar == null) {
-                    return null;
-                }
-                if ((iz4Var.b & 2048) == 0 || !go2.f(jkcVar.g)) {
-                    return jkcVar;
-                }
-                return null;
-            case 1:
-                fu7 fu7Var = (fu7) obj2;
-                jkc jkcVar2 = (jkc) obj;
-                if (jkcVar2 == null) {
-                    return null;
-                }
-                if ((fu7Var.b & 1024) == 0 || !go2.f(jkcVar2.g)) {
-                    return jkcVar2;
-                }
-                return null;
-            case 2:
-                Bitmap bitmap = (Bitmap) obj;
-                int height = bitmap.getHeight();
-                int width = bitmap.getWidth();
-                rz5 rz5Var = (rz5) ((hsa) obj2).c;
-                if (!rz5Var.a(Math.max(height, width))) {
-                    return bitmap;
-                }
-                if (rz5Var.a(height)) {
-                    height--;
-                }
-                if (rz5Var.a(width)) {
-                    width--;
-                }
-                return kz.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
-            default:
-                Bitmap bitmap2 = (Bitmap) obj;
-                int width2 = bitmap2.getWidth();
-                int i = ((rd) obj2).b;
-                if (width2 > i || bitmap2.getHeight() > i) {
-                    float f = i;
-                    float width3 = bitmap2.getWidth();
-                    float height2 = bitmap2.getHeight();
-                    float min = Math.min(f / width3, f / height2);
-                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
-                }
-                return kz.r(bitmap2);
+    public final gz4 a() {
+        gz4 b = b();
+        b.getClass();
+        if (gz4.f(b, true)) {
+            return b;
         }
+        throw new dmc();
+    }
+
+    public final gz4 b() {
+        boolean g = this.b.g();
+        gz4 gz4Var = this.b;
+        if (!g) {
+            return gz4Var;
+        }
+        gz4Var.getClass();
+        q79 q79Var = q79.c;
+        q79Var.getClass();
+        q79Var.a(gz4Var.getClass()).c(gz4Var);
+        gz4Var.h();
+        return this.b;
+    }
+
+    public final void c() {
+        if (this.b.g()) {
+            return;
+        }
+        gz4 i = this.a.i();
+        gz4 gz4Var = this.b;
+        q79 q79Var = q79.c;
+        q79Var.getClass();
+        q79Var.a(i.getClass()).b(i, gz4Var);
+        this.b = i;
+    }
+
+    public final Object clone() {
+        ez4 ez4Var = (ez4) this.a.c(5);
+        ez4Var.b = b();
+        return ez4Var;
     }
 }

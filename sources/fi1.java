@@ -1,161 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_payments;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fi1 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ f71 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLRPC.User d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ jz0 f;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ f6c n;
-    public final /* synthetic */ Object r;
-    public final /* synthetic */ Object s;
-    public final /* synthetic */ Object w;
+public final class fi1 {
+    public boolean a;
+    public boolean b;
+    public long c;
+    public boolean d;
+    public boolean e;
+    public int f;
+    public int g;
+    public TL_stories.TL_premium_myBoosts h;
+    public int i = 0;
+    public long j;
+    public TLRPC.Chat k;
+    public boolean l;
+    public boolean m;
 
-    public /* synthetic */ fi1(f71 f71Var, a2c a2cVar, ep7 ep7Var, long j, TLRPC.User user, String[] strArr, int i, jz0 jz0Var, boolean z, f6c f6cVar) {
-        this.b = f71Var;
-        this.r = a2cVar;
-        this.s = ep7Var;
-        this.c = j;
-        this.d = user;
-        this.w = strArr;
-        this.e = i;
-        this.f = jz0Var;
-        this.h = z;
-        this.n = f6cVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        Object obj = this.w;
-        Object obj2 = this.s;
-        Object obj3 = this.r;
-        switch (b) {
-            case 0:
-                long[] jArr = (long[]) obj3;
-                final TL_payments.starRefProgram starrefprogram = (TL_payments.starRefProgram) obj2;
-                final Context context = (Context) obj;
-                final f71 f71Var = this.b;
-                if (!f71Var.U) {
-                    f71Var.setLoading(true);
-                    final long j = jArr[0];
-                    TL_payments.connectStarRefBot connectstarrefbot = new TL_payments.connectStarRefBot();
-                    final int i = this.e;
-                    connectstarrefbot.bot = ep7.s1(i).o1(starrefprogram.bot_id);
-                    connectstarrefbot.peer = ep7.s1(i).j1(j);
-                    ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                    final jz0 jz0Var = this.f;
-                    final long j2 = this.c;
-                    final boolean z = this.h;
-                    final f6c f6cVar = this.n;
-                    final TLRPC.User user = this.d;
-                    connectionsManager.sendRequest(connectstarrefbot, new RequestDelegate() { // from class: gi1
-                        @Override // org.telegram.tgnet.RequestDelegate
-                        public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                            cm.f3(new ki1(f71.this, tLObject, i, j, jz0Var, starrefprogram, j2, z, context, f6cVar, user, tL_error));
-                        }
-                    });
-                    break;
-                }
-                break;
-            default:
-                a2c a2cVar = (a2c) obj3;
-                nx8 nx8Var = a2cVar.f;
-                final ep7 ep7Var = (ep7) obj2;
-                String[] strArr = (String[]) obj;
-                final f71 f71Var2 = this.b;
-                if (!f71Var2.U) {
-                    EditTextBoldCursor textView = nx8Var.getTextView();
-                    if (textView.getText().toString().trim().length() > 16) {
-                        float f = -a2cVar.y;
-                        a2cVar.y = f;
-                        cm.D3(f, textView, null);
-                        uy0.H.a();
-                        break;
-                    } else {
-                        f71Var2.setLoading(true);
-                        cm.w1(nx8Var);
-                        final TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank = new TLRPC.TL_messages_editChatParticipantRank();
-                        final long j3 = this.c;
-                        tL_messages_editChatParticipantRank.peer = ep7Var.j1(j3);
-                        final TLRPC.User user2 = this.d;
-                        tL_messages_editChatParticipantRank.participant = ep7.n1(user2);
-                        tL_messages_editChatParticipantRank.rank = strArr[0];
-                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(this.e);
-                        tc tcVar = new tc((byte) 0);
-                        final jz0 jz0Var2 = this.f;
-                        final boolean z2 = this.h;
-                        final f6c f6cVar2 = this.n;
-                        connectionsManager2.sendRequestTyped(tL_messages_editChatParticipantRank, tcVar, new rvc() { // from class: t1c
-                            @Override // rvc
-                            public final void a(Object obj4, Object obj5) {
-                                TLRPC.Updates updates = (TLRPC.Updates) obj4;
-                                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj5;
-                                jz0 jz0Var3 = jz0Var2;
-                                if (updates == null) {
-                                    if (tL_error != null) {
-                                        wz8.v(jz0Var3.H, f6cVar2, tL_error, false);
-                                        f71Var2.setLoading(false);
-                                        return;
-                                    }
-                                    return;
-                                }
-                                long j4 = -j3;
-                                long j5 = user2.id;
-                                TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank2 = tL_messages_editChatParticipantRank;
-                                String str = tL_messages_editChatParticipantRank2.rank;
-                                ep7 ep7Var2 = ep7.this;
-                                ep7Var2.E5(j4, j5, str);
-                                ep7Var2.Z3(updates, false);
-                                jz0Var3.dismiss();
-                                e S = LaunchActivity.S();
-                                if (TextUtils.isEmpty(tL_messages_editChatParticipantRank2.rank) || S == null) {
-                                    return;
-                                }
-                                w41 I = d51.b0(S).I(R.raw.contact_check, on6.M0(z2 ? 2131743808 : 2131743807, null), tL_messages_editChatParticipantRank2.rank);
-                                a41 a41Var = I.e;
-                                if (a41Var.getLayoutParams() instanceof FrameLayout.LayoutParams) {
-                                    ((FrameLayout.LayoutParams) a41Var.getLayoutParams()).width = -2;
-                                    ((FrameLayout.LayoutParams) a41Var.getLayoutParams()).gravity |= 1;
-                                }
-                                I.j();
-                            }
-                        });
-                        break;
-                    }
-                }
-                break;
+    public final void a(TL_stories.TL_premium_myBoosts tL_premium_myBoosts) {
+        this.h = tL_premium_myBoosts;
+        this.i = 0;
+        this.g = 0;
+        this.d = false;
+        this.a = false;
+        this.e = false;
+        this.c = 0L;
+        if (tL_premium_myBoosts.my_boosts.isEmpty()) {
+            this.b = true;
         }
-    }
-
-    public /* synthetic */ fi1(f71 f71Var, long[] jArr, int i, TL_payments.starRefProgram starrefprogram, jz0 jz0Var, long j, boolean z, Context context, f6c f6cVar, TLRPC.User user) {
-        this.b = f71Var;
-        this.r = jArr;
-        this.e = i;
-        this.s = starrefprogram;
-        this.f = jz0Var;
-        this.c = j;
-        this.h = z;
-        this.w = context;
-        this.n = f6cVar;
-        this.d = user;
+        ArrayList<TL_stories.TL_myBoost> arrayList = tL_premium_myBoosts.my_boosts;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_stories.TL_myBoost tL_myBoost = arrayList.get(i);
+            i++;
+            if (this.j == qi3.n(tL_myBoost.peer)) {
+                this.i++;
+            }
+        }
+        if (this.i > 0) {
+            this.d = true;
+        }
+        ArrayList<TL_stories.TL_myBoost> arrayList2 = tL_premium_myBoosts.my_boosts;
+        int size2 = arrayList2.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= size2) {
+                break;
+            }
+            TL_stories.TL_myBoost tL_myBoost2 = arrayList2.get(i2);
+            i2++;
+            TL_stories.TL_myBoost tL_myBoost3 = tL_myBoost2;
+            if (tL_myBoost3.peer == null) {
+                this.g = tL_myBoost3.slot;
+                break;
+            }
+        }
+        if (this.g == 0) {
+            ArrayList arrayList3 = new ArrayList();
+            ArrayList<TL_stories.TL_myBoost> arrayList4 = tL_premium_myBoosts.my_boosts;
+            int size3 = arrayList4.size();
+            int i3 = 0;
+            while (i3 < size3) {
+                TL_stories.TL_myBoost tL_myBoost4 = arrayList4.get(i3);
+                i3++;
+                TL_stories.TL_myBoost tL_myBoost5 = tL_myBoost4;
+                TLRPC.Peer peer = tL_myBoost5.peer;
+                if (peer != null && qi3.n(peer) != (-this.k.id)) {
+                    arrayList3.add(tL_myBoost5);
+                }
+            }
+            if (arrayList3.size() == 1 && ((TL_stories.TL_myBoost) arrayList3.get(0)).cooldown_until_date == 0) {
+                TL_stories.TL_myBoost tL_myBoost6 = (TL_stories.TL_myBoost) arrayList3.get(0);
+                this.c = qi3.n(tL_myBoost6.peer);
+                this.g = tL_myBoost6.slot;
+                this.a = true;
+            } else if (arrayList3.size() >= 1) {
+                this.e = true;
+                if (!vo0.k()) {
+                    TL_stories.TL_myBoost tL_myBoost7 = (TL_stories.TL_myBoost) arrayList3.get(0);
+                    this.c = qi3.n(tL_myBoost7.peer);
+                    this.g = tL_myBoost7.slot;
+                }
+                this.a = true;
+            } else {
+                this.a = false;
+            }
+        } else {
+            this.a = true;
+        }
+        if (this.m) {
+            this.a = false;
+        }
     }
 }

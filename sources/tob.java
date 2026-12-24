@@ -1,13 +1,24 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class tob extends CharacterStyle {
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 0.66f));
+public final class tob extends tk6 {
+    public final /* synthetic */ uob S;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tob(uob uobVar, Context context, float f) {
+        super(context, f);
+        this.S = uobVar;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        View view = this.S.c;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 }

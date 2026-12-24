@@ -1,28 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class nf4 extends yqc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class nf4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uf4 b;
 
-    static {
-        yqc.h(new nf4());
+    public /* synthetic */ nf4(uf4 uf4Var, byte b) {
+        this.a = b;
+        this.b = uf4Var;
     }
 
-    @Override // yqc
-    public final void b(View view, zqc zqcVar, boolean z, ksc kscVar, qsc qscVar) {
-        of4 of4Var = (of4) view;
-        of4Var.a((TLRPC.StickerSetCovered) zqcVar.H, z, zqcVar.u, false);
-        of4Var.f.a(zqcVar.u, false);
-        of4Var.setAddOnClickListener(zqcVar.E);
-    }
-
-    @Override // yqc
-    public final View d(Context context, bn9 bn9Var, int i, f6c f6cVar) {
-        return new of4(context, f6cVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        uf4 uf4Var = this.b;
+        switch (b) {
+            case 0:
+                wf4[] wf4VarArr = uf4Var.c;
+                wf4[] wf4VarArr2 = uf4Var.b;
+                for (int i = 0; i < wf4VarArr2.length; i++) {
+                    if (((ArrayList) wf4VarArr2[i].d).size() > 0 || ((ArrayList) wf4VarArr[i].d).size() > 0) {
+                        zf4.b("download queue: dc" + (i + 1) + " account=" + uf4Var.currentAccount + " small_operations=" + ((ArrayList) wf4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) wf4VarArr[i].d).size());
+                    }
+                }
+                if (l21.a) {
+                    uf4.K.a(uf4Var.I);
+                    uf4.K.c(uf4Var.I, 10000L);
+                    break;
+                }
+                break;
+            default:
+                uf4Var.getNotificationCenter().k(xw7.j5, new Object[0]);
+                break;
+        }
     }
 }

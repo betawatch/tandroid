@@ -1,102 +1,77 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class gcb extends FrameLayout {
-    public final b9b a;
-    public final fcb b;
-    public final fcb c;
-    public final fcb d;
-    public boolean e;
-    public final re3 f;
-    public final RectF h;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public abstract class gcb {
+    public static final Layout.Alignment[] a = Layout.Alignment.values();
 
-    public gcb(Context context, f6c f6cVar, b9b b9bVar) {
-        super(context);
-        this.f = new re3((byte) 12);
-        this.h = new RectF();
-        this.a = b9bVar;
-        fcb fcbVar = new fcb(context, f6cVar);
-        this.b = fcbVar;
-        fcb fcbVar2 = new fcb(context, f6cVar);
-        this.c = fcbVar2;
-        fcb fcbVar3 = new fcb(context, f6cVar);
-        this.d = fcbVar3;
-        addView(fcbVar, zdf.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(fcbVar2, zdf.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
-        addView(fcbVar3, zdf.d(-2, -2.0f, 51, 12.66f, 5.33f, 12.66f, 5.33f));
+    public static Layout.Alignment a() {
+        Layout.Alignment[] alignmentArr = a;
+        return alignmentArr.length >= 5 ? alignmentArr[4] : Layout.Alignment.ALIGN_OPPOSITE;
     }
 
-    public final void a(wbb wbbVar, float f, boolean z, wbb wbbVar2, float f2, boolean z2, wbb wbbVar3, float f3, boolean z3) {
-        b9b b9bVar = this.a;
-        fcb fcbVar = this.b;
-        if (wbbVar != null) {
-            if (z) {
-                f = Math.max(0.5f, f);
-            }
-            fcbVar.setVisibility(0);
-            fcbVar.e(wbbVar.a, wbbVar.b, b9bVar);
-            fcbVar.setTranslationY(cm.M(36.0f) * ((f - 0.5f) / 1.5f));
-        } else {
-            fcbVar.setVisibility(4);
-        }
-        fcb fcbVar2 = this.c;
-        if (wbbVar2 != null) {
-            float max = ((z2 ? Math.max(0.5f, f2) : f2) - 0.5f) / 1.5f;
-            fcbVar2.setVisibility(0);
-            fcbVar2.e(wbbVar2.a, wbbVar2.b, b9bVar);
-            fcbVar2.setTranslationY(cm.M(36.0f) * max);
-            if (z2 && max <= 0.0f && !this.e) {
-                this.e = true;
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat.addUpdateListener(new jl(fcbVar2, (byte) 2));
-                ofFloat.setDuration(180L);
-                ofFloat.start();
+    public static StaticLayout b(CharSequence charSequence, TextPaint textPaint, int i, float f, int i2, int i3) {
+        return c(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, f, TextUtils.TruncateAt.END, i2, i3, true);
+    }
+
+    public static StaticLayout c(CharSequence charSequence, TextPaint textPaint, int i, Layout.Alignment alignment, float f, TextUtils.TruncateAt truncateAt, int i2, int i3, boolean z) {
+        boolean z2;
+        CharSequence charSequence2 = charSequence;
+        if (i3 == 1) {
+            try {
+                int indexOf = TextUtils.indexOf(charSequence2, "\n") - 1;
+                if (indexOf > 0) {
+                    charSequence2 = SpannableStringBuilder.valueOf(charSequence2.subSequence(0, indexOf)).append((CharSequence) "…");
+                }
+                CharSequence ellipsize = TextUtils.ellipsize(charSequence2, textPaint, i2, TextUtils.TruncateAt.END);
+                return new StaticLayout(ellipsize, 0, ellipsize.length(), textPaint, i, alignment, 1.0f, f, false);
+            } catch (Exception e) {
+                e = e;
+                z2 = true;
             }
         } else {
-            fcbVar2.setVisibility(4);
+            try {
+                StaticLayout build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(1).setHyphenationFrequency(0).build();
+                int i4 = 0;
+                while (true) {
+                    if (i4 >= build.getLineCount()) {
+                        break;
+                    }
+                    if (build.getLineRight(i4) > i) {
+                        build = StaticLayout.Builder.obtain(charSequence2, 0, charSequence2.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(null).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(0).setHyphenationFrequency(0).build();
+                        break;
+                    }
+                    i4++;
+                }
+                if (build.getLineCount() <= i3) {
+                    return build;
+                }
+                int i5 = i3 - 1;
+                float lineLeft = build.getLineLeft(i5);
+                float lineWidth = build.getLineWidth(i5);
+                int offsetForHorizontal = lineLeft != 0.0f ? build.getOffsetForHorizontal(i5, lineLeft) : build.getOffsetForHorizontal(i5, lineWidth);
+                if (lineWidth < i2 - bm.M(10.0f)) {
+                    offsetForHorizontal += 3;
+                }
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence2.subSequence(0, Math.max(0, offsetForHorizontal - 3)));
+                spannableStringBuilder.append((CharSequence) "…");
+                return StaticLayout.Builder.obtain(spannableStringBuilder, 0, spannableStringBuilder.length(), textPaint, i).setAlignment(alignment).setLineSpacing(f, 1.0f).setIncludePad(false).setEllipsize(((bn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), bn.class)).length > 0 ? null : truncateAt).setEllipsizedWidth(i2).setMaxLines(i3).setBreakStrategy(z ? 1 : 0).setHyphenationFrequency(0).build();
+            } catch (Exception e2) {
+                e = e2;
+                z2 = true;
+            }
         }
-        fcb fcbVar3 = this.d;
-        if (wbbVar3 == null) {
-            fcbVar3.setVisibility(4);
-            return;
-        }
-        float f4 = f3;
-        if (z3) {
-            f4 = Math.max(0.5f, f4);
-        }
-        fcbVar3.setVisibility(0);
-        fcbVar3.e(wbbVar3.a, wbbVar3.b, b9bVar);
-        fcbVar3.setTranslationY(cm.M(36.0f) * ((f4 - 0.5f) / 1.5f));
+        zf4.g(e, z2);
+        return null;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), v18.d4, 31);
-        super.dispatchDraw(canvas);
-        canvas.save();
-        float width = getWidth();
-        float M = cm.M(8.0f);
-        RectF rectF = this.h;
-        rectF.set(0.0f, 0.0f, width, M);
-        re3 re3Var = this.f;
-        re3Var.n(canvas, rectF, 1, 1.0f);
-        rectF.set(0.0f, getHeight() - cm.M(8.0f), getWidth(), getHeight());
-        re3Var.n(canvas, rectF, 3, 1.0f);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(cm.M(37.66f), TLObject.FLAG_30));
+    public static StaticLayout d(CharSequence charSequence, TextPaint textPaint, boolean z, int i, int i2) {
+        return StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setAlignment(Layout.Alignment.ALIGN_CENTER).setLineSpacing(0.0f, 1.0f).setIncludePad(z).setEllipsize(TextUtils.TruncateAt.END).setEllipsizedWidth(i).setMaxLines(i2).setBreakStrategy(1).setHyphenationFrequency(0).build();
     }
 }

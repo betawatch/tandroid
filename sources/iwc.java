@@ -1,9 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public interface iwc {
-    iwc b(String str);
+import android.content.Context;
+import android.view.View;
 
-    iwc c(boolean z);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class iwc extends dc6 {
+    public final /* synthetic */ wh2 r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iwc(wh2 wh2Var, Context context) {
+        super(context);
+        this.r = wh2Var;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((bm.M(21.0f) + r6.getRight()) > ((nwc) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // dc6, yi9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, xi9 xi9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - bm.M(21.0f) < 0)) {
+            j += bm.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
+                }
+            }
+            j -= bm.M(60.0f);
+        }
+        int k = k(p(), view);
+        int max = Math.max(xw7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            xi9Var.b(-j, -k, max, this.j);
+        }
+    }
 }

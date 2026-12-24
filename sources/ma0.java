@@ -1,83 +1,38 @@
 // default package
 
-import java.util.Collections;
-import java.util.List;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ma0 implements ny {
-    public byte a;
-    public long b;
-    public Object c;
-    public Object d;
-    public Object e;
-    public Object f;
-    public Object g;
+public final class ma0 extends f23 {
+    public final String a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    public final na0 a() {
-        String str;
-        pa0 pa0Var;
-        za0 za0Var;
-        if (this.a == 1 && (str = (String) this.c) != null && (pa0Var = (pa0) this.d) != null && (za0Var = (za0) this.e) != null) {
-            return new na0(this.b, str, pa0Var, za0Var, (ab0) this.f, (eb0) this.g);
-        }
-        StringBuilder sb = new StringBuilder();
-        if ((this.a & 1) == 0) {
-            sb.append(" timestamp");
-        }
-        if (((String) this.c) == null) {
-            sb.append(" type");
-        }
-        if (((pa0) this.d) == null) {
-            sb.append(" app");
-        }
-        if (((za0) this.e) == null) {
-            sb.append(" device");
-        }
-        wzb.b(xv2.o("Missing required properties:", sb));
-        return null;
+    public ma0(int i, int i2, String str, boolean z) {
+        this.a = str;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override // ny
-    public final int b(z40 z40Var) {
-        if (this.a == 2) {
-            long j = this.b / 1000;
-            z40Var.a = ovc.b0(Math.min(((vc4) this.f).k(), j), j);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return this.a;
+        if (obj instanceof f23) {
+            ma0 ma0Var = (ma0) ((f23) obj);
+            if (this.a.equals(ma0Var.a) && this.b == ma0Var.b && this.c == ma0Var.c && this.d == ma0Var.d) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // ny
-    public final yz5 e() {
-        lq lqVar = new lq(4);
-        p97 p97Var = (p97) this.e;
-        String str = (String) p97Var.c;
-        if (str != null) {
-            lqVar.x(1, str);
-        }
-        String str2 = (String) p97Var.d;
-        if (str2 != null) {
-            lqVar.x(2, str2);
-        }
-        return lqVar.d(true);
+    public final int hashCode() {
+        return ((((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003) ^ (this.d ? 1231 : 1237);
     }
 
-    @Override // ny
-    public final void release() {
-        ((vc4) this.f).h1();
-        this.a = (byte) 0;
-    }
-
-    @Override // ny
-    public final void start() {
-        vc4 vc4Var = (vc4) this.f;
-        ni0 d = ((zg3) this.g).d(((j04) this.d).a);
-        vc4Var.B1();
-        List singletonList = Collections.singletonList(d);
-        vc4Var.B1();
-        vc4Var.B1();
-        vc4Var.p1(-1, -9223372036854775807L, singletonList, true);
-        vc4Var.d();
-        this.a = (byte) 1;
+    public final String toString() {
+        return "ProcessDetails{processName=" + this.a + ", pid=" + this.b + ", importance=" + this.c + ", defaultProcess=" + this.d + "}";
     }
 }

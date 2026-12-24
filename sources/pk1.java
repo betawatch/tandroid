@@ -1,143 +1,25 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class pk1 implements y05 {
-    public final i13 a;
-    public final int b;
-    public final y21 c;
-    public final /* synthetic */ byte d;
-    public final Object e;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class pk1 {
+    public String b;
+    public String c;
+    public long d;
+    public long e;
+    public String f;
+    public boolean g;
+    public String h;
+    public long j;
+    public boolean a = true;
+    public TL_stars.StarsAmount i = TL_stars.StarsAmount.ofStars(0);
 
-    public pk1(Object obj, i13 i13Var, int i, y21 y21Var, byte b) {
-        this.d = b;
-        this.a = i13Var;
-        this.b = i;
-        this.c = y21Var;
-        this.e = obj;
-    }
-
-    public final Object a(eu4 eu4Var, v03 v03Var) {
-        Object b = h1f.b(new nk1(eu4Var, this, null, (byte) 0), v03Var);
-        return b == r13.a ? b : fsc.a;
-    }
-
-    public final String b() {
-        ArrayList arrayList = new ArrayList(4);
-        o84 o84Var = o84.a;
-        i13 i13Var = this.a;
-        if (i13Var != o84Var) {
-            arrayList.add("context=" + i13Var);
-        }
-        int i = this.b;
-        if (i != -3) {
-            arrayList.add("capacity=" + i);
-        }
-        y21 y21Var = y21.a;
-        y21 y21Var2 = this.c;
-        if (y21Var2 != y21Var) {
-            arrayList.add("onBufferOverflow=" + y21Var2);
-        }
-        return getClass().getSimpleName() + '[' + hp2.f(arrayList, ", ", null, null, null, 62) + ']';
-    }
-
-    @Override // du4
-    public final Object d(eu4 eu4Var, v03 v03Var) {
-        Object a;
-        switch (this.d) {
-            case 1:
-                int i = this.b;
-                r13 r13Var = r13.a;
-                fsc fscVar = fsc.a;
-                if (i == -3) {
-                    i13 context = v03Var.getContext();
-                    Boolean bool = Boolean.FALSE;
-                    nq2 nq2Var = new nq2((byte) 2);
-                    i13 i13Var = this.a;
-                    i13 plus = !((Boolean) i13Var.fold(bool, nq2Var)).booleanValue() ? context.plus(i13Var) : l0f.a(context, i13Var, false);
-                    if (j36.a(plus, context)) {
-                        a = ((du4) this.e).d(eu4Var, v03Var);
-                        if (a != r13Var) {
-                            a = fscVar;
-                        }
-                        if (a != r13Var) {
-                            return fscVar;
-                        }
-                    } else {
-                        uq5 uq5Var = uq5.a;
-                        if (j36.a(plus.get(uq5Var), context.get(uq5Var))) {
-                            i13 context2 = v03Var.getContext();
-                            if (!(eu4Var instanceof apa)) {
-                                eu4Var = new qu4(eu4Var, context2);
-                            }
-                            a = qhe.a(plus, eu4Var, r3e.b(plus), new ok1(this, null, (byte) 1), v03Var);
-                            if (a != r13Var) {
-                                return fscVar;
-                            }
-                        }
-                    }
-                    return a;
-                }
-                a = a(eu4Var, v03Var);
-                if (a != r13Var) {
-                    return fscVar;
-                }
-                return a;
-            default:
-                return a(eu4Var, v03Var);
-        }
-    }
-
-    @Override // y05
-    public final du4 o(int i, y21 y21Var) {
-        y21 y21Var2;
-        i13 i13Var = this.a;
-        i13Var.getClass();
-        y21 y21Var3 = y21.a;
-        y21 y21Var4 = this.c;
-        int i2 = this.b;
-        if (y21Var != y21Var3) {
-            y21Var2 = y21Var;
-        } else {
-            if (i2 != -3) {
-                if (i != -3) {
-                    if (i2 != -2) {
-                        if (i != -2) {
-                            i += i2;
-                            if (i < 0) {
-                                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                            }
-                        }
-                    }
-                }
-                i = i2;
-            }
-            y21Var2 = y21Var4;
-        }
-        if (i13Var.equals(i13Var) && i == i2 && y21Var2 == y21Var4) {
-            return this;
-        }
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return new pk1((bc3) obj, i13Var, i, y21Var2, (byte) 0);
-            default:
-                return new pk1((du4) obj, i13Var, i, y21Var2, (byte) 1);
-        }
-    }
-
-    public final String toString() {
-        byte b = this.d;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                return "block[" + ((bc3) obj) + "] -> " + b();
-            default:
-                return ((du4) obj) + " -> " + b();
-        }
+    public static pk1 a(String str, String str2) {
+        pk1 pk1Var = new pk1();
+        pk1Var.b = str;
+        pk1Var.c = str2;
+        return pk1Var;
     }
 }

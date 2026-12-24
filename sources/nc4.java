@@ -1,38 +1,111 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class nc4 implements yj6, lb7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_feed;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ nc4(int i, qv8 qv8Var, qv8 qv8Var2) {
-        this.a = i;
-        this.b = qv8Var;
-        this.c = qv8Var2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class nc4 extends xkc {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        xkc.h(new nc4());
     }
 
-    @Override // lb7
-    public final void a(v87 v87Var, int i) {
-        ((pb7) this.b).S(v87Var, i, this.a, (mb7) this.c);
+    @Override // xkc
+    public final void b(View view, ykc ykcVar, boolean z, jmc jmcVar, pmc pmcVar) {
+        Drawable drawable;
+        pc4 pc4Var = (pc4) view;
+        oc4 oc4Var = (oc4) ykcVar.H;
+        int i = pc4.S;
+        ArrayList arrayList = pc4Var.d;
+        ArrayList arrayList2 = pc4Var.R;
+        if (arrayList2 != null) {
+            ArrayList arrayList3 = oc4Var.a;
+            if (arrayList2.equals(arrayList3)) {
+                for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                    nd4 nd4Var = (nd4) arrayList.get(i2);
+                    int i3 = ((TL_feed.InterestCategory) arrayList3.get(i2)).id;
+                    nd4Var.a(oc4Var.b.contains(Integer.valueOf(i3)), true);
+                    nd4Var.setOnClickListener(new w0(oc4Var, i3, (byte) 7));
+                }
+                return;
+            }
+        }
+        pc4Var.R = new ArrayList(oc4Var.a);
+        pc4Var.b();
+        ArrayList arrayList4 = oc4Var.a;
+        int size = arrayList4.size();
+        int i4 = 0;
+        while (i4 < size) {
+            Object obj = arrayList4.get(i4);
+            i4++;
+            TL_feed.InterestCategory interestCategory = (TL_feed.InterestCategory) obj;
+            nd4 nd4Var2 = new nd4(pc4Var, pc4Var.getContext());
+            nd4Var2.setTextSize(13.0f);
+            nd4Var2.setTypeface(bm.o());
+            nd4Var2.setIncludeFontPadding(false);
+            nd4Var2.setGravity(17);
+            nd4Var2.setText(interestCategory.title);
+            nd4Var2.setPadding(bm.M(8.0f), 0, bm.M(11.0f), 0);
+            if (interestCategory.emoji_document_id != 0) {
+                om omVar = new om(bm.M(19.0f), nd4Var2);
+                nd4Var2.a = omVar;
+                omVar.y = Integer.valueOf(pc4Var.b);
+                nd4Var2.a.j(interestCategory.emoji_document_id, false);
+                drawable = nd4Var2.a;
+            } else {
+                String str = interestCategory.emoji;
+                if (str != null) {
+                    drawable = sy3.g(str);
+                    if (drawable == null) {
+                        drawable = sy3.g(interestCategory.emoji.replace("️", ""));
+                    }
+                    if (drawable == null) {
+                        nd4Var2.setText(interestCategory.emoji + " " + interestCategory.title);
+                    }
+                } else {
+                    drawable = null;
+                }
+            }
+            if (drawable != null) {
+                drawable.setBounds(0, 0, bm.M(19.0f), bm.M(19.0f));
+                nd4Var2.setCompoundDrawablesRelative(drawable, null, null, null);
+                nd4Var2.setCompoundDrawablePadding(bm.M(5.0f));
+            }
+            nd4Var2.a(oc4Var.b.contains(Integer.valueOf(interestCategory.id)), false);
+            bdf.a(nd4Var2);
+            nd4Var2.setContentDescription(interestCategory.title);
+            nd4Var2.setOnClickListener(new bh3(oc4Var, interestCategory, (byte) 11));
+            arrayList.add(nd4Var2);
+            pc4Var.addView(nd4Var2);
+        }
     }
 
-    @Override // yj6
-    public final void invoke(Object obj) {
-        qv8 qv8Var = (qv8) this.b;
-        qv8 qv8Var2 = (qv8) this.c;
-        pv8 pv8Var = (pv8) obj;
-        byte b = this.a;
-        pv8Var.f(b);
-        pv8Var.B(b, qv8Var, qv8Var2);
+    @Override // xkc
+    public final boolean c(ykc ykcVar, ykc ykcVar2) {
+        oc4 oc4Var = (oc4) ykcVar.H;
+        oc4 oc4Var2 = (oc4) ykcVar2.H;
+        return oc4Var.a.equals(oc4Var2.a) && oc4Var.b.equals(oc4Var2.b);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ nc4(pb7 pb7Var, int i, mb7 mb7Var) {
-        this.b = pb7Var;
-        this.a = i;
-        this.c = mb7Var;
+    @Override // xkc
+    public final View d(Context context, bi9 bi9Var, int i, k0c k0cVar) {
+        pc4 pc4Var = new pc4(i, k0cVar, context);
+        pc4Var.c.setText(wi6.M0(2131747896, null));
+        return pc4Var;
+    }
+
+    @Override // xkc
+    public final boolean e(ykc ykcVar, ykc ykcVar2) {
+        return true;
+    }
+
+    @Override // xkc
+    public final boolean f() {
+        return false;
     }
 }

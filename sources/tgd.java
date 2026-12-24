@@ -1,48 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class tgd implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ vgd b;
-    public final /* synthetic */ ugd c;
-    public final /* synthetic */ jgd d;
+import android.view.WindowInsets;
 
-    public /* synthetic */ tgd(vgd vgdVar, jgd jgdVar, ugd ugdVar) {
-        this.b = vgdVar;
-        this.d = jgdVar;
-        this.c = ugdVar;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class tgd extends sgd {
+    public hx5 n;
+
+    public tgd(bhd bhdVar, WindowInsets windowInsets) {
+        super(bhdVar, windowInsets);
+        this.n = null;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        jgd jgdVar = this.d;
-        ugd ugdVar = this.c;
-        vgd vgdVar = this.b;
-        switch (b) {
-            case 0:
-                if (jgdVar == null) {
-                    if (ugdVar.e == null) {
-                        vgdVar.e(ugdVar);
-                        break;
-                    } else {
-                        vgdVar.c(ugdVar);
-                        break;
-                    }
-                } else {
-                    vgdVar.a(ugdVar, jgdVar);
-                    break;
-                }
-            default:
-                vgdVar.a(ugdVar, jgdVar);
-                break;
+    @Override // ygd
+    public bhd b() {
+        return bhd.h(null, this.c.consumeStableInsets());
+    }
+
+    @Override // ygd
+    public bhd c() {
+        return bhd.h(null, this.c.consumeSystemWindowInsets());
+    }
+
+    @Override // ygd
+    public final hx5 i() {
+        hx5 hx5Var = this.n;
+        if (hx5Var != null) {
+            return hx5Var;
         }
+        WindowInsets windowInsets = this.c;
+        hx5 b = hx5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
+        this.n = b;
+        return b;
     }
 
-    public /* synthetic */ tgd(vgd vgdVar, ugd ugdVar, jgd jgdVar) {
-        this.b = vgdVar;
-        this.c = ugdVar;
-        this.d = jgdVar;
+    @Override // ygd
+    public boolean n() {
+        return this.c.isConsumed();
+    }
+
+    @Override // ygd
+    public void s(hx5 hx5Var) {
+        this.n = hx5Var;
     }
 }

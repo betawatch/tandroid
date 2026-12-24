@@ -1,15 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class nm8 {
-    public final jd8 a = new jd8();
-    public final int[] b = new int[256];
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
+import android.media.MediaFormat;
+import org.telegram.ui.PhotoViewer;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class nm8 implements ksc {
+    public final /* synthetic */ PhotoViewer a;
+
+    public nm8(PhotoViewer photoViewer) {
+        this.a = photoViewer;
+    }
+
+    @Override // ksc
+    public final void b(long j, long j2, is4 is4Var, MediaFormat mediaFormat) {
+        ctc ctcVar;
+        PhotoViewer photoViewer = this.a;
+        if (!photoViewer.I4 || (ctcVar = photoViewer.G2) == null) {
+            return;
+        }
+        bm.g3(new vk8(this, ctcVar, (byte) 3));
+    }
 }

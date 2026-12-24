@@ -1,27 +1,45 @@
 // default package
 
-import android.graphics.Outline;
 import android.view.View;
-import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes3.dex */
-public final class r2d extends ViewOutlineProvider {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ float b;
+public final /* synthetic */ class r2d implements sv3 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ x2d b;
 
-    public r2d(int i, float f) {
-        this.a = i;
-        this.b = f;
+    public /* synthetic */ r2d(x2d x2dVar, byte b) {
+        this.a = b;
+        this.b = x2dVar;
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        int width = view.getWidth();
-        int i = this.a;
-        int height = view.getHeight() - i;
-        float f = this.b;
-        int i2 = this.a;
-        outline.setRoundRect(i2, i2, width - i, height, f);
+    @Override // sv3
+    public final void a(l1b l1bVar, float f, float f2) {
+        byte b = this.a;
+        x2d x2dVar = this.b;
+        switch (b) {
+            case 0:
+                x2dVar.C = f;
+                x2dVar.a.invalidate();
+                break;
+            case 1:
+                x2dVar.c0 = f;
+                li2 li2Var = x2dVar.a;
+                li2Var.invalidate();
+                if (li2Var.getParent() instanceof View) {
+                    ((View) li2Var.getParent()).invalidate();
+                    break;
+                }
+                break;
+            default:
+                x2dVar.a0 = f;
+                li2 li2Var2 = x2dVar.a;
+                li2Var2.invalidate();
+                if (li2Var2.getParent() instanceof View) {
+                    ((View) li2Var2.getParent()).invalidate();
+                    break;
+                }
+                break;
+        }
     }
 }

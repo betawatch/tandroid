@@ -1,149 +1,66 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.os.SystemClock;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final class b0c extends k01 implements r18 {
-    public final jk R1;
-    public final fk2 S1;
-    public final FrameLayout T1;
-    public Runnable U1;
-    public int V1;
-    public ksc W1;
-
-    public b0c(Context context, f6c f6cVar, jk jkVar, Runnable runnable) {
-        super(context, null, false, false, f6cVar);
-        this.t1 = 0.2f;
-        this.U1 = runnable;
-        D();
-        bn9 bn9Var = this.m1;
-        int i = this.v0;
-        bn9Var.setPadding(i, 0, i, 0);
-        byte b = 21;
-        this.m1.setOnItemClickListener(new fj9(this, b));
-        pg3 pg3Var = new pg3();
-        pg3Var.m = false;
-        pg3Var.C = false;
-        pg3Var.o(i83.h);
-        pg3Var.n(350L);
-        this.m1.setItemAnimator(pg3Var);
-        n0(j6c.u0(j6c.b5, f6cVar));
-        this.R1 = jkVar;
-        fk2 fk2Var = new fk2(context, f6cVar, (byte) 7);
-        this.S1 = fk2Var;
-        ((TextView) fk2Var.c).setText(on6.a0(null, null, 2131743565, jk.j(jkVar.b - afb.v(this.a, true).p().b, kk.b).d()));
-        ((TextView) fk2Var.d).setVisibility(8);
-        this.n1.setTitle(E0());
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.T1 = frameLayout;
-        f71 f71Var = new f71(this.K0, getContext(), true);
-        f71Var.setRoundRadius(24);
-        frameLayout.addView(f71Var, zdf.t(-1, 48, 17, 20, 24, 20, 20));
-        f71Var.i(on6.M0(2131752000, null), false, true);
-        f71Var.setOnClickListener(new wya(this, b));
-        ksc kscVar = this.W1;
-        if (kscVar != null) {
-            kscVar.O(false);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final class b0c implements SensorEventListener {
+    @Override // android.hardware.SensorEventListener
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        float ceil;
+        float f = sensorEvent.values[0];
+        if (f <= 0.0f) {
+            f = 0.1f;
         }
-    }
-
-    @Override // k01
-    public final an9 B0(bn9 bn9Var) {
-        ksc kscVar = new ksc(this.m1, getContext(), this.a, 0, true, new bhb(this, (byte) 6), this.K0);
-        this.W1 = kscVar;
-        return kscVar;
-    }
-
-    @Override // jz0
-    public final void C() {
-        super.C();
-        v18.f(this.a).n(this, v18.y3);
-        v18.f(this.a).n(this, v18.B3);
-    }
-
-    @Override // k01
-    public final CharSequence E0() {
-        fk2 fk2Var = this.S1;
-        if (fk2Var == null) {
-            return null;
-        }
-        return ((TextView) fk2Var.c).getText();
-    }
-
-    @Override // r18
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        Runnable runnable;
-        if (i == v18.y3 || i == v18.B3) {
-            ksc kscVar = this.W1;
-            if (kscVar != null) {
-                kscVar.O(true);
-            }
-            jk p = afb.v(this.a, true).p();
-            TextView textView = (TextView) this.S1.c;
-            jk jkVar = this.R1;
-            textView.setText(on6.a0(null, null, 2131743565, jk.j(jkVar.b - p.b, kk.b).d()));
-            g01 g01Var = this.n1;
-            if (g01Var != null) {
-                g01Var.setTitle(E0());
-            }
-            if (p.b < jkVar.b || (runnable = this.U1) == null) {
-                return;
-            }
-            runnable.run();
-            this.U1 = null;
-            dismiss();
-        }
-    }
-
-    @Override // jz0, android.app.Dialog, android.content.DialogInterface, uh0
-    public final void dismiss() {
-        super.dismiss();
-        fk2 fk2Var = this.S1;
-        if (fk2Var != null) {
-            ((add) fk2Var.b).setPaused(true);
-        }
-    }
-
-    @Override // jz0
-    public final void k0() {
-        super.k0();
-        try {
-            int u0 = j6c.u0(j6c.b5, this.K0);
-            if (u0 != this.V1) {
-                this.V1 = u0;
-                n0(u0);
-            }
-        } catch (Exception e) {
-            pj4.g(e, true);
-        }
-    }
-
-    @Override // jz0, android.app.Dialog
-    public final void show() {
-        ot1 ot1Var;
-        if (afb.v(this.a, true).p().b >= this.R1.b) {
-            Runnable runnable = this.U1;
-            if (runnable != null) {
-                runnable.run();
-                this.U1 = null;
-                return;
-            }
+        if (a.x || !a.w) {
             return;
         }
-        e Q = LaunchActivity.Q();
-        if (Q instanceof zw1) {
-            zw1 zw1Var = (zw1) Q;
-            if (zw1Var.b8() && (ot1Var = zw1Var.d0) != null) {
-                ot1Var.V();
+        if (f > 500.0f) {
+            ceil = 1.0f;
+            p0c.h = 1.0f;
+        } else {
+            ceil = ((float) Math.ceil((Math.log(f) * 9.932299613952637d) + 27.05900001525879d)) / 100.0f;
+            p0c.h = ceil;
+        }
+        if (ceil > p0c.q) {
+            if (p0c.k) {
+                p0c.k = false;
+                bm.r(p0c.m);
+            }
+            if (p0c.j) {
+                return;
+            }
+            p0c.j = true;
+            bm.h3(p0c.l, Math.abs(p0c.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+            return;
+        }
+        MediaController y = MediaController.y();
+        if (y.J) {
+            if (y.I()) {
+                return;
+            }
+            fc7 fc7Var = y.v0;
+            if (fc7Var != null && (fc7.b5(fc7Var.k) || y.v0.q4())) {
+                return;
             }
         }
-        super.show();
-        v18.f(this.a).b(this, v18.y3);
-        v18.f(this.a).b(this, v18.B3);
+        if (p0c.j) {
+            p0c.j = false;
+            bm.r(p0c.l);
+        }
+        if (p0c.k) {
+            return;
+        }
+        p0c.k = true;
+        bm.h3(p0c.m, Math.abs(p0c.i - SystemClock.elapsedRealtime()) < 12000 ? 12000L : 1800L);
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

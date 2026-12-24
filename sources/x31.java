@@ -1,30 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class x31 implements ey3 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a41 b;
-    public final /* synthetic */ lx2 c;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.method.LinkMovementMethod;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
-    public /* synthetic */ x31(lx2 lx2Var, a41 a41Var, byte b) {
-        this.a = b;
-        this.c = lx2Var;
-        this.b = a41Var;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public class x31 extends w21 {
+    public final mf0 a;
+    public final TextView b;
+    public final TextView c;
+
+    public x31(Context context, k0c k0cVar) {
+        super(context, k0cVar);
+        int i = p0c.qj;
+        getThemedColor(i);
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        addView(mf0Var, n6f.i(29.0f, 29.0f, 8388627, 12.0f, 12.0f, 12.0f, 12.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        addView(linearLayout, n6f.i(-2.0f, -2.0f, 8388627, 54.0f, 8.0f, 12.0f, 8.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        textView.setSingleLine();
+        xu2.s(textView, i, k0cVar, 1, 14.0f);
+        linearLayout.addView(textView);
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        textView2.setMaxLines(2);
+        r1c.X(textView2, i, k0cVar);
+        r1c.G(textView2, p0c.pj, k0cVar);
+        textView2.setMovementMethod(new LinkMovementMethod());
+        textView2.setTypeface(Typeface.SANS_SERIF);
+        textView2.setTextSize(1, 13.0f);
+        linearLayout.addView(textView2);
     }
 
-    @Override // ey3
-    public final void a(j7b j7bVar, float f, float f2) {
-        byte b = this.a;
-        a41 a41Var = this.b;
-        lx2 lx2Var = this.c;
-        switch (b) {
-            case 0:
-                ((fx) lx2Var).accept(Float.valueOf(a41Var.getTranslationY()));
-                break;
-            default:
-                ((r72) lx2Var).accept(Float.valueOf(a41Var.getTranslationY()));
-                break;
-        }
+    @Override // f31
+    public CharSequence getAccessibilityText() {
+        return ((Object) this.b.getText()) + ".\n" + ((Object) this.c.getText());
     }
 }

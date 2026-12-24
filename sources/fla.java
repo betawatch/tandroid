@@ -1,13 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fla extends x05 implements l05 {
-    public static final fla a = new fla(2, hla.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
 
-    @Override // l05
-    public final Object invoke(Object obj, Object obj2) {
-        int i = hla.a;
-        return new ila(((Number) obj).longValue(), (ila) obj2, 0);
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public final class fla {
+    public static final ql6 c = new ql6("SessionManager", null);
+    public final ttd a;
+    public final Context b;
+
+    public fla(ttd ttdVar, Context context) {
+        this.a = ttdVar;
+        this.b = context;
+    }
+
+    public final void a(gla glaVar) {
+        raf.e("Must be called from the main thread.");
+        try {
+            ttd ttdVar = this.a;
+            owd owdVar = new owd(glaVar);
+            Parcel R = ttdVar.R();
+            ozd.d(R, owdVar);
+            ttdVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", ttd.class.getSimpleName());
+        }
+    }
+
+    public final void b(boolean z) {
+        ql6 ql6Var = c;
+        raf.e("Must be called from the main thread.");
+        try {
+            Log.i(ql6Var.a, ql6Var.d("End session for %s", this.b.getPackageName()));
+            ttd ttdVar = this.a;
+            Parcel R = ttdVar.R();
+            int i = ozd.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            ttdVar.V(R, 6);
+        } catch (RemoteException e) {
+            ql6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", ttd.class.getSimpleName());
+        }
+    }
+
+    public final we1 c() {
+        raf.e("Must be called from the main thread.");
+        zja d = d();
+        if (d == null || !(d instanceof we1)) {
+            return null;
+        }
+        return (we1) d;
+    }
+
+    public final zja d() {
+        raf.e("Must be called from the main thread.");
+        try {
+            ttd ttdVar = this.a;
+            Parcel T = ttdVar.T(ttdVar.R(), 1);
+            xr5 T2 = o08.T(T.readStrongBinder());
+            T.recycle();
+            return (zja) o08.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", ttd.class.getSimpleName());
+            return null;
+        }
     }
 }

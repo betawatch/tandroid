@@ -1,48 +1,49 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class e9b implements nb4, xva {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fbb b;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes.dex */
-public final /* synthetic */ class e9b implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ pcb b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ Object f;
-
-    public /* synthetic */ e9b(pcb pcbVar, long j, long j2, yvc yvcVar, long j3) {
-        this.b = pcbVar;
-        this.c = j;
-        this.d = j2;
-        this.f = yvcVar;
-        this.e = j3;
+    public /* synthetic */ e9b(fbb fbbVar, byte b) {
+        this.a = b;
+        this.b = fbbVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // xva
+    public final int b() {
+        return this.b.b0;
+    }
+
+    @Override // nb4
+    public final void o0(float f, int i) {
         byte b = this.a;
-        Object obj = this.f;
+    }
+
+    @Override // nb4
+    public final void y(int i, float f, float f2, ob4 ob4Var) {
+        byte b = this.a;
+        fbb fbbVar = this.b;
         switch (b) {
             case 0:
-                pcb pcbVar = this.b;
-                pcbVar.getClass();
-                cm.f3(new t9b(pcbVar, (ee) obj, tLObject, this.c, this.d, this.e, tL_error));
+                fbbVar.t1();
+                break;
+            case 1:
+                fbbVar.t1();
                 break;
             default:
-                cm.f3(new t9b(this.b, tLObject, this.c, this.d, (yvc) obj, tL_error, this.e));
+                fbbVar.X.setAlpha(f);
                 break;
         }
     }
 
-    public /* synthetic */ e9b(pcb pcbVar, ee eeVar, long j, long j2, long j3) {
-        this.b = pcbVar;
-        this.f = eeVar;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
+    private final void a(float f, int i) {
+    }
+
+    private final void c(float f, int i) {
+    }
+
+    private final void d(float f, int i) {
     }
 }

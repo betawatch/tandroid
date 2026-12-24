@@ -1,23 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class gg1 extends uwb implements Comparable {
-    public long s;
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        gg1 gg1Var = (gg1) obj;
-        if (isEndOfStream() != gg1Var.isEndOfStream()) {
-            return isEndOfStream() ? 1 : -1;
-        }
-        long j = this.e - gg1Var.e;
-        if (j == 0) {
-            j = this.s - gg1Var.s;
-            if (j == 0) {
-                return 0;
-            }
-        }
-        return j > 0 ? 1 : -1;
-    }
+public final class gg1 {
+    public static final /* synthetic */ gg1 a = new gg1();
+    public static final int b = (int) jef.a("kotlinx.coroutines.channels.defaultBuffer", 64, 1, 2147483646);
 }

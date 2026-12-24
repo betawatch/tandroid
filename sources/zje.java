@@ -1,26 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.Reference;
+import java.lang.ref.ReferenceQueue;
+import java.util.List;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class zje extends c4 {
-    public static final Parcelable.Creator<zje> CREATOR = new rfe((byte) 20);
-    public final int a;
-    public final String b;
+public final class zje extends clf {
+    public final awb b = new awb((byte) 14);
 
-    public zje(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = hkf.r(parcel, 20293);
-        hkf.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        hkf.l(parcel, 3, this.b);
-        hkf.s(parcel, r);
+    @Override // clf
+    public final void b(Exception exc) {
+        exc.printStackTrace();
+        awb awbVar = this.b;
+        ConcurrentHashMap concurrentHashMap = (ConcurrentHashMap) awbVar.b;
+        ReferenceQueue referenceQueue = (ReferenceQueue) awbVar.c;
+        for (Reference poll = referenceQueue.poll(); poll != null; poll = referenceQueue.poll()) {
+            concurrentHashMap.remove(poll);
+        }
+        List<Throwable> list = (List) concurrentHashMap.get(new oje(exc));
+        if (list == null) {
+            return;
+        }
+        synchronized (list) {
+            for (Throwable th : list) {
+                System.err.print("Suppressed: ");
+                th.printStackTrace();
+            }
+        }
     }
 }

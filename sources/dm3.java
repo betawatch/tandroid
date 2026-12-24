@@ -1,40 +1,101 @@
 // default package
 
-import android.content.DialogInterface;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dm3 implements DialogInterface.OnDismissListener {
+public final class dm3 extends Drawable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bp3 b;
+    public Paint b;
+    public RectF c;
 
-    public /* synthetic */ dm3(bp3 bp3Var, byte b) {
+    public dm3(byte b) {
         this.a = b;
-        this.b = bp3Var;
-    }
-
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        bp3 bp3Var = this.b;
         switch (b) {
-            case 0:
-                bp3Var.f4();
-                break;
-            case 1:
-                if (bp3Var.b4 != null) {
-                    bp3Var.getMessagesController().w4(0L, bp3Var.b4);
-                    bp3Var.b4 = null;
-                    bp3Var.o5();
-                    break;
-                }
-                break;
             case 2:
-                bp3Var.H3(true);
-                break;
-            default:
-                bp3Var.H3(true);
+                this.c = new RectF();
+                this.b = new Paint(1);
                 break;
         }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                RectF rectF = this.c;
+                rectF.set(getBounds());
+                rectF.inset(0.0f, (rectF.height() - bm.M(28.0f)) / 2.0f);
+                canvas.drawRoundRect(rectF, bm.M(14.0f), bm.M(14.0f), this.b);
+                break;
+            case 1:
+                RectF rectF2 = this.c;
+                rectF2.set(0.0f, 0.0f, bm.M(30.0f), bm.M(30.0f));
+                canvas.drawRoundRect(rectF2, bm.O(8.0f), bm.O(8.0f), this.b);
+                break;
+            default:
+                RectF rectF3 = this.c;
+                rectF3.set(getBounds());
+                float height = rectF3.height() * 0.2f;
+                canvas.drawRoundRect(rectF3, height, height, this.b);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        switch (this.a) {
+            case 0:
+                return -2;
+            case 1:
+            default:
+                return -3;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        switch (this.a) {
+            case 0:
+                this.b.setAlpha(i);
+                break;
+            case 1:
+                this.b.setAlpha(i);
+                break;
+            default:
+                this.b.setAlpha(i);
+                break;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        switch (this.a) {
+            case 0:
+            case 1:
+                break;
+            default:
+                this.b.setColorFilter(colorFilter);
+                break;
+        }
+    }
+
+    private final void a(ColorFilter colorFilter) {
+    }
+
+    private final void b(ColorFilter colorFilter) {
+    }
+
+    public dm3(int i) {
+        this.a = (byte) 1;
+        Paint paint = new Paint();
+        this.b = paint;
+        this.c = new RectF();
+        paint.setAlpha(45);
+        paint.setColor(i);
     }
 }

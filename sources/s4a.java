@@ -1,109 +1,74 @@
 // default package
 
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
 public final class s4a extends Drawable {
-    public long a;
-    public boolean b;
-    public Paint c;
-    public float d;
-    public float e;
-    public float f;
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final TextPaint c;
+    public int d;
+    public String e;
+    public final int f;
     public int g;
-    public int h;
-    public int i;
-    public bf2 j;
-    public float k;
-    public int l;
-    public int m;
-    public f6c n;
+    public final short h;
 
-    public final void a() {
-        if (this.b) {
-            return;
-        }
-        this.a = System.currentTimeMillis();
-        this.b = true;
-        this.j.invalidate();
+    public s4a(int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        this.g = xw7.d4;
+        this.h = (short) 255;
+        this.f = i;
+        nu9.p(textPaint, bm.M(11.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(1.0f));
+        this.e = i != 0 ? i != 2 ? wi6.M0(2131750799, null) : wi6.M0(2131744827, null) : wi6.M0(2131745452, null);
+        this.d = (int) Math.ceil(textPaint.measureText(r4));
     }
 
-    public final void b() {
-        if (this.b) {
-            this.b = false;
+    public final void a() {
+        int i = this.f;
+        String M0 = i != 0 ? i != 2 ? wi6.M0(2131750799, null) : wi6.M0(2131744827, null) : wi6.M0(2131745452, null);
+        if (M0.equals(this.e)) {
+            return;
         }
+        this.e = M0;
+        this.d = (int) Math.ceil(this.c.measureText(M0));
+    }
+
+    public final void b(int i) {
+        this.c.setColor(i);
+        this.b.setColor(i);
+        this.g = Color.alpha(i);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
-        Paint paint = this.c;
-        paint.setColor(lq2.f(this.k, j6c.u0(j6c.Tc, this.n), this.l));
-        int i = this.m;
-        if (i != 255) {
-            paint.setAlpha((int) ((paint.getAlpha() / 255.0f) * i));
-        }
-        int i2 = getBounds().left;
-        int i3 = getBounds().top;
-        int i4 = 0;
-        while (i4 < 3) {
-            Canvas canvas2 = canvas;
-            canvas2.drawRect(cm.M(2.0f) + i2, cm.M((this.d * 7.0f) + 2.0f) + i3, cm.M(4.0f) + i2, cm.M(10.0f) + i3, paint);
-            canvas2.drawRect(cm.M(5.0f) + i2, cm.M((this.e * 7.0f) + 2.0f) + i3, cm.M(7.0f) + i2, cm.M(10.0f) + i3, paint);
-            canvas2.drawRect(cm.M(8.0f) + i2, cm.M((this.f * 7.0f) + 2.0f) + i3, cm.M(10.0f) + i2, cm.M(10.0f) + i3, paint);
-            i4++;
-            canvas = canvas2;
-        }
-        if (this.b) {
-            long currentTimeMillis = System.currentTimeMillis();
-            long j = currentTimeMillis - this.a;
-            this.a = currentTimeMillis;
-            if (j > 50) {
-                j = 50;
-            }
-            float f = j;
-            float f2 = ((f / 300.0f) * this.g) + this.d;
-            this.d = f2;
-            if (f2 > 1.0f) {
-                this.g = -1;
-                this.d = 1.0f;
-            } else if (f2 < 0.0f) {
-                this.g = 1;
-                this.d = 0.0f;
-            }
-            float f3 = ((f / 310.0f) * this.h) + this.e;
-            this.e = f3;
-            if (f3 > 1.0f) {
-                this.h = -1;
-                this.e = 1.0f;
-            } else if (f3 < 0.0f) {
-                this.h = 1;
-                this.e = 0.0f;
-            }
-            float f4 = ((f / 320.0f) * this.i) + this.f;
-            this.f = f4;
-            if (f4 > 1.0f) {
-                this.i = -1;
-                this.f = 1.0f;
-            } else if (f4 < 0.0f) {
-                this.i = 1;
-                this.f = 0.0f;
-            }
-            this.j.invalidate();
-        }
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), this.b);
+        canvas.drawText(this.e, rectF.left + bm.M(5.0f), rectF.top + bm.M(12.0f), this.c);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return cm.M(12.0f);
+        return bm.M(16.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return cm.M(12.0f);
+        return bm.M(10.0f) + this.d;
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -113,7 +78,11 @@ public final class s4a extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        this.m = i;
+        if (this.h != i) {
+            int i2 = (int) ((i / 255.0f) * this.g);
+            this.b.setAlpha(i2);
+            this.c.setAlpha(i2);
+        }
     }
 
     @Override // android.graphics.drawable.Drawable

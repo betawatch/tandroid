@@ -1,42 +1,18 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.ui.ThemeActivity;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes.dex */
+public class s6c extends j16 {
+    public String e;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s6c implements mm9, wd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ThemeActivity b;
-
-    public /* synthetic */ s6c(ThemeActivity themeActivity, byte b) {
-        this.a = b;
-        this.b = themeActivity;
+    @Override // j16
+    public final j16 s() {
+        this.e = null;
+        return this;
     }
 
-    @Override // wd
-    public final void p(ee eeVar, int i) {
-        byte b = this.a;
-        ThemeActivity themeActivity = this.b;
-        switch (b) {
-            case 1:
-                ek.T(themeActivity, 0, null, null);
-                break;
-            default:
-                if (themeActivity.getParentActivity() != null) {
-                    try {
-                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
-                        break;
-                    } catch (Exception unused) {
-                        return;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // mm9
-    public final int run() {
-        return this.b.I0();
+    @Override // j16
+    public String toString() {
+        return this.e;
     }
 }

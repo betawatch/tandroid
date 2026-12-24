@@ -1,12 +1,10 @@
 // default package
 
-import java.nio.ShortBuffer;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public interface i50 {
-    public static final ipf m = new ipf(19);
-    public static final ewe o = new ewe();
-
-    void L(ShortBuffer shortBuffer, int i, ShortBuffer shortBuffer2, int i2, int i3);
+public final class i50 extends t43 {
+    public static final int[] e = {5512, 11025, 22050, 44100};
+    public boolean b;
+    public boolean c;
+    public int d;
 }

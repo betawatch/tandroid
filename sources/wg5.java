@@ -1,7 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import java.util.ArrayList;
+import java.util.List;
+import org.telegram.messenger.voip.GroupCallMessage;
+import org.telegram.messenger.voip.GroupCallMessagesController;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface wg5 {
-    void a(float f, float f2);
+public abstract class wg5 extends gi9 implements GroupCallMessagesController.CallMessageListener {
+    public List c;
+    public boolean d;
+    public int e;
+    public TLRPC.InputGroupCall f;
+
+    @Override // gi9
+    public final int b() {
+        List list = this.c;
+        if (list != null) {
+            return list.size();
+        }
+        return 0;
+    }
+
+    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
+    public final void onNewGroupCallMessage(long j, GroupCallMessage groupCallMessage) {
+        if (this.c == null) {
+            this.c = new ArrayList();
+        }
+        this.c.add(0, groupCallMessage);
+        i(0);
+    }
+
+    @Override // org.telegram.messenger.voip.GroupCallMessagesController.CallMessageListener
+    public final void onPopGroupCallMessage() {
+        List list = this.c;
+        if (list == null || list.isEmpty()) {
+            return;
+        }
+        int size = this.c.size() - 1;
+        this.c.remove(size);
+        s(size);
+    }
+
+    @Override // gi9
+    public final void t(cj9 cj9Var, int i) {
+        ug5 ug5Var = (ug5) cj9Var;
+        List list = this.c;
+        if (list == null || list.size() <= i) {
+            return;
+        }
+        ((vg5) ug5Var.a).set((GroupCallMessage) this.c.get(i));
+    }
 }

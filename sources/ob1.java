@@ -1,16 +1,115 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
-/* loaded from: classes2.dex */
-public final class ob1 {
-    public final vt8 a;
-    public final byte b;
-    public final byte c;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import org.telegram.messenger.a;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ob1(vt8 vt8Var, int i, int i2) {
-        this.a = vt8Var;
-        this.b = i;
-        this.c = i2;
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ob1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wb1 b;
+
+    public /* synthetic */ ob1(wb1 wb1Var, byte b) {
+        this.a = b;
+        this.b = wb1Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        byte b3 = 0;
+        wb1 wb1Var = this.b;
+        switch (b) {
+            case 0:
+                CameraView cameraView = wb1Var.d;
+                if (cameraView != null && cameraView.getCameraSession() != null) {
+                    CameraController.getInstance().stopPreview(wb1Var.d.getCameraSession());
+                }
+                bm.g3(new ob1(wb1Var, (byte) 5));
+                break;
+            case 1:
+                float f = wb1Var.a0;
+                float f2 = wb1Var.P ? 1.0f : 0.0f;
+                wb1Var.b0 = f2;
+                if (f != f2) {
+                    ValueAnimator valueAnimator = wb1Var.Z;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(wb1Var.a0, wb1Var.b0);
+                    wb1Var.Z = ofFloat;
+                    ofFloat.addUpdateListener(new pb1(wb1Var, b3));
+                    wb1Var.Z.setDuration((long) (Math.abs(wb1Var.a0 - wb1Var.b0) * 300.0f));
+                    wb1Var.Z.setInterpolator(a73.f);
+                    wb1Var.Z.start();
+                    l1b l1bVar = wb1Var.c0;
+                    if (l1bVar != null) {
+                        l1bVar.d();
+                    }
+                    boolean z = wb1Var.P;
+                    float f3 = wb1Var.d0;
+                    if (!z) {
+                        f3 = 1.0f - f3;
+                    }
+                    l1b l1bVar2 = new l1b(new to4(f3 * 500.0f));
+                    wb1Var.c0 = l1bVar2;
+                    l1bVar2.b(new qb1(wb1Var, b3));
+                    wb1Var.c0.m = new m1b(500.0f);
+                    wb1Var.c0.m.a(1.0f);
+                    wb1Var.c0.m.b(500.0f);
+                    wb1Var.c0.h();
+                    break;
+                }
+                break;
+            case 2:
+                if (!wb1Var.isFinishing()) {
+                    wb1Var.T = null;
+                    wb1Var.P = false;
+                    wb1Var.f0.run();
+                    if (!wb1Var.P) {
+                        bm.h3(new ob1(wb1Var, b2), 500L);
+                        break;
+                    }
+                }
+                break;
+            case 3:
+                CameraView cameraView2 = wb1Var.d;
+                if (cameraView2 != null) {
+                    wb1Var.h0(cameraView2.getTextureView().getBitmap());
+                    break;
+                }
+                break;
+            case 4:
+                wb1Var.finishFragment();
+                break;
+            case 5:
+                vb1 vb1Var = wb1Var.O;
+                if (vb1Var != null) {
+                    vb1Var.x(wb1Var.T);
+                }
+                wb1Var.finishFragment();
+                break;
+            case 6:
+                wb1Var.d0();
+                break;
+            case 7:
+                wb1Var.W = new wh8((byte) 4);
+                Context context = a.b;
+                bbf bbfVar = new bbf();
+                bbfVar.a = 256;
+                wb1Var.X = new jg0(new pud(context, bbfVar));
+                break;
+            default:
+                if (wb1Var.h.getTag() != null) {
+                    wb1Var.h.setTag(null);
+                    wb1Var.h.animate().setDuration(200L).alpha(0.0f).setInterpolator(a73.f).start();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,35 +1,57 @@
 // default package
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
 public abstract class mlf {
-    public static HashMap a(ef1 ef1Var) {
-        HashMap hashMap = new HashMap();
-        HashMap hashMap2 = new HashMap();
-        hashMap2.put("number", nlf.e((String) ef1Var.a));
-        hashMap2.put("cvc", nlf.e((String) ef1Var.b));
-        hashMap2.put("exp_month", (Integer) ef1Var.m);
-        hashMap2.put("exp_year", (Integer) ef1Var.n);
-        hashMap2.put("name", nlf.e((String) ef1Var.c));
-        hashMap2.put("currency", nlf.e((String) ef1Var.l));
-        hashMap2.put("address_line1", nlf.e((String) ef1Var.d));
-        hashMap2.put("address_line2", nlf.e((String) ef1Var.e));
-        hashMap2.put("address_city", nlf.e((String) ef1Var.f));
-        hashMap2.put("address_zip", nlf.e((String) ef1Var.h));
-        hashMap2.put("address_state", nlf.e((String) ef1Var.g));
-        hashMap2.put("address_country", nlf.e((String) ef1Var.i));
-        Iterator it = new HashSet(hashMap2.keySet()).iterator();
-        while (it.hasNext()) {
-            String str = (String) it.next();
-            if (hashMap2.get(str) == null) {
-                hashMap2.remove(str);
-            }
+    public static int a(int i, int i2) {
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        roundingMode.getClass();
+        if (i2 == 0) {
+            throw new ArithmeticException("/ by zero");
         }
-        hashMap.put("card", hashMap2);
-        return hashMap;
+        int i3 = i / i2;
+        int i4 = i - (i2 * i3);
+        if (i4 == 0) {
+            return i3;
+        }
+        int i5 = ((i ^ i2) >> 31) | 1;
+        switch (vqe.a[roundingMode.ordinal()]) {
+            case 1:
+                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
+            case 2:
+                return i3;
+            case 3:
+                if (i5 >= 0) {
+                    return i3;
+                }
+                break;
+            case 4:
+                break;
+            case 5:
+                if (i5 <= 0) {
+                    return i3;
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                int abs = Math.abs(i4);
+                int abs2 = abs - (Math.abs(i2) - abs);
+                if (abs2 == 0) {
+                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
+                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
+                    return i3;
+                }
+                if (abs2 <= 0) {
+                    return i3;
+                }
+                break;
+            default:
+                ad5.h();
+                return 0;
+        }
+        return i3 + i5;
     }
 }

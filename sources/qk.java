@@ -1,25 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
+
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes2.dex */
-public interface qk {
-    void a(k57 k57Var);
+public final class qk extends MetricAffectingSpan {
+    public String a;
 
-    void i(ud3 ud3Var);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+    }
 
-    void k(vc4 vc4Var, o97 o97Var);
-
-    void m(pk pkVar, int i, long j);
-
-    void o(b1d b1dVar);
-
-    void onRenderedFirstFrame(pk pkVar);
-
-    void onSeekStarted(pk pkVar);
-
-    void t(dc4 dc4Var);
-
-    void v(pk pkVar, k57 k57Var);
-
-    void x(pk pkVar, int i);
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+    }
 }

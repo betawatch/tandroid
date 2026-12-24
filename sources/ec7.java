@@ -1,27 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final class ec7 implements xb7 {
-    public final by6 a;
-    public int d;
-    public boolean e;
-    public final ArrayList c = new ArrayList();
-    public final Object b = new Object();
+public final class ec7 {
+    public final int a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
+    public final String f;
 
-    public ec7(ni0 ni0Var, boolean z) {
-        this.a = new by6(ni0Var, z);
+    public ec7(int i, int i2, boolean z, boolean z2, boolean z3, String str) {
+        this.a = i;
+        this.b = i2;
+        this.c = z;
+        this.d = z2;
+        this.e = z && z3;
+        this.f = str;
     }
 
-    @Override // xb7
-    public final Object a() {
-        return this.b;
-    }
-
-    @Override // xb7
-    public final uac b() {
-        return this.a.o;
+    public ec7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 }

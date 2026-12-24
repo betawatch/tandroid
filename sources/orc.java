@@ -1,138 +1,147 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-0fa3f9ba74c9093ab231540653aba3c6426b165421133f82afcc28c1ac56dfa3 */
+/* compiled from: r8-map-id-908073ca2a9d63deab6b604e6889bbca1a2022a836363ee40f530e9ca6370017 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class orc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ src b;
+public abstract class orc {
+    public final pt a;
+    public final pt b;
+    public final pt c;
 
-    public /* synthetic */ orc(src srcVar, byte b) {
-        this.a = b;
-        this.b = srcVar;
+    public orc(pt ptVar, pt ptVar2, pt ptVar3) {
+        this.a = ptVar;
+        this.b = ptVar2;
+        this.c = ptVar3;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x007c, code lost:
-    
-        if (r1 == null) goto L27;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x00d5, code lost:
-    
-        if (r1 != null) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x00e2, code lost:
-    
-        cm.f3(new orc(r3, 3));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x00eb, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x00df, code lost:
-    
-        r1.dispose();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:63:0x00dd, code lost:
-    
-        if (r1 == null) goto L46;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        byte b = this.a;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        r1 = null;
-        SQLiteCursor sQLiteCursor = null;
-        sQLitePreparedStatement = null;
-        src srcVar = this.b;
-        int i = 0;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = srcVar.b;
-                while (i < arrayList.size()) {
-                    if (((rrc) arrayList.get(i)).a() <= 0) {
-                        arrayList.remove(i);
-                        i--;
-                    }
-                    i++;
+    public abstract prc a();
+
+    public final Class b(Class cls) {
+        String name = cls.getName();
+        pt ptVar = this.c;
+        Class cls2 = (Class) ptVar.get(name);
+        if (cls2 != null) {
+            return cls2;
+        }
+        Class<?> cls3 = Class.forName(cls.getPackage().getName() + "." + cls.getSimpleName() + "Parcelizer", false, cls.getClassLoader());
+        ptVar.put(cls.getName(), cls3);
+        return cls3;
+    }
+
+    public final Method c(String str) {
+        pt ptVar = this.a;
+        Method method = (Method) ptVar.get(str);
+        if (method != null) {
+            return method;
+        }
+        System.currentTimeMillis();
+        Method declaredMethod = Class.forName(str, true, orc.class.getClassLoader()).getDeclaredMethod("read", orc.class);
+        ptVar.put(str, declaredMethod);
+        return declaredMethod;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final Method d(Class cls) {
+        String name = cls.getName();
+        pt ptVar = this.b;
+        Method method = (Method) ptVar.get(name);
+        if (method != null) {
+            return method;
+        }
+        Class b = b(cls);
+        System.currentTimeMillis();
+        Method declaredMethod = b.getDeclaredMethod("write", cls, orc.class);
+        ptVar.put(cls.getName(), declaredMethod);
+        return declaredMethod;
+    }
+
+    public abstract boolean e(int i);
+
+    public final int f(int i, int i2) {
+        return !e(i2) ? i : ((prc) this).e.readInt();
+    }
+
+    public final Parcelable g(Parcelable parcelable, int i) {
+        if (!e(i)) {
+            return parcelable;
+        }
+        return ((prc) this).e.readParcelable(prc.class.getClassLoader());
+    }
+
+    public final qrc h() {
+        String readString = ((prc) this).e.readString();
+        if (readString == null) {
+            return null;
+        }
+        try {
+            return (qrc) c(readString).invoke(null, a());
+        } catch (ClassNotFoundException e) {
+            gic.h("VersionedParcel encountered ClassNotFoundException", e);
+            return null;
+        } catch (IllegalAccessException e2) {
+            gic.h("VersionedParcel encountered IllegalAccessException", e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            gic.h("VersionedParcel encountered NoSuchMethodException", e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            if (e4.getCause() instanceof RuntimeException) {
+                throw ((RuntimeException) e4.getCause());
+            }
+            gic.h("VersionedParcel encountered InvocationTargetException", e4);
+            return null;
+        }
+    }
+
+    public abstract void i(int i);
+
+    public final void j(int i, int i2) {
+        i(i2);
+        ((prc) this).e.writeInt(i);
+    }
+
+    public final void k(Parcelable parcelable, int i) {
+        i(i);
+        ((prc) this).e.writeParcelable(parcelable, 0);
+    }
+
+    public final void l(qrc qrcVar) {
+        if (qrcVar == null) {
+            ((prc) this).e.writeString(null);
+            return;
+        }
+        try {
+            ((prc) this).e.writeString(b(qrcVar.getClass()).getName());
+            prc a = a();
+            try {
+                d(qrcVar.getClass()).invoke(null, qrcVar, a);
+                Parcel parcel = a.e;
+                int i = a.i;
+                if (i >= 0) {
+                    int i2 = a.d.get(i);
+                    int dataPosition = parcel.dataPosition();
+                    parcel.setDataPosition(i2);
+                    parcel.writeInt(dataPosition - i2);
+                    parcel.setDataPosition(dataPosition);
                 }
-                srcVar.d();
-                return;
-            case 1:
-                SQLiteDatabase sQLiteDatabase = sr7.a0(srcVar.a).b;
-                try {
-                    try {
-                        sQLiteDatabase.executeFast("DELETE FROM unconfirmed_auth WHERE 1").stepThis().dispose();
-                        sQLitePreparedStatement = sQLiteDatabase.executeFast("REPLACE INTO unconfirmed_auth VALUES(?)");
-                        ArrayList arrayList2 = srcVar.b;
-                        int size = arrayList2.size();
-                        while (i < size) {
-                            Object obj = arrayList2.get(i);
-                            i++;
-                            rrc rrcVar = (rrc) obj;
-                            sQLitePreparedStatement.requery();
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(rrcVar.getObjectSize());
-                            rrcVar.serializeToStream(nativeByteBuffer);
-                            sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
-                            sQLitePreparedStatement.step();
-                        }
-                        break;
-                    } catch (Exception e) {
-                        pj4.g(e, true);
-                        break;
-                    }
-                } finally {
+            } catch (ClassNotFoundException e) {
+                gic.h("VersionedParcel encountered ClassNotFoundException", e);
+            } catch (IllegalAccessException e2) {
+                gic.h("VersionedParcel encountered IllegalAccessException", e2);
+            } catch (NoSuchMethodException e3) {
+                gic.h("VersionedParcel encountered NoSuchMethodException", e3);
+            } catch (InvocationTargetException e4) {
+                if (e4.getCause() instanceof RuntimeException) {
+                    throw ((RuntimeException) e4.getCause());
                 }
-            case 2:
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                HashSet hashSet = new HashSet();
-                ArrayList arrayList5 = new ArrayList();
-                src srcVar2 = this.b;
-                int i2 = srcVar2.a;
-                SQLiteDatabase sQLiteDatabase2 = sr7.a0(i2).b;
-                try {
-                    try {
-                        Locale locale = Locale.US;
-                        sQLiteCursor = sQLiteDatabase2.queryFinalized("SELECT data FROM unconfirmed_auth", new Object[0]);
-                        while (sQLiteCursor.next()) {
-                            NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
-                            if (byteBufferValue != null) {
-                                try {
-                                    rrc rrcVar2 = new rrc(srcVar2, byteBufferValue);
-                                    long j = rrcVar2.c;
-                                    arrayList5.add(rrcVar2);
-                                    hashSet.add(Long.valueOf(rrcVar2.b));
-                                    if (rrcVar2.a && !arrayList4.contains(Long.valueOf(j))) {
-                                        arrayList4.add(Long.valueOf(j));
-                                    }
-                                } catch (Exception e2) {
-                                    pj4.g(e2, true);
-                                }
-                            }
-                        }
-                        sr7.a0(i2).m0(arrayList4, arrayList3, false);
-                    } catch (Exception e3) {
-                        pj4.g(e3, true);
-                        break;
-                    }
-                    sQLiteCursor.dispose();
-                    cm.f3(new r9b(srcVar2, arrayList3, hashSet, arrayList5, (byte) 22));
-                    return;
-                } finally {
-                }
-            default:
-                srcVar.g = false;
-                return;
+                gic.h("VersionedParcel encountered InvocationTargetException", e4);
+            }
+        } catch (ClassNotFoundException e5) {
+            gic.h(qrcVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
         }
     }
 }
